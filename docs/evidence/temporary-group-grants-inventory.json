@@ -1,0 +1,519 @@
+{
+  "application": "306d6228a2bbad8bc4fdc093496579d8b0b94fbb",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "baseline": "3423d900102a94c1df30cc18d4f98403ae90a110",
+  "physicalCards": 21699,
+  "authoringContainers": 22487,
+  "baselineGroup": {
+    "declarations": 11,
+    "physicalCards": 10,
+    "authoringContainers": 10,
+    "durations": {
+      "EndOfTurn": 9,
+      "UntilYourNextTurn": 2
+    },
+    "recipients": {
+      "GroupFilter": 11
+    },
+    "traversed": 0,
+    "creationMatch": 0,
+    "bodyWithFacts": 0,
+    "bodyWithoutUnsupportedNodes": 0,
+    "unresolved": {
+      "Native instruction outside the existing effect walk": 11
+    }
+  },
+  "candidateGroup": {
+    "declarations": 11,
+    "physicalCards": 10,
+    "authoringContainers": 10,
+    "durations": {
+      "EndOfTurn": 9,
+      "UntilYourNextTurn": 2
+    },
+    "recipients": {
+      "GroupFilter": 11
+    },
+    "traversed": 11,
+    "creationMatch": 5,
+    "bodyWithFacts": 6,
+    "bodyWithoutUnsupportedNodes": 6,
+    "unresolved": {
+      "Exact group membership needs an ordinary direct resolution checkpoint": 6,
+      "Native duration is outside end-of-turn cleanup": 2
+    },
+    "filterSupport": 11
+  },
+  "groupDeclarations": [
+    {
+      "card": "Divergent Growth",
+      "face": "front",
+      "path": "script.spellEffect",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": {
+        "baseFilter": {
+          "cardPredicates": [
+            {
+              "type": "IsLand"
+            }
+          ],
+          "controllerPredicate": {
+            "type": "ControlledByYou"
+          }
+        }
+      },
+      "traversed": true,
+      "creation": "MATCH",
+      "bodyFacts": 1,
+      "bodyUnresolved": 0,
+      "unresolved": [],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsLand"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "MATCH"
+      }
+    },
+    {
+      "card": "Dragonrage",
+      "face": "front",
+      "path": "script.spellEffect.effects[1]",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": {
+        "baseFilter": {
+          "cardPredicates": [
+            {
+              "type": "IsCreature"
+            }
+          ],
+          "statePredicates": [
+            {
+              "type": "IsAttacking"
+            }
+          ],
+          "controllerPredicate": {
+            "type": "ControlledByYou"
+          }
+        }
+      },
+      "traversed": true,
+      "creation": "UNKNOWN",
+      "bodyFacts": 0,
+      "bodyUnresolved": 1,
+      "unresolved": [
+        "Exact group membership needs an ordinary direct resolution checkpoint"
+      ],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              }
+            ],
+            "statePredicates": [
+              {
+                "type": "IsAttacking"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "UNKNOWN"
+      }
+    },
+    {
+      "card": "Firja's Retribution",
+      "face": "front",
+      "path": "script.sagaChapters[1].effect",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": {
+        "baseFilter": {
+          "cardPredicates": [
+            {
+              "type": "IsPermanent"
+            },
+            {
+              "type": "HasSubtype",
+              "subtype": "Angel"
+            }
+          ],
+          "controllerPredicate": {
+            "type": "ControlledByYou"
+          }
+        }
+      },
+      "traversed": true,
+      "creation": "UNKNOWN",
+      "bodyFacts": 2,
+      "bodyUnresolved": 0,
+      "unresolved": [
+        "Exact group membership needs an ordinary direct resolution checkpoint"
+      ],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsPermanent"
+              },
+              {
+                "type": "HasSubtype",
+                "subtype": "Angel"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "UNKNOWN"
+      }
+    },
+    {
+      "card": "Gruesome Slaughter",
+      "face": "front",
+      "path": "script.spellEffect",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": {
+        "baseFilter": {
+          "cardPredicates": [
+            {
+              "type": "IsCreature"
+            },
+            {
+              "type": "IsColorless"
+            }
+          ],
+          "controllerPredicate": {
+            "type": "ControlledByYou"
+          }
+        }
+      },
+      "traversed": true,
+      "creation": "MATCH",
+      "bodyFacts": 1,
+      "bodyUnresolved": 0,
+      "unresolved": [],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              },
+              {
+                "type": "IsColorless"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "MATCH"
+      }
+    },
+    {
+      "card": "Lorehold Apprentice",
+      "face": "front",
+      "path": "script.triggeredAbilities[0].effect",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": {
+        "baseFilter": {
+          "cardPredicates": [
+            {
+              "type": "IsCreature"
+            },
+            {
+              "type": "HasSubtype",
+              "subtype": "Spirit"
+            }
+          ],
+          "controllerPredicate": {
+            "type": "ControlledByYou"
+          }
+        }
+      },
+      "traversed": true,
+      "creation": "MATCH",
+      "bodyFacts": 1,
+      "bodyUnresolved": 0,
+      "unresolved": [],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              },
+              {
+                "type": "HasSubtype",
+                "subtype": "Spirit"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "MATCH"
+      }
+    },
+    {
+      "card": "Psychic Trance",
+      "face": "front",
+      "path": "script.spellEffect",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": {
+        "baseFilter": {
+          "cardPredicates": [
+            {
+              "type": "IsCreature"
+            },
+            {
+              "type": "HasSubtype",
+              "subtype": "Wizard"
+            }
+          ],
+          "controllerPredicate": {
+            "type": "ControlledByYou"
+          }
+        }
+      },
+      "traversed": true,
+      "creation": "MATCH",
+      "bodyFacts": 0,
+      "bodyUnresolved": 1,
+      "unresolved": [],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              },
+              {
+                "type": "HasSubtype",
+                "subtype": "Wizard"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "MATCH"
+      }
+    },
+    {
+      "card": "Shade's Breath",
+      "face": "front",
+      "path": "script.spellEffect.effects[2]",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": null,
+      "traversed": true,
+      "creation": "UNKNOWN",
+      "bodyFacts": 0,
+      "bodyUnresolved": 1,
+      "unresolved": [
+        "Exact group membership needs an ordinary direct resolution checkpoint"
+      ],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "UNKNOWN"
+      }
+    },
+    {
+      "card": "Song of Freyalise",
+      "face": "front",
+      "path": "script.sagaChapters[0].effect",
+      "duration": {
+        "type": "UntilYourNextTurn"
+      },
+      "recipient": null,
+      "traversed": true,
+      "creation": "UNKNOWN",
+      "bodyFacts": 1,
+      "bodyUnresolved": 0,
+      "unresolved": [
+        "Exact group membership needs an ordinary direct resolution checkpoint",
+        "Native duration is outside end-of-turn cleanup"
+      ],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "UNKNOWN"
+      }
+    },
+    {
+      "card": "Song of Freyalise",
+      "face": "front",
+      "path": "script.sagaChapters[1].effect",
+      "duration": {
+        "type": "UntilYourNextTurn"
+      },
+      "recipient": null,
+      "traversed": true,
+      "creation": "UNKNOWN",
+      "bodyFacts": 1,
+      "bodyUnresolved": 0,
+      "unresolved": [
+        "Exact group membership needs an ordinary direct resolution checkpoint",
+        "Native duration is outside end-of-turn cleanup"
+      ],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "UNKNOWN"
+      }
+    },
+    {
+      "card": "Sorin, Vampire Lord",
+      "face": "front",
+      "path": "script.activatedAbilities[2].effect",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": {
+        "baseFilter": {
+          "cardPredicates": [
+            {
+              "type": "IsCreature"
+            },
+            {
+              "type": "HasSubtype",
+              "subtype": "Vampire"
+            }
+          ],
+          "controllerPredicate": {
+            "type": "ControlledByYou"
+          }
+        }
+      },
+      "traversed": true,
+      "creation": "MATCH",
+      "bodyFacts": 0,
+      "bodyUnresolved": 1,
+      "unresolved": [],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              },
+              {
+                "type": "HasSubtype",
+                "subtype": "Vampire"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "MATCH"
+      }
+    },
+    {
+      "card": "Vorinclex",
+      "face": "front.backFace",
+      "path": "script.sagaChapters[2].effect.effects[0]",
+      "duration": {
+        "type": "EndOfTurn"
+      },
+      "recipient": null,
+      "traversed": true,
+      "creation": "UNKNOWN",
+      "bodyFacts": 0,
+      "bodyUnresolved": 1,
+      "unresolved": [
+        "Exact group membership needs an ordinary direct resolution checkpoint"
+      ],
+      "groupRecipient": {
+        "filter": {
+          "baseFilter": {
+            "cardPredicates": [
+              {
+                "type": "IsCreature"
+              }
+            ],
+            "controllerPredicate": {
+              "type": "ControlledByYou"
+            }
+          }
+        },
+        "filterSupport": "MATCH",
+        "checkpointSupport": "UNKNOWN"
+      }
+    }
+  ],
+  "previousSingleRecipientInventoriesEqual": true
+}
