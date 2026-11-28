@@ -612,30 +612,41 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     }
 
     private fun recordTemporaryGrant(effect: Effect, path: String, frame: Frame) {
-        if (grantedSource || (effect !is GrantActivatedAbilityEffect && effect !is GrantTriggeredAbilityEffect)) return
+        if (grantedSource || (effect !is GrantActivatedAbilityEffect && effect !is GrantTriggeredAbilityEffect &&
+                effect !is GrantActivatedAbilityToGroupEffect)) return
         val index = actions.indexOfLast { it.id == actionId }
         if (index == -1) return
         val parent = actions[index]
+        val group = effect as? GrantActivatedAbilityToGroupEffect
         val target = when (effect) {
             is GrantActivatedAbilityEffect -> effect.target
             is GrantTriggeredAbilityEffect -> effect.target
+            is GrantActivatedAbilityToGroupEffect -> EffectTarget.GroupRef(effect.filter)
             else -> return
         }
         val requirement = targetRequirement(target,frame) as? TargetObject
         val route = temporaryRoute(parent.path,path).takeUnless { frame.delayed || frame.iteration != null }
         val self = target == EffectTarget.Self && frame.selfZone == Zone.BATTLEFIELD
-        val recipientKnown = self || temporaryTargetSlot(target,frame.targets) != null
+        val recipientKnown = if (group != null) boundedBattlefieldGrant(group.filter, temporary = true)
+            else self || temporaryTargetSlot(target,frame.targets) != null
+        val groupCheckpoint = group != null && face == "front" && route != null &&
+            route.mode == null && route.orderedIndices.isEmpty() && frame.targets.isEmpty()
         val duration = when (effect) {
             is GrantActivatedAbilityEffect -> effect.duration
             is GrantTriggeredAbilityEffect -> effect.duration
+            is GrantActivatedAbilityToGroupEffect -> effect.duration
             else -> return
         }
         val problems = listOfNotNull(
-            if (route == null) "Creation path is outside a root action, ordered effect or root mode" else null,
-            if (!recipientKnown) "Recipient lacks a bounded single battlefield target or source binding" else null,
+            if (group != null && !groupCheckpoint) "Exact group membership needs an ordinary direct resolution checkpoint"
+            else if (route == null) "Creation path is outside a root action, ordered effect or root mode" else null,
+            if (!recipientKnown) {
+                if (group != null) "Unsupported native group filter" else "Recipient lacks a bounded single battlefield target or source binding"
+            } else null,
             if (duration != Duration.EndOfTurn) "Native duration is outside end-of-turn cleanup" else null,
             if (effect is GrantActivatedAbilityEffect && effect.ability.activateFromZone != Zone.BATTLEFIELD ||
-                effect is GrantTriggeredAbilityEffect && effect.ability.activeZones != setOf(Zone.BATTLEFIELD))
+                effect is GrantTriggeredAbilityEffect && effect.ability.activeZones != setOf(Zone.BATTLEFIELD) ||
+                group != null && group.ability.activateFromZone != Zone.BATTLEFIELD)
                 "Granted ability has a nonbattlefield availability zone" else null
         )
         val receiving = targetScope(target,frame,selfCreature).let { scope ->
@@ -647,13 +658,18 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val (body, outcomes) = when (effect) {
             is GrantActivatedAbilityEffect -> walker.grantedBody(card,face,"$path.ability",GrantActivatedAbility(effect.ability,
                 GroupFilter.source()),parent.id,temporaryReceiver=receiving) to emptyList()
+            is GrantActivatedAbilityToGroupEffect -> walker.grantedBody(card,face,"$path.ability",
+                GrantActivatedAbility(effect.ability,effect.filter),parent.id,temporaryReceiver=receiving) to emptyList()
             is GrantTriggeredAbilityEffect -> walker.grantedTriggerBody(card,face,"$path.ability",GrantTriggeredAbility(effect.ability,
                 GroupFilter.source()),parent.id,null,recipientKnown,temporaryReceiver=receiving)
             else -> return
         }
         val grant = TemporaryGrant("${parent.id}|$path|TEMPORARY_GRANT",parent.id,card.name,face,parent.path,path,
             effect,target,requirement,duration,route?.mode,if (problems.isEmpty()) Verdict.MATCH else Verdict.UNKNOWN,
-            frame.assumptions,problems,body,outcomes)
+            frame.assumptions,problems,body,outcomes, groupRecipient = group?.let {
+                TemporaryGroupRecipient(it.filter,if (recipientKnown) Verdict.MATCH else Verdict.UNKNOWN,
+                    if (groupCheckpoint) Verdict.MATCH else Verdict.UNKNOWN)
+            })
         actions[index] = parent.copy(temporaryGrants=parent.temporaryGrants+grant)
     }
 

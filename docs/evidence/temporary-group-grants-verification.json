@@ -1,0 +1,315 @@
+{
+  "mergedBaseline": "3423d900102a94c1df30cc18d4f98403ae90a110",
+  "equivalentBaselineTree": "419bfbdf9e3d542ded1d9d3780de1740e11d0ade",
+  "testedApplication": "306d6228a2bbad8bc4fdc093496579d8b0b94fbb",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "jdk": "Temurin 25.0.4.1",
+  "fullKotlin": {
+    "tests": 928,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 130
+  },
+  "cases": {
+    "TemporaryGroupGrantScenarioTest": [
+      "Gruesome Slaughter snapshots a mixed group, activates each recipient and expires at cleanup",
+      "a completed direct grant has an observable empty recipient set",
+      "the group remains bound after a color and control change, and renewal preserves only the stack obligation",
+      "magecraft resolves on its current Spirit group and equal later entries leave supplier attribution unknown",
+      "Sorin's actual loyalty grant expires independently of the control it enabled",
+      "Shade's Breath executes earlier changes while exact intermediate membership remains unknown",
+      "Firja's native chapter II adds Angel entries while exact chapter attribution stays unknown"
+    ],
+    "TemporaryGroupGrantTest": [
+      "frozen group sources retain exact instruction paths and receiver-relative bodies",
+      "group predicates, expiry support and old individual evidence are separate"
+    ]
+  },
+  "assertions": {
+    "attributedGroupResolutions": 6,
+    "observedEmptyGroups": 1,
+    "attributedRecipientAdditions": 9,
+    "attributedActivations": 5,
+    "additionalAmbiguousNativeActivations": 1,
+    "attributedRecipientCleanupExpiries": 3,
+    "stackPersistenceAfterRecipientRenewal": 1,
+    "additionalNativeResolutionsWithUnknownExactMembership": 2
+  },
+  "bootstrapGuards": 17,
+  "oracleSnapshotGuards": 3,
+  "catalog": {
+    "mode": "current",
+    "passed": true,
+    "currentChecksPassed": true,
+    "historicalFingerprintsMatch": false,
+    "actualEngineCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+    "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+    "checks": {
+      "judith-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "identicalDiffEmpty": true
+    }
+  },
+  "historicalReport": {
+    "path": "Distinct PR #71 and group-grant full Judith token reports",
+    "changes": 0
+  },
+  "discoverPairs": 18,
+  "interfaceBrowserChecks": 8,
+  "liveBrowserChecks": 18,
+  "normalExplorerMaxHeapBytes": 1073741824,
+  "explorer": {
+    "health": {
+      "status": "ready",
+      "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "engineMode": "app-stable",
+      "applicationRevision": "306d6228a2bbad8bc4fdc093496579d8b0b94fbb"
+    },
+    "commander": "Kenrith, the Returned King",
+    "objective": "create-creature-tokens",
+    "cards": [
+      {
+        "card": "Gruesome Slaughter",
+        "effectiveFormatEligibility": "MATCH",
+        "effectiveDeckEligibility": "UNKNOWN",
+        "included": false
+      },
+      {
+        "card": "Lorehold Apprentice",
+        "included": true,
+        "route": "card",
+        "grants": [
+          {
+            "path": "script.triggeredAbilities[0].effect",
+            "support": "MATCH",
+            "group": {
+              "filter": {
+                "baseFilter": {
+                  "cardPredicates": [
+                    {
+                      "type": "IsCreature"
+                    },
+                    {
+                      "type": "HasSubtype",
+                      "subtype": "Spirit",
+                      "description": "Spirit"
+                    }
+                  ],
+                  "statePredicates": [],
+                  "controllerPredicate": {
+                    "type": "ControlledByYou"
+                  },
+                  "anyOf": []
+                },
+                "excludeSelf": false,
+                "chosenSubtypeKey": null,
+                "excludeTarget": false,
+                "excludeTriggeringEntity": false,
+                "scope": {
+                  "type": "Battlefield"
+                }
+              },
+              "filterSupport": "MATCH",
+              "checkpointSupport": "MATCH"
+            },
+            "duration": {
+              "type": "EndOfTurn"
+            },
+            "checkpoint": "NATIVE_TURN_CLEANUP"
+          }
+        ]
+      },
+      {
+        "card": "Firja's Retribution",
+        "included": true,
+        "route": "card",
+        "grants": [
+          {
+            "path": "script.sagaChapters[1].effect",
+            "support": "UNKNOWN",
+            "group": {
+              "filter": {
+                "baseFilter": {
+                  "cardPredicates": [
+                    {
+                      "type": "IsPermanent"
+                    },
+                    {
+                      "type": "HasSubtype",
+                      "subtype": "Angel",
+                      "description": "Angel"
+                    }
+                  ],
+                  "statePredicates": [],
+                  "controllerPredicate": {
+                    "type": "ControlledByYou"
+                  },
+                  "anyOf": []
+                },
+                "excludeSelf": false,
+                "chosenSubtypeKey": null,
+                "excludeTarget": false,
+                "excludeTriggeringEntity": false,
+                "scope": {
+                  "type": "Battlefield"
+                }
+              },
+              "filterSupport": "MATCH",
+              "checkpointSupport": "UNKNOWN"
+            },
+            "duration": {
+              "type": "EndOfTurn"
+            },
+            "checkpoint": "NATIVE_TURN_CLEANUP"
+          }
+        ]
+      },
+      {
+        "card": "Sorin, Vampire Lord",
+        "included": true,
+        "route": "card",
+        "grants": [
+          {
+            "path": "script.activatedAbilities[2].effect",
+            "support": "MATCH",
+            "group": {
+              "filter": {
+                "baseFilter": {
+                  "cardPredicates": [
+                    {
+                      "type": "IsCreature"
+                    },
+                    {
+                      "type": "HasSubtype",
+                      "subtype": "Vampire",
+                      "description": "Vampire"
+                    }
+                  ],
+                  "statePredicates": [],
+                  "controllerPredicate": {
+                    "type": "ControlledByYou"
+                  },
+                  "anyOf": []
+                },
+                "excludeSelf": false,
+                "chosenSubtypeKey": null,
+                "excludeTarget": false,
+                "excludeTriggeringEntity": false,
+                "scope": {
+                  "type": "Battlefield"
+                }
+              },
+              "filterSupport": "MATCH",
+              "checkpointSupport": "MATCH"
+            },
+            "duration": {
+              "type": "EndOfTurn"
+            },
+            "checkpoint": "NATIVE_TURN_CLEANUP"
+          }
+        ]
+      },
+      {
+        "card": "Shade's Breath",
+        "included": true,
+        "route": "card",
+        "grants": [
+          {
+            "path": "script.spellEffect.effects[2]",
+            "support": "UNKNOWN",
+            "group": {
+              "filter": {
+                "baseFilter": {
+                  "cardPredicates": [
+                    {
+                      "type": "IsCreature"
+                    }
+                  ],
+                  "statePredicates": [],
+                  "controllerPredicate": {
+                    "type": "ControlledByYou"
+                  },
+                  "anyOf": []
+                },
+                "excludeSelf": false,
+                "chosenSubtypeKey": null,
+                "excludeTarget": false,
+                "excludeTriggeringEntity": false,
+                "scope": {
+                  "type": "Battlefield"
+                }
+              },
+              "filterSupport": "MATCH",
+              "checkpointSupport": "UNKNOWN"
+            },
+            "duration": {
+              "type": "EndOfTurn"
+            },
+            "checkpoint": "NATIVE_TURN_CLEANUP"
+          }
+        ]
+      }
+    ]
+  },
+  "lfSha256": {
+    "scripts/compare-temporary-grants.py": "2b255a027235c0db4ce8afa59e674a3667d7d7e8c598bdc0bf7d6e8a44d7f143",
+    "scripts/inventory-temporary-grants.py": "e82011f45f496d0763a25258ee906e25cd6adaa20c27a4f10490b94de0576c89",
+    "src/main/kotlin/discovery/GrantRecipients.kt": "11075b7ffc057e62c5bc790d26befd837d0fa5bb79badcc8e3d43dae516e81a9",
+    "src/main/kotlin/discovery/PathwayExtractor.kt": "f0cebc7827e17ed8eb815abfe1adb07f3de93d6a59e1a2a50dfe3604faca8666",
+    "src/main/kotlin/discovery/TemporaryGrants.kt": "77d7e9c23660f7fc9196037ef086f837bde11a7d3033ce5cc2ba5ac0d2c32449",
+    "src/test/kotlin/discovery/TemporaryGroupGrantTest.kt": "866e80fd46c6d4831b319c52e2fbda745063f26a3459ad0ea37186cb8c9e8b9f",
+    "src/test/kotlin/scenarios/TemporaryGroupGrantScenarioTest.kt": "4af1ffeefded3b85b2511b58aae38d70a3ad5844efa357c90ab5bad140944d53",
+    "src/test/resources/regression/temporary-group-grant-sources.json": "21c00a7e2f88e09f80732bd1b6d7cef622b7c386245ac5b5938e0da5bd0b8acd"
+  },
+  "logSha256": {
+    "bootstrap.log": "2ec1fb51198fdd3bbfe0f3673f371ed9dae397727b68142a816b2957e266e72b",
+    "full.log": "de60257523aa8536a89faa42a3420dabccd1acd2ada681fc9597efcf9b47a092",
+    "focused.log": "a2ba1d6b1f3569e82a940fddf6df294646fa2734e8651f765144dc71dec0880e",
+    "focused-retry.log": "b4e2fd5dfc633ead26e568458178a77af2669422d759e3f726740f17f39f27a6",
+    "baseline-fresh.log": "8a6a8a3730ba04c578d0894a8c5298753e730b4384ec939ccf8d231756c41642",
+    "inventory.log": "df84a21db9ca98594c1d5787b9110f21655dc5baffa3ff469d2ed7e1ecc2c25a",
+    "catalog-gate.log": "96e4af1510e5af1fa53aad5a8d777373d272af5646db30b4d90cc9c0607fb206",
+    "comparison.log": "d099a5f5826f17508ae7df1936ab7c58b9fb99d6d5a5ed1dc0595c3db062e1e0",
+    "frontend.log": "7d50a3ad1c0379f00f66378f3c1e05fdf548e3ae318b425ece2ecb5d7d311e44",
+    "browser-ui.log": "973398fe4026894acbcc874625784c22d119a5766f488db8f067d390784cddd2",
+    "browser-live.log": "f7b42782457bea94d712b0f0fe09cdcc25ab46ba72922c2ae54b3ff85d9e9838",
+    "api.log": "f9aa79add325e94e0f4ad93dbae5785991ff9b5e3a71d94916621fdb9c9d2fd8",
+    "heap.log": "96ef48536004ef138dfd161a35d3b804cf6410e9d4940aacfa8a79ffd5079d25",
+    "historical-diff.json": "a0f32f68e1b653a809c53eafff74c4a3c48ef8ca2a48ddd766f3603647fafe45"
+  },
+  "retries": [
+    "The first control-change fixture named a card absent from the integrated catalog. The rerun uses the native Flash Conscription.",
+    "The first Sorin assertion read the raw controller component. The rerun reads Argentum’s projected controller before resolution, after resolution and after cleanup."
+  ],
+  "boundary": "Engine source unchanged. Real native actions were verified through the application. Historical source fidelity and assurance retain their original scope."
+}

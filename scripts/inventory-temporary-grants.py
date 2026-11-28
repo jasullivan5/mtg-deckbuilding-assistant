@@ -45,6 +45,8 @@ def measure(stream):
                 bodyFacts=len(grant["body"]["facts"]) if grant else 0,
                 bodyUnresolved=len(grant["body"]["unsupported"]) if grant else None,
                 unresolved=grant["unresolved"] if grant else ["Native instruction outside the existing effect walk"]))
+            if kind == "groupActivated" and grant:
+                rows[kind][-1]["groupRecipient"] = grant["groupRecipient"]
     assert not extracted, list(extracted)
 
     def summary(records):

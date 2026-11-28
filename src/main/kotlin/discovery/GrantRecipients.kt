@@ -45,14 +45,17 @@ internal fun sharedGrantRecipientProblems(card: CardDefinition, filter: GroupFil
     return listOfNotNull(problem)
 }
 
-private fun boundedBattlefieldGrant(group: GroupFilter): Boolean {
+internal fun boundedBattlefieldGrant(group: GroupFilter, temporary: Boolean = false): Boolean {
     val filter = group.baseFilter
-    return group.chosenSubtypeKey == null && !group.excludeTarget && !group.excludeTriggeringEntity &&
-        filter.anyOf.isEmpty() && filter.statePredicates.isEmpty() &&
+    val types = setOf(CardPredicate.IsCreature, CardPredicate.IsPermanent, CardPredicate.IsArtifact) +
+        if (temporary) setOf(CardPredicate.IsLand) else emptySet()
+    return group.scope == Scope.Battlefield && group.chosenSubtypeKey == null && !group.excludeTarget && !group.excludeTriggeringEntity &&
+        filter.anyOf.isEmpty() && (filter.statePredicates.isEmpty() ||
+            temporary && filter.statePredicates == listOf(com.wingedsheep.sdk.scripting.predicates.StatePredicate.IsAttacking)) &&
         filter.controllerPredicate in listOf(null, ControllerPredicate.ControlledByYou, ControllerPredicate.ControlledByOpponent) &&
-        filter.cardPredicates.any { it == CardPredicate.IsCreature || it == CardPredicate.IsPermanent || it == CardPredicate.IsArtifact } &&
+        filter.cardPredicates.any { it in types } &&
         filter.cardPredicates.all {
-            it == CardPredicate.IsCreature || it == CardPredicate.IsPermanent || it == CardPredicate.IsArtifact ||
+            it in types || temporary && it == CardPredicate.IsColorless ||
                 it is CardPredicate.HasSubtype || it is CardPredicate.HasColor
         }
 }
