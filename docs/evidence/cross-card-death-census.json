@@ -1,0 +1,89 @@
+{
+  "application": "cd4646f606501b820836735512a57b945ef46dbc",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "physicalCards": 21699,
+  "producers": {
+    "cards": 1995,
+    "actions": 2088,
+    "declarations": 2162,
+    "verdicts": {
+      "MATCH": 129,
+      "UNKNOWN": 2033
+    },
+    "supportedShapes": {
+      "MATCH:CHOSEN_CONTROLLED_PERMANENT": 62,
+      "MATCH:SELF": 67,
+      "UNKNOWN:ACTIVATION_COST:atom": 453,
+      "UNKNOWN:ACTIVATION_COST:cost": 42,
+      "UNKNOWN:ACTIVATION_COST:costs[0]": 2,
+      "UNKNOWN:ACTIVATION_COST:costs[1]": 350,
+      "UNKNOWN:ACTIVATION_COST:costs[2]": 310,
+      "UNKNOWN:ACTIVATION_COST:costs[3]": 1,
+      "UNKNOWN:ACTIVATION_COST:costs[4]": 1,
+      "UNKNOWN:ALTERNATIVE_CASTING_COST:atom": 8,
+      "UNKNOWN:CASTING_COST:additionalCosts[0]": 3,
+      "UNKNOWN:CASTING_COST:atom": 101,
+      "UNKNOWN:EFFECT:action": 55,
+      "UNKNOWN:EFFECT:body": 3,
+      "UNKNOWN:EFFECT:effect": 220,
+      "UNKNOWN:EFFECT:effects[0]": 139,
+      "UNKNOWN:EFFECT:effects[1]": 43,
+      "UNKNOWN:EFFECT:effects[2]": 41,
+      "UNKNOWN:EFFECT:effects[3]": 19,
+      "UNKNOWN:EFFECT:effects[4]": 3,
+      "UNKNOWN:EFFECT:effects[5]": 4,
+      "UNKNOWN:EFFECT:effects[7]": 1,
+      "UNKNOWN:EFFECT:ifEmpty": 1,
+      "UNKNOWN:EFFECT:otherwise": 19,
+      "UNKNOWN:EFFECT:reflexiveEffect": 2,
+      "UNKNOWN:EFFECT:spellEffect": 14,
+      "UNKNOWN:EFFECT:suffer": 61,
+      "UNKNOWN:EFFECT:then": 29,
+      "UNKNOWN:OPTIONAL_CASTING_COST:atom": 29,
+      "UNKNOWN:RESOLUTION_COST:atom": 28,
+      "UNKNOWN:RESOLUTION_COST:cost": 49,
+      "UNKNOWN:RESOLUTION_COST:effects[1]": 2
+    }
+  },
+  "responders": {
+    "cards": 1149,
+    "actions": 1184,
+    "declarations": 1184,
+    "verdicts": {
+      "MATCH": 311,
+      "NO_MATCH": 3,
+      "UNKNOWN": 870
+    },
+    "supportedShapes": {
+      "MATCH:ANY:ZoneChangeEvent": 51,
+      "MATCH:OTHER:ZoneChangeEvent": 30,
+      "MATCH:SELF:ZoneChangeEvent": 230,
+      "NO_MATCH:ZoneChangeEvent": 3,
+      "UNKNOWN:AnyOf": 4,
+      "UNKNOWN:CardsPutIntoGraveyardEvent": 7,
+      "UNKNOWN:CreatureDealtDamageBySourceDiesEvent": 13,
+      "UNKNOWN:CreaturesYouControlDiedEvent": 15,
+      "UNKNOWN:ExploitedEvent": 2,
+      "UNKNOWN:PermanentsSacrificedEvent": 77,
+      "UNKNOWN:ZoneChangeEvent": 752
+    }
+  },
+  "responderRestrictions": {
+    "OPPONENT:NONTOKEN:MATCH": 30,
+    "OPPONENT:NONTOKEN:NO_MATCH": 281,
+    "OPPONENT:TOKEN:MATCH": 24,
+    "OPPONENT:TOKEN:NO_MATCH": 287,
+    "YOU:NONTOKEN:MATCH": 302,
+    "YOU:NONTOKEN:NO_MATCH": 9,
+    "YOU:TOKEN:MATCH": 277,
+    "YOU:TOKEN:NO_MATCH": 34
+  },
+  "linkedOutcomeKinds": {
+    "CREATE_TOKEN": 150,
+    "DEAL_PLAYER_DAMAGE": 43,
+    "DRAW_CARDS": 55,
+    "FORCED_SACRIFICE": 6,
+    "GAIN_LIFE": 51,
+    "LOSE_LIFE": 42
+  }
+}
