@@ -1,0 +1,201 @@
+{
+  "applicationBaseline": "3423d900102a94c1df30cc18d4f98403ae90a110",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "retrievedAt": "2026-11-28T14:35:02.385234+00:00",
+  "rulesUri": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+  "ruleSections": [
+    "113.7a",
+    "400.7",
+    "514.2",
+    "608.2b",
+    "611.2a",
+    "611.2c",
+    "611.3a",
+    "714.2"
+  ],
+  "cases": [
+    {
+      "name": "Gruesome Slaughter",
+      "printingId": "3d3e464c-3032-4579-8840-4fe75474e3fb",
+      "oracleId": "5f6fbb1d-63c9-4913-8e99-9e8c3b4e8d8c",
+      "set": "bfz",
+      "collectorNumber": "9",
+      "oracleText": "Until end of turn, colorless creatures you control gain \"{T}: This creature deals damage equal to its power to target creature.\"",
+      "sourceUri": "https://scryfall.com/card/bfz/9/gruesome-slaughter?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/bfz/9",
+      "rulingsUri": "https://api.scryfall.com/cards/3d3e464c-3032-4579-8840-4fe75474e3fb/rulings",
+      "rulings": [],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bfz/cards/GruesomeSlaughter.kt",
+      "nativeSha256": "30c762afef64dbf82b4642051f790c308e60eaf7a191e3177ba6ddc208c13b98",
+      "nativeLfSha256": "94cdd47cbf6667c3b9641508874e0d185d81b7d850106ad1ed8cc147ccb51a76",
+      "declarationPath": "script.spellEffect",
+      "relationship": "SPELL",
+      "expected": "Resolve on the caster’s current colorless creatures. Each recipient taps and deals damage using its own power. The grant expires at cleanup.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Lorehold Apprentice",
+      "printingId": "048157c6-4626-4881-ba19-deddd13622dc",
+      "oracleId": "3858a2ff-cdc9-4e40-bc2c-42ed691aae08",
+      "set": "stx",
+      "collectorNumber": "198",
+      "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, until end of turn, Spirit creatures you control gain \"{T}: This creature deals 1 damage to each opponent.\"",
+      "sourceUri": "https://scryfall.com/card/stx/198/lorehold-apprentice?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/stx/198",
+      "rulingsUri": "https://api.scryfall.com/cards/048157c6-4626-4881-ba19-deddd13622dc/rulings",
+      "rulings": [
+        {
+          "publishedAt": "2021-04-16",
+          "source": "wotc",
+          "comment": "Lorehold Apprentice’s ability can give your Spirit creatures multiple instances of “{T}: This creature deals 1 damage to each opponent.” However, each Spirit can only activate one of these abilities at a time, and each ability will still only deal 1 damage."
+        },
+        {
+          "publishedAt": "2021-04-16",
+          "source": "wotc",
+          "comment": "Each magecraft ability has a different effect, although they all have the same trigger condition, whenever you cast or copy an instant or sorcery spell."
+        },
+        {
+          "publishedAt": "2021-04-16",
+          "source": "wotc",
+          "comment": "For example, if you control Archmage Emeritus and cast an instant or sorcery spell, Archmage Emeritus’s magecraft ability will trigger and you will draw a card."
+        },
+        {
+          "publishedAt": "2021-04-16",
+          "source": "wotc",
+          "comment": "If an effect creates a copy of an instant or sorcery spell, this will also cause the magecraft ability to trigger."
+        },
+        {
+          "publishedAt": "2021-04-16",
+          "source": "wotc",
+          "comment": "If an effect creates multiple copies of an instant or sorcery spell, magecraft abilities trigger once for each copy created by the effect."
+        },
+        {
+          "publishedAt": "2021-04-16",
+          "source": "wotc",
+          "comment": "Some effects instruct you to copy an instant or sorcery card in a zone other than the stack. These copies do not cause magecraft abilities to trigger. However, most effects that do this also allow you to cast the copy, and casting the copy will cause magecraft abilities to trigger."
+        }
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/stx/cards/LoreholdApprentice.kt",
+      "nativeSha256": "0f39989721d7ac95099c578ef0fb362b2657bd459f19190825293f4a617b2166",
+      "nativeLfSha256": "457308179ce0559487e7e9f9372f666f6e6583675c4bcb0239fbfde6ad2fe588",
+      "declarationPath": "script.triggeredAbilities[0].effect",
+      "relationship": "TRIGGER",
+      "expected": "Each real magecraft resolution grants current controlled Spirit creatures separate entries. Repeated resolutions can add equal entries. A later entrant is not retroactively included.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Firja's Retribution",
+      "printingId": "03dff23e-d7e3-4d75-a9dc-fdf4a42f31e0",
+      "oracleId": "fea32d4e-ceef-4954-a84d-e7e2509e4a13",
+      "set": "khm",
+      "collectorNumber": "210",
+      "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create a 4/4 white Angel Warrior creature token with flying and vigilance.\nII — Until end of turn, Angels you control gain \"{T}: Destroy target creature with power less than this creature's power.\"\nIII — Angels you control gain double strike until end of turn.",
+      "sourceUri": "https://scryfall.com/card/khm/210/firjas-retribution?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/khm/210",
+      "rulingsUri": "https://api.scryfall.com/cards/03dff23e-d7e3-4d75-a9dc-fdf4a42f31e0/rulings",
+      "rulings": [
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "Only Angels you control as the chapter II ability resolves will gain the activated ability. Similarly, only Angels you control as the chapter III ability resolves will gain double strike. In both cases, Angels that come under your control later in the turn won't gain the ability."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "The power of the target creature must be less than the power of the Angel as you activate the ability. As the ability tries to resolve, the powers are compared again. If the power of the target creature is no longer less than the power of the Angel, the ability won't resolve. If the Angel is no longer on the battlefield at that time, use its power as it last existed on the battlefield to determine if the ability resolves."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "As a Saga enters the battlefield, its controller puts a lore counter on it. As your precombat main phase begins (immediately after your draw step), you put another lore counter on each Saga you control. Putting a lore counter on a Saga in either of these ways doesn't use the stack."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "Each symbol on the left of a Saga's text box represents a chapter ability. A chapter ability is a triggered ability that triggers when a lore counter that is put on the Saga causes the number of lore counters on the Saga to become equal to or greater than the ability's chapter number. Chapter abilities are put onto the stack and may be responded to."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "A chapter ability doesn't trigger if a lore counter is put on a Saga that already had a number of lore counters greater than or equal to that chapter's number. For example, the third lore counter put on a Saga causes the chapter III ability to trigger, but chapters I and II won't trigger again."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "Once a chapter ability has triggered, the ability on the stack won't be affected if the Saga gains or loses counters, or if it leaves the battlefield."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "If multiple chapter abilities trigger at the same time, their controller puts them on the stack in any order. If any of them require targets, those targets are chosen as you put the abilities on the stack, before any of those abilities resolve."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "Removing lore counters won't cause a previous chapter ability to trigger. If lore counters are removed from a Saga, the appropriate chapter abilities will trigger again when the Saga receives more lore counters."
+        },
+        {
+          "publishedAt": "2021-02-05",
+          "source": "wotc",
+          "comment": "Once the number of lore counters on a Saga is greater than or equal to the greatest number among its chapter abilities, the Saga's controller sacrifices it as soon as its chapter ability has left the stack, most likely by resolving or being countered. This state-based action doesn't use the stack."
+        }
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/khm/cards/FirjasRetribution.kt",
+      "nativeSha256": "ecf4c98f4f60f648bdc6b2bb8a088cd3ce431cf72f21d9bb072e8673ed6affce",
+      "nativeLfSha256": "7fffcab3a9c3715c1622d3088b77948d2f80c61170edc64cf26488b7475e7b5b",
+      "declarationPath": "script.sagaChapters[1].effect",
+      "relationship": "SAGA",
+      "expected": "Chapter II snapshots current controlled Angel permanents. The target must have strictly less power than the activating Angel at both checkpoints.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Sorin, Vampire Lord",
+      "printingId": "bf20ea7b-e480-4b0e-b080-888f24d3c08d",
+      "oracleId": "753dcc18-3697-49c5-80c6-2d8dc8ee8c9a",
+      "set": "m20",
+      "collectorNumber": "290",
+      "oracleText": "+1: Up to one target creature gets +2/+0 until end of turn.\n−2: Sorin deals 4 damage to any target. You gain 4 life.\n−8: Until end of turn, each Vampire you control gains \"{T}: Gain control of target creature.\"",
+      "sourceUri": "https://scryfall.com/card/m20/290/sorin-vampire-lord?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/m20/290",
+      "rulingsUri": "https://api.scryfall.com/cards/bf20ea7b-e480-4b0e-b080-888f24d3c08d/rulings",
+      "rulings": [
+        {
+          "publishedAt": "2019-07-12",
+          "source": "wotc",
+          "comment": "If the chosen target is an illegal target by the time Sorin's second ability tries to resolve, the ability doesn't resolve. You won't gain 4 life."
+        },
+        {
+          "publishedAt": "2019-07-12",
+          "source": "wotc",
+          "comment": "The control-change effect from ability granted by Sorin's last ability lasts indefinitely. It doesn't wear off during the cleanup step, and it doesn't expire if Sorin or a Vampire whose ability was activated leaves the battlefield. In a multiplayer game, it does expire if you leave the game."
+        }
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m20/cards/SorinVampireLord.kt",
+      "nativeSha256": "db90b2d4a32ccad1844edfe6ecd5a92e75c03e1c0ccfbdaa4b5f9b4697276391",
+      "nativeLfSha256": "9e9288d3a4325b28364817adf3b9631335db42ff2d89976a41541cd579b2869e",
+      "declarationPath": "script.activatedAbilities[2].effect",
+      "relationship": "ACTIVATION",
+      "expected": "The -8 ability grants current controlled Vampire creatures a tap ability. Control gained by an individual activation has an independent duration.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Shade's Breath",
+      "printingId": "a37be9a8-ef69-4c62-8455-e129e62fe69a",
+      "oracleId": "6b4a4de7-ec26-45ab-a460-e6c005000bf0",
+      "set": "ons",
+      "collectorNumber": "167",
+      "oracleText": "Until end of turn, each creature you control becomes a black Shade and gains \"{B}: This creature gets +1/+1 until end of turn.\"",
+      "sourceUri": "https://scryfall.com/card/ons/167/shades-breath?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/ons/167",
+      "rulingsUri": "https://api.scryfall.com/cards/a37be9a8-ef69-4c62-8455-e129e62fe69a/rulings",
+      "rulings": [],
+      "nativePath": "mtg-sets/2000-2002/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ons/cards/ShadesBreath.kt",
+      "nativeSha256": "21ee85669dcc5c7b9d4bb7c42844abde45eb58208e1c21c6595784dcda504492",
+      "nativeLfSha256": "b677d8d387b39d70d6bd4c517b7076aeab03a52cffda00007e79114f659d1972",
+      "declarationPath": "script.spellEffect.effects[2]",
+      "relationship": "ORDERED",
+      "expected": "The group grant follows subtype and color changes. A resolution-start state is not a general substitute for an intermediate execution checkpoint.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    }
+  ]
+}

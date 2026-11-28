@@ -2,11 +2,15 @@ package dev.mtg.assistant.discovery
 
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.event.AbilityRegistry
+import com.wingedsheep.engine.event.GrantedActivatedAbility
 import com.wingedsheep.engine.event.TriggerAbilityResolver
+import com.wingedsheep.engine.handlers.EffectContext
+import com.wingedsheep.engine.handlers.effects.BattlefieldFilterUtils
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ObjectRef
 import com.wingedsheep.engine.state.components.battlefield.ClassLevelComponent
 import com.wingedsheep.engine.state.components.identity.CardComponent
+import com.wingedsheep.engine.state.components.identity.TextChanges
 import com.wingedsheep.engine.state.components.identity.ownActivatedAbilities
 import com.wingedsheep.engine.state.components.stack.*
 import com.wingedsheep.sdk.core.Step
@@ -16,10 +20,12 @@ import com.wingedsheep.sdk.scripting.*
 import com.wingedsheep.sdk.scripting.effects.*
 import com.wingedsheep.sdk.scripting.events.DamageType
 import com.wingedsheep.sdk.scripting.events.Recipient
+import com.wingedsheep.sdk.scripting.filters.unified.GroupFilter
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import com.wingedsheep.sdk.scripting.targets.TargetObject
 import com.wingedsheep.sdk.scripting.targets.TargetRequirement
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.json.*
 
 /** An authored effect. Only an observed resolution can bind this to a runtime grant store entry. */
@@ -30,7 +36,12 @@ import kotlinx.serialization.json.*
     val body: GrantedBody, val eventOutcomes: List<EventOutcome>,
     val creationCheckpoint: String = "NATIVE_RESOLUTION",
     val expiryCheckpoint: String? = if (duration == Duration.EndOfTurn) "NATIVE_TURN_CLEANUP" else null,
-    val sourceFidelity: Verdict = Verdict.UNKNOWN
+    val sourceFidelity: Verdict = Verdict.UNKNOWN,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val groupRecipient: TemporaryGroupRecipient? = null
+)
+
+@Serializable data class TemporaryGroupRecipient(
+    val filter: GroupFilter, val filterSupport: Verdict, val checkpointSupport: Verdict
 )
 
 internal data class TemporaryRoute(val mode: Int?, val orderedIndices: List<Int>)
@@ -74,21 +85,41 @@ internal fun temporaryTargetSlot(target: EffectTarget, requirements: List<Target
 @Serializable data class TemporaryGrantObservation(
     val verdict: Verdict, val reason: String, val instance: TemporaryGrantInstance? = null,
     val recipientController: EntityId? = null, val stackObject: ObjectRef? = null,
-    val nativeEvents: List<GameEvent> = emptyList(), val storeMultiplicity: List<Int> = emptyList()
+    val nativeEvents: List<GameEvent> = emptyList(), val storeMultiplicity: List<Int> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val groupCreation: TemporaryGroupCreation? = null
 )
 
-private val TemporaryGrant.abilityId: AbilityId? get() = when (val grant = effect) {
-    is GrantActivatedAbilityEffect -> grant.ability.id
-    is GrantTriggeredAbilityEffect -> grant.ability.id
+@Serializable data class TemporaryGroupCreation(
+    val declarationId: String, val resolvingObject: ObjectRef, val origin: ObjectRef, val originController: EntityId, val turn: Int,
+    val members: List<TemporaryGroupMember>
+)
+
+@Serializable data class TemporaryGroupMember(
+    val instance: TemporaryGrantInstance, val controllerAtResolution: EntityId, val entry: GrantedActivatedAbility,
+    val beforeCount: Int, val afterCount: Int
+)
+
+private val TemporaryGrant.activatedAbility: ActivatedAbility? get() = when (val grant = effect) {
+    is GrantActivatedAbilityEffect -> grant.ability
+    is GrantActivatedAbilityToGroupEffect -> grant.ability
     else -> null
 }
 
+private val TemporaryGrant.abilityId: AbilityId? get() = when (val grant = effect) {
+    is GrantTriggeredAbilityEffect -> grant.ability.id
+    else -> activatedAbility?.id
+}
+
+private fun TemporaryGrant.activatedEntries(state: GameState, origin: EntityId, controller: EntityId) =
+    state.grantedActivatedAbilities.asSequence().filter {
+        it.ability == activatedAbility && it.duration == duration &&
+            it.sourceId == origin && it.controllerId == controller && it.sourceObject == null
+    }
+
 private fun TemporaryGrant.storeCount(state: GameState, recipient: EntityId, origin: EntityId, controller: EntityId): Int =
     when (val grant = effect) {
-        is GrantActivatedAbilityEffect -> state.grantedActivatedAbilities.count {
-            it.entityId == recipient && it.ability == grant.ability && it.duration == duration &&
-                it.sourceId == origin && it.controllerId == controller && it.sourceObject == null
-        }
+        is GrantActivatedAbilityEffect, is GrantActivatedAbilityToGroupEffect ->
+            activatedEntries(state,origin,controller).count { it.entityId == recipient }
         is GrantTriggeredAbilityEffect -> state.grantedTriggeredAbilities.count {
             it.entityId == recipient && it.ability == grant.ability && it.duration == duration &&
                 it.sourceId == origin && it.timestamp == null
@@ -104,6 +135,10 @@ private fun TemporaryGrant.matchesEffect(): Boolean = when (val declaration = ef
         declaration.ability.activateFromZone == Zone.BATTLEFIELD
     is GrantTriggeredAbilityEffect -> target == declaration.target && duration == declaration.duration &&
         declaration.ability.activeZones == setOf(Zone.BATTLEFIELD)
+    is GrantActivatedAbilityToGroupEffect -> target == EffectTarget.GroupRef(declaration.filter) &&
+        duration == declaration.duration && declaration.ability.activateFromZone == Zone.BATTLEFIELD &&
+        groupRecipient == TemporaryGroupRecipient(declaration.filter,Verdict.MATCH,Verdict.MATCH) &&
+        boundedBattlefieldGrant(declaration.filter,temporary = true)
     else -> false
 }
 
@@ -185,6 +220,23 @@ fun TemporaryGrant.observeCreation(
         resolution.modes.indices.singleOrNull { resolution.modes[it] == requested }
             ?: return result(Verdict.UNKNOWN,"Mode choice is not uniquely captured")
     }
+    if (effect is GrantActivatedAbilityToGroupEffect) {
+        // No earlier native instruction may have changed the projected group. With a direct
+        // untargeted root, the paired resolution-start state is the executor's input checkpoint.
+        if (route.mode != null || route.orderedIndices.isNotEmpty() || resolution.targets.isNotEmpty())
+            return result(Verdict.UNKNOWN,"The exact group execution checkpoint is unavailable")
+        if (spell != null && (sourceCard.spellEffect != effect || spell.faceIndex != null || spell.castFused ||
+                spell.declaredCostSlot != null || TextChanges.forSpell(before,resolving.entityId) != null))
+            return result(Verdict.UNKNOWN,"The native spell could use different resolving text")
+        if (!resolution.finished || events.any {
+                it is SpellFizzledEvent && it.spellEntityId == resolving.entityId ||
+                    it is AbilityFizzledEvent && it.sourceId == source.entityId
+            })
+            return result(Verdict.UNKNOWN,"No completed native group resolution")
+        return observeGroupMembership(before,after,resolving,resolution,effect,
+            events.filter { it is ResolvedEvent && it.entityId == resolving.entityId ||
+                it is AbilityResolvedEvent && it.abilityEntityId == resolving.entityId },services)
+    }
     val requirements = selected?.targetRequirements ?: resolution.targets
     val chosen = if (modeIndex == null) stampedTargets?.targets else resolution.modeTargets.getOrNull(modeIndex)
     val recipient = if (target == EffectTarget.Self) resolution.source else {
@@ -216,6 +268,36 @@ fun TemporaryGrant.observeCreation(
             it is ResolvedEvent && it.entityId == resolving.entityId ||
                 it is AbilityResolvedEvent && it.abilityEntityId == resolving.entityId
         },storeMultiplicity=multiplicity)
+}
+
+private fun TemporaryGrant.observeGroupMembership(
+    before: GameState, after: GameState, resolving: ObjectRef, resolution: GrantResolution,
+    grant: GrantActivatedAbilityToGroupEffect, resolutionEvents: List<GameEvent>, services: EngineServices
+): TemporaryGrantObservation {
+    val source = resolution.source
+    val controller = resolution.controller
+    val context = EffectContext(sourceId=source.entityId,controllerId=controller)
+    val expected = BattlefieldFilterUtils.findMatchingOnBattlefield(before,grant.filter.baseFilter,context,
+        source.entityId.takeIf { grant.filter.excludeSelf },predicateEvaluator=services.predicateEvaluator)
+    val previous = activatedEntries(before,source.entityId,controller).groupingBy { it }.eachCount()
+    val current = activatedEntries(after,source.entityId,controller).groupingBy { it }.eachCount()
+    val expectedAfter = previous.toMutableMap()
+    val members = expected.map { entity ->
+        val recipient = before.objectRef(entity)
+        val recipientController = before.projectedState.getController(entity)
+        if (recipient == null || recipientController == null || !after.isCurrentObject(recipient) ||
+            after.logicalZone(entity)?.zoneType != Zone.BATTLEFIELD)
+            return TemporaryGrantObservation(Verdict.UNKNOWN,"Cannot witness the matched recipient at one generation")
+        val entry = GrantedActivatedAbility(entity,grant.ability,grant.duration,sourceId=source.entityId,controllerId=controller)
+        val oldCount = previous[entry] ?: 0
+        expectedAfter[entry] = oldCount + 1
+        val instance = TemporaryGrantInstance(id,resolving,source,controller,recipient,before.turnNumber)
+        TemporaryGroupMember(instance,recipientController,entry,oldCount,current[entry] ?: 0)
+    }
+    if (current != expectedAfter)
+        return TemporaryGrantObservation(Verdict.UNKNOWN,"Native grant-store changes do not match the resolution group")
+    return TemporaryGrantObservation(Verdict.MATCH,"Completed native resolution created one entry per matching object",
+        nativeEvents=resolutionEvents,groupCreation=TemporaryGroupCreation(id,resolving,source,controller,before.turnNumber,members))
 }
 
 private fun Effect.treeForTemporaryGrant() = nativeJson.encodeToJsonElement(Effect.serializer(),this)
@@ -260,7 +342,7 @@ fun TemporaryGrant.observeExpiry(before: GameState, after: GameState, events: Li
 fun TemporaryGrant.observeActivation(before: GameState, after: GameState, events: List<GameEvent>,
     instance: TemporaryGrantInstance, action: ActivateAbility, services: EngineServices): TemporaryGrantObservation {
     fun unknown(reason: String) = TemporaryGrantObservation(Verdict.UNKNOWN,reason)
-    val ability = (effect as? GrantActivatedAbilityEffect)?.ability ?: return unknown("Activated grant required")
+    val ability = activatedAbility ?: return unknown("Activated grant required")
     val current = observeAvailability(before,instance)
     val recipient = instance.recipient.entityId
     if (current.instance != instance || action.sourceId != recipient || action.abilityId != ability.id ||
@@ -340,8 +422,8 @@ fun TemporaryGrant.observePersistence(state: GameState, established: TemporaryGr
         return TemporaryGrantObservation(Verdict.NO_MATCH,"The established object has left the stack")
     val stack = state.getEntity(ref.entityId)
     val matches = when (val grant = effect) {
-        is GrantActivatedAbilityEffect -> stack?.get<ActivatedAbilityOnStackComponent>()?.let {
-            it.activatedAbility == grant.ability && it.objectReferences.origin == instance.recipient &&
+        is GrantActivatedAbilityEffect, is GrantActivatedAbilityToGroupEffect -> stack?.get<ActivatedAbilityOnStackComponent>()?.let {
+            it.activatedAbility == activatedAbility && it.objectReferences.origin == instance.recipient &&
                 it.controllerId == established.recipientController
         }
         is GrantTriggeredAbilityEffect -> stack?.get<TriggeredAbilityOnStackComponent>()?.let {

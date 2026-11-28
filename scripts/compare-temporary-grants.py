@@ -14,8 +14,15 @@ def compare(before, after, seen):
     assert all(before[field] == after[field] for field in before if field != "actions")
     totals = Counter()
     for old, new in zip(before["actions"], after["actions"], strict=True):
-        assert old == {key: value for key, value in new.items() if key != "temporaryGrants"}, new["id"]
-        for grant in new.get("temporaryGrants", []):
+        assert {key: value for key, value in old.items() if key != "temporaryGrants"} == {
+            key: value for key, value in new.items() if key != "temporaryGrants"
+        }, new["id"]
+        old_grants = old.get("temporaryGrants", [])
+        new_grants = new.get("temporaryGrants", [])
+        old_ids = {grant["id"] for grant in old_grants}
+        assert len({grant["id"] for grant in new_grants}) == len(new_grants), new["id"]
+        assert [grant for grant in new_grants if grant["id"] in old_ids] == old_grants, new["id"]
+        for grant in (grant for grant in new_grants if grant["id"] not in old_ids):
             assert seen.setdefault(grant["id"], grant) == grant, grant["id"]
             action = grant["body"]["action"]
             assert new["id"] == grant["actionId"] == action["associatedActionId"]
