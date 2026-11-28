@@ -26,6 +26,10 @@ fun describe(card: CardDefinition): String = buildString {
 
 private const val HELP = """MTG Deckbuilding Assistant
 Usage:
+  mtg-assistant research death-interaction --producer <card> --responder <card> [--controller SAME|OPPONENT]
+      [--subject ANY|PRODUCER|RESPONDER|OTHER] [--token ANY|TOKEN|NONTOKEN] [--owner ANY|PAYER|OPPONENT]
+      [--action <native action path>] [--observations <native receipt>] --output <new-report.json>
+  mtg-assistant research death-event-census --output <new-census.json>
   mtg-assistant research baseline --oracle-cards <snapshot> --output <new-baseline.json.gz>
   mtg-assistant research compare --before <baseline> --after <baseline> --output <new-comparison.json>
   mtg-assistant research fidelity-pilot --output <new-execution.json>
