@@ -4,6 +4,7 @@ import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.engine.support.GameTestDriver
+import com.wingedsheep.mtg.sets.tokens.PredefinedTokens
 import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
@@ -20,7 +21,9 @@ class DeathInteractionScenarioTest : FunSpec({
     val catalog by lazy { Catalog() }
     val traces = mutableListOf<NativeDeathTrace>()
     fun card(name: String) = checkNotNull(catalog.card(name)) { "Missing native scenario card: $name" }
-    fun game(vararg names: String) = scenarioDriver(*names.distinct().map(::card).toTypedArray())
+    fun game(vararg names: String) = scenarioDriver(*names.distinct().map(::card).toTypedArray()).also {
+        it.registerCards(PredefinedTokens.allTokens)
+    }
     fun pair(a: String,b: String, conditions: DeathPairConditions = DeathPairConditions()) =
         deathPairReport(catalog,"fixture",a,b,conditions).relationships.single()
     fun GameTestDriver.priority(player: EntityId) {
