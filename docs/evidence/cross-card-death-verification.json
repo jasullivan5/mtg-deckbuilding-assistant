@@ -1,0 +1,163 @@
+{
+  "mergedBaseline": "326e7af7f3f981cf78f32068c643521d9405b4f7",
+  "testedApplication": "cd4646f606501b820836735512a57b945ef46dbc",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "jdk": "Temurin 25.0.4.1",
+  "fullKotlin": {
+    "tests": 936,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 132,
+    "packagedRevision": "cd4646f606501b820836735512a57b945ef46dbc+dirty",
+    "workingTreeDiff": [
+      "docs/ARCHITECTURE.md",
+      "docs/CROSS_CARD_DEATH_EVENTS.md"
+    ]
+  },
+  "cases": {
+    "DeathInteractionScenarioTest": [
+      "a token and a nontoken independently place same-name, life, Treasure and draw responses",
+      "Mogg pays itself and Zulaport resolves before the independent damage ability",
+      "another excludes Haruspex itself while an independent self-only death ability responds",
+      "Blood Artist sees opposing death and the announced player can become illegal",
+      "borrowed creature dies under the payer's control and goes to its owner's graveyard",
+      "Rest in Peace preserves payment but removes the required native death"
+    ],
+    "DeathInteractionTest": [
+      "freeze exact printings and paths and keep the cost and responding action independent",
+      "the same event assignments enforce two controller contexts, ownership, tokens and object identities"
+    ]
+  },
+  "structuralCohort": {
+    "MATCH": 5,
+    "NO_MATCH": 5,
+    "UNKNOWN": 2
+  },
+  "nativeTraceRecords": 19,
+  "nativeTriggerPlacement": {
+    "MATCH": 14,
+    "NO_MATCH": 5
+  },
+  "nativeResolution": {
+    "MATCH": 13,
+    "NO_MATCH": 1
+  },
+  "observedTreasureArrivals": 2,
+  "installedPairChecks": {
+    "mogg-zulaport": {
+      "verdict": "MATCH",
+      "retainedObservations": 0
+    },
+    "seer-haruspex-token": {
+      "verdict": "NO_MATCH",
+      "retainedObservations": 0
+    },
+    "murder-blood-artist": {
+      "verdict": "UNKNOWN",
+      "retainedObservations": 0
+    },
+    "seer-pitiless-native": {
+      "verdict": "MATCH",
+      "retainedObservations": 3
+    },
+    "mogg-artist-native": {
+      "verdict": "MATCH",
+      "retainedObservations": 2
+    },
+    "seer-haruspex-native": {
+      "verdict": "NO_MATCH",
+      "retainedObservations": 1
+    }
+  },
+  "bootstrapGuards": 17,
+  "oracleSnapshotGuards": 3,
+  "catalog": {
+    "mode": "current",
+    "passed": true,
+    "currentChecksPassed": true,
+    "historicalFingerprintsMatch": false,
+    "actualEngineCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+    "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+    "checks": {
+      "judith-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "identicalDiffEmpty": true
+    }
+  },
+  "historicalReport": {
+    "comparablePool": true,
+    "recordedChanges": 0
+  },
+  "discoverPairs": 18,
+  "interfaceBrowserChecks": 8,
+  "liveBrowserChecks": 18,
+  "normalExplorerMaxHeapBytes": 1073741824,
+  "explorerHealth": {
+    "status": "ready",
+    "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "engineMode": "app-stable",
+    "applicationRevision": "cd4646f606501b820836735512a57b945ef46dbc"
+  },
+  "retries": [
+    "The first focused compilation needed an explicit null guard for the native payment event.",
+    "The token case required the native card owner field, followed by registering predefined Treasure in the scenario fixture.",
+    "The bootstrap guards initially resolved a restricted WSL Bash shim and passed under Git Bash.",
+    "Polling localhost timed out. Explicit loopback health and all live browser checks passed on retry.",
+    "Two Gradle test invocations overlapped and collided writing the same test-results binaries. The final complete run was isolated."
+  ],
+  "lfSha256": {
+    "src/main/kotlin/Main.kt": "f744058cf584433a0cd1adead840cb931058cfe6ff6c33d2a530d2881af966c3",
+    "src/main/kotlin/coverage/GlobalBaseline.kt": "7bfd7a2f32257d5961f8a5cd91a702835b4d6dc6f3acbbaf665068204aea9273",
+    "src/main/kotlin/discovery/DeathInteractionObservation.kt": "3b3a8e4be7b7f6caf482510819d2d0b1c2b498f2921863fa49921d31c1159113",
+    "src/main/kotlin/discovery/DeathInteractionResearch.kt": "5dda84f66c31a7d04e5d3672a2bf25234b807fff341c233105fb793f35e17893",
+    "src/main/kotlin/discovery/DeathInteractions.kt": "e609aca585cefc9add7af0f73769d9f6887ba0063afea0d4d78eac7b4bc0c480",
+    "src/test/kotlin/discovery/DeathInteractionTest.kt": "378fce7bf7c968ebc2e7206dc896ea12313224b30fb9a75e0999be82eb8423cb",
+    "src/test/kotlin/scenarios/DeathInteractionScenarioTest.kt": "c0ac9d76924b7163107dba4801ec670b577a25c6cca7b4f366a1e1c2dcc846d6",
+    "src/test/resources/regression/cross-card-death-sources.json": "5d493041e04aba649e0f634a8a0481e3f896631305ba27c18a29f4164c457927"
+  },
+  "logSha256": {
+    "bootstrap-final.log": "43f58457096dbc5c5a6c1fa63704450ab80f3057abeac8e277280e267fe1b451",
+    "full-isolated.log": "22a8ccd0daca63e7d5226bb3864a42ca772a10ee13bc9061b315869bbecfdf97",
+    "full-final.log": "1122fe62615054ab00ace3f590aa00a94de480e43b20371f2ecb6a191ba94b77",
+    "full.log": "d47972c38e7cee988a9be0dd100221b9c708bf92a32f4707f179c0423a382047",
+    "catalog.log": "58d45f995e69d3f89ea9395590112cf736758f93886541f50b80b4c106d1645f",
+    "comparison.json": "deab2b2130550c23c2cbe7ff3c585c0584adb1029d4cfcebbb6322d387ce8a74",
+    "frontend-build.log": "049f02c7bb759293007edff6c2723b44a264995ef83e0b9f231161fc56bd6509",
+    "frontend-ui.log": "f813d6fee9a3b0d44d0316de6fe330a8416d67151aea7ad519042643ea8c6adb",
+    "frontend-live.log": "6171e490291621348b72e324bb0e6079b1b570262303a697843437626a494528",
+    "bootstrap-guards.log": "9a364fac640d8d22ad5874be82feff7398d9f8795dd3800e6b41b7ed4b17b82b",
+    "oracle-guards.log": "6ad687102eac2f825add9ee20ce2a75f2bf47a934bb96e53d50c57dd396667e4",
+    "heap.log": "4dd83db1ec1e910f4f3b138dd8e27bd0086ee7028a5aa719e3c8230b90e5b964",
+    "historical-diff.json": "a0f32f68e1b653a809c53eafff74c4a3c48ef8ca2a48ddd766f3603647fafe45"
+  }
+}

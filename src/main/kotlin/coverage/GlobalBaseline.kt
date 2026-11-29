@@ -95,6 +95,13 @@ fun researchCommand(args: List<String>, catalog: () -> Catalog, out: (String)->U
     val output=Path.of(required("--output")); require(!Files.exists(output)) { "Research records are not silently replaced; choose a new output path" }
     val revision=Properties().run { GlobalBaseline::class.java.getResourceAsStream("/application-build.properties")!!.use(::load);getProperty("revision") }
     val text = when(command) {
+        "death-interaction" -> reportJson.encodeToString(dev.mtg.assistant.discovery.DeathPairReport.serializer(),
+            dev.mtg.assistant.discovery.deathPairCommand(options,catalog(),revision))
+        "death-event-census" -> {
+            require(options.keys == setOf("--output"))
+            reportJson.encodeToString(dev.mtg.assistant.discovery.DeathPopulationCensus.serializer(),
+                dev.mtg.assistant.discovery.deathPopulationCensus(catalog(),revision))
+        }
         "baseline" -> { require(options.keys == setOf("--oracle-cards","--output")); reportJson.encodeToString(GlobalBaseline.serializer(),globalBaseline(catalog(),loadOracleSnapshot(Path.of(required("--oracle-cards"))),revision)) }
         "compare" -> { require(options.keys == setOf("--before","--after","--output")); reportJson.encodeToString(GlobalCoverageChange.serializer(),compareGlobalBaselines(readGlobalBaseline(Path.of(required("--before"))),readGlobalBaseline(Path.of(required("--after"))))) }
         "fidelity-pilot" -> { require(options.keys == setOf("--output")); reportJson.encodeToString(dev.mtg.assistant.explorer.PilotReceipt.serializer(),SacrificePilot.execute(catalog(),revision)) }
