@@ -1,0 +1,22 @@
+{
+  "application": "2fc1dde9337b70c08b655a02f66be74624041ff7",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "physicalCards": 21699,
+  "producerCards": 237,
+  "producerActions": 245,
+  "productionOperations": 250,
+  "supportedProduction": 199,
+  "triggeredOutcomeLinks": 156,
+  "resourceManaAbilities": 1,
+  "paymentCards": 20723,
+  "spellCosts": {
+    "MATCH": 20000,
+    "NO_MATCH": 36,
+    "UNKNOWN": 650
+  },
+  "standaloneActivationCosts": {
+    "MATCH": 1904,
+    "NO_MATCH": 15,
+    "UNKNOWN": 93
+  }
+}

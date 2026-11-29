@@ -1,0 +1,122 @@
+{
+  "application": "2fc1dde9337b70c08b655a02f66be74624041ff7",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "baseline": "e8481c449d154de320544b31595eb1f234f5d631",
+  "baselineSourceTree": "9791f94dcda6ae85fbba3dafb5a560373014dbc9",
+  "comparisons": {
+    "judith": [
+      {
+        "objective": "create-creature-tokens",
+        "eligiblePhysicalCards": 7728,
+        "wholeReportEqual": true,
+        "reportSha256": "66473bca6701800598c2b511e25c1c206caa248370e41b5abccd2840160123cd"
+      },
+      {
+        "objective": "creature-died-this-turn",
+        "eligiblePhysicalCards": 7728,
+        "wholeReportEqual": true,
+        "reportSha256": "5e695adbb96d7524a70c51d5ef682f69ba00bc64757c316eeff3f20f7111a90a"
+      },
+      {
+        "objective": "own-nontoken-creature-deaths",
+        "eligiblePhysicalCards": 7728,
+        "wholeReportEqual": true,
+        "reportSha256": "6d901eb30eb1e9e5bfb612317dba5638a3b6b3b9480d23d7e4499b8c0db35fdf"
+      },
+      {
+        "objective": "place-plus-one-counters",
+        "eligiblePhysicalCards": 7728,
+        "wholeReportEqual": true,
+        "reportSha256": "ffd3bcd87c5a63f7ac5cb10ec1c674c47994b4d94f6b44e7a0eb2bdcec27934f"
+      },
+      {
+        "objective": "reanimate-own-creatures",
+        "eligiblePhysicalCards": 7728,
+        "wholeReportEqual": true,
+        "reportSha256": "95f3630468ab75e518521df0486385092c339f8730eb1267d2c0aa1940a0423d"
+      },
+      {
+        "objective": "stock-own-graveyard",
+        "eligiblePhysicalCards": 7728,
+        "wholeReportEqual": true,
+        "reportSha256": "15ed372479cd8caf691ae1ea369f5aa869b7142fb9310b3e830965f9b81a034c"
+      }
+    ],
+    "krenko": [
+      {
+        "objective": "create-creature-tokens",
+        "eligiblePhysicalCards": 4308,
+        "wholeReportEqual": true,
+        "reportSha256": "3f6d9478e1a8b66486f0458cdff959b542e75aadde12405e335a741cb404f80e"
+      },
+      {
+        "objective": "creature-died-this-turn",
+        "eligiblePhysicalCards": 4308,
+        "wholeReportEqual": true,
+        "reportSha256": "dfc9cb81f85e566efafecf67a78021b9e8a606af75704b5e036a9a36fd9a63ed"
+      },
+      {
+        "objective": "own-nontoken-creature-deaths",
+        "eligiblePhysicalCards": 4308,
+        "wholeReportEqual": true,
+        "reportSha256": "8d4bedcdad640eeca7d5dafdc1490bf12052c3dc4fb531963ef1def68c8725ab"
+      },
+      {
+        "objective": "place-plus-one-counters",
+        "eligiblePhysicalCards": 4308,
+        "wholeReportEqual": true,
+        "reportSha256": "3030ede2b9176e43d66bf38f3b18b032627e16117db40b6618926a057c46a5ea"
+      },
+      {
+        "objective": "reanimate-own-creatures",
+        "eligiblePhysicalCards": 4308,
+        "wholeReportEqual": true,
+        "reportSha256": "eb74fa68c0594287b4d4656c16d63391a2629cf66f46c8c1012168c9169d37f1"
+      },
+      {
+        "objective": "stock-own-graveyard",
+        "eligiblePhysicalCards": 4308,
+        "wholeReportEqual": true,
+        "reportSha256": "01d70e835abe6ae8af79e31d434b7231da24b13e32ce5a4cb71928db556b3723"
+      }
+    ],
+    "kenrith": [
+      {
+        "objective": "create-creature-tokens",
+        "eligiblePhysicalCards": 20143,
+        "wholeReportEqual": true,
+        "reportSha256": "046f2702198b73d85e82dc855e66db30d80c1ffcea994eec3cfb1e39c8a72f2f"
+      },
+      {
+        "objective": "creature-died-this-turn",
+        "eligiblePhysicalCards": 20143,
+        "wholeReportEqual": true,
+        "reportSha256": "289f70db2f8a20531ad3bc49aa2227b67cfa7af41942fa2c7bb401bdb35fd5d5"
+      },
+      {
+        "objective": "own-nontoken-creature-deaths",
+        "eligiblePhysicalCards": 20143,
+        "wholeReportEqual": true,
+        "reportSha256": "5885572e00db53f73e40ff83e6ec97b48ce1bc990777049f314e6dd925622c28"
+      },
+      {
+        "objective": "place-plus-one-counters",
+        "eligiblePhysicalCards": 20143,
+        "wholeReportEqual": true,
+        "reportSha256": "dcd6fc9717c602df1b356332dc3ffa5018c42a377c71ebf001f4f98cfee712ee"
+      },
+      {
+        "objective": "reanimate-own-creatures",
+        "eligiblePhysicalCards": 20143,
+        "wholeReportEqual": true,
+        "reportSha256": "0fa3453039bfa0ff3c4a35589c94104e20a86b2169f5caea916c7cbffc9d4f3d"
+      },
+      {
+        "objective": "stock-own-graveyard",
+        "eligiblePhysicalCards": 20143,
+        "wholeReportEqual": true,
+        "reportSha256": "2ac7d31c6ebfa58ab205932cda7f8e37b9abbd6c6703934092534c4e0d26e342"
+      }
+    ]
+  }
+}
