@@ -1,0 +1,141 @@
+{
+  "mergedBaseline": "e8481c449d154de320544b31595eb1f234f5d631",
+  "testedApplication": "2fc1dde9337b70c08b655a02f66be74624041ff7",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "jdk": "Temurin 25.0.4.1",
+  "fullKotlin": {
+    "tests": 943,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 134
+  },
+  "cases": {
+    "ResourceManaScenarioTest": [
+      "two separate Plunderer Treasures fund the two black pips after one or zero fails",
+      "one specifically observed black unit establishes Duress",
+      "red is not black and unspent colored mana expires while a new Treasure can remain",
+      "partial black payment with competing native sources leaves exact attribution unresolved",
+      "direct artifact sacrifice is independent of mana and the departed Treasure cannot activate"
+    ],
+    "ResourceManaTest": [
+      "source frozen printings, native hashes and the independently registered Treasure ability agree",
+      "structural contribution is per unit, keeps separate sacrifice, and round trips deterministically"
+    ]
+  },
+  "observedCreations": 7,
+  "observedManaActivations": 5,
+  "recordedPayments": {
+    "NO_MATCH": 4,
+    "MATCH": 4
+  },
+  "acceptedPaymentAttribution": {
+    "MATCH": 2,
+    "UNKNOWN": 1,
+    "NO_MATCH": 1
+  },
+  "establishedConsumerOutcomes": 1,
+  "observedEmptyings": 1,
+  "installedCliChecks": {
+    "wrong-color": {
+      "verdict": "NO_MATCH",
+      "retainedObservations": 0
+    },
+    "additional-cost": {
+      "verdict": "MATCH",
+      "retainedObservations": 0
+    },
+    "native-chain": {
+      "verdict": "MATCH",
+      "retainedObservations": 3
+    },
+    "native-duress": {
+      "verdict": "MATCH",
+      "retainedObservations": 4
+    }
+  },
+  "bootstrapGuards": 17,
+  "oracleSnapshotGuards": 3,
+  "catalog": {
+    "mode": "current",
+    "passed": true,
+    "currentChecksPassed": true,
+    "historicalFingerprintsMatch": false,
+    "actualEngineCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+    "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+    "checks": {
+      "judith-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "identicalDiffEmpty": true
+    }
+  },
+  "historicalReport": {
+    "comparablePool": true,
+    "recordedChanges": 0
+  },
+  "discoverPairs": 18,
+  "interfaceBrowserChecks": 8,
+  "liveBrowserChecks": 18,
+  "normalExplorerMaxHeapBytes": 1073741824,
+  "explorerHealth": {
+    "status": "ready",
+    "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "engineMode": "app-stable",
+    "applicationRevision": "2fc1dde9337b70c08b655a02f66be74624041ff7"
+  },
+  "retries": [
+    "The first focused test compilation omitted the player argument on the local native fixture lookup. Both focused suites passed after the fixture correction."
+  ],
+  "lfSha256": {
+    "src/main/kotlin/Main.kt": "86526b28e22e7a816897b43a4a23fd347e2109dccd340c6e744725da440fb2b8",
+    "src/main/kotlin/coverage/GlobalBaseline.kt": "7c96205e8ff0629e724f7325c5b7cb52a7ee3ff043cfc996c9e6d1291836a33d",
+    "src/main/kotlin/discovery/ResourceMana.kt": "a033449fbed2bf1fd67f0f99a67aa7c72b8227b2999dcc1a1913f56384e11438",
+    "src/main/kotlin/discovery/ResourceManaObservation.kt": "5cc72b1b6c00dca3716bff66bfa04920e75a449fa538d857f7ed9ef93aae340b",
+    "src/test/kotlin/discovery/ResourceManaTest.kt": "8467f2ee5b59d7472cb5abac41ae2cebedb3904c39ba6da2195337fe1f9c54eb",
+    "src/test/kotlin/scenarios/ResourceManaScenarioTest.kt": "c3332a933f531c0e9c28af50479e97655b9cb06ce8495bb16727c4e2af7911ac",
+    "src/test/resources/regression/resource-mana-sources.json": "6c4aba0b5736b874b284b405deb5247882cdfb10b118b6437725dd6d71468573"
+  },
+  "logSha256": {
+    "bootstrap.log": "a8d74492a186525f85ed6019876e4345ca67ac17ae0cb999329f0410a43d2de7",
+    "full.log": "41aa40cf689ff84aa9dc5e8cba929bffe572745f1a0adc0fbb6f28768cec90e8",
+    "focused-2.log": "75dc5542aacf2c60631931a96463401395bcb814ee6a3dd338dc9a0309fa06a9",
+    "catalog.log": "9ebd14a6d52857e2198feaf9a73c2b3713fd6aff944cd3163daeca9731f6721b",
+    "comparison.json": "b6de4e872dbdad1ebdbc1adcbafc94d4e2af93927c1a8c1f0bcca85a288cab8f",
+    "frontend-build.log": "088dcdc23d3eb0de9988e0d31c66acdef4fda57602b57e6b9dbeb24993fdd645",
+    "frontend-ui.log": "d42e908f155b75b90b61ea59dae55b85d244132c31fa98c883d1cc9d3bf452fc",
+    "frontend-live.log": "1c6237fafed9ba52c694fac5bc180e8d80107aba2964f4e38ad478fbd1cce1b1",
+    "bootstrap-guards.log": "bea748180a64f5cb31fb5ae55ae49094403cfd604d37a8fe964a0106838a6fa5",
+    "oracle-guards.log": "dfa38f9117f9a4eb835a4a5acfbd865e0d8eb3f46bbef7378fc2a148c09822cf",
+    "heap.log": "49c16cc787dede69587fd3cc4c63e8973e2b968a3fe4bcf97a9cd1982340d1bd",
+    "historical-diff.json": "a0f32f68e1b653a809c53eafff74c4a3c48ef8ca2a48ddd766f3603647fafe45"
+  }
+}

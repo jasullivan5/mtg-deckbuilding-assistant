@@ -1,0 +1,147 @@
+{
+  "applicationBaseline": "e8481c449d154de320544b31595eb1f234f5d631",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "retrievedAt": "2026-11-29T06:19:05.599024+00:00",
+  "rulesUri": "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt",
+  "ruleSections": [
+    "106.4",
+    "400.7",
+    "601.2f–h",
+    "605.3b",
+    "701.21",
+    "111.10a"
+  ],
+  "cases": [
+    {
+      "name": "Viscera Seer",
+      "printingId": "6179f847-e334-4f7f-9a4e-0013942a394f",
+      "oracleId": "f82a4e85-526d-4456-b700-7760043a31be",
+      "set": "m11",
+      "collectorNumber": "120",
+      "oracleText": "Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "sourceUri": "https://scryfall.com/card/m11/120/viscera-seer?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/m11/120",
+      "rulingsUri": "https://api.scryfall.com/cards/6179f847-e334-4f7f-9a4e-0013942a394f/rulings",
+      "rulings": [
+        {
+          "publishedAt": "2010-08-15",
+          "source": "wotc",
+          "comment": "You can sacrifice Viscera Seer to activate its own ability."
+        },
+        {
+          "publishedAt": "2010-08-15",
+          "source": "wotc",
+          "comment": "If you sacrifice an attacking or blocking creature during the declare blockers step, it won't deal combat damage. If you wait until the combat damage step, but that creature is dealt lethal damage, it'll be destroyed before you get a chance to sacrifice it."
+        }
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/VisceraSeer.kt",
+      "nativeSha256": "98830d44d02e24e759b003daf3dd69f6ac9974e6c84c43daeaca00f533dcffeb",
+      "nativeLfSha256": "e78fb8c51afb9730326a49443b25b7872a3d157175df6e7f4efdb054e4aed140",
+      "declarationPath": "script.activatedAbilities[0].cost",
+      "relationship": "INITIATOR",
+      "expected": "A chosen controlled creature is sacrificed as a cost. Scry is separate.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Pitiless Plunderer",
+      "printingId": "c87ebffe-5907-427b-9f9b-7c36a12b4a03",
+      "oracleId": "a784481f-eccb-4112-bb38-04a659319660",
+      "set": "rix",
+      "collectorNumber": "81",
+      "oracleText": "Whenever another creature you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "sourceUri": "https://scryfall.com/card/rix/81/pitiless-plunderer?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/rix/81",
+      "rulingsUri": "https://api.scryfall.com/cards/c87ebffe-5907-427b-9f9b-7c36a12b4a03/rulings",
+      "rulings": [
+        {
+          "publishedAt": "2018-01-19",
+          "source": "wotc",
+          "comment": "If Pitiless Plunderer dies at the same time as one or more other creatures you control, its ability will still trigger for each of those other creatures."
+        }
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/PitilessPlunderer.kt",
+      "nativeSha256": "f4c5b73c42fa6853daffe6acac090a9a3a4b46ec2fe289002f8659c5aa274fda",
+      "nativeLfSha256": "d661960782424cf316d085daf4cfd0a04f2d6ac7b99088b31ba2310391c5ffe0",
+      "declarationPath": "script.triggeredAbilities[0].effect",
+      "relationship": "RESOURCE_PRODUCER",
+      "expected": "Another controlled creature dying can cause Treasure creation on successful resolution.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Sign in Blood",
+      "printingId": "1975ed97-acb8-4bb6-804a-e5da725d876e",
+      "oracleId": "c6207f6a-a624-4754-88f5-dbe700c841ff",
+      "set": "m10",
+      "collectorNumber": "112",
+      "oracleText": "Target player draws two cards and loses 2 life.",
+      "sourceUri": "https://scryfall.com/card/m10/112/sign-in-blood?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/m10/112",
+      "rulingsUri": "https://api.scryfall.com/cards/1975ed97-acb8-4bb6-804a-e5da725d876e/rulings",
+      "rulings": [],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/SigninBlood.kt",
+      "nativeSha256": "1f02afc75777b0490c5c785729b20c1cebc509e51acdce444b03fcbfb9100601",
+      "nativeLfSha256": "ac9efcba1bbf7bb1b6d0067d0ef44e9693513681153b5fbd8b751d6243a28c22",
+      "declarationPath": "manaCost",
+      "relationship": "CONSUMER",
+      "expected": "The spell requires two black mana. Its target draws and loses life at resolution.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Costly Plunder",
+      "printingId": "c3f1f41e-98fc-4f6b-b287-c8899dff8ab0",
+      "oracleId": "8cdfd9df-4783-4138-a286-828a97f516aa",
+      "set": "xln",
+      "collectorNumber": "96",
+      "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDraw two cards.",
+      "sourceUri": "https://scryfall.com/card/xln/96/costly-plunder?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/xln/96",
+      "rulingsUri": "https://api.scryfall.com/cards/c3f1f41e-98fc-4f6b-b287-c8899dff8ab0/rulings",
+      "rulings": [
+        {
+          "publishedAt": "2020-08-07",
+          "source": "wotc",
+          "comment": "You can't sacrifice an artifact to generate mana to pay towards Costly Plunder's cost and also to pay its additional cost."
+        },
+        {
+          "publishedAt": "2020-08-07",
+          "source": "wotc",
+          "comment": "You can't cast Costly Plunder without sacrificing a permanent, and you can't sacrifice additional permanents."
+        }
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/xln/cards/CostlyPlunder.kt",
+      "nativeSha256": "a2610e84ba449252d68aa0f03bcfe3d98593d46688870e7ee740b3d039af735f",
+      "nativeLfSha256": "a59d8e28073a4dded370f0cd9b493466f0647925fb44ba6eef5656c7ee98561d",
+      "declarationPath": "script.additionalCosts[0]",
+      "relationship": "ADDITIONAL_COST",
+      "expected": "Pay one generic and one black mana plus sacrifice an artifact or creature. Direct sacrifice does not produce mana.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    },
+    {
+      "name": "Duress",
+      "printingId": "ca367f49-0f4a-4b7f-8104-851893fbcd8a",
+      "oracleId": "33d405ea-7a9a-4970-b70f-9c05d90dd6f0",
+      "set": "usg",
+      "collectorNumber": "132",
+      "oracleText": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+      "sourceUri": "https://scryfall.com/card/usg/132/duress?utm_source=api",
+      "apiUri": "https://api.scryfall.com/cards/usg/132",
+      "rulingsUri": "https://api.scryfall.com/cards/ca367f49-0f4a-4b7f-8104-851893fbcd8a/rulings",
+      "rulings": [],
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/usg/cards/Duress.kt",
+      "nativeSha256": "57a367ca77bae0eee694d564e03f915da8132e1e6625f19f792a4a524ef70b2d",
+      "nativeLfSha256": "53c30115f53fdeeed1ae08d53bfac6b35f141194262a3774cf9e42344bb3c43f",
+      "declarationPath": "manaCost",
+      "relationship": "SINGLE_MANA_CONSUMER",
+      "expected": "One black mana can pay the ordinary spell cost. Target selection and resolution are independent.",
+      "uncertainties": "Bounded author/source evidence, not whole-card qualification. Unsupported condition semantics and missing native provenance remain UNKNOWN."
+    }
+  ],
+  "resource": {
+    "name": "Treasure",
+    "nativePath": "mtg-sets/src/main/kotlin/com/wingedsheep/mtg/sets/tokens/PredefinedTokens.kt",
+    "nativeLfSha256": "c4811e135f225ccad98e6550308492ebb6657bf2b3b4fff82bdf810dd361a5b0",
+    "declarationPath": "PredefinedTokens.Treasure.script.activatedAbilities[0]",
+    "expected": "Tap and sacrifice this token to add one chosen colored mana. The ability resolves without the ordinary stack. The token’s object generation ends when it leaves the battlefield.",
+    "sourceUri": "https://magic.wizards.com/en/news/announcements/edge-eternities-update-bulletin"
+  }
+}

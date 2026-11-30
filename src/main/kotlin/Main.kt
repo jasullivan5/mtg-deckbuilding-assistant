@@ -30,6 +30,9 @@ Usage:
       [--subject ANY|PRODUCER|RESPONDER|OTHER] [--token ANY|TOKEN|NONTOKEN] [--owner ANY|PAYER|OPPONENT]
       [--action <native action path>] [--observations <native receipt>] --output <new-report.json>
   mtg-assistant research death-event-census --output <new-census.json>
+  mtg-assistant research resource-chain --producer <card> --consumer <card> [--color BLACK]
+      [--observations <native-receipt.json>] --output <new-report.json>
+  mtg-assistant research resource-mana-census --output <new-census.json>
   mtg-assistant research baseline --oracle-cards <snapshot> --output <new-baseline.json.gz>
   mtg-assistant research compare --before <baseline> --after <baseline> --output <new-comparison.json>
   mtg-assistant research fidelity-pilot --output <new-execution.json>

@@ -95,6 +95,13 @@ fun researchCommand(args: List<String>, catalog: () -> Catalog, out: (String)->U
     val output=Path.of(required("--output")); require(!Files.exists(output)) { "Research records are not silently replaced; choose a new output path" }
     val revision=Properties().run { GlobalBaseline::class.java.getResourceAsStream("/application-build.properties")!!.use(::load);getProperty("revision") }
     val text = when(command) {
+        "resource-chain" -> reportJson.encodeToString(dev.mtg.assistant.discovery.ResourceChainReport.serializer(),
+            dev.mtg.assistant.discovery.resourceChainCommand(options,catalog(),revision))
+        "resource-mana-census" -> {
+            require(options.keys == setOf("--output"))
+            reportJson.encodeToString(dev.mtg.assistant.discovery.ResourceCensus.serializer(),
+                dev.mtg.assistant.discovery.resourceCensus(catalog(),revision))
+        }
         "death-interaction" -> reportJson.encodeToString(dev.mtg.assistant.discovery.DeathPairReport.serializer(),
             dev.mtg.assistant.discovery.deathPairCommand(options,catalog(),revision))
         "death-event-census" -> {
