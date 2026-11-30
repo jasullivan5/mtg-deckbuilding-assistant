@@ -26,6 +26,7 @@ fun describe(card: CardDefinition): String = buildString {
 
 private const val HELP = """MTG Deckbuilding Assistant
 Usage:
+  mtg-assistant research compose --request <expression.json> --output <new-report.json> [--card <exact physical name>]
   mtg-assistant research death-interaction --producer <card> --responder <card> [--controller SAME|OPPONENT]
       [--subject ANY|PRODUCER|RESPONDER|OTHER] [--token ANY|TOKEN|NONTOKEN] [--owner ANY|PAYER|OPPONENT]
       [--action <native action path>] [--observations <native receipt>] --output <new-report.json>

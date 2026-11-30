@@ -1,0 +1,386 @@
+{
+  "applicationBaseline": "24991c1c709c8e787331d4161897267a459bc6e8",
+  "baselineTree": "2df6bf2130e1a49ac1f7a99e086a19954681aa75",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "commander": "Kenrith, the Returned King",
+  "unfilteredEligible": 20143,
+  "focus": {
+    "own-nontoken-creature-deaths": {
+      "sha256": "5885572e00db53f73e40ff83e6ec97b48ce1bc990777049f314e6dd925622c28",
+      "count": 1201,
+      "namesSha256": "431ebff0c271c8b5af8c92348d3f0ebea66f1fe6e6f1cbad7acbb84d256a1a5d"
+    },
+    "create-creature-tokens": {
+      "sha256": "046f2702198b73d85e82dc855e66db30d80c1ffcea994eec3cfb1e39c8a72f2f",
+      "count": 1526,
+      "namesSha256": "1f89bf007fd9e2e170fc5bcd10f7e6730fea242ef0312493b56742ec89567e80"
+    },
+    "place-plus-one-counters": {
+      "sha256": "dcd6fc9717c602df1b356332dc3ffa5018c42a377c71ebf001f4f98cfee712ee",
+      "count": 819,
+      "namesSha256": "16e61dd0e55eb1a50953d51d66e99b8bd06519e9a50cae9cf1fc1e38ba558699"
+    }
+  },
+  "controls": {
+    "own-nontoken-creature-deaths": {
+      "Viscera Seer": [
+        {
+          "face": "front",
+          "actionId": "Viscera Seer|front|script.activatedAbilities[0]",
+          "abilityPath": "script.activatedAbilities[0].cost.atom",
+          "verdict": "MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        }
+      ],
+      "Pitiless Plunderer": [
+        {
+          "face": "front",
+          "actionId": "Pitiless Plunderer|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Grim Haruspex": [
+        {
+          "face": "front",
+          "actionId": "Grim Haruspex|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Doomed Dissenter": [
+        {
+          "face": "front",
+          "actionId": "Doomed Dissenter|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Walking Corpse": [],
+      "Hardened Scales": [],
+      "Tarmogoyf": [],
+      "Sol Ring": [],
+      "Delver of Secrets": [],
+      "Hill Giant": [],
+      "Colossal Dreadmaw": [],
+      "Scute Swarm": [],
+      "Llanowar Elves": [],
+      "Forest": []
+    },
+    "create-creature-tokens": {
+      "Viscera Seer": [],
+      "Pitiless Plunderer": [
+        {
+          "face": "front",
+          "actionId": "Pitiless Plunderer|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "verdict": "NO_MATCH",
+          "branch": "CREATE_CREATURE_TOKEN"
+        }
+      ],
+      "Grim Haruspex": [],
+      "Doomed Dissenter": [
+        {
+          "face": "front",
+          "actionId": "Doomed Dissenter|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "branch": "CREATE_CREATURE_TOKEN"
+        }
+      ],
+      "Walking Corpse": [],
+      "Hardened Scales": [],
+      "Tarmogoyf": [],
+      "Sol Ring": [],
+      "Delver of Secrets": [],
+      "Hill Giant": [],
+      "Colossal Dreadmaw": [],
+      "Scute Swarm": [
+        {
+          "face": "front",
+          "actionId": "Scute Swarm|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.then",
+          "verdict": "UNKNOWN",
+          "branch": "CREATE_CREATURE_TOKEN"
+        },
+        {
+          "face": "front",
+          "actionId": "Scute Swarm|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.otherwise",
+          "verdict": "UNKNOWN",
+          "branch": "CREATE_CREATURE_TOKEN"
+        }
+      ],
+      "Llanowar Elves": [],
+      "Forest": []
+    },
+    "place-plus-one-counters": {
+      "Viscera Seer": [],
+      "Pitiless Plunderer": [],
+      "Grim Haruspex": [],
+      "Doomed Dissenter": [],
+      "Walking Corpse": [],
+      "Hardened Scales": [
+        {
+          "face": "front",
+          "actionId": "Hardened Scales|front|script.replacementEffects[0]",
+          "abilityPath": "script.replacementEffects[0]",
+          "verdict": "MATCH",
+          "branch": "COUNTER_MODIFICATION"
+        }
+      ],
+      "Tarmogoyf": [],
+      "Sol Ring": [],
+      "Delver of Secrets": [],
+      "Hill Giant": [],
+      "Colossal Dreadmaw": [],
+      "Scute Swarm": [],
+      "Llanowar Elves": [],
+      "Forest": []
+    }
+  },
+  "nativeSources": {
+    "Viscera Seer": {
+      "path": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/VisceraSeer.kt",
+      "lfSha256": "e78fb8c51afb9730326a49443b25b7872a3d157175df6e7f4efdb054e4aed140"
+    },
+    "Pitiless Plunderer": {
+      "path": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/PitilessPlunderer.kt",
+      "lfSha256": "d661960782424cf316d085daf4cfd0a04f2d6ac7b99088b31ba2310391c5ffe0"
+    },
+    "Grim Haruspex": {
+      "path": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/GrimHaruspex.kt",
+      "lfSha256": "60646fa43594559a313b0c04999280c50e1682e07a01984741b49f7223be3ee0"
+    },
+    "Doomed Dissenter": {
+      "path": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/akh/cards/DoomedDissenter.kt",
+      "lfSha256": "79a2180fe92d1e62a96338c6b7597e8754651b0c1832551bb74a2c6823830eab"
+    },
+    "Walking Corpse": {
+      "path": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/WalkingCorpse.kt",
+      "lfSha256": "71d7bf5728cdf2ae8ad3dff7cb2061f3cff754339b2524b9f259c4de879dc1f7"
+    },
+    "Hardened Scales": {
+      "path": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/HardenedScales.kt",
+      "lfSha256": "7ea2d7ff0f11eae27aabc551951ce9452158cf42e24bddde4bf5049619a91bd8"
+    },
+    "Tarmogoyf": {
+      "path": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/fut/cards/Tarmogoyf.kt",
+      "lfSha256": "615a5d91efdc4be864f85d6be255872c0f51fdd3321bc614d1dc870a752e1551"
+    },
+    "Sol Ring": {
+      "path": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/SolRing.kt",
+      "lfSha256": "c36d7f02a6bc2c84e198ff75907fd4444afbc966f71ebd0371ed9f27ecc50f2d"
+    },
+    "Delver of Secrets": {
+      "path": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/DelverofSecrets.kt",
+      "lfSha256": "2647186de37fea2225ccd3c3dc5d504a17f282e6536200a52a96bf063a4ab908"
+    },
+    "Hill Giant": {
+      "path": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/HillGiant.kt",
+      "lfSha256": "9a632b59eb4366ee80640421a487ee9d1b3b709e3ad389198229242f32574680"
+    },
+    "Colossal Dreadmaw": {
+      "path": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/xln/cards/ColossalDreadmaw.kt",
+      "lfSha256": "ce2d17e7317e98a774b9beff274bbc3315d8e847d47b738d596ca0e3f1772444"
+    },
+    "Scute Swarm": {
+      "path": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/znr/cards/ScuteSwarm.kt",
+      "lfSha256": "c18fc30050c5f0929ecd846b2a14918c317f0ce7590c3ae2aec05a2c6d1670b3"
+    },
+    "Llanowar Elves": {
+      "path": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/LlanowarElves.kt",
+      "lfSha256": "9e081002e06103d1cb052781c4d435adcb2df128653f5647bc42a7c879670933"
+    },
+    "Forest": {
+      "path": "mtg-sets/2026/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/fra/cards/Forest.kt",
+      "lfSha256": "83edd43f0141cb67ce46c6eb3e147d626c9379044e7d6f53ae7ad1a908b1f2a4"
+    }
+  },
+  "overlap": [
+    "Abzan Ascendancy",
+    "Adorned Crocodile",
+    "Agents of HYDRA",
+    "Ashnod, Flesh Mechanist",
+    "Baron Bertram Graywater",
+    "Bastion of Remembrance",
+    "Beskir Shieldmate",
+    "Blightreaper Thallid",
+    "Blisterpod",
+    "Bloodsoaked Altar",
+    "Boggart Mob",
+    "Breya, Etherium Shaper",
+    "Brindle Shoat",
+    "Brood Butcher",
+    "Brood Weaver",
+    "Carrier Thrall",
+    "Castle Doom",
+    "Centaur's Herald",
+    "Chittering Witch",
+    "Conclave Cavalier",
+    "Conscripted Infantry",
+    "Corpse Cobble",
+    "Crawling Chorus",
+    "Cynette, Jelly Drover",
+    "Deathbloom Thallid",
+    "Debtors' Transport",
+    "Denethor, Ruling Steward",
+    "Desperate Sentry",
+    "Devouring Sugarmaw",
+    "Discordant Piper",
+    "Doomed Dissenter",
+    "Doomed Traveler",
+    "Draconic Disciple",
+    "Dragon Egg",
+    "Dwarven Castle Guard",
+    "Eldrazi Repurposer",
+    "Extricator of Sin",
+    "Extus, Oriq Overlord",
+    "Flaxen Intruder",
+    "Garrison Cat",
+    "Garruk Relentless",
+    "Geralf, Visionary Stitcher",
+    "Giant Caterpillar",
+    "Girder Goons",
+    "Golgari Germination",
+    "Grakmaw, Skyclave Ravager",
+    "Gravpack Monoist",
+    "Great Hall of Starnheim",
+    "Greed's Gambit",
+    "Hallowed Spiritkeeper",
+    "Harried Spearguard",
+    "Haunted Dead",
+    "Hidden Stockpile",
+    "Hobbling Zombie",
+    "Honored Knight-Captain",
+    "Hunted Witness",
+    "Imperious Oligarch",
+    "Indebted Spirit",
+    "Infestation Sage",
+    "Izoni, Thousand-Eyed",
+    "Jan Jansen, Chaos Crafter",
+    "Jerren, Corrupted Bishop",
+    "Joo Dee, One of Many",
+    "Knight of Sorrows",
+    "Knight of the Last Breath",
+    "Krenko, Baron of Tin Street",
+    "Kuldotha Rebirth",
+    "Labyrinth Guardian",
+    "Legion Extruder",
+    "Lena, Selfless Champion",
+    "Liliana, Dreadhorde General",
+    "Lord Skitter's Butcher",
+    "Lorehold Command",
+    "Maalfeld Twins",
+    "Martyr of Dusk",
+    "Mausoleum Guard",
+    "Ministrant of Obligation",
+    "Mogg War Marshal",
+    "Museum Nightwatch",
+    "Nesting Bot",
+    "Nezumi Linkbreaker",
+    "Oni-Cult Anvil",
+    "Open the Graves",
+    "Orochi Eggwatcher",
+    "Orzhov Enforcer",
+    "Orzhov Racketeers",
+    "Ozox, the Clattering King",
+    "Pawn of Ulamog",
+    "Penumbra Bobcat",
+    "Penumbra Kavu",
+    "Penumbra Spider",
+    "Penumbra Wurm",
+    "Pestbrood Sloth",
+    "Phyrexian Warhorse",
+    "Pia Nalaar",
+    "Pia and Kiran Nalaar",
+    "Polukranos Reborn",
+    "Pretending Poxbearers",
+    "Redcap Gutter-Dweller",
+    "Reef Worm",
+    "Rekindling Phoenix",
+    "Roc Egg",
+    "Rootwire Amalgam",
+    "Rotlung Reanimator",
+    "Sacred Mesa",
+    "Sai, Master Thopterist",
+    "Sanguine Evangelist",
+    "Seed Guardian",
+    "Seraph of the Scales",
+    "Sifter of Skulls",
+    "Sinuous Striker",
+    "Skull Skaab",
+    "Sly Requisitioner",
+    "Sokenzan Smelter",
+    "Spider-Girl, Legacy Hero",
+    "Sprouting Thrinax",
+    "Stadium Headliner",
+    "Stangg",
+    "Start // Finish",
+    "Steampath Charger",
+    "Stinging Hivemaster",
+    "Stitcher's Apprentice",
+    "Stone-Giant of High Pass",
+    "Symbiotic Beast",
+    "Symbiotic Elf",
+    "Symbiotic Wurm",
+    "Synapse Necromage",
+    "Syndicate Messenger",
+    "Tellah, Great Sage",
+    "The Hunger Tide Rises",
+    "The Huntsman's Redemption",
+    "Thopter Foundry",
+    "Thopter Mechanic",
+    "Thragtusk",
+    "Tithe Taker",
+    "Totentanz, Swarm Piper",
+    "Trading Post",
+    "Transluminant",
+    "Transmogrant Altar",
+    "Tukatongue Thallid",
+    "Undercellar Myconid",
+    "Unwilling Vessel",
+    "Venerated Stormsinger",
+    "Vilespawn Spider",
+    "Vivien on the Hunt",
+    "Voice of Resurgence",
+    "Walker of the Grove",
+    "Wanted Griffin",
+    "Westvale Abbey",
+    "Woe Strider",
+    "Workshop Warchief",
+    "Wren's Run Packmaster",
+    "Wriggling Grub",
+    "Wurmcoil Larva",
+    "Zahur, Glory's Past"
+  ],
+  "unionCount": 2572,
+  "attribute": {
+    "CREATURE": {
+      "Walking Corpse": "MATCH",
+      "Delver of Secrets": "MATCH",
+      "Hardened Scales": "NO_MATCH"
+    },
+    "ARTIFACT": {
+      "Sol Ring": "MATCH",
+      "Walking Corpse": "NO_MATCH"
+    },
+    "LAND": {
+      "Forest": "MATCH",
+      "Sol Ring": "NO_MATCH"
+    },
+    "POWER_4": {
+      "Colossal Dreadmaw": "MATCH",
+      "Walking Corpse": "NO_MATCH",
+      "Tarmogoyf": "UNKNOWN",
+      "Delver of Secrets": "UNKNOWN"
+    }
+  },
+  "basicLandExclusion": [
+    "Forest"
+  ],
+  "independentIdentityFixture": "selection-source-identity-addendum.json"
+}

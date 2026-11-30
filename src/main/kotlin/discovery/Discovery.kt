@@ -1,6 +1,7 @@
 package dev.mtg.assistant.discovery
 
 import com.wingedsheep.sdk.model.CardDefinition
+import com.wingedsheep.sdk.core.Color
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.objectives.conditionalSacrificeArrivals
 import dev.mtg.assistant.objectives.GRAVEYARD_CREATURE_OBJECTIVE
@@ -50,6 +51,17 @@ val discoveryLimitations = listOf(
 )
 fun discover(catalog: Catalog, commanderName: String, conventionalQuery: String? = null, objective: String = "own-nontoken-creature-deaths"): DiscoveryReport {
     require(objective in setOf("own-nontoken-creature-deaths","reanimate-own-creatures","create-creature-tokens",GRAVEYARD_CREATURE_OBJECTIVE,DEATH_HISTORY_OBJECTIVE,COUNTER_OBJECTIVE)) { "Unsupported objective: $objective" }
+    val population = discoveryPopulation(catalog, commanderName)
+    val conventionalNames=conventionalQuery?.let { catalog.search(it).map { it.name }.toSet() }
+    val input=population.eligible.filter { conventionalNames == null || it.name in conventionalNames }
+    return evaluateFocused(catalog, population, input, objective, conventionalQuery)
+}
+
+internal data class DiscoveryPopulation(val commander: CardDefinition, val allowed: Set<Color>,
+    val roots: List<CardDefinition>, val eligibility: List<EligibilityEvidence>,
+    val byName: Map<String, EligibilityEvidence>, val legal: List<CardDefinition>, val eligible: List<CardDefinition>)
+
+internal fun discoveryPopulation(catalog: Catalog, commanderName: String): DiscoveryPopulation {
     val commander=resolveCommander(catalog,commanderName)
     val allowed=catalog.eligibility.resolve(commander).colors + identityRestrictions(commander)
     val roots=physicalCards(catalog.cards)
@@ -64,14 +76,19 @@ fun discover(catalog: Catalog, commanderName: String, conventionalQuery: String?
     val byName=eligibility.associateBy { it.card }
     val legal=roots.filter { byName.getValue(it.name).format == Verdict.MATCH }
     val eligible=legal.filter { byName.getValue(it.name).deck == Verdict.MATCH }
-    val conventionalNames=conventionalQuery?.let { catalog.search(it).map { it.name }.toSet() }
-    val input=eligible.filter { conventionalNames == null || it.name in conventionalNames }
+    return DiscoveryPopulation(commander, allowed, roots, eligibility, byName, legal, eligible)
+}
+
+internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, input: List<CardDefinition>,
+    objective: String, conventionalQuery: String? = null, scopedEvidence: Boolean = false): DiscoveryReport {
+    val (commander, allowed, roots, globalEligibility, byName, legal, eligible) = population
+    val eligibility = if (scopedEvidence) input.map { byName.getValue(it.name) } else globalEligibility
     val extracted=PathwayExtractor(inspectCardEntries=objective==GRAVEYARD_CREATURE_OBJECTIVE,inspectStateDependencies=objective==DEATH_HISTORY_OBJECTIVE,
         inspectCounters=objective==COUNTER_OBJECTIVE).extract(input)
     if(objective != "own-nontoken-creature-deaths") return factObjectiveReport(catalog,commander.name,allowed.map { it.name }.sorted(),conventionalQuery,eligibility,
         linkedMapOf("authored_physical_cards" to roots.size,"upstream_authored_physical_cards" to roots.count { catalog.provenance(it.name).origin=="UPSTREAM_ARGENTUM" },
             "application_extension_physical_cards" to roots.count { catalog.provenance(it.name).origin=="APPLICATION_EXTENSION" },"registry_names_including_faces" to catalog.cards.size,
-            "commander_legal_cards" to legal.size,"format_legality_unknown_cards" to eligibility.count { it.format==Verdict.UNKNOWN },
+            "commander_legal_cards" to legal.size,"format_legality_unknown_cards" to globalEligibility.count { it.format==Verdict.UNKNOWN },
             "commander_eligible_cards" to eligible.size,"identity_unknown_legal_cards" to legal.count { byName.getValue(it.name).deck==Verdict.UNKNOWN },
             "mechanical_input_cards_after_conventional_search" to input.size),extracted,input.map { it.name },objective)
     val direct=evaluateDeathGeneration(extracted.pathways)
@@ -115,7 +132,7 @@ fun discover(catalog: Catalog, commanderName: String, conventionalQuery: String?
         "application_extension_physical_cards" to roots.count { catalog.provenance(it.name).origin == "APPLICATION_EXTENSION" },
         "registry_names_including_faces" to catalog.cards.size,
         "commander_legal_cards" to legal.size,
-        "format_legality_unknown_cards" to eligibility.count { it.format == Verdict.UNKNOWN },
+        "format_legality_unknown_cards" to globalEligibility.count { it.format == Verdict.UNKNOWN },
         "commander_eligible_cards" to eligible.size,
         "identity_unknown_legal_cards" to legal.count { byName.getValue(it.name).deck == Verdict.UNKNOWN },
         "mechanical_input_cards_after_conventional_search" to input.size,

@@ -1,0 +1,264 @@
+import {useEffect, useRef, useState} from 'react';
+import {api, type Objective} from './api';
+
+const attributes = {
+  CREATURE: 'Creature', ARTIFACT: 'Artifact', LAND: 'Land', POWER_4: 'Printed power at least 4',
+} as const;
+type Selector = keyof typeof attributes;
+type Role = 'INCLUDE' | 'REQUIRE' | 'EXCLUDE';
+type Component = {type: 'focused'; objective: string} | {type: 'attribute'; selector: Selector};
+type Term = {role: Role; component: Component};
+type EditorTerm = {id: number; role: Role; kind: Component['type']; value: string};
+type Verdict = 'MATCH' | 'UNKNOWN' | 'UNEXAMINED' | 'NO_MATCH';
+const categories = {
+  CONFIRMED: 'Confirmed matches', UNRESOLVED: 'Needs evidence', EXCLUDED: 'Excluded by evidence',
+  NOT_SELECTED: 'Did not qualify', OUTSIDE_SCOPE: 'Outside scope',
+} as const;
+type Category = keyof typeof categories;
+const scopeLabels: Record<string, string> = {
+  BASIC_LAND: 'Basic lands are outside composed Discover.',
+  FORMAT_UNRESOLVED: 'Commander format legality is unresolved.',
+  FORMAT_INELIGIBLE: 'Outside Commander format legality.',
+  IDENTITY_UNRESOLVED: 'Full Commander color identity is unresolved.',
+  IDENTITY_INELIGIBLE: 'Outside the selected Commander’s color identity.',
+};
+type Finding = {
+  index: number; card: string; scope: string; components: {
+    termIndex: number; verdict: Verdict; reason: string; pathCount: number; unsupportedRecords: number;
+    attribute: {characteristic: string | null; face: string | null} | null;
+  }[];
+};
+type Run = {runId: string; durationMs: number; report: {
+  applicationRevision: string; argentumCommit: string; commander: string; allowedIdentity: string[];
+  request: {terms: Term[]}; evaluatedPhysicalCards: number; integratedPhysicalCards: number;
+  commanderEligibleBeforeBasicLandExclusion: number; counts: Record<Category, number>;
+  scopeCounts: Record<string, number>; limitations: string[];
+}};
+type Page = {runId: string; total: number; offset: number; previousOffset: number | null; nextOffset: number | null; cards: Finding[]};
+type Inspector = {
+  detail: {
+    card: Finding; eligibility: unknown; typeLine: string; oracleText: string; source: string; translationAssurance: unknown;
+    focused: {termIndex: number; results: {actionId: string; abilityPath: string; verdict: Verdict; prerequisites: string[]}[]}[];
+  };
+  explanations: {summary: string; requirements: string[]; unknowns: string[]; outcome: string}[][];
+};
+const errorMessage = (error: unknown) => error instanceof Error ? error.message : String(error);
+const roleLabel = (role: Role) => ({INCLUDE: 'Include', REQUIRE: 'Require', EXCLUDE: 'Exclude'})[role];
+function decisionLabel(role: Role, verdict: Verdict) {
+  if (verdict === 'MATCH') return {INCLUDE: 'Inclusion reason', REQUIRE: 'Requirement met', EXCLUDE: 'Exclusion established'}[role];
+  if (verdict === 'NO_MATCH') return 'Evaluated and did not match';
+  if (role === 'REQUIRE') return 'Requirement not established';
+  if (role === 'EXCLUDE') return 'Exclusion not established';
+  return verdict === 'UNEXAMINED' ? 'No relevant pathway emitted' : 'Unresolved';
+}
+function Technical({label, value}: {label: string; value: unknown}) {
+  const [open, setOpen] = useState(false);
+  return <details onToggle={e => setOpen(e.currentTarget.open)}><summary>{label}</summary>
+    {open && <pre>{JSON.stringify(value, null, 2)}</pre>}
+  </details>;
+}
+
+export default function ComposedDiscovery({commander, setCommander, objectives, selectedObjective, onRunning}: {
+  commander: string; setCommander: (value: string) => void; objectives: Objective[];
+  selectedObjective: string; onRunning: (busy: boolean) => void;
+}) {
+  const [terms, setTerms] = useState<EditorTerm[]>([{id: 0, role: 'INCLUDE', kind: 'focused', value: selectedObjective}]);
+  const nextId = useRef(1);
+  const [busy, setBusy] = useState(false);
+  const [run, setRun] = useState<Run>();
+  const [error, setError] = useState('');
+  const [category, setCategory] = useState<Category>('CONFIRMED');
+  const [offset, setOffset] = useState(0);
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState<Page>();
+  const [pageError, setPageError] = useState('');
+  const [selected, setSelected] = useState<Finding>();
+  const [inspector, setInspector] = useState<Inspector>();
+  const [detailError, setDetailError] = useState('');
+  const detailRef = useRef<HTMLElement>(null);
+  const runId = run?.runId;
+  const focusedCount = terms.filter(term => term.kind === 'focused').length;
+  const attributeCount = terms.length - focusedCount;
+  const options = {
+    focused: objectives.map(objective => [objective.id, objective.label] as const),
+    attribute: Object.entries(attributes),
+  };
+  function label({component}: Term) {
+    return component.type === 'focused'
+      ? objectives.find(obj => obj.id === component.objective)?.label ?? component.objective
+      : attributes[component.selector];
+  }
+  useEffect(() => {
+    if (!runId) return;
+    const abort = new AbortController();
+    api<Page>(`compositions/${runId}/page`, {status: category, offset, query}, abort.signal)
+      .then(data => { if (!abort.signal.aborted) setPage(data); })
+      .catch(error => { if (!abort.signal.aborted) setPageError(errorMessage(error)); });
+    return () => abort.abort();
+  }, [runId, category, offset, query]);
+  useEffect(() => {
+    if (!runId || !selected) return;
+    const abort = new AbortController();
+    api<Inspector>(`compositions/${runId}/cards/${selected.index}`, undefined, abort.signal)
+      .then(data => { if (!abort.signal.aborted) setInspector(data); })
+      .catch(error => { if (!abort.signal.aborted) setDetailError(errorMessage(error)); });
+    return () => abort.abort();
+  }, [runId, selected]);
+
+  function select(finding?: Finding) {
+    setInspector(undefined); setDetailError(''); setSelected(finding);
+  }
+  function clearPage() {
+    setPage(undefined); setPageError(''); select();
+  }
+  function update(id: number, patch: Partial<EditorTerm>) {
+    setTerms(terms.map(term => term.id === id ? {...term, ...patch} : term));
+  }
+  function add(kind: EditorTerm['kind']) {
+    const option = options[kind].find(([value]) => !terms.some(term => term.kind === kind && term.value === value));
+    if (!option) return;
+    const role = kind === 'attribute' && !terms.some(term => term.role === 'REQUIRE') ? 'REQUIRE' : 'INCLUDE';
+    setTerms([...terms, {id: nextId.current++, role, kind, value: option[0]}]);
+  }
+  async function submit() {
+    setBusy(true); onRunning(true); setRun(undefined); clearPage(); setError('');
+    setCategory('CONFIRMED'); setOffset(0); setQuery('');
+    const encoded: Term[] = terms.map(({role, kind, value}) => ({role, component: kind === 'focused'
+      ? {type: 'focused', objective: value} : {type: 'attribute', selector: value as Selector}}));
+    try { setRun(await api<Run>('composition', {schemaVersion: 1, commander, terms: encoded})); }
+    catch (error) { setError(errorMessage(error)); }
+    finally { setBusy(false); onRunning(false); }
+  }
+  return <>
+    <section className="controls composition-controls" aria-label="Composed discovery controls">
+      <form onSubmit={e => { e.preventDefault(); void submit(); }}>
+        <label>Commander<input value={commander} onChange={e => setCommander(e.target.value)}
+          required maxLength={200} disabled={busy} list="composition-commanders"/></label>
+        <datalist id="composition-commanders"><option>Kenrith, the Returned King</option><option>Judith, the Scourge Diva</option><option>Krenko, Mob Boss</option></datalist>
+        <fieldset disabled={busy}>
+          <legend>Composition</legend>
+          <p className="hint">Match any Include, meet every Require, and remove cards with a proven Exclude match.</p>
+          {terms.map((term, index) => <div className="composition-term" key={term.id}>
+            <label>{term.kind === 'focused' ? 'Focused objective' : 'Attribute'}
+              <select aria-label={`Component ${index + 1} ${term.kind === 'focused' ? 'objective' : 'attribute'}`} value={term.value}
+                onChange={e => update(term.id, {value: e.target.value})}>
+                {options[term.kind].map(([id, name]) => <option value={id} key={id}
+                  disabled={terms.some(other => other.id !== term.id && other.kind === term.kind && other.value === id)}>{name}</option>)}
+              </select></label>
+            <label>Role<select aria-label={`Component ${index + 1} role`} value={term.role} onChange={e => update(term.id, {role: e.target.value as Role})}>
+              {(['INCLUDE', 'REQUIRE', 'EXCLUDE'] as const).map(role => <option key={role} value={role}>{roleLabel(role)}</option>)}
+            </select></label>
+            <button type="button" aria-label={`Remove component ${index + 1}`}
+              disabled={term.kind === 'focused' && focusedCount === 1}
+              onClick={() => setTerms(terms.filter(other => other.id !== term.id))}>Remove</button>
+          </div>)}
+          <div className="actions">
+            <button type="button" disabled={focusedCount === 2 || objectives.length < 2} onClick={() => add('focused')}>Add objective</button>
+            <button type="button" disabled={attributeCount === 2} onClick={() => add('attribute')}>Add attribute</button>
+          </div>
+        </fieldset>
+        <div className="actions"><button className="primary" disabled={busy || !objectives.length || !commander.trim()}>Find composed matches</button></div>
+      </form>
+      {busy && <p role="status">Evaluating composition…</p>}
+      {error && <p role="alert" className="warning">{error}</p>}
+    </section>
+    {run && <>
+      <section className="run-summary" aria-label="Completed composition">
+        <div><h2>Composed results</h2><p>{run.report.commander} · {run.report.evaluatedPhysicalCards.toLocaleString()} eligible cards evaluated</p>
+          <ul className="composition-expression">{run.report.request.terms.map((term, i) => <li key={i}>{roleLabel(term.role)} {label(term)}</li>)}</ul></div>
+        <p className="hint">Structural criteria · {(run.durationMs / 1000).toFixed(1)} s</p>
+      </section>
+      <nav className="categories composition-categories" aria-label="Composed result categories">
+        {(Object.keys(categories) as Category[]).map(id => <button aria-pressed={category === id} key={id}
+          onClick={() => { if (id !== category || offset) {clearPage(); setOffset(0); setCategory(id);} }}>
+          <span className="category-count">{run.report.counts[id].toLocaleString()}</span>{categories[id]}<small>cards</small>
+        </button>)}
+      </nav>
+      <div className="workspace">
+        <section aria-label="Composed matches">
+          <label>Filter by card name<input value={query} maxLength={100} onChange={e => {
+            clearPage(); setOffset(0); setQuery(e.target.value);
+          }}/></label>
+          {pageError && <p role="alert" className="warning">{pageError}</p>}
+          {!page && !pageError && <p role="status">Loading results…</p>}
+          {page && <p className="hint">{page.total.toLocaleString()} cards in this view · name order</p>}
+          <div className="results composition-results">
+            {page?.cards.map(finding => <button className={`card ${selected?.index === finding.index ? 'selected' : ''}`}
+              key={finding.index} aria-label={finding.card} aria-pressed={selected?.index === finding.index}
+              aria-controls="composed-inspection" onClick={event => {
+                if (selected?.index !== finding.index) select(finding);
+                if (!event.detail) requestAnimationFrame(() => detailRef.current?.focus());
+              }}>
+              <strong>{finding.card}</strong>
+              {finding.components.filter(component => component.verdict === 'MATCH').map(component => {
+                const term = run.report.request.terms[component.termIndex];
+                return <small key={component.termIndex}>{roleLabel(term.role)} · {label(term)}</small>;
+              })}
+              {finding.components.some(component => {
+                const role = run.report.request.terms[component.termIndex].role;
+                return role === 'EXCLUDE' && (component.verdict === 'UNKNOWN' || component.verdict === 'UNEXAMINED');
+              }) && <small>Exclusion not established</small>}
+              {scopeLabels[finding.scope] && <small>{scopeLabels[finding.scope]}</small>}
+            </button>)}
+          </div>
+          {page && !page.cards.length && <p>No cards in this view.</p>}
+          {page && <div className="actions pager">
+            <button disabled={page.previousOffset === null} onClick={() => {clearPage(); setOffset(page.previousOffset!);}}>Previous cards</button>
+            <button disabled={page.nextOffset === null} onClick={() => {clearPage(); setOffset(page.nextOffset!);}}>Next cards</button>
+          </div>}
+        </section>
+        <section className="detail" id="composed-inspection" aria-label="Composed result inspection" tabIndex={-1} ref={detailRef}>
+          <h2>{selected?.card ?? 'Select a card to inspect'}</h2>
+          {selected && !inspector && !detailError && <p role="status">Loading card evidence…</p>}
+          {detailError && <p role="alert" className="warning">{detailError}</p>}
+          {inspector && <CardReasons inspector={inspector} terms={run.report.request.terms} label={label}/>}
+        </section>
+      </div>
+      <details className="provenance"><summary>Composition scope and source revisions</summary>
+        <p>{run.report.integratedPhysicalCards.toLocaleString()} integrated physical cards · {run.report.commanderEligibleBeforeBasicLandExclusion.toLocaleString()} Commander-eligible before basic-land exclusion.</p>
+        <p>Allowed color identity {run.report.allowedIdentity.join(', ') || 'colorless'}</p>
+        <ul>{run.report.limitations.map(limitation => <li key={limitation}>{limitation}</li>)}</ul>
+        <p>Application <code>{run.report.applicationRevision}</code><br/>Argentum <code>{run.report.argentumCommit}</code></p>
+        <Technical label="Exact population counts" value={run.report.scopeCounts}/>
+        <a href={`/api/v1/compositions/${runId}/report`} download>Download composition report</a>
+      </details>
+    </>}
+  </>;
+}
+
+function CardReasons({inspector, terms, label}: {inspector: Inspector; terms: Term[]; label: (term: Term) => string}) {
+  const {detail, explanations} = inspector;
+  return <>
+    <p className="hint">{detail.typeLine}</p>
+    {scopeLabels[detail.card.scope] && <p>{scopeLabels[detail.card.scope]}</p>}
+    {detail.card.components.map(component => {
+      const term = terms[component.termIndex];
+      const index = detail.focused.findIndex(focus => focus.termIndex === component.termIndex);
+      const focus = detail.focused[index];
+      return <section className="composition-reason" key={component.termIndex}>
+        <h3>{roleLabel(term.role)} · {label(term)}</h3>
+        <p><strong>{decisionLabel(term.role, component.verdict)}</strong> · {term.component.type === 'focused' ? 'Focused objective' : 'Printed attribute'}</p>
+        <p>{component.reason}</p>
+        {component.attribute?.characteristic && <p>{component.attribute.characteristic}{component.attribute.face && ` · ${component.attribute.face}`}</p>}
+        {focus?.results.map((result, resultIndex) => {
+          const explanation = explanations[index][resultIndex];
+          const actionable = result.verdict === 'MATCH';
+          return <details key={resultIndex} open={actionable ? true : undefined}>
+            <summary>{explanation.summary} · {result.verdict}</summary>
+            {explanation.outcome && <p>{explanation.outcome}</p>}
+            {!!explanation.requirements.length && <ul>{explanation.requirements.map((line, i) => <li key={i}>{line}</li>)}</ul>}
+            {!!explanation.unknowns.length && <ul>{explanation.unknowns.map((line, i) => <li key={i}>{line}</li>)}</ul>}
+            <p className="hint">{result.abilityPath}</p>
+          </details>;
+        })}
+        {!!component.unsupportedRecords && <p className="hint">{component.unsupportedRecords} unread native records are available in technical evidence.</p>}
+        {focus && <Technical label="Original objective evidence" value={focus}/>}
+      </section>;
+    })}
+    <details><summary>Authored card text and source</summary><p className="composition-oracle">{detail.oracleText}</p>
+      <a href={detail.source}>View native source</a>
+    </details>
+    <Technical label="Identity, eligibility, selectors and recorded assurance"
+      value={{card: detail.card, eligibility: detail.eligibility, translationAssurance: detail.translationAssurance}}/>
+  </>;
+}

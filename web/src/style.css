@@ -98,6 +98,26 @@ input, select { display: block; width: 100%; margin-top: 7px; background: #101b2
 .controls details { margin: 10px 0 0; padding-top: 8px; }
 .inspection-status, .objective-hint { margin: 8px 0 0; font-size: 13px; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.discovery-modes { margin-bottom: 16px; }
+.discovery-modes [aria-pressed=true] { border-color: #b6d9c3; background: #2a4246; }
+.composition-controls form { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.composition-controls fieldset { margin: 0; min-width: 0; border: 1px solid #42575c; border-radius: 8px; padding: 12px; }
+.composition-controls legend { color: #c2e3d5; padding-inline: 6px; }
+.composition-controls fieldset p { margin: 0 0 10px; }
+.composition-term { display: grid; grid-template-columns: minmax(0, 1fr) minmax(115px, .35fr) auto; align-items: end; gap: 10px; margin-bottom: 12px; }
+.composition-term select { text-overflow: ellipsis; }
+.composition-expression { display: flex; flex-wrap: wrap; column-gap: 20px; margin: 7px 0 0; padding-left: 0; list-style: none; color: #c2e3d5; font-size: 13px; }
+.composition-categories { margin-bottom: 18px; }
+.composition-results .card { display: block; }
+.composition-reason { border-top: 1px solid #42575c; margin-top: 14px; padding-top: 6px; }
+.composition-reason h3 { margin: 8px 0; }
+.composition-reason p { margin: 8px 0; }
+.composition-oracle { white-space: pre-line; }
+@media (max-width: 570px) {
+  .composition-term { grid-template-columns: minmax(0, 1fr) auto; }
+  .composition-term label:first-child { grid-column: 1 / -1; }
+  .composition-categories button { min-width: 120px; }
+}
 .hint, .authored small { font-size: 13px; color: #b1c0c3; }
 .eyebrow { color: #b6d9c3; font-size: 11px; letter-spacing: .14em; }
 .warning { background: #342c28; color: #f2d7ac; padding: 12px; border-radius: 6px; }

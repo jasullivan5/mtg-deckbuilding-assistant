@@ -4,8 +4,10 @@ import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.discovery.*
 import dev.mtg.assistant.explorer.SacrificePilot
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.encodeToStream
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardOpenOption
 import java.util.Properties
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
@@ -86,6 +88,7 @@ fun readGlobalBaseline(path: Path): GlobalBaseline = Files.newInputStream(path).
 }
 
 /** Explicit immutable-baseline and bounded-pilot CLI. No automatic source fetch or overwrite. */
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
 fun researchCommand(args: List<String>, catalog: () -> Catalog, out: (String)->Unit) {
     val command=args.firstOrNull(); val options=args.drop(1).chunked(2).associate { pair ->
         require(pair.size == 2 && pair[0].startsWith("--")); pair[0] to pair[1]
@@ -94,6 +97,27 @@ fun researchCommand(args: List<String>, catalog: () -> Catalog, out: (String)->U
     fun required(key: String)=requireNotNull(options[key]) { "$key required" }
     val output=Path.of(required("--output")); require(!Files.exists(output)) { "Research records are not silently replaced; choose a new output path" }
     val revision=Properties().run { GlobalBaseline::class.java.getResourceAsStream("/application-build.properties")!!.use(::load);getProperty("revision") }
+    if (command == "compose") {
+        require(options.keys in listOf(setOf("--request", "--output"), setOf("--request", "--output", "--card"))) {
+            "Use research compose --request <expression.json> --output <new report.json> [--card <exact physical name>]."
+        }
+        val bytes = Files.newInputStream(Path.of(required("--request"))).use { it.readNBytes(16_385) }
+        require(bytes.size <= 16_384) { "Composition request exceeds 16 KiB." }
+        val expression = reportJson.decodeFromString<CompositionRequest>(bytes.toString(Charsets.UTF_8))
+        expression.validate()
+        val composition = ComposedDiscovery(catalog(), expression, revision)
+        val selected = options["--card"]?.let { name ->
+            val card = requireNotNull(composition.report.cards.find { it.card == name }) { "No physical card named $name." }
+            checkNotNull(composition.card(card.index))
+        }
+        output.toAbsolutePath().parent?.let(Files::createDirectories)
+        Files.newOutputStream(output, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).buffered().use { stream ->
+            if (selected == null) reportJson.encodeToStream(composition.report, stream)
+            else reportJson.encodeToStream(selected, stream)
+        }
+        out("Wrote $output")
+        return
+    }
     val text = when(command) {
         "resource-chain" -> reportJson.encodeToString(dev.mtg.assistant.discovery.ResourceChainReport.serializer(),
             dev.mtg.assistant.discovery.resourceChainCommand(options,catalog(),revision))

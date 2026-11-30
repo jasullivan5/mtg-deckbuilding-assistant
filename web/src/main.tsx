@@ -16,6 +16,7 @@ const ContributionValidation = lazy(() => import('./ContributionValidation'));
 const IntegrationChange = lazy(() => import('./IntegrationChange'));
 const VerificationLab = lazy(() => import('./VerificationLab'));
 const InteractionInvestigator = lazy(() => import('./InteractionInvestigator'));
+const ComposedDiscovery = lazy(() => import('./ComposedDiscovery'));
 
 const judith = 'Judith, the Scourge Diva';
 const creatureDeaths = 'own-nontoken-creature-deaths';
@@ -55,6 +56,8 @@ export function App() {
   const [health, setHealth] = useState<Health | null>(null);
   const [commander, setCommander] = useState(judith);
   const [objective, setObjective] = useState(creatureDeaths);
+  const [compositionMode, setCompositionMode] = useState(false);
+  const [composing, setComposing] = useState(false);
   const [commanderView, setCommanderView] = useState<CommanderView | null>(null);
   const [commanderOpen, setCommanderOpen] = useState(false);
   const [run, setRun] = useState<Run | null>(null);
@@ -180,6 +183,15 @@ export function App() {
       </nav>
       <div hidden={!!activeResearch}>
       <h2>Card Discovery</h2>
+      <nav className="actions discovery-modes" aria-label="Discovery mode">
+        <button aria-pressed={!compositionMode} disabled={composing || !!busy} onClick={() => setCompositionMode(false)}>Single objective</button>
+        <button aria-pressed={compositionMode} disabled={composing || !!busy} onClick={() => setCompositionMode(true)}>Compose objectives</button>
+      </nav>
+      {compositionMode && <Suspense fallback={<p role="status">Loading composition controls…</p>}>
+        <ComposedDiscovery commander={commander} setCommander={value => {changed(); setCommander(value);}}
+          objectives={objectives} selectedObjective={objective} onRunning={value => {if (value) changed(); setComposing(value);}}/>
+      </Suspense>}
+      <div hidden={compositionMode}>
       <section className="controls" aria-label="Research controls">
         <form onSubmit={e => { e.preventDefault(); void research(true); }}>
           <label>Commander<input list="commanders" value={commander}
@@ -282,6 +294,7 @@ export function App() {
           <p>Only the latest search is retained. A new discovery replaces it.</p><a href={`/api/v1/runs/${run.runId}/report`} download>Download complete live evidence, including all eligibility records</a>
         </details>
       </>}
+      </div>
       </div>
       {activeResearch && !['progress', 'primer'].includes(activeResearch) && <section className="research-return" ref={researchRef} tabIndex={-1}
         aria-label={destinations.find(item => item.id === activeResearch)?.label + ' navigation'}>
