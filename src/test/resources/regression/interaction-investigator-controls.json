@@ -1,0 +1,203 @@
+{
+  "applicationBaseline": "6eb645d65dd19f9afc23852294bbfaf85beb1b99",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "sources": [
+    {
+      "name": "Viscera Seer",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/VisceraSeer.kt",
+      "nativeLfSha256": "e78fb8c51afb9730326a49443b25b7872a3d157175df6e7f4efdb054e4aed140",
+      "printingId": "6179f847-e334-4f7f-9a4e-0013942a394f",
+      "oracleId": "f82a4e85-526d-4456-b700-7760043a31be",
+      "sourceUri": "https://scryfall.com/card/m11/120/viscera-seer?utm_source=api"
+    },
+    {
+      "name": "Mogg Fanatic",
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/10e/cards/MoggFanatic.kt",
+      "nativeLfSha256": "940135009053684d8d8ceed5d758acb555e8c807fb4463fd6e6baa1a442ba42b",
+      "printingId": "ca2ecfd4-c874-4468-8601-87aa110d5a00",
+      "oracleId": "7efd5d62-6da2-428a-98e3-5b842f668656",
+      "sourceUri": "https://scryfall.com/card/tmp/190/mogg-fanatic?utm_source=api"
+    },
+    {
+      "name": "Zulaport Cutthroat",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bfz/cards/ZulaportCutthroat.kt",
+      "nativeLfSha256": "c833fae638092582d9b08011bbb8bbcec4641f13ccb9a68628cf7ccc8a95ed15",
+      "printingId": "5c963d97-c948-45d9-84cc-58e246d35970",
+      "oracleId": "76b003e0-15af-4f22-bdf2-1ade5430964a",
+      "sourceUri": "https://scryfall.com/card/bfz/126/zulaport-cutthroat?utm_source=api"
+    },
+    {
+      "name": "Pitiless Plunderer",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/PitilessPlunderer.kt",
+      "nativeLfSha256": "d661960782424cf316d085daf4cfd0a04f2d6ac7b99088b31ba2310391c5ffe0",
+      "printingId": "c87ebffe-5907-427b-9f9b-7c36a12b4a03",
+      "oracleId": "a784481f-eccb-4112-bb38-04a659319660",
+      "sourceUri": "https://scryfall.com/card/rix/81/pitiless-plunderer?utm_source=api"
+    },
+    {
+      "name": "Grim Haruspex",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/GrimHaruspex.kt",
+      "nativeLfSha256": "60646fa43594559a313b0c04999280c50e1682e07a01984741b49f7223be3ee0",
+      "printingId": "cf1fe2bf-1640-4781-87b4-09a1f7d35831",
+      "oracleId": "72aef1d8-11df-4bc2-af83-907b05df73a8",
+      "sourceUri": "https://scryfall.com/card/ktk/73/grim-haruspex?utm_source=api"
+    },
+    {
+      "name": "Blood Artist",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/avr/cards/BloodArtist.kt",
+      "nativeLfSha256": "bb35d153f6c19fef1a34a5176d9a4b3571aa24dbc788aa0ee3968f257eb0e757",
+      "printingId": "2e1fb442-68ff-4249-8e44-87edf6fae211",
+      "oracleId": "310f141c-7f37-4729-aed6-dd9c09db448d",
+      "sourceUri": "https://scryfall.com/card/avr/86/blood-artist?utm_source=api"
+    },
+    {
+      "name": "Doomed Dissenter",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/akh/cards/DoomedDissenter.kt",
+      "nativeLfSha256": "79a2180fe92d1e62a96338c6b7597e8754651b0c1832551bb74a2c6823830eab"
+    },
+    {
+      "name": "Mayhem Devil",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/war/cards/MayhemDevil.kt",
+      "nativeLfSha256": "bb3ee173637c54ee7fd109e4821aa013aa6d84b4cac93fc6557dfa411a5e37c1"
+    },
+    {
+      "name": "Murder",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m13/cards/Murder.kt",
+      "nativeLfSha256": "d0de638c154cfb70fff8a5eb000e0642420f18474c1de72f3ebc8f63d83140c3"
+    }
+  ],
+  "nativeReceiptPath": "docs/evidence/cross-card-death-native.json",
+  "nativeReceiptSha256": "66514bf429b3a555d0834e6bbe83c82cc457463a23aa75498a84ceee276c7206",
+  "controls": [
+    {
+      "producer": "Viscera Seer",
+      "responder": "Pitiless Plunderer",
+      "responderController": "SAME",
+      "subject": "OTHER",
+      "token": "TOKEN",
+      "owner": "PAYER",
+      "verdict": "MATCH",
+      "recorded": true
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Zulaport Cutthroat",
+      "responderController": "SAME",
+      "subject": "OTHER",
+      "token": "NONTOKEN",
+      "owner": "OPPONENT",
+      "verdict": "MATCH",
+      "recorded": true
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Zulaport Cutthroat",
+      "responderController": "OPPONENT",
+      "subject": "OTHER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "NO_MATCH",
+      "recorded": false
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Grim Haruspex",
+      "responderController": "SAME",
+      "subject": "OTHER",
+      "token": "TOKEN",
+      "owner": "PAYER",
+      "verdict": "NO_MATCH",
+      "recorded": false
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Grim Haruspex",
+      "responderController": "SAME",
+      "subject": "OTHER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "MATCH",
+      "recorded": true
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Grim Haruspex",
+      "responderController": "SAME",
+      "subject": "RESPONDER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "NO_MATCH",
+      "recorded": false
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Blood Artist",
+      "responderController": "OPPONENT",
+      "subject": "OTHER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "MATCH",
+      "recorded": false
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Doomed Dissenter",
+      "responderController": "SAME",
+      "subject": "RESPONDER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "MATCH",
+      "recorded": true
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Doomed Dissenter",
+      "responderController": "SAME",
+      "subject": "OTHER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "NO_MATCH",
+      "recorded": false
+    },
+    {
+      "producer": "Mogg Fanatic",
+      "responder": "Zulaport Cutthroat",
+      "responderController": "SAME",
+      "subject": "PRODUCER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "MATCH",
+      "recorded": true
+    },
+    {
+      "producer": "Mogg Fanatic",
+      "responder": "Zulaport Cutthroat",
+      "responderController": "SAME",
+      "subject": "OTHER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "NO_MATCH",
+      "recorded": false
+    },
+    {
+      "producer": "Mogg Fanatic",
+      "responder": "Blood Artist",
+      "responderController": "OPPONENT",
+      "subject": "PRODUCER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "MATCH",
+      "recorded": true
+    },
+    {
+      "producer": "Viscera Seer",
+      "responder": "Mayhem Devil",
+      "responderController": "SAME",
+      "subject": "OTHER",
+      "token": "NONTOKEN",
+      "owner": "PAYER",
+      "verdict": "UNKNOWN",
+      "recorded": false
+    }
+  ]
+}

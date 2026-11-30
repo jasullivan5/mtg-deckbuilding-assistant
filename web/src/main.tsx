@@ -15,11 +15,13 @@ const ResearchPrimer = lazy(() => import('./ResearchPrimer'));
 const ContributionValidation = lazy(() => import('./ContributionValidation'));
 const IntegrationChange = lazy(() => import('./IntegrationChange'));
 const VerificationLab = lazy(() => import('./VerificationLab'));
+const InteractionInvestigator = lazy(() => import('./InteractionInvestigator'));
 
 const judith = 'Judith, the Scourge Diva';
 const creatureDeaths = 'own-nontoken-creature-deaths';
 
 const destinations = [
+  {id: 'interactions', label: 'Interaction Investigator', purpose: 'Find death triggers that could respond to a selected sacrifice payment.'},
   {id: 'lab', label: 'Mechanical Verification Lab', purpose: 'Run curated Magic interactions in Argentum, including cases that discovery may leave out.'},
   {id: 'primer', label: 'How Card Integration Works', purpose: 'Learn how card mechanics become research evidence.'},
   {id: 'coverage', label: 'Discovery Coverage', purpose: 'Investigate recognized, omitted, unresolved and excluded relationships in a live Judith run.'},
@@ -292,6 +294,9 @@ export function App() {
       {activeResearch === 'lab' && <Suspense fallback={<p role="status">Loading the Lab…</p>}>
         <VerificationLab key={labContext?.run.runId ?? 'curated'} context={labContext}/>
       </Suspense>}
+      {activeResearch === 'interactions' && <Suspense fallback={<p role="status">Loading Interaction Investigator…</p>}>
+        <InteractionInvestigator/>
+      </Suspense>}
       {activeResearch === 'progress' && <Suspense fallback={<p role="status">Loading Progress…</p>}><ResearchProgress/></Suspense>}
       {visited.includes('primer') && <div hidden={activeResearch !== 'primer'}>
         <Suspense fallback={<p role="status">Loading Primer…</p>}><ResearchPrimer/></Suspense>
@@ -307,7 +312,7 @@ export function App() {
       </div>}
       <details id="research-and-learning" className="research-archive">
         <summary>Developer research index</summary>
-        <p>Retained investigations and curated execution tools. These have bounded historical scopes and are not additional coverage or certification.</p>
+        <p>Mechanical searches, retained investigations and curated execution tools. Each result describes the scope of its evidence.</p>
         <ul>{destinations.filter(d => !['progress', 'primer'].includes(d.id)).map(({id, label, purpose}) => {
           const isOpen = activeResearch === id;
           return <li key={id}>

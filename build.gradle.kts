@@ -91,6 +91,7 @@ tasks.processResources {
         include("cards/*-source.json", "cards/*-rulings.json", "fidelity/source-sacrifice/*.json", "fidelity/sacrifice-challenge/*.json", "fidelity/activation-cost/*.json", "fidelity/cost-examination/*.json", "fidelity/cost-examination/*.gz")
         into("retained-evidence")
     }
+    from("docs/evidence/cross-card-death-native.json") { into("retained-evidence") }
 }
 tasks.jar { doFirst { verifyEngineUnchanged() } }
 
