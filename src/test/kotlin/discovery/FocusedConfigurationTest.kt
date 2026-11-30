@@ -61,7 +61,10 @@ class FocusedConfigurationTest : FunSpec({
         verdicts(token(CreatedTokenType.CREATURE), "Sram's Expertise") shouldBe listOf(Verdict.MATCH)
         verdicts(token(subtype = CreatedTokenSubtype.TREASURE), "Pitiless Plunderer") shouldBe listOf(Verdict.MATCH)
         verdicts(artifact, "Solemn Simulacrum") shouldBe emptyList()
-        verdicts(token(), "Hunted Horror") shouldBe listOf(Verdict.NO_MATCH)
+        val opponentToken = rows(token()).single { it.card == "Hunted Horror" }
+        opponentToken.verdict shouldBe Verdict.NO_MATCH
+        dev.mtg.assistant.explorer.explain(opponentToken, configuration = token()).summary shouldBe
+            "This ability creates tokens. The configured properties must hold for the same token entering under your control."
         verdicts(artifact, "Scute Swarm") shouldBe listOf(Verdict.UNKNOWN, Verdict.NO_MATCH)
     }
 

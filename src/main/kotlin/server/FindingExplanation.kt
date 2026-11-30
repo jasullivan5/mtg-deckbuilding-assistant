@@ -163,7 +163,7 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
         isSacrifice -> "This ability ${if (result.costOrEffect.endsWith("COST")) "sacrifices ${if (sacrificeSelf) "this source" else affected} as a cost" else "instructs a player to sacrifice ${if (sacrificeSelf) "this source" else affected}"}. ${if (excludesSource) "The source itself cannot be sacrificed for this instruction. " else ""}A sacrificed nontoken creature you control can contribute to your creature-dies objective if it reaches the graveyard."
         result.branch == Contribution.REANIMATE_OWN_CREATURE -> "This ability moves a card from your graveyard onto your battlefield. This is being checked for returning an original creature card."
         result.branch == Contribution.CREATE_CREATURE_TOKEN -> "This ability creates tokens. This is being checked for creating at least one creature token under your control."
-        result.branch == Contribution.CREATE_TOKEN -> "This ability can create tokens under your control. The configured properties must hold for the same token."
+        result.branch == Contribution.CREATE_TOKEN -> "This ability creates tokens. The configured properties must hold for the same token entering under your control."
         result.operation == "DESTROY" -> "This ability destroys an affected permanent. This is being checked for causing a nontoken creature you control to die."
         result.operation == "DAMAGE_POTENTIALLY_LETHAL" -> "This ability deals damage. Damage could cause a creature to die only if it is lethal in the actual game."
         result.operation == "TOUGHNESS_REDUCTION" -> "This ability reduces toughness. A creature could die if its toughness becomes zero or less in the actual game."
