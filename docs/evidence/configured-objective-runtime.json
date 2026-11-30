@@ -1,0 +1,581 @@
+{
+  "health": {
+    "status": "ready",
+    "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "engineMode": "app-stable",
+    "applicationRevision": "ee5e769810e0403ff23c3cc51352bde0dcec6145"
+  },
+  "flags": "7592:\n-XX:-AOTInvokeDynamicLinking -XX:-AOTRecordTraining -XX:-AOTReplayTraining -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:ConcGCThreads=1 -XX:G1ConcRefinementThreads=4 -XX:G1EagerReclaimRemSetThreshold=10 -XX:G1HeapRegionSize=1048576 -XX:G1RemSetArrayOfCardsEntries=10 -XX:G1RemSetHowlMaxNumBuckets=8 -XX:G1RemSetHowlNumBuckets=4 -XX:InitialHeapSize=534773760 -XX:+IntelJccErratumMitigation -XX:MarkStackSize=4194304 -XX:MarkStackSizeMax=536870912 -XX:MaxHeapSize=1073741824 -XX:MaxNewSize=643825664 -XX:MinHeapDeltaBytes=1048576 -XX:MinHeapSize=8388608 -XX:NonNMethodCodeHeapSize=5898240 -XX:NonProfiledCodeHeapSize=122945536 -XX:ProfiledCodeHeapSize=122945536 -XX:ReservedCodeCacheSize=251789312 -XX:+SegmentedCodeCache -XX:SoftMaxHeapSize=1073741824 -XX:+UseCompressedOops -XX:+UseFastUnorderedTimeStamps -XX:+UseG1GC -XX:-UseLargePagesIndividualAllocation -XX:X86ICacheSync=2",
+  "before": "garbage-first heap   total reserved 1048576K, committed 401408K, used 288256K [0x00000000c0000000, 0x0000000100000000)",
+  "queries": {
+    "token-broad": {
+      "elapsedMs": 42652,
+      "workerMs": 42624,
+      "exportBytes": 17611959,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 382390K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 1935,
+        "UNRESOLVED": 18182,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 20,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "MATCH": 1935,
+            "UNKNOWN": 319,
+            "NO_MATCH": 20
+          },
+          "paths": {
+            "MATCH": 2111,
+            "UNKNOWN": 381,
+            "NO_MATCH": 28
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 2111
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "MATCH": 1526,
+            "UNKNOWN": 267,
+            "NO_MATCH": 481
+          },
+          "paths": {
+            "MATCH": 1636,
+            "UNKNOWN": 319,
+            "NO_MATCH": 565
+          },
+          "matchedBranches": {
+            "CREATE_CREATURE_TOKEN": 1636
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        }
+      ],
+      "inspectionsMs": {
+        "Hunted Horror": 104,
+        "Scute Swarm": 90,
+        "Doomed Dissenter": 59
+      },
+      "sha256": "a52529032bc65521d45f94887933f59f0b0450013fcef6c5214ffe963542e02e"
+    },
+    "token-layers": {
+      "elapsedMs": 31854,
+      "workerMs": 31851,
+      "exportBytes": 17635199,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 354739K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 558,
+        "UNRESOLVED": 18127,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1452,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 1453,
+            "UNKNOWN": 263,
+            "MATCH": 558
+          },
+          "paths": {
+            "NO_MATCH": 1630,
+            "UNKNOWN": 289,
+            "MATCH": 601
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 601
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 1864,
+            "UNKNOWN": 227,
+            "MATCH": 183
+          },
+          "paths": {
+            "NO_MATCH": 2086,
+            "UNKNOWN": 243,
+            "MATCH": 191
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 191
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        }
+      ],
+      "inspectionsMs": {
+        "Sram's Expertise": 57,
+        "Pitiless Plunderer": 61,
+        "Pirate's Pillage": 61,
+        "Scute Swarm": 56
+      },
+      "sha256": "93d8decc20eca51c1c390870c7c8416f21b8b1545b109dc2f1f94aa8ac964de7"
+    },
+    "zombies": {
+      "elapsedMs": 48749,
+      "workerMs": 48744,
+      "exportBytes": 17692014,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 353530K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 95,
+        "UNRESOLVED": 18066,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1976,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 1976,
+            "UNKNOWN": 203,
+            "MATCH": 95
+          },
+          "paths": {
+            "NO_MATCH": 2200,
+            "UNKNOWN": 220,
+            "MATCH": 100
+          },
+          "matchedBranches": {
+            "CREATE_CREATURE_TOKEN": 100
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 2085,
+            "UNKNOWN": 189
+          },
+          "paths": {
+            "NO_MATCH": 2317,
+            "UNKNOWN": 203
+          },
+          "matchedBranches": {},
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        }
+      ],
+      "inspectionsMs": {
+        "Doomed Dissenter": 140,
+        "Doomed Traveler": 119,
+        "Magma Opus": 122
+      },
+      "sha256": "0cafb219ba68b31c5fbfa8aaf514361909390adba14525f8bec9b68af5c3be5d"
+    },
+    "plus-counter": {
+      "elapsedMs": 28534,
+      "workerMs": 28526,
+      "exportBytes": 17688120,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 419445K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 836,
+        "UNRESOLVED": 18676,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 625,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17891,
+            "UNKNOWN": 781,
+            "NO_MATCH": 646,
+            "MATCH": 819
+          },
+          "paths": {
+            "UNKNOWN": 887,
+            "NO_MATCH": 801,
+            "MATCH": 861
+          },
+          "matchedBranches": {
+            "COUNTER_PLACEMENT": 845,
+            "COUNTER_MODIFICATION": 16
+          },
+          "declarationPaths": 2549,
+          "actions": 2466,
+          "unsupportedRecords": 30984
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 17891,
+            "UNKNOWN": 499,
+            "NO_MATCH": 1372,
+            "MATCH": 375
+          },
+          "paths": {
+            "UNKNOWN": 576,
+            "NO_MATCH": 1577,
+            "MATCH": 396
+          },
+          "matchedBranches": {
+            "COUNTER_PLACEMENT": 381,
+            "COUNTER_MODIFICATION": 15
+          },
+          "declarationPaths": 2549,
+          "actions": 2466,
+          "unsupportedRecords": 30984
+        }
+      ],
+      "inspectionsMs": {
+        "Hardened Scales": 62,
+        "Travel Preparations": 64,
+        "Ozolith, the Shattered Spire": 53,
+        "Walking Ballista": 2
+      },
+      "sha256": "edfba2688396d88429388df6094b72486b9865540bebaf3ac5b12f68504aeaf6"
+    },
+    "charge": {
+      "elapsedMs": 31106,
+      "workerMs": 31101,
+      "exportBytes": 13639260,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 544899K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 29,
+        "UNRESOLVED": 17925,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2183,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17891,
+            "NO_MATCH": 2183,
+            "MATCH": 29,
+            "UNKNOWN": 34
+          },
+          "paths": {
+            "NO_MATCH": 2480,
+            "MATCH": 33,
+            "UNKNOWN": 36
+          },
+          "matchedBranches": {
+            "COUNTER_PLACEMENT": 27,
+            "COUNTER_MODIFICATION": 6
+          },
+          "declarationPaths": 2549,
+          "actions": 2466,
+          "unsupportedRecords": 30984
+        }
+      ],
+      "inspectionsMs": {
+        "Astral Cornucopia": 40,
+        "Doubling Season": 34,
+        "Winding Constrictor": 34,
+        "Power Conduit": 64
+      },
+      "sha256": "8f37a7d40d4732ab0346aa6216729c2ee2318042b7c97bde596aa2c9aa5928d1"
+    },
+    "independent": {
+      "elapsedMs": 29906,
+      "workerMs": 29898,
+      "exportBytes": 17644896,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 520927K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 15,
+        "UNRESOLVED": 18057,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2065,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 1864,
+            "UNKNOWN": 227,
+            "MATCH": 183
+          },
+          "paths": {
+            "NO_MATCH": 2086,
+            "UNKNOWN": 243,
+            "MATCH": 191
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 191
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "MATCH": 1526,
+            "UNKNOWN": 267,
+            "NO_MATCH": 481
+          },
+          "paths": {
+            "MATCH": 1636,
+            "UNKNOWN": 319,
+            "NO_MATCH": 565
+          },
+          "matchedBranches": {
+            "CREATE_CREATURE_TOKEN": 1636
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        }
+      ],
+      "inspectionsMs": {
+        "Magma Opus": 60
+      },
+      "sha256": "2cbec5b150f0f11161c780c226e7ea94f77240384bb1a06fe3d197df68273132"
+    },
+    "cross-family": {
+      "elapsedMs": 46314,
+      "workerMs": 46309,
+      "exportBytes": 17672740,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 336013K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 212,
+        "UNRESOLVED": 19676,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 249,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 1864,
+            "UNKNOWN": 227,
+            "MATCH": 183
+          },
+          "paths": {
+            "NO_MATCH": 2086,
+            "UNKNOWN": 243,
+            "MATCH": 191
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 191
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 17891,
+            "NO_MATCH": 2183,
+            "MATCH": 29,
+            "UNKNOWN": 34
+          },
+          "paths": {
+            "NO_MATCH": 2480,
+            "MATCH": 33,
+            "UNKNOWN": 36
+          },
+          "matchedBranches": {
+            "COUNTER_PLACEMENT": 27,
+            "COUNTER_MODIFICATION": 6
+          },
+          "declarationPaths": 2549,
+          "actions": 2466,
+          "unsupportedRecords": 30984
+        }
+      ],
+      "inspectionsMs": {
+        "Pitiless Plunderer": 51,
+        "Doubling Season": 46
+      },
+      "sha256": "bc53633f61909db11671ec1485835a40840e03821dc5941d2454eb59eb7a3674"
+    },
+    "attribute": {
+      "elapsedMs": 17953,
+      "workerMs": 17947,
+      "exportBytes": 21758518,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 608256K, used 478411K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 82,
+        "UNRESOLVED": 1782,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 18273,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 1453,
+            "UNKNOWN": 263,
+            "MATCH": 558
+          },
+          "paths": {
+            "NO_MATCH": 1630,
+            "UNKNOWN": 289,
+            "MATCH": 601
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 601
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        },
+        {
+          "cards": {
+            "MATCH": 1892,
+            "NO_MATCH": 18165,
+            "UNKNOWN": 80
+          },
+          "paths": {},
+          "matchedBranches": {},
+          "declarationPaths": 0,
+          "actions": 0,
+          "unsupportedRecords": 0
+        }
+      ],
+      "inspectionsMs": {
+        "Solemn Simulacrum": 26,
+        "Pirate's Pillage": 23
+      },
+      "sha256": "dfd27dbb3a208552d0fbca5daae51f04ac55e07f3239259b38cf76d92618e877"
+    },
+    "narrow": {
+      "elapsedMs": 7657,
+      "workerMs": 7655,
+      "exportBytes": 11521241,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 609280K, used 475558K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 101,
+        "UNRESOLVED": 4186,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 19,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 3885,
+            "NO_MATCH": 279,
+            "UNKNOWN": 54,
+            "MATCH": 88
+          },
+          "paths": {
+            "NO_MATCH": 314,
+            "UNKNOWN": 57,
+            "MATCH": 92
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 92
+          },
+          "declarationPaths": 463,
+          "actions": 443,
+          "unsupportedRecords": 6210
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 3996,
+            "NO_MATCH": 279,
+            "UNKNOWN": 18,
+            "MATCH": 13
+          },
+          "paths": {
+            "NO_MATCH": 327,
+            "UNKNOWN": 19,
+            "MATCH": 14
+          },
+          "matchedBranches": {
+            "COUNTER_PLACEMENT": 14
+          },
+          "declarationPaths": 360,
+          "actions": 337,
+          "unsupportedRecords": 6048
+        }
+      ],
+      "inspectionsMs": {
+        "Doomed Dissenter": 2,
+        "Astral Cornucopia": 44,
+        "Pitiless Plunderer": 2
+      },
+      "sha256": "24c55ce75ab05fbb040004810d2a6cef1e2c44b44ecc4bcc0c9a6bb39a4f1e3c"
+    },
+    "warm-token": {
+      "elapsedMs": 19672,
+      "workerMs": 19670,
+      "exportBytes": 17611959,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 609280K, used 548468K [0x00000000c0000000, 0x0000000100000000)",
+      "statusCounts": {
+        "CONFIRMED": 1935,
+        "UNRESOLVED": 18182,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 20,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "termCounts": [
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "MATCH": 1935,
+            "UNKNOWN": 319,
+            "NO_MATCH": 20
+          },
+          "paths": {
+            "MATCH": 2111,
+            "UNKNOWN": 381,
+            "NO_MATCH": 28
+          },
+          "matchedBranches": {
+            "CREATE_TOKEN": 2111
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        },
+        {
+          "cards": {
+            "UNEXAMINED": 17863,
+            "MATCH": 1526,
+            "UNKNOWN": 267,
+            "NO_MATCH": 481
+          },
+          "paths": {
+            "MATCH": 1636,
+            "UNKNOWN": 319,
+            "NO_MATCH": 565
+          },
+          "matchedBranches": {
+            "CREATE_CREATURE_TOKEN": 1636
+          },
+          "declarationPaths": 2520,
+          "actions": 2433,
+          "unsupportedRecords": 32244
+        }
+      ],
+      "inspectionsMs": {},
+      "sha256": "a52529032bc65521d45f94887933f59f0b0450013fcef6c5214ffe963542e02e"
+    }
+  },
+  "legacyComposition": {
+    "union": 25054,
+    "require-creature": 36507,
+    "intersection": 31225,
+    "exclude-power": 23399,
+    "include-attribute": 27363,
+    "narrow-commander": 6114,
+    "counter-and-artifact": 19955,
+    "mixed-walker-settings": 38076
+  }
+}
