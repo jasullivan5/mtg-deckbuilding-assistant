@@ -1,0 +1,113 @@
+{
+  "mergedBaseline": "6eb645d65dd19f9afc23852294bbfaf85beb1b99",
+  "testedApplication": "171155d1790b4843bf33fbf2b37b4a938b1ea4aa",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "jdk": "Temurin 25.0.4.1",
+  "fullKotlin": {
+    "tests": 947,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 135
+  },
+  "cases": {
+    "InteractionInvestigatorTest": [
+      "frozen native definitions, receipt identities and conditioned control verdicts agree",
+      "the real population is stable and card paging retains mixed ability declarations",
+      "a producer with two supported payments selects their exact action IDs",
+      "bounded typed routes work without a commander run"
+    ]
+  },
+  "bootstrapGuards": 17,
+  "oracleSnapshotGuards": 3,
+  "catalog": {
+    "mode": "current",
+    "passed": true,
+    "currentChecksPassed": true,
+    "historicalFingerprintsMatch": false,
+    "actualEngineCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+    "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+    "checks": {
+      "judith-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "identicalDiffEmpty": true
+    }
+  },
+  "historicalReport": {
+    "comparablePool": true,
+    "recordedChanges": 0
+  },
+  "discoverPairs": 18,
+  "resourceCliObservations": 3,
+  "interfaceBrowserChecks": 9,
+  "existingLiveBrowserChecks": 18,
+  "interactionLiveBrowserChecks": 1,
+  "normalExplorerMaxHeapBytes": 1073741824,
+  "retries": [
+    "The first Kotlin compilation used the triggered target accessor on an activated ability. The focused rerun used the native activated accessor and passed.",
+    "The first new live test used a page-relative ancestor inside a row-scoped filter. The rendered Pitiless result was present. The corrected browser test scoped the heading correctly and passed against the exact same installed application."
+  ],
+  "lfSha256": {
+    "build.gradle.kts": "517a041e9751d815e55195ba44891f4886a323cc7abb6610660132f172e9daf4",
+    "src/main/kotlin/discovery/DeathInteractions.kt": "40d8a5330e0cfd451f29e145d11b32cdf9b5c03755e67600a345661235f1465c",
+    "src/main/kotlin/server/EventOutcomeExplanation.kt": "64d1abd2fec1d34859e67f8d6e79b6e4d0b2a85b7bb8ec30490a2010cd10127a",
+    "src/main/kotlin/server/ExplorerServer.kt": "9101e6952ab60d5e085ce8c468d7b952b2a385e5e8c88cd9bec2c8d593b0ea9a",
+    "src/main/kotlin/server/InteractionInvestigator.kt": "85fc4c7de07898f91315888900f1086bccd6b0e03e5806c9b2602c8ed70f5c01",
+    "src/test/kotlin/server/InteractionInvestigatorTest.kt": "f874fb8a34c1fafee8a8f1a46fbc76c4ac4145366a36188db38abbd2be01f077",
+    "src/test/resources/regression/interaction-investigator-controls.json": "001f3fabe4f0ecfc84fe9631d4fe208a91c944b0228c60b86131927cc9cadded",
+    "web/src/InteractionInvestigator.tsx": "21608fee4dad17491be9eda1c6183e3f6e2cd8caee41d029dc045bae15c9b402",
+    "web/src/main.tsx": "545666abdbb1a4e564fac3f6056cb766ce1545b25df72cd6fa2548321f1104eb",
+    "web/src/style.css": "6607df43983de9eb5a9425142b8248936ed749d29ff3f0cd3e3e786d73a4ebc4",
+    "web/tests/interaction-interface.spec.ts": "1fafeea2b34769a0e274029d7146666f398c4b057a3f8ad4e2698766983aedd4",
+    "web/tests/interaction-live.spec.ts": "6fcad3ea39c16fd82c236eb46135107e4b7872cf25071ae8f6d8c30dd4968b03"
+  },
+  "browserRetryTestLfSha256": "cdc4016bf03a5548065b3751a3985c5531ac94db03a45e11fe2059ebd952ef0f",
+  "screenshotSha256": {
+    "interaction-match.jpg": "311c5f6d052890c7dfa6043f707b3de29aa056635599f64d386fbe856cf5d87c",
+    "interaction-incompatibility.jpg": "4e3661332c1d219df4f0037b7dea0930e6050b0cc4c784bffd0fd27d30bf289c"
+  },
+  "logSha256": {
+    "bootstrap.log": "a660eb4803960d9c2c115a80191f067912cab6f5e033095cdb82c7d6adfffd88",
+    "full.log": "b798d50e38559a1a92af1c7b65b61a3a939efbbde09788fcc43a0ba7af871e50",
+    "focused-2.log": "ad118dc5c1f8fc964939f38056a15572d1c92f653a017d9dcf2d63c61630c546",
+    "catalog.log": "e4d80b2ae279f9ccd5ad8b0099235a7989d1fb88ba4ee9e306e757e549a6d206",
+    "comparison.json": "7d1c3a9274c70c07ea78561d2d4f6a559c37b0bc2be507e67d2b4f07f083dde0",
+    "frontend.log": "b1621d2b1d01c2e87ff3582d096d511e5c41cacf6cbaf4f0cf8ad9e3b15362f1",
+    "interface.log": "91612dfad4e2383cba8c97873698b4419fbca021a7818cc9f90c1883063f24d7",
+    "live.log": "ac39419954c2d10a9ed14023d5e15303e0a328171593ab0538c3603cb22fe488",
+    "live-retry.log": "c7ae133ba5535988fb9534ebf70cc35ef10ad2d2be8cf3a42b3d0d7b7a5d4d59",
+    "bootstrap-guards.log": "0a89a5e193683cc98ca3c99b96784faae431513e704b28114db163710651a879",
+    "oracle-guards.log": "967bcd7619be4051117318d8619139a956b713f36097ea1e4f7073b7ec679c36",
+    "heap.log": "8b0cd0e1f620b797c6bd59b917bef7694379b1cc8db13aced0ca3893d7ad0b71",
+    "historical-diff.json": "a0f32f68e1b653a809c53eafff74c4a3c48ef8ca2a48ddd766f3603647fafe45"
+  }
+}

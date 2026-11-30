@@ -1,0 +1,565 @@
+{
+  "baselineCensus": {
+    "application": "6eb645d65dd19f9afc23852294bbfaf85beb1b99",
+    "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "physicalCards": 21699,
+    "producers": {
+      "cards": 1995,
+      "actions": 2088,
+      "declarations": 2162,
+      "verdicts": {
+        "MATCH": 129,
+        "UNKNOWN": 2033
+      },
+      "supportedShapes": {
+        "MATCH:CHOSEN_CONTROLLED_PERMANENT": 62,
+        "MATCH:SELF": 67,
+        "UNKNOWN:ACTIVATION_COST:atom": 453,
+        "UNKNOWN:ACTIVATION_COST:cost": 42,
+        "UNKNOWN:ACTIVATION_COST:costs[0]": 2,
+        "UNKNOWN:ACTIVATION_COST:costs[1]": 350,
+        "UNKNOWN:ACTIVATION_COST:costs[2]": 310,
+        "UNKNOWN:ACTIVATION_COST:costs[3]": 1,
+        "UNKNOWN:ACTIVATION_COST:costs[4]": 1,
+        "UNKNOWN:ALTERNATIVE_CASTING_COST:atom": 8,
+        "UNKNOWN:CASTING_COST:additionalCosts[0]": 3,
+        "UNKNOWN:CASTING_COST:atom": 101,
+        "UNKNOWN:EFFECT:action": 55,
+        "UNKNOWN:EFFECT:body": 3,
+        "UNKNOWN:EFFECT:effect": 220,
+        "UNKNOWN:EFFECT:effects[0]": 139,
+        "UNKNOWN:EFFECT:effects[1]": 43,
+        "UNKNOWN:EFFECT:effects[2]": 41,
+        "UNKNOWN:EFFECT:effects[3]": 19,
+        "UNKNOWN:EFFECT:effects[4]": 3,
+        "UNKNOWN:EFFECT:effects[5]": 4,
+        "UNKNOWN:EFFECT:effects[7]": 1,
+        "UNKNOWN:EFFECT:ifEmpty": 1,
+        "UNKNOWN:EFFECT:otherwise": 19,
+        "UNKNOWN:EFFECT:reflexiveEffect": 2,
+        "UNKNOWN:EFFECT:spellEffect": 14,
+        "UNKNOWN:EFFECT:suffer": 61,
+        "UNKNOWN:EFFECT:then": 29,
+        "UNKNOWN:OPTIONAL_CASTING_COST:atom": 29,
+        "UNKNOWN:RESOLUTION_COST:atom": 28,
+        "UNKNOWN:RESOLUTION_COST:cost": 49,
+        "UNKNOWN:RESOLUTION_COST:effects[1]": 2
+      }
+    },
+    "responders": {
+      "cards": 1149,
+      "actions": 1184,
+      "declarations": 1184,
+      "verdicts": {
+        "MATCH": 311,
+        "NO_MATCH": 3,
+        "UNKNOWN": 870
+      },
+      "supportedShapes": {
+        "MATCH:ANY:ZoneChangeEvent": 51,
+        "MATCH:OTHER:ZoneChangeEvent": 30,
+        "MATCH:SELF:ZoneChangeEvent": 230,
+        "NO_MATCH:ZoneChangeEvent": 3,
+        "UNKNOWN:AnyOf": 4,
+        "UNKNOWN:CardsPutIntoGraveyardEvent": 7,
+        "UNKNOWN:CreatureDealtDamageBySourceDiesEvent": 13,
+        "UNKNOWN:CreaturesYouControlDiedEvent": 15,
+        "UNKNOWN:ExploitedEvent": 2,
+        "UNKNOWN:PermanentsSacrificedEvent": 77,
+        "UNKNOWN:ZoneChangeEvent": 752
+      }
+    },
+    "responderRestrictions": {
+      "OPPONENT:NONTOKEN:MATCH": 30,
+      "OPPONENT:NONTOKEN:NO_MATCH": 281,
+      "OPPONENT:TOKEN:MATCH": 24,
+      "OPPONENT:TOKEN:NO_MATCH": 287,
+      "YOU:NONTOKEN:MATCH": 302,
+      "YOU:NONTOKEN:NO_MATCH": 9,
+      "YOU:TOKEN:MATCH": 277,
+      "YOU:TOKEN:NO_MATCH": 34
+    },
+    "linkedOutcomeKinds": {
+      "CREATE_TOKEN": 150,
+      "DEAL_PLAYER_DAMAGE": 43,
+      "DRAW_CARDS": 55,
+      "FORCED_SACRIFICE": 6,
+      "GAIN_LIFE": 51,
+      "LOSE_LIFE": 42
+    }
+  },
+  "baselineRuntime": {
+    "health": {
+      "status": "ready",
+      "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "engineMode": "app-stable",
+      "applicationRevision": "6eb645d65dd19f9afc23852294bbfaf85beb1b99"
+    },
+    "discover": [
+      {
+        "elapsedMs": 15243,
+        "bytes": 2488240
+      },
+      {
+        "elapsedMs": 10704,
+        "bytes": 2488240
+      }
+    ]
+  },
+  "candidateRuntime": {
+    "discover": [
+      {
+        "bytes": 2488240,
+        "elapsedMs": 15717
+      },
+      {
+        "bytes": 2488240,
+        "elapsedMs": 14323
+      }
+    ],
+    "heap": {
+      "afterQueries": "garbage-first heap   total reserved 1048576K, committed 480256K, used 300325K [0x00000000c0000000, 0x0000000100000000)",
+      "before": "garbage-first heap   total reserved 1048576K, committed 401408K, used 314368K [0x00000000c0000000, 0x0000000100000000)",
+      "afterDiscover": "garbage-first heap   total reserved 1048576K, committed 784384K, used 470021K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "health": {
+      "status": "ready",
+      "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "engineMode": "app-stable",
+      "applicationRevision": "171155d1790b4843bf33fbf2b37b4a938b1ea4aa"
+    },
+    "queries": [
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 300,
+            "declarations": 302
+          },
+          "NO_MATCH": {
+            "cards": 32,
+            "declarations": 32
+          },
+          "UNKNOWN": {
+            "cards": 828,
+            "declarations": 850
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 12959,
+        "cardsWithRecordings": 4,
+        "case": "Seer default",
+        "indexBuilt": true,
+        "serverMs": 12945,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "",
+        "bytes": 33623,
+        "paths": []
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 300,
+            "declarations": 302
+          },
+          "NO_MATCH": {
+            "cards": 32,
+            "declarations": 32
+          },
+          "UNKNOWN": {
+            "cards": 828,
+            "declarations": 850
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 89,
+        "cardsWithRecordings": 4,
+        "case": "Seer default warm",
+        "indexBuilt": false,
+        "serverMs": 80,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "",
+        "bytes": 33621,
+        "paths": []
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 45,
+            "declarations": 45
+          },
+          "NO_MATCH": {
+            "cards": 803,
+            "declarations": 814
+          },
+          "UNKNOWN": {
+            "cards": 321,
+            "declarations": 325
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 31,
+        "cardsWithRecordings": 2,
+        "case": "Seer token",
+        "indexBuilt": false,
+        "serverMs": 27,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Pitiless Plunderer",
+        "bytes": 3722,
+        "paths": [
+          {
+            "reasons": [
+              "At least one object, controller, token and ownership assignment satisfies both declarations."
+            ],
+            "recordings": 1,
+            "event": "another creature you control dies",
+            "verdict": "MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 45,
+            "declarations": 45
+          },
+          "NO_MATCH": {
+            "cards": 803,
+            "declarations": 814
+          },
+          "UNKNOWN": {
+            "cards": 321,
+            "declarations": 325
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 41,
+        "cardsWithRecordings": 2,
+        "case": "Haruspex token exclusion",
+        "indexBuilt": false,
+        "serverMs": 37,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Grim Haruspex",
+        "bytes": 3284,
+        "paths": [
+          {
+            "reasons": [
+              "The trigger excludes this token status."
+            ],
+            "recordings": 0,
+            "event": "another nontoken creature you control dies",
+            "verdict": "NO_MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 70,
+            "declarations": 70
+          },
+          "NO_MATCH": {
+            "cards": 761,
+            "declarations": 766
+          },
+          "UNKNOWN": {
+            "cards": 344,
+            "declarations": 348
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 20,
+        "cardsWithRecordings": 3,
+        "case": "Haruspex nontoken",
+        "indexBuilt": false,
+        "serverMs": 16,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Grim Haruspex",
+        "bytes": 3992,
+        "paths": [
+          {
+            "reasons": [
+              "At least one object, controller, token and ownership assignment satisfies both declarations."
+            ],
+            "recordings": 1,
+            "event": "another nontoken creature you control dies",
+            "verdict": "MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 29,
+            "declarations": 29
+          },
+          "NO_MATCH": {
+            "cards": 939,
+            "declarations": 958
+          },
+          "UNKNOWN": {
+            "cards": 196,
+            "declarations": 197
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 18,
+        "cardsWithRecordings": 0,
+        "case": "Opposing controller",
+        "indexBuilt": false,
+        "serverMs": 15,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Blood Artist",
+        "bytes": 3375,
+        "paths": [
+          {
+            "reasons": [
+              "At least one object, controller, token and ownership assignment satisfies both declarations."
+            ],
+            "recordings": 0,
+            "event": "creature dies",
+            "verdict": "MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 71,
+            "declarations": 71
+          },
+          "NO_MATCH": {
+            "cards": 766,
+            "declarations": 772
+          },
+          "UNKNOWN": {
+            "cards": 337,
+            "declarations": 341
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 19,
+        "cardsWithRecordings": 1,
+        "case": "Borrowed creature",
+        "indexBuilt": false,
+        "serverMs": 14,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Zulaport Cutthroat",
+        "bytes": 4047,
+        "paths": [
+          {
+            "reasons": [
+              "At least one object, controller, token and ownership assignment satisfies both declarations."
+            ],
+            "recordings": 1,
+            "event": "creature you control dies",
+            "verdict": "MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 250,
+            "declarations": 250
+          },
+          "NO_MATCH": {
+            "cards": 163,
+            "declarations": 165
+          },
+          "UNKNOWN": {
+            "cards": 757,
+            "declarations": 769
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 20,
+        "cardsWithRecordings": 1,
+        "case": "Responder self",
+        "indexBuilt": false,
+        "serverMs": 14,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Doomed Dissenter",
+        "bytes": 3697,
+        "paths": [
+          {
+            "reasons": [
+              "At least one object, controller, token and ownership assignment satisfies both declarations."
+            ],
+            "recordings": 1,
+            "event": "this creature dies",
+            "verdict": "MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 70,
+            "declarations": 70
+          },
+          "NO_MATCH": {
+            "cards": 761,
+            "declarations": 766
+          },
+          "UNKNOWN": {
+            "cards": 344,
+            "declarations": 348
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 30,
+        "cardsWithRecordings": 1,
+        "case": "Mogg self",
+        "indexBuilt": false,
+        "serverMs": 27,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Zulaport Cutthroat",
+        "bytes": 3880,
+        "paths": [
+          {
+            "reasons": [
+              "At least one object, controller, token and ownership assignment satisfies both declarations."
+            ],
+            "recordings": 1,
+            "event": "creature you control dies",
+            "verdict": "MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 0,
+            "declarations": 0
+          },
+          "NO_MATCH": {
+            "cards": 1149,
+            "declarations": 1184
+          },
+          "UNKNOWN": {
+            "cards": 0,
+            "declarations": 0
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 35,
+        "cardsWithRecordings": 0,
+        "case": "Mogg cannot sacrifice another",
+        "indexBuilt": false,
+        "serverMs": 31,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Zulaport Cutthroat",
+        "bytes": 3126,
+        "paths": [
+          {
+            "reasons": [
+              "This payment sacrifices the producer itself."
+            ],
+            "recordings": 0,
+            "event": "creature you control dies",
+            "verdict": "NO_MATCH",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      },
+      {
+        "counts": {
+          "MATCH": {
+            "cards": 45,
+            "declarations": 45
+          },
+          "NO_MATCH": {
+            "cards": 803,
+            "declarations": 814
+          },
+          "UNKNOWN": {
+            "cards": 321,
+            "declarations": 325
+          }
+        },
+        "physicalCards": 21699,
+        "elapsedMs": 20,
+        "cardsWithRecordings": 2,
+        "case": "Unsupported sacrifice event",
+        "indexBuilt": false,
+        "serverMs": 17,
+        "evaluated": {
+          "cards": 1149,
+          "declarations": 1184
+        },
+        "selected": "Mayhem Devil",
+        "bytes": 2726,
+        "paths": [
+          {
+            "reasons": [
+              "This native event is outside the interpreted battlefield-to-graveyard trigger family."
+            ],
+            "recordings": 0,
+            "event": "a player sacrifices a permanent",
+            "verdict": "UNKNOWN",
+            "path": "script.triggeredAbilities[0]"
+          }
+        ]
+      }
+    ]
+  },
+  "quietSameProcess": {
+    "afterIndexDiscoverMs": [
+      9464,
+      9689
+    ],
+    "initialDiscoverMs": 15293,
+    "beforeIndexDiscoverMs": [
+      10934,
+      9767
+    ],
+    "health": {
+      "status": "ready",
+      "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "engineMode": "app-stable",
+      "applicationRevision": "171155d1790b4843bf33fbf2b37b4a938b1ea4aa"
+    },
+    "coldInteractionMs": 7843,
+    "warmInteractionMs": 49,
+    "retainedDiscoverRun": true,
+    "afterIndexUsedBytes": 427118592,
+    "beforeIndexUsedBytes": 412027904
+  }
+}

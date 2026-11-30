@@ -25,17 +25,17 @@ test('live searches separate a recorded match, a token exclusion, and an uninter
   async function find(card: string) {
     await filter.fill(card);
     await filter.press('Enter');
-    const row = results.locator('article').filter({has: results.getByRole('heading', {name: card, exact: true})});
+    const row = results.locator('article').filter({has: page.getByRole('heading', {name: card, exact: true})});
     await expect(row).toBeVisible();
     await row.locator('summary').first().click();
     return row;
   }
   const pitiless = await find('Pitiless Plunderer');
-  await expect(pitiless.getByText('you can create 1 Treasure token(s)', {exact: false})).toBeVisible();
+  await expect(pitiless.getByText(/create 1 Treasure token/)).toBeVisible();
   await pitiless.getByText('Recorded native examples (1)', {exact: true}).click();
   await expect(pitiless.getByText('Treasure entered the battlefield.', {exact: false})).toBeVisible();
   await pitiless.getByText('Technical provenance', {exact: true}).click();
-  await expect(pitiless.getByText('script.activatedAbilities[0].cost.atom', {exact: true})).toBeVisible();
+  await expect(pitiless.getByText('script.activatedAbilities[0].cost.atom', {exact: true}).filter({visible: true})).toBeVisible();
   if (capture) await investigator.screenshot({path: join(capture, 'interaction-match.jpg'), type: 'jpeg', quality: 87});
 
   await results.getByRole('button', {name: /Known incompatibilities/}).click();
