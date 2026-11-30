@@ -10,6 +10,7 @@ import dev.mtg.assistant.extensions.QualificationState
 import dev.mtg.assistant.objectives.GRAVEYARD_CREATURE_OBJECTIVE
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.EncodeDefault
 
 @Serializable
 enum class FocusedObjective(val id: String) {
@@ -28,8 +29,20 @@ enum class FocusedObjective(val id: String) {
 @Serializable sealed interface CompositionComponent {
     @Serializable @SerialName("focused")
     data class Focused(val objective: FocusedObjective) : CompositionComponent
+    @Serializable @SerialName("configured")
+    data class Configured(val configuration: FocusedConfiguration) : CompositionComponent
     @Serializable @SerialName("attribute")
     data class Attribute(val selector: AttributeSelector) : CompositionComponent
+}
+private val CompositionComponent.family: FocusedObjective? get() = when (this) {
+    is CompositionComponent.Focused -> objective
+    is CompositionComponent.Configured -> configuration.family
+    is CompositionComponent.Attribute -> null
+}
+private val CompositionComponent.key: String get() = when (this) {
+    is CompositionComponent.Focused -> objective.id
+    is CompositionComponent.Configured -> configuration.key
+    is CompositionComponent.Attribute -> "attribute:${selector.name}"
 }
 @Serializable data class CompositionTerm(val role: CompositionRole, val component: CompositionComponent)
 @Serializable data class CompositionRequest(val commander: String, val terms: List<CompositionTerm>, val schemaVersion: Int = 1) {
@@ -38,14 +51,14 @@ enum class FocusedObjective(val id: String) {
         require(commander.isNotBlank() && commander.length <= 200 && commander.none(Char::isISOControl)) {
             "Select one Commander by exact name."
         }
-        require(terms.count { it.component is CompositionComponent.Focused } in 1..2) {
+        require(terms.count { it.component.family != null } in 1..2) {
             "Select one or two focused objectives."
         }
         require(terms.count { it.component is CompositionComponent.Attribute } <= 2) { "Select at most two attributes." }
         require(terms.any { it.role == CompositionRole.INCLUDE }) { "Use Include for at least one component." }
         require(terms.count { it.role == CompositionRole.REQUIRE } <= 2) { "Use at most two Require components." }
         require(terms.count { it.role == CompositionRole.EXCLUDE } <= 1) { "Use at most one Exclude component." }
-        require(terms.map { it.component }.distinct().size == terms.size) { "Use each objective or attribute only once." }
+        require(terms.map { it.component.key }.distinct().size == terms.size) { "Use each objective or attribute only once." }
     }
 }
 
@@ -87,7 +100,9 @@ enum class FocusedObjective(val id: String) {
     val actions: List<ActionEvidence>, val facts: List<MechanicalFact>, val structuralSupport: List<StructuralSupport>,
     val unsupported: List<Unsupported>, val eventOutcomes: List<EventOutcome>, val selfReturns: List<SelfReturnLink>,
     val conditionalArrivals: List<dev.mtg.assistant.objectives.ConditionalArrival>, val stateDependencies: List<StateDependency>,
-    val limitations: List<String>
+    val limitations: List<String>,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val configuration: FocusedConfiguration? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val objectiveKey: String? = null
 )
 @Serializable data class ComposedCardDetail(
     val card: ComposedCard, val eligibility: EligibilityEvidence, val typeLine: String, val oracleText: String,
@@ -160,21 +175,24 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
     init { request.validate() }
     private val population = discoveryPopulation(catalog, request.commander)
     private val definitions = population.roots.sortedBy { it.name }
+    private data class Focus(val index: Int, val family: FocusedObjective, val configuration: FocusedConfiguration?, val key: String)
     private val focused = request.terms.mapIndexedNotNull { index, term ->
-        (term.component as? CompositionComponent.Focused)?.let { index to it.objective }
+        term.component.family?.let { Focus(index, it, (term.component as? CompositionComponent.Configured)?.configuration, term.component.key) }
     }
     val report: CompositionReport = run {
         val scopeByName = definitions.associate { it.name to scope(it, population.byName.getValue(it.name)) }
         val input = definitions.filter { scopeByName.getValue(it.name) == CompositionScope.ELIGIBLE }
         val identityCounts = definitions.mapNotNull { oracleId(it.oracleId) }.groupingBy { it }.eachCount()
-        val findings = focused.associate { (index, _) -> index to mutableMapOf<String, ComponentEvidence>() }
+        val findings = focused.associate { it.index to mutableMapOf<String, ComponentEvidence>() }
         // Bound extraction memory. Only objectives with identical walker options share facts.
-        focused.groupBy { (_, objective) -> focusedExtraction(objective.id) }.forEach { (settings, objectives) ->
+        focused.groupBy { focusedExtraction(it.family.id) }.forEach { (settings, objectives) ->
             input.chunked(1024).forEach { slice ->
                 check(!Thread.currentThread().isInterrupted) { "Composition interrupted" }
                 val extraction = settings.extract(slice)
-                for ((index, objective) in objectives) {
-                    val result = evaluateFocused(catalog, population, slice, objective.id, scopedEvidence = true, extracted = extraction)
+                for (focus in objectives) {
+                    val index = focus.index
+                    val result = evaluateFocused(catalog, population, slice, focus.family.id, scopedEvidence = true, extracted = extraction,
+                        configuration = focus.configuration)
                     val paths = result.results.groupBy({ it.card }, { it.reference() })
                     val diagnostics = result.unsupported.groupingBy { it.card }.eachCount()
                     val byName = findings.getValue(index)
@@ -194,7 +212,7 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
                 if (unique) null else "No unique native Oracle identity is available. This root remains separate.")
             val components = if (status != CompositionScope.ELIGIBLE) emptyList() else request.terms.mapIndexed { termIndex, term ->
                 when (val component = term.component) {
-                    is CompositionComponent.Focused -> findings.getValue(termIndex).getValue(card.name)
+                    is CompositionComponent.Focused, is CompositionComponent.Configured -> findings.getValue(termIndex).getValue(card.name)
                     is CompositionComponent.Attribute -> evaluateAttribute(card, component.selector).let {
                         ComponentEvidence(termIndex, it.verdict, it.reason, attribute = it)
                     }
@@ -221,15 +239,16 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
         val finding = report.cards.getOrNull(index) ?: return null
         val card = definitions[index]
         val extractions = mutableMapOf<FocusedExtraction, PathwayExtractor>()
-        val details = if (finding.scope != CompositionScope.ELIGIBLE) emptyList() else focused.map { (term, objective) ->
-            val settings = focusedExtraction(objective.id)
+        val details = if (finding.scope != CompositionScope.ELIGIBLE) emptyList() else focused.map { focus ->
+            val settings = focusedExtraction(focus.family.id)
             val input = listOf(card)
             val extraction = extractions.getOrPut(settings) { settings.extract(input) }
-            val report = evaluateFocused(catalog, population, input, objective.id, scopedEvidence = true, extracted = extraction)
-            check(report.results.map { it.reference() } == finding.components[term].paths)
-            ComposedFocusedDetail(term, objective, report.results, report.actions, report.facts, report.structuralSupport,
+            val report = evaluateFocused(catalog, population, input, focus.family.id, scopedEvidence = true, extracted = extraction,
+                configuration = focus.configuration)
+            check(report.results.map { it.reference() } == finding.components[focus.index].paths)
+            ComposedFocusedDetail(focus.index, focus.family, report.results, report.actions, report.facts, report.structuralSupport,
                 report.unsupported, report.eventOutcomes, report.selfReturns, report.conditionalArrivals,
-                report.stateDependencies, report.limitations)
+                report.stateDependencies, report.limitations, focus.configuration, focus.key.takeIf { focus.configuration != null })
         }
         val provenance = catalog.provenance(card.name)
         val source = if (provenance.origin == "UPSTREAM_ARGENTUM") DefinitionSources.paths[card.name]?.let {

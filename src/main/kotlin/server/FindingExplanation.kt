@@ -84,6 +84,7 @@ fun mechanic(result: ResultEvidence): String = when {
     result.branch == Contribution.DEATH_ENHANCED_REMOVAL -> "Benefits from a creature dying"
     result.branch == Contribution.REANIMATE_OWN_CREATURE -> "Return from the graveyard"
     result.branch == Contribution.CREATE_CREATURE_TOKEN -> "Create creature tokens"
+    result.branch == Contribution.CREATE_TOKEN -> "Create tokens"
     result.operation == "SACRIFICE" -> "Sacrifice"
     result.operation == "MILL" -> "Mill"
     result.operation == "DISCARD" -> "Discard"
@@ -94,15 +95,18 @@ fun mechanic(result: ResultEvidence): String = when {
     else -> "Other relationships"
 }
 
-fun explain(result: ResultEvidence, action: ActionEvidence? = null): PathwayExplanation {
+fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuration: FocusedConfiguration? = null): PathwayExplanation {
+    val configuredCounter = configuration as? FocusedConfiguration.Counters
+    val recipientType = if (configuredCounter?.recipient == PlacementRecipient.ARTIFACT) "an artifact" else "a creature"
     result.counterPlacement?.let { fact ->
         val summary = if (fact.timing == PlacementTiming.ENTRY)
             "This placement happens as the permanent enters the battlefield. ${fact.action.description}."
         else "${fact.action.description.replace("context target 0", "the chosen target")}."
         val choices = fact.targets.map { "Native target selection: ${it.description}." }
         return PathwayExplanation(summary, fact.action.prerequisites + choices +
-            "The qualifying recipient is a creature you control at the placement checkpoint.",
-            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason }, mechanic(result),
+            "The qualifying recipient is $recipientType you control at the placement checkpoint.",
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
+            configuredCounter?.let { "Places ${it.counter.native.printed} counters" } ?: mechanic(result),
             "Quantity per recipient: ${fact.amount.description}")
     }
     result.counterModifier?.let { fact ->
@@ -127,7 +131,8 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null): PathwayExpl
                 "Active source zones: ${fact.activeZones.joinToString { it.displayName }}.",
                 when { fact.placedByYou -> "The modifier's controller must place the counters."; fact.placedByOpponent -> "An opponent of the modifier's controller must place the counters."; else -> "Any player can place the counters." }) +
                 listOfNotNull("Only placements from effects qualify. Placement costs and turn-based placements are excluded.".takeIf { fact.effectsOnly }),
-            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason }, mechanic(result),
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
+            configuredCounter?.let { "Modifies ${it.counter.native.printed} counter placement" } ?: mechanic(result),
             "Another operation must initiate the placement.")
     }
     result.conditionalCost?.let { cost ->
@@ -158,6 +163,7 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null): PathwayExpl
         isSacrifice -> "This ability ${if (result.costOrEffect.endsWith("COST")) "sacrifices ${if (sacrificeSelf) "this source" else affected} as a cost" else "instructs a player to sacrifice ${if (sacrificeSelf) "this source" else affected}"}. ${if (excludesSource) "The source itself cannot be sacrificed for this instruction. " else ""}A sacrificed nontoken creature you control can contribute to your creature-dies objective if it reaches the graveyard."
         result.branch == Contribution.REANIMATE_OWN_CREATURE -> "This ability moves a card from your graveyard onto your battlefield. This is being checked for returning an original creature card."
         result.branch == Contribution.CREATE_CREATURE_TOKEN -> "This ability creates tokens. This is being checked for creating at least one creature token under your control."
+        result.branch == Contribution.CREATE_TOKEN -> "This ability can create tokens under your control. The configured properties must hold for the same token."
         result.operation == "DESTROY" -> "This ability destroys an affected permanent. This is being checked for causing a nontoken creature you control to die."
         result.operation == "DAMAGE_POTENTIALLY_LETHAL" -> "This ability deals damage. Damage could cause a creature to die only if it is lethal in the actual game."
         result.operation == "TOUGHNESS_REDUCTION" -> "This ability reduces toughness. A creature could die if its toughness becomes zero or less in the actual game."
@@ -186,6 +192,10 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null): PathwayExpl
         requirements += "The original object must be a creature card in your graveyard and the represented movement must put it onto your battlefield."
     if (result.branch == Contribution.CREATE_CREATURE_TOKEN)
         requirements += "The created objects must include at least one creature token under your control when the ability resolves."
+    if (configuration is FocusedConfiguration.Tokens && configuration.key != FocusedObjective.TOKENS.id) {
+        requirements += result.prerequisites
+        requirements += result.decisions.filter { it.stage == "created-token-type" || it.stage == "created-token-subtype" }.map { it.reason }
+    }
     val unknowns = mutableListOf<String>()
     if (result.verdict == Verdict.UNKNOWN) {
         unknowns += "The application has not established that this ability meets the objective."

@@ -1,0 +1,177 @@
+{
+  "application": "d2dda9d703bbd51dd212123830dee1380b13973a",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "sourceSnapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Doomed Dissenter": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/akh/cards/DoomedDissenter.kt",
+      "nativeLfSha256": "79a2180fe92d1e62a96338c6b7597e8754651b0c1832551bb74a2c6823830eab",
+      "oracleId": "11cb509d-21af-48f1-b355-135ebd3e4bd1",
+      "sourcePrinting": "f7c0cf16-81ea-45e3-99cc-4424d59bb44b",
+      "sourceType": "Creature — Human",
+      "sourceRules": "When this creature dies, create a 2/2 black Zombie creature token.",
+      "expected": "CREATURE ZOMBIE",
+      "contrast": "ARTIFACT TREASURE"
+    },
+    "Doomed Traveler": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/DoomedTraveler.kt",
+      "nativeLfSha256": "be81c5c9c991a2a14256d7c73dbc21c3eaace62b81353ef1a27a2ac00a82ba60",
+      "oracleId": "a30907c0-fbde-4fd3-a8c7-f304305fcea7",
+      "sourcePrinting": "8a03d414-bff9-4aba-8b0a-0ed57982251e",
+      "sourceType": "Creature — Human Soldier",
+      "sourceRules": "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+      "expected": "CREATURE",
+      "contrast": "ZOMBIE"
+    },
+    "Pitiless Plunderer": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/PitilessPlunderer.kt",
+      "nativeLfSha256": "d661960782424cf316d085daf4cfd0a04f2d6ac7b99088b31ba2310391c5ffe0",
+      "oracleId": "a784481f-eccb-4112-bb38-04a659319660",
+      "sourcePrinting": "5b5cd187-857a-44dd-8595-a52857a0b753",
+      "sourceType": "Creature — Human Pirate",
+      "sourceRules": "Whenever another creature you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "expected": "ARTIFACT TREASURE",
+      "contrast": "CREATURE ZOMBIE"
+    },
+    "Pirate's Pillage": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/PiratesPillage.kt",
+      "nativeLfSha256": "c42ef959871245e8909da0387dd7bf27dbf1bf8cef211534ef980f214abdea5d",
+      "oracleId": "7a2e866b-9642-495e-b47f-5b13a24373cc",
+      "sourcePrinting": "1097e866-9d24-43b6-bafb-b6da05b47a30",
+      "sourceType": "Sorcery",
+      "sourceRules": "As an additional cost to cast this spell, discard a card.\nDraw two cards and create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "expected": "ARTIFACT TREASURE",
+      "contrast": "CREATURE"
+    },
+    "Scute Swarm": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/znr/cards/ScuteSwarm.kt",
+      "nativeLfSha256": "c18fc30050c5f0929ecd846b2a14918c317f0ce7590c3ae2aec05a2c6d1670b3",
+      "oracleId": "aa854d50-444c-49d9-bfb1-5476b33c1c0b",
+      "sourcePrinting": "ea630ba1-22f9-4a10-bdc6-0d03128214f4",
+      "sourceType": "Creature — Insect",
+      "sourceRules": "Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.",
+      "expected": "conditional ordinary and copy leaves",
+      "contrast": "unresolved guard"
+    },
+    "Sram's Expertise": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/aer/cards/SramsExpertise.kt",
+      "nativeLfSha256": "826eac3ac09c3bd869cf9948be554b9ed04f8b466e9d744587ea42bdcf638fa0",
+      "oracleId": "5cd17347-5558-46f9-b8bb-ae5deeb1f229",
+      "sourcePrinting": "7c6d47b0-4c19-4c19-9e21-54cd87a5e34d",
+      "sourceType": "Sorcery",
+      "sourceRules": "Create three 1/1 colorless Servo artifact creature tokens.\nYou may cast a spell with mana value 3 or less from your hand without paying its mana cost.",
+      "expected": "CREATURE and ARTIFACT from a single Servo template",
+      "contrast": "TREASURE ZOMBIE"
+    },
+    "Magma Opus": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/stx/cards/MagmaOpus.kt",
+      "nativeLfSha256": "dc42331eaca7b39497e62015dd39a28d582d52f73a567f587fc52942079b57b8",
+      "oracleId": "985f9dd7-e693-48ff-9dd6-a1a3cbaa236b",
+      "sourcePrinting": "0fd4a0f7-ba03-4158-95cd-4effe798aec0",
+      "sourceType": "Instant",
+      "sourceRules": "Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.\n{U/R}{U/R}, Discard this card: Create a Treasure token.",
+      "expected": "CREATURE and TREASURE on separate actions",
+      "contrast": "CREATURE TREASURE on one token"
+    },
+    "Solemn Simulacrum": {
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mrd/cards/SolemnSimulacrum.kt",
+      "nativeLfSha256": "7d42b9d11d877ada5277b8bc7103f472172dc263eb036fc86c2257e7c93e53bd",
+      "oracleId": "00c0543c-2a1f-4425-8283-4062d74a1637",
+      "sourcePrinting": "daafd816-f7c1-4630-9e5c-a1e5db570a35",
+      "sourceType": "Artifact Creature — Golem",
+      "sourceRules": "When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.\nWhen this creature dies, you may draw a card.",
+      "expected": "printed ARTIFACT",
+      "contrast": "no generation pathway"
+    },
+    "Travel Preparations": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/TravelPreparations.kt",
+      "nativeLfSha256": "7071d5cfe3fa84d8e476393487d56c4f81d86375e1637e44e3d15ee1fe5183f6",
+      "oracleId": "8432729e-5fd4-4661-8b79-e41b1d03eb7b",
+      "sourcePrinting": "41190fb8-f5d5-4a8b-bdc8-a4516e7075b5",
+      "sourceType": "Sorcery",
+      "sourceRules": "Put a +1/+1 counter on each of up to two target creatures.\nFlashback {1}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "expected": "PLUS_ONE_PLUS_ONE CREATURE direct",
+      "contrast": "CHARGE"
+    },
+    "Hardened Scales": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/HardenedScales.kt",
+      "nativeLfSha256": "7ea2d7ff0f11eae27aabc551951ce9452158cf42e24bddde4bf5049619a91bd8",
+      "oracleId": "a1f3da21-af6d-450e-bf0b-985d158418e6",
+      "sourcePrinting": "99cfd1a8-49fd-4cc0-96f2-f9f159ce5d55",
+      "sourceType": "Enchantment",
+      "sourceRules": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.",
+      "expected": "PLUS_ONE_PLUS_ONE CREATURE modifier",
+      "contrast": "CHARGE"
+    },
+    "Doubling Season": {
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rav/cards/DoublingSeason.kt",
+      "nativeLfSha256": "2cae226a61f984dd6cab491d04fed95690df096b9a0ee09b51a276fd1cdf964f",
+      "oracleId": "01546b7d-a233-4176-8843-d732074dc5b6",
+      "sourcePrinting": "f2c4f80e-84a0-463b-82c3-5c6503809351",
+      "sourceType": "Enchantment",
+      "sourceRules": "If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.\nIf an effect would put one or more counters on a permanent you control, it puts twice that many of those counters on that permanent instead.",
+      "expected": "CHARGE ARTIFACT and PLUS_ONE_PLUS_ONE CREATURE modifiers",
+      "contrast": "requires a qualifying effect"
+    },
+    "Winding Constrictor": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/aer/cards/WindingConstrictor.kt",
+      "nativeLfSha256": "d0b59935f81eaf535c21d8d6b878951bab4e06908ba1830b3d212fd0c977592f",
+      "oracleId": "c9404d7d-a026-4082-9fcb-1ab571a136b5",
+      "sourcePrinting": "107c8aa8-c8f8-4cbf-821b-bd2cb33354f0",
+      "sourceType": "Creature — Snake",
+      "sourceRules": "If one or more counters would be put on an artifact or creature you control, that many plus one of each of those kinds of counters are put on that permanent instead.\nIf you would get one or more counters, you get that many plus one of each of those kinds of counters instead.",
+      "expected": "CHARGE ARTIFACT and PLUS_ONE_PLUS_ONE CREATURE modifiers",
+      "contrast": "player counters are a separate relationship"
+    },
+    "Ozolith, the Shattered Spire": {
+      "nativePath": "mtg-sets/2023/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mom/cards/OzolithTheShatteredSpire.kt",
+      "nativeLfSha256": "629969228466e565d294a200db662be29546be4c6f76ec656e6e2cb60557f668",
+      "oracleId": "41fed659-237c-4d8e-ad31-d17fa0d3f764",
+      "sourcePrinting": "1d5bab94-362e-45e6-8988-69e2b2c681b1",
+      "sourceType": "Legendary Artifact",
+      "sourceRules": "If one or more +1/+1 counters would be put on an artifact or creature you control, that many plus one +1/+1 counters are put on it instead.\n{1}{G}, {T}: Put a +1/+1 counter on target artifact or creature you control. Activate only as a sorcery.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "expected": "PLUS_ONE_PLUS_ONE CREATURE direct and modifier",
+      "contrast": "CHARGE"
+    },
+    "Astral Cornucopia": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bng/cards/AstralCornucopia.kt",
+      "nativeLfSha256": "1dbc9dcb9d1ef559d6d8e153cc318d7355990c5615a0d4d1903fdcfa87a4a194",
+      "oracleId": "1bc42024-52da-4d93-8b47-544f0a4a72a1",
+      "sourcePrinting": "31f19637-c75e-4bcf-b7b7-5da3284d240d",
+      "sourceType": "Artifact",
+      "sourceRules": "This artifact enters with X charge counters on it.\n{T}: Choose a color. Add one mana of that color for each charge counter on this artifact.",
+      "expected": "CHARGE ARTIFACT entry with positive X",
+      "contrast": "PLUS_ONE_PLUS_ONE"
+    },
+    "Walking Ballista": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/aer/cards/WalkingBallista.kt",
+      "nativeLfSha256": "08b720d45b4c4dc207904371aa5064f7c25bbaf0237274a994c774e130860657",
+      "oracleId": "4b515bb0-f275-4400-8032-3173b799ab40",
+      "sourcePrinting": "5272436e-74f0-44c4-a291-ea8ebc3f1525",
+      "sourceType": "Artifact Creature — Construct",
+      "sourceRules": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+      "expected": "PLUS_ONE_PLUS_ONE ARTIFACT and CREATURE direct",
+      "contrast": "consumption is not placement"
+    },
+    "Power Conduit": {
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mrd/cards/PowerConduit.kt",
+      "nativeLfSha256": "17f828da1883572cfd024d1b9d6dd1666a6c6251b2aec7d43e6bd741127e4a43",
+      "oracleId": "2e358f7e-c282-4b92-8255-1436c99cda49",
+      "sourcePrinting": "b4634637-ba33-4849-b647-d33018a02f39",
+      "sourceType": "Artifact",
+      "sourceRules": "{T}, Remove a counter from a permanent you control: Choose one —\n• Put a charge counter on target artifact.\n• Put a +1/+1 counter on target creature.",
+      "expected": "CHARGE ARTIFACT and PLUS_ONE_PLUS_ONE CREATURE separate modes",
+      "contrast": "counter paid as cost is not placement"
+    },
+    "Hunted Horror": {
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rav/cards/HuntedHorror.kt",
+      "nativeLfSha256": "49807ab3cf33f8df5ff9f20e177e21633aa23a24b7407f39f66d7788d2e173e8",
+      "oracleId": "3469463e-ed4d-44bb-81f3-42bbe09d34ad",
+      "sourcePrinting": "02f74866-d0ea-42ce-bc44-500219fb73d4",
+      "sourceType": "Creature — Horror",
+      "sourceRules": "Trample\nWhen this creature enters, target opponent creates two 3/3 green Centaur creature tokens with protection from black.",
+      "expected": "supported opponent-created tokens",
+      "contrast": "our control"
+    }
+  }
+}

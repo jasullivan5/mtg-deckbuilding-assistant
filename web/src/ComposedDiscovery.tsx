@@ -6,9 +6,54 @@ const attributes = {
 } as const;
 type Selector = keyof typeof attributes;
 type Role = 'INCLUDE' | 'REQUIRE' | 'EXCLUDE';
-type Component = {type: 'focused'; objective: string} | {type: 'attribute'; selector: Selector};
+const tokenTypes = {ANY: 'Any supported token', CREATURE: 'Creature', ARTIFACT: 'Artifact'};
+const subtypes = {ANY: 'Any subtype', TREASURE: 'Treasure', ZOMBIE: 'Zombie'};
+const counters = {PLUS_ONE_PLUS_ONE: '+1/+1', CHARGE: 'Charge'};
+const recipients = {CREATURE: 'Creature', ARTIFACT: 'Artifact'};
+type TokenConfiguration = {type: 'tokens'; tokenType: keyof typeof tokenTypes; subtype: keyof typeof subtypes};
+type CounterConfiguration = {type: 'counters'; counter: keyof typeof counters; recipient: keyof typeof recipients};
+type Configuration = TokenConfiguration | CounterConfiguration;
+type Component = {type: 'focused'; objective: string} | {type: 'configured'; configuration: Configuration} | {type: 'attribute'; selector: Selector};
 type Term = {role: Role; component: Component};
-type EditorTerm = {id: number; role: Role; kind: Component['type']; value: string};
+type EditorTerm = {id: number; role: Role; kind: 'focused' | 'attribute'; value: string; configuration?: Configuration};
+const defaultTokens: TokenConfiguration = {type: 'tokens', tokenType: 'ANY', subtype: 'ANY'};
+const defaultCounters: CounterConfiguration = {type: 'counters', counter: 'PLUS_ONE_PLUS_ONE', recipient: 'CREATURE'};
+
+function configuredLabel(configuration: Configuration) {
+  if (configuration.type === 'counters') {
+    const counter = configuration.counter === 'CHARGE' ? 'charge' : '+1/+1';
+    return `Place ${counter} counters on ${recipients[configuration.recipient].toLowerCase()}s I control`;
+  }
+  const subtype = configuration.subtype === 'ANY' ? '' : `${subtypes[configuration.subtype]} `;
+  const type = configuration.tokenType === 'ANY' ? '' : `${tokenTypes[configuration.tokenType].toLowerCase()} `;
+  return `Create ${subtype}${type}tokens under my control`;
+}
+
+function ConfigurationEditor({configuration, index, onChange}: {
+  configuration: Configuration; index: number; onChange: (configuration: Configuration) => void;
+}) {
+  function property<K extends string>(name: string, value: K, choices: Record<K, string>, update: (value: K) => void) {
+    return <label>{name}<select aria-label={`Component ${index} ${name.toLowerCase()}`} value={value}
+      onChange={e => update(e.target.value as K)}>
+      {Object.entries(choices).map(([key, label]) => <option key={key} value={key}>{String(label)}</option>)}
+    </select></label>;
+  }
+  return <div className="composition-properties">
+    <div className="composition-property-fields">
+      {configuration.type === 'tokens' ? <>
+        {property('Token type', configuration.tokenType, tokenTypes, tokenType => onChange({...configuration, tokenType}))}
+        {property('Token subtype', configuration.subtype, subtypes, subtype => onChange({...configuration, subtype}))}
+      </> : <>
+        {property('Counter type', configuration.counter, counters, counter => onChange({...configuration, counter}))}
+        {property('Recipient type', configuration.recipient, recipients, recipient => onChange({...configuration, recipient}))}
+      </>}
+    </div>
+    <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
+    <p className="hint">{configuration.type === 'tokens'
+      ? 'Type and subtype describe the same token the ability creates.'
+      : 'Recipient type describes the permanent receiving the counters. A modifier needs a qualifying placement.'}</p>
+  </div>;
+}
 type Verdict = 'MATCH' | 'UNKNOWN' | 'UNEXAMINED' | 'NO_MATCH';
 const categories = {
   CONFIRMED: 'Confirmed matches', UNRESOLVED: 'Needs evidence', EXCLUDED: 'Excluded by evidence',
@@ -85,6 +130,7 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
     attribute: Object.entries(attributes),
   };
   function label({component}: Term) {
+    if (component.type === 'configured') return configuredLabel(component.configuration);
     return component.type === 'focused'
       ? objectives.find(obj => obj.id === component.objective)?.label ?? component.objective
       : attributes[component.selector];
@@ -124,7 +170,8 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
   async function submit() {
     setBusy(true); onRunning(true); setRun(undefined); clearPage(); setError('');
     setCategory('CONFIRMED'); setOffset(0); setQuery('');
-    const encoded: Term[] = terms.map(({role, kind, value}) => ({role, component: kind === 'focused'
+    const encoded: Term[] = terms.map(({role, kind, value, configuration}) => ({role, component: configuration
+      ? {type: 'configured', configuration} : kind === 'focused'
       ? {type: 'focused', objective: value} : {type: 'attribute', selector: value as Selector}}));
     try { setRun(await api<Run>('composition', {schemaVersion: 1, commander, terms: encoded})); }
     catch (error) { setError(errorMessage(error)); }
@@ -142,9 +189,17 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
           {terms.map((term, index) => <div className="composition-term" key={term.id}>
             <label>{term.kind === 'focused' ? 'Focused objective' : 'Attribute'}
               <select aria-label={`Component ${index + 1} ${term.kind === 'focused' ? 'objective' : 'attribute'}`} value={term.value}
-                onChange={e => update(term.id, {value: e.target.value})}>
+                onChange={e => {
+                  const value = e.target.value;
+                  update(term.id, {value, configuration: value === 'configure-tokens' ? defaultTokens
+                    : value === 'configure-counters' ? defaultCounters : undefined});
+                }}>
                 {options[term.kind].map(([id, name]) => <option value={id} key={id}
                   disabled={terms.some(other => other.id !== term.id && other.kind === term.kind && other.value === id)}>{name}</option>)}
+                {term.kind === 'focused' && <optgroup label="Configure an objective">
+                  <option value="configure-tokens">Configure token creation</option>
+                  <option value="configure-counters">Configure counter placement</option>
+                </optgroup>}
               </select></label>
             <label>Role<select aria-label={`Component ${index + 1} role`} value={term.role} onChange={e => update(term.id, {role: e.target.value as Role})}>
               {(['INCLUDE', 'REQUIRE', 'EXCLUDE'] as const).map(role => <option key={role} value={role}>{roleLabel(role)}</option>)}
@@ -152,6 +207,8 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
             <button type="button" aria-label={`Remove component ${index + 1}`}
               disabled={term.kind === 'focused' && focusedCount === 1}
               onClick={() => setTerms(terms.filter(other => other.id !== term.id))}>Remove</button>
+            {term.configuration && <ConfigurationEditor configuration={term.configuration} index={index + 1}
+              onChange={configuration => update(term.id, {configuration})}/>}
           </div>)}
           <div className="actions">
             <button type="button" disabled={focusedCount === 2 || objectives.length < 2} onClick={() => add('focused')}>Add objective</button>
@@ -239,7 +296,7 @@ function CardReasons({inspector, terms, label}: {inspector: Inspector; terms: Te
       const focus = detail.focused[index];
       return <section className="composition-reason" key={component.termIndex}>
         <h3>{roleLabel(term.role)} · {label(term)}</h3>
-        <p><strong>{decisionLabel(term.role, component.verdict)}</strong> · {term.component.type === 'focused' ? 'Focused objective' : 'Printed attribute'}</p>
+        <p><strong>{decisionLabel(term.role, component.verdict)}</strong> · {term.component.type === 'attribute' ? 'Printed attribute' : 'Focused objective'}</p>
         <p>{component.reason}</p>
         {component.attribute?.characteristic && <p>{component.attribute.characteristic}{component.attribute.face && ` · ${component.attribute.face}`}</p>}
         {focus?.results.map((result, resultIndex) => {

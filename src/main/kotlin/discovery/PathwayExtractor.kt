@@ -2,6 +2,8 @@ package dev.mtg.assistant.discovery
 
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.core.CounterType
+import com.wingedsheep.sdk.core.CardType
+import com.wingedsheep.sdk.core.Keyword
 import com.wingedsheep.sdk.core.ManaCost
 import com.wingedsheep.sdk.model.CardDefinition
 import com.wingedsheep.sdk.model.CardLayout
@@ -187,6 +189,8 @@ internal fun deathDependency(c: Condition): Pair<Verdict,ObjectScope> = when(c) 
 class PathwayExtractor(private val inspectCardEntries: Boolean = false, private val inspectStateDependencies: Boolean = false,
                        private val inspectCounters: Boolean = false) {
     val counterPlacements = mutableListOf<CounterPlacement>()
+    internal val counterSourceTypes = mutableMapOf<Pair<String, String>, Set<CardType>>()
+    internal val tokenSubjects = mutableMapOf<String, CreatedTokenSubject>()
     val counterModifiers = mutableListOf<CounterPlacementModifier>()
     val stateDependencies = mutableListOf<StateDependency>()
     private var stateRootPath: String? = null
@@ -228,6 +232,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
 
     fun extract(cards: List<CardDefinition>): PathwayExtractor {
         counterPlacements.clear(); counterModifiers.clear()
+        counterSourceTypes.clear()
+        tokenSubjects.clear()
         pathways.clear(); actions.clear(); unsupported.clear(); structuralSupport.clear(); facts.clear(); eventOutcomes.clear(); selfReturns.clear(); stateDependencies.clear()
         for(c in cards) { card=c; inspectDefinition(c,"front") }
         if (inspectStateDependencies) linkConditionalBranches()
@@ -302,10 +308,15 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             removal.effect.tree(),dependency=dependency,dependencyVerdict=all(listOf(dep.first,improvement,targetCompatible,removal.confidence,frame.guardConfidence)),circumstances=circumstances("DEPENDENCY",dep.second,frame))
     }
     private fun inspectDefinition(def: CardDefinition, label: String) {
+        if (inspectCounters) counterSourceTypes[card.name to label] = def.typeLine.cardTypes
         inspectScript(def.script,label,def.isCreature,def.isClass,def.manaCost,def.keywordAbilities,def.isAura)
         def.backFace?.let { inspectDefinition(it,"$label.backFace") }
         def.flipSide?.let { inspectDefinition(it,"$label.flipSide") }
-        def.cardFaces.forEachIndexed { i,f -> inspectScript(f.script,"$label.cardFaces[$i]:${f.name}",f.typeLine.isCreature,f.typeLine.isClass,f.manaCost,aura=f.typeLine.isAura) }
+        def.cardFaces.forEachIndexed { i,f ->
+            val faceLabel = "$label.cardFaces[$i]:${f.name}"
+            if (inspectCounters) counterSourceTypes[card.name to faceLabel] = f.typeLine.cardTypes
+            inspectScript(f.script,faceLabel,f.typeLine.isCreature,f.typeLine.isClass,f.manaCost,aura=f.typeLine.isAura)
+        }
     }
     private fun inspectScript(script: CardScript, label: String, creature: Boolean, isClass: Boolean, manaCost: ManaCost, keywordAbilities: List<KeywordAbility> = emptyList(), aura: Boolean = false) {
         face=label; selfCreature=creature; baseCastingCosts=script.additionalCosts; linkedExileProducers=0
@@ -851,6 +862,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         var copySource: String? = null
         var unresolved = emptyList<String>()
         var characteristics = emptyList<String>()
+        var subject: CreatedTokenSubject? = null
         fun copiedType(ex: CopyExceptions,base: Verdict): Verdict = ex.overrideCardTypes?.let {
             if(com.wingedsheep.sdk.core.CardType.CREATURE in it) Verdict.MATCH else Verdict.NO_MATCH
         } ?: if(com.wingedsheep.sdk.core.CardType.CREATURE in ex.addedCardTypes) Verdict.MATCH else base
@@ -866,23 +878,32 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         when(e) {
             is CreateTokenEffect -> {
                 receiver=e.controller;amount=e.count;creature=Verdict.MATCH
+                val types = setOfNotNull(CardType.CREATURE, CardType.ARTIFACT.takeIf { e.artifactToken }, CardType.ENCHANTMENT.takeIf { e.enchantmentToken })
+                subject = CreatedTokenSubject(types, e.creatureTypes.takeIf { e.creatureTypesFromChoice == null },
+                    Keyword.CHANGELING in e.keywords)
                 template="Native creature template: ${e.name ?: e.creatureTypes.joinToString()}"
                 characteristics=listOf("Creature", "colors=${e.colors}","subtypes=${e.creatureTypes}","P/T=${e.dynamicPower ?: e.power}/${e.dynamicToughness ?: e.toughness}","entry/delayed riders and granted abilities retained in native node")
             }
             is CreatePredefinedTokenEffect -> {
                 receiver=e.controller;amount=e.dynamicCount ?: DynamicAmount.Fixed(e.count)
                 val def=com.wingedsheep.mtg.sets.tokens.PredefinedTokens.allTokens.firstOrNull { it.name==e.tokenType }
+                subject = def?.let {
+                    CreatedTokenSubject(it.typeLine.cardTypes, it.typeLine.subtypes.map { subtype -> subtype.value }.toSet(),
+                        it.isCreature && Keyword.CHANGELING in it.keywords)
+                }
                 creature=def?.let { if(it.isCreature) Verdict.MATCH else Verdict.NO_MATCH } ?: Verdict.UNKNOWN
                 template="PredefinedTokens:${e.tokenType}"
                 characteristics=def?.let { listOf("Native type line=${it.typeLine}","Native template=${it.name}") } ?: emptyList()
                 if(def==null) unresolved=listOf("Unregistered predefined token template ${e.tokenType}")
             }
             is CreateTokenCopyOfSourceEffect -> {
+                subject = e.copyExceptions.overrideCardTypes?.let { CreatedTokenSubject(types = it) }
                 amount=DynamicAmount.Fixed(e.count);copySource="Self copiable values"
                 creature=copiedType(e.copyExceptions,if(grantedSource) Verdict.UNKNOWN else if(selfCreature) Verdict.MATCH else Verdict.NO_MATCH)
                 template="Native source copy; merged exceptions=${e.copyExceptions}"
             }
             is CreateTokenCopyOfTargetEffect -> {
+                subject = e.copyExceptions.overrideCardTypes?.let { CreatedTokenSubject(types = it) }
                 receiver=e.controller;amount=e.count;copySource=e.target.toString()
                 val requirement=when(val t=e.target) { is EffectTarget.ContextTarget->frame.targets.getOrNull(t.index);is EffectTarget.BoundVariable->frame.targets.find { it.id==t.name };else->null }
                 val moved=frame.movementTargets[requirement?.id?.let { "target:$it" } ?: e.target.toString()]
@@ -907,6 +928,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed")+
             if(copySource!=null) listOf("Copy requires a legal available source with appropriate copiable characteristics, not merely a temporary animation") else emptyList()
         val detail=TokenCreation(creature,amount,positive,template,copySource,frame.tokenEvent ?: path,characteristics)
+        subject?.let { tokenSubjects["$actionId|$path|CREATE_TOKEN"] = it }
         facts+=MechanicalFact("$actionId|$path|CREATE_TOKEN",card.name,face,actionId,path,FactKind.CREATE_TOKEN,"CREATE_TOKEN","EFFECT",
             GameObjectFilter.Any,destinationZone=Zone.BATTLEFIELD,destinationController=controller,confidence=confidence,
             prerequisites=prerequisites,native=e.tree(),binding=copySource,selection="One correlated native token template/group; quantity=$amount",

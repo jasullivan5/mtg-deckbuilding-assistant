@@ -1,0 +1,72 @@
+package dev.mtg.assistant.discovery
+
+import com.wingedsheep.sdk.core.CardType
+import com.wingedsheep.sdk.core.CounterType
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable enum class CreatedTokenType { ANY, CREATURE, ARTIFACT }
+@Serializable enum class CreatedTokenSubtype(val nativeName: String?) { ANY(null), TREASURE("Treasure"), ZOMBIE("Zombie") }
+@Serializable enum class PlacementCounter(val native: CounterType) {
+    PLUS_ONE_PLUS_ONE(CounterType.PLUS_ONE_PLUS_ONE), CHARGE(CounterType.CHARGE)
+}
+@Serializable enum class PlacementRecipient { CREATURE, ARTIFACT }
+
+/** Both families bind YOU to the affected subject. The counter placer is independent. */
+@Serializable sealed interface FocusedConfiguration {
+    @Serializable @SerialName("tokens")
+    data class Tokens(val tokenType: CreatedTokenType, val subtype: CreatedTokenSubtype) : FocusedConfiguration
+
+    @Serializable @SerialName("counters")
+    data class Counters(val counter: PlacementCounter, val recipient: PlacementRecipient) : FocusedConfiguration
+}
+
+internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
+    is FocusedConfiguration.Tokens -> FocusedObjective.TOKENS
+    is FocusedConfiguration.Counters -> FocusedObjective.COUNTERS
+}
+
+internal val FocusedConfiguration.key: String get() = when (this) {
+    is FocusedConfiguration.Tokens ->
+        if (tokenType == CreatedTokenType.CREATURE && subtype == CreatedTokenSubtype.ANY) family.id
+        else "tokens:${tokenType.name}:${subtype.name}"
+    is FocusedConfiguration.Counters ->
+        if (counter == PlacementCounter.PLUS_ONE_PLUS_ONE && recipient == PlacementRecipient.CREATURE) family.id
+        else "counters:${counter.name}:${recipient.name}"
+}
+
+/** Known characteristics from one native template. Null preserves an unresolved characteristic set. */
+@Serializable data class CreatedTokenSubject(
+    val types: Set<CardType>? = null,
+    val subtypes: Set<String>? = null,
+    val allCreatureTypes: Boolean = false
+) {
+    fun subtypeVerdict(subtype: CreatedTokenSubtype): Verdict {
+        val name = subtype.nativeName ?: return Verdict.MATCH
+        if (subtype == CreatedTokenSubtype.ZOMBIE && allCreatureTypes) return Verdict.MATCH
+        return subtypes?.let {
+            if (it.any { value -> value.equals(name, ignoreCase = true) }) Verdict.MATCH else Verdict.NO_MATCH
+        } ?: Verdict.UNKNOWN
+    }
+}
+
+internal fun configuredTokenFacts(extracted: PathwayExtractor, configuration: FocusedConfiguration.Tokens): List<EvaluatedFact> {
+    val query = when (configuration.tokenType) {
+        CreatedTokenType.CREATURE -> tokenCreationFacts(extracted.facts)
+        else -> FactQuery(extracted.facts.filter { it.kind == FactKind.CREATE_TOKEN })
+            .where(operationIs(FactKind.CREATE_TOKEN)).where(entersUnder(Controller.YOU)).where(quantityCanBePositive())
+    }
+    return query.execute().map { evaluated ->
+        val subject = extracted.tokenSubjects[evaluated.fact.id] ?: CreatedTokenSubject()
+        val typeDecision = if (configuration.tokenType == CreatedTokenType.ARTIFACT) {
+            val verdict = subject.types?.let { if (CardType.ARTIFACT in it) Verdict.MATCH else Verdict.NO_MATCH } ?: Verdict.UNKNOWN
+            Decision("created-token-type", verdict, "MECHANICAL", "Artifact required. Native token card types: ${subject.types ?: "unresolved"}.")
+        } else null
+        val subtypeDecision = configuration.subtype.takeUnless { it == CreatedTokenSubtype.ANY }?.let {
+            Decision("created-token-subtype", subject.subtypeVerdict(it), "MECHANICAL",
+                "${it.nativeName} required on this token. Native token subtypes: ${subject.subtypes ?: "unresolved"}." +
+                    if (subject.allCreatureTypes) " Native changeling gives the token every creature type." else "")
+        }
+        evaluated.copy(decisions = evaluated.decisions + listOfNotNull(typeDecision, subtypeDecision))
+    }
+}
