@@ -73,6 +73,8 @@ Stop with **Ctrl+C** in that terminal. No separate frontend server needs cleanup
 
 Open **Mechanical Verification Lab** under the collapsed **Developer research index**, or expand **Archived execution investigation** in a supported finding, to run a curated position in the local Argentum engine. See the [three guided investigations](MECHANICAL_VERIFICATION_LAB.md).
 
+The same index contains **Interaction Investigator**. Select a sacrifice-producing card and event conditions to browse potential death responders, incompatibilities and unresolved declarations. It works before a Commander discovery run. [Guided searches and evidence](INTERACTION_INVESTIGATOR.md)
+
 Windows PowerShell 7/JDK 21 was executed. Other platforms are not claimed tested for the launch script.
 
 ## Try three inspections

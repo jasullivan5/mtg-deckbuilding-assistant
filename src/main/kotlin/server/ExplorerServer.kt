@@ -42,6 +42,7 @@ internal class ExplorerServer(
     private val worker = Executors.newSingleThreadExecutor()
     private val requests = ThreadPoolExecutor(4, 4, 0L, TimeUnit.MILLISECONDS, ArrayBlockingQueue(16))
     private val occupied = AtomicBoolean(false)
+    private val interactions by lazy { InteractionInvestigator(catalog, revision) }
     private val progress = ResearchProgressService(catalog, revision,
         System.getenv("EXPLORER_ORACLE_SNAPSHOT")?.takeIf { it.isNotBlank() }?.let(Path::of))
     @Volatile private var latest: StoredRun? = null
@@ -119,6 +120,21 @@ internal class ExplorerServer(
                 x.json(200, labListing()); return
             }
             "/api/v1/lab/execute" -> { executeScenario(x); return }
+            "/api/v1/interactions/producer" -> {
+                val request = x.readRequest<InteractionProducerRequest>("Supply an exact producing card name.") {
+                    require(validInteractionText(it.producer, 200))
+                } ?: return
+                runResearch(x) { _, _ -> interactionResponse { exportResponse(interactions.producer(request.producer)) } }
+                return
+            }
+            "/api/v1/interactions/search" -> {
+                val request = x.readRequest<InteractionSearchRequest>("Supply a producer, its action ID, and bounded search conditions.") {
+                    require(validInteractionText(it.producer, 200) && validInteractionText(it.actionId, 400))
+                    require(it.name.length <= 120 && it.name.none(Char::isISOControl) && it.page in 0..500)
+                } ?: return
+                runResearch(x) { _, _ -> interactionResponse { exportResponse(interactions.search(request)) } }
+                return
+            }
         }
         if (path.startsWith("/api/v1/runs/")) { evidence(x, path); return }
         if (path.startsWith("/api/")) { x.json(404, ApiError("NOT_FOUND", "Unknown API route or method.")); return }
@@ -128,6 +144,14 @@ internal class ExplorerServer(
     private data class Response(val status: Int, val body: JsonElement? = null, val write: ((HttpExchange)->Unit)? = null)
     // Keep the original typed immutable report until streaming; a second complete JSON tree can exhaust 1 GB.
     private inline fun <reified T> exportResponse(value:T)=Response(200,write={ exchange->exchange.json(200,value) })
+    private fun validInteractionText(value: String, max: Int) =
+        value.isNotBlank() && value.length <= max && value.none(Char::isISOControl)
+
+    private fun interactionResponse(work: () -> Response): Response = try { work() }
+    catch (e: InteractionInputError) {
+        Response(if (e.code == "PRODUCER_NOT_FOUND") 404 else 422,
+            reportJson.encodeToJsonElement(ApiError(e.code, checkNotNull(e.message))))
+    }
     @Serializable private data class LabRequest(val scenarioId: String)
 
     private fun executeScenario(x: HttpExchange) {

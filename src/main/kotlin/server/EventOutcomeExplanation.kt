@@ -51,10 +51,11 @@ private fun eventObject(filter: GameObjectFilter): String {
     }
     return "${token}creature$relation"
 }
-internal fun incomingEvent(o: EventOutcome): String {
-    val event=o.event.trigger as? EventPattern.ZoneChangeEvent ?: return o.event.trigger.description
-    val subject=when(o.event.binding) {
-        TriggerBinding.SELF -> if(o.event.sourceIsCreature) "this creature" else "this source"
+internal fun incomingEvent(o: EventOutcome): String = incomingEvent(o.event)
+internal fun incomingEvent(context: EventContext): String {
+    val event=context.trigger as? EventPattern.ZoneChangeEvent ?: return context.trigger.description
+    val subject=when(context.binding) {
+        TriggerBinding.SELF -> if(context.sourceIsCreature) "this creature" else "this source"
         TriggerBinding.OTHER -> "another ${eventObject(event.filter).removePrefix("a ").removePrefix("an ")}"
         TriggerBinding.ATTACHED -> "the attached object (${event.filter.description})"
         else -> eventObject(event.filter)

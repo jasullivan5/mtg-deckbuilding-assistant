@@ -45,6 +45,22 @@
 .progress-obstacles li { padding: 2px 0 15px 8px; border-bottom: 1px solid #42575c; }
 .research-archive { margin: 18px 0; font-size: 13px; color: #b6c6c8; }
 .research-archive summary { cursor: pointer; padding: 8px 0; }
+.interaction-producer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin: 16px 0; }
+.interaction-payment { padding: 8px 14px; border-left: 3px solid #89b7a3; background: #203238; margin: 18px 0; }
+.interaction-payment p { margin: 6px 0; }
+.interaction-conditions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; border: 1px solid #42575c; border-radius: 6px; padding: 12px; margin: 0; min-width: 0; }
+.interaction-conditions legend { padding: 0 6px; font-size: 13px; color: #c2e3d5; }
+.interaction-card { border-top: 1px solid #42575c; padding: 8px 0 12px; }
+.interaction-card h4 { font: 400 22px/1.3 Georgia, serif; margin: 8px 0; }
+.interaction-card .interaction-path { margin: 0; }
+.interaction-path > summary > span { display: inline-block; margin: 0 8px 4px 0; }
+.interaction-verdict { border: 1px solid #6f8b7e; border-radius: 5px; padding: 3px 6px; color: #d0eadb; font-size: 12px; }
+.interaction-verdict.no_match { border-color: #9c786e; color: #f0c6bb; }
+.interaction-verdict.unknown { border-color: #9d8b5e; color: #ead4a4; }
+.interaction-recording { border-left: 2px solid #63817e; padding-left: 12px; }
+.interaction-pagination { align-items: center; margin-top: 16px; }
+@media (max-width: 800px) { .interaction-conditions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .interaction-conditions, .interaction-producer { grid-template-columns: minmax(0, 1fr); } }
 .progress-page pre { max-height: 400px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
 @media (max-width: 800px) {
   .progress-headlines { grid-template-columns: repeat(2,minmax(0,1fr)); }

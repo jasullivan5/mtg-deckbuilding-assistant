@@ -110,7 +110,7 @@ private fun GameObjectFilter.hasBoundControllers(): Boolean {
 
 /** Join only two explicitly selected declarations. Use one token/owner assignment on both sides. */
 fun evaluateDeathInteraction(producer: DeathProducer, responder: DeathResponder,
-    conditions: DeathPairConditions = DeathPairConditions()): DeathInteraction {
+    conditions: DeathPairConditions = DeathPairConditions(), explain: Boolean = false): DeathInteraction {
     val pay = producer.supportedPayment()
     val trigger = responder.boundedEvent()
     val sourcePayment = pay == Verdict.MATCH && producer.ability().cost == AbilityCost.SacrificeSelf
@@ -119,16 +119,23 @@ fun evaluateDeathInteraction(producer: DeathProducer, responder: DeathResponder,
         else listOf(conditions.subject)
     val tokens = if (conditions.token == DeathToken.ANY) listOf(DeathToken.TOKEN,DeathToken.NONTOKEN) else listOf(conditions.token)
     val owners = if (conditions.owner == DeathOwner.ANY) listOf(DeathOwner.PAYER,DeathOwner.OPPONENT) else listOf(conditions.owner)
+    val exclusions = linkedSetOf<String>()
     val evaluated = subjects.flatMap { subject -> tokens.flatMap { token -> owners.map { owner ->
         val sameCard = producer.action.card == responder.action.card
+        val identityConflict = when {
+            sameCard -> null
+            subject == DeathSubject.RESPONDER && !samePlayer -> "The sacrifice player cannot pay with the opposing responder."
+            responder.event.binding == TriggerBinding.SELF && subject != DeathSubject.RESPONDER -> "This ability requires the responder itself to die."
+            responder.event.binding == TriggerBinding.OTHER && subject == DeathSubject.RESPONDER -> "This ability requires another creature to die."
+            sourcePayment && subject != DeathSubject.PRODUCER -> "This payment sacrifices the producer itself."
+            producer.payment.sacrificeChoice?.excludesSource == true && subject == DeathSubject.PRODUCER && pay == Verdict.MATCH ->
+                "The sacrifice payment excludes the producing permanent."
+            else -> null
+        }
         val identity = when {
             sameCard -> Verdict.UNKNOWN
-            subject == DeathSubject.RESPONDER && !samePlayer -> Verdict.NO_MATCH
-            responder.event.binding == TriggerBinding.SELF && subject != DeathSubject.RESPONDER -> Verdict.NO_MATCH
-            responder.event.binding == TriggerBinding.OTHER && subject == DeathSubject.RESPONDER -> Verdict.NO_MATCH
+            identityConflict != null -> Verdict.NO_MATCH
             pay != Verdict.MATCH -> pay
-            sourcePayment && subject != DeathSubject.PRODUCER -> Verdict.NO_MATCH
-            producer.payment.sacrificeChoice?.excludesSource == true && subject == DeathSubject.PRODUCER -> Verdict.NO_MATCH
             subject == DeathSubject.PRODUCER && producer.sourceIsCreature != true -> Verdict.UNKNOWN
             subject == DeathSubject.RESPONDER && !responder.event.sourceIsCreature -> Verdict.UNKNOWN
             else -> Verdict.MATCH
@@ -139,8 +146,21 @@ fun evaluateDeathInteraction(producer: DeathProducer, responder: DeathResponder,
         val responderOwner = if (payerOwns == samePlayer) Controller.YOU else Controller.OPPONENT
         val eventController = if (samePlayer) Controller.YOU else Controller.OPPONENT
         val filter = producer.payment.compatible(FactConstraints(creature=true,token=status,owner=payerOwner,sourceController=Controller.YOU))
-        val event = eventIntersection(responder.event,ZoneEventRequirement(Zone.BATTLEFIELD,Zone.GRAVEYARD,
-            controller=eventController,token=status,owner=responderOwner))
+        val eventRequirement = ZoneEventRequirement(Zone.BATTLEFIELD,Zone.GRAVEYARD,
+            controller=eventController,token=status,owner=responderOwner)
+        val event = eventIntersection(responder.event,eventRequirement)
+        if (explain) {
+            identityConflict?.let(exclusions::add)
+            if (trigger == Verdict.NO_MATCH) exclusions += "This trigger excludes the sacrifice or required departure."
+            if (filter == Verdict.NO_MATCH) exclusions += "This creature assignment fails the native sacrifice filter."
+            if (event == Verdict.NO_MATCH) {
+                val reasons = listOfNotNull(
+                    "The trigger excludes this token status.".takeIf { eventIntersection(responder.event,eventRequirement.copy(token=null)) != Verdict.NO_MATCH },
+                    "The dying creature's controller fails the trigger requirement.".takeIf { eventIntersection(responder.event,eventRequirement.copy(controller=null)) != Verdict.NO_MATCH },
+                    "The dying creature's owner fails the trigger requirement.".takeIf { eventIntersection(responder.event,eventRequirement.copy(owner=null)) != Verdict.NO_MATCH })
+                exclusions += reasons.ifEmpty { listOf("This death assignment fails the native event filter.") }
+            }
+        }
         val printedToken = if (subject != DeathSubject.OTHER && token == DeathToken.TOKEN) Verdict.UNKNOWN else Verdict.MATCH
         conditions.copy(subject=subject,token=token,owner=owner) to all(listOf(pay,trigger,identity,filter,event,printedToken))
     } } }
@@ -149,5 +169,6 @@ fun evaluateDeathInteraction(producer: DeathProducer, responder: DeathResponder,
         Decision("sacrifice-payment",pay,"MECHANICAL","One bounded native activation payment; the controlled creature must actually reach its owner's graveyard"),
         Decision("responder-event",trigger,"MECHANICAL","Battlefield death binding, filter and detection restrictions"),
         Decision("shared-event",joined,"MECHANICAL","Payer and responder controller are independent; verify target legality, actual payment, destination, detection, stack placement and resolution separately")
-    ),evaluated.filter { it.second == Verdict.MATCH }.map { it.first })
+    ) + if (explain && joined == Verdict.NO_MATCH) exclusions.map { Decision("exclusion",Verdict.NO_MATCH,"MECHANICAL",it) }
+        else emptyList(),evaluated.filter { it.second == Verdict.MATCH }.map { it.first })
 }
