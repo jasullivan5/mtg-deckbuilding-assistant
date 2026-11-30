@@ -258,6 +258,12 @@ test('commander and objective disclosures work before discovery with precise rev
     await page.keyboard.press('Tab');
     await expect(page.getByRole('navigation', {name: 'Primary navigation'}).getByRole('button', {name: destination, exact: true})).toBeFocused();
   }
+  const modes = page.getByRole('navigation', {name: 'Discovery mode'});
+  for (const mode of ['Single objective', 'Compose objectives']) {
+    await page.keyboard.press('Tab');
+    await expect(modes.getByRole('button', {name: mode, exact: true})).toBeFocused();
+  }
+  await expect(modes.getByRole('button', {name: 'Single objective', exact: true})).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Tab'); await expect(page.getByRole('combobox', {name: 'Commander', exact: true})).toBeFocused();
   await page.keyboard.press('Tab'); await expect(page.getByRole('combobox', {name: 'Objective', exact: true})).toBeFocused();
   await page.keyboard.press('Tab'); await expect(page.getByRole('button', {name: 'Find cards', exact: true})).toBeFocused();
