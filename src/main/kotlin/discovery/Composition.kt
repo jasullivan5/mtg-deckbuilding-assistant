@@ -167,19 +167,22 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
         val scopeByName = definitions.associate { it.name to scope(it, population.byName.getValue(it.name)) }
         val input = definitions.filter { scopeByName.getValue(it.name) == CompositionScope.ELIGIBLE }
         val identityCounts = definitions.mapNotNull { oracleId(it.oracleId) }.groupingBy { it }.eachCount()
-        val findings = focused.associate { (index, objective) ->
-            val byName = mutableMapOf<String, ComponentEvidence>()
-            // Bound peak extraction memory while retaining every objective decision per native card.
+        val findings = focused.associate { (index, _) -> index to mutableMapOf<String, ComponentEvidence>() }
+        // Bound extraction memory. Only objectives with identical walker options share facts.
+        focused.groupBy { (_, objective) -> focusedExtraction(objective.id) }.forEach { (settings, objectives) ->
             input.chunked(1024).forEach { slice ->
                 check(!Thread.currentThread().isInterrupted) { "Composition interrupted" }
-                val result = evaluateFocused(catalog, population, slice, objective.id, scopedEvidence = true)
-                val paths = result.results.groupBy({ it.card }, { it.reference() })
-                val diagnostics = result.unsupported.groupingBy { it.card }.eachCount()
-                slice.forEach { card ->
-                    byName[card.name] = focusedEvidence(index, paths[card.name].orEmpty(), diagnostics[card.name] ?: 0)
+                val extraction = settings.extract(slice)
+                for ((index, objective) in objectives) {
+                    val result = evaluateFocused(catalog, population, slice, objective.id, scopedEvidence = true, extracted = extraction)
+                    val paths = result.results.groupBy({ it.card }, { it.reference() })
+                    val diagnostics = result.unsupported.groupingBy { it.card }.eachCount()
+                    val byName = findings.getValue(index)
+                    slice.forEach { card ->
+                        byName[card.name] = focusedEvidence(index, paths[card.name].orEmpty(), diagnostics[card.name] ?: 0)
+                    }
                 }
             }
-            index to byName
         }
         val cards = definitions.mapIndexed { index, card ->
             val status = scopeByName.getValue(card.name)
@@ -217,8 +220,12 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
     fun card(index: Int): ComposedCardDetail? {
         val finding = report.cards.getOrNull(index) ?: return null
         val card = definitions[index]
+        val extractions = mutableMapOf<FocusedExtraction, PathwayExtractor>()
         val details = if (finding.scope != CompositionScope.ELIGIBLE) emptyList() else focused.map { (term, objective) ->
-            val report = evaluateFocused(catalog, population, listOf(card), objective.id, scopedEvidence = true)
+            val settings = focusedExtraction(objective.id)
+            val input = listOf(card)
+            val extraction = extractions.getOrPut(settings) { settings.extract(input) }
+            val report = evaluateFocused(catalog, population, input, objective.id, scopedEvidence = true, extracted = extraction)
             check(report.results.map { it.reference() } == finding.components[term].paths)
             ComposedFocusedDetail(term, objective, report.results, report.actions, report.facts, report.structuralSupport,
                 report.unsupported, report.eventOutcomes, report.selfReturns, report.conditionalArrivals,

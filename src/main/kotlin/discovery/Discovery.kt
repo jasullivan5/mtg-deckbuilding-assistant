@@ -79,12 +79,28 @@ internal fun discoveryPopulation(catalog: Catalog, commanderName: String): Disco
     return DiscoveryPopulation(commander, allowed, roots, eligibility, byName, legal, eligible)
 }
 
+internal enum class FocusedExtraction {
+    STANDARD, GRAVEYARD, STATE_DEPENDENCIES, COUNTERS;
+
+    fun extract(input: List<CardDefinition>): PathwayExtractor = PathwayExtractor(
+        inspectCardEntries = this == GRAVEYARD,
+        inspectStateDependencies = this == STATE_DEPENDENCIES,
+        inspectCounters = this == COUNTERS
+    ).extract(input)
+}
+
+internal fun focusedExtraction(objective: String): FocusedExtraction = when (objective) {
+    GRAVEYARD_CREATURE_OBJECTIVE -> FocusedExtraction.GRAVEYARD
+    DEATH_HISTORY_OBJECTIVE -> FocusedExtraction.STATE_DEPENDENCIES
+    COUNTER_OBJECTIVE -> FocusedExtraction.COUNTERS
+    else -> FocusedExtraction.STANDARD
+}
+
 internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, input: List<CardDefinition>,
-    objective: String, conventionalQuery: String? = null, scopedEvidence: Boolean = false): DiscoveryReport {
+    objective: String, conventionalQuery: String? = null, scopedEvidence: Boolean = false,
+    extracted: PathwayExtractor = focusedExtraction(objective).extract(input)): DiscoveryReport {
     val (commander, allowed, roots, globalEligibility, byName, legal, eligible) = population
     val eligibility = if (scopedEvidence) input.map { byName.getValue(it.name) } else globalEligibility
-    val extracted=PathwayExtractor(inspectCardEntries=objective==GRAVEYARD_CREATURE_OBJECTIVE,inspectStateDependencies=objective==DEATH_HISTORY_OBJECTIVE,
-        inspectCounters=objective==COUNTER_OBJECTIVE).extract(input)
     if(objective != "own-nontoken-creature-deaths") return factObjectiveReport(catalog,commander.name,allowed.map { it.name }.sorted(),conventionalQuery,eligibility,
         linkedMapOf("authored_physical_cards" to roots.size,"upstream_authored_physical_cards" to roots.count { catalog.provenance(it.name).origin=="UPSTREAM_ARGENTUM" },
             "application_extension_physical_cards" to roots.count { catalog.provenance(it.name).origin=="APPLICATION_EXTENSION" },"registry_names_including_faces" to catalog.cards.size,

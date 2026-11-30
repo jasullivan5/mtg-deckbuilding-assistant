@@ -75,6 +75,7 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
   const [selected, setSelected] = useState<Finding>();
   const [inspector, setInspector] = useState<Inspector>();
   const [detailError, setDetailError] = useState('');
+  const [detailRetry, setDetailRetry] = useState(0);
   const detailRef = useRef<HTMLElement>(null);
   const runId = run?.runId;
   const focusedCount = terms.filter(term => term.kind === 'focused').length;
@@ -103,7 +104,7 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
       .then(data => { if (!abort.signal.aborted) setInspector(data); })
       .catch(error => { if (!abort.signal.aborted) setDetailError(errorMessage(error)); });
     return () => abort.abort();
-  }, [runId, selected]);
+  }, [runId, selected, detailRetry]);
 
   function select(finding?: Finding) {
     setInspector(undefined); setDetailError(''); setSelected(finding);
@@ -210,7 +211,8 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
         <section className="detail" id="composed-inspection" aria-label="Composed result inspection" tabIndex={-1} ref={detailRef}>
           <h2>{selected?.card ?? 'Select a card to inspect'}</h2>
           {selected && !inspector && !detailError && <p role="status">Loading card evidence…</p>}
-          {detailError && <p role="alert" className="warning">{detailError}</p>}
+          {detailError && <div><p role="alert" className="warning">{detailError}</p>
+            <button onClick={() => {setDetailError(''); setDetailRetry(detailRetry + 1);}}>Retry card evidence</button></div>}
           {inspector && <CardReasons inspector={inspector} terms={run.report.request.terms} label={label}/>}
         </section>
       </div>
