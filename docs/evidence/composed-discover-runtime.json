@@ -1,0 +1,262 @@
+{
+  "health": {
+    "status": "ready",
+    "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "engineMode": "app-stable",
+    "applicationRevision": "5e4a3934456e0c69711e908f4db100b82760cd4d"
+  },
+  "flags": "33824:\n-XX:-AOTInvokeDynamicLinking -XX:-AOTRecordTraining -XX:-AOTReplayTraining -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:ConcGCThreads=1 -XX:G1ConcRefinementThreads=4 -XX:G1EagerReclaimRemSetThreshold=10 -XX:G1HeapRegionSize=1048576 -XX:G1RemSetArrayOfCardsEntries=10 -XX:G1RemSetHowlMaxNumBuckets=8 -XX:G1RemSetHowlNumBuckets=4 -XX:InitialHeapSize=534773760 -XX:+IntelJccErratumMitigation -XX:MarkStackSize=4194304 -XX:MarkStackSizeMax=536870912 -XX:MaxHeapSize=1073741824 -XX:MaxNewSize=643825664 -XX:MinHeapDeltaBytes=1048576 -XX:MinHeapSize=8388608 -XX:NonNMethodCodeHeapSize=5898240 -XX:NonProfiledCodeHeapSize=122945536 -XX:ProfiledCodeHeapSize=122945536 -XX:ReservedCodeCacheSize=251789312 -XX:+SegmentedCodeCache -XX:SoftMaxHeapSize=1073741824 -XX:+UseCompressedOops -XX:+UseFastUnorderedTimeStamps -XX:+UseG1GC -XX:-UseLargePagesIndividualAllocation -XX:X86ICacheSync=2",
+  "before": "garbage-first heap   total reserved 1048576K, committed 394240K, used 363845K [0x00000000c0000000, 0x0000000100000000)",
+  "queries": {
+    "union": {
+      "elapsedMs": 47673,
+      "workerMs": 47646,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 647168K, used 459491K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 2572,
+        "UNRESOLVED": 17486,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 79,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 18915543,
+      "sha256": "f5486fc7f04022c5a9caf5cef6b5adcbea53649538ec63ee01a7868078dedfa8",
+      "inspected": [
+        "Viscera Seer",
+        "Pitiless Plunderer",
+        "Grim Haruspex",
+        "Doomed Dissenter",
+        "Doomed Traveler",
+        "Scute Swarm"
+      ]
+    },
+    "require-creature": {
+      "elapsedMs": 38155,
+      "workerMs": 38146,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 647168K, used 495739K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 1682,
+        "UNRESOLVED": 9770,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 8685,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 26851335,
+      "sha256": "674cff1705efa9e35d376d6764326e98f3a2af92f74a4d8cc8a62bb7ee988dfd",
+      "inspected": [
+        "Doomed Dissenter"
+      ]
+    },
+    "intersection": {
+      "elapsedMs": 34200,
+      "workerMs": 34197,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 648192K, used 438330K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 155,
+        "UNRESOLVED": 16208,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 3774,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 18925351,
+      "sha256": "b1b0a66b9ab78023279e18d8670bcf2cf2ca45bdf0abde046d9f8230df812af0",
+      "inspected": [
+        "Doomed Dissenter",
+        "Viscera Seer",
+        "Pitiless Plunderer"
+      ]
+    },
+    "exclude-power": {
+      "elapsedMs": 39508,
+      "workerMs": 39504,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 648192K, used 581103K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 991,
+        "UNRESOLVED": 13478,
+        "EXCLUDED": 2296,
+        "NOT_SELECTED": 3372,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 22356909,
+      "sha256": "d08dfa44ec3a6a19e13c0685984876c2d4f059b396846c053e5a29445575f604",
+      "inspected": [
+        "Absolving Lammasu",
+        "Abzan Ascendancy"
+      ],
+      "excludedDeathMatches": 210,
+      "confirmedWithUnresolvedPower": 244,
+      "exampleExcluded": "Absolving Lammasu",
+      "exampleUnresolved": "Abzan Ascendancy"
+    },
+    "include-attribute": {
+      "elapsedMs": 30805,
+      "workerMs": 30798,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 648192K, used 405474K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 12095,
+        "UNRESOLVED": 7840,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 202,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 21509210,
+      "sha256": "079a108c17b2e3d263e24158d159ae0169f5f85edf1635033beb7c37744d86f0",
+      "inspected": [
+        "Walking Corpse",
+        "Forest",
+        "Delver of Secrets",
+        "Llanowar Elves"
+      ]
+    },
+    "narrow-commander": {
+      "elapsedMs": 4216,
+      "workerMs": 4212,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 648192K, used 495755K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 2218,
+        "UNRESOLVED": 2016,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 72,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "eligible": 4306,
+      "scopeCounts": {
+        "ELIGIBLE": 4306,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 15831
+      },
+      "rawBytes": 12389031,
+      "sha256": "b032a3751074bd6abf59972f1f4852ac174413e5b882eb15dff3a7511c0e6f0e",
+      "inspected": [
+        "Doomed Dissenter",
+        "Hill Giant"
+      ]
+    },
+    "warm-union": {
+      "elapsedMs": 40555,
+      "workerMs": 40549,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 648192K, used 469062K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 2572,
+        "UNRESOLVED": 17486,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 79,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 18915543,
+      "sha256": "f5486fc7f04022c5a9caf5cef6b5adcbea53649538ec63ee01a7868078dedfa8",
+      "inspected": []
+    },
+    "counter-and-artifact": {
+      "elapsedMs": 37875,
+      "workerMs": 37868,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 648192K, used 314925K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 2660,
+        "UNRESOLVED": 16992,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 485,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 21747109,
+      "sha256": "6ab0333533a36ead0c0d0a5ea51a17ef3affffdbcd4f4667e16fcd64dc3fed49",
+      "inspected": [
+        "Hardened Scales",
+        "Sol Ring"
+      ]
+    },
+    "mixed-walker-settings": {
+      "elapsedMs": 55040,
+      "workerMs": 55037,
+      "heapAfter": "garbage-first heap   total reserved 1048576K, committed 648192K, used 371894K [0x00000000c0000000, 0x0000000100000000)",
+      "counts": {
+        "CONFIRMED": 2298,
+        "UNRESOLVED": 17833,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 6,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "eligible": 20137,
+      "scopeCounts": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "rawBytes": 17659423,
+      "sha256": "5aeee49110daecc21d5c4187af92ade177fb25b43ff5f00b455b6aef4a9411ee",
+      "inspected": [
+        "Hardened Scales",
+        "Doomed Dissenter"
+      ]
+    }
+  }
+}

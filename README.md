@@ -12,7 +12,7 @@ Install Git, JDK 25, Node 22.12+ and pnpm 11.25.0. Set JAVA_HOME and PATH; the l
 
 Open **http://127.0.0.1:8787** after **Explorer ready** appears. The script builds both layers; catalog startup can take tens of seconds. Stop with **Ctrl+C**. See [guided exercises and API](docs/EXPLORER.md).
 
-**Discover** searches six bounded objectives. **Progress** opens without a discovery run and measures native representation, typed-node interpretation, narrower assurance, reusable historical gains and research obstacles. **Primer** explains the system and evidence limits. Secondary investigations are in the collapsed developer research index. See [Progress definitions, snapshot launch and three guided tasks](docs/RESEARCH_PROGRESS.md).
+**Discover** searches six focused objectives and can combine them with printed selectors under one Commander. **Progress** opens without a discovery run and measures native representation, typed-node interpretation, narrower assurance, reusable historical gains and research obstacles. **Primer** explains the system and evidence limits. Secondary investigations are in the collapsed developer research index. [Composed Discover](docs/COMPOSED_DISCOVER.md) · [Progress definitions and guided tasks](docs/RESEARCH_PROGRESS.md)
 
 ## Current state and authority
 
@@ -20,7 +20,7 @@ The running application and live Git are the living sources of product direction
 
 | Available today | Detail and evidence |
 | --- | --- |
-| Discover: six bounded queries, card imagery/fallbacks, readable findings and prerequisites | [Explorer](docs/EXPLORER.md) and the objective list below |
+| Discover: six focused queries, bounded composition, readable findings and prerequisites | [Explorer](docs/EXPLORER.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) |
 | Progress: representation, bounded commander selection, objective reach, scoped trust and historical gains | [Progress](docs/RESEARCH_PROGRESS.md), [global coverage](docs/GLOBAL_COMMANDER_COVERAGE.md), [verification coverage](docs/VERIFICATION_COVERAGE.md) |
 | Complete printed-payment comparison and phased examination, including two recorded Explicit tap-payment failures | [Cost fidelity](docs/ACTIVATION_COST_FIDELITY.md), [latest examination](docs/PRODUCT_STUDIO_COST_EXAMINATION.md) |
 | Curated fresh native scenarios in **Developer research index** | [Mechanical Verification Lab](docs/MECHANICAL_VERIFICATION_LAB.md); specified positions, not deck simulation |
@@ -28,7 +28,7 @@ The running application and live Git are the living sources of product direction
 
 PRs #37–42 merged the Lab and later Progress/trust capabilities. M1/M2 have explicit bounded experience acceptance; later merges and demonstrations do not imply blanket acceptance or independent qualification. [Milestones](docs/EXPLORER_MILESTONES.md) retains the original plan and acceptance history. Current measurements live in Progress and their revision-bound receipts. Global external measurements require an explicit compatible snapshot; see the Progress guide.
 
-**Card Integration** establishes what cards do and the evidence for that understanding. **Composable Objective Discovery** uses those mechanics to find candidates relative to a player's goals. **Deck Construction and Contextual Evaluation** investigates how well a particular deck might achieve those goals. Discover currently uses a selected commander and six fixed objectives. General composition, objective-first commander exploration, and deck evaluation remain future capabilities. The near-term priority is expanding trustworthy, reusable mechanical understanding and card integration. [Three working models](docs/OBJECTIVE_MODEL.md)
+**Card Integration** establishes what cards do and the evidence for that understanding. **Composable Objective Discovery** uses those mechanics to find candidates relative to a player's goals. **Deck Construction and Contextual Evaluation** investigates how well a particular deck might achieve those goals. Discover currently uses one selected Commander and supports flat Include, Require and Exclude expressions over existing objectives and printed selectors. General objective construction, objective-first Commander exploration and deck evaluation remain research directions. [Three working models](docs/OBJECTIVE_MODEL.md)
 
 | Authority | Home |
 | --- | --- |
