@@ -45,7 +45,7 @@ Adopted product policy requires at least one qualifying causal relationship supp
 
 Explicit product policy excludes basic lands from all discovery results, including attribute-selector results. A future deck assembler can still use basic lands in a legal mana base.
 
-Today's fixed queries use their existing objective-specific policies, including the specialized creature-death admission and its historical removal pathway. The discovery-wide basic-land exclusion is an adopted policy for future implementation. PRs #48 and #49 merged their research records. Earlier role proposals, distinctive-contribution criteria, ordinary-capability and interaction hypotheses, and experimental selector results retain their original findings and evidence. [Contribution research](CONTRIBUTION_VALIDATION.md) · [Admission assessment](OBJECTIVE_ADMISSION_PRINCIPLES.md) · [Selection and composition experiment](SELECTION_COMPOSITION.md)
+Today's focused queries use their existing objective-specific policies, including the specialized creature-death admission and its historical removal pathway. Composed Discover applies the adopted basic-land exclusion. Legacy focused results retain their original card scope. PRs #48 and #49 merged their research records. Earlier role proposals, distinctive-contribution criteria, ordinary-capability and interaction hypotheses, and experimental selector results retain their original findings and evidence. [Contribution research](CONTRIBUTION_VALIDATION.md) · [Admission assessment](OBJECTIVE_ADMISSION_PRINCIPLES.md) · [Selection and composition experiment](SELECTION_COMPOSITION.md)
 
 ### Composition
 
@@ -53,7 +53,7 @@ Today's fixed queries use their existing objective-specific policies, including 
 - **Require** restricts the result to candidates that satisfy the component.
 - **Exclude** removes matching candidates.
 
-The intended result is **(Include A OR Include B) AND Require C AND Require D, excluding E**. Preserve candidate identity, overlapping inclusion reasons, uncertainty, and provenance across the operations. The historical research CLI demonstrated a bounded union and restriction. General production composition, objective construction, and attribute selection remain future capabilities.
+The intended result is **(Include A OR Include B) AND Require C AND Require D, excluding E**. Preserve candidate identity, overlapping inclusion reasons, uncertainty, and provenance across the operations. Production Discover implements a flat subset with up to two focused objectives and two printed attribute selectors. General objective construction remains a future capability. [Composed Discover](COMPOSED_DISCOVER.md)
 
 ### Commander exploration
 
@@ -64,7 +64,7 @@ Commander-first and objective-first are equally valid entry points in the intend
 
 Selecting a commander adds Commander legality and color-identity constraints while preserving the underlying objectives. Selection is optional during exploration and required before assembling a complete Commander deck. Guided exploration should suggest connections grounded in recognized mechanical capabilities. A shared noun or complementary candidate list is insufficient evidence for a card-to-card interaction.
 
-Today Discover uses a selected commander and six fixed objectives, including the merged counter-placement query. Objective-first commander discovery and guided suggestions remain future work. [Current objective inventory](../README.md#current-objectives)
+Today Discover uses one selected Commander and six focused objectives, including the counter-placement query. A player can use an objective individually or combine existing components in the composed workflow. Objective-first Commander discovery remains future work. [Current objective inventory](../README.md#current-objectives)
 
 ## C. Deck Construction and Contextual Evaluation
 

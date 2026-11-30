@@ -30,6 +30,51 @@ class ExplorerServerTest : FunSpec({
     fun post(server: ExplorerServer, route: String, name: String, objective: String? = null) = request(server, route,
         buildJsonObject { put("commander",name); objective?.let { put("objective",it) } }.toString())
 
+    test("composition API bounds pages and shares the latest Discover slot") {
+        val commander = "Krenko, Mob Boss"
+        val legacy = discover(catalog, commander, conventionalQuery = "name:Krenko")
+        val expression = CompositionRequest(commander, listOf(
+            CompositionTerm(CompositionRole.INCLUDE, CompositionComponent.Focused(FocusedObjective.DEATHS)),
+            CompositionTerm(CompositionRole.INCLUDE, CompositionComponent.Attribute(AttributeSelector.CREATURE))))
+        ExplorerServer(catalog, 0, revision = "composition-http", discovery = { _, _ -> legacy }).use { server ->
+            server.start()
+            val focused = reportJson.decodeFromString<RunSummary>(post(server, "discover", commander, objectives.first().id).body())
+            val invalid = request(server, "composition", reportJson.encodeToString(expression.copy(terms = emptyList())))
+            invalid.statusCode() shouldBe 400
+            reportJson.decodeFromString<ApiError>(invalid.body()).message shouldBe "Select one or two focused objectives."
+            val blocked = request(server, "composition", reportJson.encodeToString(expression.copy(commander = "Murder")))
+            blocked.statusCode() shouldBe 422
+            val response = request(server, "composition", reportJson.encodeToString(expression))
+            response.statusCode() shouldBe 200
+            val run = reportJson.decodeFromString<CompositionRunSummary>(response.body())
+            run.report.request shouldBe expression
+            run.report.applicationRevision shouldBe "composition-http"
+            request(server, "runs/${focused.runId}/report").statusCode() shouldBe 410
+            val path = "compositions/${run.runId}"
+            request(server, "$path/page", """{"status":"CONFIRMED","offset":-1}""").statusCode() shouldBe 400
+            request(server, "$path/page", """{"status":"CONFIRMED","size":2000}""").statusCode() shouldBe 400
+            val page = reportJson.decodeFromString<CompositionPage>(request(server, "$path/page", """{"status":"CONFIRMED"}""").body())
+            page.cards.size shouldBe 20
+            page.nextOffset shouldBe 20
+            page.cards.map { it.card } shouldBe page.cards.map { it.card }.sorted()
+            val hill = reportJson.decodeFromString<CompositionPage>(request(server, "$path/page",
+                """{"status":"CONFIRMED","query":"Hill Giant"}""").body()).cards.single()
+            val detail = reportJson.decodeFromString<CompositionInspector>(request(server, "$path/cards/${hill.index}").body()).detail
+            detail.card.components[0].verdict shouldBe ComponentVerdict.UNEXAMINED
+            detail.card.components[1].attribute?.verdict shouldBe ComponentVerdict.MATCH
+            detail.focused.single().results shouldBe emptyList()
+            detail.typeLine.contains("Creature") shouldBe true
+            request(server, "$path/cards/-1").statusCode() shouldBe 404
+            val export = client.send(HttpRequest.newBuilder(URI("http://127.0.0.1:${server.port}/api/v1/$path/report")).build(),
+                HttpResponse.BodyHandlers.ofInputStream())
+            val exported = export.body().use { reportJson.decodeFromStream<CompositionReport>(it) }
+            exported.summary shouldBe run.report
+            exported.cards[hill.index] shouldBe detail.card
+            post(server, "discover", commander, objectives.first().id).statusCode() shouldBe 200
+            request(server, "$path/report").statusCode() shouldBe 410
+        }
+    }
+
     test("Lab registry exposes verified printings and only allows curated fresh runs") {
         ExplorerServer(catalog, 0, revision = "lab-http-test").use { server ->
             server.start()

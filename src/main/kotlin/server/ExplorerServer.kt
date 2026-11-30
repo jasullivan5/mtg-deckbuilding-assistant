@@ -45,7 +45,11 @@ internal class ExplorerServer(
     private val interactions by lazy { InteractionInvestigator(catalog, revision) }
     private val progress = ResearchProgressService(catalog, revision,
         System.getenv("EXPLORER_ORACLE_SNAPSHOT")?.takeIf { it.isNotBlank() }?.let(Path::of))
-    @Volatile private var latest: StoredRun? = null
+    private sealed interface RetainedRun {
+        data class Focused(val run: StoredRun) : RetainedRun
+        data class Composed(val run: StoredComposition) : RetainedRun
+    }
+    @Volatile private var latest: RetainedRun? = null
     private val server = HttpServer.create(InetSocketAddress("127.0.0.1", port), 16)
     val port: Int get() = server.address.port
 
@@ -115,6 +119,7 @@ internal class ExplorerServer(
                 } }; return
             }
             "/api/v1/commander", "/api/v1/discover" -> { research(x, path.endsWith("discover")); return }
+            "/api/v1/composition" -> { compose(x); return }
             "/api/v1/commander-view" -> { research(x, false, true); return }
             "/api/v1/lab/scenarios" -> if (x.requestMethod == "GET") {
                 x.json(200, labListing()); return
@@ -137,6 +142,7 @@ internal class ExplorerServer(
             }
         }
         if (path.startsWith("/api/v1/runs/")) { evidence(x, path); return }
+        if (path.startsWith("/api/v1/compositions/")) { compositionEvidence(x, path); return }
         if (path.startsWith("/api/")) { x.json(404, ApiError("NOT_FOUND", "Unknown API route or method.")); return }
         staticFile(x, path)
     }
@@ -165,17 +171,21 @@ internal class ExplorerServer(
         }
     }
 
-    private inline fun <reified T> HttpExchange.readRequest(message: String, validate: (T) -> Unit = {}): T? {
+    private inline fun <reified T> HttpExchange.readRequest(message: String, showValidation: Boolean = false, validate: (T) -> Unit = {}): T? {
         if (requestMethod != "POST") { json(405, ApiError("METHOD_NOT_ALLOWED", "Use POST with JSON.")); return null }
         if (!requestHeaders.getFirst("Content-Type")?.substringBefore(';')?.trim().equals("application/json", true)) {
             json(415, ApiError("CONTENT_TYPE", "Use application/json.")); return null
         }
         val bytes = requestBody.readNBytes(4097)
         if (bytes.size > 4096) { json(413, ApiError("REQUEST_TOO_LARGE", "Request limit is 4096 bytes.")); return null }
-        return try {
-            reportJson.decodeFromString<T>(bytes.toString(Charsets.UTF_8)).also(validate)
+        val value = try {
+            reportJson.decodeFromString<T>(bytes.toString(Charsets.UTF_8))
         } catch (_: IllegalArgumentException) {
-            json(400, ApiError("INVALID_REQUEST", message)); null
+            json(400, ApiError("INVALID_REQUEST", message)); return null
+        }
+        return try { value.also(validate) }
+        catch (e: IllegalArgumentException) {
+            json(400, ApiError("INVALID_REQUEST", if (showValidation) e.message ?: message else message)); null
         }
     }
 
@@ -203,12 +213,62 @@ internal class ExplorerServer(
                         Response(504, reportJson.encodeToJsonElement(timeoutError()))
                     else {
                         // Publish before releasing the gate: newer requests cannot be overwritten by older handlers.
-                        latest = run
+                        latest = RetainedRun.Focused(run)
                         Response(200, body)
                     }
                 }
             }
         }
+    }
+
+    private fun compose(x: HttpExchange) {
+        val request = x.readRequest<CompositionRequest>("Supply a version 1 composition expression.", showValidation = true) {
+            it.validate()
+        } ?: return
+        runResearch(x, invalidateDiscovery = true) { _, startedNanos ->
+            val inspected = inspectCommander(catalog, request.commander)
+            if (!inspected.selectable) return@runResearch Response(422, reportJson.encodeToJsonElement(ApiError(
+                "COMMANDER_BLOCKED", "This commander cannot be selected in this catalog.", inspected)))
+            val discovery = ComposedDiscovery(catalog, request, revision)
+            val elapsed = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedNanos)
+            val run = StoredComposition(discovery, elapsed)
+            val body = reportJson.encodeToJsonElement(run.summary)
+            if (System.nanoTime() - startedNanos >= TimeUnit.SECONDS.toNanos(timeoutSeconds))
+                Response(504, reportJson.encodeToJsonElement(timeoutError()))
+            else {
+                latest = RetainedRun.Composed(run)
+                Response(200, body)
+            }
+        }
+    }
+
+    private fun compositionEvidence(x: HttpExchange, path: String) {
+        val parts = path.removePrefix("/api/v1/compositions/").split('/')
+        val run = (latest as? RetainedRun.Composed)?.run
+        if (run == null || parts.firstOrNull() != run.id) {
+            x.json(410, ApiError("RUN_EXPIRED", "Only the latest Discover run is retained.")); return
+        }
+        if (parts.size == 2 && parts[1] == "page") {
+            val request = x.readRequest<CompositionPageRequest>("Supply a result category and valid page offset.") { it.validate() } ?: return
+            x.json(200, run.page(request)); return
+        }
+        if (x.requestMethod != "GET") { x.json(405, ApiError("METHOD_NOT_ALLOWED", "Use GET.")); return }
+        if (parts.size == 2 && parts[1] == "report") {
+            x.responseHeaders.set("Content-Disposition", "attachment; filename=composition-${run.id}.json")
+            x.json(200, run.report); return
+        }
+        if (parts.size == 3 && parts[1] == "cards") {
+            val index = parts[2].toIntOrNull()
+            if (index != null && index in run.report.cards.indices) {
+                runResearch(x) { _, _ ->
+                    if ((latest as? RetainedRun.Composed)?.run !== run)
+                        Response(410, reportJson.encodeToJsonElement(ApiError("RUN_EXPIRED", "Only the latest Discover run is retained.")))
+                    else exportResponse(checkNotNull(run.card(index)))
+                }
+                return
+            }
+        }
+        x.json(404, ApiError("NOT_FOUND", "No such card or evidence route in this run."))
     }
 
     private fun runResearch(x: HttpExchange, invalidateDiscovery: Boolean = false, work: (Instant, Long) -> Response) {
@@ -239,7 +299,7 @@ internal class ExplorerServer(
     private fun evidence(x: HttpExchange, path: String) {
         if (x.requestMethod != "GET") { x.json(405, ApiError("METHOD_NOT_ALLOWED", "Use GET.")); return }
         val parts = path.removePrefix("/api/v1/runs/").split('/')
-        val run = latest
+        val run = (latest as? RetainedRun.Focused)?.run
         if (run == null || parts.firstOrNull() != run.id) {
             x.json(410, ApiError("RUN_EXPIRED", "This run is no longer retained. Run discovery again; only the latest run is kept.")); return
         }

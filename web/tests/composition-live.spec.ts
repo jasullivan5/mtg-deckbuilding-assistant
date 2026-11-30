@@ -1,0 +1,82 @@
+import {expect, test} from '@playwright/test';
+import {mkdir} from 'node:fs/promises';
+import {join} from 'node:path';
+
+test.skip(!process.env.EXPLORER_URL, 'Set EXPLORER_URL to a running Kotlin application.');
+const capture = process.env.COMPOSITION_SCREENSHOTS;
+
+test('composed Discover keeps two original inclusion reasons and unresolved pathways visible', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Compose objectives'}).click();
+  const controls = page.getByRole('region', {name: 'Composed discovery controls'});
+  await controls.getByRole('combobox', {name: 'Commander', exact: true}).fill('Kenrith, the Returned King');
+  await controls.getByRole('button', {name: 'Add objective'}).click();
+  await controls.getByRole('combobox', {name: 'Component 2 role'}).selectOption('REQUIRE');
+  await controls.getByRole('combobox', {name: 'Component 1 role'}).selectOption('REQUIRE');
+  const submit = controls.getByRole('button', {name: 'Find composed matches'});
+  await submit.click();
+  await expect(controls.getByRole('alert')).toHaveText('Use Include for at least one component.');
+  await controls.getByRole('combobox', {name: 'Component 1 role'}).selectOption('INCLUDE');
+  await controls.getByRole('combobox', {name: 'Component 2 role'}).selectOption('INCLUDE');
+  await controls.getByRole('combobox', {name: 'Component 2 objective'}).selectOption('create-creature-tokens');
+  const response = page.waitForResponse(r => r.url().endsWith('/api/v1/composition') && r.ok());
+  await submit.focus();
+  await page.keyboard.press('Enter');
+  await expect(controls.getByRole('status')).toHaveText('Evaluating composition…');
+  const summary = await (await response).json();
+  expect(summary.report.counts.CONFIRMED).toBe(2572);
+  await expect(page.getByRole('heading', {name: 'Composed results'})).toBeVisible();
+  const filter = page.getByRole('textbox', {name: 'Filter by card name'});
+  await filter.fill('Doomed Dissenter');
+  const match = page.getByRole('button', {name: 'Doomed Dissenter', exact: true});
+  await expect(match).toBeVisible();
+  await match.focus();
+  await page.keyboard.press('Enter');
+  const detail = page.getByRole('region', {name: 'Composed result inspection'});
+  await expect(detail).toBeFocused();
+  await expect(detail.getByText('Inclusion reason', {exact: true})).toHaveCount(2);
+  await expect(detail.getByRole('heading', {name: 'Include · Create creature tokens'})).toBeVisible();
+  await expect(detail.getByRole('heading', {name: 'Include · My nontoken creatures die'})).toBeVisible();
+  await detail.getByText('Original objective evidence', {exact: true}).first().click();
+  await expect(detail.locator('pre').first()).toContainText('Doomed Dissenter|front|script.triggeredAbilities[0]');
+  await detail.getByText('Original objective evidence', {exact: true}).first().click();
+  if (capture) {
+    await mkdir(capture, {recursive: true});
+    await page.screenshot({path: join(capture, 'composed-desktop.jpg'), type: 'jpeg', quality: 86, fullPage: true});
+  }
+  await page.getByRole('button', {name: /Needs evidence/}).click();
+  await filter.fill('Scute Swarm');
+  await page.getByRole('button', {name: 'Scute Swarm', exact: true}).click();
+  await expect(detail.getByText('An evaluated pathway has an unresolved objective decision.')).toBeVisible();
+  await page.getByRole('button', {name: 'Single objective', exact: true}).click();
+  await expect(page.getByRole('button', {name: 'Find cards', exact: true})).toBeVisible();
+});
+
+test('composed Discover supports attribute-only inclusion and basic-land scope at 390 pixels', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 850});
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Compose objectives'}).click();
+  const controls = page.getByRole('region', {name: 'Composed discovery controls'});
+  await controls.getByRole('combobox', {name: 'Commander', exact: true}).fill('Kenrith, the Returned King');
+  await controls.getByRole('combobox', {name: 'Component 1 objective'}).selectOption('create-creature-tokens');
+  await controls.getByRole('button', {name: 'Add attribute'}).click();
+  await controls.getByRole('combobox', {name: 'Component 2 role'}).selectOption('INCLUDE');
+  await controls.getByRole('button', {name: 'Find composed matches'}).click();
+  await expect(page.getByRole('heading', {name: 'Composed results'})).toBeVisible({timeout: 125_000});
+  const filter = page.getByRole('textbox', {name: 'Filter by card name'});
+  await filter.fill('Walking Corpse');
+  await page.getByRole('button', {name: 'Walking Corpse', exact: true}).click();
+  const detail = page.getByRole('region', {name: 'Composed result inspection'});
+  await expect(detail.getByText('Inclusion reason · Printed attribute', {exact: true})).toBeVisible();
+  await expect(detail.getByText('Inclusion reason', {exact: true})).toHaveCount(1);
+  await expect(detail.getByText('The objective emitted no relevant pathway for this card.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  if (capture) {
+    await mkdir(capture, {recursive: true});
+    await detail.screenshot({path: join(capture, 'composed-narrow.jpg'), type: 'jpeg', quality: 88});
+  }
+  await page.getByRole('button', {name: /Outside scope/}).click();
+  await filter.fill('Forest');
+  await page.getByRole('button', {name: 'Forest', exact: true}).click();
+  await expect(detail.getByText('Basic lands are outside composed Discover.')).toBeVisible();
+});

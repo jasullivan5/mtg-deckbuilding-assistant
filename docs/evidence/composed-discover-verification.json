@@ -1,0 +1,52 @@
+{
+  "application": "5e4a3934456e0c69711e908f4db100b82760cd4d",
+  "browserTestRevision": "5bcea6bb75e37f4e7708625362f198079c0ac56e",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "baseline": "24991c1c709c8e787331d4161897267a459bc6e8",
+  "jdk": "Temurin 25.0.4.1",
+  "kotlin": {
+    "tests": 954,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 136
+  },
+  "commands": [
+    "./scripts/bootstrap.ps1",
+    "python scripts/test-bootstrap.py",
+    "python scripts/test-oracle-snapshot.py",
+    "./dev.ps1 installDist",
+    "./dev.ps1 test --rerun",
+    "bash scripts/verify.sh catalog",
+    "mtg-assistant audit diff --before <merged Judith tokens> --after <candidate Judith tokens>",
+    "mtg-assistant research compose --request <union> --output <new report> [--card Doomed Dissenter]",
+    "mtg-assistant research death-interaction ... --observations docs/evidence/cross-card-death-native.json",
+    "mtg-assistant research resource-chain ... --observations docs/evidence/resource-mana-native.json",
+    "pnpm --dir web build",
+    "pnpm --dir web exec playwright test",
+    "pnpm --dir web exec playwright test tests/composition-live.spec.ts -g '390 pixels'",
+    "pnpm --dir web exec playwright test tests/live.spec.ts -g 'precise review fields'"
+  ],
+  "catalog": "current gate passed; historical fingerprint equality false",
+  "browser": {
+    "initialPassed": 43,
+    "initialFailed": 2,
+    "targetedPassed": 2,
+    "skipped": 0,
+    "browser": "Edge"
+  },
+  "legacyReportsByteIdentical": 18,
+  "supportedHistoricalDiffChanges": 0,
+  "selectedFocusedLegacyParity": 31,
+  "apiAndCliUnionSha256": "f5486fc7f04022c5a9caf5cef6b5adcbea53649538ec63ee01a7868078dedfa8",
+  "runtimeMaxHeapBytes": 1073741824,
+  "screenshots": {
+    "composed-desktop.jpg": "7619382705a15e5218d5c64304de782f166fe48456f494083e5ea6fe60271a78",
+    "composed-narrow.jpg": "f038f3ecbe35541ecb7145f2f33f92b2d5906d8500322fdf26e60bf4e490d034"
+  },
+  "retryNotes": [
+    "The initial full verification was stopped after measurements justified sharing compatible extraction passes.",
+    "The 390 px composition assertion initially targeted part of a combined text node. The full visible attribute reason passed.",
+    "The legacy keyboard test initially skipped the two new mode controls. The corrected test verifies both controls and the original field sequence."
+  ]
+}

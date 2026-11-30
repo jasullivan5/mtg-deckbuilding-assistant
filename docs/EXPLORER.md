@@ -99,6 +99,10 @@ The default body adds only conditions that bridge printed text to the objective 
 
 Only **the latest run** is retained in memory. Starting another discovery invalidates earlier run URLs, including those in other tabs. Expired evidence reports a recovery message; rerun the question. Export complete evidence before replacing a run if you need to retain it. Exports are not imported as live discovery.
 
+### Compose objectives
+
+Within **Discover**, choose **Compose objectives** to mix up to two focused objectives with up to two printed selectors. Include takes a union. Require needs a positive match for each requirement. Exclude removes cards with a supported positive finding and retains unresolved exclusions for inspection. Select any card to read its independent objective reasons, printed characteristics and original evidence. This mode applies the basic-land exclusion. **Single objective** keeps the original workflow. Both modes share the latest-run slot. [Examples, CLI and actual captures](COMPOSED_DISCOVER.md)
+
 ## Local HTTP contract — schema version 1
 
 All API paths start with `/api/v1`. JSON bodies reject unknown fields; commander names use exact native lookup. Browser input never becomes a shell command or filesystem path.
@@ -106,13 +110,17 @@ All API paths start with `/api/v1`. JSON bodies reject unknown fields; commander
 | Method and path | Request | Response |
 | --- | --- | --- |
 | GET /health | none | ready state, actual engine SHA/mode, packaged application revision |
-| GET /objectives | none | five Objective records: exact id, label, legacy explanation, concise capability bullets and optional coverage note |
+| GET /objectives | none | six Objective records with exact ID, label, legacy explanation, capability bullets and optional coverage note |
 | POST /commander | {commander} | unchanged CommanderInspection; HTTP 200 also covers blocked selections |
 | POST /commander-view | {commander, objective} | original inspection plus verified image/fallback, readable card text, color identity, bounded objective connection and applicable scoped evidence; does not run whole-catalog discovery |
 | POST /discover | {commander, objective} | RunSummary: run ID, fresh structural execution mode/time, revisions, scope/counts, limitations and compact card index |
 | GET /runs/{id}/cards/{index} | index from that run's summary | CardEvidence: authored text, exact per-card results/actions/facts/unsupported/support/eligibility/assurance readable restatements, preserved whole-ability projections, concise objective notes, printed-text links and structured evidence fields |
 | GET /runs/{id}/images?indices=0,1 | 1–40 indexes from the current run | Verified printing/face image records or explicit unavailable results |
 | GET /runs/{id}/report | none | streamed LiveDiscovery attachment containing the complete unchanged DiscoveryReport and run provenance |
+| POST /composition | version 1 expression with `commander` and typed `terms` | run ID, duration, exact expression, source revisions and population counts |
+| POST /compositions/{id}/page | `status`, optional `offset` and card-name `query` | up to 20 physical cards with component verdicts and a preview of original action references |
+| GET /compositions/{id}/cards/{index} | card index from the composition run | original per-objective evidence for that root, attribute and eligibility evidence, and recorded assurance |
+| GET /compositions/{id}/report | none | streamed composition report with complete component verdicts and action references |
 
 Card indexes belong to a single run; never reuse them for another run. Summary cards include cards with emitted objective pathways or unsupported records. Other cards/facts and every eligibility record remain in the full report. Name/category/relationship navigation and 24-card UI pages do not narrow the Kotlin search population.
 

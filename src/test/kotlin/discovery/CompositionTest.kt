@@ -1,0 +1,140 @@
+package dev.mtg.assistant
+
+import dev.mtg.assistant.discovery.*
+import io.kotest.assertions.throwables.shouldThrow
+import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.shouldBe
+import kotlinx.serialization.json.*
+import java.security.MessageDigest
+
+private fun focus(role: CompositionRole, objective: FocusedObjective) =
+    CompositionTerm(role, CompositionComponent.Focused(objective))
+private fun attr(role: CompositionRole, selector: AttributeSelector) =
+    CompositionTerm(role, CompositionComponent.Attribute(selector))
+
+class CompositionTest : FunSpec({
+    val catalog by lazy { Catalog() }
+    val control = reportJson.parseToJsonElement(
+        requireNotNull(javaClass.getResourceAsStream("/regression/composed-discovery-controls.json"))
+            .bufferedReader().use { it.readText() }).jsonObject
+    val kenrith = "Kenrith, the Returned King"
+    val include = CompositionRole.INCLUDE
+    val requireRole = CompositionRole.REQUIRE
+    val exclude = CompositionRole.EXCLUDE
+    val deaths = focus(include, FocusedObjective.DEATHS)
+    val tokens = focus(include, FocusedObjective.TOKENS)
+    val union by lazy { ComposedDiscovery(catalog, CompositionRequest(kenrith, listOf(deaths, tokens)), "test") }
+
+    test("typed contract rejects invalid expressions and round trips legacy objective IDs") {
+        val expression = CompositionRequest(kenrith, listOf(deaths, tokens, attr(requireRole, AttributeSelector.CREATURE)))
+        val encoded = reportJson.encodeToString(expression)
+        encoded.contains("\"objective\":\"own-nontoken-creature-deaths\"") shouldBe true
+        reportJson.decodeFromString<CompositionRequest>(encoded) shouldBe expression
+        val invalid = listOf(
+            expression.copy(terms = listOf(attr(include, AttributeSelector.LAND))),
+            expression.copy(terms = listOf(deaths, deaths.copy(role = requireRole))),
+            expression.copy(terms = listOf(deaths.copy(role = requireRole))),
+            expression.copy(terms = listOf(deaths, tokens, focus(requireRole, FocusedObjective.REANIMATION))),
+            expression.copy(terms = listOf(deaths, tokens.copy(role = exclude), attr(exclude, AttributeSelector.CREATURE))),
+            expression.copy(terms = listOf(deaths, attr(requireRole, AttributeSelector.CREATURE),
+                attr(requireRole, AttributeSelector.LAND), tokens.copy(role = requireRole))),
+            expression.copy(schemaVersion = 2), expression.copy(commander = " ")
+        )
+        invalid.forEach { shouldThrow<IllegalArgumentException> { it.validate() } }
+        FocusedObjective.entries.map { it.id }.toSet() shouldBe dev.mtg.assistant.explorer.objectives.map { it.id }.toSet()
+    }
+
+    test("Include Require and Exclude preserve unknown, unexamined and proven rejection") {
+        val terms = listOf(deaths, attr(include, AttributeSelector.LAND), tokens.copy(role = requireRole),
+            attr(exclude, AttributeSelector.POWER_4))
+        fun decide(vararg verdicts: ComponentVerdict) = compositionStatus(terms,
+            verdicts.mapIndexed { index, verdict -> ComponentEvidence(index, verdict, "fixture") })
+        val m = ComponentVerdict.MATCH
+        val n = ComponentVerdict.NO_MATCH
+        val u = ComponentVerdict.UNKNOWN
+        val x = ComponentVerdict.UNEXAMINED
+        decide(m, n, m, n) shouldBe CompositionStatus.CONFIRMED
+        decide(n, m, m, u) shouldBe CompositionStatus.CONFIRMED
+        decide(m, u, m, x) shouldBe CompositionStatus.CONFIRMED
+        decide(m, m, m, m) shouldBe CompositionStatus.EXCLUDED
+        decide(m, n, u, n) shouldBe CompositionStatus.UNRESOLVED
+        decide(m, n, x, n) shouldBe CompositionStatus.UNRESOLVED
+        decide(n, u, m, n) shouldBe CompositionStatus.UNRESOLVED
+        decide(n, x, m, n) shouldBe CompositionStatus.UNRESOLVED
+        decide(n, n, m, n) shouldBe CompositionStatus.NOT_SELECTED
+        decide(m, m, n, u) shouldBe CompositionStatus.NOT_SELECTED
+    }
+
+    test("full Kenrith union matches frozen independent membership and action references") {
+        val report = union.report
+        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe control.getValue("unfilteredEligible").jsonPrimitive.int
+        report.summary.counts[CompositionStatus.CONFIRMED] shouldBe control.getValue("unionCount").jsonPrimitive.int
+        val both = report.cards.filter { it.components.count { component -> component.verdict == ComponentVerdict.MATCH } == 2 }
+        both.map { it.card } shouldBe control.getValue("overlap").jsonArray.map { it.jsonPrimitive.content }.sorted()
+        val byName = report.cards.associateBy { it.card }
+        val focused = control.getValue("focus").jsonObject
+        listOf(FocusedObjective.DEATHS, FocusedObjective.TOKENS).forEachIndexed { index, objective ->
+            val names = report.cards.filter { it.components.getOrNull(index)?.verdict == ComponentVerdict.MATCH }.map { it.card }
+            val digest = MessageDigest.getInstance("SHA-256").digest(names.joinToString("\n").toByteArray())
+                .joinToString("") { "%02x".format(it) }
+            val expected = focused.getValue(objective.id).jsonObject
+            names.size shouldBe expected.getValue("count").jsonPrimitive.int
+            digest shouldBe expected.getValue("namesSha256").jsonPrimitive.content
+            control.getValue("controls").jsonObject.getValue(objective.id).jsonObject.forEach { (name, paths) ->
+                val observed = byName.getValue(name).components.getOrNull(index)?.paths.orEmpty()
+                val keys = setOf("face", "actionId", "abilityPath", "verdict", "branch")
+                JsonArray(observed.map { row ->
+                    JsonObject(reportJson.encodeToJsonElement(row).jsonObject.filterKeys { it in keys })
+                }) shouldBe paths
+            }
+        }
+        report.cards.map { it.identity.key }.distinct().size shouldBe report.cards.size
+        report.cards.none { it.card == "Insectile Aberration" } shouldBe true
+        byName.getValue("Forest").scope shouldBe CompositionScope.BASIC_LAND
+        byName.getValue("Scute Swarm").components[1].verdict shouldBe ComponentVerdict.UNKNOWN
+        byName.getValue("Walking Corpse").components[0].verdict shouldBe ComponentVerdict.UNEXAMINED
+    }
+
+    test("selected card retains original focus-specific branches and decisions") {
+        val card = union.report.cards.single { it.card == "Doomed Dissenter" }
+        val detail = checkNotNull(union.card(card.index))
+        detail.focused.size shouldBe 2
+        detail.focused.map { focus -> focus.results.single { it.verdict == Verdict.MATCH }.branch } shouldBe
+            listOf(Contribution.DEATH_TRIGGERED_OUTCOME, Contribution.CREATE_CREATURE_TOKEN)
+        detail.focused.forEach { focus ->
+            val result = focus.results.single { it.verdict == Verdict.MATCH }
+            focus.actions.any { it.id == result.actionId } shouldBe true
+            result.decisions.isNotEmpty() shouldBe true
+            result.sourceReferences.isNotEmpty() shouldBe true
+        }
+        reportJson.decodeFromString<ComposedCardDetail>(reportJson.encodeToString(detail)) shouldBe detail
+    }
+
+    test("native attribute evidence preserves types, alternate faces and variable power") {
+        control.getValue("attribute").jsonObject.forEach { (selector, cases) ->
+            cases.jsonObject.forEach { (name, expected) ->
+                val evidence = evaluateAttribute(requireNotNull(catalog.card(name)), AttributeSelector.valueOf(selector))
+                evidence.verdict.name shouldBe expected.jsonPrimitive.content
+            }
+        }
+        evaluateAttribute(requireNotNull(catalog.card("Colossal Dreadmaw")), AttributeSelector.POWER_4).numericPower shouldBe 6
+        evaluateAttribute(requireNotNull(catalog.card("Start // Finish")), AttributeSelector.LAND).verdict shouldBe ComponentVerdict.UNKNOWN
+    }
+
+    test("narrow Commander uses the same eligibility and keeps native assurance separate") {
+        val expression = CompositionRequest("Krenko, Mob Boss", listOf(tokens, attr(include, AttributeSelector.CREATURE)))
+        val report = ComposedDiscovery(catalog, expression, "test").report
+        report.summary.allowedIdentity shouldBe listOf("RED")
+        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 4308
+        report.cards.single { it.card == "Doomed Dissenter" }.let {
+            it.scope shouldBe CompositionScope.IDENTITY_INELIGIBLE
+            it.status shouldBe CompositionStatus.OUTSIDE_SCOPE
+            it.components shouldBe emptyList()
+        }
+        report.cards.single { it.card == "Hill Giant" }.let {
+            it.status shouldBe CompositionStatus.CONFIRMED
+            it.components[0].verdict shouldBe ComponentVerdict.UNEXAMINED
+            it.components[1].attribute?.verdict shouldBe ComponentVerdict.MATCH
+        }
+    }
+})
