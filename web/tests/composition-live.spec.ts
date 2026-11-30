@@ -67,7 +67,7 @@ test('composed Discover supports attribute-only inclusion and basic-land scope a
   await filter.fill('Walking Corpse');
   await page.getByRole('button', {name: 'Walking Corpse', exact: true}).click();
   const detail = page.getByRole('region', {name: 'Composed result inspection'});
-  await expect(detail.getByText('Printed attribute', {exact: true})).toBeVisible();
+  await expect(detail.getByText('Inclusion reason · Printed attribute', {exact: true})).toBeVisible();
   await expect(detail.getByText('Inclusion reason', {exact: true})).toHaveCount(1);
   await expect(detail.getByText('The objective emitted no relevant pathway for this card.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
