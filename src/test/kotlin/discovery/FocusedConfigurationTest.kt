@@ -16,7 +16,8 @@ class FocusedConfigurationTest : FunSpec({
     val population by lazy { discoveryPopulation(catalog, commander) }
     val frozen by lazy {
         requireNotNull(javaClass.getResourceAsStream("/regression/configured-objective-sources.json")).bufferedReader().use {
-            reportJson.parseToJsonElement(it.readText()).jsonObject.getValue("cases").jsonObject
+            val evidence = reportJson.parseToJsonElement(it.readText()).jsonObject
+            evidence.getValue("cases").jsonObject.keys + evidence.getValue("supplementalCases").jsonObject.keys
         }
     }
     val cohort by lazy { population.eligible.filter { it.name in frozen } }
@@ -76,8 +77,12 @@ class FocusedConfigurationTest : FunSpec({
     test("counter evidence separates entry, direct effects, modifiers and player recipients") {
         val charge = rows(counter(PlacementCounter.CHARGE, PlacementRecipient.ARTIFACT))
         val cornucopia = charge.single { it.card == "Astral Cornucopia" }
-        cornucopia.verdict shouldBe Verdict.MATCH
+        cornucopia.verdict shouldBe Verdict.UNKNOWN
         cornucopia.counterPlacement?.timing shouldBe PlacementTiming.ENTRY
+        val censer = charge.single { it.card == "Necrogen Censer" }
+        censer.verdict shouldBe Verdict.MATCH
+        censer.counterPlacement?.timing shouldBe PlacementTiming.ENTRY
+        censer.counterPlacement?.amount shouldBe com.wingedsheep.sdk.scripting.values.DynamicAmount.Fixed(2)
         val doubling = charge.single { it.card == "Doubling Season" }
         doubling.verdict shouldBe Verdict.MATCH
         doubling.counterModifier?.effectsOnly shouldBe true

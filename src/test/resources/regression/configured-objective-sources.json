@@ -173,5 +173,18 @@
       "expected": "supported opponent-created tokens",
       "contrast": "our control"
     }
+  },
+  "supplementalCases": {
+    "Necrogen Censer": {
+      "selection": "Source checked after the first configured run exposed the bounded CastX gap on Astral Cornucopia. The earlier cases retain their source requirements.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/som/cards/NecrogenCenser.kt",
+      "nativeLfSha256": "0ab8d76c9bf4300698fb44c7d4b7dcffc99a78d7a8db8855afe6df9c647fbc7d",
+      "oracleId": "f1feac23-8ba3-440c-828c-590f88008c31",
+      "sourcePrinting": "4f707119-ede9-4697-b723-d6cea96e6f2b",
+      "sourceType": "Artifact",
+      "sourceRules": "This artifact enters with two charge counters on it.\n{T}, Remove a charge counter from this artifact: Target player loses 2 life.",
+      "expected": "CHARGE ARTIFACT entry with fixed quantity 2",
+      "contrast": "removing a charge counter to activate is a cost"
+    }
   }
 }

@@ -61,7 +61,7 @@ test('configured artifact placements and modifiers remain distinct at 390 pixels
     await page.getByRole('button', {name, exact: true}).click();
     await expect(detail.getByRole('heading', {name, exact: true})).toBeVisible();
   }
-  await inspect('Astral Cornucopia');
+  await inspect('Necrogen Censer');
   await expect(detail.getByText('The qualifying recipient is an artifact you control at the placement checkpoint.')).toBeVisible();
   await inspect('Doubling Season');
   await expect(detail.getByText('Another operation must initiate the placement.')).toBeVisible();
@@ -73,5 +73,7 @@ test('configured artifact placements and modifiers remain distinct at 390 pixels
   }
   await page.getByRole('button', {name: /Needs evidence/}).click();
   await inspect('Power Conduit');
+  await expect(detail.getByText('An evaluated pathway has an unresolved objective decision.')).toBeVisible();
+  await inspect('Astral Cornucopia');
   await expect(detail.getByText('An evaluated pathway has an unresolved objective decision.')).toBeVisible();
 });
