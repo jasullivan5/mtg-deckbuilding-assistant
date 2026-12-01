@@ -1,5 +1,6 @@
 package dev.mtg.assistant.discovery
 
+import com.wingedsheep.sdk.core.CardType
 import com.wingedsheep.sdk.scripting.GameObjectFilter
 import com.wingedsheep.sdk.scripting.predicates.CardPredicate
 import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
@@ -33,22 +34,62 @@ data class ObjectScope(
     val description: String get() = "${filter.description}; actor=$actor; selfCreature=$printedSelfCreature; battlefieldCompatible=$battlefield; ${unresolved ?: ""}; constraints=$details"
     fun compatible(r: Requirements): Verdict {
         if (!battlefield || (r.creature && printedSelfCreature == false)) return Verdict.NO_MATCH
-        val actorMatch = when {
-            r.controller == null -> Verdict.MATCH
+        return all(listOf(controllerCompatibility(r.controller), matchFilter(filter, r),
+            if (unresolved == null) Verdict.MATCH else Verdict.UNKNOWN))
+    }
+
+    /** Evaluate complete filter branches against the same artifact witness. */
+    internal fun artifactCompatibility(controller: Controller?, sourceTypes: Set<CardType>? = null): Verdict {
+        if (!battlefield || !possible || sourceTypes != null && CardType.ARTIFACT !in sourceTypes) return Verdict.NO_MATCH
+        val creatureOptions = printedSelfCreature?.let { listOf(it) } ?: listOf(false, true)
+        val result = any(creatureOptions.flatMap { creature ->
+            TokenStatus.entries.map { token ->
+                val requirements = Requirements(creature, controller, token)
+                matchFilter(filter, requirements) { artifactPredicate(it, creature, token, sourceTypes) }
+            }
+        })
+        return all(listOf(controllerCompatibility(controller), result,
+            if (unresolved == null) Verdict.MATCH else Verdict.UNKNOWN))
+    }
+
+    private fun controllerCompatibility(controller: Controller?): Verdict = when {
+            controller == null -> Verdict.MATCH
             actor == "ANY" -> Verdict.MATCH
-            actor == "YOU" -> if (r.controller == Controller.YOU) Verdict.MATCH else Verdict.NO_MATCH
-            actor == "OPPONENT" -> if (r.controller == Controller.OPPONENT) Verdict.MATCH else Verdict.NO_MATCH
+            actor == "YOU" -> if (controller == Controller.YOU) Verdict.MATCH else Verdict.NO_MATCH
+            actor == "OPPONENT" -> if (controller == Controller.OPPONENT) Verdict.MATCH else Verdict.NO_MATCH
             else -> Verdict.UNKNOWN
-        }
-        return all(listOf(actorMatch, matchFilter(filter, r), if (unresolved == null) Verdict.MATCH else Verdict.UNKNOWN))
     }
 }
-private fun matchFilter(f: GameObjectFilter, r: Requirements): Verdict = all(
-    f.cardPredicates.map { cardPredicate(it, r) } +
+private fun matchFilter(f: GameObjectFilter, r: Requirements, predicate: (CardPredicate) -> Verdict = { cardPredicate(it, r) }): Verdict = all(
+    f.cardPredicates.map(predicate) +
         controllerPredicate(f.controllerPredicate, r.controller) +
         (if (f.statePredicates.isEmpty()) Verdict.MATCH else Verdict.UNKNOWN) +
-        (if (f.anyOf.isEmpty()) Verdict.MATCH else any(f.anyOf.map { matchFilter(it, r) }))
+        (if (f.anyOf.isEmpty()) Verdict.MATCH else any(f.anyOf.map { matchFilter(it, r, predicate) }))
 )
+
+private fun artifactPredicate(p: CardPredicate, creature: Boolean, token: TokenStatus, sourceTypes: Set<CardType>?): Verdict {
+    fun matches(value: Boolean) = if (value) Verdict.MATCH else Verdict.NO_MATCH
+    fun knownType(type: CardType) = sourceTypes?.let { matches(type in it) } ?: Verdict.UNKNOWN
+    fun test(predicate: CardPredicate) = artifactPredicate(predicate, creature, token, sourceTypes)
+    return when (p) {
+        CardPredicate.IsArtifact, CardPredicate.IsPermanent -> Verdict.MATCH
+        CardPredicate.IsNonartifact, CardPredicate.IsInstant, CardPredicate.IsSorcery -> Verdict.NO_MATCH
+        CardPredicate.IsCreature -> matches(creature)
+        CardPredicate.IsNoncreature -> matches(!creature)
+        CardPredicate.IsToken -> matches(token == TokenStatus.TOKEN)
+        CardPredicate.IsNontoken -> matches(token == TokenStatus.NONTOKEN)
+        CardPredicate.IsLand -> knownType(CardType.LAND)
+        CardPredicate.IsNonland -> knownType(CardType.LAND).inverse()
+        CardPredicate.IsEnchantment -> knownType(CardType.ENCHANTMENT)
+        CardPredicate.IsNonenchantment -> knownType(CardType.ENCHANTMENT).inverse()
+        CardPredicate.IsPlaneswalker -> knownType(CardType.PLANESWALKER)
+        CardPredicate.IsBattle -> knownType(CardType.BATTLE)
+        is CardPredicate.And -> all(p.predicates.map(::test))
+        is CardPredicate.Or -> any(p.predicates.map(::test))
+        is CardPredicate.Not -> test(p.predicate).inverse()
+        else -> Verdict.UNKNOWN
+    }
+}
 internal fun cardPredicate(p: CardPredicate, r: Requirements): Verdict = when(p) {
     CardPredicate.IsCreature -> Verdict.MATCH
     CardPredicate.IsNoncreature -> if (r.creature) Verdict.NO_MATCH else Verdict.MATCH

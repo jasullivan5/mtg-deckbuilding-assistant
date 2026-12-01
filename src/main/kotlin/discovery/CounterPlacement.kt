@@ -1,6 +1,7 @@
 package dev.mtg.assistant.discovery
 
 import com.wingedsheep.sdk.core.CounterType
+import com.wingedsheep.sdk.core.CardType
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.scripting.EventPattern
 import com.wingedsheep.sdk.scripting.GameObjectFilter
@@ -38,10 +39,13 @@ enum class PlacementOrigin { EFFECT, COST, TURN_BASED, UNKNOWN }
     val battlefield: Boolean = true,
     val unresolved: String? = null
 ) {
-    fun compatible(requirement: Requirements) = ObjectScope(
+    private fun scope() = ObjectScope(
         filter, actor = controller, printedSelfCreature = sourceCreature,
         battlefield = battlefield, unresolved = unresolved
-    ).compatible(requirement)
+    )
+    fun compatible(requirement: Requirements) = scope().compatible(requirement)
+    internal fun artifactCompatibility(requirement: Requirements, sourceTypes: Set<CardType>? = null) =
+        scope().artifactCompatibility(requirement.controller, sourceTypes)
 }
 
 @Serializable data class CounterPlacement(
@@ -59,10 +63,15 @@ enum class PlacementOrigin { EFFECT, COST, TURN_BASED, UNKNOWN }
     val transformation: CounterTransformation? = delta?.let { CounterTransformation.Additive(it) },
     @EncodeDefault(EncodeDefault.Mode.NEVER) val placedByOpponent: Boolean = false
 ) {
-    fun recipientCompatibility(requirement: Requirements): Verdict {
+    fun recipientCompatibility(requirement: Requirements): Verdict = recipientCompatibility(requirement, false, null)
+
+    internal fun recipientCompatibility(requirement: Requirements, artifact: Boolean, sourceTypes: Set<CardType>?): Verdict {
+        fun check(recipient: CounterRecipient, self: Boolean = false) = if (artifact)
+            recipient.artifactCompatibility(requirement, sourceTypes.takeIf { self })
+        else recipient.compatible(requirement)
         fun compatible(recipient: Recipient): Verdict = when (recipient) {
-            Recipient.Self -> CounterRecipient(controller = "YOU", sourceCreature = sourceCreature).compatible(requirement)
-            is Recipient.Object -> CounterRecipient(filter = recipient.filter).compatible(requirement)
+            Recipient.Self -> check(CounterRecipient(controller = "YOU", sourceCreature = sourceCreature), self = true)
+            is Recipient.Object -> check(CounterRecipient(filter = recipient.filter))
             is Recipient.AnyOf -> any(recipient.options.map(::compatible))
             is Recipient.Player, Recipient.AnotherPlayer -> Verdict.NO_MATCH
         }
@@ -82,15 +91,19 @@ data class CounterQuestion(
     val currentClassLevel: Int? = null
 )
 
-fun counterPlacementDecisions(fact: CounterPlacement, type: CounterType, recipient: Requirements): List<Decision> =
+fun counterPlacementDecisions(fact: CounterPlacement, type: CounterType, recipient: Requirements,
+                              artifact: Boolean = false, sourceTypes: Set<CardType>? = null): List<Decision> =
     listOf(
         Decision("counter-type", if (fact.type == type) Verdict.MATCH else Verdict.NO_MATCH, "MECHANICAL", fact.type.printed),
-        Decision("counter-recipient", fact.recipient.compatible(recipient), "MECHANICAL", fact.recipient.filter.description),
+        Decision("counter-recipient",
+            if (artifact) fact.recipient.artifactCompatibility(recipient, sourceTypes) else fact.recipient.compatible(recipient),
+            "MECHANICAL", if (artifact) "Artifact recipient under your control. Native filter: ${fact.recipient.filter.description}" else fact.recipient.filter.description),
         Decision("positive-placement", fact.quantity, "MECHANICAL", "Quantity per eligible recipient: ${fact.amount.description}"),
         Decision("placement-context", fact.context, "MECHANICAL", "Native ${fact.timing} and branch requirements apply")
     )
 
-fun counterModifierDecisions(fact: CounterPlacementModifier, question: CounterQuestion): List<Decision> {
+fun counterModifierDecisions(fact: CounterPlacementModifier, question: CounterQuestion,
+                             artifact: Boolean = false, sourceTypes: Set<CardType>? = null): List<Decision> {
     val event = fact.pattern as? EventPattern.CounterPlacementEvent
     val counterType = when {
         event == null -> Verdict.UNKNOWN
@@ -106,8 +119,9 @@ fun counterModifierDecisions(fact: CounterPlacementModifier, question: CounterQu
     }
     val decisions = listOf(
         Decision("modified-counter-type", counterType, "MECHANICAL", fact.pattern.description),
-        Decision("modified-recipient", fact.recipientCompatibility(question.recipient), "MECHANICAL",
-            event?.recipient?.description ?: "Uninterpreted placement pattern"),
+        Decision("modified-recipient", fact.recipientCompatibility(question.recipient, artifact, sourceTypes), "MECHANICAL",
+            (if (artifact) "Artifact recipient under your control. Native pattern: " else "") +
+                (event?.recipient?.description ?: "Uninterpreted placement pattern")),
         Decision("positive-original-placement", if (question.amount != null && question.amount <= 0) Verdict.NO_MATCH else Verdict.MATCH,
             "MECHANICAL", "Requires a separate placement of one or more counters"),
         Decision("modifier-source", active, "MECHANICAL", "Source active zones: ${fact.activeZones}"),

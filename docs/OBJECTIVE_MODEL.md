@@ -53,7 +53,7 @@ Today's focused queries use their existing objective-specific policies, includin
 - **Require** restricts the result to candidates that satisfy the component.
 - **Exclude** removes matching candidates.
 
-The intended result is **(Include A OR Include B) AND Require C AND Require D, excluding E**. Preserve candidate identity, overlapping inclusion reasons, uncertainty, and provenance across the operations. Production Discover implements a flat subset with up to two focused objectives and two printed attribute selectors. General objective construction remains a future capability. [Composed Discover](COMPOSED_DISCOVER.md)
+The intended result is **(Include A OR Include B) AND Require C AND Require D, excluding E**. Preserve candidate identity, overlapping inclusion reasons, uncertainty, and provenance across the operations. Production Discover implements a flat subset with up to two focused objectives and two printed attribute selectors. Focused components can use predefined objectives or configured token and counter subjects. A single configured subject applies to one relationship, while separate components retain independently qualifying relationships. [Composed Discover](COMPOSED_DISCOVER.md) · [Configured objectives](CONFIGURED_OBJECTIVES.md)
 
 ### Commander exploration
 

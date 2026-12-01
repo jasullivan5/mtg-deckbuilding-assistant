@@ -103,6 +103,8 @@ Only **the latest run** is retained in memory. Starting another discovery invali
 
 Within **Discover**, choose **Compose objectives** to mix up to two focused objectives with up to two printed selectors. Include takes a union. Require needs a positive match for each requirement. Exclude removes cards with a supported positive finding and retains unresolved exclusions for inspection. Select any card to read its independent objective reasons, printed characteristics and original evidence. This mode applies the basic-land exclusion. **Single objective** keeps the original workflow. Both modes share the latest-run slot. [Examples, CLI and actual captures](COMPOSED_DISCOVER.md)
 
+In a focused component, choose **Configure token creation** or **Configure counter placement** to describe the token created or the permanent receiving counters. Use **Add attribute** to check a contributing card's printed type or power. The version 1 composition endpoint accepts a `configured` component alongside the existing `focused` and `attribute` forms. The export records the configuration, and selected-card evidence carries its canonical objective key. The CLI reads the same expression through `research compose`. [Request examples and controls](CONFIGURED_OBJECTIVES.md)
+
 ## Local HTTP contract — schema version 1
 
 All API paths start with `/api/v1`. JSON bodies reject unknown fields; commander names use exact native lookup. Browser input never becomes a shell command or filesystem path.

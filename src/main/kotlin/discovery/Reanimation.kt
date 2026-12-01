@@ -8,18 +8,24 @@ import kotlinx.serialization.json.*
 
 /** Project shared fact decisions into discovery results; native traversal lives in PathwayExtractor. */
 fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String>,query: String?,
-    eligibility: List<EligibilityEvidence>,counts: Map<String,Int>,extracted: PathwayExtractor,inputCards: List<String>,objective: String = "reanimate-own-creatures"): DiscoveryReport {
+    eligibility: List<EligibilityEvidence>,counts: Map<String,Int>,extracted: PathwayExtractor,inputCards: List<String>,
+    objective: String = "reanimate-own-creatures", configuration: FocusedConfiguration? = null): DiscoveryReport {
     if(objective==DEATH_HISTORY_OBJECTIVE) return stateBeneficiaryReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards)
-    if(objective==COUNTER_OBJECTIVE) return counterPlacementReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards)
+    if(objective==COUNTER_OBJECTIVE) return counterPlacementReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards,
+        configuration as? FocusedConfiguration.Counters)
     val tokens=objective=="create-creature-tokens"
+    val tokenConfiguration = configuration as? FocusedConfiguration.Tokens
+    val genericTokens = tokenConfiguration != null && tokenConfiguration.tokenType != CreatedTokenType.CREATURE
     val state=objective==GRAVEYARD_CREATURE_OBJECTIVE
     val category=when {
         state -> Contribution.GRAVEYARD_CREATURE_ARRIVAL
+        genericTokens -> Contribution.CREATE_TOKEN
         tokens -> Contribution.CREATE_CREATURE_TOKEN
         else -> Contribution.REANIMATE_OWN_CREATURE
     }
     val evaluated=when {
         state -> graveyardEntries(extracted.facts)
+        tokenConfiguration != null -> configuredTokenFacts(extracted,tokenConfiguration)
         tokens -> tokenCreationFacts(extracted.facts).execute()
         else -> reanimationFacts(extracted.facts).execute()
     }
@@ -45,11 +51,13 @@ fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String
             enablingRelationship=if(tokens) "NATIVE_CREATION_WITH_RETAINED_BRANCH_PREREQUISITES" else "NATIVE_MOVEMENT_WITH_RETAINED_BRANCH_PREREQUISITES",mechanicalCompatibility=e.verdict,
             mechanicalCapability=if(e.verdict==Verdict.MATCH) when {
                 state -> "CREATURE_CARD_ARRIVAL_IN_OWN_GRAVEYARD"
+                genericTokens -> "TOKEN_CREATED_UNDER_OUR_CONTROL"
                 tokens -> "CREATURE_TOKEN_CREATED_UNDER_OUR_CONTROL"
                 else -> "OWN_GRAVEYARD_CREATURE_CARD_TO_OWN_BATTLEFIELD"
             } else null,
             circumstances=f.circumstances,localSupport=if(e.verdict==Verdict.UNKNOWN) SupportStatus.PARTIALLY_SUPPORTED else SupportStatus.SUPPORTED,
-            stateEntry=if(state) stateEntryEvidence(f,deathByFact[f.id]) else null)
+            stateEntry=if(state) stateEntryEvidence(f,deathByFact[f.id]) else null,
+            createdTokenSubject = if (tokenConfiguration != null && tokenConfiguration.key != objective) extracted.tokenSubjects[f.id] else null)
     }
     // A recognized movement is not an unsupported SDK effect simply because A has no death projection.
     val movements=evaluated.filter { !state || it.fact.kind==FactKind.MOVE_OBJECT }.groupBy { Triple(it.fact.card,it.fact.face,it.fact.path) }

@@ -1,0 +1,75 @@
+# Configured focused objectives
+
+Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compose objectives**. Select a Commander. In a focused component, choose **Configure token creation** or **Configure counter placement**, select the subject properties, then assign an Include, Require or Exclude role. Select a result and open **Original objective evidence** for the specific action, branch, configuration, decisions and prerequisites.
+
+| Family | Subject properties | Contributions |
+| --- | --- | --- |
+| Token creation | Any supported token, Creature or Artifact. Any subtype, Treasure or Zombie. Tokens enter under your control. | Supported creation on an individual token variant. A trigger or choice stays part of its prerequisites. |
+| Counter placement | +1/+1 or charge counters. Creature or Artifact recipient under your control. | Direct placement and changes to a separate impending placement. Placement on entry stays distinct from instruction or replacement timing. |
+
+## Try these searches
+
+1. Include Treasure and Require Creature token creation. **Magma Opus** can qualify through the activation that creates Treasure and the spell that creates an Elemental. Selecting Creature and Treasure inside a single component instead rejects both paths because neither token meets both properties.
+2. Include charge counters on artifacts. **Necrogen Censer** places two charge counters on entry. **Astral Cornucopia** retains an unresolved native CastX amount. **Doubling Season** doubles a separate qualifying placement caused by an effect. **Winding Constrictor** retains the independent player-counter declaration.
+3. Include artifact token creation and Require the printed Artifact attribute. **Pirate's Pillage** creates Treasure but its printed card is a sorcery. **Solemn Simulacrum** supplies the printed attribute and has no emitted token-generation path.
+4. Include Zombie creature tokens. **Doomed Dissenter** qualifies and **Doomed Traveler** creates a Spirit. Switch to a broader artifact objective and inspect the unresolved copy path on **Scute Swarm**.
+
+## Subject binding and evidence
+
+The same Kotlin composition service owns evaluation for the Explorer and CLI. The typed configuration adds a component form to the existing version 1 contract. Its canonical key identifies the family and parameters. The two exact predefined equivalents share their predefined IDs for duplicate detection. Independent objectives keep distinct component indices, while the same-type and subtype checks within a token component use one native creation variant.
+
+The walker supplies native card types and subtypes for explicit token effects and registered predefined templates. An artifact creature contributes to both type queries. A selected creature subtype or copied characteristic can remain unknown, with known native overrides retained. Subject predicates read typed native characteristics. Charge and +1/+1 counter queries share existing placement and modifier records. Artifact matching keeps one recipient and its controller through each supported native branch, including artifact creatures. A controlled recipient and the player who places the counters remain separate.
+
+The extension adds queryable properties to already traversed mechanics. Traversal coverage, native definitions, execution evidence and qualification are carried over. Token modifiers, unsupported creation nodes, loosely bound recipient predicates and unknown quantities or guards remain outside confirmed coverage. **UNKNOWN** reflects a retained unresolved pathway. **UNEXAMINED** means the query emitted no relevant pathway.
+
+## Catalog results
+
+Kenrith evaluated **20,137 eligible nonbasic physical roots** out of 21,699 integrated roots. The token queries evaluated 2,520 distinct authored creation paths across 2,433 actions. The counter queries evaluated 2,549 placement or modifier paths across 2,466 actions. Counts describe the interpreted population at the tested revisions.
+
+| Subject | Matching cards | Matching paths | Incompatible paths | Unresolved paths | Unexamined cards | Placement / modifier paths |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Any supported token | 1,935 | 2,111 | 28 | 381 | 17,863 | — |
+| Creature token | 1,526 | 1,636 | 565 | 319 | 17,863 | — |
+| Artifact token | 558 | 601 | 1,630 | 289 | 17,863 | — |
+| Treasure token | 183 | 191 | 2,086 | 243 | 17,863 | — |
+| Zombie creature token | 95 | 100 | 2,200 | 220 | 17,863 | — |
+| +1/+1 on creatures | 819 | 861 | 801 | 887 | 17,891 | 845 / 16 |
+| +1/+1 on artifacts | 375 | 396 | 1,577 | 576 | 17,891 | 381 / 15 |
+| Charge on artifacts | 29 | 33 | 2,480 | 36 | 17,891 | 27 / 6 |
+
+Confirmed Treasure creation was a subset of artifact-token creation, which was a subset of supported any-token creation. Zombie creature paths also stayed within the creature results. The same-token Creature-and-Treasure question found no confirmed match and retained its unresolved variants. Separate components for Treasure and Creature found 15 cards. The Treasure-or-charge union found 212, and requiring printed Artifact of artifact-token producers found 82. Krenko had 4,306 eligible nonbasic roots and 101 matches for the same Treasure-or-charge union. The color restriction excluded Pitiless Plunderer.
+
+Remaining diagnostic records include 71 Amass nodes, five chosen-permanent copy nodes, four chosen-counter-kind nodes and 77 collection-counter nodes in the same eligible population. The receipt preserves the native-type counts, including partial entries that can overlap with evaluated paths. [Equivalence and diagnostic counts](evidence/configured-objective-verification.json)
+
+The frozen controls bind authored source paths, normalized native hashes and retained Oracle source records. Walking Ballista's native counter instructions remain useful structurally, while its unresolved identity keeps it outside this effective catalog population. Power Conduit retains separate option paths and an unresolved modal context. The initial Astral Cornucopia hypothesis did not match the existing positive-amount predicate. The fixed Necrogen Censer control was added from a separate source review. [Frozen control cohort](../src/test/resources/regression/configured-objective-sources.json)
+
+## Request and verification
+
+Save this version 1 request and pass it to `mtg-assistant research compose --request expression.json --output composition.json`. Add `--card "Magma Opus"` for detailed evidence on that card.
+
+```json
+{
+  "schemaVersion": 1,
+  "commander": "Kenrith, the Returned King",
+  "terms": [
+    {"role": "INCLUDE", "component": {"type": "configured", "configuration": {"type": "tokens", "tokenType": "ANY", "subtype": "TREASURE"}}},
+    {"role": "REQUIRE", "component": {"type": "configured", "configuration": {"type": "tokens", "tokenType": "CREATURE", "subtype": "ANY"}}}
+  ]
+}
+```
+
+For counters, use `{"type":"counters","counter":"CHARGE","recipient":"ARTIFACT"}` inside the configured component. The controller is fixed by each family's contract.
+
+The installed runtime used application `ee5e769810e0403ff23c3cc51352bde0dcec6145` and clean Argentum `0878d800edbec56f0c82dac080ae4fec32816b5f` on JDK 25. The final installed build and full Kotlin suite at revision `70b8444e2232a13fd63dfc66b895c6f0ab111407` passed **960 tests** across 137 classes. The installed distribution, bootstrap and snapshot guards, current catalog gate, historical decoding and production frontend passed. The gate ran on the structural measurement build and the final headless reports reproduced its input bytes. The historical fingerprint equality check remains false against the older fingerprint set.
+
+All **18** legacy Discover reports were byte-identical to the merged baseline. All **eight** representative PR #76 compositions matched after normalizing the application revision. On the same 20,137 roots, the configured equivalents matched both original confirmed populations and every retained path reference, verdict and branch. The inspected Doomed Dissenter and Hardened Scales result evidence also matched exactly. CLI and HTTP exports matched byte for byte on both builds, and the selected-card CLI agreed with Explorer.
+
+At a verified 1 GiB maximum heap, the cold and warm two-token requests took 42.7 s and 19.7 s and produced identical exports. The independent Treasure/Creature query took 29.9 s and the cross-family query took 46.3 s. Inspected-card requests took at most 140 ms. Exports were 11.5–21.8 MB. The largest sampled post-query heap use was 536 MiB. Samples reflect checkpoints during concurrent verification. [Runtime measurements](evidence/configured-objective-runtime.json)
+
+All 30 primary, composition and configured-objective Edge tests passed. The configured desktop and narrow tests were repeated on the final installed build after a wording correction for opponent-created tokens. The two final reports matched their earlier structural outputs after normalizing the revision. The updated Primer passed its desktop and narrow browser checks after rebuilding the frontend. The first installation invocation lacked its shell JDK environment and was repeated with Temurin 25. The initial full test run was stopped after the live Astral Cornucopia probe identified the unresolved amount. The focused suite passed with the frozen supplement. The intermediate full run was then superseded by the final full run after the opponent-controller explanation correction. The full engine suite and secondary research browser specs were outside this application-only verification. [Verification receipt](evidence/configured-objective-verification.json) · [Legacy comparisons](evidence/configured-objective-legacy.json)
+
+[Desktop token composition](evidence/configured-tokens-desktop.jpg) · [390 px counter inspection](evidence/configured-counters-narrow.jpg)
+
+## Product Studio review
+
+The next decision is whether the subject controls explain the player's intended question clearly enough, especially for choosing a token subtype and separating counter coverage from printed type. The unresolved copy and recipient cases offer concrete examples when assessing whether to broaden subject predicates or improve underlying interpretation before adding another family.

@@ -2,7 +2,7 @@
 
 Launch Explorer from the repository with `.\scripts\explorer.ps1` and choose **Discover → Compose objectives**. Select a Commander, set the component roles, then choose **Find composed matches**. Select a result to see each inclusion or requirement separately. Open **Original objective evidence** for the native action, branch, decisions, prerequisites and source references.
 
-Use up to two distinct focused objectives from the existing six and up to two of Creature, Artifact, Land and Printed power at least 4. Include admits any positive component. Every Require needs a positive finding. Exclude removes only a demonstrated match. A missing focused pathway is unexamined. An unresolved exclusion stays visible on a retained card. Basic lands are outside the composed population.
+Use up to two distinct focused objectives and up to two of Creature, Artifact, Land and Printed power at least 4. Focused objectives can be predefined or configured from the token and counter families. Include admits any positive component. Every Require needs a positive finding. Exclude removes only a demonstrated match. A missing focused pathway is unexamined. An unresolved exclusion stays visible on a retained card. Basic lands are outside the composed population. [Configured objectives](CONFIGURED_OBJECTIVES.md)
 
 ## Try these searches
 

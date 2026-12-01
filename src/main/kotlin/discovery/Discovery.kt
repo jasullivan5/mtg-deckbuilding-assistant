@@ -98,7 +98,8 @@ internal fun focusedExtraction(objective: String): FocusedExtraction = when (obj
 
 internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, input: List<CardDefinition>,
     objective: String, conventionalQuery: String? = null, scopedEvidence: Boolean = false,
-    extracted: PathwayExtractor = focusedExtraction(objective).extract(input)): DiscoveryReport {
+    extracted: PathwayExtractor = focusedExtraction(objective).extract(input),
+    configuration: FocusedConfiguration? = null): DiscoveryReport {
     val (commander, allowed, roots, globalEligibility, byName, legal, eligible) = population
     val eligibility = if (scopedEvidence) input.map { byName.getValue(it.name) } else globalEligibility
     if(objective != "own-nontoken-creature-deaths") return factObjectiveReport(catalog,commander.name,allowed.map { it.name }.sorted(),conventionalQuery,eligibility,
@@ -106,7 +107,7 @@ internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, 
             "application_extension_physical_cards" to roots.count { catalog.provenance(it.name).origin=="APPLICATION_EXTENSION" },"registry_names_including_faces" to catalog.cards.size,
             "commander_legal_cards" to legal.size,"format_legality_unknown_cards" to globalEligibility.count { it.format==Verdict.UNKNOWN },
             "commander_eligible_cards" to eligible.size,"identity_unknown_legal_cards" to legal.count { byName.getValue(it.name).deck==Verdict.UNKNOWN },
-            "mechanical_input_cards_after_conventional_search" to input.size),extracted,input.map { it.name },objective)
+            "mechanical_input_cards_after_conventional_search" to input.size),extracted,input.map { it.name },objective,configuration)
     val direct=evaluateDeathGeneration(extracted.pathways)
     // Independent branch: never downstream of direct-generation or its policy.
     val enhanced=MechanicalQuery(extracted.pathways.filter { it.branch == Contribution.DEATH_ENHANCED_REMOVAL })
@@ -219,7 +220,7 @@ fun discoveryCommand(args: List<String>, catalog: Catalog, out: (String)->Unit) 
         for(branch in Contribution.entries.filter { when(objective) {
             DEATH_HISTORY_OBJECTIVE -> it==Contribution.STATE_BENEFICIARY
             GRAVEYARD_CREATURE_OBJECTIVE -> it==Contribution.GRAVEYARD_CREATURE_ARRIVAL
-            else -> it !in setOf(Contribution.GRAVEYARD_CREATURE_ARRIVAL,Contribution.STATE_BENEFICIARY)
+            else -> it !in setOf(Contribution.GRAVEYARD_CREATURE_ARRIVAL,Contribution.STATE_BENEFICIARY,Contribution.CREATE_TOKEN)
         } }) {
             appendLine("\n$branch")
             report.results.filter { it.branch == branch && it.verdict == Verdict.MATCH }.forEach { r ->

@@ -34,7 +34,7 @@ internal class StoredComposition(private val discovery: ComposedDiscovery, durat
     fun card(index: Int): CompositionInspector? = discovery.card(index)?.let { detail ->
         CompositionInspector(detail, detail.focused.map { objective ->
             val actions = objective.actions.associateBy { it.id }
-            objective.results.map { explain(it, actions[it.actionId]) }
+            objective.results.map { explain(it, actions[it.actionId], objective.configuration) }
         })
     }
 }
