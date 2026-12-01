@@ -1,0 +1,311 @@
+{
+  "application": "7afe9542b7e5a3aaca826ebc22fd4d5b65f167ec",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "sourceSnapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Viscera Seer": {
+      "expected": "Sacrifice a controlled creature as payment. Token and original inputs are possible.",
+      "oracleId": "f82a4e85-526d-4456-b700-7760043a31be",
+      "sourcePrinting": "f511830b-1c1f-4d30-aa5d-4314726d142e",
+      "sourceRules": "Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+      "sourceFaces": [],
+      "nativeSet": "m11",
+      "nativeCollector": [
+        "120"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/VisceraSeer.kt",
+      "nativeLfSha256": "e78fb8c51afb9730326a49443b25b7872a3d157175df6e7f4efdb054e4aed140"
+    },
+    "Mogg Fanatic": {
+      "expected": "Sacrifices its own original creature source as payment.",
+      "oracleId": "7efd5d62-6da2-428a-98e3-5b842f668656",
+      "sourcePrinting": "d479ca28-bdc2-4b87-abf7-5aeb229a3f1e",
+      "sourceRules": "Sacrifice this creature: It deals 1 damage to any target.",
+      "sourceFaces": [],
+      "nativeSet": "tmp",
+      "nativeCollector": [
+        "190"
+      ],
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tmp/cards/MoggFanatic.kt",
+      "nativeLfSha256": "04e63f17daeee77c7e29946f6a2f5fb33856583df1e1a52dc546b63c254e0474"
+    },
+    "Go for the Throat": {
+      "expected": "Destroy target nonartifact creature, with no control restriction.",
+      "oracleId": "2f092562-9e17-43cd-aeb8-d0567f99363e",
+      "sourcePrinting": "5446e1ba-c745-45b2-ad05-b22abf04daec",
+      "sourceRules": "Destroy target nonartifact creature.",
+      "sourceFaces": [],
+      "nativeSet": "mbs",
+      "nativeCollector": [
+        "43"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mbs/cards/GoForTheThroat.kt",
+      "nativeLfSha256": "e9180480cebfccd35f93d4d1b0aa67d6fe73e39dea7bb2defcfddebe8bfa9bde"
+    },
+    "Pitiless Plunderer": {
+      "expected": "Another controlled creature dying can create Treasure, which is not a creature input.",
+      "oracleId": "a784481f-eccb-4112-bb38-04a659319660",
+      "sourcePrinting": "5b5cd187-857a-44dd-8595-a52857a0b753",
+      "sourceRules": "Whenever another creature you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "sourceFaces": [],
+      "nativeSet": "rix",
+      "nativeCollector": [
+        "81"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/PitilessPlunderer.kt",
+      "nativeLfSha256": "d661960782424cf316d085daf4cfd0a04f2d6ac7b99088b31ba2310391c5ffe0"
+    },
+    "Grim Haruspex": {
+      "expected": "Another controlled nontoken creature dying can cause draw.",
+      "oracleId": "72aef1d8-11df-4bc2-af83-907b05df73a8",
+      "sourcePrinting": "f5c19b87-e114-46d4-9f6c-c02e838a08dd",
+      "sourceRules": "Morph {B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)\nWhenever another nontoken creature you control dies, draw a card.",
+      "sourceFaces": [],
+      "nativeSet": "ktk",
+      "nativeCollector": [
+        "73"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/GrimHaruspex.kt",
+      "nativeLfSha256": "60646fa43594559a313b0c04999280c50e1682e07a01984741b49f7223be3ee0"
+    },
+    "Blood Artist": {
+      "expected": "A creature death can cause targeted life loss and life gain.",
+      "oracleId": "310f141c-7f37-4729-aed6-dd9c09db448d",
+      "sourcePrinting": "b5275d76-2947-4219-be21-614c7421614a",
+      "sourceRules": "Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life.",
+      "sourceFaces": [],
+      "nativeSet": "avr",
+      "nativeCollector": [
+        "86"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/avr/cards/BloodArtist.kt",
+      "nativeLfSha256": "bb35d153f6c19fef1a34a5176d9a4b3571aa24dbc788aa0ee3968f257eb0e757"
+    },
+    "Zulaport Cutthroat": {
+      "expected": "A controlled creature dying can cause separate life-loss and life-gain operations.",
+      "oracleId": "76b003e0-15af-4f22-bdf2-1ade5430964a",
+      "sourcePrinting": "c43609fb-3cee-44e0-98d0-3ecaba1d5767",
+      "sourceRules": "Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.",
+      "sourceFaces": [],
+      "nativeSet": "bfz",
+      "nativeCollector": [
+        "126"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bfz/cards/ZulaportCutthroat.kt",
+      "nativeLfSha256": "c833fae638092582d9b08011bbb8bbcec4641f13ccb9a68628cf7ccc8a95ed15"
+    },
+    "Doomed Dissenter": {
+      "expected": "Own death can create a Zombie creature token, both response and supply.",
+      "oracleId": "11cb509d-21af-48f1-b355-135ebd3e4bd1",
+      "sourcePrinting": "f7c0cf16-81ea-45e3-99cc-4424d59bb44b",
+      "sourceRules": "When this creature dies, create a 2/2 black Zombie creature token.",
+      "sourceFaces": [],
+      "nativeSet": "akh",
+      "nativeCollector": [
+        "87"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/akh/cards/DoomedDissenter.kt",
+      "nativeLfSha256": "79a2180fe92d1e62a96338c6b7597e8754651b0c1832551bb74a2c6823830eab"
+    },
+    "Doomed Traveler": {
+      "expected": "Own death can create a Spirit creature token.",
+      "oracleId": "a30907c0-fbde-4fd3-a8c7-f304305fcea7",
+      "sourcePrinting": "8a03d414-bff9-4aba-8b0a-0ed57982251e",
+      "sourceRules": "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+      "sourceFaces": [],
+      "nativeSet": "isd",
+      "nativeCollector": [
+        "11"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/DoomedTraveler.kt",
+      "nativeLfSha256": "be81c5c9c991a2a14256d7c73dbc21c3eaace62b81353ef1a27a2ac00a82ba60"
+    },
+    "Reassembling Skeleton": {
+      "expected": "Own original card can return tapped from the graveyard.",
+      "oracleId": "9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5",
+      "sourcePrinting": "4d431445-d7db-4ce1-b422-41494d9be1b4",
+      "sourceRules": "{1}{B}: Return this card from your graveyard to the battlefield tapped.",
+      "sourceFaces": [],
+      "nativeSet": "arc",
+      "nativeCollector": [
+        "22"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/arc/cards/ReassemblingSkeleton.kt",
+      "nativeLfSha256": "19194cbb9e6ea22b23d739cacf922f95a8d607eac6e71cd0e3d7702c2e1d4706"
+    },
+    "Bloodghast": {
+      "expected": "Landfall can return the original card from the graveyard.",
+      "oracleId": "e97f9c2b-b41e-4f36-9245-77c0ac125647",
+      "sourcePrinting": "cee85485-598f-4dfc-aa0b-7b1de86c7788",
+      "sourceRules": "This creature can't block.\nThis creature has haste as long as an opponent has 10 or less life.\nLandfall — Whenever a land you control enters, you may return this card from your graveyard to the battlefield.",
+      "sourceFaces": [],
+      "nativeSet": "zen",
+      "nativeCollector": [
+        "83"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/Bloodghast.kt",
+      "nativeLfSha256": "cf589bbf8eafb781839fcf9e74f09a5c1ca63a2dc81e0bf2a933cd0dd92024cd"
+    },
+    "Reanimate": {
+      "expected": "Can return an original creature card from our graveyard. Life loss remains separate.",
+      "oracleId": "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+      "sourcePrinting": "368b6903-5fc4-43e7-bd44-46b8107c8bb4",
+      "sourceRules": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.",
+      "sourceFaces": [],
+      "nativeSet": "tmp",
+      "nativeCollector": [
+        "151"
+      ],
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tmp/cards/Reanimate.kt",
+      "nativeLfSha256": "5bd60b8a0a6b831f958cb852d6977af6a7820c0dfa2117ea861b309c02846fdf"
+    },
+    "Walking Corpse": {
+      "expected": "Printed creature type alone contributes no supply.",
+      "oracleId": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+      "sourcePrinting": "053b59b4-a22c-4228-aadc-ae9da6bb465e",
+      "sourceRules": "",
+      "sourceFaces": [],
+      "nativeSet": "isd",
+      "nativeCollector": [
+        "126"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/WalkingCorpse.kt",
+      "nativeLfSha256": "71d7bf5728cdf2ae8ad3dff7cb2061f3cff754339b2524b9f259c4de879dc1f7"
+    },
+    "Tragic Slip": {
+      "expected": "Morbid is a historical state dependency and not a death trigger.",
+      "oracleId": "fa6e2a47-a8cb-4224-ae3e-f61c90477285",
+      "sourcePrinting": "132ccc20-cb42-4474-b747-7e41a661060e",
+      "sourceRules": "Target creature gets -1/-1 until end of turn.\nMorbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
+      "sourceFaces": [],
+      "nativeSet": "dka",
+      "nativeCollector": [
+        "76"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/dka/cards/TragicSlip.kt",
+      "nativeLfSha256": "53142e55e0e369abc23c0ab032aa7c5b1c9920b8d03fb3b60cae14d29cc89d7c"
+    },
+    "Scute Swarm": {
+      "expected": "Landfall can supply token inputs through distinct ordinary and copy branches.",
+      "oracleId": "aa854d50-444c-49d9-bfb1-5476b33c1c0b",
+      "sourcePrinting": "ea630ba1-22f9-4a10-bdc6-0d03128214f4",
+      "sourceRules": "Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.",
+      "sourceFaces": [],
+      "nativeSet": "znr",
+      "nativeCollector": [
+        "203"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/znr/cards/ScuteSwarm.kt",
+      "nativeLfSha256": "c18fc30050c5f0929ecd846b2a14918c317f0ce7590c3ae2aec05a2c6d1670b3"
+    },
+    "Transmogrant's Crown": {
+      "expected": "Equipped creature dying can cause draw. The attachment and event controller must be established.",
+      "oracleId": "767c82a7-ed42-4ef3-9d79-dd95e48f4326",
+      "sourcePrinting": "dc913ed6-3032-4b45-a6c1-6a4208a7e00a",
+      "sourceRules": "Equipped creature gets +2/+0.\nWhenever equipped creature dies, draw a card.\nEquip {2} or {B}",
+      "sourceFaces": [],
+      "nativeSet": "bro",
+      "nativeCollector": [
+        "125"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bro/cards/TransmograntsCrown.kt",
+      "nativeLfSha256": "2555a85de71a67eca636e9824b8bdda5356dc5b29f4548108c3f8971e891e64f"
+    },
+    "Murderous Rider // Swift End": {
+      "expected": "Adventure can destroy a creature and belongs to the same physical card as the original creature.",
+      "oracleId": "1080c5b5-6651-4c6a-93e6-099fbe389e26",
+      "sourcePrinting": "80fffad3-2486-4350-8dff-54a215ebfc28",
+      "sourceRules": null,
+      "sourceFaces": [
+        "Lifelink\nWhen this creature dies, put it on the bottom of its owner's library.",
+        "Destroy target creature or planeswalker. You lose 2 life. (Then exile this card. You may cast the creature later from exile.)"
+      ],
+      "nativeSet": "eld",
+      "nativeCollector": [
+        "97"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/eld/cards/MurderousRider.kt",
+      "nativeLfSha256": "3fca1d9be1d7843ad29592fbebe9f7884796b8122391ea798f4b6dc5b74e8927"
+    },
+    "Sling-Gang Lieutenant": {
+      "expected": "Held-out: creature-token supply and Goblin sacrifice payment are independently possible.",
+      "oracleId": "4e93b23c-a7f7-4bdd-bbca-0dc48bb5c223",
+      "sourcePrinting": "f82aec21-441b-4fcd-b666-61723bd79531",
+      "sourceRules": "When this creature enters, create two 1/1 red Goblin creature tokens.\nSacrifice a Goblin: Target player loses 1 life and you gain 1 life.",
+      "sourceFaces": [],
+      "nativeSet": "mh1",
+      "nativeCollector": [
+        "108"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mh1/cards/SlingGangLieutenant.kt",
+      "nativeLfSha256": "28027c2c184b425fc8f53e3987840fd81afca77b6a5c898f280f4c05ce3239c1"
+    },
+    "Ghoulish Procession": {
+      "expected": "Held-out: nontoken death can create a creature token subject to a trigger cap.",
+      "oracleId": "39e20898-cf01-48dc-8972-7ac500c3fa79",
+      "sourcePrinting": "c178227f-3b66-45f7-9838-dff70f1f2003",
+      "sourceRules": "Whenever one or more nontoken creatures die, create a 2/2 black Zombie creature token with decayed. This ability triggers only once each turn. (A creature with decayed can't block. When it attacks, sacrifice it at end of combat.)",
+      "sourceFaces": [],
+      "nativeSet": "mid",
+      "nativeCollector": [
+        "102"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mid/cards/GhoulishProcession.kt",
+      "nativeLfSha256": "199a33c54933eb337ee5f53112e35917dfabfb996e44e876f6ea078ba7475907"
+    },
+    "Dictate of Erebos": {
+      "expected": "Controlled death can force each opponent to sacrifice. Its sacrifice does not generate our death.",
+      "oracleId": "7c777a41-e40a-4b40-96bf-8ddd5c12924c",
+      "sourcePrinting": "9f06db70-95f9-41eb-8e5f-8bc56fd34c09",
+      "sourceRules": "Flash\nWhenever a creature you control dies, each opponent sacrifices a creature of their choice.",
+      "sourceFaces": [],
+      "nativeSet": "jou",
+      "nativeCollector": [
+        "65"
+      ],
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/jou/cards/DictateOfErebos.kt",
+      "nativeLfSha256": "0b484d6fddf599e23c0e34a924be7a8c40a543b35784af5bc62a140de261b238"
+    },
+    "Leonardo, Sewer Samurai": {
+      "expected": "Finality on restored creatures restricts future deaths while it remains.",
+      "oracleId": "74e3243b-6707-4769-8767-7cf2ef71009a",
+      "sourcePrinting": "0e3a0a26-c163-4f31-bed8-1be52a35feea",
+      "sourceRules": "Sneak {2}{W}{W}\nDouble strike\nDuring your turn, you may cast creature spells with power or toughness 1 or less from your graveyard. If you cast a spell this way, that creature enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)",
+      "sourceFaces": [],
+      "nativeSet": "tmt",
+      "nativeCollector": [
+        "17"
+      ],
+      "nativePath": "mtg-sets/2026/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tmt/cards/LeonardoSewerSamurai.kt",
+      "nativeLfSha256": "0228257549c622fb14b768bfe7321e665705a1775f845965457714cbe2437127"
+    }
+  },
+  "supplementalCases": {
+    "Liliana, Dreadhorde General": {
+      "expected": "Death draw, ordinary token creation and each-player sacrifice are independent abilities.",
+      "oracleId": "5e958212-6a5b-4288-8d31-f1572619d7dc",
+      "sourcePrinting": "cb28d217-795e-4320-a032-cd713f7ecc8a",
+      "sourceRules": "Whenever a creature you control dies, draw a card.\n+1: Create a 2/2 black Zombie creature token.\n−4: Each player sacrifices two creatures of their choice.\n−9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.",
+      "sourceFaces": [],
+      "nativeSet": "war",
+      "nativeCollector": [
+        "97"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/war/cards/LilianaDreadhordeGeneral.kt",
+      "nativeLfSha256": "bbe2183f0c91a874f7a39cfb2efef1f05e683267434ec509cfc015cec08dfcff"
+    },
+    "Nadier's Nightblade": {
+      "expected": "A controlled token departing the battlefield can trigger. A token creature death overlaps the broader departure, while an original creature death does not.",
+      "oracleId": "391978f6-0bbc-41e8-9246-f7d0e21c7900",
+      "sourcePrinting": "bc9926d7-91b7-4067-b590-a0430bf68d16",
+      "sourceRules": "Whenever a token you control leaves the battlefield, each opponent loses 1 life and you gain 1 life.",
+      "sourceFaces": [],
+      "nativeSet": "cmr",
+      "nativeCollector": [
+        "136"
+      ],
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/cmr/cards/NadiersNightblade.kt",
+      "nativeLfSha256": "55d2ad57c4a8632b679c8a52e2676caa4100ef13038b76e5cd3b5acec4620dd8"
+    }
+  }
+}

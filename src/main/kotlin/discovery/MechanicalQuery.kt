@@ -20,6 +20,23 @@ enum class Controller { YOU, OPPONENT }
 enum class TokenStatus { TOKEN, NONTOKEN }
 data class Requirements(val creature: Boolean = true, val controller: Controller? = null, val token: TokenStatus? = null)
 
+/** Concrete witnesses keep a token/type constraint and its negation on the same subject. */
+internal data class CreatureEventWitness(val token: TokenStatus, val artifact: Boolean) {
+    fun predicate(p: CardPredicate): Verdict = when (p) {
+        CardPredicate.IsArtifact -> if (artifact) Verdict.MATCH else Verdict.NO_MATCH
+        CardPredicate.IsNonartifact -> if (artifact) Verdict.NO_MATCH else Verdict.MATCH
+        is CardPredicate.And -> all(p.predicates.map(::predicate))
+        is CardPredicate.Or -> any(p.predicates.map(::predicate))
+        is CardPredicate.Not -> predicate(p.predicate).inverse()
+        else -> cardPredicate(p, Requirements(token = token))
+    }
+}
+
+internal fun creatureEventWitnesses(token: DeathToken): List<CreatureEventWitness> =
+    TokenStatus.entries.filter { token == DeathToken.ANY || token.name == it.name }.flatMap {
+        listOf(CreatureEventWitness(it, false), CreatureEventWitness(it, true))
+    }
+
 /** Existential structural compatibility, not a claim that a payable/legal object exists in a game. */
 data class ObjectScope(
     val filter: GameObjectFilter = GameObjectFilter.Any,
@@ -36,6 +53,15 @@ data class ObjectScope(
         if (!battlefield || (r.creature && printedSelfCreature == false)) return Verdict.NO_MATCH
         return all(listOf(controllerCompatibility(r.controller), matchFilter(filter, r),
             if (unresolved == null) Verdict.MATCH else Verdict.UNKNOWN))
+    }
+
+    internal fun deathCompatibility(fact: MechanicalFact, witness: CreatureEventWitness): Verdict {
+        if (!battlefield || !possible || printedSelfCreature == false) return Verdict.NO_MATCH
+        return all(listOf(controllerCompatibility(Controller.YOU),
+            // The filter sees the constrained controller even when the
+            // operation itself accepts a permanent controlled by either player.
+            fact.copy(sourcePlayer = "YOU").compatible(FactConstraints(creature = true, from = com.wingedsheep.sdk.core.Zone.BATTLEFIELD,
+                sourceController = Controller.YOU, token = witness.token), witness)))
     }
 
     /** Evaluate complete filter branches against the same artifact witness. */

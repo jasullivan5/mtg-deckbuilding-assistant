@@ -75,7 +75,8 @@ private val CompositionComponent.key: String get() = when (this) {
 )
 @Serializable data class FocusedPathReference(
     val face: String, val actionId: String, val abilityPath: String, val branch: Contribution,
-    val verdict: Verdict, val operation: String, val costOrEffect: String
+    val verdict: Verdict, val operation: String, val costOrEffect: String,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val deathMode: DeathContributionMode? = null
 )
 @Serializable data class ComponentEvidence(
     val termIndex: Int, val verdict: ComponentVerdict, val reason: String,
@@ -159,7 +160,7 @@ private fun scope(card: CardDefinition, eligibility: EligibilityEvidence) = when
 }
 
 private fun ResultEvidence.reference() =
-    FocusedPathReference(face, actionId, abilityPath, branch, verdict, operation, costOrEffect)
+    FocusedPathReference(face, actionId, abilityPath, branch, verdict, operation, costOrEffect, deathContribution?.mode)
 
 private fun focusedEvidence(index: Int, paths: List<FocusedPathReference>, unsupported: Int): ComponentEvidence {
     val (verdict, reason) = when {

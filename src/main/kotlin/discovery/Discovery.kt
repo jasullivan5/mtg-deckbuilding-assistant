@@ -102,6 +102,8 @@ internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, 
     configuration: FocusedConfiguration? = null): DiscoveryReport {
     val (commander, allowed, roots, globalEligibility, byName, legal, eligible) = population
     val eligibility = if (scopedEvidence) input.map { byName.getValue(it.name) } else globalEligibility
+    if (configuration is FocusedConfiguration.Deaths)
+        return configuredDeathReport(catalog, commander.name, allowed.map { it.name }.sorted(), eligibility, extracted, configuration)
     if(objective != "own-nontoken-creature-deaths") return factObjectiveReport(catalog,commander.name,allowed.map { it.name }.sorted(),conventionalQuery,eligibility,
         linkedMapOf("authored_physical_cards" to roots.size,"upstream_authored_physical_cards" to roots.count { catalog.provenance(it.name).origin=="UPSTREAM_ARGENTUM" },
             "application_extension_physical_cards" to roots.count { catalog.provenance(it.name).origin=="APPLICATION_EXTENSION" },"registry_names_including_faces" to catalog.cards.size,
@@ -117,29 +119,7 @@ internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, 
     val acceptedDirect=direct.filter { it.verdict == Verdict.MATCH }
     val acceptedEnhanced=enhanced.filter { it.verdict == Verdict.MATCH }
     val evaluated=direct+enhanced
-    val extractedActions=extracted.actions.associateBy { it.id }
-    val legacyResults=evaluated.map { evaluatedPath ->
-        val p=evaluatedPath.pathway
-        val eligibilityEvidence=byName.getValue(p.card.name)
-        val provenance=catalog.provenance(p.card.name)
-        val source=if(provenance.origin == "UPSTREAM_ARGENTUM") DefinitionSources.paths[p.card.name] else null
-        ResultEvidence(p.card.name,p.card.oracleId ?: "${p.card.setCode}:${p.card.metadata.collectorNumber}:${p.card.name}",
-            p.face,p.actionId,p.path,p.branch,evaluatedPath.verdict,p.operation,p.origin,p.scope.description,p.prerequisites,p.dependency,p.native,
-            evaluatedPath.decisions,listOfNotNull(source?.let { "$ARGENTUM_REPOSITORY_URL/blob/$ARGENTUM_SHA/$it" },
-                if(provenance.origin == "APPLICATION_EXTENSION") provenance.source else "native:${p.face}.${p.path}","$ARGENTUM_REPOSITORY_URL/tree/$ARGENTUM_SHA/mtg-sdk/src/main/kotlin/com/wingedsheep/sdk/scripting"),
-            eligibilityEvidence.format,eligibilityEvidence.deck,
-            interpretation=if(extracted.unsupported.any { it.actionId == p.actionId || it.actionId==associatedSpellAction(extractedActions,p.actionId) }) "PARTIAL_ACTION_SUPPORTED_PATHWAY_NOT_GAMEPLAY_VERIFIED" else "STRUCTURAL_POTENTIAL_NOT_GAMEPLAY_VERIFIED",
-            contributionClassification=if(evaluatedPath.verdict == Verdict.MATCH) p.branch else null,
-            provenance=provenance,enablingRelationship=p.relationship,
-            mechanicalCompatibility=all(evaluatedPath.decisions.filter { it.basis=="MECHANICAL" }.map { it.verdict }),
-            policyAcceptance=evaluatedPath.decisions.lastOrNull { it.basis=="POLICY" }?.verdict,
-            mechanicalCapability=if(all(evaluatedPath.decisions.filter { it.basis=="MECHANICAL" }.map { it.verdict })==Verdict.MATCH)
-                (if(p.branch==Contribution.DIRECT_DEATH_GENERATOR) "CREATURE_DEATH_PATHWAY" else "DEATH_EVENT_REMOVAL_DEPENDENCY") else null,
-            circumstances=p.circumstances,
-            localSupport=if(all(evaluatedPath.decisions.filter { it.basis=="MECHANICAL" }.map { it.verdict })==Verdict.UNKNOWN || p.scope.unresolved!=null || p.operationCompatibility==Verdict.UNKNOWN || p.dependencyVerdict==Verdict.UNKNOWN && p.branch==Contribution.DEATH_ENHANCED_REMOVAL) SupportStatus.PARTIALLY_SUPPORTED else SupportStatus.SUPPORTED,
-            controllerCompatibility=p.scope.compatible(Requirements(controller=Controller.YOU)),
-            nontokenCompatibility=p.scope.compatible(Requirements(token=TokenStatus.NONTOKEN)))
-    }
+    val legacyResults=deathPathwayResults(catalog, evaluated, byName, extracted)
     val responseResults=deathResponseResults(catalog,extracted.eventOutcomes,byName,extracted.unsupported)
     val inputResults=creatureInputResults(catalog,extracted,byName)
     val results=legacyResults+responseResults+inputResults
@@ -184,6 +164,34 @@ internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, 
         allowedIdentity=allowed.map { it.name }.sorted(),conventionalQuery=conventionalQuery,counts=counts,
         eligibility=eligibility,results=results,actions=extracted.actions,unsupported=extracted.unsupported,limitations=discoveryLimitations,structuralSupport=extracted.structuralSupport,facts=extracted.facts,mechanicalInputCards=input.map { it.name },translationAssurance=eligibility.mapNotNull { catalog.translationAssurance(it.card) },
         conditionalArrivals=conditionalSacrificeArrivals(direct,extracted.facts),eventOutcomes=extracted.eventOutcomes,selfReturns=extracted.selfReturns)
+}
+
+internal fun deathPathwayResults(catalog: Catalog, evaluated: List<EvaluatedPathway>,
+    byName: Map<String, EligibilityEvidence>, extracted: PathwayExtractor): List<ResultEvidence> {
+    val extractedActions = extracted.actions.associateBy { it.id }
+    val unsupportedActions = extracted.unsupported.mapTo(hashSetOf()) { it.actionId }
+    return evaluated.map { evaluatedPath ->
+        val p=evaluatedPath.pathway
+        val eligibilityEvidence=byName.getValue(p.card.name)
+        val provenance=catalog.provenance(p.card.name)
+        val source=if(provenance.origin == "UPSTREAM_ARGENTUM") DefinitionSources.paths[p.card.name] else null
+        ResultEvidence(p.card.name,p.card.oracleId ?: "${p.card.setCode}:${p.card.metadata.collectorNumber}:${p.card.name}",
+            p.face,p.actionId,p.path,p.branch,evaluatedPath.verdict,p.operation,p.origin,p.scope.description,p.prerequisites,p.dependency,p.native,
+            evaluatedPath.decisions,listOfNotNull(source?.let { "$ARGENTUM_REPOSITORY_URL/blob/$ARGENTUM_SHA/$it" },
+                if(provenance.origin == "APPLICATION_EXTENSION") provenance.source else "native:${p.face}.${p.path}","$ARGENTUM_REPOSITORY_URL/tree/$ARGENTUM_SHA/mtg-sdk/src/main/kotlin/com/wingedsheep/sdk/scripting"),
+            eligibilityEvidence.format,eligibilityEvidence.deck,
+            interpretation=if(p.actionId in unsupportedActions || associatedSpellAction(extractedActions,p.actionId) in unsupportedActions) "PARTIAL_ACTION_SUPPORTED_PATHWAY_NOT_GAMEPLAY_VERIFIED" else "STRUCTURAL_POTENTIAL_NOT_GAMEPLAY_VERIFIED",
+            contributionClassification=if(evaluatedPath.verdict == Verdict.MATCH) p.branch else null,
+            provenance=provenance,enablingRelationship=p.relationship,
+            mechanicalCompatibility=all(evaluatedPath.decisions.filter { it.basis=="MECHANICAL" }.map { it.verdict }),
+            policyAcceptance=evaluatedPath.decisions.lastOrNull { it.basis=="POLICY" }?.verdict,
+            mechanicalCapability=if(all(evaluatedPath.decisions.filter { it.basis=="MECHANICAL" }.map { it.verdict })==Verdict.MATCH)
+                (if(p.branch==Contribution.DIRECT_DEATH_GENERATOR) "CREATURE_DEATH_PATHWAY" else "DEATH_EVENT_REMOVAL_DEPENDENCY") else null,
+            circumstances=p.circumstances,
+            localSupport=if(all(evaluatedPath.decisions.filter { it.basis=="MECHANICAL" }.map { it.verdict })==Verdict.UNKNOWN || p.scope.unresolved!=null || p.operationCompatibility==Verdict.UNKNOWN || p.dependencyVerdict==Verdict.UNKNOWN && p.branch==Contribution.DEATH_ENHANCED_REMOVAL) SupportStatus.PARTIALLY_SUPPORTED else SupportStatus.SUPPORTED,
+            controllerCompatibility=p.scope.compatible(Requirements(controller=Controller.YOU)),
+            nontokenCompatibility=p.scope.compatible(Requirements(token=TokenStatus.NONTOKEN)))
+    }
 }
 
 @OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)

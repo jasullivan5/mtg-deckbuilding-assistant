@@ -41,8 +41,10 @@ data class ZoneEventRequirement(val from: Zone? = null, val to: Zone? = null,
     val creature: Boolean = true, val controller: Controller? = null,
     val token: TokenStatus? = null, val owner: Controller? = null)
 
-fun eventIntersection(context: EventContext, requirement: ZoneEventRequirement): Verdict {
-    if (context.trigger is EventPattern.AnyOf) return any(context.trigger.events.map { eventIntersection(context.copy(trigger=it), requirement) })
+fun eventIntersection(context: EventContext, requirement: ZoneEventRequirement): Verdict = eventIntersection(context, requirement, null)
+
+internal fun eventIntersection(context: EventContext, requirement: ZoneEventRequirement, subject: CreatureEventWitness?): Verdict {
+    if (context.trigger is EventPattern.AnyOf) return any(context.trigger.events.map { eventIntersection(context.copy(trigger=it), requirement, subject) })
     val event=context.trigger as? EventPattern.ZoneChangeEvent ?: return if (potentialUninterpretedDeath(context.trigger)) Verdict.UNKNOWN else Verdict.NO_MATCH
     fun zone(actual: Zone?, required: Zone?) = if(required==null || actual==null || actual==required) Verdict.MATCH else Verdict.NO_MATCH
     val zones=all(listOf(zone(event.from,requirement.from),zone(event.to,requirement.to),
@@ -56,7 +58,7 @@ fun eventIntersection(context: EventContext, requirement: ZoneEventRequirement):
     val witness=MechanicalFact("event","", "", "", "",FactKind.OTHER_OPERATION,"EVENT","EVENT",
         event.filter,sourceZone=if(event.from==Zone.BATTLEFIELD || event.to==Zone.BATTLEFIELD || requirement.from==Zone.BATTLEFIELD || requirement.to==Zone.BATTLEFIELD) Zone.BATTLEFIELD else null,
         sourcePlayer=actor,native=context.nativeAbility)
-    val filter=witness.compatible(FactConstraints(creature=requirement.creature,token=requirement.token,owner=requirement.owner))
+    val filter=witness.compatible(FactConstraints(creature=requirement.creature,token=requirement.token,owner=requirement.owner),subject)
     return all(listOf(zones,filter,context.confidence,
         if(context.binding==TriggerBinding.SELF && requirement.creature && !context.sourceIsCreature) Verdict.UNKNOWN else Verdict.MATCH,
         if(event.excludeSacrifice || event.requireCraftMaterial || event.requireEmergeSacrifice) Verdict.UNKNOWN else Verdict.MATCH))
@@ -88,22 +90,25 @@ fun deathResponses(outcomes: List<EventOutcome>): List<EvaluatedEventOutcome> = 
     EvaluatedEventOutcome(o, decisions + legacyPolicy)
 }
 
-private fun potentialUninterpretedDeath(event: EventPattern): Boolean = when(event) {
+internal fun potentialUninterpretedDeath(event: EventPattern): Boolean = when(event) {
     is EventPattern.CreaturesYouControlDiedEvent, is EventPattern.CreatureDealtDamageBySourceDiesEvent,
     is EventPattern.CardsPutIntoGraveyardEvent, is EventPattern.PermanentsSacrificedEvent,
     is EventPattern.ExploitedEvent, is EventPattern.DestroyEvent -> true
     is EventPattern.AnyOf -> event.events.any { potentialUninterpretedDeath(it) || potentiallyDeathZone(it) }
     else -> false
 }
-private fun potentiallyDeathZone(event: EventPattern): Boolean = (event as? EventPattern.ZoneChangeEvent)?.let {
+internal fun potentiallyDeathZone(event: EventPattern): Boolean = (event as? EventPattern.ZoneChangeEvent)?.let {
     (it.from==null || it.from==Zone.BATTLEFIELD) && (it.to==null || it.to==Zone.GRAVEYARD) && it.excludeTo!=Zone.GRAVEYARD
 } == true
 
 /** Project only potentially overlapping zone events; other events remain inspectable in
  * shared records, not spurious death-objective negatives. */
 internal fun deathResponseResults(catalog: dev.mtg.assistant.Catalog, outcomes: List<EventOutcome>,
-    eligibility: Map<String,EligibilityEvidence>, unsupported: List<Unsupported>): List<ResultEvidence> =
-    deathResponses(outcomes).filter { row ->
+    eligibility: Map<String,EligibilityEvidence>, unsupported: List<Unsupported>,
+    configuration: FocusedConfiguration.Deaths? = null): List<ResultEvidence> =
+    (if (configuration == null) deathResponses(outcomes) else outcomes.map { outcome ->
+        EvaluatedEventOutcome(outcome, operationDecisions(outcome, configuredDeathTrigger(outcome.event, configuration.token)))
+    }).filter { row ->
         potentiallyDeathZone(row.outcome.event.trigger) || potentialUninterpretedDeath(row.outcome.event.trigger)
     }.map { row ->
         val o=row.outcome; val card=catalog.card(o.card)!!; val e=eligibility.getValue(o.card)
@@ -113,7 +118,10 @@ internal fun deathResponseResults(catalog: dev.mtg.assistant.Catalog, outcomes: 
         ResultEvidence(card=o.card,identifier=card.oracleId ?: "${card.setCode}:${card.metadata.collectorNumber}:${card.name}",face=o.face,
             actionId=o.actionId,abilityPath=o.path,branch=Contribution.DEATH_TRIGGERED_OUTCOME,verdict=row.verdict,
             operation=o.kind.name,costOrEffect="EFFECT",affectedScope=o.event.trigger.description,
-            prerequisites=o.prerequisites+o.event.requirements+listOf("The qualifying nontoken creature must actually die; death replacements, trigger suppression, legal targets and resolution can prevent this outcome", "Binding=${o.event.binding}; source face ${o.face}, native active-zone rules ${o.event.activeZones} and last-known information must permit triggering"),
+            prerequisites=o.prerequisites+o.event.requirements+listOf(
+                if (configuration == null) "The qualifying nontoken creature must actually die; death replacements, trigger suppression, legal targets and resolution can prevent this outcome"
+                else "The qualifying ${configuration.token.subjectLabel} must actually die. Replacement effects, trigger restrictions and legal resolution still apply.",
+                "Binding=${o.event.binding}; source face ${o.face}, native active-zone rules ${o.event.activeZones} and last-known information must permit triggering"),
             dependency=o.event.trigger.description,nativeOperation=o.native,decisions=row.decisions,
             sourceReferences=listOfNotNull(source?.let { "$ARGENTUM_REPOSITORY_URL/blob/$ARGENTUM_SHA/$it" },if(provenance.origin=="APPLICATION_EXTENSION") provenance.source else null),
             commanderLegality=e.format,deckEligibility=e.deck,

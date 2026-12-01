@@ -195,6 +195,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     val stateDependencies = mutableListOf<StateDependency>()
     private var stateRootPath: String? = null
     val eventOutcomes = mutableListOf<EventOutcome>()
+    internal val deathTriggerDeclarations = mutableMapOf<String, EventContext>()
     val selfReturns = mutableListOf<SelfReturnLink>()
     val linkedMovements: List<LinkedMovement> get() = actions.flatMap { it.linkedMovements }
     private var sourceReplacementLimits = emptyList<ReturnLimit>()
@@ -235,6 +236,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         counterSourceTypes.clear()
         tokenSubjects.clear()
         pathways.clear(); actions.clear(); unsupported.clear(); structuralSupport.clear(); facts.clear(); eventOutcomes.clear(); selfReturns.clear(); stateDependencies.clear()
+        deathTriggerDeclarations.clear()
         for(c in cards) { card=c; inspectDefinition(c,"front") }
         if (inspectStateDependencies) linkConditionalBranches()
         return this
@@ -403,6 +405,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 assumptions + "Native active-zone rules and last-known information must permit triggering; trigger/turn limits must remain; actual resolution is not guaranteed" +
                     listOfNotNull("This source's ability triggers only once during its battlefield lifetime".takeIf { ability.triggersOnce },
                         "Do this only once each turn: resolution action budget must remain; declining does not spend it".takeIf { ability.effectOncePerTurn }))
+            if (potentiallyDeathZone(trigger) || potentialUninterpretedDeath(trigger))
+                deathTriggerDeclarations["${card.name}|$label|$path"] = event
             // A trigger observing another object can itself be active in a non-battlefield zone.
             // Keep self zone-change triggers bound to their resulting zone; do not infer a
             // single location for multi-zone abilities in this bounded correction.

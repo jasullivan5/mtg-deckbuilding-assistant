@@ -11,19 +11,27 @@ import kotlinx.serialization.Serializable
     PLUS_ONE_PLUS_ONE(CounterType.PLUS_ONE_PLUS_ONE), CHARGE(CounterType.CHARGE)
 }
 @Serializable enum class PlacementRecipient { CREATURE, ARTIFACT }
+@Serializable enum class DeathContributionMode { GENERATES, RESPONDS, SUPPLIES }
 
-/** Both families bind YOU to the affected subject. The counter placer is independent. */
+/** The affected subject is controlled by YOU. The operation's actor can be independent. */
 @Serializable sealed interface FocusedConfiguration {
     @Serializable @SerialName("tokens")
     data class Tokens(val tokenType: CreatedTokenType, val subtype: CreatedTokenSubtype) : FocusedConfiguration
 
     @Serializable @SerialName("counters")
     data class Counters(val counter: PlacementCounter, val recipient: PlacementRecipient) : FocusedConfiguration
+
+    @Serializable @SerialName("deaths")
+    data class Deaths(val token: DeathToken = DeathToken.ANY,
+        val modes: Set<DeathContributionMode> = DeathContributionMode.entries.toSet()) : FocusedConfiguration {
+        init { require(modes.isNotEmpty()) { "Select at least one creature-death contribution." } }
+    }
 }
 
 internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
     is FocusedConfiguration.Tokens -> FocusedObjective.TOKENS
     is FocusedConfiguration.Counters -> FocusedObjective.COUNTERS
+    is FocusedConfiguration.Deaths -> FocusedObjective.DEATHS
 }
 
 internal val FocusedConfiguration.key: String get() = when (this) {
@@ -33,6 +41,7 @@ internal val FocusedConfiguration.key: String get() = when (this) {
     is FocusedConfiguration.Counters ->
         if (counter == PlacementCounter.PLUS_ONE_PLUS_ONE && recipient == PlacementRecipient.CREATURE) family.id
         else "counters:${counter.name}:${recipient.name}"
+    is FocusedConfiguration.Deaths -> "deaths:${token.name}:${modes.sorted().joinToString("+")}"
 }
 
 /** Known characteristics from one native template. Null preserves an unresolved characteristic set. */

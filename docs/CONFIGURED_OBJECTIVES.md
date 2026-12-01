@@ -16,6 +16,14 @@ Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compos
 
 ## Subject binding and evidence
 
+Choose **Configure creature deaths** to investigate a creature you control moving from the battlefield to the graveyard. Select any creature, a creature token, or a nontoken creature. The three contribution modes are selected by default. Each selected mode can qualify a card by itself. For both a cause and a response, use two focused components and make the response a **Require**. Those components evaluate independent abilities or operations.
+
+- **Causes qualifying creatures to die** uses supported sacrifice, destruction and other direct graveyard movements. Go for the Throat can affect your own nonartifact creature. Actual destruction and graveyard arrival depend on the game state.
+- **Responds when qualifying creatures die** follows the native triggered ability and each supported outcome. Grim Haruspex requires another nontoken creature you control. Zulaport Cutthroat retains separate life-loss and life-gain outcomes on the same trigger.
+- **Supplies or replenishes qualifying creatures** uses creature-token creation, original self-return, and bounded direct reanimation. Doomed Dissenter can respond to its own death and supply a creature token with the same ability. A future death of that token has its own prerequisites.
+
+The version 1 configured component takes `{"type":"deaths","token":"NONTOKEN","modes":["GENERATES","RESPONDS"]}` as its configuration. `token` defaults to `ANY`. Omitted modes default to all three. Mode order does not change objective identity. The predefined death objective retains its specialized policy and independent identity.
+
 The same Kotlin composition service owns evaluation for the Explorer and CLI. The typed configuration adds a component form to the existing version 1 contract. Its canonical key identifies the family and parameters. The two exact predefined equivalents share their predefined IDs for duplicate detection. Independent objectives keep distinct component indices, while the same-type and subtype checks within a token component use one native creation variant.
 
 The walker supplies native card types and subtypes for explicit token effects and registered predefined templates. An artifact creature contributes to both type queries. A selected creature subtype or copied characteristic can remain unknown, with known native overrides retained. Subject predicates read typed native characteristics. Charge and +1/+1 counter queries share existing placement and modifier records. Artifact matching keeps one recipient and its controller through each supported native branch, including artifact creatures. A controlled recipient and the player who places the counters remain separate.
