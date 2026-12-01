@@ -1,0 +1,19 @@
+# Configured creature-death objectives
+
+In Explorer, open **Discover → Compose objectives → Configure creature deaths**. Select any creature, a creature token, or a nontoken creature. The creature must be under your control immediately before moving from the battlefield to the graveyard. A creature's owner can be a different player. You can look for causes, responses, input supply, or any combination of those modes. The same version 1 request works with the installed `research compose` CLI. [Player guide and request format](CONFIGURED_OBJECTIVES.md)
+
+## Mechanical evidence
+
+- **Generation** uses the existing sacrifice and removal pathways. Its subject test checks control, token status and bounded artifact restrictions together on each native filter branch. Movement facts retain the earlier zone of the same selected object. Go for the Throat can destroy your own nonartifact creature. Dictate of Erebos's sacrifice instruction applies to opponents. Damage and toughness changes retain unresolved death feasibility.
+- **Response** uses each native trigger outcome. Zulaport Cutthroat retains separate gain and loss rows for one trigger. Grim Haruspex requires another nontoken creature. Nadier's Nightblade can respond to a creature token leaving for the graveyard as part of its broader departure trigger. An intrinsic SELF relationship describes the authored source. A token copy or an independently granted ability needs separate provenance. Recognized death-related triggers with unresolved outcomes can retain an UNKNOWN row, as can trigger branches with unresolved source bindings.
+- **Supply** uses positive creature-token creation, intrinsic original-creature return, and direct movement of an original creature card from your graveyard onto the battlefield under your control. The projections share native movement facts and exclude the intrinsic return fact from the direct-reanimation route. Finality can replace a later death. Ordinary creature eligibility, graveyard casting permission, and an implied future sacrifice supply no additional relationship.
+
+Doomed Dissenter has a nontoken self-death response that can also supply a creature token. Liliana, Dreadhorde General has separate generation, response, and supply abilities. Selecting several modes within one component takes their union. Using Include for generation and Require for response asks for both relationships. Combining a death response with a Treasure requirement similarly keeps the two relationships independent.
+
+## Source and execution
+
+The source cohort binds the retained Oracle snapshot, archived representative printing IDs, native set and collector identities, and native file hashes. The source and test fixtures use Argentum `0878d800edbec56f0c82dac080ae4fec32816b5f`. A native Go for the Throat scenario verifies the controlled Walking Corpse's battlefield-to-graveyard transition and changed object generation. Earlier native sacrifice scenarios cover token and nontoken death, borrowed creatures, distinct responders, token creation, life changes and replacement to exile. Earlier original-card return scenarios cover Skeleton, Bloodghast and Wolfbat's finality barrier. These observations concern their particular game positions. [Source cohort](../src/test/resources/regression/configured-death-sources.json) · [Native death scenarios](CROSS_CARD_DEATH_EVENTS.md) · [Original-creature return scenarios](CREATURE_INPUT_DISCOVERY.md)
+
+## Open research
+
+Unsupported bindings, trigger conditions, downstream effects and state-based death feasibility remain explicit. The next useful case is a response whose death event is understood but whose outcome is only partly interpreted. Compare a compact cohort of such cases before adding another configurable event family. In particular, confirm where target and recipient binding is the missing link, and where the missing link is a distinct native outcome operation.
