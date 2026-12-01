@@ -17,16 +17,11 @@
     "unexpected": 0,
     "flaky": 0
   },
-  "catalogGate": [
-    "Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=4",
-    "Wrote C:\\Users\\joes\\Documents\\ChatGPT\\MTG Deckbuilding R&D\\mtg-deckbuilding-assistant\\generated\\verification\\catalog\\coverage.json",
-    "Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=4",
-    "Wrote C:\\Users\\joes\\Documents\\ChatGPT\\MTG Deckbuilding R&D\\mtg-deckbuilding-assistant\\generated\\verification\\catalog\\examination.json",
-    "Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=4",
-    "Wrote C:\\Users\\joes\\Documents\\ChatGPT\\MTG Deckbuilding R&D\\mtg-deckbuilding-assistant\\generated\\verification\\catalog\\diff-identical.json",
-    "Catalog comparison (current): True",
-    "Historical fingerprints match: False"
-  ],
+  "catalogGate": {
+    "command": "bash scripts/verify.sh catalog",
+    "currentPassed": true,
+    "historicalFingerprintsMatch": false
+  },
   "inputValidation": [
     "empty mode set",
     "unsupported subject",
