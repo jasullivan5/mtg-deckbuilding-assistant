@@ -49,6 +49,7 @@ test('token response constraints and an unresolved result at narrow width', asyn
   await filter.fill('Zulaport Cutthroat');
   await page.getByRole('button', {name: 'Zulaport Cutthroat', exact: true}).click();
   await expect(detail.getByText(/^Responds to qualifying deaths ·/)).toHaveCount(2);
+  await expect(detail.getByText(/For this objective, a creature token you control must actually reach the graveyard/)).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   if (screenshots) {
     await mkdir(screenshots, {recursive: true});

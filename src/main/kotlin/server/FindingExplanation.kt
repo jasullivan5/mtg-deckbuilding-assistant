@@ -104,7 +104,8 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
     val explanation = describePathway(result, action, configuration)
     return explanation.copy(
         summary = "${mechanic(result)} · ${explanation.summary}",
-        requirements = (explanation.requirements + "Event subject: a ${death.token.subjectLabel} immediately before it moves from battlefield to graveyard." +
+        requirements = (explanation.requirements + listOfNotNull(
+            "A ${death.token.subjectLabel} must move from battlefield to graveyard.".takeIf { result.eventOutcome == null }) +
             if (death.mode == DeathContributionMode.SUPPLIES)
                 listOf("This ability supplies a creature. A later death needs a separate legal operation and actual graveyard arrival.") else emptyList()).distinct(),
         unknowns = (explanation.unknowns + result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason }).distinct())
