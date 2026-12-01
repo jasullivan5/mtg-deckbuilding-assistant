@@ -12,7 +12,7 @@ Install Git, JDK 25, Node 22.12+ and pnpm 11.25.0. Set JAVA_HOME and PATH; the l
 
 Open **http://127.0.0.1:8787** after **Explorer ready** appears. The script builds both layers; catalog startup can take tens of seconds. Stop with **Ctrl+C**. See [guided exercises and API](docs/EXPLORER.md).
 
-**Discover** searches six predefined focused objectives and lets players configure token creation and counter placement. Combine these objectives with each other or printed selectors under one Commander. **Progress** measures native representation, interpretation and assurance. **Primer** explains the system and evidence limits. [Configured objectives](docs/CONFIGURED_OBJECTIVES.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) · [Progress](docs/RESEARCH_PROGRESS.md)
+**Discover** searches six predefined focused objectives and lets players configure token creation, counter placement, and creature-death contributions. Combine these objectives with each other or printed selectors under one Commander. **Progress** measures native representation, interpretation and assurance. **Primer** explains the system and evidence limits. [Configured objectives](docs/CONFIGURED_OBJECTIVES.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) · [Progress](docs/RESEARCH_PROGRESS.md)
 
 ## Current state and authority
 

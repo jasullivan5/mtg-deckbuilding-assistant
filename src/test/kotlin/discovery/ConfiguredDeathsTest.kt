@@ -70,6 +70,10 @@ class ConfiguredDeathsTest : FunSpec({
         token.any { it.card == "Go for the Throat" && it.operation == "DESTROY" && it.verdict == Verdict.MATCH } shouldBe true
         token.filter { it.card == "Mogg Fanatic" && it.operation == "SACRIFICE" }.single().verdict shouldBe Verdict.NO_MATCH
         token.filter { it.card == "Dictate of Erebos" && it.operation == "SACRIFICE" }.single().verdict shouldBe Verdict.NO_MATCH
+        token.single { it.card == "Murderous Rider" && it.operation == "DESTROY" }.let {
+            it.verdict shouldBe Verdict.MATCH
+            it.face shouldBe "front.cardFaces[0]:Swift End"
+        }
         rows(DeathToken.NONTOKEN, generates).single {
             it.card == "Mogg Fanatic" && it.operation == "SACRIFICE"
         }.verdict shouldBe Verdict.MATCH

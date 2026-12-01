@@ -52,6 +52,7 @@ private fun configuredGeneration(catalog: Catalog, extracted: PathwayExtractor, 
     val facts = extracted.facts.associateBy { it.id }
     val movements = extracted.facts.filter { it.kind == FactKind.MOVE_OBJECT }.groupBy { it.actionId to it.path }
     val witnesses = creatureEventWitnesses(token)
+    val movementOperations = setOf("DESTROY", "MOVE_TO_GRAVEYARD")
     val operations = setOf("SACRIFICE", "DESTROY", "MOVE_TO_GRAVEYARD", "DAMAGE_POTENTIALLY_LETHAL", "TOUGHNESS_REDUCTION")
     val evaluated = extracted.pathways.filter { it.branch == Contribution.DIRECT_DEATH_GENERATOR && it.operation in operations }.map { pathway ->
         val fact = facts[pathway.factId]
@@ -59,15 +60,23 @@ private fun configuredGeneration(catalog: Catalog, extracted: PathwayExtractor, 
         val movement = movements[pathway.actionId to pathway.path].orEmpty()
         val subject = any(witnesses.map { witness ->
             if (self && witness.token == TokenStatus.TOKEN) Verdict.NO_MATCH
-            else if (movement.isNotEmpty() && pathway.operation in setOf("DESTROY", "MOVE_TO_GRAVEYARD"))
+            else if (movement.isNotEmpty() && pathway.operation in movementOperations)
                 any(movement.map { candidate ->
                     // A bound object may have moved earlier in this same action.
                     // Evaluate the native branch preserved by the movement walker.
-                    val assigned = if (candidate.sourcePlayer == "OPPONENT" || pathway.scope.actor == "OPPONENT") candidate.copy(sourcePlayer = "OPPONENT")
-                        else candidate.copy(sourcePlayer = "YOU")
-                    assigned.compatible(FactConstraints(creature = true,
-                        sourceController = Controller.YOU, token = witness.token, from = Zone.BATTLEFIELD,
-                        to = Zone.GRAVEYARD), witness)
+                    if (candidate.sourcePlayer == "OPPONENT" || pathway.scope.actor == "OPPONENT") Verdict.NO_MATCH
+                    else {
+                        val controller = if (pathway.scope.actor == "UNKNOWN" && candidate.sourcePlayer != "YOU")
+                            Verdict.UNKNOWN else Verdict.MATCH
+                        // Creature-or-player and creature-or-planeswalker targets
+                        // have an explicit battlefield creature branch in ObjectScope.
+                        val zone = candidate.sourceZone ?: Zone.BATTLEFIELD.takeIf {
+                            pathway.scope.battlefield && pathway.scope.unresolved == null && candidate.unresolved.isEmpty()
+                        }
+                        all(listOf(controller, candidate.copy(sourcePlayer = "YOU", sourceZone = zone)
+                            .compatible(FactConstraints(creature = true, token = witness.token,
+                                from = Zone.BATTLEFIELD, to = Zone.GRAVEYARD), witness)))
+                    }
                 })
             else fact?.let { pathway.scope.deathCompatibility(it, witness) } ?: Verdict.UNKNOWN
         })
@@ -117,7 +126,7 @@ private fun configuredSupplies(catalog: Catalog, commander: String, identity: Li
     }
     if (token != DeathToken.TOKEN) {
         val intrinsic = creatureInputResults(catalog, extracted, eligibility.associateBy { it.card })
-            .filter { it.selfReturn?.binding == Verdict.MATCH }
+            .filter { it.selfReturn?.binding == Verdict.MATCH && it.selfReturn.destinationZone == Zone.BATTLEFIELD }
         addAll(intrinsic)
         val returns = extracted.selfReturns.associateBy { it.factId }
         addAll(factObjectiveReport(catalog, commander, identity, null, eligibility, emptyMap(), extracted, names,
