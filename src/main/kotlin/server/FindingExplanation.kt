@@ -74,6 +74,9 @@ private fun costDescriptions(node: JsonObject?): List<String> = when (node.text(
 }
 
 fun mechanic(result: ResultEvidence): String = when {
+    result.deathContribution?.mode == DeathContributionMode.GENERATES -> "Causes qualifying deaths"
+    result.deathContribution?.mode == DeathContributionMode.RESPONDS -> "Responds to qualifying deaths"
+    result.deathContribution?.mode == DeathContributionMode.SUPPLIES -> "Supplies creature inputs"
     result.branch == Contribution.COUNTER_PLACEMENT -> "Places +1/+1 counters"
     result.branch == Contribution.COUNTER_MODIFICATION -> "Modifies +1/+1 counter placement"
     result.branch==Contribution.STATE_BENEFICIARY -> if(result.verdict==Verdict.MATCH) "Depends on death history" else "Death history check"
@@ -96,7 +99,22 @@ fun mechanic(result: ResultEvidence): String = when {
 }
 
 fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuration: FocusedConfiguration? = null): PathwayExplanation {
+    if (result.deathContribution == null) return describePathway(result, action, configuration)
+    val death = result.deathContribution
+    val explanation = describePathway(result, action, configuration)
+    return explanation.copy(
+        summary = "${mechanic(result)} · ${explanation.summary}",
+        requirements = (explanation.requirements + listOfNotNull(
+            "A ${death.token.subjectLabel} must move from battlefield to graveyard.".takeIf { result.eventOutcome == null }) +
+            if (death.mode == DeathContributionMode.SUPPLIES)
+                listOf("This ability supplies a creature. A later death needs a separate legal operation and actual graveyard arrival.") else emptyList()).distinct(),
+        unknowns = (explanation.unknowns + result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason }).distinct())
+}
+
+private fun describePathway(result: ResultEvidence, action: ActionEvidence?, configuration: FocusedConfiguration?): PathwayExplanation {
     val configuredCounter = configuration as? FocusedConfiguration.Counters
+    val death = result.deathContribution
+    val deathSubject = death?.token?.subjectLabel ?: "nontoken creature you control"
     val recipientType = if (configuredCounter?.recipient == PlacementRecipient.ARTIFACT) "an artifact" else "a creature"
     result.counterPlacement?.let { fact ->
         val summary = if (fact.timing == PlacementTiming.ENTRY)
@@ -149,6 +167,10 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
     result.stateDependency?.let { return stateDependencyExplanation(result,it) }
     result.selfReturn?.let { return selfReturnExplanation(result,it) }
     result.eventOutcome?.let { return eventOutcomeExplanation(result,it) }
+    if (result.operation == "UNRESOLVED_OUTCOME")
+        return PathwayExplanation("A native trigger was found. Its resulting operation remains unresolved.",
+            result.prerequisites, result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
+            mechanic(result), if (result.verdict == Verdict.NO_MATCH) "This event does not satisfy the trigger." else "Needs investigation")
     result.stateEntry?.let { return stateEntryExplanation(result, action, it) }
     val native = result.nativeOperation.obj()
     val filter = native?.get("filter").obj()
@@ -160,11 +182,11 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
         result.circumstances?.objectRestrictions?.contains("EXCLUDES_SOURCE") == true
     val relationship = when {
         result.branch == Contribution.DEATH_ENHANCED_REMOVAL -> "This ability can benefit when a creature dies. Inspect the ability to see which death and effect are connected."
-        isSacrifice -> "This ability ${if (result.costOrEffect.endsWith("COST")) "sacrifices ${if (sacrificeSelf) "this source" else affected} as a cost" else "instructs a player to sacrifice ${if (sacrificeSelf) "this source" else affected}"}. ${if (excludesSource) "The source itself cannot be sacrificed for this instruction. " else ""}A sacrificed nontoken creature you control can contribute to your creature-dies objective if it reaches the graveyard."
+        isSacrifice -> "This ability ${if (result.costOrEffect.endsWith("COST")) "sacrifices ${if (sacrificeSelf) "this source" else affected} as a cost" else "instructs a player to sacrifice ${if (sacrificeSelf) "this source" else affected}"}. ${if (excludesSource) "The source itself cannot be sacrificed for this instruction. " else ""}A sacrificed $deathSubject can contribute to your creature-dies objective if it reaches the graveyard."
         result.branch == Contribution.REANIMATE_OWN_CREATURE -> "This ability moves a card from your graveyard onto your battlefield. This is being checked for returning an original creature card."
         result.branch == Contribution.CREATE_CREATURE_TOKEN -> "This ability creates tokens. This is being checked for creating at least one creature token under your control."
         result.branch == Contribution.CREATE_TOKEN -> "This ability creates tokens. The configured properties must hold for the same token entering under your control."
-        result.operation == "DESTROY" -> "This ability destroys an affected permanent. This is being checked for causing a nontoken creature you control to die."
+        result.operation == "DESTROY" -> "This ability destroys an affected permanent. This is being checked for causing a $deathSubject to die."
         result.operation == "DAMAGE_POTENTIALLY_LETHAL" -> "This ability deals damage. Damage could cause a creature to die only if it is lethal in the actual game."
         result.operation == "TOUGHNESS_REDUCTION" -> "This ability reduces toughness. A creature could die if its toughness becomes zero or less in the actual game."
         result.operation == "MOVE_TO_GRAVEYARD" -> "This ability moves an object to the graveyard. It contributes a creature death only if that object is a creature on the battlefield immediately beforehand."
@@ -175,8 +197,9 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
     if (isSacrifice) {
         requirements += if (sacrificeSelf) "The source must be available to sacrifice." else
             "The sacrifice must use: $affected${if (excludesSource) ", excluding this source" else ""}. Other filter restrictions remain in the evidence."
-        if (result.branch == Contribution.DIRECT_DEATH_GENERATOR) requirements +=
+        if (result.branch == Contribution.DIRECT_DEATH_GENERATOR) requirements += if (death == null)
             "For your objective, the sacrificed object would have to be a nontoken creature you control. A token or an ordinary noncreature permanent does not meet it."
+        else "The sacrifice must use a $deathSubject that satisfies this instruction's native restrictions."
         if (!excludesSource && native.text("type") in setOf("Sacrifice", "AtomSacrifice"))
             requirements += "The represented sacrifice does not exclude this source; if it satisfies all restrictions, it can be chosen."
         if (result.circumstances?.mandatory == Verdict.MATCH) requirements += "This is a required sacrifice when the represented effect resolves, rather than a repeatable sacrifice cost."

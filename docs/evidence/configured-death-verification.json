@@ -1,0 +1,1536 @@
+{
+  "installedRevision": "36d2daad4f5ebcfc21125a9ce446f4e33977b8d1",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "baseline": "7afe9542b7e5a3aaca826ebc22fd4d5b65f167ec",
+  "kotlin": {
+    "tests": 968,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 138
+  },
+  "browser": {
+    "startTime": "2026-12-01T16:48:55.707Z",
+    "duration": 644903.003,
+    "expected": 36,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "catalogGate": {
+    "command": "bash scripts/verify.sh catalog",
+    "currentPassed": true,
+    "historicalFingerprintsMatch": false
+  },
+  "inputValidation": [
+    "empty mode set",
+    "unsupported subject",
+    "unsupported mode"
+  ],
+  "initialHeap": "garbage-first heap   total reserved 1048576K, committed 401408K, used 295247K [0x00000000c0000000, 0x0000000100000000)",
+  "heapLimitBytes": 1073741824,
+  "queries": {
+    "any-all": {
+      "ms": 77870,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 509727K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 15827867,
+      "sha256": "576df24a971693bbc1cebd5b28a4ff7163215fc72ad7bed37e87e95d2c8a74a8",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 3052,
+        "UNRESOLVED": 15887,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 12349,
+            "MATCH": 3052,
+            "UNKNOWN": 3538,
+            "NO_MATCH": 1198
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 2072,
+            "MATCH": 3511,
+            "UNKNOWN": 5181
+          },
+          "matchFamilies": {
+            "CREATE_CREATURE_TOKEN": 1636,
+            "DIRECT_DEATH_GENERATOR": 1437,
+            "DEATH_TRIGGERED_OUTCOME": 258,
+            "REANIMATE_OWN_CREATURE": 154,
+            "INTRINSIC_CREATURE_INPUT": 26
+          },
+          "rawActions": 8782,
+          "rawPaths": 10399,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 696,
+            "MOVE_OBJECT": 580,
+            "CREATE_TOKEN": 417,
+            "LOSE_LIFE": 42,
+            "GAIN_LIFE": 39,
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1385,
+            "SACRIFICE": 391,
+            "TOUGHNESS_REDUCTION": 368,
+            "DRAW_CARDS": 61,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        }
+      ],
+      "selectedInspectMs": {
+        "Doomed Dissenter": 627,
+        "Liliana, Dreadhorde General": 43,
+        "Walking Corpse": 3,
+        "Tragic Slip": 33,
+        "Reanimate": 19,
+        "Bloodghast": 160,
+        "Viscera Seer": 20,
+        "Mogg Fanatic": 4,
+        "Murderous Rider": 23,
+        "Go for the Throat": 4,
+        "Dictate of Erebos": 24,
+        "Scute Swarm": 23,
+        "Wolfbat": 8
+      },
+      "intersectionCounts": {
+        "g+r": 11,
+        "g+s": 112,
+        "r+s": 93,
+        "g+r+s": 4
+      }
+    },
+    "any-generates": {
+      "ms": 33064,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 568023K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 14632289,
+      "sha256": "d443dfba2e63bdca8d40d9af82aa929c95e0d8fc5395725570837ae0891fa01e",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 1335,
+        "UNRESOLVED": 17792,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1010,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 15137,
+            "NO_MATCH": 1010,
+            "UNKNOWN": 2655,
+            "MATCH": 1335
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 1410,
+            "UNKNOWN": 3288,
+            "MATCH": 1437
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 1437
+          },
+          "rawActions": 5331,
+          "rawPaths": 6135,
+          "unknownOperations": {
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1385,
+            "SACRIFICE": 391,
+            "TOUGHNESS_REDUCTION": 368
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "any-responds": {
+      "ms": 27222,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 366531K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 13370624,
+      "sha256": "287f6c5430b3df85c6fe20185b692a478c86d3e525d96dcb40612a3539e4d462",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 228,
+        "UNRESOLVED": 19883,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 19064,
+            "UNKNOWN": 819,
+            "MATCH": 228,
+            "NO_MATCH": 26
+          },
+          "pathVerdicts": {
+            "UNKNOWN": 994,
+            "MATCH": 258,
+            "NO_MATCH": 35
+          },
+          "matchFamilies": {
+            "DEATH_TRIGGERED_OUTCOME": 258
+          },
+          "rawActions": 1105,
+          "rawPaths": 1268,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 696,
+            "LOSE_LIFE": 42,
+            "GAIN_LIFE": 39,
+            "CREATE_TOKEN": 98,
+            "DRAW_CARDS": 61,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "any-supplies": {
+      "ms": 43521,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 496971K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 13874926,
+      "sha256": "64829cd22cac82987c29751312accdaab05c5d4698ef5187b2208a64b76505cb",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 1701,
+        "UNRESOLVED": 17913,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 523,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 17131,
+            "MATCH": 1701,
+            "UNKNOWN": 782,
+            "NO_MATCH": 523
+          },
+          "pathVerdicts": {
+            "MATCH": 1816,
+            "UNKNOWN": 899,
+            "NO_MATCH": 627
+          },
+          "matchFamilies": {
+            "CREATE_CREATURE_TOKEN": 1636,
+            "REANIMATE_OWN_CREATURE": 154,
+            "INTRINSIC_CREATURE_INPUT": 26
+          },
+          "rawActions": 3230,
+          "rawPaths": 3342,
+          "unknownOperations": {
+            "MOVE_OBJECT": 580,
+            "CREATE_TOKEN": 319
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "token-all": {
+      "ms": 33763,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 579430K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 15622244,
+      "sha256": "e6a0a0b68db2b0b28243d5e166147eb6bdc01482f04ec5f49464afab598dc9bc",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 2470,
+        "UNRESOLVED": 15757,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1910,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 12769,
+            "MATCH": 2470,
+            "NO_MATCH": 1910,
+            "UNKNOWN": 2988
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 3309,
+            "MATCH": 2739,
+            "UNKNOWN": 3894
+          },
+          "matchFamilies": {
+            "CREATE_CREATURE_TOKEN": 1636,
+            "DIRECT_DEATH_GENERATOR": 1049,
+            "DEATH_TRIGGERED_OUTCOME": 54
+          },
+          "rawActions": 8267,
+          "rawPaths": 9598,
+          "unknownOperations": {
+            "CREATE_TOKEN": 358,
+            "UNRESOLVED_OUTCOME": 206,
+            "LOSE_LIFE": 28,
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1382,
+            "SACRIFICE": 383,
+            "TOUGHNESS_REDUCTION": 311,
+            "GAIN_LIFE": 25,
+            "DRAW_CARDS": 34,
+            "DEAL_PLAYER_DAMAGE": 18,
+            "FORCED_SACRIFICE": 5
+          }
+        }
+      ],
+      "selectedInspectMs": {},
+      "intersectionCounts": {
+        "g+r": 4,
+        "g+s": 67,
+        "r+s": 3,
+        "g+r+s": 1
+      }
+    },
+    "token-generates": {
+      "ms": 37368,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 580748K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 14638760,
+      "sha256": "548c3c8e71c0bcea4246882eada665bf70251eae66d738ab2b53c7bfbcbbb288",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 981,
+        "UNRESOLVED": 17828,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1328,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 15137,
+            "NO_MATCH": 1328,
+            "UNKNOWN": 2691,
+            "MATCH": 981
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 1866,
+            "UNKNOWN": 3220,
+            "MATCH": 1049
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 1049
+          },
+          "rawActions": 5331,
+          "rawPaths": 6135,
+          "unknownOperations": {
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1382,
+            "SACRIFICE": 383,
+            "TOUGHNESS_REDUCTION": 311
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "token-responds": {
+      "ms": 31658,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 476463K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 13375797,
+      "sha256": "75800ad158759af2bec503327f3b2b000320a0be2350358be39f30e23e3c5c05",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 36,
+        "UNRESOLVED": 19363,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 738,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 19064,
+            "NO_MATCH": 738,
+            "UNKNOWN": 299,
+            "MATCH": 36
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 878,
+            "UNKNOWN": 355,
+            "MATCH": 54
+          },
+          "matchFamilies": {
+            "DEATH_TRIGGERED_OUTCOME": 54
+          },
+          "rawActions": 1105,
+          "rawPaths": 1268,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 206,
+            "LOSE_LIFE": 28,
+            "CREATE_TOKEN": 39,
+            "GAIN_LIFE": 25,
+            "DRAW_CARDS": 34,
+            "DEAL_PLAYER_DAMAGE": 18,
+            "FORCED_SACRIFICE": 5
+          }
+        }
+      ],
+      "selectedInspectMs": {
+        "Grim Haruspex": 6,
+        "Zulaport Cutthroat": 8,
+        "Blood Artist": 6,
+        "Nadier's Nightblade": 9,
+        "Transmogrant's Crown": 8
+      }
+    },
+    "token-supplies": {
+      "ms": 32655,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 374034K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 13660645,
+      "sha256": "8d8d483cc4b932feb0ff46b956100bab59f1b326502d9aeb584a9640d285ef5f",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 1526,
+        "UNRESOLVED": 18130,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 481,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 17863,
+            "MATCH": 1526,
+            "UNKNOWN": 267,
+            "NO_MATCH": 481
+          },
+          "pathVerdicts": {
+            "MATCH": 1636,
+            "UNKNOWN": 319,
+            "NO_MATCH": 565
+          },
+          "matchFamilies": {
+            "CREATE_CREATURE_TOKEN": 1636
+          },
+          "rawActions": 2433,
+          "rawPaths": 2520,
+          "unknownOperations": {
+            "CREATE_TOKEN": 319
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "nontoken-all": {
+      "ms": 35584,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 478311K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 15191528,
+      "sha256": "b6c9ba7d3a698de9e8bed36aa735d7cd201ada430dbacca210239d9ac6503c0a",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 1692,
+        "UNRESOLVED": 17448,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 997,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 13896,
+            "NO_MATCH": 997,
+            "UNKNOWN": 3552,
+            "MATCH": 1692
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 1526,
+            "UNKNOWN": 4857,
+            "MATCH": 1861
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 1425,
+            "DEATH_TRIGGERED_OUTCOME": 256,
+            "REANIMATE_OWN_CREATURE": 154,
+            "INTRINSIC_CREATURE_INPUT": 26
+          },
+          "rawActions": 6818,
+          "rawPaths": 8104,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 695,
+            "MOVE_OBJECT": 580,
+            "LOSE_LIFE": 41,
+            "GAIN_LIFE": 39,
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1384,
+            "SACRIFICE": 391,
+            "TOUGHNESS_REDUCTION": 367,
+            "CREATE_TOKEN": 98,
+            "DRAW_CARDS": 60,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        }
+      ],
+      "selectedInspectMs": {},
+      "intersectionCounts": {
+        "g+r": 11,
+        "g+s": 26,
+        "r+s": 3,
+        "g+r+s": 1
+      }
+    },
+    "nontoken-generates": {
+      "ms": 23052,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 509522K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 14632465,
+      "sha256": "822cb212191051947c19daf1595fae17f3ce9997f3fb7b9f7a6192a7531686d4",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 1326,
+        "UNRESOLVED": 17793,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1018,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 15137,
+            "NO_MATCH": 1018,
+            "UNKNOWN": 2656,
+            "MATCH": 1326
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 1424,
+            "UNKNOWN": 3286,
+            "MATCH": 1425
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 1425
+          },
+          "rawActions": 5331,
+          "rawPaths": 6135,
+          "unknownOperations": {
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1384,
+            "SACRIFICE": 391,
+            "TOUGHNESS_REDUCTION": 367
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "nontoken-responds": {
+      "ms": 23668,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 311460K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 13370657,
+      "sha256": "b5137939d8872d1acf23fb61ab1d2b74a727da0b6c9079b50c82cc768af3e6e0",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 227,
+        "UNRESOLVED": 19881,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 29,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 19064,
+            "UNKNOWN": 817,
+            "MATCH": 227,
+            "NO_MATCH": 29
+          },
+          "pathVerdicts": {
+            "UNKNOWN": 991,
+            "MATCH": 256,
+            "NO_MATCH": 40
+          },
+          "matchFamilies": {
+            "DEATH_TRIGGERED_OUTCOME": 256
+          },
+          "rawActions": 1105,
+          "rawPaths": 1268,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 695,
+            "LOSE_LIFE": 41,
+            "GAIN_LIFE": 39,
+            "CREATE_TOKEN": 98,
+            "DRAW_CARDS": 60,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "nontoken-supplies": {
+      "ms": 25470,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 547879K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 13241492,
+      "sha256": "c9e21a223a252cca7d6cdc662d88558a7416efd0d4517b33c1d3bde2363083ad",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 178,
+        "UNRESOLVED": 19899,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 60,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 19356,
+            "UNKNOWN": 543,
+            "MATCH": 178,
+            "NO_MATCH": 60
+          },
+          "pathVerdicts": {
+            "UNKNOWN": 580,
+            "MATCH": 180,
+            "NO_MATCH": 62
+          },
+          "matchFamilies": {
+            "REANIMATE_OWN_CREATURE": 154,
+            "INTRINSIC_CREATURE_INPUT": 26
+          },
+          "rawActions": 804,
+          "rawPaths": 822,
+          "unknownOperations": {
+            "MOVE_OBJECT": 580
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "same-event-both": {
+      "ms": 20361,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 516691K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 14976153,
+      "sha256": "da62346442887d26a726b5390f906b516d24ae001b08c307bfe853fb3f6c08a4",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 1552,
+        "UNRESOLVED": 17631,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 954,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 14342,
+            "NO_MATCH": 954,
+            "UNKNOWN": 3289,
+            "MATCH": 1552
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 1445,
+            "UNKNOWN": 4282,
+            "MATCH": 1695
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 1437,
+            "DEATH_TRIGGERED_OUTCOME": 258
+          },
+          "rawActions": 6297,
+          "rawPaths": 7303,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 696,
+            "LOSE_LIFE": 42,
+            "GAIN_LIFE": 39,
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1385,
+            "SACRIFICE": 391,
+            "TOUGHNESS_REDUCTION": 368,
+            "CREATE_TOKEN": 98,
+            "DRAW_CARDS": 61,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "same-event-require": {
+      "ms": 20656,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 665600K, used 556805K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 18440890,
+      "sha256": "f4dd9624e503d09087734dfc1137a2f4a46f100d0f051e3e1bf568057f59d837",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 11,
+        "UNRESOLVED": 19094,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1032,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 15137,
+            "NO_MATCH": 1010,
+            "UNKNOWN": 2655,
+            "MATCH": 1335
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 1410,
+            "UNKNOWN": 3288,
+            "MATCH": 1437
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 1437
+          },
+          "rawActions": 5331,
+          "rawPaths": 6135,
+          "unknownOperations": {
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1385,
+            "SACRIFICE": 391,
+            "TOUGHNESS_REDUCTION": 368
+          }
+        },
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 19064,
+            "UNKNOWN": 819,
+            "MATCH": 228,
+            "NO_MATCH": 26
+          },
+          "pathVerdicts": {
+            "UNKNOWN": 994,
+            "MATCH": 258,
+            "NO_MATCH": 35
+          },
+          "matchFamilies": {
+            "DEATH_TRIGGERED_OUTCOME": 258
+          },
+          "rawActions": 1105,
+          "rawPaths": 1268,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 696,
+            "LOSE_LIFE": 42,
+            "GAIN_LIFE": 39,
+            "CREATE_TOKEN": 98,
+            "DRAW_CARDS": 61,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        }
+      ],
+      "selectedInspectMs": {
+        "Liliana, Dreadhorde General": 7
+      }
+    },
+    "response-require-treasure": {
+      "ms": 20107,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 727040K, used 461139K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 17412089,
+      "sha256": "694683b4d8ec07753ddbf75a7c1f7b01f133a86c35bd81f22a51c469e60287c2",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 13,
+        "UNRESOLVED": 18239,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1885,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 19064,
+            "UNKNOWN": 819,
+            "MATCH": 228,
+            "NO_MATCH": 26
+          },
+          "pathVerdicts": {
+            "UNKNOWN": 994,
+            "MATCH": 258,
+            "NO_MATCH": 35
+          },
+          "matchFamilies": {
+            "DEATH_TRIGGERED_OUTCOME": 258
+          },
+          "rawActions": 1105,
+          "rawPaths": 1268,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 696,
+            "LOSE_LIFE": 42,
+            "GAIN_LIFE": 39,
+            "CREATE_TOKEN": 98,
+            "DRAW_CARDS": 61,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        },
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 17863,
+            "NO_MATCH": 1864,
+            "UNKNOWN": 227,
+            "MATCH": 183
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 2086,
+            "UNKNOWN": 243,
+            "MATCH": 191
+          },
+          "matchFamilies": {
+            "CREATE_TOKEN": 191
+          },
+          "rawActions": 2433,
+          "rawPaths": 2520,
+          "unknownOperations": {
+            "CREATE_TOKEN": 243
+          }
+        }
+      ],
+      "selectedInspectMs": {
+        "Pitiless Plunderer": 40
+      }
+    },
+    "token-supply-artifact": {
+      "ms": 17397,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 727040K, used 373004K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 21824225,
+      "sha256": "a59736c735edff90b636ab579d285f5cdb30c3c721753186fb2216ae37de98bf",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 137,
+        "UNRESOLVED": 1790,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 18210,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 17863,
+            "MATCH": 1526,
+            "UNKNOWN": 267,
+            "NO_MATCH": 481
+          },
+          "pathVerdicts": {
+            "MATCH": 1636,
+            "UNKNOWN": 319,
+            "NO_MATCH": 565
+          },
+          "matchFamilies": {
+            "CREATE_CREATURE_TOKEN": 1636
+          },
+          "rawActions": 2433,
+          "rawPaths": 2520,
+          "unknownOperations": {
+            "CREATE_TOKEN": 319
+          }
+        },
+        {
+          "cardVerdicts": {
+            "MATCH": 1892,
+            "NO_MATCH": 18165,
+            "UNKNOWN": 80
+          },
+          "pathVerdicts": {},
+          "matchFamilies": {},
+          "rawActions": 0,
+          "rawPaths": 0,
+          "unknownOperations": {}
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "judith-all": {
+      "ms": 6530,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 727040K, used 585390K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 12533347,
+      "sha256": "08db73d3ed469a6be4ad8e7e7ea08ca4b52809429f67bd5da3e8bf439138ce16",
+      "eligible": 7725,
+      "summary": {
+        "CONFIRMED": 1336,
+        "UNRESOLVED": 5717,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 672,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 3887,
+            "UNKNOWN": 1830,
+            "MATCH": 1336,
+            "NO_MATCH": 672
+          },
+          "pathVerdicts": {
+            "UNKNOWN": 2686,
+            "MATCH": 1533,
+            "NO_MATCH": 1211
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 818,
+            "DEATH_TRIGGERED_OUTCOME": 132,
+            "CREATE_CREATURE_TOKEN": 478,
+            "REANIMATE_OWN_CREATURE": 88,
+            "INTRINSIC_CREATURE_INPUT": 17
+          },
+          "rawActions": 4303,
+          "rawPaths": 5229,
+          "unknownOperations": {
+            "GAIN_LIFE": 15,
+            "UNRESOLVED_OUTCOME": 309,
+            "DESTROY": 307,
+            "DAMAGE_POTENTIALLY_LETHAL": 1055,
+            "CREATE_TOKEN": 125,
+            "TOUGHNESS_REDUCTION": 254,
+            "MOVE_OBJECT": 168,
+            "SACRIFICE": 205,
+            "MOVE_TO_GRAVEYARD": 139,
+            "LOSE_LIFE": 32,
+            "DRAW_CARDS": 31,
+            "DEAL_PLAYER_DAMAGE": 42,
+            "FORCED_SACRIFICE": 4
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "krenko-all": {
+      "ms": 3181,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 727040K, used 319187K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 11324237,
+      "sha256": "830dccbf65ea884be9499a9333562ac91c17409ca997e5873fdf591906f0cca2",
+      "eligible": 4306,
+      "summary": {
+        "CONFIRMED": 542,
+        "UNRESOLVED": 3331,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 433,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 2297,
+            "MATCH": 542,
+            "UNKNOWN": 1034,
+            "NO_MATCH": 433
+          },
+          "pathVerdicts": {
+            "UNKNOWN": 1476,
+            "MATCH": 589,
+            "NO_MATCH": 727
+          },
+          "matchFamilies": {
+            "DIRECT_DEATH_GENERATOR": 299,
+            "CREATE_CREATURE_TOKEN": 253,
+            "INTRINSIC_CREATURE_INPUT": 3,
+            "DEATH_TRIGGERED_OUTCOME": 27,
+            "REANIMATE_OWN_CREATURE": 7
+          },
+          "rawActions": 2209,
+          "rawPaths": 2716,
+          "unknownOperations": {
+            "DAMAGE_POTENTIALLY_LETHAL": 925,
+            "DESTROY": 112,
+            "UNRESOLVED_OUTCOME": 103,
+            "SACRIFICE": 107,
+            "CREATE_TOKEN": 69,
+            "MOVE_TO_GRAVEYARD": 31,
+            "MOVE_OBJECT": 58,
+            "TOUGHNESS_REDUCTION": 30,
+            "DEAL_PLAYER_DAMAGE": 29,
+            "DRAW_CARDS": 10,
+            "FORCED_SACRIFICE": 1,
+            "GAIN_LIFE": 1
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    },
+    "warm-any": {
+      "ms": 16057,
+      "heap": "garbage-first heap   total reserved 1048576K, committed 727040K, used 489551K [0x00000000c0000000, 0x0000000100000000)",
+      "bytes": 15827867,
+      "sha256": "576df24a971693bbc1cebd5b28a4ff7163215fc72ad7bed37e87e95d2c8a74a8",
+      "eligible": 20137,
+      "summary": {
+        "CONFIRMED": 3052,
+        "UNRESOLVED": 15887,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "terms": [
+        {
+          "cardVerdicts": {
+            "UNEXAMINED": 12349,
+            "MATCH": 3052,
+            "UNKNOWN": 3538,
+            "NO_MATCH": 1198
+          },
+          "pathVerdicts": {
+            "NO_MATCH": 2072,
+            "MATCH": 3511,
+            "UNKNOWN": 5181
+          },
+          "matchFamilies": {
+            "CREATE_CREATURE_TOKEN": 1636,
+            "DIRECT_DEATH_GENERATOR": 1437,
+            "DEATH_TRIGGERED_OUTCOME": 258,
+            "REANIMATE_OWN_CREATURE": 154,
+            "INTRINSIC_CREATURE_INPUT": 26
+          },
+          "rawActions": 8782,
+          "rawPaths": 10399,
+          "unknownOperations": {
+            "UNRESOLVED_OUTCOME": 696,
+            "MOVE_OBJECT": 580,
+            "CREATE_TOKEN": 417,
+            "LOSE_LIFE": 42,
+            "GAIN_LIFE": 39,
+            "MOVE_TO_GRAVEYARD": 505,
+            "DESTROY": 639,
+            "DAMAGE_POTENTIALLY_LETHAL": 1385,
+            "SACRIFICE": 391,
+            "TOUGHNESS_REDUCTION": 368,
+            "DRAW_CARDS": 61,
+            "DEAL_PLAYER_DAMAGE": 48,
+            "FORCED_SACRIFICE": 10
+          }
+        }
+      ],
+      "selectedInspectMs": {}
+    }
+  },
+  "legacyEquality": [
+    {
+      "commander": "judith",
+      "objective": "create-creature-tokens",
+      "eligible": 7728,
+      "sha256": "66473bca6701800598c2b511e25c1c206caa248370e41b5abccd2840160123cd"
+    },
+    {
+      "commander": "judith",
+      "objective": "creature-died-this-turn",
+      "eligible": 7728,
+      "sha256": "5e695adbb96d7524a70c51d5ef682f69ba00bc64757c316eeff3f20f7111a90a"
+    },
+    {
+      "commander": "judith",
+      "objective": "own-nontoken-creature-deaths",
+      "eligible": 7728,
+      "sha256": "6d901eb30eb1e9e5bfb612317dba5638a3b6b3b9480d23d7e4499b8c0db35fdf"
+    },
+    {
+      "commander": "judith",
+      "objective": "place-plus-one-counters",
+      "eligible": 7728,
+      "sha256": "ffd3bcd87c5a63f7ac5cb10ec1c674c47994b4d94f6b44e7a0eb2bdcec27934f"
+    },
+    {
+      "commander": "judith",
+      "objective": "reanimate-own-creatures",
+      "eligible": 7728,
+      "sha256": "95f3630468ab75e518521df0486385092c339f8730eb1267d2c0aa1940a0423d"
+    },
+    {
+      "commander": "judith",
+      "objective": "stock-own-graveyard",
+      "eligible": 7728,
+      "sha256": "15ed372479cd8caf691ae1ea369f5aa869b7142fb9310b3e830965f9b81a034c"
+    },
+    {
+      "commander": "krenko",
+      "objective": "create-creature-tokens",
+      "eligible": 4308,
+      "sha256": "3f6d9478e1a8b66486f0458cdff959b542e75aadde12405e335a741cb404f80e"
+    },
+    {
+      "commander": "krenko",
+      "objective": "creature-died-this-turn",
+      "eligible": 4308,
+      "sha256": "dfc9cb81f85e566efafecf67a78021b9e8a606af75704b5e036a9a36fd9a63ed"
+    },
+    {
+      "commander": "krenko",
+      "objective": "own-nontoken-creature-deaths",
+      "eligible": 4308,
+      "sha256": "8d4bedcdad640eeca7d5dafdc1490bf12052c3dc4fb531963ef1def68c8725ab"
+    },
+    {
+      "commander": "krenko",
+      "objective": "place-plus-one-counters",
+      "eligible": 4308,
+      "sha256": "3030ede2b9176e43d66bf38f3b18b032627e16117db40b6618926a057c46a5ea"
+    },
+    {
+      "commander": "krenko",
+      "objective": "reanimate-own-creatures",
+      "eligible": 4308,
+      "sha256": "eb74fa68c0594287b4d4656c16d63391a2629cf66f46c8c1012168c9169d37f1"
+    },
+    {
+      "commander": "krenko",
+      "objective": "stock-own-graveyard",
+      "eligible": 4308,
+      "sha256": "01d70e835abe6ae8af79e31d434b7231da24b13e32ce5a4cb71928db556b3723"
+    },
+    {
+      "commander": "kenrith",
+      "objective": "create-creature-tokens",
+      "eligible": 20143,
+      "sha256": "046f2702198b73d85e82dc855e66db30d80c1ffcea994eec3cfb1e39c8a72f2f"
+    },
+    {
+      "commander": "kenrith",
+      "objective": "creature-died-this-turn",
+      "eligible": 20143,
+      "sha256": "289f70db2f8a20531ad3bc49aa2227b67cfa7af41942fa2c7bb401bdb35fd5d5"
+    },
+    {
+      "commander": "kenrith",
+      "objective": "own-nontoken-creature-deaths",
+      "eligible": 20143,
+      "sha256": "5885572e00db53f73e40ff83e6ec97b48ce1bc990777049f314e6dd925622c28"
+    },
+    {
+      "commander": "kenrith",
+      "objective": "place-plus-one-counters",
+      "eligible": 20143,
+      "sha256": "dcd6fc9717c602df1b356332dc3ffa5018c42a377c71ebf001f4f98cfee712ee"
+    },
+    {
+      "commander": "kenrith",
+      "objective": "reanimate-own-creatures",
+      "eligible": 20143,
+      "sha256": "0fa3453039bfa0ff3c4a35589c94104e20a86b2169f5caea916c7cbffc9d4f3d"
+    },
+    {
+      "commander": "kenrith",
+      "objective": "stock-own-graveyard",
+      "eligible": 20143,
+      "sha256": "2ac7d31c6ebfa58ab205932cda7f8e37b9abbd6c6703934092534c4e0d26e342"
+    }
+  ],
+  "cli": {
+    "equalFullExport": true,
+    "equalSelectedCard": true,
+    "historicalChanges": 0,
+    "currentReportSha256": "576df24a971693bbc1cebd5b28a4ff7163215fc72ad7bed37e87e95d2c8a74a8"
+  },
+  "representativeComparisons": {
+    "corrected": {
+      "pr76": {
+        "intersection": {
+          "ms": 24582,
+          "equalExceptRevision": true
+        },
+        "mixed-walker-settings": {
+          "ms": 41011,
+          "equalExceptRevision": true
+        }
+      },
+      "pr77": {
+        "token-broad": {
+          "ms": 23715,
+          "equalExceptRevision": true
+        },
+        "charge": {
+          "ms": 21018,
+          "equalExceptRevision": true
+        },
+        "cross-family": {
+          "ms": 40936,
+          "equalExceptRevision": true
+        }
+      }
+    },
+    "initial": {
+      "pr76": {
+        "union": {
+          "ms": 23191,
+          "equalExceptRevision": true
+        },
+        "require-creature": {
+          "ms": 21884,
+          "equalExceptRevision": true
+        },
+        "intersection": {
+          "ms": 20328,
+          "equalExceptRevision": true
+        },
+        "exclude-power": {
+          "ms": 18796,
+          "equalExceptRevision": true
+        },
+        "include-attribute": {
+          "ms": 18786,
+          "equalExceptRevision": true
+        },
+        "narrow-commander": {
+          "ms": 4644,
+          "equalExceptRevision": true
+        },
+        "counter-and-artifact": {
+          "ms": 19750,
+          "equalExceptRevision": true
+        },
+        "mixed-walker-settings": {
+          "ms": 43045,
+          "equalExceptRevision": true
+        }
+      },
+      "pr77": {
+        "token-broad": {
+          "ms": 22599,
+          "equalExceptRevision": true
+        },
+        "token-layers": {
+          "ms": 24230,
+          "equalExceptRevision": true
+        },
+        "zombies": {
+          "ms": 20747,
+          "equalExceptRevision": true
+        },
+        "plus-counter": {
+          "ms": 24794,
+          "equalExceptRevision": true
+        },
+        "charge": {
+          "ms": 21405,
+          "equalExceptRevision": true
+        },
+        "independent": {
+          "ms": 22219,
+          "equalExceptRevision": true
+        },
+        "cross-family": {
+          "ms": 46405,
+          "equalExceptRevision": true
+        },
+        "attribute": {
+          "ms": 20528,
+          "equalExceptRevision": true
+        },
+        "narrow": {
+          "ms": 9181,
+          "equalExceptRevision": true
+        }
+      }
+    }
+  },
+  "legacyMembership": {
+    "common": 1130,
+    "onlyLegacy": 71,
+    "onlyConfigured": 562,
+    "legacyOnlyBranches": {
+      "DIRECT_DEATH_GENERATOR": 44,
+      "DEATH_ENHANCED_REMOVAL": 29
+    },
+    "newOnlyModes": {
+      "generates": 435,
+      "responds": 2,
+      "supplies": 130
+    }
+  },
+  "movementScopeCorrection": {
+    "newlyConfirmed": 30,
+    "removed": 2,
+    "swiftEnd": [
+      {
+        "face": "front.cardFaces[0]:Swift End",
+        "actionId": "Murderous Rider|front.cardFaces[0]:Swift End|script.spell",
+        "abilityPath": "script.spellEffect.effects[0]",
+        "branch": "DIRECT_DEATH_GENERATOR",
+        "verdict": "MATCH",
+        "operation": "DESTROY",
+        "costOrEffect": "EFFECT",
+        "deathMode": "GENERATES"
+      },
+      {
+        "face": "front",
+        "actionId": "Murderous Rider|front|script.triggeredAbilities[0]",
+        "abilityPath": "script.triggeredAbilities[0].effect",
+        "branch": "DEATH_TRIGGERED_OUTCOME",
+        "verdict": "UNKNOWN",
+        "operation": "UNRESOLVED_OUTCOME",
+        "costOrEffect": "EFFECT",
+        "deathMode": "RESPONDS"
+      }
+    ]
+  },
+  "controlPaths": {
+    "any-all": {
+      "Doomed Dissenter": [
+        {
+          "face": "front",
+          "actionId": "Doomed Dissenter|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "CREATE_TOKEN",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        },
+        {
+          "face": "front",
+          "actionId": "Doomed Dissenter|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "CREATE_TOKEN",
+          "verdict": "MATCH",
+          "branch": "CREATE_CREATURE_TOKEN"
+        }
+      ],
+      "Liliana, Dreadhorde General": [
+        {
+          "face": "front",
+          "actionId": "Liliana, Dreadhorde General|front|script.activatedAbilities[1]",
+          "abilityPath": "script.activatedAbilities[1].effect",
+          "operation": "SACRIFICE",
+          "verdict": "MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        },
+        {
+          "face": "front",
+          "actionId": "Liliana, Dreadhorde General|front|script.activatedAbilities[2]",
+          "abilityPath": "script.activatedAbilities[2].effect.effects[3]",
+          "operation": "SACRIFICE",
+          "verdict": "NO_MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        },
+        {
+          "face": "front",
+          "actionId": "Liliana, Dreadhorde General|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "DRAW_CARDS",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        },
+        {
+          "face": "front",
+          "actionId": "Liliana, Dreadhorde General|front|script.activatedAbilities[0]",
+          "abilityPath": "script.activatedAbilities[0].effect",
+          "operation": "CREATE_TOKEN",
+          "verdict": "MATCH",
+          "branch": "CREATE_CREATURE_TOKEN"
+        }
+      ],
+      "Walking Corpse": [],
+      "Tragic Slip": [
+        {
+          "face": "front",
+          "actionId": "Tragic Slip|front|script.spell",
+          "abilityPath": "script.spellEffect.then",
+          "operation": "TOUGHNESS_REDUCTION",
+          "verdict": "UNKNOWN",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        },
+        {
+          "face": "front",
+          "actionId": "Tragic Slip|front|script.spell",
+          "abilityPath": "script.spellEffect.otherwise",
+          "operation": "TOUGHNESS_REDUCTION",
+          "verdict": "UNKNOWN",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        }
+      ],
+      "Reanimate": [
+        {
+          "face": "front",
+          "actionId": "Reanimate|front|script.spell",
+          "abilityPath": "script.spellEffect.effects[1]",
+          "operation": "MOVE_OBJECT",
+          "verdict": "MATCH",
+          "branch": "REANIMATE_OWN_CREATURE"
+        }
+      ],
+      "Bloodghast": [
+        {
+          "face": "front",
+          "actionId": "Bloodghast|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.then",
+          "operation": "MOVE_OBJECT",
+          "verdict": "MATCH",
+          "branch": "INTRINSIC_CREATURE_INPUT"
+        }
+      ],
+      "Viscera Seer": [
+        {
+          "face": "front",
+          "actionId": "Viscera Seer|front|script.activatedAbilities[0]",
+          "abilityPath": "script.activatedAbilities[0].cost.atom",
+          "operation": "SACRIFICE",
+          "verdict": "MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        }
+      ],
+      "Mogg Fanatic": [
+        {
+          "face": "front",
+          "actionId": "Mogg Fanatic|front|script.activatedAbilities[0]",
+          "abilityPath": "script.activatedAbilities[0].cost",
+          "operation": "SACRIFICE",
+          "verdict": "MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        },
+        {
+          "face": "front",
+          "actionId": "Mogg Fanatic|front|script.activatedAbilities[0]",
+          "abilityPath": "script.activatedAbilities[0].effect",
+          "operation": "DAMAGE_POTENTIALLY_LETHAL",
+          "verdict": "UNKNOWN",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        }
+      ],
+      "Murderous Rider": [
+        {
+          "face": "front.cardFaces[0]:Swift End",
+          "actionId": "Murderous Rider|front.cardFaces[0]:Swift End|script.spell",
+          "abilityPath": "script.spellEffect.effects[0]",
+          "operation": "DESTROY",
+          "verdict": "MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        },
+        {
+          "face": "front",
+          "actionId": "Murderous Rider|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "UNRESOLVED_OUTCOME",
+          "verdict": "UNKNOWN",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Go for the Throat": [
+        {
+          "face": "front",
+          "actionId": "Go for the Throat|front|script.spell",
+          "abilityPath": "script.spellEffect",
+          "operation": "DESTROY",
+          "verdict": "MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        }
+      ],
+      "Dictate of Erebos": [
+        {
+          "face": "front",
+          "actionId": "Dictate of Erebos|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "SACRIFICE",
+          "verdict": "NO_MATCH",
+          "branch": "DIRECT_DEATH_GENERATOR"
+        },
+        {
+          "face": "front",
+          "actionId": "Dictate of Erebos|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "FORCED_SACRIFICE",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Scute Swarm": [
+        {
+          "face": "front",
+          "actionId": "Scute Swarm|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.then",
+          "operation": "CREATE_TOKEN",
+          "verdict": "UNKNOWN",
+          "branch": "CREATE_CREATURE_TOKEN"
+        },
+        {
+          "face": "front",
+          "actionId": "Scute Swarm|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.otherwise",
+          "operation": "CREATE_TOKEN",
+          "verdict": "UNKNOWN",
+          "branch": "CREATE_CREATURE_TOKEN"
+        }
+      ],
+      "Wolfbat": [
+        {
+          "face": "front",
+          "actionId": "Wolfbat|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.then.effects[0]",
+          "operation": "MOVE_OBJECT",
+          "verdict": "UNKNOWN",
+          "branch": "INTRINSIC_CREATURE_INPUT"
+        }
+      ]
+    },
+    "token-responds": {
+      "Grim Haruspex": [
+        {
+          "face": "front",
+          "actionId": "Grim Haruspex|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "DRAW_CARDS",
+          "verdict": "NO_MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Zulaport Cutthroat": [
+        {
+          "face": "front",
+          "actionId": "Zulaport Cutthroat|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.effects[0]",
+          "operation": "LOSE_LIFE",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        },
+        {
+          "face": "front",
+          "actionId": "Zulaport Cutthroat|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.effects[1]",
+          "operation": "GAIN_LIFE",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Blood Artist": [
+        {
+          "face": "front",
+          "actionId": "Blood Artist|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.effects[0]",
+          "operation": "LOSE_LIFE",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        },
+        {
+          "face": "front",
+          "actionId": "Blood Artist|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.effects[1]",
+          "operation": "GAIN_LIFE",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Nadier's Nightblade": [
+        {
+          "face": "front",
+          "actionId": "Nadier's Nightblade|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.effects[0]",
+          "operation": "LOSE_LIFE",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        },
+        {
+          "face": "front",
+          "actionId": "Nadier's Nightblade|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect.effects[1]",
+          "operation": "GAIN_LIFE",
+          "verdict": "MATCH",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ],
+      "Transmogrant's Crown": [
+        {
+          "face": "front",
+          "actionId": "Transmogrant's Crown|front|script.triggeredAbilities[0]",
+          "abilityPath": "script.triggeredAbilities[0].effect",
+          "operation": "DRAW_CARDS",
+          "verdict": "UNKNOWN",
+          "branch": "DEATH_TRIGGERED_OUTCOME"
+        }
+      ]
+    }
+  }
+}

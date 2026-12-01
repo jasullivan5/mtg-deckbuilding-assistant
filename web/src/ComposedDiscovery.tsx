@@ -10,16 +10,30 @@ const tokenTypes = {ANY: 'Any supported token', CREATURE: 'Creature', ARTIFACT: 
 const subtypes = {ANY: 'Any subtype', TREASURE: 'Treasure', ZOMBIE: 'Zombie'};
 const counters = {PLUS_ONE_PLUS_ONE: '+1/+1', CHARGE: 'Charge'};
 const recipients = {CREATURE: 'Creature', ARTIFACT: 'Artifact'};
+const deathSubjects = {ANY: 'Any creature', TOKEN: 'Creature token', NONTOKEN: 'Nontoken creature'};
+const deathModes = {
+  GENERATES: 'Causes qualifying creatures to die',
+  RESPONDS: 'Responds when qualifying creatures die',
+  SUPPLIES: 'Supplies or replenishes qualifying creatures',
+} as const;
+type DeathMode = keyof typeof deathModes;
 type TokenConfiguration = {type: 'tokens'; tokenType: keyof typeof tokenTypes; subtype: keyof typeof subtypes};
 type CounterConfiguration = {type: 'counters'; counter: keyof typeof counters; recipient: keyof typeof recipients};
-type Configuration = TokenConfiguration | CounterConfiguration;
+type DeathConfiguration = {type: 'deaths'; token: keyof typeof deathSubjects; modes: DeathMode[]};
+type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration;
 type Component = {type: 'focused'; objective: string} | {type: 'configured'; configuration: Configuration} | {type: 'attribute'; selector: Selector};
 type Term = {role: Role; component: Component};
 type EditorTerm = {id: number; role: Role; kind: 'focused' | 'attribute'; value: string; configuration?: Configuration};
 const defaultTokens: TokenConfiguration = {type: 'tokens', tokenType: 'ANY', subtype: 'ANY'};
 const defaultCounters: CounterConfiguration = {type: 'counters', counter: 'PLUS_ONE_PLUS_ONE', recipient: 'CREATURE'};
+const defaultDeaths: DeathConfiguration = {type: 'deaths', token: 'ANY', modes: ['GENERATES', 'RESPONDS', 'SUPPLIES']};
 
 function configuredLabel(configuration: Configuration) {
+  if (configuration.type === 'deaths') {
+    const subjects = {ANY: 'My creatures die', TOKEN: 'My creature tokens die', NONTOKEN: 'My nontoken creatures die'};
+    const modes = {GENERATES: 'cause', RESPONDS: 'respond', SUPPLIES: 'supply inputs'};
+    return `${subjects[configuration.token]} · ${configuration.modes.map(mode => modes[mode]).join(' or ')}`;
+  }
   if (configuration.type === 'counters') {
     const counter = configuration.counter === 'CHARGE' ? 'charge' : '+1/+1';
     return `Place ${counter} counters on ${recipients[configuration.recipient].toLowerCase()}s I control`;
@@ -38,6 +52,26 @@ function ConfigurationEditor({configuration, index, onChange}: {
       {Object.entries(choices).map(([key, label]) => <option key={key} value={key}>{String(label)}</option>)}
     </select></label>;
   }
+  if (configuration.type === 'deaths') return <div className="composition-properties">
+    <div className="composition-property-fields">
+      {property('Dying creature', configuration.token, deathSubjects, token => onChange({...configuration, token}))}
+    </div>
+    <fieldset className="death-modes">
+      <legend>Ways to contribute</legend>
+      {defaultDeaths.modes.map(mode => <label key={mode}>
+        <input type="checkbox" checked={configuration.modes.includes(mode)}
+          disabled={configuration.modes.length === 1 && configuration.modes.includes(mode)}
+          onChange={e => {
+            const checked = e.currentTarget.checked;
+            onChange({...configuration, modes: defaultDeaths.modes.filter(candidate =>
+              candidate === mode ? checked : configuration.modes.includes(candidate))});
+          }}/>
+        {deathModes[mode]}
+      </label>)}
+    </fieldset>
+    <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
+    <p className="hint">The creature must be under your control just before it dies. Each selected contribution can qualify on its own. A supply ability provides an input for a separate death.</p>
+  </div>;
   return <div className="composition-properties">
     <div className="composition-property-fields">
       {configuration.type === 'tokens' ? <>
@@ -192,13 +226,14 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                 onChange={e => {
                   const value = e.target.value;
                   update(term.id, {value, configuration: value === 'configure-tokens' ? defaultTokens
-                    : value === 'configure-counters' ? defaultCounters : undefined});
+                    : value === 'configure-counters' ? defaultCounters : value === 'configure-deaths' ? defaultDeaths : undefined});
                 }}>
                 {options[term.kind].map(([id, name]) => <option value={id} key={id}
                   disabled={terms.some(other => other.id !== term.id && other.kind === term.kind && other.value === id)}>{name}</option>)}
                 {term.kind === 'focused' && <optgroup label="Configure an objective">
                   <option value="configure-tokens">Configure token creation</option>
                   <option value="configure-counters">Configure counter placement</option>
+                  <option value="configure-deaths">Configure creature deaths</option>
                 </optgroup>}
               </select></label>
             <label>Role<select aria-label={`Component ${index + 1} role`} value={term.role} onChange={e => update(term.id, {role: e.target.value as Role})}>

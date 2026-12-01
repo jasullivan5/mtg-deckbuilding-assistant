@@ -67,7 +67,9 @@ fun reanimationFacts(facts: List<MechanicalFact>)=FactQuery(facts.filter { it.ki
  * Enumerating owner alternatives prevents (own+noncreature) OR (opponent+creature) false positives.
  * Negation is evaluated on a specific assignment, never on an existential result.
  */
-fun MechanicalFact.compatible(c: FactConstraints): Verdict {
+fun MechanicalFact.compatible(c: FactConstraints): Verdict = compatible(c, null)
+
+internal fun MechanicalFact.compatible(c: FactConstraints, witness: CreatureEventWitness?): Verdict {
     if(c.impossible) return Verdict.NO_MATCH
     fun eq(actual: Any?,expected: Any?)=if(expected==null) Verdict.MATCH else if(actual==null) Verdict.UNKNOWN else if(actual==expected) Verdict.MATCH else Verdict.NO_MATCH
     val structural=all(listOf(eq(kind,c.kind),eq(sourceZone,c.from),eq(destinationZone,c.to),eq(costOrEffect,c.role),confidence,
@@ -103,13 +105,14 @@ fun MechanicalFact.compatible(c: FactConstraints): Verdict {
             ControllerPredicate.OwnedByYou -> eq(owner,Controller.YOU)
             ControllerPredicate.OwnedByOpponent -> eq(owner,Controller.OPPONENT)
             ControllerPredicate.ControlledByYou -> if(sourceZone==Zone.BATTLEFIELD) player(sourcePlayer,Controller.YOU) else Verdict.UNKNOWN
-            ControllerPredicate.ControlledByOpponent,ControllerPredicate.ControlledByTargetOpponent -> if(sourceZone==Zone.BATTLEFIELD) player(sourcePlayer,Controller.OPPONENT) else Verdict.UNKNOWN
+            ControllerPredicate.ControlledByOpponent -> if(sourceZone==Zone.BATTLEFIELD) player(sourcePlayer,Controller.OPPONENT) else Verdict.UNKNOWN
+            ControllerPredicate.ControlledByTargetOpponent -> if(witness == null && sourceZone==Zone.BATTLEFIELD) player(sourcePlayer,Controller.OPPONENT) else Verdict.UNKNOWN
             is ControllerPredicate.And -> all(p.predicates.map(::cp))
             is ControllerPredicate.Or -> any(p.predicates.map(::cp))
             is ControllerPredicate.Not -> when(cp(p.predicate)) { Verdict.MATCH->Verdict.NO_MATCH;Verdict.NO_MATCH->Verdict.MATCH;else->Verdict.UNKNOWN }
             else -> Verdict.UNKNOWN
         }
-        fun filter(f: GameObjectFilter): Verdict=all(f.cardPredicates.map { cardPredicate(it,Requirements(c.creature,token=c.token)) }+
+        fun filter(f: GameObjectFilter): Verdict=all(f.cardPredicates.map { witness?.predicate(it) ?: cardPredicate(it,Requirements(c.creature,token=c.token)) }+
             cp(f.controllerPredicate)+(if(f.statePredicates.isEmpty()) Verdict.MATCH else Verdict.UNKNOWN)+
             (if(f.anyOf.isEmpty()) Verdict.MATCH else any(f.anyOf.map(::filter))))
         val zoneOwner=if(sourceZone!=null && sourceZone!=Zone.BATTLEFIELD && sourceZone!=Zone.STACK)

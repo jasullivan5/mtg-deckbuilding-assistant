@@ -104,8 +104,9 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
             if(o.native.obj()?.get("tapped")?.toString()=="true") add("The created token enters tapped.")
         }
     }
+    val subject = row.deathContribution?.token?.subjectLabel ?: "nontoken creature you control"
     val requirements=listOf("Required event: ${incomingEvent(o)}.",
-        "For this objective, a nontoken creature you control must actually reach the graveyard from the battlefield. The native trigger may also accept other deaths.",
+        "For this objective, a $subject must actually reach the graveyard from the battlefield. The native trigger may also accept other deaths.",
         "This ability must be active in its native zones at the trigger checkpoint: ${o.event.activeZones.joinToString { it.displayName }}. Last-known information can permit a death trigger even though its source has left the battlefield.",
         when(o.event.binding) {
             TriggerBinding.SELF -> "This source itself must be the qualifying dying creature. It need not remain on the battlefield for the ability to resolve."

@@ -66,7 +66,8 @@ data class Pathway(val card: CardDefinition, val face: String, val actionId: Str
     @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val counterModifier: CounterPlacementModifier? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val conditionalCost: ConditionalCost? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val createdTokenSubject: CreatedTokenSubject? = null)
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val createdTokenSubject: CreatedTokenSubject? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val deathContribution: DeathContribution? = null)
 @Serializable data class DiscoveryReport(val argentumCommit: String = ARGENTUM_SHA, val objective: String,
     val commander: String, val allowedIdentity: List<String>, val conventionalQuery: String?,
     val counts: Map<String, Int>, val eligibility: List<EligibilityEvidence>, val results: List<ResultEvidence>,

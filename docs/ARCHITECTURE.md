@@ -47,6 +47,8 @@ The frontend presents native extraction and application decisions. Accounts, mul
 
 ## Application pipeline
 
+Composed Discover batches compatible extraction settings. The configured death component reuses direct death pathways, event-to-operation records, and creature-input facts from the same slice. Its contribution records retain the selected event subject and the mode beside each native action and branch. The configured event query tests token status, controller and a bounded artifact predicate on the same subject witness. Selected-card reconstruction projects the full evidence from the original card and request. [Configured objectives](CONFIGURED_OBJECTIVES.md)
+
 Native definitions → effective Commander eligibility → shared native action/branch extraction → reusable facts/constraints → objective queries and policies → evidence/reporting and research diagnostics.
 
 Files below are relative to `src/main/kotlin/`.

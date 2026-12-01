@@ -9,7 +9,8 @@ import kotlinx.serialization.json.*
 /** Project shared fact decisions into discovery results; native traversal lives in PathwayExtractor. */
 fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String>,query: String?,
     eligibility: List<EligibilityEvidence>,counts: Map<String,Int>,extracted: PathwayExtractor,inputCards: List<String>,
-    objective: String = "reanimate-own-creatures", configuration: FocusedConfiguration? = null): DiscoveryReport {
+    objective: String = "reanimate-own-creatures", configuration: FocusedConfiguration? = null,
+    selectFact: ((MechanicalFact) -> Boolean)? = null, extraDecision: ((MechanicalFact) -> Decision?)? = null): DiscoveryReport {
     if(objective==DEATH_HISTORY_OBJECTIVE) return stateBeneficiaryReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards)
     if(objective==COUNTER_OBJECTIVE) return counterPlacementReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards,
         configuration as? FocusedConfiguration.Counters)
@@ -23,12 +24,15 @@ fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String
         tokens -> Contribution.CREATE_CREATURE_TOKEN
         else -> Contribution.REANIMATE_OWN_CREATURE
     }
+    val candidates = selectFact?.let { extracted.facts.filter(it) } ?: extracted.facts
     val evaluated=when {
         state -> graveyardEntries(extracted.facts)
         tokenConfiguration != null -> configuredTokenFacts(extracted,tokenConfiguration)
-        tokens -> tokenCreationFacts(extracted.facts).execute()
-        else -> reanimationFacts(extracted.facts).execute()
-    }
+        tokens -> tokenCreationFacts(candidates).execute()
+        else -> reanimationFacts(candidates).execute()
+    }.let { rows -> if (extraDecision == null) rows else rows.map { row ->
+        extraDecision(row.fact)?.let { row.copy(decisions = row.decisions + it) } ?: row
+    } }
     // State decisions above do not consume this optional comparison.
     val deathByFact=if(state) evaluateDeathGeneration(extracted.pathways)
         .mapNotNull { e -> e.pathway.factId?.let { it to e } }.toMap() else emptyMap()

@@ -22,7 +22,8 @@ export default function ResearchPrimer() {
       </dl>
     </section>
     <details className="progress-panel"><summary>Why mechanical contributions need context</summary><PrimerPurpose/></details>
-    <p><strong>Available today.</strong> In <strong>Compose objectives</strong>, configure the tokens you want created or the counters and recipient you want affected. A printed attribute describes the contributing card itself. For example, a sorcery can create artifact tokens. It falls outside a separate requirement that the card be an artifact.</p>
+    <p><strong>Available today.</strong> In <strong>Compose objectives</strong>, configure token creation, counter placement, or the death of a creature you control. For the death event, you can look for abilities that cause the death, react to it, or supply creatures that could die later. You can narrow the event to a token or nontoken creature. Any selected contribution can qualify the card. To require both a cause and a response, add them as separate Include and Require components.</p>
+    <p>A printed attribute describes the contributing card itself. For example, a sorcery can create artifact tokens. It falls outside a separate requirement that the card be an artifact.</p>
     <p><strong>Put +1/+1 counters on creatures I control</strong> distinguishes placement from a replacement that changes another placement. <strong>A creature died this turn</strong> finds abilities that check death history. <strong>My nontoken creatures die</strong> includes separate direct death responses. Progress inspects representation, partial interpretation and scoped trust evidence. The Mechanical Verification Lab executes curated native positions. Contextual deck evaluation remains future research.</p>
   </article>;
 }
