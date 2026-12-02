@@ -834,7 +834,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 frame.assumptions,limits,sourceZone=f.sourceZone,destinationZone=f.destinationZone,sourcePlayer=f.sourcePlayer,destinationController=f.destinationController)
         }
     }
-    private fun recordTargetMove(e: MoveToZoneEffect,path: String,frame: Frame) {
+    private fun recordTargetMove(e: MoveToZoneEffect,path: String,frame: Frame): EventOutcome? {
         val requirement=when(val t=e.target) { is EffectTarget.ContextTarget->frame.targets.getOrNull(t.index);is EffectTarget.BoundVariable->frame.targets.find { it.id==t.name };else->null }
         val alternatives=(requirement as? TargetObject)?.filter?.clauses()
         val bindingKey=requirement?.id?.let { "target:$it" } ?: e.target.toString()
@@ -865,14 +865,18 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val step=MovementStep(actionId,path,facts.subList(firstFact,facts.size).map { it.id },
             e.fromZone ?: objects.map { it.zone }.distinct().singleOrNull(),e.destination,
             if(e.controllerOverride==null) "OWNER" else playerScope(e.controllerOverride!!,frame),e.tree())
-        if(previous!=null) {
-            val link=immediateMovementLink(card.name,face,bindingKey,previous.step,step,
+        val link=previous?.let {
+            val relationship=immediateMovementLink(card.name,face,bindingKey,it.step,step,
                 requirement is TargetObject && requirement.count==1 && requirement.minCount==1 && !requirement.optional &&
                     frame.targets.count { it.id==requirement.id }==1,
                 frame.optional || frame.delayed || frame.factGuard!=Verdict.MATCH || frame.guardConfidence!=Verdict.MATCH ||
-                    frame.returnGuard!=Verdict.MATCH || e.faceDown!=null || e.byDestruction || !previous.departureSupported,frame.assumptions)
+                    frame.returnGuard!=Verdict.MATCH || e.faceDown!=null || e.byDestruction || !it.departureSupported,frame.assumptions)
             val index=actions.indexOfLast { it.id==actionId }
-            actions[index]=actions[index].copy(linkedMovements=actions[index].linkedMovements+link)
+            actions[index]=actions[index].copy(linkedMovements=actions[index].linkedMovements+relationship)
+            relationship
+        }
+        val outcome = facts.subList(firstFact,facts.size).singleOrNull()?.let { fact ->
+            recordTriggeredMovement(e, fact, frame, requirement, selectedRequirementIndex, link)
         }
         frame.movementTargets[bindingKey]=TargetMovement(objects.map { obj -> obj.copy(zone=e.destination,
             zonePlayer=if(e.destination==Zone.BATTLEFIELD) "UNKNOWN" else "ANY",
@@ -881,6 +885,70 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             objects.all { it.unresolved==null && it.possible } &&
                 facts.subList(firstFact,facts.size).all { it.confidence==Verdict.MATCH && it.unresolved.isEmpty() } && !e.byDestruction && e.faceDown==null &&
                 frame.factGuard==Verdict.MATCH && frame.guardConfidence==Verdict.MATCH && !frame.delayed && !frame.optional)
+        return outcome
+    }
+
+    private fun recordTriggeredMovement(effect: MoveToZoneEffect, fact: MechanicalFact, frame: Frame,
+        requirement: TargetRequirement?, index: Int?, earlier: LinkedMovement?): EventOutcome? {
+        val event = frame.event ?: return null
+        if (frame.resolutionCost) return null
+        val target = requirement as? TargetObject
+        val fixedTarget = target != null && target.count == 1 && !target.unlimited && !target.filter.isUnion &&
+            target.dynamicMinCount == null && target.dynamicMaxCount == null && index != null && frame.rootTargetSelection &&
+            (effect.target !is EffectTarget.ContextTarget || frame.targets.singleOrNull() == target)
+        val subject = when (effect.target) {
+            EffectTarget.Self -> MovementSubject.ORIGINAL_SOURCE
+            EffectTarget.TriggeringEntity -> MovementSubject.EVENT_OBJECT
+            is EffectTarget.ContextTarget, is EffectTarget.BoundVariable -> MovementSubject.CHOSEN_TARGET
+            else -> return null // Collection, attachment and iteration bindings retain their existing evidence.
+        }
+        val arrival = event.movementEventArrival()
+        val (boundZone, checkpoint) = when {
+            earlier != null -> earlier.departure.to to MovementCheckpoint.EARLIER_MOVEMENT
+            subject == MovementSubject.CHOSEN_TARGET -> (if (fixedTarget) target?.filter?.zone else null) to MovementCheckpoint.TARGET_ANNOUNCEMENT
+            subject == MovementSubject.EVENT_OBJECT && event.trigger is EventPattern.BecomesBlockedEvent &&
+                event.binding in setOf(TriggerBinding.ANY, TriggerBinding.OTHER) -> Zone.BATTLEFIELD to MovementCheckpoint.CAPTURED_OBJECT
+            subject == MovementSubject.EVENT_OBJECT || event.binding == TriggerBinding.SELF && event.trigger is EventPattern.ZoneChangeEvent ->
+                arrival to MovementCheckpoint.EVENT_ARRIVAL
+            frame.selfZone == Zone.BATTLEFIELD && event.activeZones == setOf(Zone.BATTLEFIELD) &&
+                (event.trigger is EventPattern.ZoneChangeEvent || event.trigger is EventPattern.StepEvent ||
+                    event.trigger is EventPattern.AttackEvent || event.trigger is EventPattern.DealsDamageEvent) ->
+                Zone.BATTLEFIELD to MovementCheckpoint.CAPTURED_OBJECT
+            else -> null to null
+        }
+        val source = effect.fromZone ?: boundZone
+        val player = effect.movementDestinationPlayer()
+        val originalCard = source in setOf(Zone.GRAVEYARD, Zone.EXILE, Zone.HAND, Zone.LIBRARY, Zone.COMMAND)
+        val reasons = listOfNotNull(
+            "The native subject's object or source zone is not bound at this checkpoint.".takeIf { boundZone == null },
+            "This action does not establish one legal selected target group at announcement.".takeIf { subject == MovementSubject.CHOSEN_TARGET && !fixedTarget },
+            "The resulting controller is unresolved.".takeIf { player == MovementDestinationPlayer.UNRESOLVED },
+            "A face-down arrival or nonbattlefield destruction is outside this interpretation.".takeIf { effect.faceDown != null || effect.byDestruction && boundZone != Zone.BATTLEFIELD },
+            "A separate deferred, granted, conditional or payment checkpoint remains unresolved.".takeIf {
+                frame.delayed || grantedSource || !frame.rootTargetSelection || frame.outcomeGuard == Verdict.UNKNOWN || frame.returnGuard == Verdict.UNKNOWN
+            },
+            "Continuity requires a supported original-card movement link from the earlier instruction.".takeIf { earlier != null && earlier.support != Verdict.MATCH }
+        )
+        val incompatible = boundZone != null && (effect.fromZone != null && boundZone != effect.fromZone ||
+            boundZone == effect.destination && effect.destination != Zone.LIBRARY)
+        val confidence = all(listOf(event.confidence, fact.confidence, frame.outcomeGuard, frame.operationGuard, frame.returnGuard,
+            if (incompatible) Verdict.NO_MATCH else if (reasons.isEmpty()) Verdict.MATCH else Verdict.UNKNOWN))
+        val prerequisites = fact.prerequisites.filterNot { it.startsWith("Unresolved target:") } +
+            listOfNotNull(
+                "The same captured game object must be present in the instructed source zone when this instruction executes.",
+                "A successful zone change creates a distinct game object. Preserve continuity only through the observed native transition.",
+                "Only an original card that remains in the recorded zone can make this move. A token that ceased to exist cannot return.".takeIf { originalCard },
+                "An earlier move must succeed and the native resolution must carry its authorized result into this instruction.".takeIf { earlier != null },
+                "Announce the required target and keep it legal through resolution. An optional unchosen target supplies no object.".takeIf { subject == MovementSubject.CHOSEN_TARGET }
+            )
+        val optional = frame.optional || requirement?.optional == true
+        return EventOutcome("${fact.actionId}|${fact.path}|MOVE_OBJECT", fact.card, fact.face, fact.actionId, fact.path,
+            event, OutcomeKind.MOVE_OBJECT, DynamicAmount.Fixed(1), if (reasons.isEmpty()) "OBJECT" else "UNKNOWN", confidence,
+            if (subject != MovementSubject.CHOSEN_TARGET || fixedTarget) Verdict.MATCH else Verdict.UNKNOWN,
+            optional, prerequisites, fact.native, factId=fact.id,
+            linkage=if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
+            unresolved=reasons, movement=TriggeredMovement(subject, checkpoint, source, effect.destination, player, originalCard, index, earlier?.id))
+            .also { eventOutcomes += it }
     }
     /** Called only by the shared native effect walk; token facts do not project death pathways. */
     private fun recordToken(e: Effect,path: String,frame: Frame): Boolean {
@@ -1338,7 +1406,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             e.groups.forEachIndexed { i,group -> walk(group,"$path.groups[$i]",frame.copy(tokenController=controller,tokenEvent=path)) }
             return
         }
-        if(e is MoveToZoneEffect) recordTargetMove(e,path,frame)
+        val movementOutcome = if(e is MoveToZoneEffect) recordTargetMove(e,path,frame) else null
         when(e) {
             is ConditionalOnCollectionEffect -> {
                 val bound=frame.collections[e.collection]
@@ -1594,7 +1662,9 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                             if(e is ModifyStatsEffect) yes < no else yes > no) Verdict.MATCH else Verdict.NO_MATCH
                         enhanced("$path.dynamicAmount.condition",dynamic.condition.toString(),deathDependency(dynamic.condition),r,frame,better)
                     }
-                } else if(e !is DrawCardsEffect && e !is AddManaEffect && e !is AddColorlessManaEffect && e !is ScryEffect && e !is CantBeRegeneratedEffect)
+                } else if (movementOutcome?.confidence == Verdict.MATCH)
+                    support(path,e,SupportStatus.SUPPORTED,"Direct zone-movement fact is linked to its native trigger and object binding; actual movement is conditional")
+                else if(e !is DrawCardsEffect && e !is AddManaEffect && e !is AddColorlessManaEffect && e !is ScryEffect && e !is CantBeRegeneratedEffect)
                     issue(path,e,"Effect not interpreted; native action retained (may contain further capabilities)")
             }
         }

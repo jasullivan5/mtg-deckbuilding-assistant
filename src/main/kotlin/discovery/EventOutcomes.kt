@@ -20,7 +20,7 @@ import kotlinx.serialization.json.JsonElement
     val confidence: Verdict, val requirements: List<String>
 )
 /** Operation-specific summary. Causal identity comes from the native event, action and path. */
-@Serializable enum class OutcomeKind { DRAW_CARDS, CREATE_TOKEN, FORCED_SACRIFICE, LOSE_LIFE, GAIN_LIFE, DEAL_PLAYER_DAMAGE, PLACE_COUNTERS }
+@Serializable enum class OutcomeKind { DRAW_CARDS, CREATE_TOKEN, FORCED_SACRIFICE, LOSE_LIFE, GAIN_LIFE, DEAL_PLAYER_DAMAGE, PLACE_COUNTERS, MOVE_OBJECT }
 
 @Serializable enum class EventRecipientRelation {
     TRIGGERING_OBJECT_OWNER, TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION, TRIGGERING_OBJECT_LAST_CONTROLLER,
@@ -41,7 +41,8 @@ import kotlinx.serialization.json.JsonElement
     val mechanism: String = "TRIGGERED_ABILITY", val linkage: String = "SAME_TRIGGER_BRANCH",
     val unresolved: List<String> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val playerBinding: EventPlayerBinding? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val movement: TriggeredMovement? = null
 )
 
 /** Only native references with an identified object and checkpoint. Other events bind their context differently. */
@@ -131,8 +132,17 @@ internal fun potentiallyDeathZone(event: EventPattern): Boolean = (event as? Eve
 internal fun deathResponseResults(catalog: dev.mtg.assistant.Catalog, outcomes: List<EventOutcome>,
     eligibility: Map<String,EligibilityEvidence>, unsupported: List<Unsupported>,
     configuration: FocusedConfiguration.Deaths? = null): List<ResultEvidence> =
-    (if (configuration == null) deathResponses(outcomes) else outcomes.map { outcome ->
-        EvaluatedEventOutcome(outcome, operationDecisions(outcome, configuredDeathTrigger(outcome.event, configuration.token)))
+    // Legacy movement-as-removal is already handled by its own pathway and policy.
+    (if (configuration == null) deathResponses(outcomes.filter { it.kind != OutcomeKind.MOVE_OBJECT }) else outcomes.map { outcome ->
+        val move = outcome.movement
+        val movesDyingObject = move?.checkpoint == MovementCheckpoint.EVENT_ARRIVAL && move.requiresOriginalCard &&
+            outcome.event.movementEventArrival() == move.sourceZone &&
+            (move.subject == MovementSubject.EVENT_OBJECT || outcome.event.binding == TriggerBinding.SELF)
+        val originalCard = if (movesDyingObject && configuration.token == DeathToken.TOKEN)
+            listOf(Decision("movement-original-card", Verdict.NO_MATCH, "MECHANICAL",
+                "The instruction moves the original card from this death. A token that left the battlefield cannot make this move."))
+            else emptyList()
+        EvaluatedEventOutcome(outcome, operationDecisions(outcome, configuredDeathTrigger(outcome.event, configuration.token)) + originalCard)
     }).filter { row ->
         potentiallyDeathZone(row.outcome.event.trigger) || potentialUninterpretedDeath(row.outcome.event.trigger)
     }.map { row ->
