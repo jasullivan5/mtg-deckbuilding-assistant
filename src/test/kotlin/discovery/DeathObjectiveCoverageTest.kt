@@ -40,10 +40,13 @@ class DeathObjectiveCoverageTest : FunSpec({
         centaur.getValue("Ability conditions") shouldBe "Source enters the battlefield; sacrifice required"
         centaur.getValue("Death outcome").contains("conditional on reaching the graveyard") shouldBe true
         centaur.getValue("Assumed in play").contains("no replacement") shouldBe true
-        val judith = rows("Judith, the Scourge Diva").single { it.verdict == Verdict.MATCH }
-        judith.branch shouldBe Contribution.DEATH_ENHANCED_REMOVAL
-        val card = stored.card(stored.summary.cards.single { it.card == judith.card }.index)!!
-        val why = card.abilities.first { it.verdict == Verdict.MATCH }.evidence.single { it.id == "mechanic" }.fields.single { it.label == "Why it qualifies" }.value
+        val judithRows = rows("Judith, the Scourge Diva").filter { it.verdict == Verdict.MATCH }
+        val judith = judithRows.single { it.branch == Contribution.DEATH_ENHANCED_REMOVAL }
+        val playerDamage = judithRows.single { it.branch == Contribution.DEATH_TRIGGERED_OUTCOME }
+        playerDamage.eventOutcome?.playerBinding?.relation shouldBe EventRecipientRelation.PLAYER_ALTERNATIVE
+        playerDamage.actionId shouldBe judith.actionId
+        val why = discoveryFields(listOf(judith), report.actions.single { it.id == judith.actionId })
+            .single { it.label == "Why it qualifies" }.value
         why.contains("does not cause that first death") shouldBe true
     }
     test("death-triggered draw and treasure now have separately attributed response results") {

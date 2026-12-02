@@ -93,12 +93,13 @@ private fun configuredGeneration(catalog: Catalog, extracted: PathwayExtractor, 
 private fun configuredResponses(catalog: Catalog, extracted: PathwayExtractor, byName: Map<String, EligibilityEvidence>,
     configuration: FocusedConfiguration.Deaths): List<ResultEvidence> {
     val interpreted = deathResponseResults(catalog, extracted.eventOutcomes, byName, extracted.unsupported, configuration)
-    val withOutcome = interpreted.mapTo(hashSetOf()) { it.actionId }
+    val outcomesByAction = interpreted.groupBy { it.actionId }
     val unresolvedByAction = extracted.unsupported.groupBy { it.actionId }
     val unresolved = extracted.actions.flatMap { action ->
         val event = extracted.deathTriggerDeclarations[action.id] ?: return@flatMap emptyList()
         val unsupportedPaths = unresolvedByAction[action.id].orEmpty().filter { it.path.startsWith("${action.path}.effect") }
-        val branches = if (action.id in withOutcome) unsupportedPaths.map { it.path to it.reason }
+        val linkedPaths = outcomesByAction[action.id]?.mapTo(hashSetOf()) { it.abilityPath }
+        val branches = if (linkedPaths != null) unsupportedPaths.filter { it.path !in linkedPaths }.map { it.path to it.reason }
             else listOf("${action.path}.effect" to "The native trigger has no interpreted outcome for this instruction.")
         val eligibility = byName.getValue(action.card)
         val card = catalog.card(action.card)!!

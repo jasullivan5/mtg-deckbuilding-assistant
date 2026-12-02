@@ -1,0 +1,193 @@
+{
+  "application": "2f70dc022c1519f844ef8985fc96caf834efd6e0",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "snapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Archfiend of the Dross": {
+      "expectation": "Opponent-controlled creature dies; last controller loses two life. Owner and trigger controller are distinct. Own-creature death is excluded.",
+      "nativePath": "mtg-sets/2023/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/one/cards/ArchfiendOfTheDross.kt",
+      "nativeSet": "one",
+      "nativeCollectors": [
+        "82"
+      ],
+      "nativeLfSha256": "8af88f993e18da873416df4376217615f321d9a6f9d1aa40c19ef8e2409f6cee",
+      "oracleId": "9188031e-1c24-4981-a3d2-461a2bf917b6",
+      "representativePrinting": "86b0edaf-8cfd-4508-9554-6f0fddc2dfc4",
+      "sourceRules": "Flying\nThis creature enters with four oil counters on it.\nAt the beginning of your upkeep, remove an oil counter from this creature. Then if it has no oil counters on it, you lose the game.\nWhenever a creature an opponent controls dies, its controller loses 2 life.",
+      "sourceFaces": []
+    },
+    "Gimli, Counter of Kills": {
+      "expectation": "Opponent-controlled creature dies; Gimli deals one damage to its last controller, preserving native damage source.",
+      "nativePath": "mtg-sets/2023/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ltr/cards/GimliCounterOfKills.kt",
+      "nativeSet": "ltr",
+      "nativeCollectors": [
+        "129"
+      ],
+      "nativeLfSha256": "6b6146a47ccdae0f797fb792ecc37425c6f81da2392fdb52eab547e84e37595c",
+      "oracleId": "96ebcd8b-ae3c-47b0-b895-bfc9848713e5",
+      "representativePrinting": "28b41c48-0715-49d9-98e5-e82b706da816",
+      "sourceRules": "Trample\nWhenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
+      "sourceFaces": []
+    },
+    "Blood Seeker": {
+      "expectation": "An opponent's creature enters; the ability controller may cause that creature's controller to lose one life.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/BloodSeeker.kt",
+      "nativeSet": "zen",
+      "nativeCollectors": [
+        "80"
+      ],
+      "nativeLfSha256": "c22f31190df50fd84aa0ce3ed08e8775e8f40f4aa79091db433158648aa9f518",
+      "oracleId": "41087db6-34c4-4e2b-9f54-5e4488ca9c0b",
+      "representativePrinting": "fe88cbee-5f6c-47e0-8a84-192c4c2ca984",
+      "sourceRules": "Whenever a creature an opponent controls enters, you may have that player lose 1 life.",
+      "sourceFaces": []
+    },
+    "Bloodchief Ascension": {
+      "expectation": "Card goes to an opponent owner's graveyard from anywhere. At least three quest counters and optional resolution govern separate loss to that owner and gain to the ability controller.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/BloodchiefAscension.kt",
+      "nativeSet": "zen",
+      "nativeCollectors": [
+        "82"
+      ],
+      "nativeLfSha256": "f3be2d00704789c499648cc2d1138150f23f8a968e49ba54c20e36834f9d0771",
+      "oracleId": "d5ea905b-4bb6-48d0-9082-c472703db550",
+      "representativePrinting": "d56d1535-d9de-459f-bc31-0923f621e0e9",
+      "sourceRules": "At the beginning of each end step, if an opponent lost 2 or more life this turn, you may put a quest counter on this enchantment. (Damage causes loss of life.)\nWhenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or more quest counters on it, you may have that player lose 2 life. If you do, you gain 2 life.",
+      "sourceFaces": []
+    },
+    "Fear of Lost Teeth": {
+      "expectation": "Self death; any target damage and separate life gain. Player damage requires choosing the player alternative.",
+      "nativePath": "mtg-sets/2024/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/dsk/cards/FearOfLostTeeth.kt",
+      "nativeSet": "dsk",
+      "nativeCollectors": [
+        "97"
+      ],
+      "nativeLfSha256": "f5db4ea7bd30494810d4c7ca4bcb38bca363df08f1a9e2b2b6150783326dc897",
+      "oracleId": "3724cc42-1bbd-4a11-8469-ab8492ddba52",
+      "representativePrinting": "259045fe-f349-4be1-bf29-465d084ed35e",
+      "sourceRules": "When this creature dies, it deals 1 damage to any target and you gain 1 life.",
+      "sourceFaces": []
+    },
+    "Black Market": {
+      "expectation": "Any creature's death can place one charge counter on the surviving source. Main-phase mana ability is separate.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mmq/cards/BlackMarket.kt",
+      "nativeSet": "mmq",
+      "nativeCollectors": [
+        "116"
+      ],
+      "nativeLfSha256": "0afafff7851441d2ee4d4a9a2b296644644070c1f5bd65523d32ea4ce1818297",
+      "oracleId": "21338b71-37f5-4121-9b84-565025ebcd17",
+      "representativePrinting": "78c80c6d-f3ae-48d3-ba6a-b9b738e1affb",
+      "sourceRules": "Whenever a creature dies, put a charge counter on this enchantment.\nAt the beginning of your first main phase, add {B} for each charge counter on this enchantment.",
+      "sourceFaces": []
+    },
+    "Unruly Mob": {
+      "expectation": "Another controlled creature dying can place one +1/+1 counter on the surviving source. Its own death and an opponent's creature's death are excluded.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/UnrulyMob.kt",
+      "nativeSet": "isd",
+      "nativeCollectors": [
+        "39"
+      ],
+      "nativeLfSha256": "70de0d30c47897f92bd6e42dc4343e83cbd61247d4345f4f37700b0f21ffcb90",
+      "oracleId": "05d0b904-a680-4f2f-aaa1-e227a7fe7e79",
+      "representativePrinting": "5f48622a-abf3-407f-921f-77c29d59ba8e",
+      "sourceRules": "Whenever another creature you control dies, put a +1/+1 counter on this creature.",
+      "sourceFaces": []
+    },
+    "Luminarch Aspirant": {
+      "expectation": "Beginning of combat on your turn; one +1/+1 counter on the explicitly chosen controlled creature.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/znr/cards/LuminarchAspirant.kt",
+      "nativeSet": "znr",
+      "nativeCollectors": [
+        "24"
+      ],
+      "nativeLfSha256": "669f1bae551a08344cffefe381787a6e4588228557edc5004e93f4389eb009d0",
+      "oracleId": "cb9994b9-924b-4e10-9075-9cfbec88f2bf",
+      "representativePrinting": "dcd27fa3-f6b6-4137-9b6c-4cba7187664c",
+      "sourceRules": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control.",
+      "sourceFaces": []
+    },
+    "Cordial Vampire": {
+      "expectation": "A death causes per-Vampire placement on a resolution-time group. Keep group membership unresolved for initial per-object interpretation.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mh1/cards/CordialVampire.kt",
+      "nativeSet": "mh1",
+      "nativeCollectors": [
+        "83"
+      ],
+      "nativeLfSha256": "488d3c5219969f5d07f4c6594b9251c0fc0a494c96c768ea351b7414679aa2d0",
+      "oracleId": "d61fb9e8-d05a-481a-a90f-5def300c9abb",
+      "representativePrinting": "0d91e61d-e3bf-4ddc-9f01-18b1abe35a61",
+      "sourceRules": "Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire you control.",
+      "sourceFaces": []
+    },
+    "Blade of the Bloodchief": {
+      "expectation": "A death can place counters on currently equipped creature; native conditional branch and attachment remain unresolved.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/BladeOfTheBloodchief.kt",
+      "nativeSet": "zen",
+      "nativeCollectors": [
+        "196"
+      ],
+      "nativeLfSha256": "0443db2fe8a665978064170d091f62eb522c0357af3a684d6e4ef20ac2185988",
+      "oracleId": "8985e545-07c3-45f9-9058-fe3c1f50de04",
+      "representativePrinting": "34e7bebf-1844-476c-a947-978393908fa2",
+      "sourceRules": "Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped creature is a Vampire, put two +1/+1 counters on it instead.\nEquip {1}",
+      "sourceFaces": []
+    },
+    "Abattoir Ghoul": {
+      "expectation": "Damaged-creature death depends on damage provenance and toughness. Quantity is not fixed.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/AbattoirGhoul.kt",
+      "nativeSet": "isd",
+      "nativeCollectors": [
+        "85"
+      ],
+      "nativeLfSha256": "40aeb5abd5baf171ac5247bb29cff67c688cc260783503b608285f51987f07af",
+      "oracleId": "2b211adb-de44-4468-b65d-907a09aa7e9d",
+      "representativePrinting": "43297ddd-276f-4d2d-9d9c-937603d0e376",
+      "sourceRules": "First strike\nWhenever a creature dealt damage by this creature this turn dies, you gain life equal to that creature's toughness.",
+      "sourceFaces": []
+    },
+    "Fireblade Charger": {
+      "expectation": "Self-death damage may choose a player. Actual amount remains dependent on the source's power.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/znr/cards/FirebladeCharger.kt",
+      "nativeSet": "znr",
+      "nativeCollectors": [
+        "139"
+      ],
+      "nativeLfSha256": "79dacdddb90795b8446fad03a617f5c2e7869a2d7cc21dc588dfde55c6b3075c",
+      "oracleId": "4d83ad77-dbac-4a03-8034-43d950d0a18c",
+      "representativePrinting": "ca657846-f352-4ac4-b2b3-d0ced6607163",
+      "sourceRules": "As long as this creature is equipped, it has haste.\nWhen this creature dies, it deals damage equal to its power to any target.",
+      "sourceFaces": []
+    },
+    "Rampaging Ferocidon": {
+      "expectation": "Held-out entry controller binding: another creature enters; one damage from the source to that creature's controller.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/xln/cards/RampagingFerocidon.kt",
+      "nativeSet": "xln",
+      "nativeCollectors": [
+        "154"
+      ],
+      "nativeLfSha256": "8bc63efac234b40d1c78874c9ae7a21f7e02d45bbe141068e23c8e643ae6819b",
+      "oracleId": "3e5ca524-8dd1-4f7f-a467-5210d768b8a1",
+      "representativePrinting": "53c38f4e-81ec-45b3-a6cf-06a65b674978",
+      "sourceRules": "Menace\nPlayers can't gain life.\nWhenever another creature enters, this creature deals 1 damage to that creature's controller.",
+      "sourceFaces": []
+    },
+    "Baneblade Scoundrel // Baneclaw Marauder": {
+      "expectation": "Held-out departure controller binding; blocking-source event qualification stays unresolved.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mid/cards/BanebladeScoundrel.kt",
+      "nativeSet": "mid",
+      "nativeCollectors": [
+        "85",
+        "85"
+      ],
+      "nativeLfSha256": "135c0dfa4dd21de3e339ed1a591e19283235a3fa877afc9130b29e1f37ff1e8e",
+      "oracleId": "4f5da665-e880-4325-a9e2-6fc4ca1d807a",
+      "representativePrinting": "7b63f2ae-5bfd-452f-b1f5-8459bcecd3bb",
+      "sourceRules": null,
+      "sourceFaces": [
+        "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+        "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.\nWhenever a creature blocking this creature dies, that creature's controller loses 1 life.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)"
+      ]
+    }
+  }
+}

@@ -8,6 +8,7 @@ import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
 import com.wingedsheep.sdk.scripting.TriggerBinding
 import com.wingedsheep.sdk.scripting.effects.Effect
 import com.wingedsheep.sdk.scripting.effects.ForceSacrificeEffect
+import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.discovery.*
 
@@ -88,6 +89,15 @@ internal fun producedOutcome(o: EventOutcome): String {
         OutcomeKind.LOSE_LIFE -> "$receiver ${if (receiver == "you") "lose" else "loses"} $amount life"
         OutcomeKind.GAIN_LIFE -> "$receiver ${if (receiver == "you") "gain" else "gains"} $amount life"
         OutcomeKind.DEAL_PLAYER_DAMAGE -> "the recorded source deals $amount damage to $receiver"
+        OutcomeKind.PLACE_COUNTERS -> {
+            val placement = o.counterPlacement
+            val subject = when {
+                placement?.target == EffectTarget.Self -> "this permanent"
+                o.recipient == "OBJECT" -> "the chosen permanent"
+                else -> "the native recipient, whose binding is unresolved"
+            }
+            "the ability can put $amount ${placement?.type?.printed.orEmpty()} counter(s) on $subject"
+        }
     }
 }
 internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): PathwayExplanation {
@@ -116,7 +126,18 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
         },
         "Native trigger conditions, turn caps, targets, choices and positive quantity must permit this branch. Replacements, trigger suppression and failed resolution can prevent the outcome.") +
         (if(o.optional) listOf("The operation requires the optional choice to be made.") else emptyList()) +
-        (if(o.kind==OutcomeKind.FORCED_SACRIFICE) listOf("Any resulting creature death happens later and depends on the chosen permanent and replacement effects.") else emptyList()) + caps
+        (if(o.kind==OutcomeKind.FORCED_SACRIFICE) listOf("Any resulting creature death happens later and depends on the chosen permanent and replacement effects.") else emptyList()) +
+        when {
+            o.playerBinding?.relation == EventRecipientRelation.PLAYER_ALTERNATIVE ->
+                listOf("Choose a legal player at announcement and retain that legal target on resolution. The native instruction also allows other targets.")
+            o.playerBinding?.relation == EventRecipientRelation.TRIGGERING_OBJECT_LAST_CONTROLLER ->
+                listOf("Use the creature's last battlefield controller for this departure. Ownership and a later battlefield visit do not establish that controller.")
+            o.counterPlacement?.target == EffectTarget.Self ->
+                listOf("The original source must still be the same battlefield object when the counters are placed.")
+            o.counterPlacement != null ->
+                listOf("The native recipient must be eligible when this instruction resolves. Any chosen target must still be legal.")
+            else -> emptyList()
+        } + caps
     val unknowns=buildList {
         if(row.verdict==Verdict.UNKNOWN) add("The application has not established the full event/branch/receiver intersection; retain the exact native conditions below.")
         addAll(o.unresolved)

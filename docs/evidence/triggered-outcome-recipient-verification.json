@@ -1,0 +1,2085 @@
+{
+  "schemaVersion": 1,
+  "applicationBaseline": "2f70dc022c1519f844ef8985fc96caf834efd6e0",
+  "applicationInstalled": "4076b4b7384f77156dc97ef6fa1cd3960327a915",
+  "applicationTestCheckout": "59faaa55ac310b49927a546a99fc4f86cd6fd96b",
+  "argentumAppStable": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "jvm": {
+    "javaMajor": 25,
+    "maximumHeapMiB": 1024,
+    "activeProcessorCount": 4
+  },
+  "verification": {
+    "applicationFirstRun": {
+      "tests": 980,
+      "failures": 3
+    },
+    "applicationRerun": {
+      "tests": 980,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 140
+    },
+    "installDist": "passed",
+    "frontendProductionBuild": "passed",
+    "catalog": {
+      "mode": "current",
+      "passed": true,
+      "currentChecksPassed": true,
+      "historicalFingerprintsMatch": false,
+      "actualEngineCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+      "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+      "checks": {
+        "judith-a": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "judith-b": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "judith-c": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-a": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-b": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-c": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "identicalDiffEmpty": true
+      }
+    },
+    "installedCli": {
+      "equalFullAndSelected": true,
+      "historicalChanges": 0,
+      "nativeDeathReceiptDecoded": true,
+      "configuredSha256": "7dde20b37d2a8b457c701786b2f1d540cd369e778b685efc3e9f2a2250439c51"
+    },
+    "browserFirstRun": {
+      "expected": 41,
+      "unexpected": 2,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "browserFocusedRerun": {
+      "expected": 3,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    }
+  },
+  "runtime": {
+    "baseline": {
+      "revision": "2f70dc022c1519f844ef8985fc96caf834efd6e0",
+      "cases": {
+        "any-responds": {
+          "durationMs": 22349,
+          "bytes": 13370624,
+          "counts": {
+            "CONFIRMED": 228,
+            "UNRESOLVED": 19883,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Archfiend of the Dross": 25,
+            "Baneblade Scoundrel": 21,
+            "Black Market": 22,
+            "Bloodchief Ascension": 5,
+            "Cordial Vampire": 3,
+            "Fear of Lost Teeth": 4,
+            "Luminarch Aspirant": 3,
+            "Unruly Mob": 2
+          },
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 700416,
+            "used": 472910
+          }
+        },
+        "any-all": {
+          "durationMs": 16400,
+          "bytes": 15827867,
+          "counts": {
+            "CONFIRMED": 3052,
+            "UNRESOLVED": 15887,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Archfiend of the Dross": 5,
+            "Baneblade Scoundrel": 5,
+            "Black Market": 2,
+            "Bloodchief Ascension": 5,
+            "Cordial Vampire": 3,
+            "Fear of Lost Teeth": 5,
+            "Luminarch Aspirant": 23,
+            "Unruly Mob": 3
+          },
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 700416,
+            "used": 660333
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 14414,
+          "bytes": 13370624,
+          "counts": {
+            "CONFIRMED": 228,
+            "UNRESOLVED": 19883,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 700416,
+            "used": 660065
+          }
+        },
+        "warm-any-all": {
+          "durationMs": 14668,
+          "bytes": 15827867,
+          "counts": {
+            "CONFIRMED": 3052,
+            "UNRESOLVED": 15887,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 700416,
+            "used": 488796
+          }
+        }
+      }
+    },
+    "candidate": {
+      "revision": "4076b4b7384f77156dc97ef6fa1cd3960327a915",
+      "cases": {
+        "any-responds": {
+          "durationMs": 21105,
+          "bytes": 13374150,
+          "counts": {
+            "CONFIRMED": 284,
+            "UNRESOLVED": 19827,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Archfiend of the Dross": 25,
+            "Baneblade Scoundrel": 30,
+            "Black Market": 5,
+            "Bloodchief Ascension": 20,
+            "Cordial Vampire": 12,
+            "Fear of Lost Teeth": 16,
+            "Luminarch Aspirant": 25,
+            "Unruly Mob": 3
+          },
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 446004
+          }
+        },
+        "any-all": {
+          "durationMs": 16635,
+          "bytes": 15831484,
+          "counts": {
+            "CONFIRMED": 3101,
+            "UNRESOLVED": 15838,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Archfiend of the Dross": 4,
+            "Baneblade Scoundrel": 5,
+            "Black Market": 21,
+            "Bloodchief Ascension": 17,
+            "Cordial Vampire": 14,
+            "Fear of Lost Teeth": 16,
+            "Luminarch Aspirant": 13,
+            "Unruly Mob": 3
+          },
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 570915
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 14543,
+          "bytes": 13374150,
+          "counts": {
+            "CONFIRMED": 284,
+            "UNRESOLVED": 19827,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 443473
+          }
+        },
+        "warm-any-all": {
+          "durationMs": 14653,
+          "bytes": 15831484,
+          "counts": {
+            "CONFIRMED": 3101,
+            "UNRESOLVED": 15838,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "heapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 571261
+          }
+        }
+      }
+    }
+  },
+  "compositionReplays": {
+    "intersection": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1346,
+      "componentMechanicalChanges": 153,
+      "confirmedBefore": 155,
+      "confirmedAfter": 159
+    },
+    "mixed-walker-settings": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 679,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 2298,
+      "confirmedAfter": 2298
+    },
+    "token-broad": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1346,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 1935,
+      "confirmedAfter": 1935
+    },
+    "charge": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 6,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 29,
+      "confirmedAfter": 29
+    },
+    "same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1346,
+      "componentMechanicalChanges": 171,
+      "confirmedBefore": 11,
+      "confirmedAfter": 12
+    },
+    "token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 673,
+      "componentMechanicalChanges": 158,
+      "confirmedBefore": 36,
+      "confirmedAfter": 61
+    }
+  },
+  "controlledComparisons": {
+    "configuredResponses": {
+      "before": {
+        "eligiblePhysicalCards": 20137,
+        "matchingPhysicalCards": 228,
+        "actionIds": 1105,
+        "nativeActionPaths": 1268,
+        "rowVerdicts": {
+          "UNKNOWN": 994,
+          "MATCH": 258,
+          "NO_MATCH": 35
+        },
+        "matchingOperations": {
+          "GAIN_LIFE": 42,
+          "FORCED_SACRIFICE": 4,
+          "CREATE_TOKEN": 123,
+          "DRAW_CARDS": 46,
+          "LOSE_LIFE": 33,
+          "DEAL_PLAYER_DAMAGE": 10
+        }
+      },
+      "after": {
+        "eligiblePhysicalCards": 20137,
+        "matchingPhysicalCards": 284,
+        "actionIds": 1105,
+        "nativeActionPaths": 1302,
+        "rowVerdicts": {
+          "UNKNOWN": 950,
+          "MATCH": 316,
+          "NO_MATCH": 36
+        },
+        "matchingOperations": {
+          "GAIN_LIFE": 42,
+          "FORCED_SACRIFICE": 4,
+          "CREATE_TOKEN": 123,
+          "DRAW_CARDS": 46,
+          "LOSE_LIFE": 33,
+          "PLACE_COUNTERS": 44,
+          "DEAL_PLAYER_DAMAGE": 24
+        }
+      },
+      "pathVerdictChanges": {
+        "NO_MATCH to NO_ROW": 3,
+        "NO_ROW to MATCH": 6,
+        "NO_ROW to NO_MATCH": 6,
+        "NO_ROW to UNKNOWN": 60,
+        "UNKNOWN to MATCH": 52,
+        "UNKNOWN to NO_ROW": 35
+      }
+    },
+    "sharedOutcomes": {
+      "newOutcomeRows": 1406,
+      "amendedOutcomeRows": 142,
+      "removedOutcomeRows": 0,
+      "distinctCardsWithNewOrAmendedEvidence": 1407,
+      "changedKinds": {
+        "DEAL_PLAYER_DAMAGE": 146,
+        "LOSE_LIFE": 6,
+        "PLACE_COUNTERS": 1396
+      },
+      "typedBindings": {
+        "PLAYER_ALTERNATIVE": 138,
+        "TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION": 6,
+        "TRIGGERING_OBJECT_LAST_CONTROLLER": 3,
+        "TRIGGERING_OBJECT_OWNER": 1
+      },
+      "changedEventAnchors": {
+        "*→Battlefield": 560,
+        "*→Graveyard": 4,
+        "AbilityActivatedEvent": 3,
+        "AbilityTriggeredEvent": 1,
+        "AnyOfEvents": 8,
+        "AttackEvent": 138,
+        "Battlefield→*": 9,
+        "Battlefield→Exile": 1,
+        "Battlefield→Graveyard": 131,
+        "Battlefield→Hand": 1,
+        "BecomesBlockedEvent": 1,
+        "BecomesPlottedEvent": 1,
+        "BecomesTargetEvent": 6,
+        "BlockEvent": 2,
+        "BlocksOrBecomesBlockedByEvent": 1,
+        "CardRevealedFromDrawEvent": 1,
+        "CardsLeftYourGraveyardEvent": 6,
+        "CardsPutIntoExileEvent": 2,
+        "CardsPutIntoGraveyardEvent": 1,
+        "CastThisSpellEvent": 3,
+        "CommitCrimeEvent": 4,
+        "CountersPlacedEvent": 19,
+        "CountersRemovedEvent": 2,
+        "CreatureDealtDamageBySourceDiesEvent": 5,
+        "CreatureTurnedFaceUpEvent": 7,
+        "CreaturesAttackYouEvent": 1,
+        "CreaturesYouControlDiedEvent": 4,
+        "CycleEvent": 13,
+        "DamageReceivedEvent": 10,
+        "DealsDamageEvent": 66,
+        "DiscardEvent": 8,
+        "DoorUnlockedEvent": 3,
+        "DrawEvent": 14,
+        "Exile→Battlefield": 2,
+        "ExpendEvent": 2,
+        "ExploredEvent": 3,
+        "ForagedEvent": 1,
+        "FoughtEvent": 1,
+        "Graveyard→Exile": 1,
+        "LeaveBattlefieldWithoutDyingEvent": 1,
+        "LifeGainEvent": 37,
+        "LifeLossEvent": 5,
+        "LifePaymentEvent": 1,
+        "MutateEvent": 4,
+        "NthCardDrawnEvent": 18,
+        "NthSpellCastEvent": 15,
+        "OneOrMoreDealCombatDamageToPlayerEvent": 1,
+        "OneOrMoreDealCombatDamageToYouEvent": 1,
+        "PermanentsEnteredEvent": 5,
+        "PermanentsSacrificedEvent": 25,
+        "RingTemptedEvent": 1,
+        "RoomFullyUnlockedEvent": 2,
+        "ScriedEvent": 4,
+        "SearchLibraryEvent": 1,
+        "SpellCastEvent": 129,
+        "StepEvent": 199,
+        "SurveiledEvent": 2,
+        "TapEvent": 12,
+        "TokenCreationEvent": 1,
+        "TransformEvent": 2,
+        "TurnFaceUpEvent": 12,
+        "UntapEvent": 1,
+        "YouAttackEvent": 23
+      },
+      "locallySupportedChangedRowsByAnchor": {
+        "*→Battlefield": 254,
+        "*→Graveyard": 3,
+        "AbilityActivatedEvent": 3,
+        "AbilityTriggeredEvent": 1,
+        "AnyOfEvents": 7,
+        "AttackEvent": 51,
+        "Battlefield→*": 7,
+        "Battlefield→Exile": 1,
+        "Battlefield→Graveyard": 81,
+        "Battlefield→Hand": 1,
+        "BecomesBlockedEvent": 1,
+        "BecomesPlottedEvent": 1,
+        "BecomesTargetEvent": 5,
+        "CardRevealedFromDrawEvent": 1,
+        "CardsLeftYourGraveyardEvent": 3,
+        "CardsPutIntoExileEvent": 1,
+        "CardsPutIntoGraveyardEvent": 1,
+        "CastThisSpellEvent": 1,
+        "CommitCrimeEvent": 4,
+        "CountersPlacedEvent": 7,
+        "CreatureDealtDamageBySourceDiesEvent": 5,
+        "CreatureTurnedFaceUpEvent": 2,
+        "CreaturesYouControlDiedEvent": 4,
+        "CycleEvent": 12,
+        "DamageReceivedEvent": 5,
+        "DealsDamageEvent": 27,
+        "DiscardEvent": 4,
+        "DoorUnlockedEvent": 1,
+        "DrawEvent": 13,
+        "Exile→Battlefield": 1,
+        "ExpendEvent": 2,
+        "ExploredEvent": 3,
+        "ForagedEvent": 1,
+        "Graveyard→Exile": 1,
+        "LifeGainEvent": 27,
+        "LifeLossEvent": 2,
+        "MutateEvent": 3,
+        "NthCardDrawnEvent": 17,
+        "NthSpellCastEvent": 10,
+        "PermanentsEnteredEvent": 3,
+        "PermanentsSacrificedEvent": 21,
+        "RoomFullyUnlockedEvent": 2,
+        "ScriedEvent": 3,
+        "SearchLibraryEvent": 1,
+        "SpellCastEvent": 81,
+        "StepEvent": 70,
+        "SurveiledEvent": 2,
+        "TapEvent": 7,
+        "TokenCreationEvent": 1,
+        "TurnFaceUpEvent": 6,
+        "YouAttackEvent": 10
+      }
+    },
+    "unresolvedCensus": {
+      "baseline": {
+        "continuation": {
+          "rows": 6,
+          "cards": 6,
+          "actionIds": 6,
+          "nativeActionPaths": 6
+        },
+        "event-binding/AnyOfEvents": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/CardsPutIntoGraveyardEvent": {
+          "rows": 9,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 9
+        },
+        "event-binding/CreatureDealtDamageBySourceDiesEvent": {
+          "rows": 17,
+          "cards": 13,
+          "actionIds": 13,
+          "nativeActionPaths": 16
+        },
+        "event-binding/CreaturesYouControlDiedEvent": {
+          "rows": 16,
+          "cards": 15,
+          "actionIds": 15,
+          "nativeActionPaths": 16
+        },
+        "event-binding/ExploitedEvent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/PermanentsSacrificedEvent": {
+          "rows": 89,
+          "cards": 72,
+          "actionIds": 73,
+          "nativeActionPaths": 89
+        },
+        "event-binding/ZoneChangeEvent": {
+          "rows": 44,
+          "cards": 40,
+          "actionIds": 40,
+          "nativeActionPaths": 43
+        },
+        "operation-or-branch-prerequisite": {
+          "rows": 61,
+          "cards": 46,
+          "actionIds": 47,
+          "nativeActionPaths": 61
+        },
+        "operation/AddColorlessMana": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/AddCounters": {
+          "rows": 89,
+          "cards": 88,
+          "actionIds": 89,
+          "nativeActionPaths": 89
+        },
+        "operation/AddDynamicCounters": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Amass": {
+          "rows": 6,
+          "cards": 6,
+          "actionIds": 6,
+          "nativeActionPaths": 6
+        },
+        "operation/AttachEquipment": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CantBlockTargetCreatures": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CastFromCollectionWithoutPayingCost": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Composite": {
+          "rows": 193,
+          "cards": 190,
+          "actionIds": 193,
+          "nativeActionPaths": 193
+        },
+        "operation/Connive": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateAuraToken": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateDelayedTrigger": {
+          "rows": 9,
+          "cards": 9,
+          "actionIds": 9,
+          "nativeActionPaths": 9
+        },
+        "operation/DealDamage": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/Discover": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DistributeCountersAmongTargets": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DrainLife": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/EachPlayerDrawsForDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/EmitLibrarySearchedEvent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ExileAndReturnTransformed": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Explore": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Flip": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ForEach": {
+          "rows": 23,
+          "cards": 23,
+          "actionIds": 23,
+          "nativeActionPaths": 23
+        },
+        "operation/GainControl": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/GainLife": {
+          "rows": 11,
+          "cards": 11,
+          "actionIds": 11,
+          "nativeActionPaths": 11
+        },
+        "operation/Gate.MayPayX": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Gated": {
+          "rows": 87,
+          "cards": 85,
+          "actionIds": 87,
+          "nativeActionPaths": 87
+        },
+        "operation/GatherCards": {
+          "rows": 10,
+          "cards": 9,
+          "actionIds": 9,
+          "nativeActionPaths": 10
+        },
+        "operation/GrantKeyword": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/GrantMayPlayFromExile": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/IncrementAbilityResolutionCount": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/Investigate": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Learn": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/LinkCollectionToPermanent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/LoseGame": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/LoseLife": {
+          "rows": 6,
+          "cards": 6,
+          "actionIds": 6,
+          "nativeActionPaths": 6
+        },
+        "operation/MassAnimate": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Modal": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/ModifyStats": {
+          "rows": 12,
+          "cards": 12,
+          "actionIds": 12,
+          "nativeActionPaths": 12
+        },
+        "operation/MoveAllLastKnownCounters": {
+          "rows": 17,
+          "cards": 17,
+          "actionIds": 17,
+          "nativeActionPaths": 17
+        },
+        "operation/MoveCollection": {
+          "rows": 7,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 7
+        },
+        "operation/MoveToZone": {
+          "rows": 73,
+          "cards": 73,
+          "actionIds": 73,
+          "nativeActionPaths": 73
+        },
+        "operation/PayDynamicLife": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayExactCounters": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayLife": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/PayManaCost": {
+          "rows": 10,
+          "cards": 10,
+          "actionIds": 10,
+          "nativeActionPaths": 10
+        },
+        "operation/PayManaCostRepeatedly": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayOrSuffer": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PhaseInLinkedToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Proliferate": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/PutOntoBattlefieldAsAura": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReflexiveTrigger": {
+          "rows": 6,
+          "cards": 6,
+          "actionIds": 6,
+          "nativeActionPaths": 6
+        },
+        "operation/RemoveCounters": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReturnNotedExileTappedWithAuras": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReturnSelfFromZoneTransformed": {
+          "rows": 7,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 7
+        },
+        "operation/ReturnSelfToBattlefieldAttached": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Sacrifice": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/SacrificeTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Scry": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/SelectFromCollection": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ShuffleLibrary": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Surveil": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/Suspect": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/TapUntap": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/TheRingTemptsYou": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Transform": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/VentureIntoTheDungeon": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/unresolved": {
+          "rows": 29,
+          "cards": 23,
+          "actionIds": 24,
+          "nativeActionPaths": 29
+        },
+        "quantity/Add": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/AggregateBattlefield": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/ContextProperty": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "quantity/Count": {
+          "rows": 3,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/CreaturesWithSubtypeDiedThisTurn": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/Divide": {
+          "rows": 3,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/EntityProperty": {
+          "rows": 38,
+          "cards": 27,
+          "actionIds": 27,
+          "nativeActionPaths": 28
+        },
+        "quantity/LastKnownDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/LastKnownSourceCounters": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/ManaValueSumOfCollection": {
+          "rows": 2,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/Multiply": {
+          "rows": 2,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/TurnTracking": {
+          "rows": 2,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/VariableReference": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/XValue": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/BoundVariable": {
+          "rows": 32,
+          "cards": 32,
+          "actionIds": 32,
+          "nativeActionPaths": 32
+        },
+        "recipient/ControllerOfPipelineTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/ControllerOfTriggeringEntity": {
+          "rows": 4,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "recipient/PlayerRef": {
+          "rows": 6,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "recipient/unresolved": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "trigger-prerequisite": {
+          "rows": 46,
+          "cards": 41,
+          "actionIds": 41,
+          "nativeActionPaths": 44
+        },
+        "unclassified": {
+          "rows": 92,
+          "cards": 73,
+          "actionIds": 76,
+          "nativeActionPaths": 92
+        }
+      },
+      "candidate": {
+        "continuation": {
+          "rows": 10,
+          "cards": 10,
+          "actionIds": 10,
+          "nativeActionPaths": 10
+        },
+        "event-binding/AnyOfEvents": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/CardsPutIntoGraveyardEvent": {
+          "rows": 9,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 9
+        },
+        "event-binding/CreatureDealtDamageBySourceDiesEvent": {
+          "rows": 16,
+          "cards": 13,
+          "actionIds": 13,
+          "nativeActionPaths": 16
+        },
+        "event-binding/CreaturesYouControlDiedEvent": {
+          "rows": 19,
+          "cards": 15,
+          "actionIds": 15,
+          "nativeActionPaths": 19
+        },
+        "event-binding/ExploitedEvent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/PermanentsSacrificedEvent": {
+          "rows": 89,
+          "cards": 72,
+          "actionIds": 73,
+          "nativeActionPaths": 89
+        },
+        "event-binding/ZoneChangeEvent": {
+          "rows": 43,
+          "cards": 40,
+          "actionIds": 40,
+          "nativeActionPaths": 43
+        },
+        "operation-or-branch-prerequisite": {
+          "rows": 88,
+          "cards": 70,
+          "actionIds": 71,
+          "nativeActionPaths": 88
+        },
+        "operation/AddColorlessMana": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/AddCreatureType": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/Amass": {
+          "rows": 6,
+          "cards": 6,
+          "actionIds": 6,
+          "nativeActionPaths": 6
+        },
+        "operation/AnimateLand": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/AttachEquipment": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/BecomeCreature": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CantBlockTargetCreatures": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CastFromCollectionWithoutPayingCost": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Composite": {
+          "rows": 181,
+          "cards": 178,
+          "actionIds": 181,
+          "nativeActionPaths": 181
+        },
+        "operation/Connive": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateAuraToken": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateDelayedTrigger": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/DealDamage": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/Discover": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DistributeCountersAmongTargets": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DrainLife": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/EachPlayerDrawsForDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/EmitBendEvent": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/EmitLibrarySearchedEvent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ExileAndReturnTransformed": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Explore": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Fight": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Flip": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ForEach": {
+          "rows": 17,
+          "cards": 17,
+          "actionIds": 17,
+          "nativeActionPaths": 17
+        },
+        "operation/GainControl": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Gate.MayPayX": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Gated": {
+          "rows": 73,
+          "cards": 71,
+          "actionIds": 73,
+          "nativeActionPaths": 73
+        },
+        "operation/GatherCards": {
+          "rows": 12,
+          "cards": 11,
+          "actionIds": 11,
+          "nativeActionPaths": 12
+        },
+        "operation/GrantKeyword": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/GrantMayPlayFromExile": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/GrantTriggeredAbility": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/IncrementAbilityResolutionCount": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Investigate": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Learn": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/LinkCollectionToPermanent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/LoseGame": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/MassAnimate": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Modal": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/ModifyStats": {
+          "rows": 12,
+          "cards": 12,
+          "actionIds": 12,
+          "nativeActionPaths": 12
+        },
+        "operation/MoveAllLastKnownCounters": {
+          "rows": 17,
+          "cards": 17,
+          "actionIds": 17,
+          "nativeActionPaths": 17
+        },
+        "operation/MoveCollection": {
+          "rows": 10,
+          "cards": 9,
+          "actionIds": 9,
+          "nativeActionPaths": 10
+        },
+        "operation/MoveToZone": {
+          "rows": 79,
+          "cards": 79,
+          "actionIds": 79,
+          "nativeActionPaths": 79
+        },
+        "operation/PayDynamicLife": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayExactCounters": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayLife": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/PayManaCost": {
+          "rows": 10,
+          "cards": 10,
+          "actionIds": 10,
+          "nativeActionPaths": 10
+        },
+        "operation/PayManaCostRepeatedly": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayOrSuffer": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PhaseInLinkedToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Proliferate": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/PutOntoBattlefieldAsAura": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReflexiveTrigger": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/RemoveCounters": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReturnNotedExileTappedWithAuras": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReturnSelfFromZoneTransformed": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/ReturnSelfToBattlefieldAttached": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Sacrifice": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/SacrificeTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Scry": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/SelectFromCollection": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/SelectTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ShuffleLibrary": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Surveil": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/Suspect": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/TapUntap": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/TheRingTemptsYou": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Transform": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/VentureIntoTheDungeon": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/unresolved": {
+          "rows": 29,
+          "cards": 23,
+          "actionIds": 24,
+          "nativeActionPaths": 29
+        },
+        "quantity/Add": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/AggregateBattlefield": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/ContextProperty": {
+          "rows": 10,
+          "cards": 10,
+          "actionIds": 10,
+          "nativeActionPaths": 10
+        },
+        "quantity/Count": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/CreaturesWithSubtypeDiedThisTurn": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/Divide": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/EntityProperty": {
+          "rows": 33,
+          "cards": 32,
+          "actionIds": 32,
+          "nativeActionPaths": 33
+        },
+        "quantity/LastKnownDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/LastKnownSourceCounters": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/ManaValueSumOfCollection": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/Multiply": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/Subtract": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/TurnTracking": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/VariableReference": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/XValue": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/BoundVariable": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "recipient/ContextTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/Controller": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "recipient/ControllerOfPipelineTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/ControllerOfTriggeringEntity": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "recipient/EquippedCreature": {
+          "rows": 3,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 3
+        },
+        "recipient/IterationEntity": {
+          "rows": 7,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 7
+        },
+        "recipient/PipelineTarget": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "recipient/PlayerRef": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "recipient/Self": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "recipient/TriggeringEntity": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "recipient/unresolved": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "trigger-prerequisite": {
+          "rows": 47,
+          "cards": 41,
+          "actionIds": 41,
+          "nativeActionPaths": 47
+        },
+        "unclassified": {
+          "rows": 113,
+          "cards": 92,
+          "actionIds": 96,
+          "nativeActionPaths": 113
+        }
+      }
+    },
+    "legacyComparisons": {
+      "judith-create-creature-tokens.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "attachment": 4,
+          "grantedTriggers": 2,
+          "temporaryGrants": 1
+        },
+        "changedResultGroups": 5,
+        "changedOutcomeIds": 501,
+        "changedSupportGroups": 378,
+        "changedUnsupportedGroups": 378,
+        "matchedCardsBefore": 455,
+        "matchedCardsAfter": 455,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-creature-died-this-turn.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "attachment": 4,
+          "grantedTriggers": 2,
+          "temporaryGrants": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 501,
+        "changedSupportGroups": 378,
+        "changedUnsupportedGroups": 378,
+        "matchedCardsBefore": 11,
+        "matchedCardsAfter": 11,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-own-nontoken-creature-deaths.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "attachment": 4,
+          "grantedTriggers": 2,
+          "temporaryGrants": 1
+        },
+        "changedResultGroups": 108,
+        "changedOutcomeIds": 501,
+        "changedSupportGroups": 378,
+        "changedUnsupportedGroups": 378,
+        "matchedCardsBefore": 698,
+        "matchedCardsAfter": 721,
+        "newAdmissions": [
+          "Bile-Vial Boggart",
+          "Black Market",
+          "Charforger",
+          "Crowded Crypt",
+          "Exuberant Fuseling",
+          "Festering Mummy",
+          "Forgehammer Centurion",
+          "Goblin Assault Team",
+          "Guul Draz Mucklord",
+          "Keldon Marauders",
+          "Lawless Broker",
+          "Lightning Coils",
+          "Lolth, Spider Queen",
+          "Necrosquito",
+          "Sparring Construct",
+          "Spinal Centipede",
+          "Spiteful Prankster",
+          "Super Shredder",
+          "Swarm of Bloodflies",
+          "Taborax, Hope's Demise",
+          "The Haunt of Hightower",
+          "Vat of Rebirth",
+          "Voracious Vermin"
+        ],
+        "removedAdmissions": []
+      },
+      "judith-place-plus-one-counters.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "attachment": 4,
+          "grantedTriggers": 2,
+          "temporaryGrants": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 501,
+        "changedSupportGroups": 5,
+        "changedUnsupportedGroups": 5,
+        "matchedCardsBefore": 214,
+        "matchedCardsAfter": 214,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-reanimate-own-creatures.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "attachment": 4,
+          "grantedTriggers": 2,
+          "temporaryGrants": 1
+        },
+        "changedResultGroups": 3,
+        "changedOutcomeIds": 501,
+        "changedSupportGroups": 378,
+        "changedUnsupportedGroups": 378,
+        "matchedCardsBefore": 136,
+        "matchedCardsAfter": 136,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-stock-own-graveyard.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "attachment": 4,
+          "grantedTriggers": 2,
+          "temporaryGrants": 1
+        },
+        "changedResultGroups": 2,
+        "changedOutcomeIds": 501,
+        "changedSupportGroups": 378,
+        "changedUnsupportedGroups": 378,
+        "matchedCardsBefore": 607,
+        "matchedCardsAfter": 607,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-create-creature-tokens.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 7,
+          "grantedTriggers": 13,
+          "temporaryGrants": 5
+        },
+        "changedResultGroups": 11,
+        "changedOutcomeIds": 1548,
+        "changedSupportGroups": 1402,
+        "changedUnsupportedGroups": 1402,
+        "matchedCardsBefore": 1526,
+        "matchedCardsAfter": 1526,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-creature-died-this-turn.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 7,
+          "grantedTriggers": 13,
+          "temporaryGrants": 5
+        },
+        "changedResultGroups": 5,
+        "changedOutcomeIds": 1548,
+        "changedSupportGroups": 1402,
+        "changedUnsupportedGroups": 1402,
+        "matchedCardsBefore": 22,
+        "matchedCardsAfter": 22,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-own-nontoken-creature-deaths.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 7,
+          "grantedTriggers": 13,
+          "temporaryGrants": 5
+        },
+        "changedResultGroups": 192,
+        "changedOutcomeIds": 1548,
+        "changedSupportGroups": 1402,
+        "changedUnsupportedGroups": 1402,
+        "matchedCardsBefore": 1201,
+        "matchedCardsAfter": 1244,
+        "newAdmissions": [
+          "Anafenza, Unyielding Lineage",
+          "Bile-Vial Boggart",
+          "Black Market",
+          "Brokers Veteran",
+          "Charforger",
+          "Crowded Crypt",
+          "Cyclone Sire",
+          "Earth Village Ruffians",
+          "Elenda, the Dusk Rose",
+          "Exuberant Fuseling",
+          "Festering Mummy",
+          "Forgehammer Centurion",
+          "Gimli, Mournful Avenger",
+          "Goblin Assault Team",
+          "Guul Draz Mucklord",
+          "Judge Magister Gabranth",
+          "Keldon Marauders",
+          "Lawless Broker",
+          "Lightning Coils",
+          "Lolth, Spider Queen",
+          "Long Feng, Grand Secretariat",
+          "Lumberknot",
+          "Necrosquito",
+          "Ninth Bridge Patrol",
+          "Norn's Wellspring",
+          "Odric's Outrider",
+          "Reputable Merchant",
+          "Rising Populace",
+          "Rot Shambler",
+          "Seven-Tail Mentor",
+          "Sparring Construct",
+          "Spinal Centipede",
+          "Spiteful Prankster",
+          "Steadfast Sentry",
+          "Super Shredder",
+          "Swarm of Bloodflies",
+          "Taborax, Hope's Demise",
+          "The Haunt of Hightower",
+          "Unruly Mob",
+          "Vat of Rebirth",
+          "Venerable Knight",
+          "Voracious Vermin",
+          "Vulturous Zombie"
+        ],
+        "removedAdmissions": []
+      },
+      "kenrith-place-plus-one-counters.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 7,
+          "grantedTriggers": 13,
+          "temporaryGrants": 5
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 1548,
+        "changedSupportGroups": 6,
+        "changedUnsupportedGroups": 6,
+        "matchedCardsBefore": 819,
+        "matchedCardsAfter": 819,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-reanimate-own-creatures.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 7,
+          "grantedTriggers": 13,
+          "temporaryGrants": 5
+        },
+        "changedResultGroups": 8,
+        "changedOutcomeIds": 1548,
+        "changedSupportGroups": 1402,
+        "changedUnsupportedGroups": 1402,
+        "matchedCardsBefore": 228,
+        "matchedCardsAfter": 228,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-stock-own-graveyard.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 7,
+          "grantedTriggers": 13,
+          "temporaryGrants": 5
+        },
+        "changedResultGroups": 5,
+        "changedOutcomeIds": 1548,
+        "changedSupportGroups": 1402,
+        "changedUnsupportedGroups": 1402,
+        "matchedCardsBefore": 1277,
+        "matchedCardsAfter": 1277,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-create-creature-tokens.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 1,
+        "changedOutcomeIds": 288,
+        "changedSupportGroups": 185,
+        "changedUnsupportedGroups": 185,
+        "matchedCardsBefore": 241,
+        "matchedCardsAfter": 241,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-creature-died-this-turn.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 288,
+        "changedSupportGroups": 185,
+        "changedUnsupportedGroups": 185,
+        "matchedCardsBefore": 1,
+        "matchedCardsAfter": 1,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-own-nontoken-creature-deaths.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 40,
+        "changedOutcomeIds": 288,
+        "changedSupportGroups": 185,
+        "changedUnsupportedGroups": 185,
+        "matchedCardsBefore": 261,
+        "matchedCardsAfter": 268,
+        "newAdmissions": [
+          "Exuberant Fuseling",
+          "Forgehammer Centurion",
+          "Goblin Assault Team",
+          "Keldon Marauders",
+          "Lightning Coils",
+          "Sparring Construct",
+          "Spiteful Prankster"
+        ],
+        "removedAdmissions": []
+      },
+      "krenko-place-plus-one-counters.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 288,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 96,
+        "matchedCardsAfter": 96,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-reanimate-own-creatures.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 288,
+        "changedSupportGroups": 185,
+        "changedUnsupportedGroups": 185,
+        "matchedCardsBefore": 20,
+        "matchedCardsAfter": 20,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-stock-own-graveyard.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 1,
+        "changedOutcomeIds": 288,
+        "changedSupportGroups": 185,
+        "changedUnsupportedGroups": 185,
+        "matchedCardsBefore": 273,
+        "matchedCardsAfter": 273,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      }
+    }
+  }
+}
