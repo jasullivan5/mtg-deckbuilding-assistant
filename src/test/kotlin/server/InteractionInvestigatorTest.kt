@@ -72,9 +72,11 @@ class InteractionInvestigatorTest : FunSpec({
         val names = (first.results + second.results).map { it.card }
         names.distinct().sorted() shouldBe names
         service.search(req).results shouldBe first.results
-        val elenda = service.search(req.copy(name = "Elenda, the Dusk Rose")).results.single()
+        val elenda = service.search(req.copy(name = "Elenda, the Dusk Rose",
+            conditions = DeathPairConditions(subject = DeathSubject.OTHER))).results.single()
         elenda.paths.map { it.actionId }.distinct().size shouldBe 2
-        elenda.paths.map { it.verdict }.toSet() shouldBe setOf(Verdict.MATCH, Verdict.UNKNOWN)
+        elenda.paths.associate { it.binding to it.verdict } shouldBe
+            mapOf("OTHER" to Verdict.MATCH, "SELF" to Verdict.NO_MATCH)
     }
 
     test("a producer with two supported payments selects their exact action IDs") {
