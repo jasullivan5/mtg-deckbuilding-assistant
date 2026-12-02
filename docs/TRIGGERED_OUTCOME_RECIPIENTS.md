@@ -52,6 +52,29 @@ The controlled comparison retained all 18 evaluated populations, eligibility rec
 
 No legacy admitted card was removed. The five other predefined objectives retained their matched card sets. The predefined death objective still applies its separate removal and opponent-only draw or token policy. Judith now retains both its original death-enhanced removal contribution and the player alternative of the same damage operation. The Kenrith composition of legacy death **Include** and creature-token **Include** gained 39 cards. Four of the 43 additional death matches were already in the token set. The regression keeps the historical membership digest and records the measured additions separately.
 
+## Explorer runtime
+
+Both installations ran on JDK 25 with `-Xmx1g` and four active processors. On each server the response query ran first on a cold process, followed by the all-mode query and then a repeat of each. These are single-run timings on the same machine.
+
+| Search | First baseline → candidate | Repeat baseline → candidate | Export bytes baseline → candidate |
+| --- | ---: | ---: | ---: |
+| Any-creature response | 22.349 → 21.105 s | 14.414 → 14.543 s | 13,370,624 → 13,374,150 |
+| Any-creature all modes | 16.400 → 16.635 s | 14.668 → 14.653 s | 15,827,867 → 15,831,484 |
+
+Eight selected-card inspections per first query ranged from 2–25 ms at baseline and 3–30 ms after the change. The highest sampled used heap after an export was 660,333 KiB at baseline and 571,261 KiB after the change. These are heap snapshots, with no measurement of peak allocation or isolation of the extractor's cost from other server work. The quiet rerun was used for the latency comparison because the first candidate run overlapped catalog, browser and Kotlin checks. Each Explorer used an isolated installed copy of the same versioned libraries for its entire run.
+
+## Verification
+
+The installed application recorded `4076b4b7384f77156dc97ef6fa1cd3960327a915`. The source-identical Kotlin test checkout was `59faaa55ac310b49927a546a99fc4f86cd6fd96b`, with revised test fixtures and no production changes. All native observations and installed runs used the clean maintained engine named above. An independent engine suite was outside the application-only change.
+
+- `dev.ps1 installDist`, `scripts/verify.sh catalog`, and `pnpm build` passed. The current catalog gate returned zero confirmed benchmark mismatches and an empty identical-report diff. Its immutable historical fingerprint comparison returned false. Two separate historical reports decoded and produced zero audit changes. The retained death-interaction receipt decoded on the installed CLI.
+- Installed `research compose` and Explorer composition exported identical bytes for the complete configured response report. Black Market's selected evidence also matched. All 18 controlled reports were compared using the same eligible populations.
+- `dev.ps1 test --rerun` passed all **980 tests** across 140 suites, including the 12 new focused tests. Three assertions failed on the first run. The fixture assumed the old legacy composition membership, the Judith check expected a single matching reason for the same operation, and Elenda's grouped trigger check expected the other-creature path to remain unresolved. The revised regressions retain the historical membership and require the measured additions, check both Judith reasons, and test Elenda's two native triggers under a condition that excludes the self-death path.
+- Six composed or configured examples from PRs #76–78 replayed with identical identities, eligibility, and recorded qualification. The first replay stopped on an exact-report assertion that still depended on the previous legacy coverage. The corrected check found intended mechanical changes only in death-response components. Confirmed intersection cards changed from 155 to 159, the same-event requirement from 11 to 12, and token responses from 36 to 61. Mixed-walker, broad token, and charge-counter confirmation counts remained 2,298, 1,935, and 29 respectively. Unaffected components can carry updated unsupported-record diagnostics as they share the extraction result.
+- The first Playwright run passed 41 of 43 tests. The two failing assertions expected the old legacy composition count and used an ambiguous life-gain locator. All three composition and triggered-outcome tests passed on the targeted retry. The retry opened original native evidence in the desktop inspection and checked both outcomes on the 390 px layout. [Black Market desktop](evidence/triggered-outcome-black-market.jpg) · [Fear of Lost Teeth at 390 px](evidence/triggered-outcome-fear-of-lost-teeth.jpg)
+
+[Revision-bound verification receipt](evidence/triggered-outcome-recipient-verification.json)
+
 ## Reproduction
 
 Run the same six objectives for each Commander using the installed `discover --commander <name> --objective <id> --json --output <file>` command. Save the same configured any-creature response expression with `research compose --request <file> --output <file>`. Compare the 18 retained reports and the two composition exports with `python scripts/compare-triggered-recipients.py <baseline-report-dir> <candidate-report-dir> <baseline-composition.json> <candidate-composition.json> <receipt.json>`. The comparator counts exact native paths, overlapping unresolved families, unchanged populations and outcome changes across event anchors.
