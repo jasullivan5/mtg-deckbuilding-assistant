@@ -24,7 +24,7 @@ test('composed Discover keeps two original inclusion reasons and unresolved path
   await page.keyboard.press('Enter');
   await expect(controls.getByRole('status')).toHaveText('Evaluating composition…');
   const summary = await (await response).json();
-  expect(summary.report.counts.CONFIRMED).toBe(2572);
+  expect(summary.report.counts.CONFIRMED).toBe(2611);
   await expect(page.getByRole('heading', {name: 'Composed results'})).toBeVisible();
   const filter = page.getByRole('textbox', {name: 'Filter by card name'});
   await filter.fill('Doomed Dissenter');

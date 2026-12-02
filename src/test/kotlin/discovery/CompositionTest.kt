@@ -17,6 +17,10 @@ class CompositionTest : FunSpec({
     val control = reportJson.parseToJsonElement(
         requireNotNull(javaClass.getResourceAsStream("/regression/composed-discovery-controls.json"))
             .bufferedReader().use { it.readText() }).jsonObject
+    val responseDelta = reportJson.parseToJsonElement(
+        requireNotNull(javaClass.getResourceAsStream("/regression/triggered-outcome-composition-delta.json"))
+            .bufferedReader().use { it.readText() }).jsonObject
+    fun additions(key: String) = responseDelta.getValue(key).jsonArray.map { it.jsonPrimitive.content }.toSet()
     val kenrith = "Kenrith, the Returned King"
     val include = CompositionRole.INCLUDE
     val requireRole = CompositionRole.REQUIRE
@@ -68,13 +72,23 @@ class CompositionTest : FunSpec({
     test("full Kenrith union matches frozen independent membership and action references") {
         val report = union.report
         report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe control.getValue("unfilteredEligible").jsonPrimitive.int
-        report.summary.counts[CompositionStatus.CONFIRMED] shouldBe control.getValue("unionCount").jsonPrimitive.int
+        report.summary.counts[CompositionStatus.CONFIRMED] shouldBe
+            control.getValue("unionCount").jsonPrimitive.int + additions("newUnionAdmissions").size
         val both = report.cards.filter { it.components.count { component -> component.verdict == ComponentVerdict.MATCH } == 2 }
-        both.map { it.card } shouldBe control.getValue("overlap").jsonArray.map { it.jsonPrimitive.content }.sorted()
+        both.map { it.card } shouldBe (control.getValue("overlap").jsonArray.map { it.jsonPrimitive.content } +
+            additions("newOverlap")).sorted()
         val byName = report.cards.associateBy { it.card }
+        val addedDeaths = additions("newDeathAdmissions")
+        addedDeaths.forEach { name ->
+            val matching = byName.getValue(name).components[0].paths.filter { it.verdict == Verdict.MATCH }
+            matching.isNotEmpty() shouldBe true
+            matching.all { it.branch == Contribution.DEATH_TRIGGERED_OUTCOME &&
+                it.operation in setOf("PLACE_COUNTERS", "DEAL_PLAYER_DAMAGE") } shouldBe true
+        }
         val focused = control.getValue("focus").jsonObject
         listOf(FocusedObjective.DEATHS, FocusedObjective.TOKENS).forEachIndexed { index, objective ->
-            val names = report.cards.filter { it.components.getOrNull(index)?.verdict == ComponentVerdict.MATCH }.map { it.card }
+            val names = report.cards.filter { it.components.getOrNull(index)?.verdict == ComponentVerdict.MATCH }
+                .map { it.card }.filterNot { objective == FocusedObjective.DEATHS && it in addedDeaths }
             val digest = MessageDigest.getInstance("SHA-256").digest(names.joinToString("\n").toByteArray())
                 .joinToString("") { "%02x".format(it) }
             val expected = focused.getValue(objective.id).jsonObject

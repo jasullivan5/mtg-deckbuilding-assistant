@@ -89,12 +89,67 @@ def compare_configured(before, after):
     return {"before": counts(before, old), "after": counts(after, new), "pathVerdictChanges": dict(sorted(transitions.items()))}
 
 
+def native_node(action, path):
+    relative = path.removeprefix(action["path"] + ".")
+    node = action["native"]
+    for segment in relative.split("."):
+        key, bracket, index = segment.partition("[")
+        if not isinstance(node, dict):
+            return {}
+        node = node.get(key)
+        if bracket:
+            index = int(index.removesuffix("]"))
+            node = node[index] if isinstance(node, list) and index < len(node) else None
+    return node if isinstance(node, dict) else {}
+
+
+def unresolved_census(legacy, composition):
+    actions = {a["id"]: a for a in legacy["actions"]}
+    outcomes = groups(legacy.get("eventOutcomes", []), lambda row: (row["actionId"], row["path"]))
+    categories = defaultdict(list)
+    for row in composed_rows(composition):
+        if row["verdict"] != "UNKNOWN":
+            continue
+        action = actions[row["actionId"]]
+        key = (row["actionId"], row["abilityPath"])
+        trigger = action["native"].get("trigger", {})
+        families = set()
+        if trigger.get("type") != "ZoneChangeEvent" or action["native"].get("binding") == "ATTACHED":
+            families.add("event-binding/" + trigger.get("type", "unresolved"))
+        if any(action["native"].get(k) for k in ("triggerRestriction", "interveningIf", "controlledByTriggeringEntityController")):
+            families.add("trigger-prerequisite")
+        if row["operation"] == "UNRESOLVED_OUTCOME":
+            node = native_node(action, row["abilityPath"])
+            families.add("operation/" + node.get("type", "unresolved"))
+        for outcome in outcomes[key]:
+            if outcome["recipient"] == "UNKNOWN":
+                binding = outcome.get("playerBinding") or {}
+                target = binding.get("target") or outcome["native"].get("target") or outcome["native"].get("controller") or {}
+                if not isinstance(target, dict):
+                    target = {}
+                families.add("recipient/" + target.get("type", "unresolved"))
+            if outcome["positiveQuantity"] == "UNKNOWN":
+                families.add("quantity/" + outcome["quantity"].get("type", "unresolved"))
+            if outcome["confidence"] == "UNKNOWN" and outcome["event"]["confidence"] == "MATCH":
+                families.add("operation-or-branch-prerequisite")
+            if outcome["linkage"] == "UNRESOLVED_DEFERRED_LINK":
+                families.add("continuation")
+        if ".reflexiveEffect" in row["abilityPath"] or ".reflexive" in row["abilityPath"]:
+            families.add("continuation")
+        for family in families or {"unclassified"}:
+            categories[family].append((action["card"], key))
+    return {label: {"rows": len(items), "cards": len({c for c, _ in items}),
+                    "actionIds": len({key[0] for _, key in items}), "nativeActionPaths": len({key for _, key in items})}
+            for label, items in sorted(categories.items())}
+
+
 def compare_shared_outcomes(before, after):
     old = {o["id"]: o for o in before.get("eventOutcomes", [])}
     new = {o["id"]: o for o in after.get("eventOutcomes", [])}
     kinds = Counter()
     bindings = Counter()
     anchors = Counter()
+    complete = Counter()
     cards = set()
     for key, outcome in new.items():
         if key in old and old[key] == outcome:
@@ -107,6 +162,8 @@ def compare_shared_outcomes(before, after):
         event = outcome["event"]["trigger"]
         anchor = (event.get("from") or "*") + "→" + (event.get("to") or "*") if event["type"] == "ZoneChangeEvent" else event["type"]
         anchors[anchor] += 1
+        if outcome["confidence"] == outcome["positiveQuantity"] == "MATCH" and outcome["recipient"] != "UNKNOWN":
+            complete[anchor] += 1
     return {
         "newOutcomeRows": len(new.keys() - old.keys()),
         "amendedOutcomeRows": sum(old[k] != new[k] for k in old.keys() & new.keys()),
@@ -115,6 +172,7 @@ def compare_shared_outcomes(before, after):
         "changedKinds": dict(sorted(kinds.items())),
         "typedBindings": dict(sorted(bindings.items())),
         "changedEventAnchors": dict(sorted(anchors.items())),
+        "locallySupportedChangedRowsByAnchor": dict(sorted(complete.items())),
     }
 
 
@@ -129,15 +187,19 @@ def main():
     names = sorted(path.name for path in args.baseline.glob("*.json"))
     assert len(names) == 18 and set(names) == {path.name for path in args.candidate.glob("*.json")}
     comparisons = {}
+    baseline_composed, candidate_composed = map(read, (args.baseline_composed, args.candidate_composed))
     for name in names:
         before, after = (read(folder / name) for folder in (args.baseline, args.candidate))
         comparisons[name] = compare_legacy(before, after)
         if name == "kenrith-own-nontoken-creature-deaths.json":
             shared = compare_shared_outcomes(before, after)
+            unresolved = {"baseline": unresolved_census(before, baseline_composed),
+                          "candidate": unresolved_census(after, candidate_composed)}
         del before, after
-    configured = compare_configured(read(args.baseline_composed), read(args.candidate_composed))
+    configured = compare_configured(baseline_composed, candidate_composed)
     args.output.write_text(json.dumps({"configuredResponses": configured, "sharedOutcomes": shared,
-                                      "legacyComparisons": comparisons}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                                      "unresolvedCensus": unresolved, "legacyComparisons": comparisons},
+                                     indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
