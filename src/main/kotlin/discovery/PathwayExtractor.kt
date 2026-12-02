@@ -131,28 +131,53 @@ private fun isPossiblePlayerDamage(target: EffectTarget, frame: Frame): Boolean 
         target == EffectTarget.ControllerOfTriggeringEntity ||
         when (targetRequirement(target, frame)) {
             is TargetPlayer, is TargetOpponent, is AnyTarget, is TargetCreatureOrPlayer,
-            is TargetPermanentOrPlayer, is TargetPlayerOrPlaneswalker -> true
+            is TargetPermanentOrPlayer, is TargetPlayerOrPlaneswalker, is TargetOpponentOrPlaneswalker -> true
             else -> false
         }
 
-private fun eventOperationRecipient(target: EffectTarget, frame: Frame): Pair<String, String> {
+private fun eventOperationRecipient(target: EffectTarget, frame: Frame, allowPlayerAlternative: Boolean): Pair<String, EventPlayerBinding> {
+    val relation = frame.event?.let { eventRelativeRecipient(it, target) }
+    if (relation != null && !frame.delayed && frame.rootTargetSelection) {
+        val description = when (relation) {
+            EventRecipientRelation.TRIGGERING_OBJECT_OWNER -> "the triggering object's owner"
+            EventRecipientRelation.TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION -> "the triggering object's controller at resolution, using last-known information if it has left"
+            EventRecipientRelation.TRIGGERING_OBJECT_LAST_CONTROLLER -> "the triggering object's last battlefield controller"
+            EventRecipientRelation.PLAYER_ALTERNATIVE -> error("A chosen target is not the event object")
+        }
+        return relation.name to EventPlayerBinding(target, frame.operationPlayers, description, relation)
+    }
+    val requirement = targetRequirement(target, frame)
+    if (allowPlayerAlternative && frame.rootTargetSelection && requirement != null && frame.targets.singleOrNull() == requirement &&
+        requirement.count == 1 && !requirement.unlimited && requirement.dynamicMaxCount == null && requirement.dynamicMinCount == null) {
+        val opponent = when (requirement) {
+            is TargetPermanentOrPlayer -> requirement.opponentsOnly
+            is TargetOpponentOrPlaneswalker -> true
+            is AnyTarget -> false.takeIf { requirement.filter == GameObjectFilter.Any }
+            is TargetCreatureOrPlayer, is TargetPlayerOrPlaneswalker -> false
+            else -> null
+        }
+        if (opponent != null) return (if (opponent) "OPPONENT" else "ANY") to EventPlayerBinding(target,
+            frame.operationPlayers, if (opponent) "the targeted opponent" else "the targeted player",
+            EventRecipientRelation.PLAYER_ALTERNATIVE, requirement)
+    }
     val player = when (target) {
         EffectTarget.Controller -> frame.operationPlayers ?: Player.You
         is EffectTarget.PlayerRef -> if (target.player == Player.You) frame.operationPlayers ?: Player.You else target.player
         else -> null
     }
-    return when (player) {
+    val (classification, description) = when (player) {
         Player.You -> "YOU" to "you"
         Player.Each, Player.ActivePlayerFirst, Player.EachStartingWithYou -> "ANY" to "each player"
         Player.EachOpponent -> "OPPONENT" to "each opponent"
         Player.AnOpponent -> "OPPONENT" to "an opponent"
         Player.OwnerOfSource -> "OWNER" to "the source's owner"
-        else -> when (targetRequirement(target, frame)) {
+        else -> when (requirement) {
             is TargetPlayer -> "ANY" to "the targeted player"
             is TargetOpponent -> "OPPONENT" to "the targeted opponent"
             else -> "UNKNOWN" to "the unresolved player"
         }
     }
+    return classification to EventPlayerBinding(target, frame.operationPlayers, description)
 }
 
 /** Resolve the same native player reference used by the collection source and destination. */
@@ -973,7 +998,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             }
             else -> return null
         }
-        val (recipient, description) = eventOperationRecipient(target, frame)
+        val (recipient, playerBinding) = eventOperationRecipient(target, frame, effect is DealDamageEffect)
         val positive = (quantity as? DynamicAmount.Fixed)?.let {
             if (it.amount > 0) Verdict.MATCH else Verdict.NO_MATCH
         } ?: Verdict.UNKNOWN
@@ -988,7 +1013,14 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             if (objectScope == Verdict.UNKNOWN) add("The eligible sacrifice objects are not fully interpreted.")
             if (!sourceSupported) add("The native damage source is not fully interpreted.")
         }
-        val requirements = frame.assumptions + when (kind) {
+        val requirements = frame.assumptions + listOfNotNull(
+            "Choose a legal player on announcement and retain that legal player target on resolution.".takeIf {
+                playerBinding.relation == EventRecipientRelation.PLAYER_ALTERNATIVE
+            },
+            "Use the triggering object's recorded battlefield visit and last-known control. A later visit cannot establish the previous controller.".takeIf {
+                playerBinding.relation == EventRecipientRelation.TRIGGERING_OBJECT_LAST_CONTROLLER
+            }
+        ) + when (kind) {
             OutcomeKind.FORCED_SACRIFICE -> listOf(
                 "Each affected player chooses from eligible permanents they control, if able.",
                 "A later death requires a creature to reach a graveyard from the battlefield. Replacements can change that result.")
@@ -999,7 +1031,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         return EventOutcome("$actionId|$path|$kind", card.name, face, actionId, path, event, kind,
             quantity, recipient, confidence, positive, frame.optional, requirements, effect.tree(),
             factId = sacrifice?.id, linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
-            unresolved = unresolved, playerBinding = EventPlayerBinding(target, frame.operationPlayers, description))
+            unresolved = unresolved, playerBinding = playerBinding)
             .also { eventOutcomes += it }
     }
 
@@ -1087,6 +1119,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     }
 
     private fun recordCounterInstruction(effect: Effect, path: String, frame: Frame): Boolean {
+        val event = frame.event.takeUnless { frame.resolutionCost || effect !is AddCountersEffect && effect !is AddDynamicCountersEffect }
+        if (!inspectCounters && event == null) return false
         val (type, amount, target) = when (effect) {
             is AddCountersEffect -> Triple(effect.counterType, DynamicAmount.Fixed(effect.count), effect.target)
             is AddDynamicCountersEffect -> Triple(effect.counterType, effect.amount, effect.target)
@@ -1113,12 +1147,44 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             "A positive quantity must be chosen.".takeIf { effect is AddCountersUpToEffect }
         )
         val quantity = amountBounds(amount).positivePotential()
-        counterPlacements += CounterPlacement(CounterAction(card.name, face, actionId, path, effect.tree(), effect.description,
+        val placement = CounterPlacement(CounterAction(card.name, face, actionId, path, effect.tree(), effect.description,
             prerequisites, frame.classAvailability), type, amount, PlacementTiming.RESOLUTION, recipient, target, frame.targets,
             frame.optional || requirement?.optional == true || effect is AddCountersUpToEffect,
             quantity, context)
-        recordCounterSupport(path, effect, counterSupportConfidence(context, quantity, recipient))
+        if (inspectCounters) counterPlacements += placement
+        val checkpoint = event?.let { recordTriggeredPlacement(placement, it, frame, requirement) }
+        recordCounterSupport(path, effect, if (inspectCounters) counterSupportConfidence(context, quantity, recipient)
+            else all(listOf(context, quantity, checkpoint ?: Verdict.UNKNOWN)))
         return true
+    }
+
+    private fun recordTriggeredPlacement(placement: CounterPlacement, event: EventContext, frame: Frame, requirement: TargetRequirement?): Verdict {
+        val moveKey = requirement?.id?.let { "target:$it" } ?: placement.target.toString()
+        val recipientSupport = when {
+            !frame.rootTargetSelection || frame.delayed || frame.movementTargets.containsKey(moveKey) -> Verdict.UNKNOWN
+            placement.target == EffectTarget.Self -> when {
+                frame.selfZone == null -> Verdict.UNKNOWN
+                frame.selfZone != Zone.BATTLEFIELD -> Verdict.NO_MATCH
+                else -> Verdict.MATCH
+            }
+            requirement is TargetObject && frame.targets.singleOrNull() == requirement && requirement.filter.alternatives.isEmpty() &&
+                requirement.count == 1 && !requirement.unlimited && requirement.dynamicMinCount == null && requirement.dynamicMaxCount == null ->
+                if (requirement.filter.zone == Zone.BATTLEFIELD) Verdict.MATCH else Verdict.NO_MATCH
+            else -> Verdict.UNKNOWN
+        }
+        val action = placement.action
+        val requirements = action.prerequisites + when (placement.target) {
+            EffectTarget.Self -> "The original source must still be the same battlefield object when the instruction resolves."
+            else -> "Use the actual selected permanent, chooser and target legality at announcement and resolution."
+        }
+        eventOutcomes += EventOutcome("${action.actionId}|${action.path}|PLACE_COUNTERS", action.card, action.face, action.actionId, action.path,
+            event, OutcomeKind.PLACE_COUNTERS, placement.amount, if (recipientSupport == Verdict.UNKNOWN) "UNKNOWN" else "OBJECT",
+            all(listOf(placement.context, event.confidence, frame.operationGuard, recipientSupport)), placement.quantity, placement.optional, requirements, action.native,
+            linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
+            unresolved = listOfNotNull("The affected object or its resolution checkpoint is unresolved.".takeIf { recipientSupport == Verdict.UNKNOWN },
+                "The counter amount has unresolved positive potential.".takeIf { placement.quantity == Verdict.UNKNOWN }),
+            counterPlacement = placement)
+        return recipientSupport
     }
 
     private fun collectionStage(id: String?): CollectionStage? = id?.let { key ->
@@ -1246,7 +1312,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         traceCollectionUse(e,path,frame)
         if(e is ExileUntilLeavesEffect || e is ExileWithAurasNotingCountersEffect ||
             e is MoveToZoneEffect && e.linkToSource || e is MoveCollectionEffect && e.linkToSource) linkedExileProducers++
-        if (inspectCounters && recordCounterInstruction(e, path, frame)) return
+        if (recordCounterInstruction(e, path, frame)) return
         if(grantedSource && (e is AddManaEffect || e is AddManaOfChoiceEffect || e is AddColorlessManaEffect || e is AddDynamicManaEffect)) {
             add(path,"MANA_PRODUCTION","EFFECT",ObjectScope(battlefield=false,actor="YOU"),e.tree(),frame)
             support(path,e,SupportStatus.SUPPORTED,"Native mana production declaration retained in receiving-source context; actual amount, color choices and payment remain native")

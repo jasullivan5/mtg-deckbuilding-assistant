@@ -6,6 +6,7 @@ import com.wingedsheep.sdk.scripting.GameObjectFilter
 import com.wingedsheep.sdk.scripting.TriggerBinding
 import com.wingedsheep.sdk.scripting.references.Player
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
+import com.wingedsheep.sdk.scripting.targets.TargetRequirement
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
@@ -19,10 +20,17 @@ import kotlinx.serialization.json.JsonElement
     val confidence: Verdict, val requirements: List<String>
 )
 /** Operation-specific summary. Causal identity comes from the native event, action and path. */
-@Serializable enum class OutcomeKind { DRAW_CARDS, CREATE_TOKEN, FORCED_SACRIFICE, LOSE_LIFE, GAIN_LIFE, DEAL_PLAYER_DAMAGE }
+@Serializable enum class OutcomeKind { DRAW_CARDS, CREATE_TOKEN, FORCED_SACRIFICE, LOSE_LIFE, GAIN_LIFE, DEAL_PLAYER_DAMAGE, PLACE_COUNTERS }
+
+@Serializable enum class EventRecipientRelation {
+    TRIGGERING_OBJECT_OWNER, TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION, TRIGGERING_OBJECT_LAST_CONTROLLER,
+    PLAYER_ALTERNATIVE
+}
 
 @Serializable data class EventPlayerBinding(
-    val target: EffectTarget, val iteration: Player? = null, val description: String
+    val target: EffectTarget, val iteration: Player? = null, val description: String,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val relation: EventRecipientRelation? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val requirement: TargetRequirement? = null
 )
 @Serializable data class EventOutcome(
     val id: String, val card: String, val face: String, val actionId: String, val path: String,
@@ -32,8 +40,25 @@ import kotlinx.serialization.json.JsonElement
     val token: TokenCreation? = null, val factId: String? = null,
     val mechanism: String = "TRIGGERED_ABILITY", val linkage: String = "SAME_TRIGGER_BRANCH",
     val unresolved: List<String> = emptyList(),
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val playerBinding: EventPlayerBinding? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val playerBinding: EventPlayerBinding? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null
 )
+
+/** Only native references with an identified object and checkpoint. Other events bind their context differently. */
+internal fun eventRelativeRecipient(event: EventContext, target: EffectTarget): EventRecipientRelation? {
+    val zone = event.trigger as? EventPattern.ZoneChangeEvent ?: return null
+    if (event.binding !in setOf(TriggerBinding.SELF, TriggerBinding.ANY, TriggerBinding.OTHER)) return null
+    return when (target) {
+        EffectTarget.PlayerRef(Player.OwnerOfTriggeringEntity) ->
+            EventRecipientRelation.TRIGGERING_OBJECT_OWNER.takeIf { zone.to == Zone.GRAVEYARD || zone.from == Zone.BATTLEFIELD }
+        EffectTarget.ControllerOfTriggeringEntity -> when {
+            zone.to == Zone.BATTLEFIELD && zone.from != Zone.BATTLEFIELD -> EventRecipientRelation.TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION
+            zone.from == Zone.BATTLEFIELD && zone.to != null && zone.to != Zone.BATTLEFIELD -> EventRecipientRelation.TRIGGERING_OBJECT_LAST_CONTROLLER
+            else -> null
+        }
+        else -> null
+    }
+}
 
 /** An event intersection, not a game-state or trigger-frequency solver. Controller/owner
  * refer to the event object, relative to the ability controller; they are independent. */
