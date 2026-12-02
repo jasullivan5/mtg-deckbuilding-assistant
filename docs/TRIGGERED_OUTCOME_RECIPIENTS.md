@@ -6,7 +6,7 @@ This Card Integration increment connects existing native effects to the triggeri
 
 Application main was `2f70dc022c1519f844ef8985fc96caf834efd6e0`. The maintained sibling engine was clean at `0878d800edbec56f0c82dac080ae4fec32816b5f`. The installed baseline evaluated 20,137 Kenrith-eligible nonbasic cards. Its any-creature response component had 1,287 rows, including 258 matches on 228 cards, 994 unresolved rows, and 35 incompatible rows.
 
-The native-path census distinguished opaque root containers from their individual instructions. It found 89 unresolved rows diagnosed at a native fixed counter-placement node, 73 at a zone movement, 32 unresolved bound-variable receiver rows, 38 unresolved entity-property amounts, and 46 rows with trigger guards. These categories overlap. The 199 Composite and 97 Gated placeholders count native enclosing paths. They do not establish what their child instructions do. Selected work reuses placement already measured in counter discovery and addresses native player bindings. Movement, group and attachment recipients, generalized quantity evaluation and continuations remain separate research.
+The native-path census distinguished opaque root containers from their individual instructions. It found 89 unresolved rows diagnosed at a native fixed counter-placement node, 73 at a zone movement, 32 unresolved bound-variable receiver rows, 38 unresolved entity-property amounts, and 46 rows with trigger guards. These categories overlap. The 193 Composite and 87 Gated placeholders count native enclosing paths. They do not establish what their child instructions do. Selected work reuses placement already measured in counter discovery and addresses native player bindings. Movement, group and attachment recipients, generalized quantity evaluation and continuations remain separate research.
 
 ## Interpretation
 
@@ -33,3 +33,25 @@ Black Market is an example without another qualifying death-response outcome. Th
 On the same 20,137 Kenrith-eligible nonbasic cards, any-creature response increased from **228 to 284 matching cards** and **258 to 316 matching rows**. The 58 additional matching rows comprise 44 counter placements and 14 player-damage outcomes. The same 1,105 action identities were examined. Exact action-path pairs increased from 1,268 to 1,302 as previously opaque enclosing nodes gained individual outcome evidence. At the path level, 52 unresolved paths became matching and six new child paths matched. The unresolved response row count fell from 994 to 950. Some older placeholder paths were removed in favor of exact child outcomes, including children that remain unresolved.
 
 The any-creature all-mode population increased from 3,052 to 3,101 matching cards. The response gain is larger than the all-mode gain because some responders already qualified through generation or supply. Archfiend of the Dross retains its opponent-controlled death restriction and stays incompatible with the configured own-creature event even though the affected player is now understood.
+
+## Shared coverage
+
+Across all event anchors on Kenrith's legacy physical-card pool, 1,406 outcome rows were added and 142 amended across 1,407 distinct cards. No existing outcome ID disappeared. These changes include 1,396 placement rows, 146 damage rows and six life-loss rows. Of the changed rows, 781 have locally supported operation, recipient and positive-amount evidence. That count includes 254 wildcard-source battlefield entries and 70 step events. An individual objective still checks event-subject compatibility. Native expressions with unknown positive potential and unsupported prerequisites remain in the detailed census.
+
+The configured response diagnostic count for unresolved bound-variable recipients fell from 32 to four. Fixed counter-placement placeholders were replaced by exact placement rows, including any remaining recipient or checkpoint uncertainty. Unresolved movement diagnostics went from 73 to 79 as some enclosing placeholders gave way to separate child outcomes. Direct movement would be a useful next family to investigate, especially the identity of a chosen card as it crosses a zone or enters a different object generation.
+
+## Legacy Discover and independent composition
+
+The controlled comparison retained all 18 evaluated populations, eligibility records, translation assurance, shared mechanical facts and self-return records. Action identity and native action declarations were unchanged. Affected outcome evidence also updates some nested attachment or granted-ability records. Some other objectives carry more specific support diagnostics without changing admission.
+
+| Commander | Legacy eligible cards | Predefined death matches before | After |
+| --- | ---: | ---: | ---: |
+| Judith, the Scourge Diva | 7,728 | 698 | 721 |
+| Krenko, Mob Boss | 4,308 | 261 | 268 |
+| Kenrith, the Returned King | 20,143 | 1,201 | 1,244 |
+
+No legacy admitted card was removed. The five other predefined objectives retained their matched card sets. The predefined death objective still applies its separate removal and opponent-only draw or token policy. Judith now retains both its original death-enhanced removal contribution and the player alternative of the same damage operation. The Kenrith composition of legacy death **Include** and creature-token **Include** gained 39 cards. Four of the 43 additional death matches were already in the token set. The regression keeps the historical membership digest and records the measured additions separately.
+
+## Reproduction
+
+Run the same six objectives for each Commander using the installed `discover --commander <name> --objective <id> --json --output <file>` command. Save the same configured any-creature response expression with `research compose --request <file> --output <file>`. Compare the 18 retained reports and the two composition exports with `python scripts/compare-triggered-recipients.py <baseline-report-dir> <candidate-report-dir> <baseline-composition.json> <candidate-composition.json> <receipt.json>`. The comparator counts exact native paths, overlapping unresolved families, unchanged populations and outcome changes across event anchors.

@@ -35,7 +35,7 @@ test('configured responses explain source counters and the player damage alterna
   await page.setViewportSize({width: 390, height: 850});
   await inspect('Fear of Lost Teeth');
   await expect(detail.getByText(/choose a legal player at announcement/i)).toBeVisible();
-  await expect(detail.getByText(/you gain 1 life/i)).toBeVisible();
+  await expect(detail.locator('summary').filter({hasText: /you gain 1 life/i})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   if (screenshots) await detail.screenshot({path: join(screenshots, 'fear-of-lost-teeth-narrow.jpg'), type: 'jpeg', quality: 87});
 });
