@@ -30,6 +30,8 @@ def census(report):
             outcomes[outcome["actionId"], outcome["path"]].append(outcome)
     for action in report["actions"]:
         ability = action["native"]
+        if not isinstance(ability, dict):
+            continue
         trigger = ability.get("trigger")
         if not trigger:
             continue
@@ -65,6 +67,7 @@ def census(report):
         "declarations": len(rows),
         "facts": sum(len(row[2]) for row in rows),
         "outcomes": dict(Counter(link["confidence"] for row in rows for link in row[3])),
+        "cardsWithMatchedOutcome": len({row[0] for row in rows if any(link["confidence"] == "MATCH" for link in row[3])}),
     } for tag, rows in sorted(groups.items())}
 
 
