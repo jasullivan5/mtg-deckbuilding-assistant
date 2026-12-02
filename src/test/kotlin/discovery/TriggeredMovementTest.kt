@@ -6,6 +6,7 @@ import com.wingedsheep.sdk.dsl.Triggers
 import com.wingedsheep.sdk.dsl.card
 import com.wingedsheep.sdk.scripting.filters.unified.TargetFilter
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
+import com.wingedsheep.sdk.scripting.targets.TargetObject
 import dev.mtg.assistant.Catalog
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -69,7 +70,7 @@ class TriggeredMovementTest : FunSpec({
     }
 
     test("a token death cannot supply the specific original card while the general death response remains eligible") {
-        val name = "Luminous Broodmoth"
+        val name = "The Cauldron of Eternity"
         val outcomes = extract(name).movements()
         val eligibility = mapOf(name to EligibilityEvidence(name, Verdict.MATCH, Verdict.MATCH, listOf("W"), "test population"))
         fun withToken(token: DeathToken) = deathResponseResults(catalog, outcomes, eligibility, emptyList(),
@@ -77,6 +78,9 @@ class TriggeredMovementTest : FunSpec({
         withToken(DeathToken.TOKEN).decisions.single { it.stage == "movement-original-card" }.verdict shouldBe Verdict.NO_MATCH
         withToken(DeathToken.ANY).verdict shouldBe Verdict.MATCH
         deathResponseResults(catalog, outcomes, eligibility, emptyList()) shouldBe emptyList()
+        val moth = "Luminous Broodmoth"
+        deathResponseResults(catalog, extract(moth).movements(), mapOf(moth to eligibility.getValue(name).copy(card = moth)),
+            emptyList(), FocusedConfiguration.Deaths()).single().verdict shouldBe Verdict.UNKNOWN
     }
 
     test("incompatible native source zone remains a negative") {
@@ -90,6 +94,23 @@ class TriggeredMovementTest : FunSpec({
             }
         }
         PathwayExtractor().extract(listOf(definition)).movements().single().confidence shouldBe Verdict.NO_MATCH
+    }
+
+    test("an announcement can choose no object in a bounded zero-to-one target group") {
+        val definition = card("Optional movement target") {
+            typeLine = "Creature — Human"
+            power = 1
+            toughness = 1
+            triggeredAbility {
+                trigger = Triggers.self.enters()
+                val chosen = target(TargetObject(filter = TargetFilter.Creature, minCount = 0))
+                effect = Effects.ReturnToHand(chosen)
+            }
+        }
+        val row = PathwayExtractor().extract(listOf(definition)).movements().single()
+        row.confidence shouldBe Verdict.MATCH
+        row.optional shouldBe true
+        row.movement?.requirementIndex shouldBe 0
     }
 
     test("ordered movement references the existing link and owns a separate instruction path") {

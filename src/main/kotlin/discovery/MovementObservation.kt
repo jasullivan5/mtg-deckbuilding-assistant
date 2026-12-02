@@ -29,8 +29,9 @@ internal fun TriggeredMovement.observeArrival(before: GameState, after: GameStat
     controller: EntityId, events: List<GameEvent>): TriggeredMovementObservation {
     if (!before.isCurrentObject(bound))
         return TriggeredMovementObservation(Verdict.NO_MATCH, bound, reason="The captured object is no longer current")
-    if (sourceZone == null || before.logicalZone(bound.entityId)?.zoneType != sourceZone ||
-        before.getEntity(bound.entityId)?.get<TokenComponent>() != null && requiresOriginalCard)
+    if (requiresOriginalCard && before.getEntity(bound.entityId)?.has<TokenComponent>() == true)
+        return TriggeredMovementObservation(Verdict.NO_MATCH, bound, reason="A token cannot supply this original-card movement")
+    if (sourceZone == null || before.logicalZone(bound.entityId)?.zoneType != sourceZone)
         return TriggeredMovementObservation(Verdict.UNKNOWN, bound, reason="The starting object and required source zone are not established")
     val event = events.filterIsInstance<ZoneChangeEvent>().singleOrNull {
         it.oldObject == bound && it.fromZone == sourceZone && it.transitionCause == ZoneTransitionCause.PRIMARY

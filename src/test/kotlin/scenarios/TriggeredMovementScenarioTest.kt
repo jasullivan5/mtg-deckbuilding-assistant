@@ -19,10 +19,11 @@ class TriggeredMovementScenarioTest : FunSpec({
     fun game(vararg names: String) = scenarioDriver(*names.map(::card).toTypedArray())
     fun movement(name: String) = checkNotNull(PathwayExtractor().extract(listOf(card(name))).eventOutcomes
         .single { it.kind == OutcomeKind.MOVE_OBJECT }.movement)
-    fun GameTestDriver.cast(name: String, target: EntityId? = null) {
+    fun GameTestDriver.cast(name: String, target: EntityId? = null, targetZone: Zone = Zone.BATTLEFIELD) {
         if (priorityPlayer != player1) passPriority(checkNotNull(priorityPlayer)).error shouldBe null
         Color.entries.forEach { giveMana(player1, it, 8) }
-        submit(CastSpell(player1, putCardInHand(player1, name), target?.let { listOf(ChosenTarget.Permanent(it)) }.orEmpty(),
+        val chosen = target?.let { if (targetZone == Zone.BATTLEFIELD) ChosenTarget.Permanent(it) else ChosenTarget.Card(it, player1, targetZone) }
+        submit(CastSpell(player1, putCardInHand(player1, name), listOfNotNull(chosen),
             paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
         bothPass().error shouldBe null
     }
@@ -111,23 +112,26 @@ class TriggeredMovementScenarioTest : FunSpec({
     }
 
     test("a self-death trigger moves the source's public arrival rather than its departed battlefield generation") {
-        val d = game("Rancor", "Naturalize", "Hill Giant")
-        val host = d.putCreatureOnBattlefield(d.player1, "Hill Giant")
-        d.cast("Rancor", host)
-        val source = d.getPermanents(d.player1).single { d.getCardName(it) == "Rancor" }
-        val battlefield = checkNotNull(d.state.objectRef(source))
-        d.cast("Naturalize", source)
-        val trigger = d.trigger()
-        trigger.objectReferences.origin shouldBe battlefield
-        trigger.objectReferences.source shouldBe d.state.objectRef(source)
-        val before = d.state
-        val mark = d.events.size
-        d.bothPass().error shouldBe null
-        val outcome = movement("Rancor").observeArrival(before, d.state, checkNotNull(trigger.objectReferences.source),
-            trigger.controllerId, d.events.drop(mark))
-        outcome.verdict shouldBe Verdict.MATCH
-        outcome.transition?.toZone shouldBe Zone.HAND
-        (outcome.transition?.newObject != battlefield) shouldBe true
+        for (exileInResponse in listOf(false, true)) {
+            val d = game("Rancor", "Naturalize", "Hill Giant", "Cremate")
+            val host = d.putCreatureOnBattlefield(d.player1, "Hill Giant")
+            d.cast("Rancor", host)
+            val source = d.getPermanents(d.player1).single { d.getCardName(it) == "Rancor" }
+            val battlefield = checkNotNull(d.state.objectRef(source))
+            d.cast("Naturalize", source)
+            val trigger = d.trigger()
+            trigger.objectReferences.origin shouldBe battlefield
+            val graveyard = checkNotNull(trigger.objectReferences.source)
+            graveyard shouldBe d.state.objectRef(source)
+            if (exileInResponse) d.cast("Cremate", source, Zone.GRAVEYARD)
+            val before = d.state
+            val mark = d.events.size
+            d.bothPass().error shouldBe null
+            val outcome = movement("Rancor").observeArrival(before, d.state, graveyard, trigger.controllerId, d.events.drop(mark))
+            outcome.verdict shouldBe if (exileInResponse) Verdict.NO_MATCH else Verdict.MATCH
+            d.state.logicalZone(source)?.zoneType shouldBe if (exileInResponse) Zone.EXILE else Zone.HAND
+            (d.state.objectRef(source) != graveyard) shouldBe true
+        }
     }
 
     test("the blocked attacker can be returned by the optional nondeath trigger") {

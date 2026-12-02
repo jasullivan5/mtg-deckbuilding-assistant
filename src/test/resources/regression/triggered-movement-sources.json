@@ -3,6 +3,41 @@
   "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
   "snapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
   "cases": {
+    "Shivan Phoenix": {
+      "expectation": "When Shivan Phoenix dies, it can move the source card from its captured graveyard visit to its owner's hand.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ulg/cards/ShivanPhoenix.kt",
+      "nativeSet": "ulg",
+      "nativeCollector": "91",
+      "nativeLfSha256": "2f7f90147fdfd919e0ed5749b049da91f50f58033d8c74aee50c9d980f5005cf",
+      "oracleId": "49ca8516-624b-4aa8-8e13-d145590cdfda",
+      "sourcePrinting": "112aa0e2-7e4a-4ae8-bedb-d84b4116df5e",
+      "sourceSet": "ulg",
+      "sourceCollector": "91",
+      "sourceRules": "Flying\nWhen this creature dies, return it to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "The Cauldron of Eternity": {
+      "expectation": "A controlled creature dying causes its captured original card to go to the bottom of its owner's library. The activated reanimation instruction is independently declared.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/eld/cards/TheCauldronOfEternity.kt",
+      "nativeSet": "eld",
+      "nativeCollector": "82",
+      "nativeLfSha256": "3aba1bd48c17142578b53c834072620a36c6358dde1a9c1fb9342a64fca90ea0",
+      "oracleId": "a7308a1f-ec46-478e-86ea-33b2ebbd995f",
+      "sourcePrinting": "eb69473f-de99-43a7-b094-429465ae735c",
+      "sourceSet": "eld",
+      "sourceCollector": "82",
+      "sourceRules": "This spell costs {2} less to cast for each creature card in your graveyard.\nWhenever a creature you control dies, put it on the bottom of its owner's library.\n{2}{B}, {T}, Pay 2 life: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.",
+      "nativeRetainedRulings": [
+        [
+          "2019-10-04",
+          "The cost reduction ability reduces only the generic mana in the relic's cost. "
+        ],
+        [
+          "2019-10-04",
+          "To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, "
+        ]
+      ]
+    },
     "Luminous Broodmoth": {
       "expectation": "A controlled creature without flying dying can return that original card under its owner with a flying counter. The dying permanent is the native event subject. A token does not return.",
       "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/iko/cards/LuminousBroodmoth.kt",

@@ -923,7 +923,9 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             "The native subject's object or source zone is not bound at this checkpoint.".takeIf { boundZone == null },
             "This action does not establish one legal selected target group at announcement.".takeIf { subject == MovementSubject.CHOSEN_TARGET && !fixedTarget },
             "The resulting controller is unresolved.".takeIf { player == MovementDestinationPlayer.UNRESOLVED },
-            "A face-down arrival or nonbattlefield destruction is outside this interpretation.".takeIf { effect.faceDown != null || effect.byDestruction && boundZone != Zone.BATTLEFIELD },
+            "A face-down arrival or destruction outside the battlefield-to-graveyard route is unresolved.".takeIf {
+                effect.faceDown != null || effect.byDestruction && (boundZone != Zone.BATTLEFIELD || effect.destination != Zone.GRAVEYARD)
+            },
             "A separate deferred, granted, conditional or payment checkpoint remains unresolved.".takeIf {
                 frame.delayed || grantedSource || !frame.rootTargetSelection || frame.outcomeGuard == Verdict.UNKNOWN || frame.returnGuard == Verdict.UNKNOWN
             },
@@ -941,7 +943,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 "An earlier move must succeed and the native resolution must carry its authorized result into this instruction.".takeIf { earlier != null },
                 "Announce the required target and keep it legal through resolution. An optional unchosen target supplies no object.".takeIf { subject == MovementSubject.CHOSEN_TARGET }
             )
-        val optional = frame.optional || requirement?.optional == true
+        val optional = frame.optional || requirement?.optional == true || target?.minCount == 0
         return EventOutcome("${fact.actionId}|${fact.path}|MOVE_OBJECT", fact.card, fact.face, fact.actionId, fact.path,
             event, OutcomeKind.MOVE_OBJECT, DynamicAmount.Fixed(1), if (reasons.isEmpty()) "OBJECT" else "UNKNOWN", confidence,
             if (subject != MovementSubject.CHOSEN_TARGET || fixedTarget) Verdict.MATCH else Verdict.UNKNOWN,
