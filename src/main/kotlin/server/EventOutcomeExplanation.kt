@@ -106,7 +106,8 @@ internal fun producedOutcome(o: EventOutcome): String {
                 MovementSubject.CHOSEN_TARGET -> if (move.requiresOriginalCard) "the chosen card" else "the chosen permanent"
                 else -> "the native movement subject"
             }
-            val from = move?.sourceZone?.let { " from the ${it.displayName.lowercase()}" }.orEmpty()
+            fun zoneName(zone: Zone) = zone.displayName.lowercase().removePrefix("the ").removePrefix("an ").removePrefix("a ")
+            val from = move?.sourceZone?.let { " from the ${zoneName(it)}" }.orEmpty()
             val zone = move?.requestedZone
             val destination = when (zone) {
                 Zone.BATTLEFIELD -> "the battlefield" + when (move.player) {
@@ -114,8 +115,8 @@ internal fun producedOutcome(o: EventOutcome): String {
                     MovementDestinationPlayer.ABILITY_CONTROLLER -> " under the ability controller's control"
                     else -> " with control unresolved"
                 }
-                Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY -> "its owner's ${zone.displayName.lowercase()}"
-                else -> zone?.displayName?.lowercase() ?: "the recorded destination"
+                Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY -> "its owner's ${zoneName(zone)}"
+                else -> zone?.let(::zoneName) ?: "the recorded destination"
             }
             if (o.native.obj()?.get("byDestruction")?.toString() == "true")
                 "the ability can destroy $subject and move it to $destination"
