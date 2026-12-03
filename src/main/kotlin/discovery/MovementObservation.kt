@@ -8,6 +8,7 @@ import com.wingedsheep.engine.state.ObjectRef
 import com.wingedsheep.engine.handlers.EffectContext
 import com.wingedsheep.engine.handlers.effects.linkedexile.LinkedExileLookup
 import com.wingedsheep.engine.state.components.battlefield.BattlefieldEntryTimestampComponent
+import com.wingedsheep.engine.state.components.identity.TokenComponent
 import com.wingedsheep.sdk.model.EntityId
 import com.wingedsheep.sdk.core.Zone
 import kotlinx.serialization.Serializable
@@ -18,6 +19,44 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class LinkedSourceVisit(val source: ObjectRef, val battlefieldTimestamp: Long,
     val controller: EntityId)
+
+@Serializable data class TriggeredMovementObservation(val verdict: Verdict, val boundObject: ObjectRef,
+    val transition: ZoneChangeEvent? = null, val resultingController: EntityId? = null, val reason: String)
+
+/** The caller supplies the native stack binding and event slice of one isolated resolution.
+ * This verifies arrival of that object and never recaptures a reference after a zone change. */
+internal fun TriggeredMovement.observeArrival(before: GameState, after: GameState, bound: ObjectRef,
+    controller: EntityId, events: List<GameEvent>): TriggeredMovementObservation {
+    if (!before.isCurrentObject(bound))
+        return TriggeredMovementObservation(Verdict.NO_MATCH, bound, reason="The captured object is no longer current")
+    if (requiresOriginalCard && before.getEntity(bound.entityId)?.has<TokenComponent>() == true)
+        return TriggeredMovementObservation(Verdict.NO_MATCH, bound, reason="A token cannot supply this original-card movement")
+    if (sourceZone == null || before.logicalZone(bound.entityId)?.zoneType != sourceZone)
+        return TriggeredMovementObservation(Verdict.UNKNOWN, bound, reason="The starting object and required source zone are not established")
+    val event = events.filterIsInstance<ZoneChangeEvent>().singleOrNull {
+        it.oldObject == bound && it.fromZone == sourceZone && it.transitionCause == ZoneTransitionCause.PRIMARY
+    } ?: return TriggeredMovementObservation(Verdict.UNKNOWN, bound, reason="No uniquely observed departure for the bound object")
+    if (event.toZone != requestedZone)
+        return TriggeredMovementObservation(Verdict.NO_MATCH, bound, event, reason="Actual destination differs from the requested zone")
+    val result = event.newObject
+    if (result == null || result == bound || result.entityId != bound.entityId)
+        return TriggeredMovementObservation(Verdict.UNKNOWN, bound, event, reason="The resulting object generation is not established")
+    val actual = if (requestedZone == Zone.BATTLEFIELD && after.isCurrentObject(result))
+        after.projectedState.getController(result.entityId) else null
+    val expected = when (player) {
+        MovementDestinationPlayer.OWNER -> event.ownerId
+        MovementDestinationPlayer.ABILITY_CONTROLLER -> controller
+        MovementDestinationPlayer.UNRESOLVED -> null
+    }
+    val verdict = when {
+        requestedZone != Zone.BATTLEFIELD -> Verdict.MATCH
+        actual == null || expected == null -> Verdict.UNKNOWN
+        actual != expected -> Verdict.NO_MATCH
+        else -> Verdict.MATCH
+    }
+    return TriggeredMovementObservation(verdict, bound, event, actual,
+        "The native event identifies a new object. Battlefield control is sampled only if that object is still current.")
+}
 
 /** Capture only a current native battlefield visit. The handle records no exiled cards. */
 fun captureLinkedSource(state: GameState, source: ObjectRef): LinkedSourceVisit? {

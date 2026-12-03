@@ -98,6 +98,30 @@ internal fun producedOutcome(o: EventOutcome): String {
             }
             "the ability can put $amount ${placement?.type?.printed.orEmpty()} counter(s) on $subject"
         }
+        OutcomeKind.MOVE_OBJECT -> {
+            val move = o.movement
+            val subject = when (move?.subject) {
+                MovementSubject.ORIGINAL_SOURCE -> "this source"
+                MovementSubject.EVENT_OBJECT -> if (move.requiresOriginalCard) "that original card" else "the object that caused the trigger"
+                MovementSubject.CHOSEN_TARGET -> if (move.requiresOriginalCard) "the chosen card" else "the chosen permanent"
+                else -> "the native movement subject"
+            }
+            fun zoneName(zone: Zone) = zone.displayName.lowercase().removePrefix("the ").removePrefix("an ").removePrefix("a ")
+            val from = move?.sourceZone?.let { " from the ${zoneName(it)}" }.orEmpty()
+            val zone = move?.requestedZone
+            val destination = when (zone) {
+                Zone.BATTLEFIELD -> "the battlefield" + when (move.player) {
+                    MovementDestinationPlayer.OWNER -> " under its owner's control"
+                    MovementDestinationPlayer.ABILITY_CONTROLLER -> " under the ability controller's control"
+                    else -> " with control unresolved"
+                }
+                Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY -> "its owner's ${zoneName(zone)}"
+                else -> zone?.let(::zoneName) ?: "the recorded destination"
+            }
+            if (o.native.obj()?.get("byDestruction")?.toString() == "true")
+                "the ability can destroy $subject and move it to $destination"
+            else "the ability can move $subject$from to $destination"
+        }
     }
 }
 internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): PathwayExplanation {
@@ -136,6 +160,10 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
                 listOf("The original source must still be the same battlefield object when the counters are placed.")
             o.counterPlacement != null ->
                 listOf("The native recipient must be eligible when this instruction resolves. Any chosen target must still be legal.")
+            o.movement != null -> o.prerequisites.filter {
+                it.startsWith("The same captured") || it.startsWith("Only an original card") ||
+                    it.startsWith("Announce the required") || it.startsWith("An earlier move") || it.startsWith("A successful zone change")
+            } + "The destination is requested by the instruction. A replacement or entry restriction may change or prevent arrival."
             else -> emptyList()
         } + caps
     val unknowns=buildList {

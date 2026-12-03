@@ -1,0 +1,211 @@
+{
+  "application": "4ad6bbdc7bfb1c7c2524040139198173aaacd448",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "snapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Shivan Phoenix": {
+      "expectation": "When Shivan Phoenix dies, it can move the source card from its captured graveyard visit to its owner's hand.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ulg/cards/ShivanPhoenix.kt",
+      "nativeSet": "ulg",
+      "nativeCollector": "91",
+      "nativeLfSha256": "2f7f90147fdfd919e0ed5749b049da91f50f58033d8c74aee50c9d980f5005cf",
+      "oracleId": "49ca8516-624b-4aa8-8e13-d145590cdfda",
+      "sourcePrinting": "112aa0e2-7e4a-4ae8-bedb-d84b4116df5e",
+      "sourceSet": "ulg",
+      "sourceCollector": "91",
+      "sourceRules": "Flying\nWhen this creature dies, return it to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "The Cauldron of Eternity": {
+      "expectation": "A controlled creature dying causes its captured original card to go to the bottom of its owner's library. The activated reanimation instruction is independently declared.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/eld/cards/TheCauldronOfEternity.kt",
+      "nativeSet": "eld",
+      "nativeCollector": "82",
+      "nativeLfSha256": "3aba1bd48c17142578b53c834072620a36c6358dde1a9c1fb9342a64fca90ea0",
+      "oracleId": "a7308a1f-ec46-478e-86ea-33b2ebbd995f",
+      "sourcePrinting": "eb69473f-de99-43a7-b094-429465ae735c",
+      "sourceSet": "eld",
+      "sourceCollector": "82",
+      "sourceRules": "This spell costs {2} less to cast for each creature card in your graveyard.\nWhenever a creature you control dies, put it on the bottom of its owner's library.\n{2}{B}, {T}, Pay 2 life: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.",
+      "nativeRetainedRulings": [
+        [
+          "2019-10-04",
+          "The cost reduction ability reduces only the generic mana in the relic's cost. "
+        ],
+        [
+          "2019-10-04",
+          "To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, "
+        ]
+      ]
+    },
+    "Luminous Broodmoth": {
+      "expectation": "A controlled creature without flying dying can return that original card under its owner with a flying counter. The dying permanent is the native event subject. A token does not return.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/iko/cards/LuminousBroodmoth.kt",
+      "nativeSet": "iko",
+      "nativeCollector": "21",
+      "nativeLfSha256": "c3f6e7b41b4b71068618d6d3743a57564839a13e8f7c3d85e0d994f77d1535b0",
+      "oracleId": "28c7c816-07e7-42fb-923c-bf149ba28b38",
+      "sourcePrinting": "bb65df55-d6a6-4a57-a903-e5eb17637982",
+      "sourceSet": "iko",
+      "sourceCollector": "21",
+      "sourceRules": "Flying\nWhenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.",
+      "nativeRetainedRulings": []
+    },
+    "Angelic Renewal": {
+      "expectation": "When a creature owned by the ability controller actually dies, paying the optional sacrifice can return that exact graveyard card under its owner. A dead token can trigger the ability but cannot return. Entry replacement can redirect a nontoken card.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/wth/cards/AngelicRenewal.kt",
+      "nativeSet": "wth",
+      "nativeCollector": "4",
+      "nativeLfSha256": "eb9cdbdcc0417be25e5e451b0514b52e59374db58cb6f11a58b66020fae821e4",
+      "oracleId": "f86bcdde-8b1f-4efa-a01d-39e09dc826d0",
+      "sourcePrinting": "a03fc1f1-31f6-4e52-87d0-e3d18ea60d3b",
+      "sourceSet": "uma",
+      "sourceCollector": "10",
+      "sourceRules": "Whenever a creature is put into your graveyard from the battlefield, you may sacrifice this enchantment. If you do, return that card to the battlefield.",
+      "nativeRetainedRulings": [
+        [
+          "2018-12-07",
+          "Angelic Renewal's ability triggers if a creature you own dies under another player's control."
+        ],
+        [
+          "2018-12-07",
+          "If multiple creatures are put into your graveyard at once, Angelic Renewal triggers multiple times, but it can only be sacrificed once and only brings back one creature."
+        ],
+        [
+          "2018-12-07",
+          "If Angelic Renewal leaves the battlefield before its triggered ability resolves, you won't be able to sacrifice it and the creature can't be returned to the battlefield."
+        ],
+        [
+          "2018-12-07",
+          "If an animated permanent that's not normally a creature is put into your graveyard from the battlefield, Angelic Renewal can return that card to the battlefield."
+        ],
+        [
+          "2018-12-07",
+          "If a token creature is put into your graveyard from the battlefield, you can sacrifice Angelic Renewal, but nothing will be returned to the battlefield."
+        ]
+      ]
+    },
+    "Aether Adept": {
+      "expectation": "The Adept enters and chooses a battlefield creature independently. It can choose itself or a different creature. A chosen creature that leaves and returns is a new object.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/AetherAdept.kt",
+      "nativeSet": "m11",
+      "nativeCollector": "41",
+      "nativeLfSha256": "7a4db1e761af4b8178b14912fa979583065f4dcf3963ccf36f3625166c108c10",
+      "oracleId": "e076067c-77b7-4a37-a62d-51434392dd53",
+      "sourcePrinting": "1640b76d-15d6-4b08-a34b-c5432259d570",
+      "sourceSet": "ddm",
+      "sourceCollector": "12",
+      "sourceRules": "When this creature enters, return target creature to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "Rancor": {
+      "expectation": "The source enchantment goes from battlefield to graveyard and can return that same original card to its owner's hand. A later graveyard visit is a different object.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ulg/cards/Rancor.kt",
+      "nativeSet": "ulg",
+      "nativeCollector": "110",
+      "nativeLfSha256": "67e60cf6839754d98ff70dc520ba0d07230bd6b0ded9536bca804af71bffe0b1",
+      "oracleId": "9d2d6479-531c-4ce1-b52b-00e36fa63b64",
+      "sourcePrinting": "86d6b411-4a31-4bfc-8dd6-e19f553bb29b",
+      "sourceSet": "2x2",
+      "sourceCollector": "156",
+      "sourceRules": "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "Containment Priest": {
+      "expectation": "The uncast nontoken creature's battlefield arrival can be replaced with exile.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/c14/cards/ContainmentPriest.kt",
+      "nativeSet": "c14",
+      "nativeCollector": "5",
+      "nativeLfSha256": "1671e6a07d890b4a192eace2709b17a4537f3d12284bc0c9bb95d24f8b75d23c",
+      "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
+      "sourcePrinting": "a24e8dba-5c86-4e32-8a52-61402f7fe9f0",
+      "sourceSet": "m21",
+      "sourceCollector": "13",
+      "sourceRules": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+      "nativeRetainedRulings": []
+    },
+    "Squirrel Sanctuary": {
+      "expectation": "A qualifying creature dying offers a mana payment and can return the source enchantment from the battlefield to its owner's hand. The event object is not the movement subject.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mh2/cards/SquirrelSanctuary.kt",
+      "nativeSet": "mh2",
+      "nativeCollector": "174",
+      "nativeLfSha256": "aae41b9cb82fb9ab587e5dd0ce91e878108895b4e6892ee6ff376c1db1599fb8",
+      "oracleId": "693d20e9-ad92-44ad-9190-d247c94660eb",
+      "sourcePrinting": "ed6ab503-5e9a-4339-a0e7-a909b2908f41",
+      "sourceSet": "mh2",
+      "sourceCollector": "174",
+      "sourceRules": "When this enchantment enters, create a 1/1 green Squirrel creature token.\nWhenever a nontoken creature you control dies, you may pay {1}. If you do, return this enchantment to its owner's hand.",
+      "nativeRetainedRulings": [
+        [
+          "2021-06-18",
+          "The last ability functions only while Squirrel Sanctuary is on the battlefield. "
+        ]
+      ]
+    },
+    "Cunning Evasion": {
+      "expectation": "The optional movement affects the creature that became blocked and returns it to its owner's hand.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mh1/cards/CunningEvasion.kt",
+      "nativeSet": "mh1",
+      "nativeCollector": "45",
+      "nativeLfSha256": "7e7e01814297fc652f6f7e212f904aac7fc521c0a05cead9f95d0ddff0a0d5d6",
+      "oracleId": "3e56606d-562e-4c77-9769-213997fea28e",
+      "sourcePrinting": "300a431c-48a9-4d63-8256-cb6bdaa67b4c",
+      "sourceSet": "mh1",
+      "sourceCollector": "45",
+      "sourceRules": "Whenever a creature you control becomes blocked, you may return it to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "Liesa, Forgotten Archangel": {
+      "expectation": "A qualifying original creature card returns to hand at the next end step through a separate trigger.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mid/cards/LiesaForgottenArchangel.kt",
+      "nativeSet": "mid",
+      "nativeCollector": "232",
+      "nativeLfSha256": "e209e4184ac592c5cc2195eb872522ad1d6eca9206d82b4636462b4822fcf84b",
+      "oracleId": "efcaadbe-24e3-4dfc-b08c-a910f003d427",
+      "sourcePrinting": "106b6b43-1881-417b-97f5-f5b050eb98fd",
+      "sourceSet": "inr",
+      "sourceCollector": "243",
+      "sourceRules": "Flying, lifelink\nWhenever another nontoken creature you control dies, return that card to its owner's hand at the beginning of the next end step.\nIf a creature an opponent controls would die, exile it instead.",
+      "nativeRetainedRulings": []
+    },
+    "Demonic Vigor": {
+      "expectation": "When the enchanted creature dies, it is that card that returns to the owner's hand. Native attachment context must establish the triggering object.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/dom/cards/DemonicVigor.kt",
+      "nativeSet": "dom",
+      "nativeCollector": "85",
+      "nativeLfSha256": "af1c8ed49b87aee220940c6f9393f1a47390f4aabd25d4b64b5f1e37f11bbd39",
+      "oracleId": "00cb93a8-5d33-4c6a-9e2a-4b3560f76f3f",
+      "sourcePrinting": "09950456-09d6-4675-9995-0dc540ddb6e4",
+      "sourceSet": "dom",
+      "sourceCollector": "85",
+      "sourceRules": "Enchant creature\nEnchanted creature gets +1/+1.\nWhen enchanted creature dies, return that card to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "Charming Prince": {
+      "expectation": "One entry mode exiles another target creature you own. The return is a distinct later end-step obligation.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/eld/cards/CharmingPrince.kt",
+      "nativeSet": "eld",
+      "nativeCollector": "8",
+      "nativeLfSha256": "4d68c79291e5c28f904e8318991438126dd71c5bc45486e06520556f20422d3a",
+      "oracleId": "c48d844c-3976-4fa5-8e0d-3f0e535e7619",
+      "sourcePrinting": "aa7b47e1-7e32-4f2f-aecf-bac7ca197081",
+      "sourceSet": "fdn",
+      "sourceCollector": "568",
+      "sourceRules": "When this creature enters, choose one —\n• Scry 2.\n• You gain 3 life.\n• Exile another target creature you own. Return it to the battlefield under your control at the beginning of the next end step.",
+      "nativeRetainedRulings": []
+    },
+    "Rest in Peace": {
+      "expectation": "Its entry trigger exiles graveyard cards. Its independent replacement can prevent a battlefield-to-graveyard death.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rtr/cards/RestInPeace.kt",
+      "nativeSet": "rtr",
+      "nativeCollector": "18",
+      "nativeLfSha256": "6a7be53ffe82feaba5b4d255e5ef64e739ae3970e0daad12ecc45dccd1b8d708",
+      "oracleId": "087f9ad7-e74f-40e2-8102-1ed2925d0418",
+      "sourcePrinting": "d108c2b1-236e-4b8d-8445-d9749ccc4fea",
+      "sourceSet": "big",
+      "sourceCollector": "4",
+      "sourceRules": "When this enchantment enters, exile all graveyards.\nIf a card or token would be put into a graveyard from anywhere, exile it instead.",
+      "nativeRetainedRulings": []
+    }
+  }
+}
