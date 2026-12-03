@@ -92,18 +92,49 @@ fun UnionTarget.observeSelection(state: GameState, selected: List<ObjectRef>): U
  * is the consumer's checkpoint. A later visit cannot replace the originally arrived generation. */
 fun CollectionUse.observeMovedMember(state: GameState, movement: CollectionMovementObservation,
     consumerStoredIds: List<EntityId>?): CollectionMemberObservation {
-    val zone = requiredResultZone ?: return CollectionMemberObservation(Verdict.UNKNOWN)
-    if (producerId != movement.stageId || support != Verdict.MATCH || movement.verdict != Verdict.MATCH || index == null)
-        return CollectionMemberObservation(Verdict.UNKNOWN)
-    val stored = movement.nativeStoredIds ?: return CollectionMemberObservation(Verdict.UNKNOWN)
-    if (consumerStoredIds != stored) return CollectionMemberObservation(Verdict.UNKNOWN)
+    val index = index ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+    val stored = boundResult(movement, consumerStoredIds) ?: return CollectionMemberObservation(Verdict.UNKNOWN)
     val id = stored.getOrNull(index) ?: return CollectionMemberObservation(Verdict.NO_MATCH)
-    if (stored.count { it == id } != 1) return CollectionMemberObservation(Verdict.UNKNOWN)
-    val transition = movement.transitions.singleOrNull { it.newObject?.entityId == id }
-        ?: return CollectionMemberObservation(Verdict.UNKNOWN)
-    if (transition.toZone != zone) return CollectionMemberObservation(Verdict.NO_MATCH)
-    val ref = transition.newObject?.takeIf { it in movement.currentArrivals }
-        ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+    return observeResultSlot(state, movement, id, stored.count { it == id } == 1)
+}
+
+/** The exact ordered input to a native filter. Each slot has its own eligibility for the required
+ * zone. The filter's predicate and actual selected subset still belong to native execution. */
+fun CollectionUse.observeMovedMembers(state: GameState, movement: CollectionMovementObservation,
+    consumerStoredIds: List<EntityId>?): List<CollectionMemberObservation>? {
+    if (consumer != "FILTER" || index != null) return null
+    val stored = boundResult(movement, consumerStoredIds) ?: return null
+    val counts = stored.groupingBy { it }.eachCount()
+    return stored.map { observeResultSlot(state, movement, it, counts[it] == 1) }
+}
+
+private fun CollectionUse.boundResult(movement: CollectionMovementObservation,
+    consumerStoredIds: List<EntityId>?): List<EntityId>? =
+    movement.nativeStoredIds?.takeIf {
+        requiredResultZone != null && producerId == movement.stageId && support == Verdict.MATCH &&
+            (movement.scope ?: movement.verdict) == Verdict.MATCH && consumerStoredIds == it
+    }
+
+private fun CollectionUse.observeResultSlot(state: GameState, movement: CollectionMovementObservation,
+    id: EntityId, unique: Boolean): CollectionMemberObservation {
+    val zone = requiredResultZone ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+    if (!unique) return CollectionMemberObservation(Verdict.UNKNOWN)
+    val ref = if (movement.scope != null) {
+        val member = movement.members.singleOrNull { it.input.entityId == id }
+            ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+        when (member.outcome) {
+            CollectionMoveOutcome.REDIRECTED, CollectionMoveOutcome.STALE_INPUT ->
+                return CollectionMemberObservation(Verdict.NO_MATCH)
+            CollectionMoveOutcome.ARRIVED -> member.transition?.takeIf { it.toZone == zone }?.newObject
+            else -> null
+        }
+    } else {
+        // Observations serialized before per-member evidence was available.
+        val transition = movement.transitions.singleOrNull { it.newObject?.entityId == id }
+            ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+        if (transition.toZone != zone) return CollectionMemberObservation(Verdict.NO_MATCH)
+        transition.newObject?.takeIf { it in movement.currentArrivals }
+    } ?: return CollectionMemberObservation(Verdict.UNKNOWN)
     return if (state.isCurrentObject(ref) && state.logicalZone(ref.entityId)?.zoneType == zone)
         CollectionMemberObservation(Verdict.MATCH, ref) else CollectionMemberObservation(Verdict.NO_MATCH)
 }
@@ -118,25 +149,87 @@ internal fun directlyFollows(prior: String, next: String): Boolean {
 @Serializable data class CollectionMovementObservation(
     val stageId: String, val input: List<ObjectRef>, val transitions: List<ZoneChangeEvent>,
     val nativeStoredIds: List<EntityId>?, val arrived: List<ObjectRef>, val currentArrivals: List<ObjectRef>,
-    val verdict: Verdict, val reason: String)
+    val verdict: Verdict, val reason: String,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val scope: Verdict? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val members: List<CollectionMovementMember> = emptyList())
+
+@Serializable enum class CollectionMoveOutcome { ARRIVED, REDIRECTED, NO_MOVEMENT_OBSERVED, STALE_INPUT, UNRESOLVED }
+
+@Serializable data class CollectionMovementMember(
+    val input: ObjectRef, val outcome: CollectionMoveOutcome, val transition: ZoneChangeEvent? = null,
+    val owner: EntityId? = null, val previousController: EntityId? = null,
+    val currentResult: ObjectRef? = null, val currentZoneOwner: EntityId? = null,
+    val currentBattlefieldController: EntityId? = null)
 
 /** Supply ONE movement instruction's event slice and its native result binding, when observable.
  * Raw stored IDs never establish identity: only a transition from a supplied generation can do so.
  * This observes execution; it neither computes collection membership nor executes a replacement. */
 fun CollectionStage.observeMovement(state: GameState, input: List<ObjectRef>, events: List<GameEvent>,
-    nativeStoredIds: List<EntityId>? = null): CollectionMovementObservation {
-    val transitions=events.filterIsInstance<ZoneChangeEvent>().filter {
-        it.oldObject in input && it.transitionCause==ZoneTransitionCause.PRIMARY
+    nativeStoredIds: List<EntityId>? = null, before: GameState? = null): CollectionMovementObservation =
+    observeCollection(id, sourceZone, destinationZone, maximum, membership == CollectionMembership.NATIVE_MOVED_RESULT,
+        before, state, input, events, nativeStoredIds)
+
+/** Observe the exact movement instruction, including declarations which do not write a result.
+ * Supplied events and references are from its native execution, before any later continuation. */
+fun TriggeredMovement.observeCollectionMovement(inputStage: CollectionStage, before: GameState, state: GameState,
+    input: List<ObjectRef>, events: List<GameEvent>, nativeStoredIds: List<EntityId>? = null): CollectionMovementObservation {
+    val binding = collection
+    val scoped = binding != null && binding.inputStageId == inputStage.id &&
+        (nativeStoredIds == null || binding.movedResultStageId != null)
+    return observeCollection(binding?.movedResultStageId ?: inputStage.id, sourceZone, requestedZone,
+        binding?.maximum, scoped, before, state, input, events, nativeStoredIds)
+}
+
+private fun observeCollection(stageId: String, sourceZone: Zone?, destinationZone: Zone?, bound: Int?,
+    scoped: Boolean, before: GameState?, state: GameState, input: List<ObjectRef>, events: List<GameEvent>,
+    nativeStoredIds: List<EntityId>?): CollectionMovementObservation {
+    val refs = input.toSet()
+    val transitions = events.filterIsInstance<ZoneChangeEvent>().filter {
+        it.oldObject in refs && it.transitionCause == ZoneTransitionCause.PRIMARY
     }
-    val arrivals=transitions.filter { it.toZone==destinationZone && it.lastKnown?.wasToken!=true }
-        .mapNotNull { event -> event.newObject?.takeIf { it.entityId==event.oldObject?.entityId && it!=event.oldObject } }
-    val invalid=membership!=CollectionMembership.NATIVE_MOVED_RESULT || destinationZone==null ||
-        transitions.any { it.lastKnown?.wasToken==true || (it.fromZone==Zone.BATTLEFIELD && it.lastKnown==null) ||
-            (sourceZone!=null && it.fromZone!=sourceZone) || it.newObject==null ||
-            it.newObject?.entityId!=it.oldObject?.entityId || it.meldedPermanent!=null } ||
-        (nativeStoredIds==null && input.isNotEmpty() && transitions.isEmpty()) ||
-        nativeStoredIds?.any { id -> transitions.none { it.newObject?.entityId==id } }==true
-    return CollectionMovementObservation(id,input,transitions,nativeStoredIds,arrivals,
-        arrivals.filter(state::isCurrentObject),if(invalid) Verdict.UNKNOWN else Verdict.MATCH,
-        "Observed only the supplied instruction and generations. Stored native movement results and requested-zone arrivals remain distinct; empty input creates no object. No whole-card source fidelity or future continuation is established.")
+    val byInput = transitions.groupBy { it.oldObject }
+    val scope = if (scoped && destinationZone != null &&
+        bound != null && input.size <= bound && input.distinctBy { it.entityId }.size == input.size)
+        Verdict.MATCH else Verdict.UNKNOWN
+    val members = input.map { ref ->
+        val matches = byInput[ref].orEmpty()
+        val event = matches.singleOrNull()
+        val result = event?.newObject
+        val oldZone = before?.logicalZone(ref.entityId)?.zoneType
+        val outcome = when {
+            scope != Verdict.MATCH -> CollectionMoveOutcome.UNRESOLVED
+            before?.isCurrentObject(ref) == false -> CollectionMoveOutcome.STALE_INPUT
+            before != null && sourceZone != null && oldZone != sourceZone -> CollectionMoveOutcome.UNRESOLVED
+            event == null -> if (matches.isEmpty() && state.isCurrentObject(ref))
+                CollectionMoveOutcome.NO_MOVEMENT_OBSERVED else CollectionMoveOutcome.UNRESOLVED
+            event.requestedDestination != destinationZone || sourceZone != null && event.fromZone != sourceZone ||
+                event.lastKnown?.wasToken == true || event.fromZone == Zone.BATTLEFIELD && event.lastKnown == null ||
+                event.meldedPermanent != null || result == null || result.entityId != ref.entityId || result == ref ->
+                CollectionMoveOutcome.UNRESOLVED
+            event.toZone != destinationZone -> CollectionMoveOutcome.REDIRECTED
+            else -> CollectionMoveOutcome.ARRIVED
+        }
+        val moved = outcome == CollectionMoveOutcome.ARRIVED || outcome == CollectionMoveOutcome.REDIRECTED
+        val current = result?.takeIf { moved && state.isCurrentObject(it) }
+        val zone = current?.let { state.logicalZone(it.entityId) }
+        val beforeEntity = before?.getEntity(ref.entityId)?.takeIf { before.isCurrentObject(ref) }
+        CollectionMovementMember(ref, outcome, event,
+            event?.ownerId?.takeIf { moved } ?: beforeEntity?.get<OwnerComponent>()?.playerId ?: beforeEntity?.get<CardComponent>()?.ownerId,
+            event?.lastKnown?.controllerId?.takeIf { moved }
+                ?: before?.projectedState?.getController(ref.entityId)?.takeIf { beforeEntity != null && oldZone == Zone.BATTLEFIELD },
+            current, zone?.ownerId?.takeUnless { zone.zoneType == Zone.BATTLEFIELD },
+            current?.let { state.projectedState.getController(it.entityId) }.takeIf { zone?.zoneType == Zone.BATTLEFIELD })
+    }
+    val arrivals = members.filter { it.outcome == CollectionMoveOutcome.ARRIVED }
+    val observedIds = members.filter { it.outcome in setOf(CollectionMoveOutcome.ARRIVED, CollectionMoveOutcome.REDIRECTED) }
+        .mapTo(hashSetOf()) { it.input.entityId }
+    val complete = scope == Verdict.MATCH && members.all {
+        it.input.entityId in observedIds ||
+            it.outcome == CollectionMoveOutcome.NO_MOVEMENT_OBSERVED && nativeStoredIds != null && it.input.entityId !in nativeStoredIds
+    } && nativeStoredIds?.let { ids -> ids.distinct().size == ids.size && ids.all { it in observedIds } } != false
+    return CollectionMovementObservation(stageId, input, transitions, nativeStoredIds,
+        arrivals.mapNotNull { it.transition?.newObject }, arrivals.mapNotNull { it.currentResult },
+        if (complete) Verdict.MATCH else Verdict.UNKNOWN,
+        "Observed only the supplied instruction and generations. An absent transition does not identify why a member failed to move.",
+        scope, members)
 }

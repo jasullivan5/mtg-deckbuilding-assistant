@@ -185,9 +185,10 @@ class CollectionMovementScenarioTest : FunSpec({
         val stage=CollectionStage("isolated","isolated","isolated","moved",CollectionMembership.NATIVE_MOVED_RESULT,null,
             maximum=2,sourceZone=Zone.BATTLEFIELD,destinationZone=Zone.GRAVEYARD,movementFactIds=emptyList(),
             prerequisites=emptyList(),support=Verdict.MATCH,unresolved=emptyList())
-        val observation=stage.observeMovement(result.newState,refs,result.events,result.updatedCollections["moved"])
+        val observation=stage.observeMovement(result.newState,refs,result.events,result.updatedCollections["moved"],d.state)
         observation.arrived.map { it.entityId } shouldBe listOf(ordinary)
         observation.verdict shouldBe Verdict.MATCH
+        observation.members.map { it.outcome } shouldBe listOf(CollectionMoveOutcome.ARRIVED, CollectionMoveOutcome.NO_MOVEMENT_OBSERVED)
         val next=context.copy(pipeline=context.pipeline.copy(storedCollections=context.pipeline.storedCollections+result.updatedCollections),
             objectReferences=context.objectReferences.authorize(result.events))
         val alias=d.services.effectExecutorRegistry.execute(result.state,GatherCardsEffect(CardSource.FromVariable("moved"),"later"),next)

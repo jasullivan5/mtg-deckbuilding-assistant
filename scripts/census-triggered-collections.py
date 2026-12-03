@@ -3,11 +3,28 @@
 from collections import defaultdict
 import json
 from pathlib import Path
+import re
 import sys
+
+
+def authoring_node(action, path):
+    prefix = action["path"] + "."
+    if not path.startswith(prefix):
+        return {}
+    node = action["native"]
+    for field, index in re.findall(r"\.(\w+)|\[(\d+)\]", path[len(prefix) - 1:]):
+        if field and isinstance(node, dict):
+            node = node.get(field)
+        elif index and isinstance(node, list) and int(index) < len(node):
+            node = node[int(index)]
+        else:
+            return {}
+    return node if isinstance(node, dict) else {}
 
 
 def census(report):
     groups = defaultdict(list)
+    movements = {fact["id"]: fact for fact in report["facts"] if fact["kind"] == "MOVE_OBJECT"}
     for action in report["actions"]:
         native = action["native"]
         if not isinstance(native, dict) or not native.get("trigger"):
@@ -25,7 +42,10 @@ def census(report):
             if stage.get("membership") == "NATIVE_MOVED_RESULT":
                 groups[f"result-use/{use['consumer']}/{use['support']}"].append(row)
             if use.get("requiredResultZone"):
-                groups["indexed-current-result"].append(row)
+                if use["index"] is not None:
+                    groups["indexed-current-result"].append(row)
+                else:
+                    groups[f"population-current-result/{use['consumer']}"].append(row)
             if use["consumer"] == "MOVEMENT":
                 maximum = stage.get("maximum")
                 bound = "unbounded" if maximum is None else "zero" if maximum == 0 else "one" if maximum == 1 else "multiple"
@@ -33,6 +53,28 @@ def census(report):
                 if bound == "one":
                     mode = (stage.get("selection") or {}).get("type", stage["membership"])
                     groups[f"singleton-selection/{mode}"].append(row)
+                if bound == "multiple":
+                    mode = (stage.get("selection") or {}).get("type", stage["membership"])
+                    scope = f"multiple/{use['support']}"
+                    groups[f"{scope}/bound/{maximum}"].append(row)
+                    groups[f"{scope}/selection/{mode}"].append(row)
+                    groups[f"{scope}/chooser/{stage.get('chooser') or 'not-a-selection-stage'}"].append(row)
+                    origin = stage
+                    while origin.get("inputId") in stages:
+                        origin = stages[origin["inputId"]]
+                    source = authoring_node(action, origin["path"]).get("source") or {}
+                    groups[f"{scope}/source/{source.get('type', 'unresolved')}"].append(row)
+                    results = [result for result in stages.values()
+                               if result["path"] == use["path"] and result["membership"] == "NATIVE_MOVED_RESULT"]
+                    if results:
+                        groups[f"{scope}/stores-result"].append(row)
+                    for fact_id in use["movementFactIds"]:
+                        fact = movements.get(fact_id)
+                        if fact is None:
+                            continue
+                        groups[f"{scope}/route/{stage.get('destinationZone') or stage.get('sourceZone')}-{fact.get('destinationZone')}"].append(row)
+                        groups[f"{scope}/movement-type/{fact['native'].get('moveType', 'Default')}"].append(row)
+                        groups[f"{scope}/destination/{fact.get('destinationController')}"].append(row)
     for outcome in report["eventOutcomes"]:
         move = outcome.get("movement") or {}
         binding = move.get("collection")
@@ -44,6 +86,12 @@ def census(report):
         groups[f"outcome/{verdict}"].append(row)
         groups[f"anchor/{outcome['event']['trigger']['type']}/{verdict}"].append(row)
         groups[f"route/{move['sourceZone']}-{move['requestedZone']}/{verdict}"].append(row)
+        if binding["maximum"] > 1:
+            groups[f"multiple-outcome/{verdict}"].append(row)
+            groups[f"multiple-anchor/{outcome['event']['trigger']['type']}/{verdict}"].append(row)
+            groups[f"multiple-route/{move['sourceZone']}-{move['requestedZone']}/{verdict}"].append(row)
+            if binding.get("movedResultStageId"):
+                groups[f"multiple-outcome-with-stored-result/{verdict}"].append(row)
         if binding.get("movedResultStageId"):
             groups[f"outcome-with-stored-result/{verdict}"].append(row)
     return {name: {
