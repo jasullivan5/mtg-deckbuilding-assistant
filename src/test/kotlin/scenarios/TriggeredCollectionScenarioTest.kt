@@ -85,8 +85,12 @@ class TriggeredCollectionScenarioTest : FunSpec({
         use.observeMovedMember(renewed.state, observation, ids).verdict shouldBe Verdict.NO_MATCH
 
         val empty = native.execute(d.state, move, ctx.copy(pipeline = PipelineState(storedCollections = mapOf(move.from to emptyList()))))
-        val emptyObservation = stage.observeMovement(empty.state, emptyList(), empty.events, emptyList())
-        use.observeMovedMember(empty.state, emptyObservation, emptyList()).verdict shouldBe Verdict.NO_MATCH
+        val absentResult = empty.updatedCollections[stage.variable]
+        absentResult shouldBe null
+        val emptyObservation = stage.observeMovement(empty.state, emptyList(), empty.events, absentResult)
+        use.observeMovedMember(empty.state, emptyObservation, absentResult).verdict shouldBe Verdict.UNKNOWN
+        val unattached = native.execute(empty.state, attach, ctx.copy(pipeline = PipelineState()))
+        unattached.state.getEntity(source)?.get<AttachedToComponent>()?.targetId shouldBe null
     }
 
     test("stored native result may identify a redirected card without witnessing battlefield arrival") {
