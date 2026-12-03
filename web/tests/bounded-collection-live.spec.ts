@@ -20,7 +20,7 @@ test('configured death response shows the collection bound and the exact native 
   await expect(detail.getByRole('heading', {name: 'Unlucky Witness'})).toBeVisible();
   const collection = detail.locator('summary').filter({hasText: /up to 2 members of the collection, if present, from the library to exile/i});
   await expect(collection).toBeVisible();
-  await expect(detail.getByText(/each selected object may move, stay put or go to another zone/i)).toBeVisible();
+  await expect(detail.getByText(/a replacement or entry restriction may change or prevent arrival/i)).toBeVisible();
   const evidence = detail.getByText('Original objective evidence', {exact: true});
   await evidence.click();
   await expect(detail.locator('pre')).toContainText('inputStageId');
