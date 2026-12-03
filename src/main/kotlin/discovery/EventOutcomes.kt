@@ -102,7 +102,9 @@ private fun operationDecisions(o: EventOutcome, event: Decision): List<Decision>
         Decision("same-ability-outcome",o.confidence,"MECHANICAL","${o.actionId} / ${o.path}; ${o.linkage}; unsupported conditions remain unresolved"),
         Decision("outcome-recipient",if (o.recipient == "UNKNOWN") Verdict.UNKNOWN else Verdict.MATCH,
             "MECHANICAL","Native outcome receiver=${o.recipient}; not a strategic value judgment"),
-        Decision("positive-outcome-quantity",o.positiveQuantity,"MECHANICAL","Positive native quantity required: ${o.quantity}")
+        Decision("positive-outcome-quantity",o.positiveQuantity,"MECHANICAL",o.movement?.collection?.let {
+            "The collection can have up to ${it.maximum} eligible member(s). It must contain an actual member for movement."
+        } ?: "Positive native quantity required: ${o.quantity}")
 )
 
 private val deathEvent = ZoneEventRequirement(Zone.BATTLEFIELD, Zone.GRAVEYARD, true, Controller.YOU, TokenStatus.NONTOKEN)

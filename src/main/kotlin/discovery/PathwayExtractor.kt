@@ -1262,7 +1262,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     }
 
     /** Uses are recorded before writes, so overwriting a variable cannot bind its own input. */
-    private fun traceCollectionUse(e: Effect,path: String,frame: Frame) {
+    private fun traceCollectionUse(e: Effect,path: String,frame: Frame): List<CollectionUse> {
         val refs=mutableListOf<Triple<String,String,Int?>>()
         when(e) {
             is GatherCardsEffect -> (e.source as? CardSource.FromVariable)?.let { refs+=Triple(it.variableName,"FROM_VARIABLE",null) }
@@ -1282,7 +1282,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             else -> null
         } as? EffectTarget.PipelineTarget
         if(target!=null) refs+=Triple(target.collectionName,"INDEXED_OBJECT",target.index)
-        if(refs.isEmpty()) return
+        if(refs.isEmpty()) return emptyList()
         val a=actions.indexOfLast { it.id==actionId }
         val uses=refs.map { (variable,kind,index) ->
             val producer=collectionStage(frame.collectionBindings[variable])
@@ -1293,12 +1293,66 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 if(producer?.membership==CollectionMembership.RETAINED_INPUT) "Original input IDs are not a successful-movement subset; current zones require native observation" else null)
             val maximum=listOfNotNull(producer?.maximum,frame.collectionMax[variable]).minOrNull()
             val impossible=index!=null && (index<0 || maximum?.let { index>=it }==true)
+            val resultZone = Zone.BATTLEFIELD.takeIf {
+                frame.event != null && index == 0 && maximum == 1 && problems.isEmpty() &&
+                    (e is GrantKeywordEffect || e is AttachEquipmentEffect) &&
+                    producer?.membership == CollectionMembership.NATIVE_MOVED_RESULT && producer.destinationZone == it &&
+                    directlyFollows(producer.path, path)
+            }
             CollectionUse(actionId,path,variable,producer?.id,kind,index,
                 if(index!=null && index<0) Verdict.NO_MATCH else if(problems.isNotEmpty()) Verdict.UNKNOWN else if(impossible) Verdict.NO_MATCH else Verdict.MATCH,
                 frame.assumptions+listOfNotNull(if(index!=null) "Member $index must exist in the actual collection and still reference the appropriate current game object" else null,
-                    "Native choices, filters, successful transitions and replacements determine actual membership; no movement or continuation is guaranteed"),problems)
+                    "Native choices, filters, successful transitions and replacements determine actual membership; no movement or continuation is guaranteed"),problems,
+                requiredResultZone = resultZone)
         }
         actions[a]=actions[a].copy(collectionUses=actions[a].collectionUses+uses)
+        return uses
+    }
+
+    private fun recordTriggeredCollectionMovement(effect: MoveCollectionEffect, fact: MechanicalFact,
+        frame: Frame, use: CollectionUse) {
+        val event = frame.event ?: return
+        if (frame.resolutionCost) return
+        val input = collectionStage(use.producerId) ?: return
+        val maximum = input.maximum?.takeIf { it <= 1 } ?: return
+        val destination = effect.destination as? CardDestination.ToZone ?: return
+        val source = input.destinationZone ?: input.sourceZone
+        val player = when {
+            destination.zone in setOf(Zone.LIBRARY, Zone.GRAVEYARD) ||
+                source == Zone.BATTLEFIELD && destination.zone in setOf(Zone.HAND, Zone.EXILE) ||
+                destination.zone == Zone.BATTLEFIELD && effect.underOwnersControl -> MovementDestinationPlayer.OWNER
+            destination.player == Player.You -> MovementDestinationPlayer.ABILITY_CONTROLLER
+            else -> MovementDestinationPlayer.UNRESOLVED
+        }
+        val result = effect.storeMovedAs?.let { collectionStage(frame.collectionBindings[it]) }
+            ?.takeIf { it.path == fact.path && it.membership == CollectionMembership.NATIVE_MOVED_RESULT && it.inputId == input.id }
+        // The stage owns the bound membership and zone. For example a top-of-library stage has
+        // its native zone and bound even when the legacy movement fact lacks that source scope.
+        val reasons = listOfNotNull(
+            "The producer does not establish an eligible member at this checkpoint.".takeIf {
+                use.support == Verdict.UNKNOWN || input.membership == CollectionMembership.RETAINED_INPUT || source == null
+            },
+            "The collection's destination player is unresolved.".takeIf { player == MovementDestinationPlayer.UNRESOLVED },
+            "This projection covers an ordinary move between different zones.".takeIf {
+                effect.moveType != MoveType.Default || source == destination.zone || effect.faceDown != null || effect.filter != null
+            },
+            "The payment, condition, grant or continuation remains unresolved.".takeIf {
+                frame.delayed || grantedSource || !frame.rootTargetSelection || frame.outcomeGuard == Verdict.UNKNOWN || frame.returnGuard == Verdict.UNKNOWN
+            }
+        )
+        val confidence = all(listOf(event.confidence, fact.confidence, use.support, frame.outcomeGuard, frame.returnGuard,
+            frame.operationGuard, if (reasons.isEmpty()) Verdict.MATCH else Verdict.UNKNOWN))
+        val original = source in setOf(Zone.GRAVEYARD, Zone.EXILE, Zone.HAND, Zone.LIBRARY, Zone.COMMAND)
+        eventOutcomes += EventOutcome("${fact.actionId}|${fact.path}|MOVE_OBJECT", fact.card, fact.face, fact.actionId, fact.path,
+            event, OutcomeKind.MOVE_OBJECT, DynamicAmount.DistinctEntitiesInCollections(listOf(effect.from)),
+            if (reasons.isEmpty()) "OBJECT" else "UNKNOWN",
+            confidence, if (maximum == 0) Verdict.NO_MATCH else Verdict.MATCH,
+            frame.optional || input.selection is SelectionMode.ChooseUpTo || input.selection == SelectionMode.ChooseAnyNumber,
+            fact.prerequisites + "Even a required selection can yield no member when no eligible object exists." +
+                "A move creates a new object generation. The input, stored result and actual requested-zone arrival are separate.",
+            fact.native, factId = fact.id, linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
+            unresolved = reasons, movement = TriggeredMovement(MovementSubject.COLLECTION, MovementCheckpoint.RESOLUTION_COLLECTION,
+                source, destination.zone, player, original, collection = CollectionMovementBinding(input.id, maximum, result?.id)))
     }
 
     private fun traceCollectionProduction(e: Effect,path: String,frame: Frame,movementFactIds: List<String>) {
@@ -1379,7 +1433,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     private fun walk(e: Effect,path: String,frame: Frame) {
         val instructionFactStart=facts.size
         recordTemporaryGrant(e,path,frame)
-        traceCollectionUse(e,path,frame)
+        val collectionUses = traceCollectionUse(e,path,frame)
         if(e is ExileUntilLeavesEffect || e is ExileWithAurasNotingCountersEffect ||
             e is MoveToZoneEffect && e.linkToSource || e is MoveCollectionEffect && e.linkToSource) linkedExileProducers++
         if (recordCounterInstruction(e, path, frame)) return
@@ -1672,10 +1726,16 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         }
         // Inspect only facts emitted by this instruction, rather than rescanning the catalog's
         // growing fact list for every collection stage and consumer.
-        val movements=facts.subList(instructionFactStart,facts.size).filter {
+        val movementFacts=facts.subList(instructionFactStart,facts.size).filter {
             it.actionId==actionId && it.path==path && it.kind==FactKind.MOVE_OBJECT
-        }.map { it.id }
+        }
+        val movements=movementFacts.map { it.id }
         traceCollectionProduction(e,path,frame,movements)
+        if (e is MoveCollectionEffect && frame.event != null) {
+            val fact = movementFacts.singleOrNull()
+            val use = collectionUses.singleOrNull()
+            if (fact != null && use != null) recordTriggeredCollectionMovement(e, fact, frame, use)
+        }
         val collectionAction=actions.indexOfLast { it.id==actionId }
         if(collectionAction>=0 && actions[collectionAction].collectionUses.any { it.path==path }) {
             actions[collectionAction]=actions[collectionAction].copy(collectionUses=actions[collectionAction].collectionUses.map { if(it.path==path) it.copy(movementFactIds=movements) else it })
