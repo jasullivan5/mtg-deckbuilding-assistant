@@ -1,0 +1,3914 @@
+{
+  "schemaVersion": 1,
+  "applicationBaseline": "5f59f49fe822026ba57ff11664395c12eaa78367",
+  "applicationTested": "3f998ccd2c8dcc07cb3c96f12640c6567afe1213",
+  "nativeEmptyObservationRetest": "53bedfcb8ca938b4df8eba8cd7d52f4d177c32d1",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "javaMajor": 25,
+  "maximumHeapMiB": 1024,
+  "checks": {
+    "kotlin": {
+      "tests": 1001,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 144,
+      "newCollectionTests": [
+        {
+          "class": "dev.mtg.assistant.discovery.TriggeredCollectionTest",
+          "tests": [
+            "retained native control hashes match the maintained definitions",
+            "required and optional one-member selections retain empty membership and original stage identity",
+            "native result and retained original input have distinct consumer prerequisites",
+            "an overwritten collection variable links only its local producer"
+          ],
+          "failures": 0
+        },
+        {
+          "class": "dev.mtg.assistant.TriggeredCollectionScenarioTest",
+          "tests": [
+            "native death chooses one among same-name objects or declines at resolution",
+            "a required native selection over an empty pool manufactures no graveyard return",
+            "native indexed attachment reads only the resulting object and cannot borrow another resolution's member",
+            "stored native result may identify a redirected card without witnessing battlefield arrival",
+            "native collection entry keeps the receiving controller distinct from the original owner"
+          ],
+          "failures": 0
+        }
+      ]
+    },
+    "focusedFirstRun": {
+      "tests": 21,
+      "failures": 1
+    },
+    "focusedRetest": {
+      "tests": 22,
+      "failures": 0
+    },
+    "nativeEmptyObservationRetest": {
+      "tests": 22,
+      "failures": 0
+    },
+    "catalog": {
+      "mode": "current",
+      "passed": true,
+      "currentChecksPassed": true,
+      "historicalFingerprintsMatch": false,
+      "actualEngineCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+      "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+      "checks": {
+        "judith-a": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "judith-b": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "judith-c": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-a": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-b": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-c": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "identicalDiffEmpty": true
+      }
+    },
+    "browser": {
+      "expected": 35,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "cliAndExplorerReportEqual": true,
+    "cliAndExplorerSelectedCardEqual": true,
+    "configuredReportSha256": "fa2a1044b54848a8fd7e5474b09d0cda50f4b354ed3c1f1d9859aa73d1f5afee",
+    "historicAuditSameAsBaseline": true,
+    "historicDeathReceiptObservations": 3,
+    "browserScreenshotSha256": "ee2d2b75dfa4fa7b345aa94415d5cf495e239de3298f8a4387ecb10c1869186a"
+  },
+  "measurement": {
+    "baseline": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "5f59f49fe822026ba57ff11664395c12eaa78367"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 20963,
+          "bytes": 13387291,
+          "counts": {
+            "CONFIRMED": 358,
+            "UNRESOLVED": 19753,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 30,
+            "Archfiend of the Dross": 11,
+            "Baneblade Scoundrel": 24,
+            "Black Market": 30,
+            "Bloodchief Ascension": 16,
+            "Cordial Vampire": 14,
+            "Fear of Lost Teeth": 16,
+            "Luminarch Aspirant": 3,
+            "Luminous Broodmoth": 5,
+            "Rancor": 22,
+            "Shivan Phoenix": 28,
+            "The Cauldron of Eternity": 6,
+            "Unruly Mob": 25
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 618496,
+            "used": 315043
+          }
+        },
+        "any-all": {
+          "durationMs": 17365,
+          "bytes": 15844729,
+          "counts": {
+            "CONFIRMED": 3167,
+            "UNRESOLVED": 15772,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 4,
+            "Archfiend of the Dross": 17,
+            "Baneblade Scoundrel": 5,
+            "Black Market": 26,
+            "Bloodchief Ascension": 22,
+            "Cordial Vampire": 25,
+            "Fear of Lost Teeth": 4,
+            "Luminarch Aspirant": 26,
+            "Luminous Broodmoth": 4,
+            "Rancor": 30,
+            "Shivan Phoenix": 29,
+            "The Cauldron of Eternity": 5,
+            "Unruly Mob": 25
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 618496,
+            "used": 316690
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 13837,
+          "bytes": 13387291,
+          "counts": {
+            "CONFIRMED": 358,
+            "UNRESOLVED": 19753,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 618496,
+            "used": 375116
+          }
+        },
+        "warm-any-all": {
+          "durationMs": 15186,
+          "bytes": 15844729,
+          "counts": {
+            "CONFIRMED": 3167,
+            "UNRESOLVED": 15772,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 618496,
+            "used": 439914
+          }
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "3f998ccd2c8dcc07cb3c96f12640c6567afe1213"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 21550,
+          "bytes": 13416652,
+          "counts": {
+            "CONFIRMED": 373,
+            "UNRESOLVED": 19738,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 18,
+            "Archfiend of the Dross": 36,
+            "Baneblade Scoundrel": 25,
+            "Black Market": 5,
+            "Bloodchief Ascension": 27,
+            "Brazen Upstart": 17,
+            "Cordial Vampire": 28,
+            "Death's Oasis": 7,
+            "Fear of Lost Teeth": 26,
+            "Luminarch Aspirant": 14,
+            "Luminous Broodmoth": 4,
+            "Rancor": 6,
+            "Shivan Phoenix": 19,
+            "The Cauldron of Eternity": 19,
+            "Unruly Mob": 27
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 624640,
+            "used": 384666
+          }
+        },
+        "any-all": {
+          "durationMs": 16397,
+          "bytes": 15874090,
+          "counts": {
+            "CONFIRMED": 3182,
+            "UNRESOLVED": 15757,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 3,
+            "Archfiend of the Dross": 14,
+            "Baneblade Scoundrel": 17,
+            "Black Market": 14,
+            "Bloodchief Ascension": 17,
+            "Brazen Upstart": 15,
+            "Cordial Vampire": 14,
+            "Death's Oasis": 6,
+            "Fear of Lost Teeth": 25,
+            "Luminarch Aspirant": 14,
+            "Luminous Broodmoth": 3,
+            "Rancor": 29,
+            "Shivan Phoenix": 15,
+            "The Cauldron of Eternity": 17,
+            "Unruly Mob": 14
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 624640,
+            "used": 531767
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 14195,
+          "bytes": 13416652,
+          "counts": {
+            "CONFIRMED": 373,
+            "UNRESOLVED": 19738,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 624640,
+            "used": 439239
+          }
+        },
+        "warm-any-all": {
+          "durationMs": 14617,
+          "bytes": 15874090,
+          "counts": {
+            "CONFIRMED": 3182,
+            "UNRESOLVED": 15757,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 624640,
+            "used": 519412
+          }
+        }
+      }
+    }
+  },
+  "census": {
+    "baseline": {
+      "physicalCards": 20143,
+      "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "groups": {
+        "movement/multiple/MATCH": {
+          "cards": 257,
+          "actions": 270,
+          "paths": 275,
+          "stages": 275,
+          "consumersOrOutcomes": 275,
+          "facts": 275
+        },
+        "movement/multiple/UNKNOWN": {
+          "cards": 170,
+          "actions": 175,
+          "paths": 185,
+          "stages": 185,
+          "consumersOrOutcomes": 185,
+          "facts": 185
+        },
+        "movement/one/MATCH": {
+          "cards": 858,
+          "actions": 909,
+          "paths": 933,
+          "stages": 930,
+          "consumersOrOutcomes": 933,
+          "facts": 933
+        },
+        "movement/one/UNKNOWN": {
+          "cards": 129,
+          "actions": 135,
+          "paths": 148,
+          "stages": 148,
+          "consumersOrOutcomes": 148,
+          "facts": 148
+        },
+        "movement/unbounded/UNKNOWN": {
+          "cards": 354,
+          "actions": 368,
+          "paths": 416,
+          "stages": 359,
+          "consumersOrOutcomes": 416,
+          "facts": 416
+        },
+        "result-use/COLLECTION_CONDITION/MATCH": {
+          "cards": 8,
+          "actions": 10,
+          "paths": 10,
+          "stages": 10,
+          "consumersOrOutcomes": 10,
+          "facts": 0
+        },
+        "result-use/COLLECTION_CONDITION/UNKNOWN": {
+          "cards": 6,
+          "actions": 6,
+          "paths": 6,
+          "stages": 6,
+          "consumersOrOutcomes": 6,
+          "facts": 0
+        },
+        "result-use/FILTER/MATCH": {
+          "cards": 3,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 0
+        },
+        "result-use/FILTER/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 4,
+          "stages": 3,
+          "consumersOrOutcomes": 4,
+          "facts": 0
+        },
+        "result-use/INDEXED_OBJECT/MATCH": {
+          "cards": 5,
+          "actions": 5,
+          "paths": 7,
+          "stages": 5,
+          "consumersOrOutcomes": 7,
+          "facts": 0
+        },
+        "result-use/INDEXED_OBJECT/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 4,
+          "stages": 3,
+          "consumersOrOutcomes": 4,
+          "facts": 1
+        },
+        "result-use/ITERATION/MATCH": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 0
+        },
+        "result-use/ITERATION/UNKNOWN": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 0
+        },
+        "result-use/MOVEMENT/UNKNOWN": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 4
+        },
+        "result-use/SELECTION/MATCH": {
+          "cards": 2,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 0
+        },
+        "result-use/SELECTION/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 0
+        },
+        "singleton-selection/COMPLEMENT": {
+          "cards": 11,
+          "actions": 12,
+          "paths": 16,
+          "stages": 16,
+          "consumersOrOutcomes": 16,
+          "facts": 16
+        },
+        "singleton-selection/ChooseExactly": {
+          "cards": 383,
+          "actions": 408,
+          "paths": 416,
+          "stages": 416,
+          "consumersOrOutcomes": 416,
+          "facts": 416
+        },
+        "singleton-selection/ChooseUpTo": {
+          "cards": 400,
+          "actions": 410,
+          "paths": 435,
+          "stages": 433,
+          "consumersOrOutcomes": 435,
+          "facts": 435
+        },
+        "singleton-selection/GATHERED": {
+          "cards": 164,
+          "actions": 175,
+          "paths": 179,
+          "stages": 178,
+          "consumersOrOutcomes": 179,
+          "facts": 179
+        },
+        "singleton-selection/MATCHING": {
+          "cards": 7,
+          "actions": 7,
+          "paths": 7,
+          "stages": 7,
+          "consumersOrOutcomes": 7,
+          "facts": 7
+        },
+        "singleton-selection/NATIVE_MOVED_RESULT": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "singleton-selection/RETAINED_INPUT": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "singleton-selection/Random": {
+          "cards": 21,
+          "actions": 22,
+          "paths": 22,
+          "stages": 22,
+          "consumersOrOutcomes": 22,
+          "facts": 22
+        },
+        "singleton-selection/SelectAll": {
+          "cards": 2,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "stage/ALIAS/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/ALIAS/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/COMPLEMENT/UNKNOWN": {
+          "cards": 208,
+          "actions": 216,
+          "paths": 245,
+          "stages": 245,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/GATHERED/MATCH": {
+          "cards": 542,
+          "actions": 572,
+          "paths": 579,
+          "stages": 579,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/GATHERED/UNKNOWN": {
+          "cards": 1107,
+          "actions": 1192,
+          "paths": 1234,
+          "stages": 1234,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/MATCHING/MATCH": {
+          "cards": 30,
+          "actions": 32,
+          "paths": 32,
+          "stages": 32,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/MATCHING/UNKNOWN": {
+          "cards": 87,
+          "actions": 90,
+          "paths": 107,
+          "stages": 107,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/NATIVE_MOVED_RESULT/MATCH": {
+          "cards": 39,
+          "actions": 43,
+          "paths": 43,
+          "stages": 43,
+          "consumersOrOutcomes": 0,
+          "facts": 43
+        },
+        "stage/NATIVE_MOVED_RESULT/UNKNOWN": {
+          "cards": 29,
+          "actions": 30,
+          "paths": 30,
+          "stages": 30,
+          "consumersOrOutcomes": 0,
+          "facts": 30
+        },
+        "stage/RETAINED_INPUT/UNKNOWN": {
+          "cards": 1501,
+          "actions": 1614,
+          "paths": 1957,
+          "stages": 1957,
+          "consumersOrOutcomes": 0,
+          "facts": 1957
+        },
+        "stage/SELECTED/MATCH": {
+          "cards": 845,
+          "actions": 893,
+          "paths": 917,
+          "stages": 917,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/SELECTED/UNKNOWN": {
+          "cards": 233,
+          "actions": 239,
+          "paths": 267,
+          "stages": 267,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stages": {
+          "cards": 1634,
+          "actions": 1771,
+          "paths": 5095,
+          "stages": 5413,
+          "consumersOrOutcomes": 0,
+          "facts": 1957
+        },
+        "use/COLLECTION_CONDITION": {
+          "cards": 80,
+          "actions": 86,
+          "paths": 87,
+          "stages": 82,
+          "consumersOrOutcomes": 87,
+          "facts": 0
+        },
+        "use/FILTER": {
+          "cards": 116,
+          "actions": 121,
+          "paths": 139,
+          "stages": 106,
+          "consumersOrOutcomes": 139,
+          "facts": 0
+        },
+        "use/FROM_VARIABLE": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 0
+        },
+        "use/INDEXED_OBJECT": {
+          "cards": 97,
+          "actions": 98,
+          "paths": 107,
+          "stages": 19,
+          "consumersOrOutcomes": 107,
+          "facts": 10
+        },
+        "use/ITERATION": {
+          "cards": 46,
+          "actions": 47,
+          "paths": 48,
+          "stages": 33,
+          "consumersOrOutcomes": 48,
+          "facts": 0
+        },
+        "use/MOVEMENT": {
+          "cards": 1501,
+          "actions": 1614,
+          "paths": 1957,
+          "stages": 1897,
+          "consumersOrOutcomes": 1957,
+          "facts": 1957
+        },
+        "use/SELECTION": {
+          "cards": 1055,
+          "actions": 1112,
+          "paths": 1184,
+          "stages": 1177,
+          "consumersOrOutcomes": 1184,
+          "facts": 0
+        }
+      }
+    },
+    "candidate": {
+      "physicalCards": 20143,
+      "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "groups": {
+        "anchor/AbilityActivatedEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/AnyOfEvents/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/AnyOfEvents/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/AttackEvent/MATCH": {
+          "cards": 43,
+          "actions": 43,
+          "paths": 43,
+          "stages": 43,
+          "consumersOrOutcomes": 43,
+          "facts": 43
+        },
+        "anchor/AttackEvent/UNKNOWN": {
+          "cards": 58,
+          "actions": 58,
+          "paths": 63,
+          "stages": 62,
+          "consumersOrOutcomes": 63,
+          "facts": 63
+        },
+        "anchor/BecameRenownedEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/BecomesBlockedEvent/UNKNOWN": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/BecomesTargetEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/BecomesTargetEvent/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 5,
+          "stages": 5,
+          "consumersOrOutcomes": 5,
+          "facts": 5
+        },
+        "anchor/BecomesUnblockedEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/BlockEvent/MATCH": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/BlockEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/BlocksOrBecomesBlockedByEvent/UNKNOWN": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/CardsPutIntoGraveyardFromLibraryEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/CaseSolvedEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/CastThisSpellEvent/MATCH": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/CastThisSpellEvent/UNKNOWN": {
+          "cards": 5,
+          "actions": 5,
+          "paths": 6,
+          "stages": 6,
+          "consumersOrOutcomes": 6,
+          "facts": 6
+        },
+        "anchor/CommitCrimeEvent/MATCH": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/CommitCrimeEvent/UNKNOWN": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/CounterSpellEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/CountersPlacedEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/CountersPlacedEvent/UNKNOWN": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/CreatureTurnedFaceUpEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/CreaturesYouControlDiedEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/CycleEvent/MATCH": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/DamageReceivedEvent/MATCH": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/DamageReceivedEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/DealsDamageEvent/MATCH": {
+          "cards": 28,
+          "actions": 29,
+          "paths": 30,
+          "stages": 30,
+          "consumersOrOutcomes": 30,
+          "facts": 30
+        },
+        "anchor/DealsDamageEvent/UNKNOWN": {
+          "cards": 49,
+          "actions": 49,
+          "paths": 50,
+          "stages": 50,
+          "consumersOrOutcomes": 50,
+          "facts": 50
+        },
+        "anchor/DiscardEvent/MATCH": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/DiscardEvent/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/DoorUnlockedEvent/MATCH": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/DoorUnlockedEvent/UNKNOWN": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 4
+        },
+        "anchor/ExertedEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/ExertedEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/ExploredEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/LandPlayedEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/LandPlayedEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/LifeLossEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/MutateEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/MutateEvent/UNKNOWN": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/NthSpellCastEvent/MATCH": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/NthSpellCastEvent/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/OneOrMoreDealCombatDamageToPlayerEvent/MATCH": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/OneOrMoreDealCombatDamageToPlayerEvent/UNKNOWN": {
+          "cards": 6,
+          "actions": 6,
+          "paths": 6,
+          "stages": 6,
+          "consumersOrOutcomes": 6,
+          "facts": 6
+        },
+        "anchor/PermanentsSacrificedEvent/MATCH": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/PermanentsSacrificedEvent/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/RoomFullyUnlockedEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "anchor/ScriedEvent/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/SpellCastEvent/MATCH": {
+          "cards": 9,
+          "actions": 10,
+          "paths": 10,
+          "stages": 10,
+          "consumersOrOutcomes": 10,
+          "facts": 10
+        },
+        "anchor/SpellCastEvent/UNKNOWN": {
+          "cards": 17,
+          "actions": 17,
+          "paths": 17,
+          "stages": 17,
+          "consumersOrOutcomes": 17,
+          "facts": 17
+        },
+        "anchor/StepEvent/MATCH": {
+          "cards": 39,
+          "actions": 39,
+          "paths": 40,
+          "stages": 40,
+          "consumersOrOutcomes": 40,
+          "facts": 40
+        },
+        "anchor/StepEvent/UNKNOWN": {
+          "cards": 71,
+          "actions": 71,
+          "paths": 76,
+          "stages": 76,
+          "consumersOrOutcomes": 76,
+          "facts": 76
+        },
+        "anchor/TapEvent/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "anchor/TapEvent/UNKNOWN": {
+          "cards": 10,
+          "actions": 10,
+          "paths": 10,
+          "stages": 10,
+          "consumersOrOutcomes": 10,
+          "facts": 10
+        },
+        "anchor/TransformEvent/MATCH": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 4
+        },
+        "anchor/TransformEvent/UNKNOWN": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "anchor/TurnFaceUpEvent/MATCH": {
+          "cards": 7,
+          "actions": 7,
+          "paths": 7,
+          "stages": 7,
+          "consumersOrOutcomes": 7,
+          "facts": 7
+        },
+        "anchor/YouAttackEvent/MATCH": {
+          "cards": 5,
+          "actions": 5,
+          "paths": 5,
+          "stages": 5,
+          "consumersOrOutcomes": 5,
+          "facts": 5
+        },
+        "anchor/YouAttackEvent/UNKNOWN": {
+          "cards": 9,
+          "actions": 9,
+          "paths": 9,
+          "stages": 9,
+          "consumersOrOutcomes": 9,
+          "facts": 9
+        },
+        "anchor/ZoneChangeEvent/MATCH": {
+          "cards": 260,
+          "actions": 262,
+          "paths": 266,
+          "stages": 266,
+          "consumersOrOutcomes": 266,
+          "facts": 266
+        },
+        "anchor/ZoneChangeEvent/UNKNOWN": {
+          "cards": 324,
+          "actions": 331,
+          "paths": 355,
+          "stages": 353,
+          "consumersOrOutcomes": 355,
+          "facts": 355
+        },
+        "indexed-current-result": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 0,
+          "examples": [
+            "Cryptic Coat",
+            "Kheru Lich Lord",
+            "Winota, Joiner of Forces"
+          ]
+        },
+        "movement/multiple/MATCH": {
+          "cards": 257,
+          "actions": 270,
+          "paths": 275,
+          "stages": 275,
+          "consumersOrOutcomes": 275,
+          "facts": 275
+        },
+        "movement/multiple/UNKNOWN": {
+          "cards": 170,
+          "actions": 175,
+          "paths": 185,
+          "stages": 185,
+          "consumersOrOutcomes": 185,
+          "facts": 185
+        },
+        "movement/one/MATCH": {
+          "cards": 858,
+          "actions": 909,
+          "paths": 933,
+          "stages": 930,
+          "consumersOrOutcomes": 933,
+          "facts": 933
+        },
+        "movement/one/UNKNOWN": {
+          "cards": 129,
+          "actions": 135,
+          "paths": 148,
+          "stages": 148,
+          "consumersOrOutcomes": 148,
+          "facts": 148
+        },
+        "movement/unbounded/UNKNOWN": {
+          "cards": 354,
+          "actions": 368,
+          "paths": 416,
+          "stages": 359,
+          "consumersOrOutcomes": 416,
+          "facts": 416
+        },
+        "outcome-with-stored-result/MATCH": {
+          "cards": 16,
+          "actions": 17,
+          "paths": 17,
+          "stages": 17,
+          "consumersOrOutcomes": 17,
+          "facts": 17
+        },
+        "outcome-with-stored-result/UNKNOWN": {
+          "cards": 34,
+          "actions": 35,
+          "paths": 35,
+          "stages": 35,
+          "consumersOrOutcomes": 35,
+          "facts": 35
+        },
+        "outcome/MATCH": {
+          "cards": 413,
+          "actions": 436,
+          "paths": 442,
+          "stages": 442,
+          "consumersOrOutcomes": 442,
+          "facts": 442,
+          "examples": [
+            "Aang, at the Crossroads",
+            "Abbot of Keral Keep",
+            "Aberrant Researcher",
+            "Acolyte of Affliction",
+            "Airbender Ascension",
+            "Alania's Pathmaker",
+            "Altar of the Brood",
+            "Ambitious Farmhand"
+          ]
+        },
+        "outcome/UNKNOWN": {
+          "cards": 569,
+          "actions": 597,
+          "paths": 637,
+          "stages": 634,
+          "consumersOrOutcomes": 637,
+          "facts": 637,
+          "examples": [
+            "Aang, Airbending Master",
+            "Aang, Swift Savior",
+            "Aang, the Last Airbender",
+            "Abhorrent Oculus",
+            "Abomination of Gudul",
+            "Abyssal Nightstalker",
+            "Academy Wall",
+            "Acclaimed Contender"
+          ]
+        },
+        "result-use/COLLECTION_CONDITION/MATCH": {
+          "cards": 8,
+          "actions": 10,
+          "paths": 10,
+          "stages": 10,
+          "consumersOrOutcomes": 10,
+          "facts": 0
+        },
+        "result-use/COLLECTION_CONDITION/UNKNOWN": {
+          "cards": 6,
+          "actions": 6,
+          "paths": 6,
+          "stages": 6,
+          "consumersOrOutcomes": 6,
+          "facts": 0
+        },
+        "result-use/FILTER/MATCH": {
+          "cards": 3,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 0
+        },
+        "result-use/FILTER/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 4,
+          "stages": 3,
+          "consumersOrOutcomes": 4,
+          "facts": 0
+        },
+        "result-use/INDEXED_OBJECT/MATCH": {
+          "cards": 5,
+          "actions": 5,
+          "paths": 7,
+          "stages": 5,
+          "consumersOrOutcomes": 7,
+          "facts": 0
+        },
+        "result-use/INDEXED_OBJECT/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 4,
+          "stages": 3,
+          "consumersOrOutcomes": 4,
+          "facts": 1
+        },
+        "result-use/ITERATION/MATCH": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 0
+        },
+        "result-use/ITERATION/UNKNOWN": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 0
+        },
+        "result-use/MOVEMENT/UNKNOWN": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 4
+        },
+        "result-use/SELECTION/MATCH": {
+          "cards": 2,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 0
+        },
+        "result-use/SELECTION/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 0
+        },
+        "route/Battlefield-Battlefield/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "route/Battlefield-Exile/MATCH": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 4
+        },
+        "route/Battlefield-Exile/UNKNOWN": {
+          "cards": 13,
+          "actions": 13,
+          "paths": 13,
+          "stages": 13,
+          "consumersOrOutcomes": 13,
+          "facts": 13
+        },
+        "route/Battlefield-Graveyard/UNKNOWN": {
+          "cards": 19,
+          "actions": 19,
+          "paths": 20,
+          "stages": 20,
+          "consumersOrOutcomes": 20,
+          "facts": 20
+        },
+        "route/Battlefield-Hand/MATCH": {
+          "cards": 27,
+          "actions": 27,
+          "paths": 27,
+          "stages": 27,
+          "consumersOrOutcomes": 27,
+          "facts": 27
+        },
+        "route/Battlefield-Hand/UNKNOWN": {
+          "cards": 8,
+          "actions": 8,
+          "paths": 8,
+          "stages": 8,
+          "consumersOrOutcomes": 8,
+          "facts": 8
+        },
+        "route/Command-Battlefield/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "route/Exile-Graveyard/UNKNOWN": {
+          "cards": 5,
+          "actions": 5,
+          "paths": 5,
+          "stages": 5,
+          "consumersOrOutcomes": 5,
+          "facts": 5
+        },
+        "route/Graveyard-Battlefield/MATCH": {
+          "cards": 10,
+          "actions": 12,
+          "paths": 12,
+          "stages": 12,
+          "consumersOrOutcomes": 12,
+          "facts": 12
+        },
+        "route/Graveyard-Battlefield/UNKNOWN": {
+          "cards": 7,
+          "actions": 8,
+          "paths": 8,
+          "stages": 8,
+          "consumersOrOutcomes": 8,
+          "facts": 8
+        },
+        "route/Graveyard-Exile/MATCH": {
+          "cards": 17,
+          "actions": 20,
+          "paths": 20,
+          "stages": 20,
+          "consumersOrOutcomes": 20,
+          "facts": 20
+        },
+        "route/Graveyard-Exile/UNKNOWN": {
+          "cards": 8,
+          "actions": 9,
+          "paths": 9,
+          "stages": 9,
+          "consumersOrOutcomes": 9,
+          "facts": 9
+        },
+        "route/Graveyard-Hand/MATCH": {
+          "cards": 12,
+          "actions": 13,
+          "paths": 13,
+          "stages": 13,
+          "consumersOrOutcomes": 13,
+          "facts": 13
+        },
+        "route/Graveyard-Hand/UNKNOWN": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "route/Graveyard-Library/MATCH": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "route/Graveyard-Library/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "route/Hand-Battlefield/MATCH": {
+          "cards": 27,
+          "actions": 28,
+          "paths": 29,
+          "stages": 29,
+          "consumersOrOutcomes": 29,
+          "facts": 29
+        },
+        "route/Hand-Battlefield/UNKNOWN": {
+          "cards": 14,
+          "actions": 14,
+          "paths": 14,
+          "stages": 14,
+          "consumersOrOutcomes": 14,
+          "facts": 14
+        },
+        "route/Hand-Exile/MATCH": {
+          "cards": 7,
+          "actions": 7,
+          "paths": 7,
+          "stages": 7,
+          "consumersOrOutcomes": 7,
+          "facts": 7
+        },
+        "route/Hand-Exile/UNKNOWN": {
+          "cards": 12,
+          "actions": 12,
+          "paths": 12,
+          "stages": 12,
+          "consumersOrOutcomes": 12,
+          "facts": 12
+        },
+        "route/Hand-Graveyard/UNKNOWN": {
+          "cards": 247,
+          "actions": 267,
+          "paths": 272,
+          "stages": 272,
+          "consumersOrOutcomes": 272,
+          "facts": 272
+        },
+        "route/Hand-Library/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "route/Hand-Library/UNKNOWN": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "stages": 4,
+          "consumersOrOutcomes": 4,
+          "facts": 4
+        },
+        "route/Library-Battlefield/MATCH": {
+          "cards": 58,
+          "actions": 62,
+          "paths": 62,
+          "stages": 62,
+          "consumersOrOutcomes": 62,
+          "facts": 62
+        },
+        "route/Library-Battlefield/UNKNOWN": {
+          "cards": 61,
+          "actions": 62,
+          "paths": 63,
+          "stages": 63,
+          "consumersOrOutcomes": 63,
+          "facts": 63
+        },
+        "route/Library-Exile/MATCH": {
+          "cards": 58,
+          "actions": 63,
+          "paths": 64,
+          "stages": 64,
+          "consumersOrOutcomes": 64,
+          "facts": 64
+        },
+        "route/Library-Exile/UNKNOWN": {
+          "cards": 45,
+          "actions": 46,
+          "paths": 46,
+          "stages": 46,
+          "consumersOrOutcomes": 46,
+          "facts": 46
+        },
+        "route/Library-Graveyard/MATCH": {
+          "cards": 27,
+          "actions": 31,
+          "paths": 33,
+          "stages": 33,
+          "consumersOrOutcomes": 33,
+          "facts": 33
+        },
+        "route/Library-Graveyard/UNKNOWN": {
+          "cards": 10,
+          "actions": 12,
+          "paths": 14,
+          "stages": 14,
+          "consumersOrOutcomes": 14,
+          "facts": 14
+        },
+        "route/Library-Hand/MATCH": {
+          "cards": 163,
+          "actions": 166,
+          "paths": 166,
+          "stages": 166,
+          "consumersOrOutcomes": 166,
+          "facts": 166
+        },
+        "route/Library-Hand/UNKNOWN": {
+          "cards": 58,
+          "actions": 58,
+          "paths": 65,
+          "stages": 65,
+          "consumersOrOutcomes": 65,
+          "facts": 65
+        },
+        "route/Library-Library/UNKNOWN": {
+          "cards": 39,
+          "actions": 39,
+          "paths": 39,
+          "stages": 39,
+          "consumersOrOutcomes": 39,
+          "facts": 39
+        },
+        "route/None-Battlefield/UNKNOWN": {
+          "cards": 13,
+          "actions": 13,
+          "paths": 14,
+          "stages": 14,
+          "consumersOrOutcomes": 14,
+          "facts": 14
+        },
+        "route/None-Exile/UNKNOWN": {
+          "cards": 15,
+          "actions": 16,
+          "paths": 16,
+          "stages": 16,
+          "consumersOrOutcomes": 16,
+          "facts": 16
+        },
+        "route/None-Graveyard/UNKNOWN": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "route/None-Hand/UNKNOWN": {
+          "cards": 6,
+          "actions": 7,
+          "paths": 7,
+          "stages": 7,
+          "consumersOrOutcomes": 7,
+          "facts": 7
+        },
+        "route/Sideboard-Hand/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "route/Sideboard-Hand/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "singleton-selection/COMPLEMENT": {
+          "cards": 11,
+          "actions": 12,
+          "paths": 16,
+          "stages": 16,
+          "consumersOrOutcomes": 16,
+          "facts": 16
+        },
+        "singleton-selection/ChooseExactly": {
+          "cards": 383,
+          "actions": 408,
+          "paths": 416,
+          "stages": 416,
+          "consumersOrOutcomes": 416,
+          "facts": 416
+        },
+        "singleton-selection/ChooseUpTo": {
+          "cards": 400,
+          "actions": 410,
+          "paths": 435,
+          "stages": 433,
+          "consumersOrOutcomes": 435,
+          "facts": 435
+        },
+        "singleton-selection/GATHERED": {
+          "cards": 164,
+          "actions": 175,
+          "paths": 179,
+          "stages": 178,
+          "consumersOrOutcomes": 179,
+          "facts": 179
+        },
+        "singleton-selection/MATCHING": {
+          "cards": 7,
+          "actions": 7,
+          "paths": 7,
+          "stages": 7,
+          "consumersOrOutcomes": 7,
+          "facts": 7
+        },
+        "singleton-selection/NATIVE_MOVED_RESULT": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 1,
+          "facts": 1
+        },
+        "singleton-selection/RETAINED_INPUT": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 2
+        },
+        "singleton-selection/Random": {
+          "cards": 21,
+          "actions": 22,
+          "paths": 22,
+          "stages": 22,
+          "consumersOrOutcomes": 22,
+          "facts": 22
+        },
+        "singleton-selection/SelectAll": {
+          "cards": 2,
+          "actions": 3,
+          "paths": 3,
+          "stages": 3,
+          "consumersOrOutcomes": 3,
+          "facts": 3
+        },
+        "stage/ALIAS/MATCH": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/ALIAS/UNKNOWN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "stages": 1,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/COMPLEMENT/UNKNOWN": {
+          "cards": 208,
+          "actions": 216,
+          "paths": 245,
+          "stages": 245,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/GATHERED/MATCH": {
+          "cards": 542,
+          "actions": 572,
+          "paths": 579,
+          "stages": 579,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/GATHERED/UNKNOWN": {
+          "cards": 1107,
+          "actions": 1192,
+          "paths": 1234,
+          "stages": 1234,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/MATCHING/MATCH": {
+          "cards": 30,
+          "actions": 32,
+          "paths": 32,
+          "stages": 32,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/MATCHING/UNKNOWN": {
+          "cards": 87,
+          "actions": 90,
+          "paths": 107,
+          "stages": 107,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/NATIVE_MOVED_RESULT/MATCH": {
+          "cards": 39,
+          "actions": 43,
+          "paths": 43,
+          "stages": 43,
+          "consumersOrOutcomes": 0,
+          "facts": 43
+        },
+        "stage/NATIVE_MOVED_RESULT/UNKNOWN": {
+          "cards": 29,
+          "actions": 30,
+          "paths": 30,
+          "stages": 30,
+          "consumersOrOutcomes": 0,
+          "facts": 30
+        },
+        "stage/RETAINED_INPUT/UNKNOWN": {
+          "cards": 1501,
+          "actions": 1614,
+          "paths": 1957,
+          "stages": 1957,
+          "consumersOrOutcomes": 0,
+          "facts": 1957
+        },
+        "stage/SELECTED/MATCH": {
+          "cards": 845,
+          "actions": 893,
+          "paths": 917,
+          "stages": 917,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stage/SELECTED/UNKNOWN": {
+          "cards": 233,
+          "actions": 239,
+          "paths": 267,
+          "stages": 267,
+          "consumersOrOutcomes": 0,
+          "facts": 0
+        },
+        "stages": {
+          "cards": 1634,
+          "actions": 1771,
+          "paths": 5095,
+          "stages": 5413,
+          "consumersOrOutcomes": 0,
+          "facts": 1957
+        },
+        "use/COLLECTION_CONDITION": {
+          "cards": 80,
+          "actions": 86,
+          "paths": 87,
+          "stages": 82,
+          "consumersOrOutcomes": 87,
+          "facts": 0
+        },
+        "use/FILTER": {
+          "cards": 116,
+          "actions": 121,
+          "paths": 139,
+          "stages": 106,
+          "consumersOrOutcomes": 139,
+          "facts": 0
+        },
+        "use/FROM_VARIABLE": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "stages": 2,
+          "consumersOrOutcomes": 2,
+          "facts": 0
+        },
+        "use/INDEXED_OBJECT": {
+          "cards": 97,
+          "actions": 98,
+          "paths": 107,
+          "stages": 19,
+          "consumersOrOutcomes": 107,
+          "facts": 10
+        },
+        "use/ITERATION": {
+          "cards": 46,
+          "actions": 47,
+          "paths": 48,
+          "stages": 33,
+          "consumersOrOutcomes": 48,
+          "facts": 0
+        },
+        "use/MOVEMENT": {
+          "cards": 1501,
+          "actions": 1614,
+          "paths": 1957,
+          "stages": 1897,
+          "consumersOrOutcomes": 1957,
+          "facts": 1957
+        },
+        "use/SELECTION": {
+          "cards": 1055,
+          "actions": 1112,
+          "paths": 1184,
+          "stages": 1177,
+          "consumersOrOutcomes": 1184,
+          "facts": 0
+        }
+      }
+    }
+  },
+  "discover": {
+    "configuredResponses": {
+      "before": {
+        "eligiblePhysicalCards": 20137,
+        "matchingPhysicalCards": 358,
+        "actionIds": 1105,
+        "nativeActionPaths": 1354,
+        "rowVerdicts": {
+          "UNKNOWN": 926,
+          "MATCH": 390,
+          "NO_MATCH": 38
+        },
+        "matchingOperations": {
+          "GAIN_LIFE": 42,
+          "FORCED_SACRIFICE": 4,
+          "CREATE_TOKEN": 123,
+          "DRAW_CARDS": 46,
+          "LOSE_LIFE": 33,
+          "MOVE_OBJECT": 74,
+          "PLACE_COUNTERS": 44,
+          "DEAL_PLAYER_DAMAGE": 24
+        }
+      },
+      "after": {
+        "eligiblePhysicalCards": 20137,
+        "matchingPhysicalCards": 373,
+        "actionIds": 1105,
+        "nativeActionPaths": 1458,
+        "rowVerdicts": {
+          "UNKNOWN": 1013,
+          "MATCH": 407,
+          "NO_MATCH": 38
+        },
+        "matchingOperations": {
+          "GAIN_LIFE": 42,
+          "FORCED_SACRIFICE": 4,
+          "CREATE_TOKEN": 123,
+          "DRAW_CARDS": 46,
+          "LOSE_LIFE": 33,
+          "MOVE_OBJECT": 91,
+          "PLACE_COUNTERS": 44,
+          "DEAL_PLAYER_DAMAGE": 24
+        }
+      },
+      "pathVerdictChanges": {
+        "NO_ROW to MATCH": 16,
+        "NO_ROW to UNKNOWN": 136,
+        "UNKNOWN to MATCH": 1,
+        "UNKNOWN to NO_ROW": 48
+      }
+    },
+    "sharedOutcomes": {
+      "newOutcomeRows": 1079,
+      "amendedOutcomeRows": 0,
+      "removedOutcomeRows": 0,
+      "distinctCardsWithNewOrAmendedEvidence": 959,
+      "changedKinds": {
+        "MOVE_OBJECT": 1079
+      },
+      "typedBindings": {},
+      "changedEventAnchors": {
+        "*→Battlefield": 560,
+        "AbilityActivatedEvent": 1,
+        "AnyOfEvents": 4,
+        "AttackEvent": 106,
+        "Battlefield→*": 3,
+        "Battlefield→Exile": 1,
+        "Battlefield→Graveyard": 56,
+        "BecameRenownedEvent": 1,
+        "BecomesBlockedEvent": 2,
+        "BecomesTargetEvent": 6,
+        "BecomesUnblockedEvent": 1,
+        "BlockEvent": 3,
+        "BlocksOrBecomesBlockedByEvent": 2,
+        "CardsPutIntoGraveyardFromLibraryEvent": 1,
+        "CaseSolvedEvent": 1,
+        "CastThisSpellEvent": 9,
+        "CommitCrimeEvent": 4,
+        "CounterSpellEvent": 1,
+        "CountersPlacedEvent": 3,
+        "CreatureTurnedFaceUpEvent": 1,
+        "CreaturesYouControlDiedEvent": 1,
+        "CycleEvent": 2,
+        "DamageReceivedEvent": 3,
+        "DealsDamageEvent": 80,
+        "DiscardEvent": 5,
+        "DoorUnlockedEvent": 6,
+        "ExertedEvent": 2,
+        "ExploredEvent": 1,
+        "Graveyard→*": 1,
+        "LandPlayedEvent": 2,
+        "LifeLossEvent": 1,
+        "MutateEvent": 3,
+        "NthSpellCastEvent": 6,
+        "OneOrMoreDealCombatDamageToPlayerEvent": 9,
+        "PermanentsSacrificedEvent": 6,
+        "RoomFullyUnlockedEvent": 2,
+        "ScriedEvent": 1,
+        "SpellCastEvent": 27,
+        "StepEvent": 116,
+        "TapEvent": 11,
+        "TransformEvent": 7,
+        "TurnFaceUpEvent": 7,
+        "YouAttackEvent": 14
+      },
+      "locallySupportedChangedRowsByAnchor": {
+        "*→Battlefield": 244,
+        "AbilityActivatedEvent": 1,
+        "AnyOfEvents": 1,
+        "AttackEvent": 43,
+        "Battlefield→*": 2,
+        "Battlefield→Graveyard": 20,
+        "BecameRenownedEvent": 1,
+        "BecomesTargetEvent": 1,
+        "BlockEvent": 2,
+        "CaseSolvedEvent": 1,
+        "CastThisSpellEvent": 3,
+        "CommitCrimeEvent": 2,
+        "CountersPlacedEvent": 1,
+        "CreaturesYouControlDiedEvent": 1,
+        "CycleEvent": 2,
+        "DamageReceivedEvent": 2,
+        "DealsDamageEvent": 30,
+        "DiscardEvent": 2,
+        "DoorUnlockedEvent": 2,
+        "ExertedEvent": 1,
+        "ExploredEvent": 1,
+        "LandPlayedEvent": 1,
+        "LifeLossEvent": 1,
+        "MutateEvent": 1,
+        "NthSpellCastEvent": 3,
+        "OneOrMoreDealCombatDamageToPlayerEvent": 3,
+        "PermanentsSacrificedEvent": 3,
+        "SpellCastEvent": 10,
+        "StepEvent": 40,
+        "TapEvent": 1,
+        "TransformEvent": 4,
+        "TurnFaceUpEvent": 7,
+        "YouAttackEvent": 5
+      }
+    },
+    "unresolvedCensus": {
+      "baseline": {
+        "continuation": {
+          "rows": 22,
+          "cards": 21,
+          "actionIds": 21,
+          "nativeActionPaths": 22
+        },
+        "event-binding/AnyOfEvents": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/CardsPutIntoGraveyardEvent": {
+          "rows": 9,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 9
+        },
+        "event-binding/CreatureDealtDamageBySourceDiesEvent": {
+          "rows": 19,
+          "cards": 13,
+          "actionIds": 13,
+          "nativeActionPaths": 19
+        },
+        "event-binding/CreaturesYouControlDiedEvent": {
+          "rows": 19,
+          "cards": 15,
+          "actionIds": 15,
+          "nativeActionPaths": 19
+        },
+        "event-binding/ExploitedEvent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/PermanentsSacrificedEvent": {
+          "rows": 91,
+          "cards": 72,
+          "actionIds": 73,
+          "nativeActionPaths": 91
+        },
+        "event-binding/ZoneChangeEvent": {
+          "rows": 51,
+          "cards": 40,
+          "actionIds": 40,
+          "nativeActionPaths": 51
+        },
+        "operation-or-branch-prerequisite": {
+          "rows": 127,
+          "cards": 99,
+          "actionIds": 101,
+          "nativeActionPaths": 127
+        },
+        "operation/AddColor": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/AddColorlessMana": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/AddCreatureType": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Amass": {
+          "rows": 6,
+          "cards": 6,
+          "actionIds": 6,
+          "nativeActionPaths": 6
+        },
+        "operation/AnimateLand": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/AttachEquipment": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/BecomeCreature": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CantBlockTargetCreatures": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CastFromCollectionWithoutPayingCost": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ChooseOpponentForSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Clash": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CollectEvidence": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Composite": {
+          "rows": 166,
+          "cards": 163,
+          "actionIds": 166,
+          "nativeActionPaths": 166
+        },
+        "operation/Connive": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateAuraToken": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateDelayedTrigger": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/DealDamage": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/Discover": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DistributeCountersAmongTargets": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DrainLife": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/EachPlayerDrawsForDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/EmitBendEvent": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/EmitLibrarySearchedEvent": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/ExileAndReturnTransformed": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Explore": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Fight": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Flip": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ForEach": {
+          "rows": 17,
+          "cards": 17,
+          "actionIds": 17,
+          "nativeActionPaths": 17
+        },
+        "operation/GainControl": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Gate.MayPayX": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Gated": {
+          "rows": 24,
+          "cards": 23,
+          "actionIds": 24,
+          "nativeActionPaths": 24
+        },
+        "operation/GatherCards": {
+          "rows": 17,
+          "cards": 16,
+          "actionIds": 16,
+          "nativeActionPaths": 17
+        },
+        "operation/GrantKeyword": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/GrantMayPlayFromExile": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/GrantTriggeredAbility": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/IncrementAbilityResolutionCount": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Investigate": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Learn": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/LinkCollectionToPermanent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/LoseGame": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/MassAnimate": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Modal": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ModifyStats": {
+          "rows": 12,
+          "cards": 12,
+          "actionIds": 12,
+          "nativeActionPaths": 12
+        },
+        "operation/MoveAllLastKnownCounters": {
+          "rows": 17,
+          "cards": 17,
+          "actionIds": 17,
+          "nativeActionPaths": 17
+        },
+        "operation/MoveCollection": {
+          "rows": 16,
+          "cards": 14,
+          "actionIds": 14,
+          "nativeActionPaths": 16
+        },
+        "operation/MoveToZone": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayDynamicLife": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayDynamicManaCost": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayExactCounters": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayLife": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/PayManaCost": {
+          "rows": 16,
+          "cards": 16,
+          "actionIds": 16,
+          "nativeActionPaths": 16
+        },
+        "operation/PayManaCostRepeatedly": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PhaseInLinkedToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Proliferate": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/PutOntoBattlefieldAsAura": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReflexiveTrigger": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/RemoveAllAbilities": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/RemoveCounters": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/ReturnNotedExileTappedWithAuras": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReturnSelfFromZoneTransformed": {
+          "rows": 9,
+          "cards": 9,
+          "actionIds": 9,
+          "nativeActionPaths": 9
+        },
+        "operation/ReturnSelfToBattlefieldAttached": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Sacrifice": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/SacrificeTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Scry": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/SelectFromCollection": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/SelectTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ShuffleLibrary": {
+          "rows": 7,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 7
+        },
+        "operation/Surveil": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/Suspect": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/TapUntap": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/TheRingTemptsYou": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Transform": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/TurnFaceUp": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/VentureIntoTheDungeon": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/unresolved": {
+          "rows": 29,
+          "cards": 23,
+          "actionIds": 24,
+          "nativeActionPaths": 29
+        },
+        "quantity/Add": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/AggregateBattlefield": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/ContextProperty": {
+          "rows": 10,
+          "cards": 10,
+          "actionIds": 10,
+          "nativeActionPaths": 10
+        },
+        "quantity/Count": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/CreaturesWithSubtypeDiedThisTurn": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/Divide": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/EntityProperty": {
+          "rows": 33,
+          "cards": 32,
+          "actionIds": 32,
+          "nativeActionPaths": 33
+        },
+        "quantity/Fixed": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "quantity/LastKnownDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/LastKnownSourceCounters": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/ManaValueSumOfCollection": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/Multiply": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/Subtract": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/TurnTracking": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/VariableReference": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/XValue": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/BoundVariable": {
+          "rows": 15,
+          "cards": 14,
+          "actionIds": 14,
+          "nativeActionPaths": 15
+        },
+        "recipient/ContextTarget": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "recipient/Controller": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "recipient/ControllerOfPipelineTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/ControllerOfTriggeringEntity": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "recipient/EquippedCreature": {
+          "rows": 3,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 3
+        },
+        "recipient/IterationEntity": {
+          "rows": 7,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 7
+        },
+        "recipient/PipelineTarget": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "recipient/PlayerRef": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "recipient/Self": {
+          "rows": 24,
+          "cards": 22,
+          "actionIds": 22,
+          "nativeActionPaths": 24
+        },
+        "recipient/TriggeringEntity": {
+          "rows": 32,
+          "cards": 31,
+          "actionIds": 31,
+          "nativeActionPaths": 32
+        },
+        "recipient/unresolved": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "trigger-prerequisite": {
+          "rows": 49,
+          "cards": 41,
+          "actionIds": 41,
+          "nativeActionPaths": 49
+        },
+        "unclassified": {
+          "rows": 132,
+          "cards": 109,
+          "actionIds": 113,
+          "nativeActionPaths": 132
+        }
+      },
+      "candidate": {
+        "continuation": {
+          "rows": 23,
+          "cards": 22,
+          "actionIds": 22,
+          "nativeActionPaths": 23
+        },
+        "event-binding/AnyOfEvents": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/CardsPutIntoGraveyardEvent": {
+          "rows": 9,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 9
+        },
+        "event-binding/CreatureDealtDamageBySourceDiesEvent": {
+          "rows": 19,
+          "cards": 13,
+          "actionIds": 13,
+          "nativeActionPaths": 19
+        },
+        "event-binding/CreaturesYouControlDiedEvent": {
+          "rows": 19,
+          "cards": 15,
+          "actionIds": 15,
+          "nativeActionPaths": 19
+        },
+        "event-binding/ExploitedEvent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "event-binding/PermanentsSacrificedEvent": {
+          "rows": 104,
+          "cards": 72,
+          "actionIds": 73,
+          "nativeActionPaths": 104
+        },
+        "event-binding/ZoneChangeEvent": {
+          "rows": 57,
+          "cards": 40,
+          "actionIds": 40,
+          "nativeActionPaths": 57
+        },
+        "operation-or-branch-prerequisite": {
+          "rows": 161,
+          "cards": 124,
+          "actionIds": 127,
+          "nativeActionPaths": 161
+        },
+        "operation/AddColor": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/AddColorlessMana": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/AddCreatureType": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Amass": {
+          "rows": 6,
+          "cards": 6,
+          "actionIds": 6,
+          "nativeActionPaths": 6
+        },
+        "operation/AnimateLand": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/AttachEquipment": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/BecomeCreature": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CantBlockTargetCreatures": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CastFromCollectionWithoutPayingCost": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ChooseOpponentForSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Clash": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CollectEvidence": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Composite": {
+          "rows": 136,
+          "cards": 134,
+          "actionIds": 136,
+          "nativeActionPaths": 136
+        },
+        "operation/Connive": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateAuraToken": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/CreateDelayedTrigger": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/DealDamage": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/Discover": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DistributeCountersAmongTargets": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/DrainLife": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/EachPlayerDrawsForDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/EmitBendEvent": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/EmitLibrarySearchedEvent": {
+          "rows": 9,
+          "cards": 9,
+          "actionIds": 9,
+          "nativeActionPaths": 9
+        },
+        "operation/EmitManifestedDreadEvent": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/ExileAndReturnTransformed": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Explore": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Fight": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/FilterCollection": {
+          "rows": 5,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 5
+        },
+        "operation/Flip": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ForEach": {
+          "rows": 11,
+          "cards": 11,
+          "actionIds": 11,
+          "nativeActionPaths": 11
+        },
+        "operation/GainControl": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Gate.MayPayX": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Gated": {
+          "rows": 13,
+          "cards": 13,
+          "actionIds": 13,
+          "nativeActionPaths": 13
+        },
+        "operation/GatherCards": {
+          "rows": 44,
+          "cards": 41,
+          "actionIds": 43,
+          "nativeActionPaths": 44
+        },
+        "operation/GrantKeyword": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/GrantMayPlayFromExile": {
+          "rows": 8,
+          "cards": 7,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/GrantTriggeredAbility": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/IncrementAbilityResolutionCount": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Investigate": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Learn": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/LinkCollectionToPermanent": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/LoseGame": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/MassAnimate": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Modal": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ModifyStats": {
+          "rows": 12,
+          "cards": 12,
+          "actionIds": 12,
+          "nativeActionPaths": 12
+        },
+        "operation/MoveAllLastKnownCounters": {
+          "rows": 17,
+          "cards": 17,
+          "actionIds": 17,
+          "nativeActionPaths": 17
+        },
+        "operation/MoveCollection": {
+          "rows": 22,
+          "cards": 21,
+          "actionIds": 21,
+          "nativeActionPaths": 22
+        },
+        "operation/MoveToZone": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayDynamicLife": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayDynamicManaCost": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayExactCounters": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PayLife": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/PayManaCost": {
+          "rows": 20,
+          "cards": 19,
+          "actionIds": 20,
+          "nativeActionPaths": 20
+        },
+        "operation/PayManaCostRepeatedly": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/PhaseInLinkedToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Proliferate": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/PutOntoBattlefieldAsAura": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/RemoveAllAbilities": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/RemoveAnyNumberOfCounters": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/RemoveCounters": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/ReturnNotedExileTappedWithAuras": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ReturnSelfFromZoneTransformed": {
+          "rows": 9,
+          "cards": 9,
+          "actionIds": 9,
+          "nativeActionPaths": 9
+        },
+        "operation/ReturnSelfToBattlefieldAttached": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "operation/Sacrifice": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "operation/SacrificeTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/Scry": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/SelectFromCollection": {
+          "rows": 20,
+          "cards": 18,
+          "actionIds": 19,
+          "nativeActionPaths": 20
+        },
+        "operation/SelectTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/ShuffleLibrary": {
+          "rows": 14,
+          "cards": 14,
+          "actionIds": 14,
+          "nativeActionPaths": 14
+        },
+        "operation/Surveil": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "operation/Suspect": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/TapUntap": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/TheRingTemptsYou": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "operation/Transform": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "operation/TurnFaceUp": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/VentureIntoTheDungeon": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "operation/unresolved": {
+          "rows": 29,
+          "cards": 23,
+          "actionIds": 24,
+          "nativeActionPaths": 29
+        },
+        "quantity/Add": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/AggregateBattlefield": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/ContextProperty": {
+          "rows": 10,
+          "cards": 10,
+          "actionIds": 10,
+          "nativeActionPaths": 10
+        },
+        "quantity/Count": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/CreaturesWithSubtypeDiedThisTurn": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/Divide": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/EntityProperty": {
+          "rows": 33,
+          "cards": 32,
+          "actionIds": 32,
+          "nativeActionPaths": 33
+        },
+        "quantity/Fixed": {
+          "rows": 8,
+          "cards": 8,
+          "actionIds": 8,
+          "nativeActionPaths": 8
+        },
+        "quantity/LastKnownDamageDealtToSource": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/LastKnownSourceCounters": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/ManaValueSumOfCollection": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/Multiply": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/Subtract": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "quantity/TurnTracking": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "quantity/VariableReference": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "quantity/XValue": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/BoundVariable": {
+          "rows": 15,
+          "cards": 14,
+          "actionIds": 14,
+          "nativeActionPaths": 15
+        },
+        "recipient/ContextTarget": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "recipient/Controller": {
+          "rows": 3,
+          "cards": 3,
+          "actionIds": 3,
+          "nativeActionPaths": 3
+        },
+        "recipient/ControllerOfPipelineTarget": {
+          "rows": 1,
+          "cards": 1,
+          "actionIds": 1,
+          "nativeActionPaths": 1
+        },
+        "recipient/ControllerOfTriggeringEntity": {
+          "rows": 2,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 2
+        },
+        "recipient/EquippedCreature": {
+          "rows": 3,
+          "cards": 2,
+          "actionIds": 2,
+          "nativeActionPaths": 3
+        },
+        "recipient/IterationEntity": {
+          "rows": 7,
+          "cards": 7,
+          "actionIds": 7,
+          "nativeActionPaths": 7
+        },
+        "recipient/PipelineTarget": {
+          "rows": 4,
+          "cards": 4,
+          "actionIds": 4,
+          "nativeActionPaths": 4
+        },
+        "recipient/PlayerRef": {
+          "rows": 5,
+          "cards": 5,
+          "actionIds": 5,
+          "nativeActionPaths": 5
+        },
+        "recipient/Self": {
+          "rows": 24,
+          "cards": 22,
+          "actionIds": 22,
+          "nativeActionPaths": 24
+        },
+        "recipient/TriggeringEntity": {
+          "rows": 32,
+          "cards": 31,
+          "actionIds": 31,
+          "nativeActionPaths": 32
+        },
+        "recipient/unresolved": {
+          "rows": 38,
+          "cards": 34,
+          "actionIds": 35,
+          "nativeActionPaths": 38
+        },
+        "trigger-prerequisite": {
+          "rows": 49,
+          "cards": 41,
+          "actionIds": 41,
+          "nativeActionPaths": 49
+        },
+        "unclassified": {
+          "rows": 137,
+          "cards": 114,
+          "actionIds": 118,
+          "nativeActionPaths": 137
+        }
+      }
+    },
+    "legacyComparisons": {
+      "judith-create-creature-tokens.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 414,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 455,
+        "matchedCardsAfter": 455,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-creature-died-this-turn.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 414,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 11,
+        "matchedCardsAfter": 11,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-own-nontoken-creature-deaths.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 414,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 721,
+        "matchedCardsAfter": 721,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-place-plus-one-counters.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 414,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 214,
+        "matchedCardsAfter": 214,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-reanimate-own-creatures.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 414,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 136,
+        "matchedCardsAfter": 136,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "judith-stock-own-graveyard.json": {
+        "eligiblePhysicalCards": 7728,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 2,
+          "grantedTriggers": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 414,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 607,
+        "matchedCardsAfter": 607,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-create-creature-tokens.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 6,
+          "collectionUses": 3,
+          "temporaryGrants": 6,
+          "grantedTriggers": 3
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 1079,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 1526,
+        "matchedCardsAfter": 1526,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-creature-died-this-turn.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 6,
+          "collectionUses": 3,
+          "temporaryGrants": 6,
+          "grantedTriggers": 3
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 1079,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 22,
+        "matchedCardsAfter": 22,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-own-nontoken-creature-deaths.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 6,
+          "collectionUses": 3,
+          "temporaryGrants": 6,
+          "grantedTriggers": 3
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 1079,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 1244,
+        "matchedCardsAfter": 1244,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-place-plus-one-counters.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 6,
+          "collectionUses": 3,
+          "temporaryGrants": 6,
+          "grantedTriggers": 3
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 1079,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 819,
+        "matchedCardsAfter": 819,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-reanimate-own-creatures.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 6,
+          "collectionUses": 3,
+          "temporaryGrants": 6,
+          "grantedTriggers": 3
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 1079,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 228,
+        "matchedCardsAfter": 228,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "kenrith-stock-own-graveyard.json": {
+        "eligiblePhysicalCards": 20143,
+        "changedActionFields": {
+          "attachment": 6,
+          "collectionUses": 3,
+          "temporaryGrants": 6,
+          "grantedTriggers": 3
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 1079,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 1277,
+        "matchedCardsAfter": 1277,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-create-creature-tokens.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 217,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 241,
+        "matchedCardsAfter": 241,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-creature-died-this-turn.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 217,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 1,
+        "matchedCardsAfter": 1,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-own-nontoken-creature-deaths.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 217,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 268,
+        "matchedCardsAfter": 268,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-place-plus-one-counters.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 217,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 96,
+        "matchedCardsAfter": 96,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-reanimate-own-creatures.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 217,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 20,
+        "matchedCardsAfter": 20,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      },
+      "krenko-stock-own-graveyard.json": {
+        "eligiblePhysicalCards": 4308,
+        "changedActionFields": {
+          "temporaryGrants": 2,
+          "attachment": 1
+        },
+        "changedResultGroups": 0,
+        "changedOutcomeIds": 217,
+        "changedSupportGroups": 0,
+        "changedUnsupportedGroups": 0,
+        "matchedCardsBefore": 273,
+        "matchedCardsAfter": 273,
+        "newAdmissions": [],
+        "removedAdmissions": []
+      }
+    }
+  },
+  "legacyResultFields": {
+    "judith-create-creature-tokens": {},
+    "judith-creature-died-this-turn": {},
+    "judith-own-nontoken-creature-deaths": {},
+    "judith-place-plus-one-counters": {},
+    "judith-reanimate-own-creatures": {},
+    "judith-stock-own-graveyard": {},
+    "kenrith-create-creature-tokens": {},
+    "kenrith-creature-died-this-turn": {},
+    "kenrith-own-nontoken-creature-deaths": {},
+    "kenrith-place-plus-one-counters": {},
+    "kenrith-reanimate-own-creatures": {},
+    "kenrith-stock-own-graveyard": {},
+    "krenko-create-creature-tokens": {},
+    "krenko-creature-died-this-turn": {},
+    "krenko-own-nontoken-creature-deaths": {},
+    "krenko-place-plus-one-counters": {},
+    "krenko-reanimate-own-creatures": {},
+    "krenko-stock-own-graveyard": {}
+  },
+  "configured": {
+    "any-responds": {
+      "eligible": 20137,
+      "sameGeneratedAndSupplyRows": true,
+      "sameExistingRecognizedResponseRows": true,
+      "beforeResponseRows": {
+        "UNKNOWN": 926,
+        "MATCH": 390,
+        "NO_MATCH": 38
+      },
+      "afterResponseRows": {
+        "UNKNOWN": 1013,
+        "MATCH": 407,
+        "NO_MATCH": 38
+      },
+      "movementResponseRows": {
+        "MATCH": 17,
+        "UNKNOWN": 49
+      },
+      "matchedBefore": 358,
+      "matchedAfter": 373,
+      "removed": [],
+      "added": [
+        "Brazen Upstart",
+        "Clockwork Percussionist",
+        "Death's Oasis",
+        "Draconic Muralists",
+        "Hidetsugu and Kairi",
+        "Living Phone",
+        "Matter Reshaper",
+        "Primal Druid",
+        "Rootless Yew",
+        "Rundvelt Hordemaster",
+        "Sizzling Changeling",
+        "Talas Lookout",
+        "Testament Bearer",
+        "Wirewood Herald",
+        "Wretched Throng"
+      ]
+    },
+    "any-all": {
+      "eligible": 20137,
+      "sameGeneratedAndSupplyRows": true,
+      "sameExistingRecognizedResponseRows": true,
+      "beforeResponseRows": {
+        "UNKNOWN": 926,
+        "MATCH": 390,
+        "NO_MATCH": 38
+      },
+      "afterResponseRows": {
+        "UNKNOWN": 1013,
+        "MATCH": 407,
+        "NO_MATCH": 38
+      },
+      "movementResponseRows": {
+        "MATCH": 17,
+        "UNKNOWN": 49
+      },
+      "matchedBefore": 3167,
+      "matchedAfter": 3182,
+      "removed": [],
+      "added": [
+        "Brazen Upstart",
+        "Clockwork Percussionist",
+        "Death's Oasis",
+        "Draconic Muralists",
+        "Hidetsugu and Kairi",
+        "Living Phone",
+        "Matter Reshaper",
+        "Primal Druid",
+        "Rootless Yew",
+        "Rundvelt Hordemaster",
+        "Sizzling Changeling",
+        "Talas Lookout",
+        "Testament Bearer",
+        "Wirewood Herald",
+        "Wretched Throng"
+      ]
+    }
+  },
+  "compositionReplays": {
+    "intersection": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 153,
+      "confirmedBefore": 155,
+      "confirmedAfter": 159
+    },
+    "mixed-walker-settings": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1276,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 2298,
+      "confirmedAfter": 2298
+    },
+    "token-broad": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 1935,
+      "confirmedAfter": 1935
+    },
+    "charge": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 309,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 29,
+      "confirmedAfter": 29
+    },
+    "same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 374,
+      "confirmedBefore": 11,
+      "confirmedAfter": 18
+    },
+    "token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 967,
+      "componentMechanicalChanges": 361,
+      "confirmedBefore": 36,
+      "confirmedAfter": 62
+    },
+    "pr79-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 303,
+      "componentMechanicalChanges": 214,
+      "confirmedBefore": 61,
+      "confirmedAfter": 62
+    },
+    "pr79-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 606,
+      "componentMechanicalChanges": 214,
+      "confirmedBefore": 12,
+      "confirmedAfter": 18
+    },
+    "pr80-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 59,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr80-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 59,
+      "confirmedBefore": 18,
+      "confirmedAfter": 18
+    }
+  }
+}

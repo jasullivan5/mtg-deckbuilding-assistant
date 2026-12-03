@@ -1,0 +1,165 @@
+{
+  "application": "5f59f49fe822026ba57ff11664395c12eaa78367",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "snapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Brazen Upstart": {
+      "expectation": "Death opens a resolution-time top-five selection of up to one creature for your hand. Declining can leave the selected subset empty.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/snc/cards/BrazenUpstart.kt",
+      "nativeSet": "snc",
+      "nativeCollector": "169",
+      "nativeLfSha256": "38ac546710fd032500baad7eb095fcaf52402a012285b304eaf0b9492a94d115",
+      "oracleId": "e0a9c4be-74fe-4984-9028-60380db1575b",
+      "sourcePrinting": "3ae69722-9cb9-4fb7-830f-a284d4a72027",
+      "sourceSet": "snc",
+      "sourceCollector": "169",
+      "sourceRules": "Vigilance\nWhen this creature dies, look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "nativeRetainedRulings": []
+    },
+    "Acolyte of Affliction": {
+      "expectation": "Entry mills first, then a resolution choice of up to one permanent card may put that card into your hand.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/thb/cards/AcolyteOfAffliction.kt",
+      "nativeSet": "thb",
+      "nativeCollector": "206",
+      "nativeLfSha256": "6d7b55601f78090fbca07cb0eb7298e9a649ce943b883ae1272d61505621c1da",
+      "oracleId": "d57c246f-18e5-4523-898c-1509db738363",
+      "sourcePrinting": "a14afed6-ca42-442d-ba86-621179e6957c",
+      "sourceSet": "thb",
+      "sourceCollector": "206",
+      "sourceRules": "When this creature enters, mill two cards, then you may return a permanent card from your graveyard to your hand.",
+      "nativeRetainedRulings": [
+        [
+          "2020-01-24",
+          "The card you return with Acolyte of Affliction's ability may be one that you just put "
+        ]
+      ]
+    },
+    "Death's Oasis": {
+      "expectation": "The native required one-card request over the post-mill graveyard pool can be empty. Lesser mana value is measured relative to the dying creature.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/iko/cards/DeathsOasis.kt",
+      "nativeSet": "iko",
+      "nativeCollector": "182",
+      "nativeLfSha256": "1f1c3cc33b4bcabdcd5a201312036289c1f40bac7be812ff2dfe71d53b8b3049",
+      "oracleId": "b10f6915-96b6-4e87-8171-4d3e96bfd48c",
+      "sourcePrinting": "112e2cca-bae7-4296-9514-e6058f4b38a5",
+      "sourceSet": "iko",
+      "sourceCollector": "182",
+      "sourceRules": "Whenever a nontoken creature you control dies, mill two cards. Then return a creature card with lesser mana value than the creature that died from your graveyard to your hand.\n{1}, Sacrifice this enchantment: You gain life equal to the greatest mana value among creatures you control.",
+      "nativeRetainedRulings": [
+        [
+          "2020-04-17",
+          "Because the triggered ability doesn't target the creature card in your graveyard, you may choose one of the two cards you put there from your library."
+        ],
+        [
+          "2020-04-17",
+          "Use the mana value of the creature as it last existed on the battlefield and the mana value of the creature card as it exists in your graveyard to determine which cards may be returned to your hand. This may result in a creature's death bringing itself back to your hand; perhaps it was one card of a merged creature, or it had become a copy of a more expensive creature."
+        ]
+      ]
+    },
+    "Cryptic Coat": {
+      "expectation": "The library top is cloaked and the Equipment attaches to the actual resulting permanent. An empty library supplies no member.",
+      "nativePath": "mtg-sets/2024/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mkm/cards/CrypticCoat.kt",
+      "nativeSet": "mkm",
+      "nativeCollector": "50",
+      "nativeLfSha256": "4c3080b8112d66a7831315c169b9f1eabca018ff92905b9ba62a28973127c2de",
+      "oracleId": "73b8adea-1786-44fc-b190-bf240b07f5b6",
+      "sourcePrinting": "0c3d7e2c-a104-4757-9984-fb31088f92c4",
+      "sourceSet": "mkm",
+      "sourceCollector": "50",
+      "sourceRules": "When this Equipment enters, cloak the top card of your library, then attach this Equipment to it. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)\nEquipped creature gets +1/+0 and can't be blocked.\n{1}{U}: Return this Equipment to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "Deathrender": {
+      "expectation": "The retained selection is not an explicit native moved-result binding. The equipped creature dying and the later attachment are separate checkpoints.",
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lrw/cards/Deathrender.kt",
+      "nativeSet": "lrw",
+      "nativeCollector": "255",
+      "nativeLfSha256": "2fc529c3b3b45461dfa322e8d76f1730640d043d1b51fb086ad89779334aab96",
+      "oracleId": "05ac6e5c-b773-45ed-9c74-3cd4b05bc287",
+      "sourcePrinting": "ea48de8d-edcd-414e-b630-473af2d95abe",
+      "sourceSet": "cns",
+      "sourceCollector": "197",
+      "sourceRules": "Equipped creature gets +2/+2.\nWhenever equipped creature dies, you may put a creature card from your hand onto the battlefield and attach this Equipment to it.\nEquip {2}",
+      "nativeRetainedRulings": [
+        [
+          "2007-10-01",
+          "If the creature you put onto the battlefield can't be equipped by Deathrender (due to protection from artifacts, for example), the creature enters but Deathrender remains unattached."
+        ]
+      ]
+    },
+    "Greasefang, Okiba Boss": {
+      "expectation": "The combat-start target from the graveyard differs from its battlefield arrival. The delayed return is a separate checkpoint.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/neo/cards/GreasefangOkibaBoss.kt",
+      "nativeSet": "neo",
+      "nativeCollector": "220",
+      "nativeLfSha256": "ca0da7b3d7a3069909cdac2ca3604b25ad3a3995258a1b1b5ff10a29a3199f67",
+      "oracleId": "0129ffe2-389f-4e05-8a04-96461bac39a5",
+      "sourcePrinting": "56a0d43b-4d38-40a7-be6c-8324ab3bf773",
+      "sourceSet": "neo",
+      "sourceCollector": "220",
+      "sourceRules": "At the beginning of combat on your turn, return target Vehicle card from your graveyard to the battlefield. It gains haste. Return it to its owner's hand at the beginning of your next end step.",
+      "nativeRetainedRulings": [
+        [
+          "2022-02-18",
+          "A Vehicle with haste must still be crewed (or become a creature some other way) before it can attack."
+        ]
+      ]
+    },
+    "Primal Druid": {
+      "expectation": "The optional search may yield one basic land and put it onto the battlefield tapped.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/emn/cards/PrimalDruid.kt",
+      "nativeSet": "emn",
+      "nativeCollector": "167",
+      "nativeLfSha256": "fc12e7b0089f6ce37b75bdeb2fa61c58d44eb768e3fa7f1346e8af34baac6651",
+      "oracleId": "d031d7d2-1e41-4201-9073-c4c1be182ba4",
+      "sourcePrinting": "e928f694-c53b-46c5-8390-fa24b53f559c",
+      "sourceSet": "emn",
+      "sourceCollector": "167",
+      "sourceRules": "When this creature dies, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "nativeRetainedRulings": []
+    },
+    "Kheru Lich Lord": {
+      "expectation": "Optional upkeep payment precedes random-one choice and tracked return. The immediate keyword grants consume the returned member.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/KheruLichLord.kt",
+      "nativeSet": "ktk",
+      "nativeCollector": "182",
+      "nativeLfSha256": "3a9d73a6e581a600838fc383a5ded4a849d81751ae798c179553181ca8bdb642",
+      "oracleId": "7e4cbfd1-2393-4643-bc05-022d06b30210",
+      "sourcePrinting": "e7fbca8d-34a3-4df1-986a-36fca142a758",
+      "sourceSet": "ktk",
+      "sourceCollector": "182",
+      "sourceRules": "At the beginning of your upkeep, you may pay {2}{B}. If you do, return a creature card at random from your graveyard to the battlefield. It gains flying, trample, and haste. Exile that card at the beginning of your next end step. If it would leave the battlefield, exile it instead of putting it anywhere else.",
+      "nativeRetainedRulings": [
+        [
+          "2014-09-20",
+          "You decide whether to pay {2}{B} as the ability resolves."
+        ],
+        [
+          "2014-09-20",
+          "The creature card returned to the battlefield is chosen at random as the ability resolves."
+        ],
+        [
+          "2014-09-20",
+          "If a creature card returned to the battlefield with Kheru Lich Lord would leave the battlefield for any reason, it's exiled instead."
+        ],
+        [
+          "2014-09-20",
+          "The exiled creature is never put into the graveyard. Any abilities the creature has that trigger when it dies won't trigger."
+        ]
+      ]
+    },
+    "Containment Priest": {
+      "expectation": "Replacement can redirect an uncast nontoken creature's attempted battlefield arrival to exile.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/c14/cards/ContainmentPriest.kt",
+      "nativeSet": "c14",
+      "nativeCollector": "5",
+      "nativeLfSha256": "1671e6a07d890b4a192eace2709b17a4537f3d12284bc0c9bb95d24f8b75d23c",
+      "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
+      "sourcePrinting": "a24e8dba-5c86-4e32-8a52-61402f7fe9f0",
+      "sourceSet": "m21",
+      "sourceCollector": "13",
+      "sourceRules": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+      "nativeRetainedRulings": []
+    }
+  }
+}

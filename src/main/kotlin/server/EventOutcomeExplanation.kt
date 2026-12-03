@@ -104,6 +104,7 @@ internal fun producedOutcome(o: EventOutcome): String {
                 MovementSubject.ORIGINAL_SOURCE -> "this source"
                 MovementSubject.EVENT_OBJECT -> if (move.requiresOriginalCard) "that original card" else "the object that caused the trigger"
                 MovementSubject.CHOSEN_TARGET -> if (move.requiresOriginalCard) "the chosen card" else "the chosen permanent"
+                MovementSubject.COLLECTION -> "the collection's member, if present,"
                 else -> "the native movement subject"
             }
             fun zoneName(zone: Zone) = zone.displayName.lowercase().removePrefix("the ").removePrefix("an ").removePrefix("a ")
@@ -115,7 +116,11 @@ internal fun producedOutcome(o: EventOutcome): String {
                     MovementDestinationPlayer.ABILITY_CONTROLLER -> " under the ability controller's control"
                     else -> " with control unresolved"
                 }
-                Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY -> "its owner's ${zoneName(zone)}"
+                Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY -> when (move.player) {
+                    MovementDestinationPlayer.OWNER -> "its owner's ${zoneName(zone)}"
+                    MovementDestinationPlayer.ABILITY_CONTROLLER -> "the ability controller's ${zoneName(zone)}"
+                    else -> "the recorded ${zoneName(zone)}"
+                }
                 else -> zone?.let(::zoneName) ?: "the recorded destination"
             }
             if (o.native.obj()?.get("byDestruction")?.toString() == "true")
@@ -162,7 +167,8 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
                 listOf("The native recipient must be eligible when this instruction resolves. Any chosen target must still be legal.")
             o.movement != null -> o.prerequisites.filter {
                 it.startsWith("The same captured") || it.startsWith("Only an original card") ||
-                    it.startsWith("Announce the required") || it.startsWith("An earlier move") || it.startsWith("A successful zone change")
+                    it.startsWith("Announce the required") || it.startsWith("An earlier move") || it.startsWith("A successful zone change") ||
+                    it.startsWith("Even a required selection") || it.startsWith("A move creates a new object")
             } + "The destination is requested by the instruction. A replacement or entry restriction may change or prevent arrival."
             else -> emptyList()
         } + caps

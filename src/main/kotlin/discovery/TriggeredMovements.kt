@@ -9,8 +9,8 @@ import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
-@Serializable enum class MovementSubject { ORIGINAL_SOURCE, EVENT_OBJECT, CHOSEN_TARGET, UNRESOLVED }
-@Serializable enum class MovementCheckpoint { EVENT_ARRIVAL, CAPTURED_OBJECT, TARGET_ANNOUNCEMENT, EARLIER_MOVEMENT }
+@Serializable enum class MovementSubject { ORIGINAL_SOURCE, EVENT_OBJECT, CHOSEN_TARGET, UNRESOLVED, COLLECTION }
+@Serializable enum class MovementCheckpoint { EVENT_ARRIVAL, CAPTURED_OBJECT, TARGET_ANNOUNCEMENT, EARLIER_MOVEMENT, RESOLUTION_COLLECTION }
 @Serializable enum class MovementDestinationPlayer { OWNER, ABILITY_CONTROLLER, UNRESOLVED }
 
 /** Links one native movement instruction to its trigger. The action supplies the exact target
@@ -21,8 +21,13 @@ import kotlinx.serialization.Serializable
     val player: MovementDestinationPlayer,
     val requiresOriginalCard: Boolean,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val requirementIndex: Int? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val linkedMovementId: String? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val linkedMovementId: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val collection: CollectionMovementBinding? = null
 )
+
+/** Both IDs refer to stages on the same action. The input can be empty. */
+@Serializable data class CollectionMovementBinding(val inputStageId: String, val maximum: Int,
+    val movedResultStageId: String? = null)
 
 private val publicArrivals = setOf(Zone.BATTLEFIELD, Zone.GRAVEYARD, Zone.EXILE, Zone.STACK, Zone.COMMAND)
 

@@ -5,6 +5,7 @@ import com.wingedsheep.sdk.scripting.filters.unified.TargetFilter
 import com.wingedsheep.sdk.scripting.targets.*
 import com.wingedsheep.sdk.scripting.effects.SelectionMode
 import com.wingedsheep.sdk.scripting.effects.Chooser
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
 import com.wingedsheep.engine.core.GameEvent
@@ -82,7 +83,37 @@ fun UnionTarget.observeSelection(state: GameState, selected: List<ObjectRef>): U
 @Serializable data class CollectionUse(
     val actionId: String, val path: String, val variable: String, val producerId: String?,
     val consumer: String, val index: Int?, val support: Verdict, val prerequisites: List<String>,
-    val unresolved: List<String>, val movementFactIds: List<String> = emptyList())
+    val unresolved: List<String>, val movementFactIds: List<String> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val requiredResultZone: Zone? = null)
+
+@Serializable data class CollectionMemberObservation(val verdict: Verdict, val member: ObjectRef? = null)
+
+/** Read a witnessed result, with its native index order and observed transition. The supplied state
+ * is the consumer's checkpoint. A later visit cannot replace the originally arrived generation. */
+fun CollectionUse.observeMovedMember(state: GameState, movement: CollectionMovementObservation,
+    consumerStoredIds: List<EntityId>?): CollectionMemberObservation {
+    val zone = requiredResultZone ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+    if (producerId != movement.stageId || support != Verdict.MATCH || movement.verdict != Verdict.MATCH || index == null)
+        return CollectionMemberObservation(Verdict.UNKNOWN)
+    val stored = movement.nativeStoredIds ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+    if (consumerStoredIds != stored) return CollectionMemberObservation(Verdict.UNKNOWN)
+    val id = stored.getOrNull(index) ?: return CollectionMemberObservation(Verdict.NO_MATCH)
+    if (stored.count { it == id } != 1) return CollectionMemberObservation(Verdict.UNKNOWN)
+    val transition = movement.transitions.singleOrNull { it.newObject?.entityId == id }
+        ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+    if (transition.toZone != zone) return CollectionMemberObservation(Verdict.NO_MATCH)
+    val ref = transition.newObject?.takeIf { it in movement.currentArrivals }
+        ?: return CollectionMemberObservation(Verdict.UNKNOWN)
+    return if (state.isCurrentObject(ref) && state.logicalZone(ref.entityId)?.zoneType == zone)
+        CollectionMemberObservation(Verdict.MATCH, ref) else CollectionMemberObservation(Verdict.NO_MATCH)
+}
+
+internal fun directlyFollows(prior: String, next: String): Boolean {
+    val container = prior.substringBeforeLast(".effects[", "")
+    if (container.isEmpty() || next.substringBeforeLast(".effects[", "") != container) return false
+    val index = prior.substringAfterLast(".effects[").removeSuffix("]").toIntOrNull() ?: return false
+    return next.substringAfterLast(".effects[").removeSuffix("]").toIntOrNull() == index + 1
+}
 
 @Serializable data class CollectionMovementObservation(
     val stageId: String, val input: List<ObjectRef>, val transitions: List<ZoneChangeEvent>,
