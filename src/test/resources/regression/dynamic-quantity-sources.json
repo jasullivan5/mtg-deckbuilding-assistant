@@ -1,0 +1,151 @@
+{
+  "application": "48708ba6c6d29349553ac271522c03764fd77b7b",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "snapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Fireblade Charger": {
+      "expectation": "The dies trigger deals damage equal to the departing creature's power, including modifiers active before death. Zero power supplies no damage.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/znr/cards/FirebladeCharger.kt",
+      "nativeSet": "znr",
+      "nativeCollector": "139",
+      "nativeLfSha256": "79dacdddb90795b8446fad03a617f5c2e7869a2d7cc21dc588dfde55c6b3075c",
+      "oracleId": "4d83ad77-dbac-4a03-8034-43d950d0a18c",
+      "sourcePrinting": "ca657846-f352-4ac4-b2b3-d0ced6607163",
+      "sourceSet": "znr",
+      "sourceCollector": "139",
+      "sourceRules": "As long as this creature is equipped, it has haste.\nWhen this creature dies, it deals damage equal to its power to any target.",
+      "nativeRetainedRulings": []
+    },
+    "Dreadhorde Butcher": {
+      "expectation": "Its dies damage uses departing source power. Earlier counter gain changes the projected value; renewed objects are independently identified.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/war/cards/DreadhordeButcher.kt",
+      "nativeSet": "war",
+      "nativeCollector": "194",
+      "nativeLfSha256": "d60e146cd08288e62f86cd6e302c32879451ec425da3c80b695f8a6f41cfeb83",
+      "oracleId": "d254514b-0688-4f05-9473-3090a2ce7ced",
+      "sourcePrinting": "457bc402-4c31-465c-95e1-694f686e257e",
+      "sourceSet": "war",
+      "sourceCollector": "194",
+      "sourceRules": "Haste\nWhenever this creature deals combat damage to a player or planeswalker, put a +1/+1 counter on this creature.\nWhen this creature dies, it deals damage equal to its power to any target.",
+      "nativeRetainedRulings": [
+        [
+          "2019-05-03",
+          "Dreadhorde Butcher's last known existence on the battlefield is checked to determine its power as its last ability resolves. If its power was 0 or less, the ability resolves with no effect."
+        ]
+      ]
+    },
+    "Boulderbranch Golem": {
+      "expectation": "The entry trigger gains life equal to the source creature's power. An eligible current source can change characteristics before resolution.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bro/cards/BoulderbranchGolem.kt",
+      "nativeSet": "bro",
+      "nativeCollector": "197",
+      "nativeLfSha256": "9a2df7a6e52801208a477fe80963cf2c07990a223505f3e5ba5ad87ab479b25d",
+      "oracleId": "82caf3e2-da42-4851-b4db-546e2403c4bf",
+      "sourcePrinting": "6e6e5338-9b95-4ac7-a57c-5efaa6423531",
+      "sourceSet": "bro",
+      "sourceCollector": "197",
+      "sourceRules": "Prototype {3}{G} — 3/3 (You may cast this spell with different mana cost, color, and size. It keeps its abilities and types.)\nWhen this creature enters, you gain life equal to its power.",
+      "nativeRetainedRulings": [
+        [
+          "2022-10-14",
+          "If Boulderbranch Golem leaves the battlefield before its enters-the-battlefield triggered ability resolves, use its power as it last existed on the battlefield to determine how much life is gained, not its power in the zone it moved to."
+        ]
+      ]
+    },
+    "Righteous Valkyrie": {
+      "expectation": "A different entering Angel or Cleric supplies its toughness. The source creature and the triggering creature are distinct.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/khm/cards/RighteousValkyrie.kt",
+      "nativeSet": "khm",
+      "nativeCollector": "24",
+      "nativeLfSha256": "dcdb50680f52e24f9d11251cb7d655b3fa940c9855e2c5e96e4b6cbb6117b87a",
+      "oracleId": "891d2690-7144-4f87-b6ef-96f2469780a9",
+      "sourcePrinting": "02fb5f9f-8750-4eb5-a03a-6dacc60e0b90",
+      "sourceSet": "khm",
+      "sourceCollector": "24",
+      "sourceRules": "Flying\nWhenever another Angel or Cleric you control enters, you gain life equal to that creature's toughness.\nAs long as you have at least 7 life more than your starting life total, creatures you control get +2/+2.",
+      "nativeRetainedRulings": [
+        [
+          "2021-02-05",
+          "The amount of life you gain is equal to the Angel or Cleric's toughness as the triggered "
+        ],
+        [
+          "2021-02-05",
+          "Because damage remains marked on creatures until the damage is removed as the turn ends, "
+        ]
+      ]
+    },
+    "Broodhatch Nantuko": {
+      "expectation": "Damage dealt to this creature fixes the optional Insect quantity. Its later characteristics do not determine how much damage was dealt.",
+      "nativePath": "mtg-sets/2000-2002/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ons/cards/BroodhatchNantuko.kt",
+      "nativeSet": "ons",
+      "nativeCollector": "250",
+      "nativeLfSha256": "c6633ade3484653abdc8064a8f8c7e60f850d27813667b7bc0f82afa8551c846",
+      "oracleId": "b0a54050-3493-4ff6-8eca-e43b92c1f3d3",
+      "sourcePrinting": "73788eac-a95f-4492-b1aa-de57125cde8f",
+      "sourceSet": "mkc",
+      "sourceCollector": "167",
+      "sourceRules": "Whenever this creature is dealt damage, you may create that many 1/1 green Insect creature tokens.\nMorph {2}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+      "nativeRetainedRulings": []
+    },
+    "Wall of Hope": {
+      "expectation": "Its life gain equals the damage actually dealt to it. Later power, toughness and zone changes do not modify the captured amount.",
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lgn/cards/WallOfHope.kt",
+      "nativeSet": "lgn",
+      "nativeCollector": "24",
+      "nativeLfSha256": "df3339906bc8bb16f7c1558b9917754eb5d961cc7aeb3353ef3d2b9c39594b27",
+      "oracleId": "e43055c7-2245-4544-b0b4-ee30dc1ebf14",
+      "sourcePrinting": "b463b3e1-e314-4a65-a89e-0712f630b016",
+      "sourceSet": "lgn",
+      "sourceCollector": "24",
+      "sourceRules": "Defender (This creature can't attack.)\nWhenever this creature is dealt damage, you gain that much life.",
+      "nativeRetainedRulings": []
+    },
+    "Sanguine Bond": {
+      "expectation": "The opponent loses life based on the qualifying life gain event, not the life total at resolution.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/SanguineBond.kt",
+      "nativeSet": "m10",
+      "nativeCollector": "111",
+      "nativeLfSha256": "e099444f93d66a038c588fb0a509e4058b58686a5e5655d1c8ec26c0964a5e46",
+      "oracleId": "73089a39-a2f6-4aa2-a058-e6551475153d",
+      "sourcePrinting": "ad4de9f1-7a39-45af-828e-c59234d9e9b9",
+      "sourceSet": "c21",
+      "sourceCollector": "153",
+      "sourceRules": "Whenever you gain life, target opponent loses that much life.",
+      "nativeRetainedRulings": [
+        [
+          "2009-10-01",
+          "Sanguine Bond's ability triggers just once for each life-gaining event, whether it's 1 life from Soul Warden or 8 life from Tendrils of Corruption."
+        ],
+        [
+          "2021-03-19",
+          "If you gain an amount of life \\"
+        ],
+        [
+          "2021-03-19",
+          "If an ability triggers whenever an opponent loses life and causes you to gain life, such as the ability of Exquisite Blood, "
+        ],
+        [
+          "2023-09-01",
+          "Each creature with lifelink dealing combat damage causes a separate life-gaining event. For example, if two creatures you "
+        ],
+        [
+          "2024-04-12",
+          "In a Two-Headed Giant game, life gained by your teammate won't cause Sanguine Bond's ability to trigger, even though it caused your team's life total to increase."
+        ]
+      ]
+    },
+    "The Kenriths' Royal Funeral": {
+      "expectation": "Draw and life loss read the stored greatest mana value of exiled members. Collection-derived variable amounts are outside the selected scope.",
+      "nativePath": "mtg-sets/2023/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mat/cards/TheKenrithsRoyalFuneral.kt",
+      "nativeSet": "mat",
+      "nativeCollector": "34",
+      "nativeLfSha256": "299fdd366b86dee58113a81c14294f8b7e8ac609736504e9070a02c795184a15",
+      "oracleId": "b4b0a4b7-b36f-4c96-b07b-a86c1efd333e",
+      "sourcePrinting": "4569fb73-3555-4eb8-933a-130770dd56d1",
+      "sourceSet": "mat",
+      "sourceCollector": "34",
+      "sourceRules": "When The Kenriths' Royal Funeral enters, exile up to two target legendary creature cards from your graveyard. You draw X cards and you lose X life, where X is the greatest mana value among cards exiled this way.\nLegendary spells you cast cost {1} less to cast for each card exiled with The Kenriths' Royal Funeral.",
+      "nativeRetainedRulings": []
+    }
+  }
+}

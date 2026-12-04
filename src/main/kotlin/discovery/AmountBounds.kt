@@ -2,9 +2,10 @@ package dev.mtg.assistant.discovery
 
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import com.wingedsheep.sdk.scripting.values.Aggregation
+import kotlinx.serialization.Serializable
 
 /** Conservative numeric bounds; null endpoints are unbounded, not guessed game-state values. */
-data class AmountBounds(val lower: Long?,val upper: Long?) {
+@Serializable data class AmountBounds(val lower: Long?,val upper: Long?) {
     fun negativePotential(): Verdict = when {
         lower!=null && lower>=0 -> Verdict.NO_MATCH
         upper!=null && upper<0 -> Verdict.MATCH
