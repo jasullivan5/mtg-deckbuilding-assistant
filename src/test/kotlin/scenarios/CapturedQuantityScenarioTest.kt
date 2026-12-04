@@ -1,16 +1,19 @@
 package dev.mtg.assistant
 
 import com.wingedsheep.engine.core.ChooseTargetsDecision
+import com.wingedsheep.engine.core.Outcome
 import com.wingedsheep.engine.core.ZoneChangeEvent
 import com.wingedsheep.engine.handlers.EffectContext
 import com.wingedsheep.engine.handlers.PipelineState
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.core.Zone
+import com.wingedsheep.sdk.model.EntityId
 import com.wingedsheep.sdk.scripting.effects.*
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import com.wingedsheep.sdk.scripting.values.EntityNumericProperty
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
+import dev.mtg.assistant.discovery.treasureDefinition
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 
@@ -54,8 +57,15 @@ class CapturedQuantityScenarioTest : FunSpec({
         val legend = driver.putCardInGraveyard(driver.player1, greater.name)
         val executor = driver.services.effectExecutorRegistry
         val context = EffectContext(sourceId = null, controllerId = driver.player1)
-        for ((members, expected) in listOf(emptyList<com.wingedsheep.sdk.model.EntityId>() to 0,
-            listOf(land) to 0, listOf(land, legend) to 5)) {
+        val emptyMove = executor.execute(driver.state, movement,
+            context.copy(pipeline = PipelineState(storedCollections = mapOf(movement.from to emptyList<EntityId>()))))
+        emptyMove.outcome shouldBe Outcome.Done
+        emptyMove.updatedCollections.containsKey(filter.from) shouldBe false
+        val absent = executor.execute(emptyMove.state, filter, context)
+        (absent.outcome as Outcome.Rejected).reason.message shouldBe "No collection named '${filter.from}' in storedCollections"
+        val emptyRead = executor.execute(driver.state, capture, context)
+        emptyRead.updatedStoredNumbers shouldBe mapOf(capture.name to 0)
+        for ((members, expected) in listOf(listOf(land) to 0, listOf(land, legend) to 5)) {
             // Isolated native executor checkpoints. This bypasses target selection so a zero-MV
             // card can exercise the same property read without being a legal Funeral target.
             val moved = executor.execute(driver.state, movement,
@@ -72,7 +82,7 @@ class CapturedQuantityScenarioTest : FunSpec({
     test("Spell Swindle counters a real spell and creates Treasure from its captured mana value") {
         val swindle = card("Spell Swindle")
         val shock = card("Shock")
-        val driver = scenarioDriver(swindle, shock)
+        val driver = scenarioDriver(swindle, shock, treasureDefinition)
         driver.giveMana(driver.player1, Color.RED)
         driver.giveMana(driver.player1, Color.BLUE, 5)
         val earlier = driver.putCardInHand(driver.player1, shock.name)

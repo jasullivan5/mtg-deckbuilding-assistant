@@ -6,6 +6,22 @@ from pathlib import Path
 import sys
 
 
+# Named outputs of the inspected Argentum executors, excluding collection/chosen-text slots.
+OUTPUT_FIELDS = {
+    "ChooseSpellCastThisTurn": ("storeDamageDealtAs",),
+    "CollectEvidenceChosenAmount": ("storeAmountAs",),
+    "DealDamage": ("damageDealtVariable", "excessDamageVariable"),
+    "DrawUpTo": ("storeAs",),
+    "Fight": ("excessDamageVariable",),
+    "PayCounters": ("storeAmountAs",),
+    "PayManaCostRepeatedly": ("storeCountAs",),
+    "RemoveCountersFromAmong": ("storeAmountAs",),
+    "RollDice": ("resultCounts", "storeTotalAs"),
+    "Vote": ("voteCounts",),
+}
+ALWAYS_WRITES = {"FlipCoins", "FlipCoinsUntilLoss"}
+
+
 def nodes(value, path):
     if isinstance(value, list):
         for i, child in enumerate(value):
@@ -18,6 +34,7 @@ def nodes(value, path):
 
 def census(report):
     categories = defaultdict(dict)
+    store_names = defaultdict(set)
     producers, consumers = {}, {}
     for action in report["actions"]:
         path = action["path"]
@@ -31,6 +48,9 @@ def census(report):
             label = node.get("type")
             if label == "StoreNumber":
                 categories["StoreNumber"][(*owner, native_path)] = node["amount"]["type"]
+                store_names[(action["id"], node["name"])].add(native_path)
+            if label in ALWAYS_WRITES or any(node.get(field) for field in OUTPUT_FIELDS.get(label, ())):
+                categories["other-numeric-output"][(*owner, native_path)] = label
             if label == "VariableReference":
                 kind = "collection-count" if node["variableName"].endswith("_count") else "number-read"
                 categories[kind][(*owner, native_path)] = node["variableName"]
@@ -40,6 +60,7 @@ def census(report):
             consumers[(action["id"], use["path"])] = (action["card"], use)
     bound = [use for _, use in consumers.values() if use.get("captureId")]
     counts = Counter(use["captureId"] for use in bound)
+    used = [(aid, card, p) for aid, card, p in producers.values() if p["id"] in counts]
     return {
         "engine": report["argentumCommit"],
         "eligibleCards": len(report["mechanicalInputCards"]),
@@ -47,12 +68,14 @@ def census(report):
             family: {
                 "paths": len(paths),
                 "cards": len({key[0] for key in paths}),
-                **({"expressionFamilies": Counter(paths.values())} if family == "StoreNumber" else {}),
+                **({"families": Counter(paths.values())}
+                   if family in {"StoreNumber", "other-numeric-output"} else {}),
             } for family, paths in sorted(categories.items())
         },
         "existingVariableOutcomes": sum(
             row["quantity"]["type"] == "VariableReference" for row in report["eventOutcomes"]
         ),
+        "repeatedStoreNamesWithinAuthoredActions": sum(len(paths) > 1 for paths in store_names.values()),
         "captureRecords": len(producers),
         "boundConsumers": len(bound),
         "unboundConsumers": len(consumers) - len(bound),
@@ -61,7 +84,12 @@ def census(report):
         "boundCards": len({card for card, use in consumers.values() if use.get("captureId")}),
         "boundActions": len({aid for (aid, _), (_, use) in consumers.items() if use.get("captureId")}),
         "boundOperations": Counter(use["operation"] for use in bound),
-        "subjectBindings": Counter(p["subject"] for _, _, p in producers.values() if p["id"] in counts),
+        "subjectBindings": Counter(p["subject"] for _, _, p in used),
+        "usedCapturesByActionPath": Counter(aid.rsplit("|", 1)[-1].split("[", 1)[0] for aid, _, _ in used),
+        "usedCapturesWithNonnegativeBounds": sum(
+            p["bounds"].get("lower") is not None and p["bounds"]["lower"] >= 0 for _, _, p in used
+        ),
+        "usedCapturesWithPositiveLowerBound": sum((p["bounds"].get("lower") or 0) > 0 for _, _, p in used),
     }
 
 
