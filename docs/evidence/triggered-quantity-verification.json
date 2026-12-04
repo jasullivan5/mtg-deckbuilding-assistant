@@ -1,0 +1,1627 @@
+{
+  "schemaVersion": 1,
+  "applicationBaseline": "48708ba6c6d29349553ac271522c03764fd77b7b",
+  "applicationTested": "cae0e685ff80cd99ad5f28e83dece1ff06d63f6b",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "javaMajor": 25,
+  "maximumHeapMiB": 1024,
+  "checks": {
+    "kotlin": {
+      "tests": 1020,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 147,
+      "newQuantityTests": [
+        {
+          "class": "dev.mtg.assistant.discovery.TriggeredQuantityTest",
+          "tests": [
+            "frozen source cohort matches the maintained native definitions",
+            "the same property distinguishes departure and resolution checkpoints",
+            "one captured damage relationship is reused by life gain draw and token creation",
+            "legacy amounts and unrelated quantity families keep their own interpretation"
+          ],
+          "failures": 0
+        },
+        {
+          "class": "dev.mtg.assistant.TriggeredQuantityScenarioTest",
+          "tests": [
+            "Fireblade Charger uses departure power and keeps the renewed generation separate",
+            "a zero-power departure resolves without dealing damage",
+            "Boulderbranch Golem reads a changed live source power during its entry trigger",
+            "Righteous Valkyrie measures the entering creature rather than the ability source",
+            "Wall of Hope and Sanguine Bond consume the exact native damage and life gain captures",
+            "Broodhatch Nantuko can use captured damage to make tokens after the source dies",
+            "All Will Be One consumes the native counter placement amount"
+          ],
+          "failures": 0
+        }
+      ]
+    },
+    "focusedFinalPassed": 23,
+    "focusedFirst": "test compile rejected vararg EntityId",
+    "focusedSecondFailed": 2,
+    "catalog": {
+      "mode": "current",
+      "passed": true,
+      "currentChecksPassed": true,
+      "historicalFingerprintsMatch": false,
+      "actualEngineCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+      "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+      "checks": {
+        "judith-a": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "judith-b": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "judith-c": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-a": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-b": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "krenko-c": {
+          "sameActualEngineAcrossRuns": true,
+          "sameCompleteReportExceptDeclaredProvenance": false,
+          "zeroConfirmedBenchmarkMismatches": true
+        },
+        "identicalDiffEmpty": true
+      }
+    },
+    "browser": {
+      "expected": 37,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "cliMatchesExplorerExport": true,
+    "historicalAuditUnchanged": true,
+    "retainedHistoricalDeathObservations": 3,
+    "screenshotSha256": "9d5849fae99fcca9d90077aa4e5c811452763ed097bc6e990787137670a04ae8"
+  },
+  "runtime": {
+    "baseline": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "48708ba6c6d29349553ac271522c03764fd77b7b"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 19861,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 16,
+            "Archfiend of the Dross": 23,
+            "Baneblade Scoundrel": 26,
+            "Black Market": 16,
+            "Bloodchief Ascension": 16,
+            "Brazen Upstart": 19,
+            "Cordial Vampire": 3,
+            "Death's Oasis": 7,
+            "Fear of Lost Teeth": 4,
+            "Luminarch Aspirant": 3,
+            "Luminous Broodmoth": 4,
+            "Rancor": 6,
+            "Shivan Phoenix": 3,
+            "The Cauldron of Eternity": 11,
+            "Unruly Mob": 13
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 596992,
+            "used": 342362
+          }
+        },
+        "any-all": {
+          "durationMs": 15825,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 5,
+            "Archfiend of the Dross": 5,
+            "Baneblade Scoundrel": 5,
+            "Black Market": 3,
+            "Bloodchief Ascension": 5,
+            "Brazen Upstart": 20,
+            "Cordial Vampire": 3,
+            "Death's Oasis": 14,
+            "Fear of Lost Teeth": 13,
+            "Luminarch Aspirant": 3,
+            "Luminous Broodmoth": 4,
+            "Rancor": 5,
+            "Shivan Phoenix": 17,
+            "The Cauldron of Eternity": 17,
+            "Unruly Mob": 14
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 596992,
+            "used": 508481
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 13606,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 596992,
+            "used": 365872
+          }
+        },
+        "warm-any-all": {
+          "durationMs": 13901,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 596992,
+            "used": 471390
+          }
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "cae0e685ff80cd99ad5f28e83dece1ff06d63f6b"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 19596,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 16,
+            "Archfiend of the Dross": 27,
+            "Baneblade Scoundrel": 9,
+            "Black Market": 16,
+            "Bloodchief Ascension": 16,
+            "Brazen Upstart": 18,
+            "Cordial Vampire": 12,
+            "Death's Oasis": 7,
+            "Fear of Lost Teeth": 25,
+            "Luminarch Aspirant": 13,
+            "Luminous Broodmoth": 4,
+            "Rancor": 30,
+            "Shivan Phoenix": 12,
+            "The Cauldron of Eternity": 18,
+            "Unruly Mob": 13
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 619520,
+            "used": 404577
+          }
+        },
+        "any-all": {
+          "durationMs": 15307,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {
+            "Aether Adept": 3,
+            "Archfiend of the Dross": 4,
+            "Baneblade Scoundrel": 9,
+            "Black Market": 3,
+            "Bloodchief Ascension": 5,
+            "Brazen Upstart": 6,
+            "Cordial Vampire": 3,
+            "Death's Oasis": 17,
+            "Fear of Lost Teeth": 13,
+            "Luminarch Aspirant": 13,
+            "Luminous Broodmoth": 4,
+            "Rancor": 14,
+            "Shivan Phoenix": 3,
+            "The Cauldron of Eternity": 5,
+            "Unruly Mob": 3
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 619520,
+            "used": 491255
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 13054,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 619520,
+            "used": 456441
+          }
+        },
+        "warm-any-all": {
+          "durationMs": 13809,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "inspectMs": {},
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 619520,
+            "used": 396043
+          }
+        }
+      }
+    }
+  },
+  "census": {
+    "baseline": {
+      "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "eligiblePhysicalCards": 20143,
+      "nativeNonfixedNodesByGroup": {
+        "all": {
+          "cards": 3665,
+          "actions": 7912,
+          "paths": 13450,
+          "operationRelationships": 9676,
+          "records": 13450
+        },
+        "expression/ContextProperty/ADDITIONAL_COST_EXILED_COUNT": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 4,
+          "operationRelationships": 2,
+          "records": 4
+        },
+        "expression/ContextProperty/COLORS_SPENT_ON_TRIGGERING_SPELL": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/DIED_BATCH_TOTAL_POWER": {
+          "cards": 1,
+          "actions": 3,
+          "paths": 6,
+          "operationRelationships": 3,
+          "records": 6
+        },
+        "expression/ContextProperty/DISCARDED_AS_COST_TOTAL_MANA_VALUE": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/LAST_KNOWN_PLUS_ONE_COUNTER_COUNT": {
+          "cards": 15,
+          "actions": 31,
+          "paths": 36,
+          "operationRelationships": 34,
+          "records": 36
+        },
+        "expression/ContextProperty/LAST_KNOWN_TOTAL_COUNTER_COUNT": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 10,
+          "operationRelationships": 8,
+          "records": 10
+        },
+        "expression/ContextProperty/LINKED_EXILE_CARD_COUNT": {
+          "cards": 4,
+          "actions": 9,
+          "paths": 10,
+          "operationRelationships": 10,
+          "records": 10
+        },
+        "expression/ContextProperty/LINKED_EXILE_DISTINCT_CARD_TYPE_COUNT": {
+          "cards": 1,
+          "actions": 3,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/MANA_SPENT_ON_TRIGGERING_SPELL": {
+          "cards": 26,
+          "actions": 52,
+          "paths": 78,
+          "operationRelationships": 76,
+          "records": 78
+        },
+        "expression/ContextProperty/MODES_CHOSEN_ON_TRIGGERING_SPELL": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/PREVENTED_DAMAGE_AMOUNT": {
+          "cards": 13,
+          "actions": 26,
+          "paths": 30,
+          "operationRelationships": 30,
+          "records": 30
+        },
+        "expression/ContextProperty/TARGETS_TOTAL_MANA_VALUE": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TARGET_COUNT": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGERING_SPELL_MANA_VALUE": {
+          "cards": 19,
+          "actions": 38,
+          "paths": 46,
+          "operationRelationships": 42,
+          "records": 46
+        },
+        "expression/ContextProperty/TRIGGER_COUNTERS_PLACED_AMOUNT": {
+          "cards": 8,
+          "actions": 16,
+          "paths": 16,
+          "operationRelationships": 16,
+          "records": 16
+        },
+        "expression/ContextProperty/TRIGGER_COUNTERS_REMOVED_AMOUNT": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGER_DAMAGE_AMOUNT": {
+          "cards": 107,
+          "actions": 220,
+          "paths": 247,
+          "operationRelationships": 247,
+          "records": 247
+        },
+        "expression/ContextProperty/TRIGGER_DISCARD_COUNT": {
+          "cards": 6,
+          "actions": 12,
+          "paths": 12,
+          "operationRelationships": 12,
+          "records": 12
+        },
+        "expression/ContextProperty/TRIGGER_DISCOVER_VALUE": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_EXCESS_DAMAGE_AMOUNT": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGER_HIGHEST_DIE_RESULT": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_LIFE_GAINED": {
+          "cards": 13,
+          "actions": 26,
+          "paths": 28,
+          "operationRelationships": 26,
+          "records": 28
+        },
+        "expression/ContextProperty/TRIGGER_LIFE_LOST": {
+          "cards": 8,
+          "actions": 16,
+          "paths": 16,
+          "operationRelationships": 16,
+          "records": 16
+        },
+        "expression/ContextProperty/TRIGGER_MANA_PRODUCED": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_RECIPIENT_TOUGHNESS": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_SCRY_BOTTOM_COUNT": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGER_SCRY_COUNT": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 8,
+          "operationRelationships": 6,
+          "records": 8
+        },
+        "expression/ContextProperty/X_VALUE_OF_TRIGGERING_SPELL": {
+          "cards": 3,
+          "actions": 7,
+          "paths": 7,
+          "operationRelationships": 7,
+          "records": 7
+        },
+        "expression/EntityProperty/AffectedEntity": {
+          "cards": 14,
+          "actions": 29,
+          "paths": 56,
+          "operationRelationships": 30,
+          "records": 56
+        },
+        "expression/EntityProperty/AmassedArmy": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 6,
+          "operationRelationships": 6,
+          "records": 6
+        },
+        "expression/EntityProperty/BoundVariable": {
+          "cards": 194,
+          "actions": 393,
+          "paths": 460,
+          "operationRelationships": 424,
+          "records": 460
+        },
+        "expression/EntityProperty/ContextTarget": {
+          "cards": 7,
+          "actions": 14,
+          "paths": 16,
+          "operationRelationships": 16,
+          "records": 16
+        },
+        "expression/EntityProperty/DiscardedAsCost": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/EnchantedCreature": {
+          "cards": 10,
+          "actions": 20,
+          "paths": 32,
+          "operationRelationships": 20,
+          "records": 32
+        },
+        "expression/EntityProperty/EnchantedPermanent": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/EntityProperty/EquippedCreature": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/ExiledAsCost": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 6,
+          "operationRelationships": 6,
+          "records": 6
+        },
+        "expression/EntityProperty/GrantingSource": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/EntityProperty/IterationEntity": {
+          "cards": 23,
+          "actions": 46,
+          "paths": 54,
+          "operationRelationships": 46,
+          "records": 54
+        },
+        "expression/EntityProperty/LinkedExiledCard": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 10,
+          "operationRelationships": 6,
+          "records": 10
+        },
+        "expression/EntityProperty/PipelineTarget": {
+          "cards": 13,
+          "actions": 26,
+          "paths": 34,
+          "operationRelationships": 28,
+          "records": 34
+        },
+        "expression/EntityProperty/RevealedAsCost": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/RingBearer": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/SacrificedAsCost": {
+          "cards": 72,
+          "actions": 145,
+          "paths": 164,
+          "operationRelationships": 158,
+          "records": 164
+        },
+        "expression/EntityProperty/Self": {
+          "cards": 392,
+          "actions": 860,
+          "paths": 1133,
+          "operationRelationships": 1029,
+          "records": 1133
+        },
+        "expression/EntityProperty/TriggeringEntity": {
+          "cards": 90,
+          "actions": 185,
+          "paths": 265,
+          "operationRelationships": 221,
+          "records": 265
+        },
+        "expression/VariableReference/state or expression": {
+          "cards": 239,
+          "actions": 481,
+          "paths": 638,
+          "operationRelationships": 616,
+          "records": 638
+        }
+      },
+      "triggeredQuantitiesByGroup": {
+        "dynamic": {
+          "cards": 548,
+          "actions": 564,
+          "paths": 607,
+          "operationRelationships": 607,
+          "records": 607
+        }
+      }
+    },
+    "candidate": {
+      "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "eligiblePhysicalCards": 20143,
+      "nativeNonfixedNodesByGroup": {
+        "all": {
+          "cards": 3665,
+          "actions": 7912,
+          "paths": 13450,
+          "operationRelationships": 9676,
+          "records": 13450
+        },
+        "expression/ContextProperty/ADDITIONAL_COST_EXILED_COUNT": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 4,
+          "operationRelationships": 2,
+          "records": 4
+        },
+        "expression/ContextProperty/COLORS_SPENT_ON_TRIGGERING_SPELL": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/DIED_BATCH_TOTAL_POWER": {
+          "cards": 1,
+          "actions": 3,
+          "paths": 6,
+          "operationRelationships": 3,
+          "records": 6
+        },
+        "expression/ContextProperty/DISCARDED_AS_COST_TOTAL_MANA_VALUE": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/LAST_KNOWN_PLUS_ONE_COUNTER_COUNT": {
+          "cards": 15,
+          "actions": 31,
+          "paths": 36,
+          "operationRelationships": 34,
+          "records": 36
+        },
+        "expression/ContextProperty/LAST_KNOWN_TOTAL_COUNTER_COUNT": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 10,
+          "operationRelationships": 8,
+          "records": 10
+        },
+        "expression/ContextProperty/LINKED_EXILE_CARD_COUNT": {
+          "cards": 4,
+          "actions": 9,
+          "paths": 10,
+          "operationRelationships": 10,
+          "records": 10
+        },
+        "expression/ContextProperty/LINKED_EXILE_DISTINCT_CARD_TYPE_COUNT": {
+          "cards": 1,
+          "actions": 3,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/MANA_SPENT_ON_TRIGGERING_SPELL": {
+          "cards": 26,
+          "actions": 52,
+          "paths": 78,
+          "operationRelationships": 76,
+          "records": 78
+        },
+        "expression/ContextProperty/MODES_CHOSEN_ON_TRIGGERING_SPELL": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/PREVENTED_DAMAGE_AMOUNT": {
+          "cards": 13,
+          "actions": 26,
+          "paths": 30,
+          "operationRelationships": 30,
+          "records": 30
+        },
+        "expression/ContextProperty/TARGETS_TOTAL_MANA_VALUE": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TARGET_COUNT": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGERING_SPELL_MANA_VALUE": {
+          "cards": 19,
+          "actions": 38,
+          "paths": 46,
+          "operationRelationships": 42,
+          "records": 46
+        },
+        "expression/ContextProperty/TRIGGER_COUNTERS_PLACED_AMOUNT": {
+          "cards": 8,
+          "actions": 16,
+          "paths": 16,
+          "operationRelationships": 16,
+          "records": 16
+        },
+        "expression/ContextProperty/TRIGGER_COUNTERS_REMOVED_AMOUNT": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGER_DAMAGE_AMOUNT": {
+          "cards": 107,
+          "actions": 220,
+          "paths": 247,
+          "operationRelationships": 247,
+          "records": 247
+        },
+        "expression/ContextProperty/TRIGGER_DISCARD_COUNT": {
+          "cards": 6,
+          "actions": 12,
+          "paths": 12,
+          "operationRelationships": 12,
+          "records": 12
+        },
+        "expression/ContextProperty/TRIGGER_DISCOVER_VALUE": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_EXCESS_DAMAGE_AMOUNT": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGER_HIGHEST_DIE_RESULT": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_LIFE_GAINED": {
+          "cards": 13,
+          "actions": 26,
+          "paths": 28,
+          "operationRelationships": 26,
+          "records": 28
+        },
+        "expression/ContextProperty/TRIGGER_LIFE_LOST": {
+          "cards": 8,
+          "actions": 16,
+          "paths": 16,
+          "operationRelationships": 16,
+          "records": 16
+        },
+        "expression/ContextProperty/TRIGGER_MANA_PRODUCED": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_RECIPIENT_TOUGHNESS": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/ContextProperty/TRIGGER_SCRY_BOTTOM_COUNT": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/ContextProperty/TRIGGER_SCRY_COUNT": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 8,
+          "operationRelationships": 6,
+          "records": 8
+        },
+        "expression/ContextProperty/X_VALUE_OF_TRIGGERING_SPELL": {
+          "cards": 3,
+          "actions": 7,
+          "paths": 7,
+          "operationRelationships": 7,
+          "records": 7
+        },
+        "expression/EntityProperty/AffectedEntity": {
+          "cards": 14,
+          "actions": 29,
+          "paths": 56,
+          "operationRelationships": 30,
+          "records": 56
+        },
+        "expression/EntityProperty/AmassedArmy": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 6,
+          "operationRelationships": 6,
+          "records": 6
+        },
+        "expression/EntityProperty/BoundVariable": {
+          "cards": 194,
+          "actions": 393,
+          "paths": 460,
+          "operationRelationships": 424,
+          "records": 460
+        },
+        "expression/EntityProperty/ContextTarget": {
+          "cards": 7,
+          "actions": 14,
+          "paths": 16,
+          "operationRelationships": 16,
+          "records": 16
+        },
+        "expression/EntityProperty/DiscardedAsCost": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/EnchantedCreature": {
+          "cards": 10,
+          "actions": 20,
+          "paths": 32,
+          "operationRelationships": 20,
+          "records": 32
+        },
+        "expression/EntityProperty/EnchantedPermanent": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/EntityProperty/EquippedCreature": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/ExiledAsCost": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 6,
+          "operationRelationships": 6,
+          "records": 6
+        },
+        "expression/EntityProperty/GrantingSource": {
+          "cards": 2,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "expression/EntityProperty/IterationEntity": {
+          "cards": 23,
+          "actions": 46,
+          "paths": 54,
+          "operationRelationships": 46,
+          "records": 54
+        },
+        "expression/EntityProperty/LinkedExiledCard": {
+          "cards": 3,
+          "actions": 6,
+          "paths": 10,
+          "operationRelationships": 6,
+          "records": 10
+        },
+        "expression/EntityProperty/PipelineTarget": {
+          "cards": 13,
+          "actions": 26,
+          "paths": 34,
+          "operationRelationships": 28,
+          "records": 34
+        },
+        "expression/EntityProperty/RevealedAsCost": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/RingBearer": {
+          "cards": 1,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "expression/EntityProperty/SacrificedAsCost": {
+          "cards": 72,
+          "actions": 145,
+          "paths": 164,
+          "operationRelationships": 158,
+          "records": 164
+        },
+        "expression/EntityProperty/Self": {
+          "cards": 392,
+          "actions": 860,
+          "paths": 1133,
+          "operationRelationships": 1029,
+          "records": 1133
+        },
+        "expression/EntityProperty/TriggeringEntity": {
+          "cards": 90,
+          "actions": 185,
+          "paths": 265,
+          "operationRelationships": 221,
+          "records": 265
+        },
+        "expression/VariableReference/state or expression": {
+          "cards": 239,
+          "actions": 481,
+          "paths": 638,
+          "operationRelationships": 616,
+          "records": 638
+        }
+      },
+      "triggeredQuantitiesByGroup": {
+        "checkpoint/CAPTURED_EVENT/TRIGGERING_EVENT": {
+          "cards": 76,
+          "actions": 77,
+          "paths": 81,
+          "operationRelationships": 81,
+          "records": 81
+        },
+        "checkpoint/DEPARTING_BATTLEFIELD_OBJECT/SOURCE": {
+          "cards": 19,
+          "actions": 19,
+          "paths": 19,
+          "operationRelationships": 19,
+          "records": 19
+        },
+        "checkpoint/DEPARTING_BATTLEFIELD_OBJECT/TRIGGERING_OBJECT": {
+          "cards": 9,
+          "actions": 9,
+          "paths": 10,
+          "operationRelationships": 10,
+          "records": 10
+        },
+        "checkpoint/RESOLUTION_OR_LAST_KNOWN/SOURCE": {
+          "cards": 16,
+          "actions": 16,
+          "paths": 16,
+          "operationRelationships": 16,
+          "records": 16
+        },
+        "checkpoint/RESOLUTION_OR_LAST_KNOWN/TRIGGERING_OBJECT": {
+          "cards": 8,
+          "actions": 8,
+          "paths": 8,
+          "operationRelationships": 8,
+          "records": 8
+        },
+        "dynamic": {
+          "cards": 548,
+          "actions": 564,
+          "paths": 607,
+          "operationRelationships": 607,
+          "records": 607
+        },
+        "event/AttackEvent": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "event/BecomesTargetEvent": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "event/CountersPlacedEvent": {
+          "cards": 7,
+          "actions": 7,
+          "paths": 7,
+          "operationRelationships": 7,
+          "records": 7
+        },
+        "event/DamageReceivedEvent": {
+          "cards": 18,
+          "actions": 18,
+          "paths": 18,
+          "operationRelationships": 18,
+          "records": 18
+        },
+        "event/DealsDamageEvent": {
+          "cards": 39,
+          "actions": 39,
+          "paths": 43,
+          "operationRelationships": 43,
+          "records": 43
+        },
+        "event/LifeGainEvent": {
+          "cards": 8,
+          "actions": 8,
+          "paths": 8,
+          "operationRelationships": 8,
+          "records": 8
+        },
+        "event/LifeLossEvent": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "event/LifePaymentEvent": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "event/PermanentsSacrificedEvent": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "event/SpellCastEvent": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "event/StepEvent": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "event/ZoneChangeEvent": {
+          "cards": 43,
+          "actions": 43,
+          "paths": 44,
+          "operationRelationships": 44,
+          "records": 44
+        },
+        "interpreted": {
+          "cards": 127,
+          "actions": 129,
+          "paths": 134,
+          "operationRelationships": 134,
+          "records": 134
+        },
+        "measure/COUNTERS_PLACED/CREATE_TOKEN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/COUNTERS_PLACED/DEAL_PLAYER_DAMAGE": {
+          "cards": 3,
+          "actions": 3,
+          "paths": 3,
+          "operationRelationships": 3,
+          "records": 3
+        },
+        "measure/COUNTERS_PLACED/DRAW_CARDS": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/COUNTERS_PLACED/GAIN_LIFE": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/COUNTERS_PLACED/PLACE_COUNTERS": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/DAMAGE_DEALT/CREATE_TOKEN": {
+          "cards": 8,
+          "actions": 8,
+          "paths": 8,
+          "operationRelationships": 8,
+          "records": 8
+        },
+        "measure/DAMAGE_DEALT/DEAL_PLAYER_DAMAGE": {
+          "cards": 9,
+          "actions": 10,
+          "paths": 10,
+          "operationRelationships": 10,
+          "records": 10
+        },
+        "measure/DAMAGE_DEALT/DRAW_CARDS": {
+          "cards": 8,
+          "actions": 8,
+          "paths": 9,
+          "operationRelationships": 9,
+          "records": 9
+        },
+        "measure/DAMAGE_DEALT/FORCED_SACRIFICE": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "measure/DAMAGE_DEALT/GAIN_LIFE": {
+          "cards": 10,
+          "actions": 10,
+          "paths": 11,
+          "operationRelationships": 11,
+          "records": 11
+        },
+        "measure/DAMAGE_DEALT/LOSE_LIFE": {
+          "cards": 7,
+          "actions": 7,
+          "paths": 7,
+          "operationRelationships": 7,
+          "records": 7
+        },
+        "measure/DAMAGE_DEALT/PLACE_COUNTERS": {
+          "cards": 14,
+          "actions": 14,
+          "paths": 14,
+          "operationRelationships": 14,
+          "records": 14
+        },
+        "measure/LIFE_GAINED/DRAW_CARDS": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "measure/LIFE_GAINED/GAIN_LIFE": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/LIFE_GAINED/LOSE_LIFE": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "measure/LIFE_GAINED/PLACE_COUNTERS": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/LIFE_LOST/DRAW_CARDS": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "measure/LIFE_LOST/GAIN_LIFE": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "measure/LIFE_LOST/PLACE_COUNTERS": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/POWER/CREATE_TOKEN": {
+          "cards": 8,
+          "actions": 8,
+          "paths": 8,
+          "operationRelationships": 8,
+          "records": 8
+        },
+        "measure/POWER/DEAL_PLAYER_DAMAGE": {
+          "cards": 14,
+          "actions": 14,
+          "paths": 14,
+          "operationRelationships": 14,
+          "records": 14
+        },
+        "measure/POWER/DRAW_CARDS": {
+          "cards": 4,
+          "actions": 4,
+          "paths": 4,
+          "operationRelationships": 4,
+          "records": 4
+        },
+        "measure/POWER/GAIN_LIFE": {
+          "cards": 6,
+          "actions": 6,
+          "paths": 6,
+          "operationRelationships": 6,
+          "records": 6
+        },
+        "measure/POWER/LOSE_LIFE": {
+          "cards": 2,
+          "actions": 2,
+          "paths": 2,
+          "operationRelationships": 2,
+          "records": 2
+        },
+        "measure/POWER/PLACE_COUNTERS": {
+          "cards": 11,
+          "actions": 11,
+          "paths": 11,
+          "operationRelationships": 11,
+          "records": 11
+        },
+        "measure/TOUGHNESS/CREATE_TOKEN": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/TOUGHNESS/DEAL_PLAYER_DAMAGE": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/TOUGHNESS/DRAW_CARDS": {
+          "cards": 1,
+          "actions": 1,
+          "paths": 1,
+          "operationRelationships": 1,
+          "records": 1
+        },
+        "measure/TOUGHNESS/GAIN_LIFE": {
+          "cards": 5,
+          "actions": 5,
+          "paths": 5,
+          "operationRelationships": 5,
+          "records": 5
+        },
+        "positive": {
+          "cards": 76,
+          "actions": 77,
+          "paths": 81,
+          "operationRelationships": 81,
+          "records": 81
+        },
+        "sign-unresolved": {
+          "cards": 51,
+          "actions": 52,
+          "paths": 53,
+          "operationRelationships": 53,
+          "records": 53
+        }
+      }
+    }
+  },
+  "predefinedDiscoverComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 63
+      }
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 63
+      }
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "additiveQuantityEvidence": {
+        "results": 15,
+        "eventOutcomes": 63
+      }
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 63
+      }
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 63
+      }
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 63
+      }
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 134
+      }
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 134
+      }
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "additiveQuantityEvidence": {
+        "results": 32,
+        "eventOutcomes": 134
+      }
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 134
+      }
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 134
+      }
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 134
+      }
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 27
+      }
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 27
+      }
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "additiveQuantityEvidence": {
+        "results": 4,
+        "eventOutcomes": 27
+      }
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 27
+      }
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 27
+      }
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "additiveQuantityEvidence": {
+        "eventOutcomes": 27
+      }
+    }
+  },
+  "compositionReplays": {
+    "intersection": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 153,
+      "confirmedBefore": 155,
+      "confirmedAfter": 159
+    },
+    "mixed-walker-settings": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1276,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 2298,
+      "confirmedAfter": 2298
+    },
+    "token-broad": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 1935,
+      "confirmedAfter": 1935
+    },
+    "charge": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 309,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 29,
+      "confirmedAfter": 29
+    },
+    "same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 392,
+      "confirmedBefore": 11,
+      "confirmedAfter": 19
+    },
+    "token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 967,
+      "componentMechanicalChanges": 379,
+      "confirmedBefore": 36,
+      "confirmedAfter": 62
+    },
+    "pr79-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 303,
+      "componentMechanicalChanges": 234,
+      "confirmedBefore": 61,
+      "confirmedAfter": 62
+    },
+    "pr79-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 606,
+      "componentMechanicalChanges": 234,
+      "confirmedBefore": 12,
+      "confirmedAfter": 19
+    },
+    "pr80-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 82,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr80-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 82,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr81-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 35,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr81-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 35,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr82-token-responds": {
+      "equalExceptRevision": true,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr82-same-event-require": {
+      "equalExceptRevision": true,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 19,
+      "confirmedAfter": 19
+    }
+  },
+  "nativeFirebladeCaptures": [
+    {
+      "actionId": "Fireblade Charger|front|script.triggeredAbilities[0]",
+      "path": "script.triggeredAbilities[0].effect",
+      "stackObject": {
+        "entityId": "e84",
+        "generation": 102
+      },
+      "subject": {
+        "entityId": "f9b8726a-d3e4-476c-a6f4-3ade682d70a2",
+        "generation": 95
+      },
+      "checkpoint": "DEPARTING_BATTLEFIELD_OBJECT",
+      "amount": 4
+    },
+    {
+      "actionId": "Fireblade Charger|front|script.triggeredAbilities[0]",
+      "path": "script.triggeredAbilities[0].effect",
+      "stackObject": {
+        "entityId": "e84",
+        "generation": 102
+      },
+      "subject": {
+        "entityId": "af230c34-4115-421c-931e-5b87e61584d7",
+        "generation": 95
+      },
+      "checkpoint": "DEPARTING_BATTLEFIELD_OBJECT",
+      "amount": 4
+    }
+  ]
+}
