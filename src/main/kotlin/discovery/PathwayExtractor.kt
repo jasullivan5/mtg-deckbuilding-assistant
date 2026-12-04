@@ -30,7 +30,8 @@ private data class Frame(val targets: List<TargetRequirement>, val tokenControll
     val outcomeGuard: Verdict = Verdict.MATCH, val returnSource: ReturnSourceContext? = null,
     val returnGuard: Verdict = Verdict.MATCH, val returnLimits: List<ReturnLimit> = emptyList(),
     val operationGuard: Verdict = Verdict.MATCH, val operationPlayers: Player? = null,
-    val counterTargetIteration: Boolean = false, val classAvailability: ClassAvailability? = null)
+    val counterTargetIteration: Boolean = false, val classAvailability: ClassAvailability? = null,
+    val numericContext: Boolean = true)
 private data class Removal(val effect: Effect, val target: EffectTarget?, val operation: String, val magnitude: Int? = null, val prerequisites: List<String> = emptyList(), val confidence: Verdict = Verdict.MATCH)
 private fun removal(e: Effect): Removal? = when(e) {
     is MoveToZoneEffect -> when {
@@ -1371,7 +1372,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 source, destination.zone, player, original, collection = CollectionMovementBinding(input.id, maximum, result?.id)))
     }
 
-    private fun traceCollectionProduction(e: Effect,path: String,frame: Frame,movementFactIds: List<String>) {
+    private fun traceCollectionProduction(e: Effect,path: String,frame: Frame,movementFactIds: List<String>, numbers: QuantitySequence?) {
         val a=actions.indexOfLast { it.id==actionId }
         fun stage(variable: String,membership: CollectionMembership,input: CollectionStage?,maximum: Int?,zone: Zone?,
                   destination: Zone?=null,problems: List<String> = emptyList()) {
@@ -1389,6 +1390,15 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 chooser=(e as? SelectFromCollectionEffect)?.chooser.takeIf { membership==CollectionMembership.SELECTED })
             actions[a]=actions[a].copy(collectionStages=actions[a].collectionStages+record)
             frame.collectionBindings[variable]=record.id
+            if (input == null && e is GatherCardsEffect || input?.id in numbers?.collections.orEmpty()) {
+                numbers?.collections?.put(record.id, record)
+            }
+            if (e is FilterCollectionEffect && e.collectionFilter == CollectionFilter.GreatestManaValue &&
+                e.filter == GameObjectFilter.Any && membership == CollectionMembership.MATCHING &&
+                input?.membership == CollectionMembership.NATIVE_MOVED_RESULT && input.support == Verdict.MATCH &&
+                input.id in numbers?.collections.orEmpty()) {
+                numbers?.greatestManaValueInputs?.put(record.id, input)
+            }
         }
         fun input(variable: String)=collectionStage(frame.collectionBindings[variable])
         fun upper(variable: String)=listOfNotNull(input(variable)?.maximum,frame.collectionMax[variable]).minOrNull()
@@ -1446,7 +1456,38 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         }
     }
 
-    private fun walk(e: Effect,path: String,frame: Frame) {
+    private fun recordCapturedQuantities(e: Effect, path: String, frame: Frame, numbers: QuantitySequence?) {
+        if (!frame.numericContext || frame.delayed || frame.resolutionCost) return
+        val reads = numericReads(e)
+        if (reads.isEmpty() && e !is StoreNumberEffect) return
+        val index = actions.lastIndex
+        val action = actions.getOrNull(index)?.takeIf { it.id == actionId } ?: return
+        val uses = reads.map { (field, reference) ->
+            val capture = numbers?.captures?.get(reference.variableName)
+            CapturedQuantityUse("$path.$field", e.javaClass.simpleName, reference.variableName, capture?.id,
+                frame.assumptions, if (capture == null)
+                    "No unique preceding capture in the supported sequence. A missing native number reads as zero."
+                else null)
+        }
+        var captures = action.quantityCaptures
+        if (e is StoreNumberEffect && !e.name.endsWith("_count")) {
+            val slot = (e.amount as? DynamicAmount.StoredCardManaValue)?.collectionName
+            val stageId = slot?.let { frame.collectionBindings[it] }
+            val greatest = numbers?.greatestManaValueInputs?.get(stageId)
+            val stage = numbers?.collections?.get(stageId)?.takeIf {
+                greatest != null || it.membership == CollectionMembership.SELECTED && it.maximum == 1
+            }
+            val input = greatest ?: stage?.inputId?.let { numbers?.collections?.get(it) }
+            val capture = captureQuantity(e, actionId, path, frame.targets, frame.event, frame.assumptions, stage, input)
+            numbers?.captures?.put(e.name, capture)
+            captures = captures + capture
+        }
+        actions[index] = action.copy(quantityCaptures = captures, capturedQuantityUses = action.capturedQuantityUses + uses)
+    }
+
+    private fun walk(e: Effect,path: String,frame: Frame, numbers: QuantitySequence? = null) {
+        recordCapturedQuantities(e, path, frame, numbers)
+        numbers?.advance(e)
         val instructionFactStart=facts.size
         recordTemporaryGrant(e,path,frame)
         val collectionUses = traceCollectionUse(e,path,frame)
@@ -1510,9 +1551,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             }
             is CompositeEffect -> {
                 val local=frame.copy(movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap())
+                val sequence = QuantitySequence()
                 e.effects.forEachIndexed { i,child ->
                     val following=e.effects.drop(i+1).mapIndexedNotNull { j,next -> followingReturnLimit(next,"$path.effects[${i+j+1}]") }
-                    walk(child,"$path.effects[$i]",local.copy(returnLimits=frame.returnLimits+following))
+                    walk(child,"$path.effects[$i]",local.copy(returnLimits=frame.returnLimits+following),sequence)
                 }
             }
             is GatedEffect -> {
@@ -1580,7 +1622,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     counterTargetIteration=counterTargets,
                     operationPlayers=players,movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap(),assumptions=frame.assumptions+"Iteration=${e.space}")
                 if(e.space is IterationSpace.Players) { child.collectionBindings.clear();child.collections.clear();child.collectionMax.clear() }
-                walk(e.body,"$path.body",child)
+                walk(e.body,"$path.body",child.copy(numericContext=false))
             }
             is GatherCardsEffect -> {
                 frame.collectionMax[e.storeAs]=(e.source as? CardSource.FromVariable)?.let { frame.collectionMax[it.variableName] }
@@ -1711,8 +1753,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             }
             is ReflexiveTriggerEffect -> {
                 if(actionKind=="GRANTED_TRIGGERED") issue(path,e,"Reflexive continuation is a separate trigger; source/granter references retained without composing the triggers",SupportStatus.PARTIALLY_SUPPORTED)
-                walk(e.action,"$path.action",frame.copy(collectionBindings=frame.collectionBindings.toMutableMap(),returnGuard=Verdict.UNKNOWN,outcomeGuard=Verdict.UNKNOWN,assumptions=frame.assumptions+"Reflexive action optional=${e.optional}",relationship="REFLEXIVE_ACTION_ENABLES_OUTCOME"))
-                walk(e.reflexiveEffect,"$path.reflexiveEffect",frame.copy(rootTargetSelection=false,collectionBindings=mutableMapOf(),returnGuard=Verdict.UNKNOWN,outcomeGuard=Verdict.UNKNOWN,targets=e.reflexiveTargetRequirements,
+                walk(e.action,"$path.action",frame.copy(numericContext=false,collectionBindings=frame.collectionBindings.toMutableMap(),returnGuard=Verdict.UNKNOWN,outcomeGuard=Verdict.UNKNOWN,assumptions=frame.assumptions+"Reflexive action optional=${e.optional}",relationship="REFLEXIVE_ACTION_ENABLES_OUTCOME"))
+                walk(e.reflexiveEffect,"$path.reflexiveEffect",frame.copy(numericContext=false,rootTargetSelection=false,collectionBindings=mutableMapOf(),returnGuard=Verdict.UNKNOWN,outcomeGuard=Verdict.UNKNOWN,targets=e.reflexiveTargetRequirements,
                     assumptions=frame.assumptions+"Reflexive trigger after successful action"))
             }
             is CreateDelayedTriggerEffect -> walk(e.effect,"$path.effect",frame.copy(collectionBindings=frame.collectionBindings.toMutableMap(),returnGuard=Verdict.UNKNOWN,assumptions=frame.assumptions+"Delayed trigger: $e",delayed=true))
@@ -1747,7 +1789,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             it.actionId==actionId && it.path==path && it.kind==FactKind.MOVE_OBJECT
         }
         val movements=movementFacts.map { it.id }
-        traceCollectionProduction(e,path,frame,movements)
+        traceCollectionProduction(e,path,frame,movements,numbers)
         if (e is MoveCollectionEffect && frame.event != null) {
             val fact = movementFacts.singleOrNull()
             val use = collectionUses.singleOrNull()
