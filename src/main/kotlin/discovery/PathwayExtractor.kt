@@ -1036,7 +1036,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             eventOutcomes += EventOutcome("$actionId|$path|TOKEN",card.name,face,actionId,path,context,OutcomeKind.CREATE_TOKEN,amount,controller,
                 all(listOf(confidence,frame.outcomeGuard,context.confidence,if(frame.delayed || unresolved.isNotEmpty()) Verdict.UNKNOWN else Verdict.MATCH)),positive,frame.optional,
                 prerequisites.map { it.replace("Intervening condition failed", "Announcement-time target selection produced nothing (unresolved alternative branch)") },e.tree(),detail,facts.last().id,linkage=if(frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
-                unresolved=unresolved + if(frame.outcomeGuard==Verdict.UNKNOWN || frame.delayed) listOf("Nested payment, iteration, branch or deferred context is not resolved for this relationship") else emptyList())
+                unresolved=unresolved + if(frame.outcomeGuard==Verdict.UNKNOWN || frame.delayed) listOf("Nested payment, iteration, branch or deferred context is not resolved for this relationship") else emptyList(),
+                quantityEvidence = quantityEvidence(amount, frame))
         }
         val partial=confidence==Verdict.UNKNOWN || creature==Verdict.UNKNOWN || controller=="UNKNOWN" || positive==Verdict.UNKNOWN || unresolved.isNotEmpty()
         support(path,e,if(partial) SupportStatus.PARTIALLY_SUPPORTED else SupportStatus.SUPPORTED,
@@ -1054,6 +1055,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 "Native targets: ${frame.targets}".takeIf { frame.targets.isNotEmpty() }),
             frame.event, otherwisePath, causalChange = conditionalEffectChange(yes, no))
     }
+    private fun quantityEvidence(amount: DynamicAmount, frame: Frame): TriggeredQuantity? =
+        frame.event?.takeUnless { frame.delayed || frame.resolutionCost || grantedSource }
+            ?.let { triggeredQuantity(amount, it) }
+
     private fun recordPlayerOperation(effect: Effect, path: String, frame: Frame, sacrifice: MechanicalFact? = null): EventOutcome? {
         val event = frame.event ?: return null
         if (frame.resolutionCost) return null
@@ -1101,7 +1106,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         return EventOutcome("$actionId|$path|$kind", card.name, face, actionId, path, event, kind,
             quantity, recipient, confidence, positive, frame.optional, requirements, effect.tree(),
             factId = sacrifice?.id, linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
-            unresolved = unresolved, playerBinding = playerBinding)
+            unresolved = unresolved, playerBinding = playerBinding, quantityEvidence = quantityEvidence(quantity, frame))
             .also { eventOutcomes += it }
     }
 
@@ -1253,7 +1258,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
             unresolved = listOfNotNull("The affected object or its resolution checkpoint is unresolved.".takeIf { recipientSupport == Verdict.UNKNOWN },
                 "The counter amount has unresolved positive potential.".takeIf { placement.quantity == Verdict.UNKNOWN }),
-            counterPlacement = placement)
+            counterPlacement = placement, quantityEvidence = quantityEvidence(placement.amount, frame))
         return recipientSupport
     }
 
@@ -1465,7 +1470,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 tokenQuantityPotential(e.count),frame.optional,frame.assumptions.map { it.replace("Intervening condition failed", "Announcement-time target selection produced nothing (unresolved alternative branch)") }+context.requirements+
                     "Native trigger, targets, choices, resources and draw replacements apply; drawing is not guaranteed or a deck-value score",e.tree(),
                 linkage=if(frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
-                unresolved=if(confidence==Verdict.UNKNOWN || recipient=="UNKNOWN") listOf("Trigger/branch/receiver context is not fully interpreted") else emptyList())
+                unresolved=if(confidence==Verdict.UNKNOWN || recipient=="UNKNOWN") listOf("Trigger/branch/receiver context is not fully interpreted") else emptyList(),
+                quantityEvidence = quantityEvidence(e.count, frame))
         }
         if(e is CreateTokenBatchEffect) {
             val controller=e.controller?.let { playerScope(it,frame) } ?: frame.actor

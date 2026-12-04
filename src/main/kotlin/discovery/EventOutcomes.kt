@@ -42,7 +42,8 @@ import kotlinx.serialization.json.JsonElement
     val unresolved: List<String> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val playerBinding: EventPlayerBinding? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val movement: TriggeredMovement? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val movement: TriggeredMovement? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val quantityEvidence: TriggeredQuantity? = null
 )
 
 /** Only native references with an identified object and checkpoint. Other events bind their context differently. */
@@ -97,12 +98,14 @@ fun eventOperationDecisions(o: EventOutcome, requirement: ZoneEventRequirement):
     operationDecisions(o, Decision("qualifying-event", eventIntersection(o.event, requirement), "MECHANICAL",
         "Intersection with $requirement; native binding=${o.event.binding}; trigger=${o.event.trigger}"))
 
-private fun operationDecisions(o: EventOutcome, event: Decision): List<Decision> = listOf(
+private fun operationDecisions(o: EventOutcome, event: Decision, establishedQuantity: Boolean = true): List<Decision> = listOf(
         event,
         Decision("same-ability-outcome",o.confidence,"MECHANICAL","${o.actionId} / ${o.path}; ${o.linkage}; unsupported conditions remain unresolved"),
         Decision("outcome-recipient",if (o.recipient == "UNKNOWN") Verdict.UNKNOWN else Verdict.MATCH,
             "MECHANICAL","Native outcome receiver=${o.recipient}; not a strategic value judgment"),
-        Decision("positive-outcome-quantity",o.positiveQuantity,"MECHANICAL",o.movement?.collection?.let {
+        Decision("positive-outcome-quantity",
+            o.quantityEvidence?.positivePotential?.takeIf { establishedQuantity && o.positiveQuantity == Verdict.UNKNOWN }
+                ?: o.positiveQuantity,"MECHANICAL",o.movement?.collection?.let {
             "The collection can have up to ${it.maximum} eligible member(s). It must contain an actual member for movement."
         } ?: "Positive native quantity required: ${o.quantity}")
 )
@@ -111,7 +114,8 @@ private val deathEvent = ZoneEventRequirement(Zone.BATTLEFIELD, Zone.GRAVEYARD, 
 
 fun deathResponses(outcomes: List<EventOutcome>): List<EvaluatedEventOutcome> = outcomes.map { o ->
     val decisions = operationDecisions(o, Decision("qualifying-death-event", eventIntersection(o.event, deathEvent), "MECHANICAL",
-        "Intersection with our nontoken creature's battlefield-to-graveyard event; native binding=${o.event.binding}; trigger=${o.event.trigger}"))
+        "Intersection with our nontoken creature's battlefield-to-graveyard event; native binding=${o.event.binding}; trigger=${o.event.trigger}"),
+        establishedQuantity = false)
     val legacyPolicy = if ((o.kind == OutcomeKind.DRAW_CARDS || o.kind == OutcomeKind.CREATE_TOKEN) && o.recipient == "OPPONENT")
         listOf(Decision("legacy-draw-token-recipient", Verdict.NO_MATCH, "POLICY", "The historical draw and token response policy excludes opponent-only recipients."))
     else emptyList()

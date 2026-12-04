@@ -175,14 +175,33 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
                     it.startsWith("Even a required selection") || it.startsWith("A move creates a new object")
             } + "The destination is requested by the instruction. A replacement or entry restriction may change or prevent arrival."
             else -> emptyList()
-        } + caps
+        } + o.quantityEvidence?.let(::quantityConditions).orEmpty() + caps
     val unknowns=buildList {
         if(row.verdict==Verdict.UNKNOWN) add("The application has not established the full event/branch/receiver intersection; retain the exact native conditions below.")
-        addAll(o.unresolved)
+        addAll(o.unresolved.filterNot {
+            o.quantityEvidence != null && it == "The native quantity depends on game state and is not interpreted here."
+        })
         if(row.interpretation.startsWith("PARTIAL")) add("Other instructions in this ability remain partial or unsupported. This output does not certify the whole ability.")
         if(o.kind==OutcomeKind.CREATE_TOKEN && o.token?.creature==Verdict.NO_MATCH) add("This is a noncreature token. Treasure is an artifact, not a creature token or mana already produced; using it later requires a separate legal action.")
         add("This is conditional structural discovery, not successful gameplay execution or a judgment of deck value.")
     }
     return PathwayExplanation("${if(row.verdict==Verdict.UNKNOWN) "Potential response" else "Event response"}: when ${incomingEvent(o)}, ${producedOutcome(o)}. This responds to the death; it does not cause the initial death.",
         requirements,unknowns,mechanic(row),when(row.verdict) { Verdict.MATCH->"Can occur if these conditions hold";Verdict.UNKNOWN->"Needs investigation";else->"The event or output does not meet this objective" })
+}
+
+private fun quantityConditions(evidence: TriggeredQuantity): List<String> {
+    val measure = evidence.measure.name.lowercase().replace('_', ' ')
+    val subject = if (evidence.subject == QuantitySubject.SOURCE) "the source creature" else "the triggering creature"
+    val binding = when (evidence.checkpoint) {
+        QuantityCheckpoint.DEPARTING_BATTLEFIELD_OBJECT ->
+            "The amount uses $subject's $measure as it last existed on the battlefield."
+        QuantityCheckpoint.RESOLUTION_OR_LAST_KNOWN, QuantityCheckpoint.CURRENT_PROJECTED ->
+            "At resolution, the amount uses $subject's current $measure if it is still the same battlefield object, or its applicable last-known $measure."
+        QuantityCheckpoint.CAPTURED_EVENT ->
+            "The amount uses the $measure recorded by the triggering event. Later state changes do not change that recorded amount."
+    }
+    val potential = if (evidence.positivePotential == Verdict.MATCH)
+        "The qualifying event supplies a positive quantity. The exact value depends on that event."
+    else "A positive amount depends on the creature's characteristics at the stated checkpoint."
+    return listOf(binding, potential)
 }
