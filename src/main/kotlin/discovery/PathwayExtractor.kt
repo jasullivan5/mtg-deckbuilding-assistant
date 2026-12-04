@@ -1294,8 +1294,13 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             val maximum=listOfNotNull(producer?.maximum,frame.collectionMax[variable]).minOrNull()
             val impossible=index!=null && (index<0 || maximum?.let { index>=it }==true)
             val resultZone = Zone.BATTLEFIELD.takeIf {
-                frame.event != null && index == 0 && maximum == 1 && problems.isEmpty() &&
+                frame.event != null && index != null && maximum != null && !impossible && problems.isEmpty() &&
                     (e is GrantKeywordEffect || e is AttachEquipmentEffect) &&
+                    producer?.membership == CollectionMembership.NATIVE_MOVED_RESULT && producer.destinationZone == it &&
+                    directlyFollows(producer.path, path)
+            } ?: Zone.EXILE.takeIf {
+                frame.event != null && e is FilterCollectionEffect && e.collectionFilter == null &&
+                    maximum != null && maximum > 1 && problems.isEmpty() &&
                     producer?.membership == CollectionMembership.NATIVE_MOVED_RESULT && producer.destinationZone == it &&
                     directlyFollows(producer.path, path)
             }
@@ -1314,7 +1319,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val event = frame.event ?: return
         if (frame.resolutionCost) return
         val input = collectionStage(use.producerId) ?: return
-        val maximum = input.maximum?.takeIf { it <= 1 } ?: return
+        val maximum = input.maximum ?: return
         val destination = effect.destination as? CardDestination.ToZone ?: return
         val source = input.destinationZone ?: input.sourceZone
         val player = when {
@@ -1336,6 +1341,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             "This projection covers an ordinary move between different zones.".takeIf {
                 effect.moveType != MoveType.Default || source == destination.zone || effect.faceDown != null || effect.filter != null
             },
+            "Earlier stored results need native per-member arrival evidence before they can supply another move.".takeIf {
+                maximum > 1 && generateSequence(input) { collectionStage(it.inputId) }
+                    .any { it.membership == CollectionMembership.NATIVE_MOVED_RESULT }
+            },
             "The payment, condition, grant or continuation remains unresolved.".takeIf {
                 frame.delayed || grantedSource || !frame.rootTargetSelection || frame.outcomeGuard == Verdict.UNKNOWN || frame.returnGuard == Verdict.UNKNOWN
             }
@@ -1349,7 +1358,9 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             confidence, if (maximum == 0) Verdict.NO_MATCH else Verdict.MATCH,
             frame.optional || input.selection is SelectionMode.ChooseUpTo || input.selection == SelectionMode.ChooseAnyNumber,
             fact.prerequisites + "Even a required selection can yield no member when no eligible object exists." +
-                "A move creates a new object generation. The input, stored result and actual requested-zone arrival are separate.",
+                "A move creates a new object generation. The input, stored result and actual requested-zone arrival are separate." +
+                if (maximum > 1) listOf("Up to $maximum members can be supplied. Each selected object may move, stay put or go to another zone.")
+                else emptyList(),
             fact.native, factId = fact.id, linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
             unresolved = reasons, movement = TriggeredMovement(MovementSubject.COLLECTION, MovementCheckpoint.RESOLUTION_COLLECTION,
                 source, destination.zone, player, original, collection = CollectionMovementBinding(input.id, maximum, result?.id)))

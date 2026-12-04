@@ -42,10 +42,14 @@ def compare_legacy(before, after):
         changes = {k for k in before_action.keys() | after_action.keys() if before_action.get(k) != after_action.get(k)}
         assert changes <= {"attachment", "grantedAbilities", "grantedTriggers", "temporaryGrants", "collectionUses"}, (key, changes)
         if "collectionUses" in changes:
-            assert before_action.get("collectionUses", []) == [
-                {k: v for k, v in use.items() if k != "requiredResultZone"}
-                for use in after_action.get("collectionUses", [])
-            ], key
+            old_uses = before_action.get("collectionUses", [])
+            new_uses = after_action.get("collectionUses", [])
+            assert len(old_uses) == len(new_uses), key
+            for old_use, new_use in zip(old_uses, new_uses):
+                expected = dict(new_use)
+                if "requiredResultZone" not in old_use:
+                    expected.pop("requiredResultZone", None)
+                assert expected == old_use, (key, old_use["path"])
         action_differences.update(changes)
     old, new = ({r["card"] for r in report["results"] if r["verdict"] == "MATCH"} for report in (before, after))
     return {

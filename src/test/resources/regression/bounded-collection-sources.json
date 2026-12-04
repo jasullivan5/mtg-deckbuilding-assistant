@@ -1,0 +1,132 @@
+{
+  "application": "9031db3a5e744276eab04c10f0a880c9d8d80dac",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "snapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Cavalier of Gales": {
+      "expectation": "Required multiple-card selection requests two hand cards after drawing three. Retain original selection and order separately from the requested library destination.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m20/cards/CavalierOfGales.kt",
+      "nativeSet": "m20",
+      "nativeCollector": "52",
+      "nativeLfSha256": "4843d009c7babeb55f676142221e37fe463d7ca834bf08e59dadf882d728e436",
+      "oracleId": "08e2fead-53e9-445b-8fd1-c108bb09d81c",
+      "sourcePrinting": "a5356b11-e505-4838-aecb-327689eeead1",
+      "sourceSet": "m20",
+      "sourceCollector": "52",
+      "sourceRules": "Flying\nWhen this creature enters, draw three cards, then put two cards from your hand on top of your library in any order.\nWhen this creature dies, shuffle it into its owner's library, then scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+      "nativeRetainedRulings": []
+    },
+    "Goblin Ringleader": {
+      "expectation": "Entry reveals a bounded top-four pool. Matching Goblin cards go to hand. Nonmatching cards supply a separate remainder, and a short library can supply fewer than four cards.",
+      "nativePath": "mtg-sets/2000-2002/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/apc/cards/GoblinRingleader.kt",
+      "nativeSet": "apc",
+      "nativeCollector": "62",
+      "nativeLfSha256": "386c1e91efe3cb496b538141a1ea51777696aa64d9e581c58eccd70c98672f03",
+      "oracleId": "4100e486-0d27-436c-8429-76bc2c1a26ab",
+      "sourcePrinting": "6911af4e-4abd-4cf9-8a86-ae5d680c6f12",
+      "sourceSet": "m20",
+      "sourceCollector": "143",
+      "sourceRules": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature enters, reveal the top four cards of your library. Put all Goblin cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+      "nativeRetainedRulings": [
+        [
+          "2019-07-12",
+          "If an effect refers to a “[subtype] spell” or “[subtype] card,” it refers only to a spell or "
+        ]
+      ]
+    },
+    "Encroaching Dragonstorm": {
+      "expectation": "Entry searches for up to two basic lands and moves them onto the battlefield tapped. Choosing zero or finding fewer than two is legal.",
+      "nativePath": "mtg-sets/2025/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tdm/cards/EncroachingDragonstorm.kt",
+      "nativeSet": "tdm",
+      "nativeCollector": "142",
+      "nativeLfSha256": "7133a65fceff1c052a8136f369c5ce383613edbbae13edbe99a574d077f418c1",
+      "oracleId": "1e95c273-7fec-4f8d-8be9-e21ad4b93717",
+      "sourcePrinting": "4ddd4477-f8c9-4d05-9177-f8344ba8f40b",
+      "sourceSet": "tdm",
+      "sourceCollector": "142",
+      "sourceRules": "When this enchantment enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.\nWhen a Dragon you control enters, return this enchantment to its owner's hand.",
+      "nativeRetainedRulings": []
+    },
+    "Kairi, the Swirling Sky": {
+      "expectation": "Death offers two modes. In the mill mode, up to two instant or sorcery cards may move from the post-mill graveyard to hand. The other mode is independent.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/neo/cards/KairiTheSwirlingSky.kt",
+      "nativeSet": "neo",
+      "nativeCollector": "60",
+      "nativeLfSha256": "fb24e833f3a9a883a289d0d912ad4e9665f6a5c06a023d90a7b9a6c6b16368a9",
+      "oracleId": "85aa53e8-f062-4d02-bc69-1413f7f0dcf1",
+      "sourcePrinting": "af7979d8-21f3-40ba-8a2e-7ebad210e48b",
+      "sourceSet": "neo",
+      "sourceCollector": "60",
+      "sourceRules": "Flying, ward {3}\nWhen Kairi dies, choose one —\n• Return any number of target nonland permanents with total mana value 6 or less to their owners' hands.\n• Mill six cards, then return up to two instant and/or sorcery cards from your graveyard to your hand.",
+      "nativeRetainedRulings": []
+    },
+    "Graveyard Trespasser": {
+      "expectation": "The back face Graveyard Glutton can exile up to two targeted cards from graveyards on entry or attack. The native moved-result filter counts creature cards for the life changes. Different owners are possible.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mid/cards/GraveyardTrespasser.kt",
+      "nativeSet": "mid",
+      "nativeCollector": "104",
+      "nativeLfSha256": "9ed258bc58ae91104d900dfa706d9ca53faa53762742d3274a9abef87cf3ee2a",
+      "oracleId": "0bbd6cad-9b6f-45a6-9f2e-d7b4853586ae",
+      "sourcePrinting": "daa2a273-488f-4285-a069-ad159ad2d393",
+      "sourceSet": "mid",
+      "sourceCollector": "104",
+      "sourceRules": [
+        "Ward—Discard a card.\nWhenever this creature enters or attacks, exile up to one target card from a graveyard. If a creature card was exiled this way, each opponent loses 1 life and you gain 1 life.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+        "Ward—Discard a card.\nWhenever this creature enters or attacks, exile up to two target cards from graveyards. For each creature card exiled this way, each opponent loses 1 life and you gain 1 life.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)"
+      ],
+      "nativeRetainedRulings": []
+    },
+    "The Kenriths' Royal Funeral": {
+      "expectation": "Entry chooses up to two legendary creatures from your graveyard. The greatest-mana-value filter and the resulting dynamic quantity are separate from movement and outside the simple result-filter subset.",
+      "nativePath": "mtg-sets/2023/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mat/cards/TheKenrithsRoyalFuneral.kt",
+      "nativeSet": "mat",
+      "nativeCollector": "34",
+      "nativeLfSha256": "299fdd366b86dee58113a81c14294f8b7e8ac609736504e9070a02c795184a15",
+      "oracleId": "b4b0a4b7-b36f-4c96-b07b-a86c1efd333e",
+      "sourcePrinting": "4569fb73-3555-4eb8-933a-130770dd56d1",
+      "sourceSet": "mat",
+      "sourceCollector": "34",
+      "sourceRules": "When The Kenriths' Royal Funeral enters, exile up to two target legendary creature cards from your graveyard. You draw X cards and you lose X life, where X is the greatest mana value among cards exiled this way.\nLegendary spells you cast cost {1} less to cast for each card exiled with The Kenriths' Royal Funeral.",
+      "nativeRetainedRulings": []
+    },
+    "World Shaper": {
+      "expectation": "Death returns all land cards from your graveyard tapped. The structurally unbounded collection is outside this increment.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/WorldShaper.kt",
+      "nativeSet": "rix",
+      "nativeCollector": "151",
+      "nativeLfSha256": "2674c917ed85f49bbbca367f0d36630cf2b8ceaaee6ea8db16614ad018c8fb40",
+      "oracleId": "3c075bb6-1831-4521-bd8d-4ed2825ae796",
+      "sourcePrinting": "cc765da4-4bca-4250-80e4-05575d6fa98c",
+      "sourceSet": "otc",
+      "sourceCollector": "214",
+      "sourceRules": "Whenever this creature attacks, you may mill three cards.\nWhen this creature dies, return all land cards from your graveyard to the battlefield tapped.",
+      "nativeRetainedRulings": []
+    },
+    "Containment Priest": {
+      "expectation": "A nontoken creature entering without being cast is exiled instead. In a mixed movement batch the creature can be redirected while a land arrives.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/c14/cards/ContainmentPriest.kt",
+      "nativeSet": "c14",
+      "nativeCollector": "5",
+      "nativeLfSha256": "1671e6a07d890b4a192eace2709b17a4537f3d12284bc0c9bb95d24f8b75d23c",
+      "oracleId": "8a76a9b9-3127-45fe-b20f-a8f643276281",
+      "sourcePrinting": "a24e8dba-5c86-4e32-8a52-61402f7fe9f0",
+      "sourceSet": "m21",
+      "sourceCollector": "13",
+      "sourceRules": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+      "nativeRetainedRulings": []
+    },
+    "Cryptic Coat": {
+      "expectation": "The original singleton continuity control protects the native indexed attachment and the empty result boundary.",
+      "nativePath": "mtg-sets/2024/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mkm/cards/CrypticCoat.kt",
+      "nativeSet": "mkm",
+      "nativeCollector": "50",
+      "nativeLfSha256": "4c3080b8112d66a7831315c169b9f1eabca018ff92905b9ba62a28973127c2de",
+      "oracleId": "73b8adea-1786-44fc-b190-bf240b07f5b6",
+      "sourcePrinting": "0c3d7e2c-a104-4757-9984-fb31088f92c4",
+      "sourceSet": "mkm",
+      "sourceCollector": "50",
+      "sourceRules": "When this Equipment enters, cloak the top card of your library, then attach this Equipment to it. (To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.)\nEquipped creature gets +1/+0 and can't be blocked.\n{1}{U}: Return this Equipment to its owner's hand.",
+      "nativeRetainedRulings": []
+    }
+  }
+}

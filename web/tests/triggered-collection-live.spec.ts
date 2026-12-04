@@ -18,8 +18,9 @@ test('configured death response exposes a bounded collection and its native prod
   await page.getByRole('button', {name: 'Brazen Upstart', exact: true}).click();
   const detail = page.getByRole('region', {name: 'Composed result inspection'});
   await expect(detail.getByRole('heading', {name: 'Brazen Upstart'})).toBeVisible();
-  await expect(detail.locator('summary').filter({hasText: /collection's member, if present, from the library/i})).toBeVisible();
-  await expect(detail.getByText(/selection can yield no member/i)).toBeVisible();
+  const movement = detail.locator('summary').filter({hasText: /collection's member, if present, from the library/i});
+  await expect(movement).toBeVisible();
+  await expect(movement.locator('xpath=..').getByText(/selection can yield no member/i)).toBeVisible();
   await detail.getByText('Original objective evidence', {exact: true}).click();
   await expect(detail.locator('pre')).toContainText('inputStageId');
   await expect(detail.locator('pre')).toContainText('RESOLUTION_COLLECTION');

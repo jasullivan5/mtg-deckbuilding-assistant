@@ -104,7 +104,9 @@ internal fun producedOutcome(o: EventOutcome): String {
                 MovementSubject.ORIGINAL_SOURCE -> "this source"
                 MovementSubject.EVENT_OBJECT -> if (move.requiresOriginalCard) "that original card" else "the object that caused the trigger"
                 MovementSubject.CHOSEN_TARGET -> if (move.requiresOriginalCard) "the chosen card" else "the chosen permanent"
-                MovementSubject.COLLECTION -> "the collection's member, if present,"
+                MovementSubject.COLLECTION -> move.collection?.maximum?.takeIf { it > 1 }
+                    ?.let { "up to $it members of the collection, if present," }
+                    ?: "the collection's member, if present,"
                 else -> "the native movement subject"
             }
             fun zoneName(zone: Zone) = zone.displayName.lowercase().removePrefix("the ").removePrefix("an ").removePrefix("a ")
@@ -112,12 +114,14 @@ internal fun producedOutcome(o: EventOutcome): String {
             val zone = move?.requestedZone
             val destination = when (zone) {
                 Zone.BATTLEFIELD -> "the battlefield" + when (move.player) {
-                    MovementDestinationPlayer.OWNER -> " under its owner's control"
+                    MovementDestinationPlayer.OWNER -> if ((move.collection?.maximum ?: 0) > 1)
+                        " under each member's owner's control" else " under its owner's control"
                     MovementDestinationPlayer.ABILITY_CONTROLLER -> " under the ability controller's control"
                     else -> " with control unresolved"
                 }
                 Zone.HAND, Zone.GRAVEYARD, Zone.LIBRARY -> when (move.player) {
-                    MovementDestinationPlayer.OWNER -> "its owner's ${zoneName(zone)}"
+                    MovementDestinationPlayer.OWNER -> if ((move.collection?.maximum ?: 0) > 1)
+                        "each member's owner's ${zoneName(zone)}" else "its owner's ${zoneName(zone)}"
                     MovementDestinationPlayer.ABILITY_CONTROLLER -> "the ability controller's ${zoneName(zone)}"
                     else -> "the recorded ${zoneName(zone)}"
                 }
