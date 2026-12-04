@@ -34,6 +34,7 @@ def nodes(value, path):
 
 def census(report):
     categories = defaultdict(dict)
+    action_populations = defaultdict(set)
     store_names = defaultdict(set)
     producers, consumers = {}, {}
     for action in report["actions"]:
@@ -48,12 +49,15 @@ def census(report):
             label = node.get("type")
             if label == "StoreNumber":
                 categories["StoreNumber"][(*owner, native_path)] = node["amount"]["type"]
+                action_populations["StoreNumber"].add(action["id"])
                 store_names[(action["id"], node["name"])].add(native_path)
             if label in ALWAYS_WRITES or any(node.get(field) for field in OUTPUT_FIELDS.get(label, ())):
                 categories["other-numeric-output"][(*owner, native_path)] = label
+                action_populations["other-numeric-output"].add(action["id"])
             if label == "VariableReference":
                 kind = "collection-count" if node["variableName"].endswith("_count") else "number-read"
                 categories[kind][(*owner, native_path)] = node["variableName"]
+                action_populations[kind].add(action["id"])
         for producer in action.get("quantityCaptures", []):
             producers[producer["id"]] = (action["id"], action["card"], producer)
         for use in action.get("capturedQuantityUses", []):
@@ -68,6 +72,7 @@ def census(report):
             family: {
                 "paths": len(paths),
                 "cards": len({key[0] for key in paths}),
+                "retainedActions": len(action_populations[family]),
                 **({"families": Counter(paths.values())}
                    if family in {"StoreNumber", "other-numeric-output"} else {}),
             } for family, paths in sorted(categories.items())

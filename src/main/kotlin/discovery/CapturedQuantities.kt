@@ -1,5 +1,6 @@
 package dev.mtg.assistant.discovery
 
+import com.wingedsheep.sdk.scripting.EventPattern
 import com.wingedsheep.sdk.scripting.effects.*
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import com.wingedsheep.sdk.scripting.targets.TargetRequirement
@@ -73,9 +74,14 @@ internal fun captureQuantity(effect: StoreNumberEffect, actionId: String, path: 
 ): QuantityCapture {
     val amount = effect.amount
     val property = amount as? DynamicAmount.EntityProperty
+    fun TargetRequirement.fixedSingle() = count == 1 && !unlimited && dynamicMinCount == null && dynamicMaxCount == null
     val targetIndex = when (val target = property?.entity) {
-        is EffectTarget.ContextTarget -> target.index.takeIf { it in targets.indices }
+        is EffectTarget.ContextTarget -> target.index.takeIf { index ->
+            targets.getOrNull(index)?.fixedSingle() == true &&
+                targets.take(index).all { it.fixedSingle() && it.requiresExactlyOneTarget }
+        }
         is EffectTarget.BoundVariable -> targets.indices.singleOrNull { targets[it].id == target.name }
+            ?.takeIf { targets[it].fixedSingle() }
         else -> null
     }
     val trigger = event?.let { triggeredQuantity(amount, it) }
@@ -89,7 +95,8 @@ internal fun captureQuantity(effect: StoreNumberEffect, actionId: String, path: 
             EntityNumericProperty.ManaValue) -> CapturedQuantitySubject.UNKNOWN
         property?.entity == EffectTarget.Self -> CapturedQuantitySubject.SOURCE
         targetIndex != null -> CapturedQuantitySubject.CHOSEN_TARGET
-        property?.entity == EffectTarget.TriggeringEntity && event != null && event.confidence == Verdict.MATCH ->
+        property?.entity == EffectTarget.TriggeringEntity && (trigger?.subject == QuantitySubject.TRIGGERING_OBJECT ||
+            event?.trigger is EventPattern.BlocksOrBecomesBlockedByEvent) ->
             CapturedQuantitySubject.TRIGGERING_OBJECT
         else -> CapturedQuantitySubject.UNKNOWN
     }

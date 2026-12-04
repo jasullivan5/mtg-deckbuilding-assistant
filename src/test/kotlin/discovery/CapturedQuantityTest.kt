@@ -1,7 +1,11 @@
 package dev.mtg.assistant.discovery
 
 import com.wingedsheep.sdk.scripting.effects.*
+import com.wingedsheep.sdk.scripting.filters.unified.TargetFilter
+import com.wingedsheep.sdk.scripting.targets.EffectTarget
+import com.wingedsheep.sdk.scripting.targets.TargetObject
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
+import com.wingedsheep.sdk.scripting.values.EntityNumericProperty
 import dev.mtg.assistant.Catalog
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -87,5 +91,16 @@ class CapturedQuantityTest : FunSpec({
             DrawCardsEffect(DynamicAmount.VariableReference(slot)), DrawCardsEffect(5))
         action.quantityCaptures shouldBe emptyList()
         action.capturedQuantityUses shouldBe emptyList()
+    }
+
+    test("a multi-target requirement cannot supply an inferred positional or bare named target") {
+        val group = TargetObject(filter = TargetFilter.Creature, count = 2, id = "group")
+        val other = TargetObject(filter = TargetFilter.Creature, id = "other")
+        fun capture(target: EffectTarget.SingleEntity) = captureQuantity(
+            StoreNumberEffect("n", DynamicAmount.EntityProperty(target, EntityNumericProperty.Power)),
+            "action", "effect", listOf(group, other), null, emptyList(), null, null)
+        capture(EffectTarget.ContextTarget(1)).subject shouldBe CapturedQuantitySubject.UNKNOWN
+        capture(EffectTarget.BoundVariable("group")).subject shouldBe CapturedQuantitySubject.UNKNOWN
+        capture(EffectTarget.BoundVariable("other")).targetIndex shouldBe 1
     }
 })
