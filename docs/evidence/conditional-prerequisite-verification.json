@@ -1,0 +1,1797 @@
+{
+  "schemaVersion": 1,
+  "applicationBaseline": "460827e42fd37218f07c2138e62db18c28225279",
+  "baselineInstalledBuild": "491128e45aca64f263afa0dd77935041d95b9160",
+  "applicationTested": "92d4da02bb2bbe5076b7e048f464200a699b9d14",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "javaMajor": 25,
+  "runtimeHeapMiB": 1024,
+  "activeProcessorsPerRuntime": 4,
+  "checks": {
+    "kotlin": {
+      "tests": 1039,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 151,
+      "newQuantityTests": [
+        {
+          "class": "dev.mtg.assistant.PopulationPrerequisiteScenarioTest",
+          "tests": [
+            "a separate Lesson is required at detection and remains required at resolution for draw and life gain",
+            "Scute Swarm's actual landfall selects the appropriate token branch at five and six lands"
+          ],
+          "failures": 0
+        },
+        {
+          "class": "dev.mtg.assistant.PopulationPrerequisiteTest",
+          "tests": [
+            "frozen source requirements identify the maintained native files",
+            "Scute Swarm binds opposite native branch paths at the six-land check",
+            "Omnath's independent counter placement does not inherit the land threshold",
+            "absence and source exclusion remain literal while other players and compound cases are unresolved",
+            "configured death discovery separates the graveyard prerequisite from the dying creature"
+          ],
+          "failures": 0
+        }
+      ]
+    },
+    "browser": {
+      "startTime": "2026-12-05T04:54:09.092Z",
+      "duration": 315805.561,
+      "expected": 39,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "productionFrontend": true,
+    "catalogCurrent": true,
+    "installedCliExplorerExportParity": true,
+    "historicalAuditUnchanged": true,
+    "historicalDeathObservationsDecoded": 3
+  },
+  "sourceCohortLfSha256": "87a79aacf830557c66b666ee8b1482afae9f2f7ca5f89f84e0f8733d1ebada75",
+  "census": {
+    "baseline": {
+      "cards": 0
+    },
+    "candidate": {
+      "cards": 239,
+      "actions": 253,
+      "distinctFacts": 123,
+      "distinctOutcomes": 119,
+      "qualifiedIndependentPopulationOutcomes": 2,
+      "records": 258,
+      "checkpoint/TRIGGER_AND_RESOLUTION": 89,
+      "falseBranches": 27,
+      "factLinks": 123,
+      "outcomeLinks": 120,
+      "checkpoint/RESOLUTION_INSTRUCTION": 124,
+      "checkpoint/ACTIVATION": 40,
+      "checkpoint/TRIGGER_DETECTION": 5
+    },
+    "nativeDeclarations": {
+      "ActivationOnlyIfCondition/All": {
+        "paths": 2,
+        "cards": 2
+      },
+      "ActivationOnlyIfCondition/Any": {
+        "paths": 20,
+        "cards": 20
+      },
+      "ActivationOnlyIfCondition/Compare": {
+        "paths": 100,
+        "cards": 98
+      },
+      "ActivationOnlyIfCondition/CreatureDiedThisTurn": {
+        "paths": 4,
+        "cards": 4
+      },
+      "ActivationOnlyIfCondition/CreatureDiedThisTurnMatching": {
+        "paths": 1,
+        "cards": 1
+      },
+      "ActivationOnlyIfCondition/EntityMatches": {
+        "paths": 43,
+        "cards": 43
+      },
+      "ActivationOnlyIfCondition/Exists": {
+        "paths": 32,
+        "cards": 27
+      },
+      "ActivationOnlyIfCondition/Not": {
+        "paths": 2,
+        "cards": 2
+      },
+      "ActivationOnlyIfCondition/PermanentTypeEnteredBattlefieldThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "ActivationOnlyIfCondition/PlayerAttackedWithCreaturesThisTurn": {
+        "paths": 3,
+        "cards": 3
+      },
+      "ActivationOnlyIfCondition/PlayerCastSpellsThisTurn": {
+        "paths": 6,
+        "cards": 6
+      },
+      "ActivationOnlyIfCondition/PlayerHasCitysBlessing": {
+        "paths": 3,
+        "cards": 3
+      },
+      "ActivationOnlyIfCondition/YouWereAttackedThisStep": {
+        "paths": 1,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/AfterCombatThisTurn": {
+        "paths": 2,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/BeforeFirstCombatStepThisTurn": {
+        "paths": 2,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/Compare": {
+        "paths": 3,
+        "cards": 2
+      },
+      "CastOnlyIfCondition/CreatureDiedThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/Exists": {
+        "paths": 11,
+        "cards": 6
+      },
+      "CastOnlyIfCondition/IsInStep": {
+        "paths": 2,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/IsNotYourTurn": {
+        "paths": 2,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/IsOpponentsTurn": {
+        "paths": 2,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/Not": {
+        "paths": 3,
+        "cards": 3
+      },
+      "CastOnlyIfCondition/PlayerCastSpellsThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "CastOnlyIfCondition/YouWereAttackedThisStep": {
+        "paths": 28,
+        "cards": 14
+      },
+      "ConditionalOnCollection": {
+        "paths": 211,
+        "cards": 197
+      },
+      "Gate.DoAction": {
+        "paths": 208,
+        "cards": 193
+      },
+      "Gate.MayDecide": {
+        "paths": 1107,
+        "cards": 1033
+      },
+      "Gate.MayPay": {
+        "paths": 313,
+        "cards": 295
+      },
+      "Gate.MayPayAnyAmountOfLife": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.MayPayX": {
+        "paths": 17,
+        "cards": 16
+      },
+      "Gate.WhenCondition/APlayerControlsMostOfSubtype": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/All": {
+        "paths": 72,
+        "cards": 48
+      },
+      "Gate.WhenCondition/AnotherPermanentWithSameNameAsTarget": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Any": {
+        "paths": 17,
+        "cards": 15
+      },
+      "Gate.WhenCondition/BlightWasPaid": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/CastChoiceIs": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/CastChoiceMade": {
+        "paths": 31,
+        "cards": 30
+      },
+      "Gate.WhenCondition/CollectionContainsMatch": {
+        "paths": 83,
+        "cards": 71
+      },
+      "Gate.WhenCondition/CollectionSharesCardType": {
+        "paths": 4,
+        "cards": 2
+      },
+      "Gate.WhenCondition/Compare/AggregateBattlefield": {
+        "paths": 60,
+        "cards": 55
+      },
+      "Gate.WhenCondition/Compare/AggregateZone": {
+        "paths": 15,
+        "cards": 14
+      },
+      "Gate.WhenCondition/Compare/CapturedAtCast": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/Compare/CardsCycledThisGame": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Compare/ContextProperty": {
+        "paths": 17,
+        "cards": 16
+      },
+      "Gate.WhenCondition/Compare/Count": {
+        "paths": 41,
+        "cards": 40
+      },
+      "Gate.WhenCondition/Compare/CountPlayersWith": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/Compare/DevotionTo": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Compare/DistinctColorsManaSpent": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Compare/DistinctEntitiesInCollections": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/Compare/Divide": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Compare/DungeonsCompleted": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/Compare/EntityProperty": {
+        "paths": 112,
+        "cards": 96
+      },
+      "Gate.WhenCondition/Compare/GreatestAmongPlayers": {
+        "paths": 10,
+        "cards": 8
+      },
+      "Gate.WhenCondition/Compare/LastKnownSourceCounters": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Compare/LifeTotal": {
+        "paths": 12,
+        "cards": 10
+      },
+      "Gate.WhenCondition/Compare/ManaOfColorSpent": {
+        "paths": 10,
+        "cards": 10
+      },
+      "Gate.WhenCondition/Compare/ManaSpentFromSubtype": {
+        "paths": 4,
+        "cards": 4
+      },
+      "Gate.WhenCondition/Compare/PartySize": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/Compare/PermanentsSacrificedThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Compare/PermanentsSacrificedThisWay": {
+        "paths": 9,
+        "cards": 7
+      },
+      "Gate.WhenCondition/Compare/PlayerCounterCount": {
+        "paths": 5,
+        "cards": 5
+      },
+      "Gate.WhenCondition/Compare/SnowManaSpent": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/Compare/SpellsCastThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Compare/StoredCardManaValue": {
+        "paths": 4,
+        "cards": 4
+      },
+      "Gate.WhenCondition/Compare/Subtract": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/Compare/TurnTracking": {
+        "paths": 21,
+        "cards": 20
+      },
+      "Gate.WhenCondition/Compare/VariableReference": {
+        "paths": 25,
+        "cards": 20
+      },
+      "Gate.WhenCondition/Compare/XValue": {
+        "paths": 19,
+        "cards": 19
+      },
+      "Gate.WhenCondition/ControlledCreatureDiedThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/CreatureDiedThisTurn": {
+        "paths": 7,
+        "cards": 7
+      },
+      "Gate.WhenCondition/EntityMatches": {
+        "paths": 188,
+        "cards": 176
+      },
+      "Gate.WhenCondition/ExiledAsCostHadSubtype": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Exists": {
+        "paths": 163,
+        "cards": 112
+      },
+      "Gate.WhenCondition/IsFirstCombatPhaseOfTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/IsFirstEndStepOfTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/IsInPhase": {
+        "paths": 5,
+        "cards": 4
+      },
+      "Gate.WhenCondition/IsNight": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/IsNotYourTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/IsYourTurn": {
+        "paths": 5,
+        "cards": 5
+      },
+      "Gate.WhenCondition/ManaSpentToCastIncludes": {
+        "paths": 12,
+        "cards": 12
+      },
+      "Gate.WhenCondition/MayhemCostWasPaid": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/NoManaSpentToCastEntered": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Not": {
+        "paths": 75,
+        "cards": 71
+      },
+      "Gate.WhenCondition/NumberMatches": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/PermanentLeftBattlefieldThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/PlayerAttackedWithCreaturesThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/PlayerCastSpellsThisTurn": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/PlayerCommittedCrimeThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/PlayerHasCitysBlessing": {
+        "paths": 7,
+        "cards": 7
+      },
+      "Gate.WhenCondition/PlayerHasDesignation": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/PlayerHasMost": {
+        "paths": 4,
+        "cards": 2
+      },
+      "Gate.WhenCondition/PlayerIs": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/RingHasTemptedPlayerAtLeast": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/SacrificedPermanentHadSubtype": {
+        "paths": 7,
+        "cards": 7
+      },
+      "Gate.WhenCondition/SacrificedPermanentWasLegendary": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/SacrificedPermanentWasSuspected": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/SneakCostWasPaid": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/SourceAttackedPlayerThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/SourceInZone": {
+        "paths": 50,
+        "cards": 48
+      },
+      "Gate.WhenCondition/TargetIsCreatureCard": {
+        "paths": 12,
+        "cards": 10
+      },
+      "Gate.WhenCondition/TargetIsPlayer": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/TargetIsSpellOnStack": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/TargetIsTapped": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/TargetMarkedDamageExceedsToughness": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/TargetSharesMostCommonColor": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/ThisAbilityActivatedThisTurnAtLeast": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/TriggeringEntityEnteredOrWasCastFrom": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/TriggeringEntityWas": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/Void": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/WasCastFromHand": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/WasCastFromZone": {
+        "paths": 10,
+        "cards": 10
+      },
+      "Gate.WhenCondition/WasKicked": {
+        "paths": 64,
+        "cards": 64
+      },
+      "Gate.WhenCondition/WaterbendWasPaid": {
+        "paths": 3,
+        "cards": 3
+      },
+      "Gate.WhenCondition/YouControlMostOfChosenType": {
+        "paths": 1,
+        "cards": 1
+      },
+      "Gate.WhenCondition/YouSacrificedPermanentThisWay": {
+        "paths": 2,
+        "cards": 2
+      },
+      "Gate.WhenCondition/YouWonTheClash": {
+        "paths": 2,
+        "cards": 2
+      },
+      "PayOrSuffer": {
+        "paths": 119,
+        "cards": 113
+      },
+      "interveningIf/All": {
+        "paths": 48,
+        "cards": 46
+      },
+      "interveningIf/Any": {
+        "paths": 34,
+        "cards": 34
+      },
+      "interveningIf/AnyEnteredOrWasCastFrom": {
+        "paths": 2,
+        "cards": 2
+      },
+      "interveningIf/AnyPlayerDealtCombatDamageThisTurnAtLeast": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/CastChoiceMade": {
+        "paths": 17,
+        "cards": 14
+      },
+      "interveningIf/Compare": {
+        "paths": 330,
+        "cards": 304
+      },
+      "interveningIf/ControlledCreatureDiedThisTurn": {
+        "paths": 4,
+        "cards": 4
+      },
+      "interveningIf/CounterPutOnPermanentYouControlledThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/CreatureDiedThisTurn": {
+        "paths": 22,
+        "cards": 22
+      },
+      "interveningIf/CreatureDiedThisTurnMatching": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/EntityMatches": {
+        "paths": 67,
+        "cards": 60
+      },
+      "interveningIf/Exists": {
+        "paths": 80,
+        "cards": 76
+      },
+      "interveningIf/IsFirstCombatPhaseOfTurn": {
+        "paths": 2,
+        "cards": 2
+      },
+      "interveningIf/IsFirstUpkeepStepOfTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/IsInPhase": {
+        "paths": 2,
+        "cards": 2
+      },
+      "interveningIf/IsYourTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/ManaSpentToCastIncludes": {
+        "paths": 11,
+        "cards": 6
+      },
+      "interveningIf/Not": {
+        "paths": 31,
+        "cards": 31
+      },
+      "interveningIf/PermanentEnteredFaceDownThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/PermanentLeftBattlefieldThisTurn": {
+        "paths": 20,
+        "cards": 20
+      },
+      "interveningIf/PermanentPutIntoZoneFromBattlefieldThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/PermanentTypeEnteredBattlefieldThisTurn": {
+        "paths": 5,
+        "cards": 5
+      },
+      "interveningIf/PlayerCastSpellsThisTurn": {
+        "paths": 4,
+        "cards": 4
+      },
+      "interveningIf/PlayerCommittedCrimeThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/PlayerDrewCardsThisTurn": {
+        "paths": 2,
+        "cards": 2
+      },
+      "interveningIf/PlayerHasCitysBlessing": {
+        "paths": 4,
+        "cards": 4
+      },
+      "interveningIf/PlayerHasDesignation": {
+        "paths": 4,
+        "cards": 4
+      },
+      "interveningIf/PlayerHasMost": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/SneakCostWasPaid": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/SourceChosenModeIs": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/SourceInZone": {
+        "paths": 9,
+        "cards": 8
+      },
+      "interveningIf/TriggeringEntityEnteredOrWasCastFrom": {
+        "paths": 2,
+        "cards": 2
+      },
+      "interveningIf/TriggeringEntityHadCounters": {
+        "paths": 8,
+        "cards": 8
+      },
+      "interveningIf/TriggeringEntityHadMinusOneMinusOneCounter": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/TriggeringEntityWasCast": {
+        "paths": 3,
+        "cards": 3
+      },
+      "interveningIf/TriggeringEntityWasHistoric": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/TriggeringEntityWasNotPutByThisSource": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/TriggeringSpellCastWithoutPayingMana": {
+        "paths": 3,
+        "cards": 3
+      },
+      "interveningIf/TriggeringSpellHasSingleTarget": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/TriggeringSpellManaSpentAtLeast": {
+        "paths": 5,
+        "cards": 4
+      },
+      "interveningIf/Void": {
+        "paths": 8,
+        "cards": 8
+      },
+      "interveningIf/WasCast": {
+        "paths": 24,
+        "cards": 23
+      },
+      "interveningIf/WasCastFromHand": {
+        "paths": 4,
+        "cards": 4
+      },
+      "interveningIf/WasKicked": {
+        "paths": 68,
+        "cards": 68
+      },
+      "interveningIf/WebSlungCostWasPaid": {
+        "paths": 1,
+        "cards": 1
+      },
+      "interveningIf/YouChoseOtherCreatureAsRingBearer": {
+        "paths": 4,
+        "cards": 4
+      },
+      "triggerRestriction/All": {
+        "paths": 8,
+        "cards": 7
+      },
+      "triggerRestriction/Any": {
+        "paths": 5,
+        "cards": 5
+      },
+      "triggerRestriction/Compare": {
+        "paths": 35,
+        "cards": 34
+      },
+      "triggerRestriction/EntityMatches": {
+        "paths": 46,
+        "cards": 45
+      },
+      "triggerRestriction/Escaped": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/Exists": {
+        "paths": 18,
+        "cards": 16
+      },
+      "triggerRestriction/IsFirstCombatPhaseOfTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/IsFirstSpellPaidWithTreasureManaCastThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/IsInPhase": {
+        "paths": 4,
+        "cards": 4
+      },
+      "triggerRestriction/IsNotYourTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/IsOpponentsTurn": {
+        "paths": 15,
+        "cards": 15
+      },
+      "triggerRestriction/IsPlayersTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/IsYourTurn": {
+        "paths": 29,
+        "cards": 27
+      },
+      "triggerRestriction/Not": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/PermanentLeftBattlefieldThisTurn": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/PlayerHasMost": {
+        "paths": 3,
+        "cards": 2
+      },
+      "triggerRestriction/PlayerIs": {
+        "paths": 1,
+        "cards": 1
+      },
+      "triggerRestriction/SourceChosenModeIs": {
+        "paths": 20,
+        "cards": 12
+      },
+      "triggerRestriction/TriggeringSpellHasSingleTarget": {
+        "paths": 2,
+        "cards": 2
+      }
+    },
+    "guardedOutcomeCounts": {
+      "ConditionalOnCollection/MATCH/CREATE_TOKEN": 5,
+      "ConditionalOnCollection/MATCH/DRAW_CARDS": 8,
+      "ConditionalOnCollection/MATCH/GAIN_LIFE": 4,
+      "ConditionalOnCollection/MATCH/LOSE_LIFE": 3,
+      "ConditionalOnCollection/MATCH/MOVE_OBJECT": 4,
+      "ConditionalOnCollection/MATCH/PLACE_COUNTERS": 7,
+      "ConditionalOnCollection/UNKNOWN/CREATE_TOKEN": 11,
+      "ConditionalOnCollection/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "ConditionalOnCollection/UNKNOWN/DRAW_CARDS": 1,
+      "ConditionalOnCollection/UNKNOWN/GAIN_LIFE": 5,
+      "ConditionalOnCollection/UNKNOWN/LOSE_LIFE": 5,
+      "ConditionalOnCollection/UNKNOWN/MOVE_OBJECT": 28,
+      "ConditionalOnCollection/UNKNOWN/PLACE_COUNTERS": 5,
+      "Gate.DoAction/UNKNOWN/CREATE_TOKEN": 21,
+      "Gate.DoAction/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.DoAction/UNKNOWN/DRAW_CARDS": 61,
+      "Gate.DoAction/UNKNOWN/GAIN_LIFE": 4,
+      "Gate.DoAction/UNKNOWN/LOSE_LIFE": 2,
+      "Gate.DoAction/UNKNOWN/MOVE_OBJECT": 20,
+      "Gate.DoAction/UNKNOWN/PLACE_COUNTERS": 15,
+      "Gate.MayDecide/MATCH/CREATE_TOKEN": 19,
+      "Gate.MayDecide/MATCH/DEAL_PLAYER_DAMAGE": 8,
+      "Gate.MayDecide/MATCH/DRAW_CARDS": 94,
+      "Gate.MayDecide/MATCH/FORCED_SACRIFICE": 3,
+      "Gate.MayDecide/MATCH/GAIN_LIFE": 31,
+      "Gate.MayDecide/MATCH/LOSE_LIFE": 13,
+      "Gate.MayDecide/MATCH/MOVE_OBJECT": 253,
+      "Gate.MayDecide/MATCH/PLACE_COUNTERS": 52,
+      "Gate.MayDecide/UNKNOWN/CREATE_TOKEN": 25,
+      "Gate.MayDecide/UNKNOWN/DEAL_PLAYER_DAMAGE": 6,
+      "Gate.MayDecide/UNKNOWN/DRAW_CARDS": 68,
+      "Gate.MayDecide/UNKNOWN/FORCED_SACRIFICE": 5,
+      "Gate.MayDecide/UNKNOWN/GAIN_LIFE": 9,
+      "Gate.MayDecide/UNKNOWN/LOSE_LIFE": 4,
+      "Gate.MayDecide/UNKNOWN/MOVE_OBJECT": 238,
+      "Gate.MayDecide/UNKNOWN/PLACE_COUNTERS": 15,
+      "Gate.MayPay/UNKNOWN/CREATE_TOKEN": 52,
+      "Gate.MayPay/UNKNOWN/DEAL_PLAYER_DAMAGE": 6,
+      "Gate.MayPay/UNKNOWN/DRAW_CARDS": 43,
+      "Gate.MayPay/UNKNOWN/FORCED_SACRIFICE": 2,
+      "Gate.MayPay/UNKNOWN/GAIN_LIFE": 7,
+      "Gate.MayPay/UNKNOWN/LOSE_LIFE": 9,
+      "Gate.MayPay/UNKNOWN/MOVE_OBJECT": 63,
+      "Gate.MayPay/UNKNOWN/PLACE_COUNTERS": 38,
+      "Gate.MayPayAnyAmountOfLife/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.MayPayX/UNKNOWN/CREATE_TOKEN": 2,
+      "Gate.MayPayX/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "Gate.MayPayX/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.MayPayX/UNKNOWN/GAIN_LIFE": 1,
+      "Gate.MayPayX/UNKNOWN/MOVE_OBJECT": 3,
+      "Gate.MayPayX/UNKNOWN/PLACE_COUNTERS": 2,
+      "Gate.WhenCondition/All/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/All/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.WhenCondition/All/UNKNOWN/DRAW_CARDS": 4,
+      "Gate.WhenCondition/All/UNKNOWN/GAIN_LIFE": 2,
+      "Gate.WhenCondition/All/UNKNOWN/MOVE_OBJECT": 4,
+      "Gate.WhenCondition/All/UNKNOWN/PLACE_COUNTERS": 25,
+      "Gate.WhenCondition/Any/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/Any/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.WhenCondition/Any/UNKNOWN/GAIN_LIFE": 1,
+      "Gate.WhenCondition/CastChoiceMade/UNKNOWN/DRAW_CARDS": 2,
+      "Gate.WhenCondition/CastChoiceMade/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/CastChoiceMade/UNKNOWN/PLACE_COUNTERS": 1,
+      "Gate.WhenCondition/CollectionContainsMatch/UNKNOWN/CREATE_TOKEN": 12,
+      "Gate.WhenCondition/CollectionContainsMatch/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.WhenCondition/CollectionContainsMatch/UNKNOWN/DRAW_CARDS": 2,
+      "Gate.WhenCondition/CollectionContainsMatch/UNKNOWN/GAIN_LIFE": 3,
+      "Gate.WhenCondition/CollectionContainsMatch/UNKNOWN/MOVE_OBJECT": 4,
+      "Gate.WhenCondition/CollectionContainsMatch/UNKNOWN/PLACE_COUNTERS": 1,
+      "Gate.WhenCondition/CollectionSharesCardType/UNKNOWN/PLACE_COUNTERS": 1,
+      "Gate.WhenCondition/Compare/AggregateBattlefield/UNKNOWN/CREATE_TOKEN": 2,
+      "Gate.WhenCondition/Compare/AggregateBattlefield/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.WhenCondition/Compare/AggregateBattlefield/UNKNOWN/DRAW_CARDS": 7,
+      "Gate.WhenCondition/Compare/AggregateBattlefield/UNKNOWN/LOSE_LIFE": 3,
+      "Gate.WhenCondition/Compare/CardsCycledThisGame/NO_MATCH/MOVE_OBJECT": 2,
+      "Gate.WhenCondition/Compare/ContextProperty/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/Compare/ContextProperty/UNKNOWN/DEAL_PLAYER_DAMAGE": 3,
+      "Gate.WhenCondition/Compare/ContextProperty/UNKNOWN/DRAW_CARDS": 5,
+      "Gate.WhenCondition/Compare/ContextProperty/UNKNOWN/MOVE_OBJECT": 5,
+      "Gate.WhenCondition/Compare/ContextProperty/UNKNOWN/PLACE_COUNTERS": 5,
+      "Gate.WhenCondition/Compare/Count/UNKNOWN/CREATE_TOKEN": 3,
+      "Gate.WhenCondition/Compare/Count/UNKNOWN/DRAW_CARDS": 3,
+      "Gate.WhenCondition/Compare/Count/UNKNOWN/MOVE_OBJECT": 8,
+      "Gate.WhenCondition/Compare/DistinctColorsManaSpent/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/Compare/DungeonsCompleted/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/Compare/EntityProperty/UNKNOWN/CREATE_TOKEN": 6,
+      "Gate.WhenCondition/Compare/EntityProperty/UNKNOWN/DEAL_PLAYER_DAMAGE": 3,
+      "Gate.WhenCondition/Compare/EntityProperty/UNKNOWN/DRAW_CARDS": 12,
+      "Gate.WhenCondition/Compare/EntityProperty/UNKNOWN/GAIN_LIFE": 3,
+      "Gate.WhenCondition/Compare/EntityProperty/UNKNOWN/LOSE_LIFE": 1,
+      "Gate.WhenCondition/Compare/EntityProperty/UNKNOWN/MOVE_OBJECT": 16,
+      "Gate.WhenCondition/Compare/EntityProperty/UNKNOWN/PLACE_COUNTERS": 8,
+      "Gate.WhenCondition/Compare/GreatestAmongPlayers/UNKNOWN/CREATE_TOKEN": 2,
+      "Gate.WhenCondition/Compare/GreatestAmongPlayers/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/Compare/LifeTotal/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/Compare/LifeTotal/UNKNOWN/GAIN_LIFE": 2,
+      "Gate.WhenCondition/Compare/LifeTotal/UNKNOWN/PLACE_COUNTERS": 1,
+      "Gate.WhenCondition/Compare/PermanentsSacrificedThisWay/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/Compare/PermanentsSacrificedThisWay/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/Compare/PermanentsSacrificedThisWay/UNKNOWN/GAIN_LIFE": 1,
+      "Gate.WhenCondition/Compare/PermanentsSacrificedThisWay/UNKNOWN/LOSE_LIFE": 2,
+      "Gate.WhenCondition/Compare/PermanentsSacrificedThisWay/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/Compare/PlayerCounterCount/UNKNOWN/MOVE_OBJECT": 2,
+      "Gate.WhenCondition/Compare/PlayerCounterCount/UNKNOWN/PLACE_COUNTERS": 1,
+      "Gate.WhenCondition/Compare/Subtract/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/Compare/TurnTracking/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.WhenCondition/Compare/TurnTracking/UNKNOWN/DRAW_CARDS": 2,
+      "Gate.WhenCondition/Compare/TurnTracking/UNKNOWN/MOVE_OBJECT": 2,
+      "Gate.WhenCondition/Compare/TurnTracking/UNKNOWN/PLACE_COUNTERS": 2,
+      "Gate.WhenCondition/Compare/VariableReference/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/Compare/VariableReference/UNKNOWN/GAIN_LIFE": 1,
+      "Gate.WhenCondition/ControlledCreatureDiedThisTurn/UNKNOWN/FORCED_SACRIFICE": 1,
+      "Gate.WhenCondition/CreatureDiedThisTurn/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/CreatureDiedThisTurn/UNKNOWN/FORCED_SACRIFICE": 1,
+      "Gate.WhenCondition/EntityMatches/UNKNOWN/CREATE_TOKEN": 9,
+      "Gate.WhenCondition/EntityMatches/UNKNOWN/DEAL_PLAYER_DAMAGE": 6,
+      "Gate.WhenCondition/EntityMatches/UNKNOWN/DRAW_CARDS": 6,
+      "Gate.WhenCondition/EntityMatches/UNKNOWN/GAIN_LIFE": 3,
+      "Gate.WhenCondition/EntityMatches/UNKNOWN/LOSE_LIFE": 3,
+      "Gate.WhenCondition/EntityMatches/UNKNOWN/MOVE_OBJECT": 20,
+      "Gate.WhenCondition/EntityMatches/UNKNOWN/PLACE_COUNTERS": 19,
+      "Gate.WhenCondition/Exists/UNKNOWN/CREATE_TOKEN": 5,
+      "Gate.WhenCondition/Exists/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.WhenCondition/Exists/UNKNOWN/DRAW_CARDS": 6,
+      "Gate.WhenCondition/Exists/UNKNOWN/FORCED_SACRIFICE": 1,
+      "Gate.WhenCondition/Exists/UNKNOWN/GAIN_LIFE": 4,
+      "Gate.WhenCondition/Exists/UNKNOWN/LOSE_LIFE": 8,
+      "Gate.WhenCondition/Exists/UNKNOWN/MOVE_OBJECT": 8,
+      "Gate.WhenCondition/Exists/UNKNOWN/PLACE_COUNTERS": 3,
+      "Gate.WhenCondition/IsYourTurn/UNKNOWN/MOVE_OBJECT": 3,
+      "Gate.WhenCondition/NoManaSpentToCastEntered/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/Not/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/Not/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "Gate.WhenCondition/Not/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/Not/UNKNOWN/GAIN_LIFE": 1,
+      "Gate.WhenCondition/Not/UNKNOWN/LOSE_LIFE": 4,
+      "Gate.WhenCondition/Not/UNKNOWN/MOVE_OBJECT": 7,
+      "Gate.WhenCondition/Not/UNKNOWN/PLACE_COUNTERS": 5,
+      "Gate.WhenCondition/NumberMatches/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/PlayerAttackedWithCreaturesThisTurn/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/PlayerAttackedWithCreaturesThisTurn/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/PlayerHasCitysBlessing/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/PlayerHasCitysBlessing/UNKNOWN/DRAW_CARDS": 2,
+      "Gate.WhenCondition/PlayerHasDesignation/UNKNOWN/CREATE_TOKEN": 2,
+      "Gate.WhenCondition/PlayerHasMost/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/PlayerHasMost/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/PlayerHasMost/UNKNOWN/GAIN_LIFE": 1,
+      "Gate.WhenCondition/PlayerIs/UNKNOWN/GAIN_LIFE": 3,
+      "Gate.WhenCondition/SacrificedPermanentHadSubtype/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "Gate.WhenCondition/SneakCostWasPaid/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/SourceInZone/UNKNOWN/CREATE_TOKEN": 1,
+      "Gate.WhenCondition/SourceInZone/UNKNOWN/DRAW_CARDS": 3,
+      "Gate.WhenCondition/SourceInZone/UNKNOWN/FORCED_SACRIFICE": 1,
+      "Gate.WhenCondition/SourceInZone/UNKNOWN/GAIN_LIFE": 1,
+      "Gate.WhenCondition/SourceInZone/UNKNOWN/LOSE_LIFE": 3,
+      "Gate.WhenCondition/SourceInZone/UNKNOWN/MOVE_OBJECT": 12,
+      "Gate.WhenCondition/TargetIsCreatureCard/UNKNOWN/CREATE_TOKEN": 2,
+      "Gate.WhenCondition/TargetIsCreatureCard/UNKNOWN/GAIN_LIFE": 2,
+      "Gate.WhenCondition/TargetIsCreatureCard/UNKNOWN/LOSE_LIFE": 1,
+      "Gate.WhenCondition/TargetIsPlayer/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/TargetIsSpellOnStack/UNKNOWN/MOVE_OBJECT": 1,
+      "Gate.WhenCondition/TargetIsTapped/UNKNOWN/PLACE_COUNTERS": 1,
+      "Gate.WhenCondition/TriggeringEntityEnteredOrWasCastFrom/UNKNOWN/LOSE_LIFE": 1,
+      "Gate.WhenCondition/TriggeringEntityWas/UNKNOWN/DRAW_CARDS": 1,
+      "Gate.WhenCondition/TriggeringEntityWas/UNKNOWN/LOSE_LIFE": 1,
+      "Gate.WhenCondition/WasKicked/UNKNOWN/CREATE_TOKEN": 2,
+      "PayOrSuffer/UNKNOWN/CREATE_TOKEN": 2,
+      "PayOrSuffer/UNKNOWN/DEAL_PLAYER_DAMAGE": 10,
+      "PayOrSuffer/UNKNOWN/DRAW_CARDS": 2,
+      "PayOrSuffer/UNKNOWN/LOSE_LIFE": 8,
+      "PayOrSuffer/UNKNOWN/MOVE_OBJECT": 5,
+      "PayOrSuffer/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/All/UNKNOWN/CREATE_TOKEN": 7,
+      "interveningIf/All/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "interveningIf/All/UNKNOWN/DRAW_CARDS": 4,
+      "interveningIf/All/UNKNOWN/MOVE_OBJECT": 4,
+      "interveningIf/All/UNKNOWN/PLACE_COUNTERS": 3,
+      "interveningIf/Any/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "interveningIf/Any/UNKNOWN/DRAW_CARDS": 4,
+      "interveningIf/Any/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/Any/UNKNOWN/LOSE_LIFE": 1,
+      "interveningIf/Any/UNKNOWN/MOVE_OBJECT": 5,
+      "interveningIf/Any/UNKNOWN/PLACE_COUNTERS": 16,
+      "interveningIf/AnyEnteredOrWasCastFrom/UNKNOWN/DRAW_CARDS": 1,
+      "interveningIf/AnyEnteredOrWasCastFrom/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/CastChoiceMade/UNKNOWN/CREATE_TOKEN": 2,
+      "interveningIf/CastChoiceMade/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "interveningIf/CastChoiceMade/UNKNOWN/DRAW_CARDS": 2,
+      "interveningIf/CastChoiceMade/UNKNOWN/GAIN_LIFE": 2,
+      "interveningIf/CastChoiceMade/UNKNOWN/LOSE_LIFE": 1,
+      "interveningIf/CastChoiceMade/UNKNOWN/MOVE_OBJECT": 5,
+      "interveningIf/CastChoiceMade/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/Compare/UNKNOWN/CREATE_TOKEN": 44,
+      "interveningIf/Compare/UNKNOWN/DEAL_PLAYER_DAMAGE": 13,
+      "interveningIf/Compare/UNKNOWN/DRAW_CARDS": 36,
+      "interveningIf/Compare/UNKNOWN/FORCED_SACRIFICE": 2,
+      "interveningIf/Compare/UNKNOWN/GAIN_LIFE": 11,
+      "interveningIf/Compare/UNKNOWN/LOSE_LIFE": 16,
+      "interveningIf/Compare/UNKNOWN/MOVE_OBJECT": 71,
+      "interveningIf/Compare/UNKNOWN/PLACE_COUNTERS": 41,
+      "interveningIf/ControlledCreatureDiedThisTurn/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/ControlledCreatureDiedThisTurn/UNKNOWN/DRAW_CARDS": 2,
+      "interveningIf/CounterPutOnPermanentYouControlledThisTurn/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/CreatureDiedThisTurn/UNKNOWN/CREATE_TOKEN": 6,
+      "interveningIf/CreatureDiedThisTurn/UNKNOWN/DRAW_CARDS": 3,
+      "interveningIf/CreatureDiedThisTurn/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/CreatureDiedThisTurn/UNKNOWN/LOSE_LIFE": 2,
+      "interveningIf/CreatureDiedThisTurn/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/CreatureDiedThisTurn/UNKNOWN/PLACE_COUNTERS": 5,
+      "interveningIf/CreatureDiedThisTurnMatching/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/EntityMatches/UNKNOWN/CREATE_TOKEN": 10,
+      "interveningIf/EntityMatches/UNKNOWN/DEAL_PLAYER_DAMAGE": 4,
+      "interveningIf/EntityMatches/UNKNOWN/DRAW_CARDS": 5,
+      "interveningIf/EntityMatches/UNKNOWN/GAIN_LIFE": 2,
+      "interveningIf/EntityMatches/UNKNOWN/LOSE_LIFE": 1,
+      "interveningIf/EntityMatches/UNKNOWN/MOVE_OBJECT": 7,
+      "interveningIf/EntityMatches/UNKNOWN/PLACE_COUNTERS": 12,
+      "interveningIf/Exists/UNKNOWN/CREATE_TOKEN": 13,
+      "interveningIf/Exists/UNKNOWN/DEAL_PLAYER_DAMAGE": 5,
+      "interveningIf/Exists/UNKNOWN/DRAW_CARDS": 15,
+      "interveningIf/Exists/UNKNOWN/FORCED_SACRIFICE": 1,
+      "interveningIf/Exists/UNKNOWN/GAIN_LIFE": 9,
+      "interveningIf/Exists/UNKNOWN/LOSE_LIFE": 5,
+      "interveningIf/Exists/UNKNOWN/MOVE_OBJECT": 15,
+      "interveningIf/Exists/UNKNOWN/PLACE_COUNTERS": 8,
+      "interveningIf/ManaSpentToCastIncludes/UNKNOWN/CREATE_TOKEN": 2,
+      "interveningIf/ManaSpentToCastIncludes/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "interveningIf/ManaSpentToCastIncludes/UNKNOWN/DRAW_CARDS": 1,
+      "interveningIf/ManaSpentToCastIncludes/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/ManaSpentToCastIncludes/UNKNOWN/MOVE_OBJECT": 6,
+      "interveningIf/ManaSpentToCastIncludes/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/Not/UNKNOWN/CREATE_TOKEN": 7,
+      "interveningIf/Not/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "interveningIf/Not/UNKNOWN/DRAW_CARDS": 4,
+      "interveningIf/Not/UNKNOWN/LOSE_LIFE": 2,
+      "interveningIf/Not/UNKNOWN/MOVE_OBJECT": 6,
+      "interveningIf/Not/UNKNOWN/PLACE_COUNTERS": 6,
+      "interveningIf/PermanentEnteredFaceDownThisTurn/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/PermanentLeftBattlefieldThisTurn/UNKNOWN/CREATE_TOKEN": 5,
+      "interveningIf/PermanentLeftBattlefieldThisTurn/UNKNOWN/DRAW_CARDS": 2,
+      "interveningIf/PermanentLeftBattlefieldThisTurn/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/PermanentLeftBattlefieldThisTurn/UNKNOWN/MOVE_OBJECT": 4,
+      "interveningIf/PermanentLeftBattlefieldThisTurn/UNKNOWN/PLACE_COUNTERS": 6,
+      "interveningIf/PermanentPutIntoZoneFromBattlefieldThisTurn/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/PermanentTypeEnteredBattlefieldThisTurn/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/PermanentTypeEnteredBattlefieldThisTurn/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "interveningIf/PermanentTypeEnteredBattlefieldThisTurn/UNKNOWN/DRAW_CARDS": 1,
+      "interveningIf/PermanentTypeEnteredBattlefieldThisTurn/UNKNOWN/MOVE_OBJECT": 2,
+      "interveningIf/PlayerCastSpellsThisTurn/UNKNOWN/DRAW_CARDS": 2,
+      "interveningIf/PlayerCommittedCrimeThisTurn/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/PlayerDrewCardsThisTurn/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/PlayerHasCitysBlessing/UNKNOWN/DRAW_CARDS": 1,
+      "interveningIf/PlayerHasCitysBlessing/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/PlayerHasCitysBlessing/UNKNOWN/LOSE_LIFE": 1,
+      "interveningIf/PlayerHasCitysBlessing/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/PlayerHasCitysBlessing/UNKNOWN/PLACE_COUNTERS": 2,
+      "interveningIf/PlayerHasDesignation/UNKNOWN/CREATE_TOKEN": 3,
+      "interveningIf/PlayerHasDesignation/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/SourceChosenModeIs/UNKNOWN/FORCED_SACRIFICE": 1,
+      "interveningIf/SourceInZone/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/SourceInZone/UNKNOWN/GAIN_LIFE": 2,
+      "interveningIf/SourceInZone/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/SourceInZone/UNKNOWN/PLACE_COUNTERS": 1,
+      "interveningIf/TriggeringEntityEnteredOrWasCastFrom/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/TriggeringEntityHadCounters/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/TriggeringEntityHadCounters/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/TriggeringEntityHadMinusOneMinusOneCounter/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/TriggeringEntityWasCast/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/TriggeringEntityWasCast/UNKNOWN/MOVE_OBJECT": 3,
+      "interveningIf/TriggeringEntityWasHistoric/UNKNOWN/DRAW_CARDS": 1,
+      "interveningIf/TriggeringEntityWasNotPutByThisSource/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/TriggeringSpellCastWithoutPayingMana/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "interveningIf/TriggeringSpellManaSpentAtLeast/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/TriggeringSpellManaSpentAtLeast/UNKNOWN/PLACE_COUNTERS": 3,
+      "interveningIf/Void/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/Void/UNKNOWN/DRAW_CARDS": 1,
+      "interveningIf/Void/UNKNOWN/LOSE_LIFE": 2,
+      "interveningIf/Void/UNKNOWN/MOVE_OBJECT": 1,
+      "interveningIf/Void/UNKNOWN/PLACE_COUNTERS": 3,
+      "interveningIf/WasCast/UNKNOWN/CREATE_TOKEN": 2,
+      "interveningIf/WasCast/UNKNOWN/DRAW_CARDS": 2,
+      "interveningIf/WasCast/UNKNOWN/MOVE_OBJECT": 12,
+      "interveningIf/WasCastFromHand/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/WasKicked/UNKNOWN/CREATE_TOKEN": 28,
+      "interveningIf/WasKicked/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "interveningIf/WasKicked/UNKNOWN/DRAW_CARDS": 1,
+      "interveningIf/WasKicked/UNKNOWN/FORCED_SACRIFICE": 2,
+      "interveningIf/WasKicked/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/WasKicked/UNKNOWN/LOSE_LIFE": 1,
+      "interveningIf/WasKicked/UNKNOWN/MOVE_OBJECT": 23,
+      "interveningIf/WasKicked/UNKNOWN/PLACE_COUNTERS": 2,
+      "interveningIf/WebSlungCostWasPaid/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/WebSlungCostWasPaid/UNKNOWN/GAIN_LIFE": 1,
+      "interveningIf/YouChoseOtherCreatureAsRingBearer/UNKNOWN/CREATE_TOKEN": 1,
+      "interveningIf/YouChoseOtherCreatureAsRingBearer/UNKNOWN/DRAW_CARDS": 1,
+      "triggerRestriction/All/UNKNOWN/CREATE_TOKEN": 2,
+      "triggerRestriction/All/UNKNOWN/DRAW_CARDS": 2,
+      "triggerRestriction/All/UNKNOWN/GAIN_LIFE": 1,
+      "triggerRestriction/Any/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "triggerRestriction/Compare/UNKNOWN/CREATE_TOKEN": 3,
+      "triggerRestriction/Compare/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "triggerRestriction/Compare/UNKNOWN/DRAW_CARDS": 4,
+      "triggerRestriction/Compare/UNKNOWN/GAIN_LIFE": 1,
+      "triggerRestriction/Compare/UNKNOWN/LOSE_LIFE": 2,
+      "triggerRestriction/Compare/UNKNOWN/MOVE_OBJECT": 6,
+      "triggerRestriction/Compare/UNKNOWN/PLACE_COUNTERS": 3,
+      "triggerRestriction/EntityMatches/UNKNOWN/CREATE_TOKEN": 6,
+      "triggerRestriction/EntityMatches/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "triggerRestriction/EntityMatches/UNKNOWN/DRAW_CARDS": 3,
+      "triggerRestriction/EntityMatches/UNKNOWN/GAIN_LIFE": 1,
+      "triggerRestriction/EntityMatches/UNKNOWN/LOSE_LIFE": 2,
+      "triggerRestriction/EntityMatches/UNKNOWN/MOVE_OBJECT": 9,
+      "triggerRestriction/EntityMatches/UNKNOWN/PLACE_COUNTERS": 7,
+      "triggerRestriction/Escaped/UNKNOWN/FORCED_SACRIFICE": 1,
+      "triggerRestriction/Exists/UNKNOWN/CREATE_TOKEN": 1,
+      "triggerRestriction/Exists/UNKNOWN/DRAW_CARDS": 2,
+      "triggerRestriction/Exists/UNKNOWN/GAIN_LIFE": 1,
+      "triggerRestriction/Exists/UNKNOWN/LOSE_LIFE": 1,
+      "triggerRestriction/Exists/UNKNOWN/PLACE_COUNTERS": 3,
+      "triggerRestriction/IsInPhase/UNKNOWN/MOVE_OBJECT": 1,
+      "triggerRestriction/IsInPhase/UNKNOWN/PLACE_COUNTERS": 1,
+      "triggerRestriction/IsOpponentsTurn/UNKNOWN/CREATE_TOKEN": 2,
+      "triggerRestriction/IsOpponentsTurn/UNKNOWN/DEAL_PLAYER_DAMAGE": 2,
+      "triggerRestriction/IsOpponentsTurn/UNKNOWN/DRAW_CARDS": 2,
+      "triggerRestriction/IsOpponentsTurn/UNKNOWN/LOSE_LIFE": 1,
+      "triggerRestriction/IsOpponentsTurn/UNKNOWN/MOVE_OBJECT": 1,
+      "triggerRestriction/IsOpponentsTurn/UNKNOWN/PLACE_COUNTERS": 3,
+      "triggerRestriction/IsPlayersTurn/UNKNOWN/DRAW_CARDS": 1,
+      "triggerRestriction/IsPlayersTurn/UNKNOWN/PLACE_COUNTERS": 1,
+      "triggerRestriction/IsYourTurn/UNKNOWN/CREATE_TOKEN": 7,
+      "triggerRestriction/IsYourTurn/UNKNOWN/DRAW_CARDS": 6,
+      "triggerRestriction/IsYourTurn/UNKNOWN/LOSE_LIFE": 1,
+      "triggerRestriction/IsYourTurn/UNKNOWN/PLACE_COUNTERS": 8,
+      "triggerRestriction/PermanentLeftBattlefieldThisTurn/UNKNOWN/PLACE_COUNTERS": 1,
+      "triggerRestriction/PlayerHasMost/UNKNOWN/CREATE_TOKEN": 1,
+      "triggerRestriction/PlayerHasMost/UNKNOWN/DRAW_CARDS": 1,
+      "triggerRestriction/PlayerHasMost/UNKNOWN/LOSE_LIFE": 1,
+      "triggerRestriction/PlayerHasMost/UNKNOWN/PLACE_COUNTERS": 1,
+      "triggerRestriction/SourceChosenModeIs/UNKNOWN/CREATE_TOKEN": 1,
+      "triggerRestriction/SourceChosenModeIs/UNKNOWN/DEAL_PLAYER_DAMAGE": 1,
+      "triggerRestriction/SourceChosenModeIs/UNKNOWN/DRAW_CARDS": 5,
+      "triggerRestriction/SourceChosenModeIs/UNKNOWN/GAIN_LIFE": 1,
+      "triggerRestriction/SourceChosenModeIs/UNKNOWN/LOSE_LIFE": 1,
+      "triggerRestriction/SourceChosenModeIs/UNKNOWN/MOVE_OBJECT": 5,
+      "triggerRestriction/SourceChosenModeIs/UNKNOWN/PLACE_COUNTERS": 5
+    },
+    "scopeDetails": {
+      "conditionFamilies": {
+        "Exists": 124,
+        "Compare/Count": 57,
+        "Compare/AggregateBattlefield": 77
+      },
+      "linkedOutcomeKinds": {
+        "MOVE_OBJECT": 35,
+        "PLACE_COUNTERS": 9,
+        "CREATE_TOKEN": 15,
+        "GAIN_LIFE": 14,
+        "DRAW_CARDS": 23,
+        "LOSE_LIFE": 15,
+        "DEAL_PLAYER_DAMAGE": 7,
+        "FORCED_SACRIFICE": 1
+      },
+      "linkedOutcomeConfidence": {
+        "UNKNOWN": 119
+      },
+      "nativePathsRequiringWrapperReconstruction": []
+    }
+  },
+  "runtime": {
+    "baseline": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "491128e45aca64f263afa0dd77935041d95b9160"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 19466,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 620544,
+            "used": 439795
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 12,
+            "max": 31
+          }
+        },
+        "any-all": {
+          "durationMs": 14770,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 620544,
+            "used": 522911
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 3,
+            "max": 29
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 12926,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 620544,
+            "used": 471149
+          },
+          "inspectionCount": 0
+        },
+        "warm-any-all": {
+          "durationMs": 13787,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 620544,
+            "used": 405397
+          },
+          "inspectionCount": 0
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "92d4da02bb2bbe5076b7e048f464200a699b9d14"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 19518,
+          "bytes": 13422955,
+          "counts": {
+            "CONFIRMED": 387,
+            "UNRESOLVED": 19724,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 659456,
+            "used": 405321
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 3,
+            "max": 35
+          }
+        },
+        "any-all": {
+          "durationMs": 14706,
+          "bytes": 15880406,
+          "counts": {
+            "CONFIRMED": 3195,
+            "UNRESOLVED": 15744,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 660480,
+            "used": 548668
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 3,
+            "max": 29
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 12809,
+          "bytes": 13422955,
+          "counts": {
+            "CONFIRMED": 387,
+            "UNRESOLVED": 19724,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 660480,
+            "used": 369637
+          },
+          "inspectionCount": 0
+        },
+        "warm-any-all": {
+          "durationMs": 13481,
+          "bytes": 15880406,
+          "counts": {
+            "CONFIRMED": 3195,
+            "UNRESOLVED": 15744,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 660480,
+            "used": 528024
+          },
+          "inspectionCount": 0
+        }
+      }
+    }
+  },
+  "predefinedDiscoverComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "additiveActionEvidence": {
+        "actions": 103
+      }
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "additiveActionEvidence": {
+        "actions": 103
+      }
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "additiveActionEvidence": {
+        "actions": 103
+      }
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "additiveActionEvidence": {
+        "actions": 103
+      }
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "additiveActionEvidence": {
+        "actions": 103
+      }
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "additiveActionEvidence": {
+        "actions": 103
+      }
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "additiveActionEvidence": {
+        "actions": 253,
+        "eventOutcomes": 2
+      }
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "additiveActionEvidence": {
+        "actions": 253,
+        "eventOutcomes": 2
+      }
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "additiveActionEvidence": {
+        "results": 2,
+        "actions": 253,
+        "eventOutcomes": 2
+      }
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "additiveActionEvidence": {
+        "actions": 253,
+        "eventOutcomes": 2
+      }
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "additiveActionEvidence": {
+        "actions": 253,
+        "eventOutcomes": 2
+      }
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "additiveActionEvidence": {
+        "actions": 253,
+        "eventOutcomes": 2
+      }
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "additiveActionEvidence": {
+        "actions": 44
+      }
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "additiveActionEvidence": {
+        "actions": 44
+      }
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "additiveActionEvidence": {
+        "actions": 44
+      }
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "additiveActionEvidence": {
+        "actions": 44
+      }
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "additiveActionEvidence": {
+        "actions": 44
+      }
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "additiveActionEvidence": {
+        "actions": 44
+      }
+    }
+  },
+  "olderCompositionReplays": {
+    "intersection": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 153,
+      "confirmedBefore": 155,
+      "confirmedAfter": 159
+    },
+    "mixed-walker-settings": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1276,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 2298,
+      "confirmedAfter": 2298
+    },
+    "token-broad": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 1935,
+      "confirmedAfter": 1935
+    },
+    "charge": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 309,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 29,
+      "confirmedAfter": 29
+    },
+    "same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 394,
+      "confirmedBefore": 11,
+      "confirmedAfter": 19
+    },
+    "token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 967,
+      "componentMechanicalChanges": 379,
+      "confirmedBefore": 36,
+      "confirmedAfter": 62
+    },
+    "pr79-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 303,
+      "componentMechanicalChanges": 234,
+      "confirmedBefore": 61,
+      "confirmedAfter": 62
+    },
+    "pr79-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 606,
+      "componentMechanicalChanges": 236,
+      "confirmedBefore": 12,
+      "confirmedAfter": 19
+    },
+    "pr80-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 82,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr80-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 84,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr81-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 35,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr81-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 37,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr82-token-responds": {
+      "equalExceptRevision": true,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr82-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 2,
+      "confirmedBefore": 19,
+      "confirmedAfter": 19
+    }
+  },
+  "olderReplayDelta": {
+    "replayCount": 14,
+    "affectedReplayFamily": "same-event-require",
+    "affectedCards": [
+      "Dragonfly Swarm",
+      "Walltop Sentries"
+    ],
+    "changedComposedFindings": 0
+  },
+  "pr84ConfiguredQueriesCompared": {
+    "any-responds": {
+      "beforeCounts": {
+        "CONFIRMED": 385,
+        "UNRESOLVED": 19726,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "afterCounts": {
+        "CONFIRMED": 387,
+        "UNRESOLVED": 19724,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "changed": {
+        "Dragonfly Swarm": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Dragonfly Swarm|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "DRAW_CARDS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        },
+        "Walltop Sentries": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Walltop Sentries|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "GAIN_LIFE",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        }
+      }
+    },
+    "any-all": {
+      "beforeCounts": {
+        "CONFIRMED": 3193,
+        "UNRESOLVED": 15746,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "afterCounts": {
+        "CONFIRMED": 3195,
+        "UNRESOLVED": 15744,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "changed": {
+        "Dragonfly Swarm": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Dragonfly Swarm|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "DRAW_CARDS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        },
+        "Walltop Sentries": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Walltop Sentries|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "GAIN_LIFE",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        }
+      }
+    },
+    "warm-any-responds": {
+      "beforeCounts": {
+        "CONFIRMED": 385,
+        "UNRESOLVED": 19726,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "afterCounts": {
+        "CONFIRMED": 387,
+        "UNRESOLVED": 19724,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "changed": {
+        "Dragonfly Swarm": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Dragonfly Swarm|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "DRAW_CARDS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        },
+        "Walltop Sentries": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Walltop Sentries|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "GAIN_LIFE",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        }
+      }
+    },
+    "warm-any-all": {
+      "beforeCounts": {
+        "CONFIRMED": 3193,
+        "UNRESOLVED": 15746,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "afterCounts": {
+        "CONFIRMED": 3195,
+        "UNRESOLVED": 15744,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "changed": {
+        "Dragonfly Swarm": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Dragonfly Swarm|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "DRAW_CARDS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        },
+        "Walltop Sentries": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Walltop Sentries|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "GAIN_LIFE",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unexecuted": [
+    "Independent engine suites",
+    "Strict historical-engine catalog rerun",
+    "Unselected browser specs"
+  ]
+}

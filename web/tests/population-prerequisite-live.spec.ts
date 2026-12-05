@@ -23,6 +23,8 @@ test('Dragonfly Swarm keeps the graveyard prerequisite separate from both the de
     await detail.locator('summary').filter({hasText: /draw/i}).click();
   }
   await expect(prerequisite).toBeVisible();
+  await expect(detail.getByText(/intervening condition.*not fully interpreted/i)).toHaveCount(0);
+  await expect(detail.getByText('Trigger/branch/receiver context is not fully interpreted')).toHaveCount(0);
   const screenshots = process.env.OUTCOME_SCREENSHOTS;
   if (screenshots) {
     await mkdir(screenshots, {recursive: true});

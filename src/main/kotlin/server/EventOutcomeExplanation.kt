@@ -135,12 +135,15 @@ internal fun producedOutcome(o: EventOutcome): String {
 }
 internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): PathwayExplanation {
     val ability=o.event.nativeAbility.obj()
+    val independentPopulation = o.independentPopulationPrerequisite?.takeIf {
+        row.decisions.any { it.stage == "independent-population-prerequisite" }
+    }
     val caps=buildList {
         if(ability?.get("triggersOnce")?.toString()=="true") add("This ability triggers only once during this source's battlefield lifetime; its allowance must remain.")
         if(ability?.get("effectOncePerTurn")?.toString()=="true") add("The action can be taken only once each turn. Its resolution budget must remain; declining does not spend it.")
         if(ability?.get("oncePerTurn")?.toString()=="true") add("This ability triggers at most once each turn; its trigger allowance must remain.")
         ability.text("triggersPerTurn")?.let { add("This ability triggers at most $it times each turn; its trigger allowance must remain.") }
-        if(ability?.get("interveningIf")!=null) add("The source's intervening condition must hold both when it triggers and when it resolves. This condition is not fully interpreted; read its rules paragraph above.")
+        if(ability?.get("interveningIf")!=null && independentPopulation == null) add("The source's intervening condition must hold both when it triggers and when it resolves. This condition is not fully interpreted; read its rules paragraph above.")
         if(ability?.get("triggerRestriction")!=null) add("The source's additional trigger-time restriction must hold. It is not fully interpreted and is not a resolution-time recheck.")
         if(o.kind==OutcomeKind.CREATE_TOKEN) {
             addAll(o.token?.characteristics.orEmpty().filterNot { it.contains("retained in native node") }.map { it.removePrefix("Native ").replace("type line=", "Token type: ").replace("template=", "Token name: ") })
@@ -148,9 +151,6 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
         }
     }
     val subject = row.deathContribution?.token?.subjectLabel ?: "nontoken creature you control"
-    val independentPopulation = o.independentPopulationPrerequisite?.takeIf {
-        row.decisions.any { it.stage == "independent-population-prerequisite" }
-    }
     val requirements=listOf("Required event: ${incomingEvent(o)}.",
         "For this objective, a $subject must actually reach the graveyard from the battlefield. The native trigger may also accept other deaths.",
         "This ability must be active in its native zones at the trigger checkpoint: ${o.event.activeZones.joinToString { it.displayName }}. Last-known information can permit a death trigger even though its source has left the battlefield.",
@@ -184,7 +184,10 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
         if(row.verdict==Verdict.UNKNOWN) add("The application has not established the full event/branch/receiver intersection; retain the exact native conditions below.")
         addAll(o.unresolved.filterNot {
             (o.quantityEvidence != null && it == "The native quantity depends on game state and is not interpreted here.") ||
-                (independentPopulation != null && it == "The trigger or branch prerequisites are not fully interpreted.")
+                (independentPopulation != null && it in setOf(
+                    "The trigger or branch prerequisites are not fully interpreted.",
+                    "Trigger/branch/receiver context is not fully interpreted"
+                ))
         })
         if(row.interpretation.startsWith("PARTIAL")) add("Other instructions in this ability remain partial or unsupported. This output does not certify the whole ability.")
         if(o.kind==OutcomeKind.CREATE_TOKEN && o.token?.creature==Verdict.NO_MATCH) add("This is a noncreature token. Treasure is an artifact, not a creature token or mana already produced; using it later requires a separate legal action.")
