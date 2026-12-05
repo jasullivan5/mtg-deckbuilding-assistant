@@ -1793,5 +1793,24 @@
     "Independent engine suites",
     "Strict historical-engine catalog rerun",
     "Unselected browser specs"
-  ]
+  ],
+  "presentationFollowup": {
+    "applicationRevision": "30f178193413273c4065b0fc4b495c7bb966c04d",
+    "browserTestRevision": "e2a961690d8b75f3d214cf74df06aa30981bbd58",
+    "kotlinFocused": {
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "startTime": "2026-12-05T05:06:17.148Z",
+      "duration": 23352.081,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "screenshotSha256": "7edb0e645e117e7513cf97f2d35612b718d60a571f4a2128f0e698adaabd0672"
+  }
 }

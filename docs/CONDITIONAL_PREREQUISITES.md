@@ -54,6 +54,9 @@ Application `92d4da02bb2bbe5076b7e048f464200a699b9d14` was tested against clean 
 - Fourteen historical configuration and composition replays preserved the effective populations and recorded qualification. The same-event Require replays changed only the two intended response components and preserved their composed findings. The prior token-response replay remained unchanged. The four contemporary PR #84 configured comparisons showed the intentional two-card change described above.
 - The installed CLI produced a configured report byte-identical to the Explorer export and retained the selected Dragonfly Swarm prerequisite. Historical decoding reproduced the prior audit byte for byte and recovered all three applicable cross-card death observations.
 - `bash scripts/verify.sh catalog` passed in current mode. The older frozen-engine fingerprints continue to differ. The strict historical-engine catalog rerun and the separate engine suites were outside this application verification.
+- All 39 selected browser checks passed on the interpretation revision. Inspection of that capture exposed stale generic caution text next to the precise Lesson requirement. The presentation build `30f178193413273c4065b0fc4b495c7bb966c04d` corrected the wording and passed 44 focused Kotlin checks and a fresh live check. The targeted launch needed a PowerShell redirection correction and a browser test retry that waited for the response section before opening it. The final live test revision is `e2a961690d8b75f3d214cf74df06aa30981bbd58`. The full suite and catalog comparisons above were run on the interpretation revision. Browser specs outside the selected suites were unexecuted.
+
+[Revision-bound verification receipt](evidence/conditional-prerequisite-verification.json) · [Dragonfly Swarm in the running Explorer](evidence/dragonfly-population-prerequisite.jpg)
 
 ## Product Studio reassessment
 
