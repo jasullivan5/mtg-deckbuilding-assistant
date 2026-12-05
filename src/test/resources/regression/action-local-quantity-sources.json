@@ -1,0 +1,85 @@
+{
+  "application": "cd0605883b93d6ba73cef88c131961c457aaa6d6",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "snapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "The Kenriths' Royal Funeral": {
+      "expectation": "Draw and life loss share one capture of the maximum mana value among cards exiled by the trigger. No card exiled means zero. Native moved-result membership can part ways with actual exile under redirection.",
+      "nativePath": "mtg-sets/2023/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mat/cards/TheKenrithsRoyalFuneral.kt",
+      "nativeSet": "mat",
+      "nativeCollector": "34",
+      "nativeImagePrinting": "4569fb73-3555-4eb8-933a-130770dd56d1",
+      "nativeLfSha256": "299fdd366b86dee58113a81c14294f8b7e8ac609736504e9070a02c795184a15",
+      "oracleId": "b4b0a4b7-b36f-4c96-b07b-a86c1efd333e",
+      "sourcePrinting": "4569fb73-3555-4eb8-933a-130770dd56d1",
+      "sourceSet": "mat",
+      "sourceCollector": "34",
+      "sourceRules": "When The Kenriths' Royal Funeral enters, exile up to two target legendary creature cards from your graveyard. You draw X cards and you lose X life, where X is the greatest mana value among cards exiled this way.\nLegendary spells you cast cost {1} less to cast for each card exiled with The Kenriths' Royal Funeral."
+    },
+    "Stinging Study": {
+      "expectation": "The selected owned commander supplies a single mana value used for both draw and life loss. The selected population is distinct from all owned commanders.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/c21/cards/StingingStudy.kt",
+      "nativeSet": "c21",
+      "nativeCollector": "44",
+      "nativeImagePrinting": "b8840226-1693-44bc-a067-e50198c5e17e",
+      "nativeLfSha256": "f2f54e6844bf233d89e7131b9f0b2a97d1bc82cb769b8f3035acbae1ac543fa2",
+      "oracleId": "115bc79e-a109-42d7-ac58-2ee8dc0a959f",
+      "sourcePrinting": "b8840226-1693-44bc-a067-e50198c5e17e",
+      "sourceSet": "c21",
+      "sourceCollector": "44",
+      "sourceRules": "You draw X cards and you lose X life, where X is the mana value of a commander you own on the battlefield or in the command zone."
+    },
+    "Engulfing Slagwurm": {
+      "expectation": "Creature toughness supplies life gain. Destruction and the life gain are separate operations. The native pipeline reads the captured value after the destroy instruction.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/som/cards/EngulfingSlagwurm.kt",
+      "nativeSet": "som",
+      "nativeCollector": "118",
+      "nativeImagePrinting": "8aeabc4a-7b4f-4e3d-bcc7-423bb703563a",
+      "nativeLfSha256": "e51b059991dc1fe6c66eee6ee8ee804eb16bd94b09c0a56dc5ac9aa335bb9db4",
+      "oracleId": "0340cfcb-fc96-40d2-8175-31a0093615bb",
+      "sourcePrinting": "8aeabc4a-7b4f-4e3d-bcc7-423bb703563a",
+      "sourceSet": "som",
+      "sourceCollector": "118",
+      "sourceRules": "Whenever this creature blocks or becomes blocked by a creature, destroy that creature. You gain life equal to that creature's toughness."
+    },
+    "Reanimate": {
+      "expectation": "The chosen graveyard card supplies the mana value before moving. A later battlefield copy does not change that measurement.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tmp/cards/Reanimate.kt",
+      "nativeSet": "tmp",
+      "nativeCollector": "151",
+      "nativeImagePrinting": "ae1ef31c-8ca5-444c-8f39-e1d1827318f5",
+      "nativeLfSha256": "5bd60b8a0a6b831f958cb852d6977af6a7820c0dfa2117ea861b309c02846fdf",
+      "oracleId": "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+      "sourcePrinting": "368b6903-5fc4-43e7-bd44-46b8107c8bb4",
+      "sourceSet": "dsc",
+      "sourceCollector": "155",
+      "sourceRules": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value."
+    },
+    "Spell Swindle": {
+      "expectation": "The target spell supplies mana value before the counter instruction and Treasure production uses the capture. The target spell is distinct from the resolving spell.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/xln/cards/SpellSwindle.kt",
+      "nativeSet": "xln",
+      "nativeCollector": "82",
+      "nativeImagePrinting": "6e619ada-e9ce-4758-afd8-8def853877eb",
+      "nativeLfSha256": "5e72247b02e042a3fc6154ec75c8202400f822297d1be1506586cce91aa06d3f",
+      "oracleId": "81fa8e6a-5fb8-43de-802f-df5b985c6a7d",
+      "sourcePrinting": "01feef77-ff30-4f77-892f-6bdae3f0d35c",
+      "sourceSet": "moc",
+      "sourceCollector": "237",
+      "sourceRules": "Counter target spell. Create X Treasure tokens, where X is that spell's mana value. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+    },
+    "Niambi, Esteemed Speaker": {
+      "expectation": "The optional successful branch reads the targeted creature's mana value before returning it. A later gain reads that same capture. This is a held-out branch control.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m21/cards/NiambiEsteemedSpeaker.kt",
+      "nativeSet": "m21",
+      "nativeCollector": "222",
+      "nativeImagePrinting": "e21827eb-fa49-4784-a86b-aef164a5018e",
+      "nativeLfSha256": "d145d0922f8d19e1bbe9c0eb3633a8b9c85ed2208a16b50f67cd1a446e9ae465",
+      "oracleId": "91c9dbd8-a8d8-4a4e-8408-3ad92e974d11",
+      "sourcePrinting": "e21827eb-fa49-4784-a86b-aef164a5018e",
+      "sourceSet": "m21",
+      "sourceCollector": "222",
+      "sourceRules": "Flash\nWhen Niambi enters, you may return another target creature you control to its owner's hand. If you do, you gain life equal to that creature's mana value.\n{1}{W}{U}, {T}, Discard a legendary card: Draw two cards."
+    }
+  }
+}

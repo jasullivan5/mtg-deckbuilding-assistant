@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "applicationBaseline": "cd0605883b93d6ba73cef88c131961c457aaa6d6",
+  "baselineInstalledBuild": "cae0e685ff80cd99ad5f28e83dece1ff06d63f6b",
+  "applicationTested": "491128e45aca64f263afa0dd77935041d95b9160",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "javaMajor": 25,
+  "runtimeHeapMiB": 1024,
+  "activeProcessorsPerRuntime": 4,
+  "checks": {
+    "kotlin": {
+      "tests": 1032,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 149,
+      "newQuantityTests": [
+        {
+          "class": "dev.mtg.assistant.CapturedQuantityScenarioTest",
+          "tests": [
+            "Funeral's real trigger exiles two chosen generations and applies the same maximum twice",
+            "Funeral native filter and store handle empty, zero and nonempty movement inputs",
+            "Spell Swindle counters a real spell and creates Treasure from its captured mana value",
+            "native missing reads return zero without materializing storage, unlike an explicit zero write",
+            "reading the saved value differs from reevaluating its source after a native pump"
+          ],
+          "failures": 0
+        },
+        {
+          "class": "dev.mtg.assistant.discovery.CapturedQuantityTest",
+          "tests": [
+            "exact native source files match the frozen printed cohort",
+            "Funeral draw and life loss share one capture of the filtered native result",
+            "Stinging Study uses one selected member and a different action uses a chosen target",
+            "overwrite versions and zero are observable structurally while an earlier missing slot stays unresolved",
+            "a branch-local producer can feed a direct read but cannot bind a post-branch read",
+            "a collection suffix never binds numeric storage and independent fixed quantities are not reads",
+            "a multi-target requirement cannot supply an inferred positional or bare named target"
+          ],
+          "failures": 0
+        }
+      ]
+    },
+    "browser": {
+      "startTime": "2026-12-04T23:58:21.053Z",
+      "duration": 311933.69200000004,
+      "expected": 38,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "productionFrontend": true,
+    "catalogCurrent": true,
+    "installedCliExplorerExportParity": true,
+    "historicalAuditUnchanged": true,
+    "historicalDeathObservationsDecoded": 3
+  },
+  "sourceCohortLfSha256": "ab2d2d37bc4572cdbfa7b5c8ab1ecce8c965bca110d29b23a9de294fd31da8f6",
+  "census": {
+    "baseline": {
+      "boundActions": 0,
+      "boundCards": 0,
+      "boundConsumers": 0,
+      "boundOperations": {},
+      "captureRecords": 0,
+      "eligibleCards": 20143,
+      "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "existingVariableOutcomes": 55,
+      "native": {
+        "StoreNumber": {
+          "cards": 62,
+          "families": {
+            "Add": 1,
+            "AggregateBattlefield": 5,
+            "AggregateZone": 1,
+            "Conditional": 1,
+            "ContextProperty": 3,
+            "Count": 1,
+            "CountPlayersWith": 1,
+            "DevotionTo": 1,
+            "Divide": 4,
+            "EntityProperty": 29,
+            "GreatestAmongPlayers": 3,
+            "IfPositive": 3,
+            "Max": 1,
+            "Multiply": 1,
+            "PermanentsSacrificedThisWay": 3,
+            "StoredCardManaValue": 2,
+            "TurnTracking": 4,
+            "VariableReference": 2
+          },
+          "paths": 66,
+          "retainedActions": 62
+        },
+        "collection-count": {
+          "cards": 121,
+          "paths": 139,
+          "retainedActions": 124
+        },
+        "number-read": {
+          "cards": 123,
+          "paths": 180,
+          "retainedActions": 123
+        },
+        "other-numeric-output": {
+          "cards": 45,
+          "families": {
+            "CollectEvidenceChosenAmount": 1,
+            "DealDamage": 22,
+            "Fight": 2,
+            "FlipCoins": 4,
+            "FlipCoinsUntilLoss": 2,
+            "PayCounters": 8,
+            "RemoveCountersFromAmong": 1,
+            "RollDice": 7,
+            "Vote": 1
+          },
+          "paths": 48,
+          "retainedActions": 45
+        }
+      },
+      "repeatedStoreNamesWithinAuthoredActions": 0,
+      "sharedCaptures": 0,
+      "subjectBindings": {},
+      "unboundConsumers": 0,
+      "usedCaptures": 0,
+      "usedCapturesByActionPath": {},
+      "usedCapturesWithNonnegativeBounds": 0,
+      "usedCapturesWithPositiveLowerBound": 0
+    },
+    "candidate": {
+      "boundActions": 15,
+      "boundCards": 15,
+      "boundConsumers": 24,
+      "boundOperations": {
+        "AddDynamicCountersEffect": 1,
+        "CreatePredefinedTokenEffect": 1,
+        "DealDamageEffect": 1,
+        "DrawCardsEffect": 8,
+        "GainLifeEffect": 4,
+        "LoseLifeEffect": 5,
+        "ModifyStatsEffect": 4
+      },
+      "captureRecords": 58,
+      "eligibleCards": 20143,
+      "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "existingVariableOutcomes": 55,
+      "native": {
+        "StoreNumber": {
+          "cards": 62,
+          "families": {
+            "Add": 1,
+            "AggregateBattlefield": 5,
+            "AggregateZone": 1,
+            "Conditional": 1,
+            "ContextProperty": 3,
+            "Count": 1,
+            "CountPlayersWith": 1,
+            "DevotionTo": 1,
+            "Divide": 4,
+            "EntityProperty": 29,
+            "GreatestAmongPlayers": 3,
+            "IfPositive": 3,
+            "Max": 1,
+            "Multiply": 1,
+            "PermanentsSacrificedThisWay": 3,
+            "StoredCardManaValue": 2,
+            "TurnTracking": 4,
+            "VariableReference": 2
+          },
+          "paths": 66,
+          "retainedActions": 62
+        },
+        "collection-count": {
+          "cards": 121,
+          "paths": 139,
+          "retainedActions": 124
+        },
+        "number-read": {
+          "cards": 123,
+          "paths": 180,
+          "retainedActions": 123
+        },
+        "other-numeric-output": {
+          "cards": 45,
+          "families": {
+            "CollectEvidenceChosenAmount": 1,
+            "DealDamage": 22,
+            "Fight": 2,
+            "FlipCoins": 4,
+            "FlipCoinsUntilLoss": 2,
+            "PayCounters": 8,
+            "RemoveCountersFromAmong": 1,
+            "RollDice": 7,
+            "Vote": 1
+          },
+          "paths": 48,
+          "retainedActions": 45
+        }
+      },
+      "repeatedStoreNamesWithinAuthoredActions": 0,
+      "sharedCaptures": 5,
+      "subjectBindings": {
+        "CHOSEN_TARGET": 5,
+        "FILTERED_NATIVE_MOVEMENT_RESULT": 1,
+        "SELECTED_COLLECTION_MEMBER": 1,
+        "SOURCE": 1,
+        "TRIGGERING_OBJECT": 1,
+        "UNKNOWN": 7
+      },
+      "unboundConsumers": 17,
+      "usedCaptures": 16,
+      "usedCapturesByActionPath": {
+        "script.spell": 11,
+        "script.triggeredAbilities": 5
+      },
+      "usedCapturesWithNonnegativeBounds": 7,
+      "usedCapturesWithPositiveLowerBound": 0
+    },
+    "scopeDetails": {
+      "relationshipSubjects": {
+        "UNKNOWN": 13,
+        "CHOSEN_TARGET": 5,
+        "TRIGGERING_OBJECT": 1,
+        "SOURCE": 1,
+        "SELECTED_COLLECTION_MEMBER": 2,
+        "FILTERED_NATIVE_MOVEMENT_RESULT": 2
+      },
+      "authoredStorePathsWithCapture": 58,
+      "unrepresentedStores": [
+        [
+          "Bolg of the North",
+          "front",
+          "script.triggeredAbilities[0].effect.action.effects[1]"
+        ],
+        [
+          "Cosima, God of the Voyage",
+          "front",
+          "script.triggeredAbilities[0].effect.then.then.ability.effect.otherwise.effects[0]"
+        ],
+        [
+          "Heart-Piercer Manticore",
+          "front",
+          "script.triggeredAbilities[0].effect.action.effects[1]"
+        ],
+        [
+          "Raffine, Scheming Seer",
+          "front",
+          "script.triggeredAbilities[0].effect.body.effects[0]"
+        ],
+        [
+          "Spymaster's Vault",
+          "front",
+          "script.activatedAbilities[1].effect.body.effects[0]"
+        ],
+        [
+          "Surtland Flinger",
+          "front",
+          "script.triggeredAbilities[0].effect.action.effects[1]"
+        ],
+        [
+          "Tiger-Tribe Hunter",
+          "front",
+          "script.triggeredAbilities[0].effect.action.effects[1]"
+        ],
+        [
+          "Ziatora, the Incinerator",
+          "front",
+          "script.triggeredAbilities[0].effect.action.effects[1]"
+        ]
+      ],
+      "projectionOnlyStores": [],
+      "captureRecordActions": {
+        "script.activatedAbilities": 7,
+        "script.spell": 31,
+        "script.triggeredAbilities": 19,
+        "script.sagaChapters": 1
+      }
+    }
+  },
+  "runtime": {
+    "baseline": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "cae0e685ff80cd99ad5f28e83dece1ff06d63f6b"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 19197,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 722944,
+            "used": 606932
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 4,
+            "max": 37
+          }
+        },
+        "any-all": {
+          "durationMs": 15225,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 722944,
+            "used": 377163
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 3,
+            "max": 28
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 12868,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 722944,
+            "used": 367259
+          },
+          "inspectionCount": 0
+        },
+        "warm-any-all": {
+          "durationMs": 13848,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 722944,
+            "used": 578665
+          },
+          "inspectionCount": 0
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+        "engineMode": "app-stable",
+        "applicationRevision": "491128e45aca64f263afa0dd77935041d95b9160"
+      },
+      "cases": {
+        "any-responds": {
+          "durationMs": 19913,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 535012
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 3,
+            "max": 29
+          }
+        },
+        "any-all": {
+          "durationMs": 15528,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 541457
+          },
+          "inspectionCount": 15,
+          "inspectionMs": {
+            "min": 3,
+            "max": 28
+          }
+        },
+        "warm-any-responds": {
+          "durationMs": 13010,
+          "bytes": 13422985,
+          "counts": {
+            "CONFIRMED": 385,
+            "UNRESOLVED": 19726,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 26,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 451013
+          },
+          "inspectionCount": 0
+        },
+        "warm-any-all": {
+          "durationMs": 13662,
+          "bytes": 15880436,
+          "counts": {
+            "CONFIRMED": 3193,
+            "UNRESOLVED": 15746,
+            "EXCLUDED": 0,
+            "NOT_SELECTED": 1198,
+            "OUTSIDE_SCOPE": 1562
+          },
+          "sampledHeapKiB": {
+            "reserved": 1048576,
+            "committed": 615424,
+            "used": 477401
+          },
+          "inspectionCount": 0
+        }
+      }
+    }
+  },
+  "predefinedDiscoverComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "additiveActionEvidence": {
+        "actions": 31
+      }
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "additiveActionEvidence": {
+        "actions": 31
+      }
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "additiveActionEvidence": {
+        "actions": 31
+      }
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "additiveActionEvidence": {
+        "actions": 31
+      }
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "additiveActionEvidence": {
+        "actions": 31
+      }
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "additiveActionEvidence": {
+        "actions": 31
+      }
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "additiveActionEvidence": {
+        "actions": 65
+      }
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "additiveActionEvidence": {
+        "actions": 65
+      }
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "additiveActionEvidence": {
+        "actions": 65
+      }
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "additiveActionEvidence": {
+        "actions": 65
+      }
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "additiveActionEvidence": {
+        "actions": 65
+      }
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "additiveActionEvidence": {
+        "actions": 65
+      }
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "additiveActionEvidence": {
+        "actions": 11
+      }
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "additiveActionEvidence": {
+        "actions": 11
+      }
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "additiveActionEvidence": {
+        "actions": 11
+      }
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "additiveActionEvidence": {
+        "actions": 11
+      }
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "additiveActionEvidence": {
+        "actions": 11
+      }
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "additiveActionEvidence": {
+        "actions": 11
+      }
+    }
+  },
+  "olderCompositionReplays": {
+    "intersection": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 153,
+      "confirmedBefore": 155,
+      "confirmedAfter": 159
+    },
+    "mixed-walker-settings": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1276,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 2298,
+      "confirmedAfter": 2298
+    },
+    "token-broad": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 1935,
+      "confirmedAfter": 1935
+    },
+    "charge": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 309,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 29,
+      "confirmedAfter": 29
+    },
+    "same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 392,
+      "confirmedBefore": 11,
+      "confirmedAfter": 19
+    },
+    "token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 967,
+      "componentMechanicalChanges": 379,
+      "confirmedBefore": 36,
+      "confirmedAfter": 62
+    },
+    "pr79-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 303,
+      "componentMechanicalChanges": 234,
+      "confirmedBefore": 61,
+      "confirmedAfter": 62
+    },
+    "pr79-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 606,
+      "componentMechanicalChanges": 234,
+      "confirmedBefore": 12,
+      "confirmedAfter": 19
+    },
+    "pr80-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 82,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr80-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 82,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr81-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 35,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr81-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 35,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr82-token-responds": {
+      "equalExceptRevision": true,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 62,
+      "confirmedAfter": 62
+    },
+    "pr82-same-event-require": {
+      "equalExceptRevision": true,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 19,
+      "confirmedAfter": 19
+    }
+  },
+  "pr83ConfiguredQueriesCompared": [
+    "any-responds",
+    "any-all",
+    "warm-any-responds",
+    "warm-any-all"
+  ],
+  "unexecuted": [
+    "Independent engine suites",
+    "Strict historical-engine catalog rerun",
+    "Unselected browser specs"
+  ]
+}
