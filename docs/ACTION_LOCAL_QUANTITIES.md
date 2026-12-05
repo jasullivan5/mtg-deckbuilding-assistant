@@ -27,6 +27,44 @@ The frozen receipt uses separate native definition metadata and reference printi
 
 [Frozen source requirements](../src/test/resources/regression/action-local-quantity-sources.json)
 
+## Coverage gained
+
+The same catalog retained 58 of the 66 authored store paths. These include 31 spell captures, 19 triggered captures, seven activated captures and one Saga chapter capture. Eight stores remain outside the traversal. They occur in reflexive actions, iterations and a delayed granted body.
+
+The application established **24 direct read-to-capture links across 15 cards and 15 actions**, up from zero. They reference 16 distinct captures, five with multiple consumers. Eleven links identify the measured subject. Thirteen identify the exact preceding store while its input remains unresolved. Seven of the linked captures have nonnegative bounds, and none establishes a strictly positive lower bound. Another 17 direct reads have no unique supported preceding store. These are independent counts of declarations, captures, reads and cards.
+
+The linked consumers cover draw, life gain, life loss, damage, counter placement, predefined token creation and stat modification. They occur in spell and triggered actions. The seven activated capture records currently have no supported direct consumer link in this population. The shared code accepts ordered activated effects. Their native consumers involve boundaries such as iteration, conditions or expression forms outside this increment.
+
+Existing outcome verdicts continue to use the established quantity checks. The new action evidence can be inspected separately from those decisions. In the running Explorer, choose **Return our creatures**, select **Reanimate**, and open **Technical investigation → Whole authored ability and related checks**. The recorded target supplies the mana value at the store instruction, and the later life-loss field references that store.
+
 ## Reproduction
 
 Run `python scripts/census-action-local-quantities.py <Kenrith predefined death report JSON> <census JSON>` on the same effective catalog. The census deduplicates native declaration paths across retained action trees, and counts emitted capture identities and paths separately.
+
+## Runtime
+
+Both JDK 25 launches used a 1 GiB heap and four active processors. They ran in isolation after Gradle finished. The retained baseline installation `cae0e685ff80cd99ad5f28e83dece1ff06d63f6b` has the same application and test sources as the merged baseline. Both configured exports matched after normalizing the revision. The pool of 20,137 nonbasic eligible cards yielded 385 response findings and 3,193 all-mode findings.
+
+| Kenrith configured query | First run, baseline → candidate | Repeat, baseline → candidate | Export bytes on each |
+| --- | ---: | ---: | ---: |
+| Responds | 19.197 → 19.913 s | 12.868 → 13.010 s | 13,422,985 |
+| All modes | 15.225 → 15.528 s | 13.848 → 13.662 s | 15,880,436 |
+
+The 30 inspected card/query pairs took 3–37 ms at baseline and 3–29 ms on the candidate. The largest sampled used-heap checkpoints were 606,932 KiB and 541,457 KiB. These are GC-dependent samples. They do not measure peak memory or isolate the marginal cost of the new evidence.
+
+## Verification
+
+Application `491128e45aca64f263afa0dd77935041d95b9160` was tested with unchanged maintained Argentum `0878d800edbec56f0c82dac080ae4fec32816b5f`.
+
+- `dev.ps1 test :assistant:installDist` passed 1,032 tests across 149 suites and built the installed distribution. The first focused run exposed the unwritten empty-movement slot and a missing predefined Treasure registration in the scenario fixture. The next focused run passed. A superseded full run was stopped before rerunning the final target-slot guard. The production frontend build passed.
+- All 18 predefined comparisons match after removing only the additive action evidence fields. Each objective used 7,728 eligible Judith, 4,308 Krenko and 20,143 Kenrith physical cards. The annotated action counts per report are 31, 11 and 65 respectively. Existing evidence, decisions, admissions and qualification were identical. The full Kenrith death report grew by 63,075 bytes, from 204,872,069 to 204,935,144 bytes.
+- Fourteen composition and configuration replays preserved the same card populations and recorded qualification. The older comparisons retain the mechanical changes already measured in prior assignments. Both latest retained PR #82 replay reports and all four measured PR #83 configured reports matched after normalizing the application revision.
+- `bash scripts/verify.sh catalog` passed in current mode. Legacy whole-report fingerprints still differ from the frozen engine. The installed CLI produced an identical Explorer export, reproduced the retained historical audit byte for byte, and decoded all three relevant cross-card death observations. CLI launch retries corrected a PowerShell alias collision and supplied the original native receipt instead of a derived pair report.
+- All 38 selected interface and live Playwright checks passed on the isolated rerun, including the new Reanimate inspection. The first browser run overlapped with other verification jobs, timed out, and was stopped before the isolated rerun.
+- Standalone engine suites, the strict historical-engine catalog rerun and browser specs outside the selected interface and live suites were unexecuted. The maintained engine remained clean and unchanged.
+
+[Revision-bound verification receipt](evidence/action-local-quantity-verification.json)
+
+## Product Studio reassessment
+
+This scope is useful when several operations share one captured number, as the Funeral demonstrates. In the measured population, only five newly linked captures feed multiple consumers. Conditional prerequisites are a stronger candidate to investigate next because interpreting a quantity still leaves the action's gate unresolved. Group and attachment-relative recipients address the independent question of which objects can receive an operation. Broader native operation coverage could also extend more cards than another narrow family of numeric writers. Compare those populations and their unresolved decisions before selecting the next increment.
