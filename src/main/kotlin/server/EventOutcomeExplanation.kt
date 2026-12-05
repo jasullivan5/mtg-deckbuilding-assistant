@@ -148,6 +148,9 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
         }
     }
     val subject = row.deathContribution?.token?.subjectLabel ?: "nontoken creature you control"
+    val independentPopulation = o.independentPopulationPrerequisite?.takeIf {
+        row.decisions.any { it.stage == "independent-population-prerequisite" }
+    }
     val requirements=listOf("Required event: ${incomingEvent(o)}.",
         "For this objective, a $subject must actually reach the graveyard from the battlefield. The native trigger may also accept other deaths.",
         "This ability must be active in its native zones at the trigger checkpoint: ${o.event.activeZones.joinToString { it.displayName }}. Last-known information can permit a death trigger even though its source has left the battlefield.",
@@ -158,6 +161,7 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
             else -> "The dying object must meet the native trigger's printed restrictions."
         },
         "Native trigger conditions, turn caps, targets, choices and positive quantity must permit this branch. Replacements, trigger suppression and failed resolution can prevent the outcome.") +
+        listOfNotNull(independentPopulation?.let { "A ${it.subtype} card must be in your graveyard when the creature dies and again when the ability resolves." }) +
         (if(o.optional) listOf("The operation requires the optional choice to be made.") else emptyList()) +
         (if(o.kind==OutcomeKind.FORCED_SACRIFICE) listOf("Any resulting creature death happens later and depends on the chosen permanent and replacement effects.") else emptyList()) +
         when {
@@ -179,7 +183,8 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
     val unknowns=buildList {
         if(row.verdict==Verdict.UNKNOWN) add("The application has not established the full event/branch/receiver intersection; retain the exact native conditions below.")
         addAll(o.unresolved.filterNot {
-            o.quantityEvidence != null && it == "The native quantity depends on game state and is not interpreted here."
+            (o.quantityEvidence != null && it == "The native quantity depends on game state and is not interpreted here.") ||
+                (independentPopulation != null && it == "The trigger or branch prerequisites are not fully interpreted.")
         })
         if(row.interpretation.startsWith("PARTIAL")) add("Other instructions in this ability remain partial or unsupported. This output does not certify the whole ability.")
         if(o.kind==OutcomeKind.CREATE_TOKEN && o.token?.creature==Verdict.NO_MATCH) add("This is a noncreature token. Treasure is an artifact, not a creature token or mana already produced; using it later requires a separate legal action.")

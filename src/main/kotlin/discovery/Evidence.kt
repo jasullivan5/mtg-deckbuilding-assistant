@@ -33,7 +33,8 @@ val nativeJson = Json { encodeDefaults = false; prettyPrint = false }
     @EncodeDefault(EncodeDefault.Mode.NEVER) val grantedTriggers: List<GrantedTrigger> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val temporaryGrants: List<TemporaryGrant> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val quantityCaptures: List<QuantityCapture> = emptyList(),
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val capturedQuantityUses: List<CapturedQuantityUse> = emptyList())
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val capturedQuantityUses: List<CapturedQuantityUse> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val populationPrerequisites: List<PopulationPrerequisite> = emptyList())
 @Serializable data class Unsupported(val card: String, val face: String, val path: String, val nativeType: String,
     val reason: String, val actionId: String)
 data class Pathway(val card: CardDefinition, val face: String, val actionId: String, val path: String,

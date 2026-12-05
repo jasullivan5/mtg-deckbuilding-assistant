@@ -31,7 +31,8 @@ private data class Frame(val targets: List<TargetRequirement>, val tokenControll
     val returnGuard: Verdict = Verdict.MATCH, val returnLimits: List<ReturnLimit> = emptyList(),
     val operationGuard: Verdict = Verdict.MATCH, val operationPlayers: Player? = null,
     val counterTargetIteration: Boolean = false, val classAvailability: ClassAvailability? = null,
-    val numericContext: Boolean = true)
+    val numericContext: Boolean = true, val independentDeathPrerequisite: IndependentPopulationPrerequisite? = null,
+    val populationContext: Boolean = true)
 private data class Removal(val effect: Effect, val target: EffectTarget?, val operation: String, val magnitude: Int? = null, val prerequisites: List<String> = emptyList(), val confidence: Verdict = Verdict.MATCH)
 private fun removal(e: Effect): Removal? = when(e) {
     is MoveToZoneEffect -> when {
@@ -264,26 +265,35 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         pathways.clear(); actions.clear(); unsupported.clear(); structuralSupport.clear(); facts.clear(); eventOutcomes.clear(); selfReturns.clear(); stateDependencies.clear()
         deathTriggerDeclarations.clear()
         for(c in cards) { card=c; inspectDefinition(c,"front") }
-        if (inspectStateDependencies) linkConditionalBranches()
+        if (inspectStateDependencies || actions.any { it.populationPrerequisites.isNotEmpty() }) linkConditionalBranches()
         return this
     }
 
     private fun linkConditionalBranches() {
-        val factsByAction = facts.groupBy { it.actionId }
-        val outcomesByAction = eventOutcomes.groupBy { it.actionId }
-        for ((index, dependency) in stateDependencies.withIndex()) {
-            fun links(path: String?): ConditionalBranchLinks {
-                if (path == null) return ConditionalBranchLinks()
-                fun under(candidate: String) = candidate == path || candidate.startsWith("$path.") || candidate.startsWith("$path[")
-                return ConditionalBranchLinks(
-                    factsByAction[dependency.actionId].orEmpty().filter { under(it.path) }.map { it.id },
-                    outcomesByAction[dependency.actionId].orEmpty().filter { under(it.path) }.map { it.id }
-                )
-            }
-            stateDependencies[index] = dependency.copy(
-                trueLinks = links(dependency.outcomePath),
-                falseLinks = links(dependency.otherwisePath)
+        val relevant = actions.filter { it.populationPrerequisites.isNotEmpty() }.mapTo(mutableSetOf()) { it.id }
+        stateDependencies.mapTo(relevant) { it.actionId }
+        val factsByAction = facts.asSequence().filter { it.actionId in relevant }.groupBy { it.actionId }
+        val outcomesByAction = eventOutcomes.asSequence().filter { it.actionId in relevant }.groupBy { it.actionId }
+        fun links(action: String, path: String?): ConditionalBranchLinks {
+            if (path == null) return ConditionalBranchLinks()
+            fun under(candidate: String) = candidate == path || candidate.startsWith("$path.") || candidate.startsWith("$path[")
+            return ConditionalBranchLinks(
+                factsByAction[action].orEmpty().filter { under(it.path) }.map { it.id },
+                outcomesByAction[action].orEmpty().filter { under(it.path) }.map { it.id }
             )
+        }
+        for ((index, dependency) in stateDependencies.withIndex()) {
+            stateDependencies[index] = dependency.copy(
+                trueLinks = links(dependency.actionId, dependency.outcomePath),
+                falseLinks = links(dependency.actionId, dependency.otherwisePath)
+            )
+        }
+        for ((index, action) in actions.withIndex()) {
+            if (action.populationPrerequisites.isEmpty()) continue
+            actions[index] = action.copy(populationPrerequisites = action.populationPrerequisites.map { prerequisite ->
+                prerequisite.copy(trueLinks = links(action.id, prerequisite.whenTruePath),
+                    falseLinks = links(action.id, prerequisite.whenFalsePath))
+            })
         }
     }
     private fun support(path: String, value: Any, status: SupportStatus, reason: String) {
@@ -357,11 +367,14 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         fun action(path: String, value: JsonElement, effect: Effect?, targets: List<TargetRequirement>,
                    assumptions: List<String>, sourceZone: Zone? = Zone.BATTLEFIELD,
                    directBattlefieldStepTrigger: Boolean = false, event: EventContext? = null, returnSource: ReturnSourceContext? = null,
-                   availability: ClassAvailability? = null, conditionalCosts: List<ConditionalCost> = emptyList(), targetSelection: TargetSelection? = null, costs: () -> Unit = {}) {
+                   availability: ClassAvailability? = null, conditionalCosts: List<ConditionalCost> = emptyList(), targetSelection: TargetSelection? = null,
+                   populationPrerequisites: List<PopulationPrerequisite> = emptyList(),
+                   independentDeathPrerequisite: IndependentPopulationPrerequisite? = null,
+                   costs: () -> Unit = {}) {
             actionId="${card.name}|$label|$path"; rootEffect=effect; stateRootPath=if(path=="script.spell") "script.spellEffect" else "$path.effect"; actionNative=value
             actionKind=when { path.contains("activatedAbilities") -> "ACTIVATED"; path.contains("stateTriggeredAbilities") -> "STATE_TRIGGERED"; path.contains("triggeredAbilities") -> "TRIGGERED"; path == "script.spell" -> "SPELL"; else -> "OTHER" }
-            actions += ActionEvidence(actionId,card.name,label,path,assumptions,value,classAvailability=availability,conditionalCosts=conditionalCosts,targetSelection=targetSelection,unionTargets=unionTargets(actionId,targets,if(actionKind=="SPELL") "CAST_ANNOUNCEMENT" else "TRIGGER_OR_ABILITY_ANNOUNCEMENT"))
-            val frame=Frame(targets,assumptions=assumptions,selfZone=sourceZone,directBattlefieldStepTrigger=directBattlefieldStepTrigger,event=event,returnSource=returnSource,classAvailability=availability)
+            actions += ActionEvidence(actionId,card.name,label,path,assumptions,value,classAvailability=availability,conditionalCosts=conditionalCosts,targetSelection=targetSelection,unionTargets=unionTargets(actionId,targets,if(actionKind=="SPELL") "CAST_ANNOUNCEMENT" else "TRIGGER_OR_ABILITY_ANNOUNCEMENT"),populationPrerequisites=populationPrerequisites)
+            val frame=Frame(targets,assumptions=assumptions,selfZone=sourceZone,directBattlefieldStepTrigger=directBattlefieldStepTrigger,event=event,returnSource=returnSource,classAvailability=availability,independentDeathPrerequisite=independentDeathPrerequisite)
             costs()
             effect?.let { walk(it,if(path == "script.spell") "script.spellEffect" else "$path.effect",frame) }
         }
@@ -422,12 +435,25 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             val trigger=ability.trigger
             val levelTransition = availability != null && ability.binding == TriggerBinding.SELF &&
                 trigger is EventPattern.ZoneChangeEvent && trigger.to == Zone.BATTLEFIELD
+            val independentEvent = !ability.controlledByTriggeringEntityController &&
+                ability.binding != TriggerBinding.ATTACHED && ability.activeZones == setOf(Zone.BATTLEFIELD) &&
+                !levelTransition && availability?.support != Verdict.UNKNOWN &&
+                !(trigger is EventPattern.ZoneChangeEvent && trigger.requireEmergeSacrifice)
+            val population = listOfNotNull(
+                ability.interveningIf?.let { populationPrerequisite(it, "$path.interveningIf",
+                    PopulationCheckpoint.TRIGGER_AND_RESOLUTION, "$path.effect", requirements = extra) },
+                ability.triggerRestriction?.let { populationPrerequisite(it, "$path.triggerRestriction",
+                    PopulationCheckpoint.TRIGGER_DETECTION, "$path.effect", requirements = extra) }
+            )
+            val independentDeathPrerequisite = ability.interveningIf?.takeIf {
+                independentEvent && availability == null && ability.triggerRestriction == null && ability.elseEffect == null &&
+                    ability.allTargetRequirements.isEmpty() &&
+                    trigger is EventPattern.ZoneChangeEvent && trigger.from == Zone.BATTLEFIELD && trigger.to == Zone.GRAVEYARD
+            }?.let { independentGraveyardWitness(it, "$path.interveningIf") }
             val event=EventContext(trigger,ability.binding,ability.activeZones,creature,
                 nativeJson.encodeToJsonElement(TriggeredAbility.serializer(),ability),
-                if(ability.activeZones.isEmpty()) Verdict.NO_MATCH else if(ability.interveningIf!=null || ability.triggerRestriction!=null || ability.controlledByTriggeringEntityController ||
-                    ability.binding==TriggerBinding.ATTACHED || ability.activeZones!=setOf(Zone.BATTLEFIELD) ||
-                    levelTransition || availability?.support == Verdict.UNKNOWN ||
-                    trigger is EventPattern.ZoneChangeEvent && trigger.requireEmergeSacrifice) Verdict.UNKNOWN else Verdict.MATCH,
+                if(ability.activeZones.isEmpty()) Verdict.NO_MATCH else if(!independentEvent ||
+                    ability.interveningIf!=null || ability.triggerRestriction!=null) Verdict.UNKNOWN else Verdict.MATCH,
                 assumptions + "Native active-zone rules and last-known information must permit triggering; trigger/turn limits must remain; actual resolution is not guaranteed" +
                     listOfNotNull("This source's ability triggers only once during its battlefield lifetime".takeIf { ability.triggersOnce },
                         "Do this only once each turn: resolution action budget must remain; declining does not spend it".takeIf { ability.effectOncePerTurn }))
@@ -459,7 +485,9 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                         if(trigger is EventPattern.ZoneChangeEvent && trigger.requireEmergeSacrifice) add(ReturnLimit("UNRESOLVED_TRIGGER_RESTRICTION",path,"Only a sacrifice while casting with emerge supplies this trigger; that payment relationship is not interpreted.",native))
                     })
             action(path,nativeJson.encodeToJsonElement(TriggeredAbility.serializer(),ability),ability.effect,ability.allTargetRequirements,assumptions,sourceZone=sourceZone,
-                event=event,returnSource=returnSource,availability=availability,directBattlefieldStepTrigger=trigger is EventPattern.StepEvent && ability.activeZones == setOf(Zone.BATTLEFIELD) &&
+                event=event,returnSource=returnSource,availability=availability,populationPrerequisites=population,
+                independentDeathPrerequisite=independentDeathPrerequisite,
+                directBattlefieldStepTrigger=trigger is EventPattern.StepEvent && ability.activeZones == setOf(Zone.BATTLEFIELD) &&
                     ability.interveningIf == null && ability.triggerRestriction == null && !ability.controlledByTriggeringEntityController)
             if (levelTransition) issue("$path.trigger", trigger, "Native self-entry placeholder can also dispatch on leveling up")
             ability.interveningIf?.let { condition ->
@@ -1048,6 +1076,21 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     }
     private fun recordState(condition: Condition, conditionPath: String, outcomePath: String, yes: Effect, no: Effect?,
                             checkpoint: StateCheckpoint, frame: Frame, boundedContext: Boolean, otherwisePath: String? = null) {
+        val populationCheckpoint = when (checkpoint) {
+            StateCheckpoint.ACTIVATION -> PopulationCheckpoint.ACTIVATION
+            StateCheckpoint.RESOLUTION -> PopulationCheckpoint.RESOLUTION_INSTRUCTION
+            StateCheckpoint.TRIGGER_AND_RESOLUTION -> null // Recorded before the triggered effect walk.
+        }
+        if (populationCheckpoint != null && frame.populationContext && !frame.delayed && frame.rootTargetSelection) {
+            val population = populationPrerequisite(condition, conditionPath, populationCheckpoint,
+                outcomePath, otherwisePath, frame.assumptions)
+            if (population != null) {
+                val index = actions.lastIndex
+                val action = actions[index]
+                if (action.id == actionId)
+                    actions[index] = action.copy(populationPrerequisites = action.populationPrerequisites + population)
+            }
+        }
         if(!inspectStateDependencies) return
         val scope=stateScope(condition)
         stateDependencies += StateDependency(card.name,face,actionId,conditionPath,outcomePath,condition,scope,checkpoint,
@@ -1059,6 +1102,14 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     private fun quantityEvidence(amount: DynamicAmount, frame: Frame): TriggeredQuantity? =
         frame.event?.takeUnless { frame.delayed || frame.resolutionCost || grantedSource }
             ?.let { triggeredQuantity(amount, it) }
+
+    private fun independentDeathPrerequisite(path: String, frame: Frame, independentOperation: Boolean): IndependentPopulationPrerequisite? =
+        frame.independentDeathPrerequisite?.takeIf {
+            independentOperation && path == "${it.conditionPath.substringBeforeLast('.')}.effect" &&
+                frame.guardConfidence == Verdict.MATCH && frame.factGuard == Verdict.MATCH &&
+                frame.outcomeGuard == Verdict.MATCH && frame.operationGuard == Verdict.MATCH &&
+                !frame.delayed && !frame.optional
+        }
 
     private fun recordPlayerOperation(effect: Effect, path: String, frame: Frame, sacrifice: MechanicalFact? = null): EventOutcome? {
         val event = frame.event ?: return null
@@ -1107,7 +1158,9 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         return EventOutcome("$actionId|$path|$kind", card.name, face, actionId, path, event, kind,
             quantity, recipient, confidence, positive, frame.optional, requirements, effect.tree(),
             factId = sacrifice?.id, linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
-            unresolved = unresolved, playerBinding = playerBinding, quantityEvidence = quantityEvidence(quantity, frame))
+            unresolved = unresolved, playerBinding = playerBinding, quantityEvidence = quantityEvidence(quantity, frame),
+            independentPopulationPrerequisite = independentDeathPrerequisite(path, frame, branch == Verdict.MATCH &&
+                objectScope == Verdict.MATCH && sourceSupported && recipient == "YOU" && kind == OutcomeKind.GAIN_LIFE))
             .also { eventOutcomes += it }
     }
 
@@ -1512,7 +1565,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     "Native trigger, targets, choices, resources and draw replacements apply; drawing is not guaranteed or a deck-value score",e.tree(),
                 linkage=if(frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
                 unresolved=if(confidence==Verdict.UNKNOWN || recipient=="UNKNOWN") listOf("Trigger/branch/receiver context is not fully interpreted") else emptyList(),
-                quantityEvidence = quantityEvidence(e.count, frame))
+                quantityEvidence = quantityEvidence(e.count, frame),
+                independentPopulationPrerequisite = independentDeathPrerequisite(path, frame, recipient == "YOU"))
         }
         if(e is CreateTokenBatchEffect) {
             val controller=e.controller?.let { playerScope(it,frame) } ?: frame.actor
@@ -1622,7 +1676,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     counterTargetIteration=counterTargets,
                     operationPlayers=players,movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap(),assumptions=frame.assumptions+"Iteration=${e.space}")
                 if(e.space is IterationSpace.Players) { child.collectionBindings.clear();child.collections.clear();child.collectionMax.clear() }
-                walk(e.body,"$path.body",child.copy(numericContext=false))
+                walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false))
             }
             is GatherCardsEffect -> {
                 frame.collectionMax[e.storeAs]=(e.source as? CardSource.FromVariable)?.let { frame.collectionMax[it.variableName] }
