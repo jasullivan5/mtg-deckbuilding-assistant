@@ -14,6 +14,7 @@ import com.wingedsheep.sdk.scripting.costs.*
 import com.wingedsheep.sdk.scripting.effects.*
 import com.wingedsheep.sdk.scripting.filters.unified.GroupFilter
 import com.wingedsheep.sdk.scripting.predicates.CardPredicate
+import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
 import com.wingedsheep.sdk.scripting.references.Player
 import com.wingedsheep.sdk.scripting.targets.*
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
@@ -32,7 +33,7 @@ private data class Frame(val targets: List<TargetRequirement>, val tokenControll
     val operationGuard: Verdict = Verdict.MATCH, val operationPlayers: Player? = null,
     val counterTargetIteration: Boolean = false, val classAvailability: ClassAvailability? = null,
     val numericContext: Boolean = true, val independentDeathPrerequisite: IndependentPopulationPrerequisite? = null,
-    val populationContext: Boolean = true)
+    val populationContext: Boolean = true, val groupCounterRecipient: GroupCounterRecipient? = null)
 private data class Removal(val effect: Effect, val target: EffectTarget?, val operation: String, val magnitude: Int? = null, val prerequisites: List<String> = emptyList(), val confidence: Verdict = Verdict.MATCH)
 private fun removal(e: Effect): Removal? = when(e) {
     is MoveToZoneEffect -> when {
@@ -696,7 +697,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val requirement = targetRequirement(target,frame) as? TargetObject
         val route = temporaryRoute(parent.path,path).takeUnless { frame.delayed || frame.iteration != null }
         val self = target == EffectTarget.Self && frame.selfZone == Zone.BATTLEFIELD
-        val recipientKnown = if (group != null) boundedBattlefieldGrant(group.filter, temporary = true)
+        val recipientKnown = if (group != null) boundedBattlefieldGroup(group.filter, temporary = true)
             else self || temporaryTargetSlot(target,frame.targets) != null
         val groupCheckpoint = group != null && face == "front" && route != null &&
             route.mode == null && route.orderedIndices.isEmpty() && frame.targets.isEmpty()
@@ -1312,7 +1313,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             linkage = if (frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
             unresolved = listOfNotNull("The affected object or its resolution checkpoint is unresolved.".takeIf { recipientSupport == Verdict.UNKNOWN },
                 "The counter amount has unresolved positive potential.".takeIf { placement.quantity == Verdict.UNKNOWN }),
-            counterPlacement = placement, quantityEvidence = quantityEvidence(placement.amount, frame))
+            counterPlacement = placement, quantityEvidence = quantityEvidence(placement.amount, frame),
+            groupCounterRecipient = frame.groupCounterRecipient)
         return recipientSupport
     }
 
@@ -1676,7 +1678,30 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     counterTargetIteration=counterTargets,
                     operationPlayers=players,movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap(),assumptions=frame.assumptions+"Iteration=${e.space}")
                 if(e.space is IterationSpace.Players) { child.collectionBindings.clear();child.collections.clear();child.collectionMax.clear() }
-                walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false))
+                val group = groupOperationRecipient(e, actionId, path)
+                val groupCounter = group?.takeIf { e.body is AddCountersEffect || e.body is AddDynamicCountersEffect }
+                    ?.let {
+                        val population = it.population + if (it.excludesSource) ", except the source" else ""
+                        val context = all(listOf(frame.outcomeGuard, frame.operationGuard, frame.guardConfidence,
+                            frame.factGuard, frame.event?.confidence ?: Verdict.UNKNOWN,
+                            if (actionKind == "TRIGGERED" && !frame.delayed && !frame.resolutionCost &&
+                                frame.rootTargetSelection && frame.targets.isEmpty() && frame.classAvailability == null &&
+                                path == stateRootPath &&
+                                (e.space as IterationSpace.Group).filter.baseFilter.controllerPredicate ==
+                                    ControllerPredicate.ControlledByYou
+                            ) Verdict.MATCH else Verdict.UNKNOWN))
+                        GroupCounterRecipient(it.id, population, context)
+                    }
+                val owner = actions.lastIndex
+                val firstFact = facts.size
+                walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false,groupCounterRecipient=groupCounter))
+                if (group != null) {
+                    val action = actions[owner]
+                    val links = facts.subList(firstFact, facts.size).filter {
+                        it.actionId == action.id && it.path == group.operationPath
+                    }.map { it.id }
+                    actions[owner] = action.copy(groupOperationRecipients = action.groupOperationRecipients + group.copy(factIds = links))
+                }
             }
             is GatherCardsEffect -> {
                 frame.collectionMax[e.storeAs]=(e.source as? CardSource.FromVariable)?.let { frame.collectionMax[it.variableName] }

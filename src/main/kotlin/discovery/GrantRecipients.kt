@@ -39,13 +39,13 @@ internal fun sharedGrantRecipientProblems(card: CardDefinition, filter: GroupFil
         GrantRecipientKind.SOULBOND_PAIR ->
             if (filter == GroupFilter.soulbondPair()) null else "Additional soulbond recipient restrictions"
         GrantRecipientKind.FILTER_GROUP ->
-            if (boundedBattlefieldGrant(filter)) null else "Group filter requires unsupported or correlated predicates"
+            if (boundedBattlefieldGroup(filter)) null else "Group filter requires unsupported or correlated predicates"
         GrantRecipientKind.UNRESOLVED -> "Recipient scope outside bounded attachment, battlefield and soulbond grants"
     }
     return listOfNotNull(problem)
 }
 
-internal fun boundedBattlefieldGrant(group: GroupFilter, temporary: Boolean = false): Boolean {
+internal fun boundedBattlefieldGroup(group: GroupFilter, temporary: Boolean = false): Boolean {
     val filter = group.baseFilter
     val types = setOf(CardPredicate.IsCreature, CardPredicate.IsPermanent, CardPredicate.IsArtifact) +
         if (temporary) setOf(CardPredicate.IsLand) else emptySet()

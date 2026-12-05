@@ -92,6 +92,7 @@ internal fun producedOutcome(o: EventOutcome): String {
         OutcomeKind.PLACE_COUNTERS -> {
             val placement = o.counterPlacement
             val subject = when {
+                o.groupCounterRecipient != null -> "each eligible member at resolution (${o.groupCounterRecipient.population})"
                 placement?.target == EffectTarget.Self -> "this permanent"
                 o.recipient == "OBJECT" -> "the chosen permanent"
                 else -> "the native recipient, whose binding is unresolved"
@@ -169,6 +170,8 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
                 listOf("Choose a legal player at announcement and retain that legal target on resolution. The native instruction also allows other targets.")
             o.playerBinding?.relation == EventRecipientRelation.TRIGGERING_OBJECT_LAST_CONTROLLER ->
                 listOf("Use the creature's last battlefield controller for this departure. Ownership and a later battlefield visit do not establish that controller.")
+            o.groupCounterRecipient != null ->
+                listOf("Argentum selects the members from the projected battlefield when the instruction starts. The amount applies to each member. The group may be empty.")
             o.counterPlacement?.target == EffectTarget.Self ->
                 listOf("The original source must still be the same battlefield object when the counters are placed.")
             o.counterPlacement != null ->
@@ -184,6 +187,7 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
         if(row.verdict==Verdict.UNKNOWN) add("The application has not established the full event/branch/receiver intersection; retain the exact native conditions below.")
         addAll(o.unresolved.filterNot {
             (o.quantityEvidence != null && it == "The native quantity depends on game state and is not interpreted here.") ||
+                (o.groupCounterRecipient != null && it == "The affected object or its resolution checkpoint is unresolved.") ||
                 (independentPopulation != null && it in setOf(
                     "The trigger or branch prerequisites are not fully interpreted.",
                     "Trigger/branch/receiver context is not fully interpreted"

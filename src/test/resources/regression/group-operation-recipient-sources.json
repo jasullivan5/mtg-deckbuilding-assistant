@@ -1,0 +1,121 @@
+{
+  "application": "3a4b49101d99040c826a6e5c592dc6afc8d595de",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "oracleSnapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Cordial Vampire": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mh1/cards/CordialVampire.kt",
+      "nativeLfSha256": "488d3c5219969f5d07f4c6594b9251c0fc0a494c96c768ea351b7414679aa2d0",
+      "nativeSet": "mh1",
+      "nativeCollector": "83",
+      "oracleId": "d61fb9e8-d05a-481a-a90f-5def300c9abb",
+      "printingId": "0d91e61d-e3bf-4ddc-9f01-18b1abe35a61",
+      "sourceSet": "lcc",
+      "sourceCollector": "189",
+      "oracleText": "Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire you control.",
+      "nativeRulings": [
+        [
+          "2019-06-14",
+          "If Cordial Vampire dies at the same time as one or more other creatures, its ability triggers for each of them."
+        ],
+        [
+          "2019-06-14",
+          "If a Vampire you control is dealt lethal damage at the same time as another creature, they die at the same time. That Vampire can't receive a counter from Cordial Vampire's ability in time to save it."
+        ]
+      ],
+      "loopPath": "script.triggeredAbilities[0].effect",
+      "expectation": "Measure current controlled Vampire permanents as the death trigger resolves. The source may receive a counter, and the triggering death need not be controlled by that player.",
+      "directGroupLoop": true
+    },
+    "Cathars' Crusade": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/avr/cards/CatharsCrusade.kt",
+      "nativeLfSha256": "9021ac9186b195b6450a53f7dcb44e7e650079a8503ecea48f50f5bc87dc2d4e",
+      "nativeSet": "avr",
+      "nativeCollector": "10",
+      "oracleId": "cc65ac73-5bef-4ecb-ad8e-39199084c027",
+      "printingId": "5296e353-2efc-4d72-a877-7957eff630b9",
+      "sourceSet": "inr",
+      "sourceCollector": "17",
+      "oracleText": "Whenever a creature you control enters, put a +1/+1 counter on each creature you control.",
+      "nativeRulings": [],
+      "loopPath": "script.triggeredAbilities[0].effect",
+      "expectation": "Measure all creatures controlled by the ability controller on resolution. The entering creature is included if still eligible.",
+      "directGroupLoop": true
+    },
+    "Shrieking Mogg": {
+      "nativePath": "mtg-sets/2000-2002/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/nem/cards/ShriekingMogg.kt",
+      "nativeLfSha256": "3b13ffeae6fc6b1a6be2741dbbb110ea8bd49e95414d26b9efb365a439e7b455",
+      "nativeSet": "nem",
+      "nativeCollector": "99",
+      "oracleId": "088a63d4-22d2-4061-8aef-2aa3fc348639",
+      "printingId": "0ce46919-d312-490c-8942-39fbb2d375bf",
+      "sourceSet": "nem",
+      "sourceCollector": "99",
+      "oracleText": "Haste\nWhen this creature enters, tap all other creatures.",
+      "nativeRulings": [],
+      "loopPath": "script.triggeredAbilities[0].effect",
+      "expectation": "Tap creatures on both sides, excluding the source itself.",
+      "directGroupLoop": true
+    },
+    "Pyroclasm": {
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ice/cards/Pyroclasm.kt",
+      "nativeLfSha256": "c09d902a210a38bbe3f318e587db0907409a6c2a167adb17ae177fb04b0c0ca0",
+      "nativeSet": "ice",
+      "nativeCollector": "214",
+      "oracleId": "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c",
+      "printingId": "4391b0af-2f26-4a45-9e2a-5bd8e9838107",
+      "sourceSet": "dsk",
+      "sourceCollector": "149",
+      "oracleText": "Pyroclasm deals 2 damage to each creature.",
+      "nativeRulings": [],
+      "loopPath": "script.spellEffect",
+      "expectation": "Two damage per qualifying creature. The native direct damage loop batches damage, not one combined quantity.",
+      "directGroupLoop": true
+    },
+    "Damnation": {
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/plc/cards/Damnation.kt",
+      "nativeLfSha256": "8b10e017675f1b582945ea418aae3e4c57e00b5dd0cfebc0b1215ec265084c73",
+      "nativeSet": "plc",
+      "nativeCollector": "85",
+      "oracleId": "d57a8f0b-7989-4db5-8756-6f2690097252",
+      "printingId": "d3c0aac5-b9f1-4446-bfea-3e1dd1cf1f2f",
+      "sourceSet": "2x2",
+      "sourceCollector": "73",
+      "oracleText": "Destroy all creatures. They can't be regenerated.",
+      "nativeRulings": [],
+      "loopPath": "script.spellEffect",
+      "expectation": "Destroy each creature without regeneration. Membership and individual successful departures are separate.",
+      "directGroupLoop": false
+    },
+    "Wrath of God": {
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/WrathOfGod.kt",
+      "nativeLfSha256": "a080f392768737ca00d554ec45f0dd96f226b4b06d7a5a3e699b9db0f53562df",
+      "nativeSet": "lea",
+      "nativeCollector": "45",
+      "oracleId": "34515b16-c9a4-4f98-8c77-416a7a523407",
+      "printingId": "537d2b05-3f52-45d6-8fe3-26282085d0c6",
+      "sourceSet": "cmm",
+      "sourceCollector": "70",
+      "oracleText": "Destroy all creatures. They can't be regenerated.",
+      "nativeRulings": [],
+      "loopPath": "script.spellEffect",
+      "expectation": "The direct loop enumerates all current creatures and requests destruction without regeneration. This is distinct from Damnation's gather and move pipeline.",
+      "directGroupLoop": true
+    },
+    "Abzan Ascendancy": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/AbzanAscendancy.kt",
+      "nativeLfSha256": "26d33175a7c8453285192d6162724000f5d6c285d0c35b6b780ed51152121eaf",
+      "nativeSet": "ktk",
+      "nativeCollector": "160",
+      "oracleId": "3b7d4206-0d88-407b-ace5-d5d28881bf95",
+      "printingId": "80b722d9-be9d-463c-929e-78f7156af9c6",
+      "sourceSet": "2x2",
+      "sourceCollector": "165",
+      "oracleText": "When this enchantment enters, put a +1/+1 counter on each creature you control.\nWhenever a nontoken creature you control dies, create a 1/1 white Spirit creature token with flying.",
+      "nativeRulings": [],
+      "loopPath": "script.triggeredAbilities[0].effect",
+      "expectation": "Held-out self-enter trigger places one counter on each controlled creature. Its other trigger creates a token independently.",
+      "directGroupLoop": true
+    }
+  }
+}
