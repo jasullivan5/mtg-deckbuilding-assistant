@@ -18,6 +18,8 @@ def census(report):
         def add(family, path):
             native[family][card, face, path] = action["id"]
 
+        if isinstance(action["native"], dict) and action["native"].get("binding") == "ATTACHED" and "trigger" in action["native"]:
+            add("Attachment-relative trigger", root + ".trigger")
         for path, node in nodes(action["native"], root):
             path = path.replace("script.spell.spellEffect", "script.spellEffect", 1)
             kind = node.get("type")
@@ -27,7 +29,8 @@ def census(report):
             if kind in {"EnchantedCreature", "EnchantedPermanent", "EquippedCreature", "GroupRef"}:
                 add(kind + " / " + path.rsplit(".", 1)[-1], path)
         for row in action.get("groupOperationRecipients", []):
-            for kind in ("All", row["operation"], row["execution"], row["checkpoint"]):
+            action_kind = root.removeprefix("script.").partition("[")[0]
+            for kind in ("All", row["operation"], row["execution"], row["checkpoint"], "Action / " + action_kind):
                 interpreted[kind][card, face, row["operationPath"]] = action["id"]
 
     def counts(groups):
