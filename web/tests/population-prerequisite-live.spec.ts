@@ -19,9 +19,9 @@ test('Dragonfly Swarm keeps the graveyard prerequisite separate from both the de
   const detail = page.getByRole('region', {name: 'Composed result inspection'});
   await expect(detail.getByRole('heading', {name: 'Dragonfly Swarm'})).toBeVisible();
   const prerequisite = detail.getByText(/must be in your graveyard when the creature dies and again when the ability resolves/i);
-  if (!(await prerequisite.isVisible())) {
-    await detail.locator('summary').filter({hasText: /draw/i}).click();
-  }
+  const summary = detail.locator('summary').filter({hasText: /draw/i});
+  await expect(summary).toBeVisible();
+  if (!await summary.evaluate(element => (element.parentElement as HTMLDetailsElement).open)) await summary.click();
   await expect(prerequisite).toBeVisible();
   await expect(detail.getByText(/intervening condition.*not fully interpreted/i)).toHaveCount(0);
   await expect(detail.getByText('Trigger/branch/receiver context is not fully interpreted')).toHaveCount(0);
