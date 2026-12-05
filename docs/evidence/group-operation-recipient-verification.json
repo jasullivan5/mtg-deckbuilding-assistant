@@ -1,0 +1,772 @@
+{
+  "applicationBaseline": "3a4b49101d99040c826a6e5c592dc6afc8d595de",
+  "baselineInstalledBuild": "30f178193413273c4065b0fc4b495c7bb966c04d",
+  "applicationMeasuredAndFullSuite": "849cf48e07a464e0436abb00fab154b4d83fef04",
+  "applicationPresentationChecks": "6f3f9cdfd010324c3282375ffc3ebd4a6106f191+dirty",
+  "argentum": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "javaMajor": 25,
+  "heapLimitMiB": 1024,
+  "nativeCandidatePathsUnchanged": true,
+  "eligibleCardsInCensus": 20143,
+  "groupOperationRecipients": {
+    "paths": 568,
+    "cards": 528,
+    "actions": 545
+  },
+  "groupCounterOutcomes": 69,
+  "independentlySupportedCounterContexts": 39,
+  "distinctExistingFactLinks": 179,
+  "predefinedComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "additiveActionEvidence": {
+        "actions": 223,
+        "eventOutcomes": 8
+      }
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "additiveActionEvidence": {
+        "actions": 223,
+        "eventOutcomes": 8
+      }
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "additiveActionEvidence": {
+        "results": 2,
+        "actions": 223,
+        "eventOutcomes": 8
+      }
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "additiveActionEvidence": {
+        "actions": 223,
+        "eventOutcomes": 8
+      }
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "additiveActionEvidence": {
+        "actions": 223,
+        "eventOutcomes": 8
+      }
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "additiveActionEvidence": {
+        "actions": 223,
+        "eventOutcomes": 8
+      }
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "additiveActionEvidence": {
+        "actions": 547,
+        "eventOutcomes": 69
+      }
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "additiveActionEvidence": {
+        "actions": 547,
+        "eventOutcomes": 69
+      }
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "additiveActionEvidence": {
+        "results": 5,
+        "actions": 547,
+        "eventOutcomes": 69
+      }
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "additiveActionEvidence": {
+        "actions": 547,
+        "eventOutcomes": 69
+      }
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "additiveActionEvidence": {
+        "actions": 547,
+        "eventOutcomes": 69
+      }
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "additiveActionEvidence": {
+        "actions": 547,
+        "eventOutcomes": 69
+      }
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "additiveActionEvidence": {
+        "actions": 127,
+        "eventOutcomes": 1
+      }
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "additiveActionEvidence": {
+        "actions": 127,
+        "eventOutcomes": 1
+      }
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "additiveActionEvidence": {
+        "actions": 127,
+        "eventOutcomes": 1
+      }
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "additiveActionEvidence": {
+        "actions": 127,
+        "eventOutcomes": 1
+      }
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "additiveActionEvidence": {
+        "actions": 127,
+        "eventOutcomes": 1
+      }
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "additiveActionEvidence": {
+        "actions": 127,
+        "eventOutcomes": 1
+      }
+    }
+  },
+  "configuredFindings": {
+    "any-responds": {
+      "before": {
+        "CONFIRMED": 387,
+        "UNRESOLVED": 19724,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "after": {
+        "CONFIRMED": 389,
+        "UNRESOLVED": 19722,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "changes": {
+        "Cordial Vampire": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Cordial Vampire|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect.body",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "PLACE_COUNTERS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        },
+        "Light of the Legion": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Light of the Legion|front|script.triggeredAbilities[1]",
+              "abilityPath": "script.triggeredAbilities[1].effect.body",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "PLACE_COUNTERS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        }
+      }
+    },
+    "any-all": {
+      "before": {
+        "CONFIRMED": 3195,
+        "UNRESOLVED": 15744,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "after": {
+        "CONFIRMED": 3197,
+        "UNRESOLVED": 15742,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "changes": {
+        "Cordial Vampire": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Cordial Vampire|front|script.triggeredAbilities[0]",
+              "abilityPath": "script.triggeredAbilities[0].effect.body",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "PLACE_COUNTERS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        },
+        "Light of the Legion": {
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Light of the Legion|front|script.triggeredAbilities[1]",
+              "abilityPath": "script.triggeredAbilities[1].effect.body",
+              "branch": "DEATH_TRIGGERED_OUTCOME",
+              "verdict": "MATCH",
+              "operation": "PLACE_COUNTERS",
+              "costOrEffect": "EFFECT",
+              "deathMode": "RESPONDS"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "runtime": {
+    "any-responds": {
+      "before": {
+        "durationMs": 19980,
+        "bytes": 13422955,
+        "counts": {
+          "CONFIRMED": 387,
+          "UNRESOLVED": 19724,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 601088K, used 318636K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aether Adept": 19,
+          "Archfiend of the Dross": 14,
+          "Baneblade Scoundrel": 14,
+          "Black Market": 17,
+          "Bloodchief Ascension": 30,
+          "Brazen Upstart": 32,
+          "Cordial Vampire": 27,
+          "Death's Oasis": 19,
+          "Fear of Lost Teeth": 13,
+          "Luminarch Aspirant": 13,
+          "Luminous Broodmoth": 17,
+          "Rancor": 17,
+          "Shivan Phoenix": 12,
+          "The Cauldron of Eternity": 17,
+          "Unruly Mob": 12
+        }
+      },
+      "after": {
+        "durationMs": 20431,
+        "bytes": 13422925,
+        "counts": {
+          "CONFIRMED": 389,
+          "UNRESOLVED": 19722,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 611328K, used 488149K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aether Adept": 21,
+          "Archfiend of the Dross": 14,
+          "Baneblade Scoundrel": 5,
+          "Black Market": 27,
+          "Bloodchief Ascension": 7,
+          "Brazen Upstart": 10,
+          "Cordial Vampire": 29,
+          "Death's Oasis": 18,
+          "Fear of Lost Teeth": 29,
+          "Luminarch Aspirant": 3,
+          "Luminous Broodmoth": 4,
+          "Rancor": 7,
+          "Shivan Phoenix": 14,
+          "The Cauldron of Eternity": 6,
+          "Unruly Mob": 24
+        }
+      }
+    },
+    "any-all": {
+      "before": {
+        "durationMs": 16352,
+        "bytes": 15880406,
+        "counts": {
+          "CONFIRMED": 3195,
+          "UNRESOLVED": 15744,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 601088K, used 360400K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aether Adept": 5,
+          "Archfiend of the Dross": 23,
+          "Baneblade Scoundrel": 5,
+          "Black Market": 26,
+          "Bloodchief Ascension": 18,
+          "Brazen Upstart": 16,
+          "Cordial Vampire": 14,
+          "Death's Oasis": 18,
+          "Fear of Lost Teeth": 28,
+          "Luminarch Aspirant": 14,
+          "Luminous Broodmoth": 3,
+          "Rancor": 28,
+          "Shivan Phoenix": 14,
+          "The Cauldron of Eternity": 17,
+          "Unruly Mob": 14
+        }
+      },
+      "after": {
+        "durationMs": 15349,
+        "bytes": 15880376,
+        "counts": {
+          "CONFIRMED": 3197,
+          "UNRESOLVED": 15742,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 611328K, used 534796K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aether Adept": 4,
+          "Archfiend of the Dross": 4,
+          "Baneblade Scoundrel": 4,
+          "Black Market": 27,
+          "Bloodchief Ascension": 17,
+          "Brazen Upstart": 17,
+          "Cordial Vampire": 14,
+          "Death's Oasis": 7,
+          "Fear of Lost Teeth": 5,
+          "Luminarch Aspirant": 3,
+          "Luminous Broodmoth": 4,
+          "Rancor": 5,
+          "Shivan Phoenix": 3,
+          "The Cauldron of Eternity": 5,
+          "Unruly Mob": 3
+        }
+      }
+    },
+    "warm-any-responds": {
+      "before": {
+        "durationMs": 13167,
+        "bytes": 13422955,
+        "counts": {
+          "CONFIRMED": 387,
+          "UNRESOLVED": 19724,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 601088K, used 535033K [0x00000000c0000000, 0x0000000100000000)"
+      },
+      "after": {
+        "durationMs": 13154,
+        "bytes": 13422925,
+        "counts": {
+          "CONFIRMED": 389,
+          "UNRESOLVED": 19722,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 611328K, used 518402K [0x00000000c0000000, 0x0000000100000000)"
+      }
+    },
+    "warm-any-all": {
+      "before": {
+        "durationMs": 14244,
+        "bytes": 15880406,
+        "counts": {
+          "CONFIRMED": 3195,
+          "UNRESOLVED": 15744,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 601088K, used 435378K [0x00000000c0000000, 0x0000000100000000)"
+      },
+      "after": {
+        "durationMs": 13862,
+        "bytes": 15880376,
+        "counts": {
+          "CONFIRMED": 3197,
+          "UNRESOLVED": 15742,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 611328K, used 486947K [0x00000000c0000000, 0x0000000100000000)"
+      }
+    }
+  },
+  "fullSuite": {
+    "tests": 1046,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 152,
+    "groupRecipientTests": [
+      {
+        "class": "dev.mtg.assistant.GroupOperationRecipientTest",
+        "tests": [
+          "frozen native instructions retain distinct paths and execution relationships",
+          "self and correlated group references do not inherit membership just because they occur in a loop",
+          "configured death supports the bounded group without changing the predefined response decision",
+          "Cordial Vampire measures projected membership after the death and places separate counters",
+          "Shrieking Mogg excludes only the actual source, and a source-only population is empty",
+          "Wrath of God groups distinct deaths while leaving a noncreature out",
+          "Pyroclasm records damage separately and lethal damage only removes the smaller member"
+        ],
+        "failures": 0
+      }
+    ]
+  },
+  "presentationKotlinFocused": [
+    "ExplorerServerTest > composition API bounds pages and shares the latest Discover slot",
+    "ExplorerServerTest > Lab registry exposes verified printings and only allows curated fresh runs",
+    "ExplorerServerTest > Lab timeouts and failures use the bounded research worker",
+    "ExplorerServerTest > inspection preserves exact eligibility, blockers and missing definition feedback",
+    "ExplorerServerTest > all HTTP discovery objectives agree with CLI full reports and evidence",
+    "ExplorerServerTest > commander presentation keeps selection authority and supplies verified imagery without inapplicable mechanic states",
+    "ExplorerServerTest > image requests use current run indexes, enforce batch limits and retain verified identity",
+    "ExplorerServerTest > malformed, oversized, invalid objective, route, method and foreign-origin requests are explicit errors",
+    "ExplorerServerTest > internal failures are reported without fabricating discoveries and worker recovers",
+    "ExplorerServerTest > timeout retains exclusive worker reservation until actual computation ends",
+    "GroupOperationRecipientTest > frozen native instructions retain distinct paths and execution relationships",
+    "GroupOperationRecipientTest > self and correlated group references do not inherit membership just because they occur in a loop",
+    "GroupOperationRecipientTest > configured death supports the bounded group without changing the predefined response decision",
+    "GroupOperationRecipientTest > Cordial Vampire measures projected membership after the death and places separate counters",
+    "GroupOperationRecipientTest > Shrieking Mogg excludes only the actual source, and a source-only population is empty",
+    "GroupOperationRecipientTest > Wrath of God groups distinct deaths while leaving a noncreature out",
+    "GroupOperationRecipientTest > Pyroclasm records damage separately and lethal damage only removes the smaller member"
+  ],
+  "browser": {
+    "duration": 441057.62100000004,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "historicalReplays": {
+    "intersection": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 153,
+      "confirmedBefore": 155,
+      "confirmedAfter": 159
+    },
+    "mixed-walker-settings": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1276,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 2298,
+      "confirmedAfter": 2298
+    },
+    "token-broad": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 1935,
+      "confirmedAfter": 1935
+    },
+    "charge": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 309,
+      "componentMechanicalChanges": 0,
+      "confirmedBefore": 29,
+      "confirmedAfter": 29
+    },
+    "same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 1934,
+      "componentMechanicalChanges": 394,
+      "confirmedBefore": 11,
+      "confirmedAfter": 19
+    },
+    "token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 967,
+      "componentMechanicalChanges": 379,
+      "confirmedBefore": 36,
+      "confirmedAfter": 63
+    },
+    "pr79-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 303,
+      "componentMechanicalChanges": 235,
+      "confirmedBefore": 61,
+      "confirmedAfter": 63
+    },
+    "pr79-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 606,
+      "componentMechanicalChanges": 238,
+      "confirmedBefore": 12,
+      "confirmedAfter": 19
+    },
+    "pr80-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 83,
+      "confirmedBefore": 62,
+      "confirmedAfter": 63
+    },
+    "pr80-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 86,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr81-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 36,
+      "confirmedBefore": 62,
+      "confirmedAfter": 63
+    },
+    "pr81-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 39,
+      "confirmedBefore": 18,
+      "confirmedAfter": 19
+    },
+    "pr82-token-responds": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 1,
+      "confirmedBefore": 62,
+      "confirmedAfter": 63
+    },
+    "pr82-same-event-require": {
+      "equalExceptRevision": false,
+      "componentDiagnosticsChanged": 0,
+      "componentMechanicalChanges": 4,
+      "confirmedBefore": 19,
+      "confirmedAfter": 19
+    }
+  },
+  "olderReplayDeltasAgainstImmediateBaseline": {
+    "charge": {
+      "identicalExceptRevision": true,
+      "changedCards": []
+    },
+    "intersection": {
+      "identicalExceptRevision": true,
+      "changedCards": []
+    },
+    "mixed-walker-settings": {
+      "identicalExceptRevision": true,
+      "changedCards": []
+    },
+    "same-event-require": {
+      "identicalExceptRevision": false,
+      "changedCards": [
+        {
+          "card": "Cordial Vampire",
+          "before": "UNRESOLVED",
+          "after": "UNRESOLVED"
+        },
+        {
+          "card": "Light of the Legion",
+          "before": "UNRESOLVED",
+          "after": "UNRESOLVED"
+        }
+      ]
+    },
+    "token-broad": {
+      "identicalExceptRevision": true,
+      "changedCards": []
+    },
+    "token-responds": {
+      "identicalExceptRevision": false,
+      "changedCards": [
+        {
+          "card": "Cordial Vampire",
+          "before": "UNRESOLVED",
+          "after": "CONFIRMED"
+        }
+      ]
+    }
+  },
+  "recentReplayFindingChanges": {
+    "pr83-any-responds": {
+      "physicalCards": 21699,
+      "changedFindings": [
+        [
+          "Cordial Vampire",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Dragonfly Swarm",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Light of the Legion",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Walltop Sentries",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ]
+      ]
+    },
+    "pr83-any-all": {
+      "physicalCards": 21699,
+      "changedFindings": [
+        [
+          "Cordial Vampire",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Dragonfly Swarm",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Light of the Legion",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Walltop Sentries",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ]
+      ]
+    },
+    "pr84-any-responds": {
+      "physicalCards": 21699,
+      "changedFindings": [
+        [
+          "Cordial Vampire",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Dragonfly Swarm",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Light of the Legion",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Walltop Sentries",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ]
+      ]
+    },
+    "pr84-any-all": {
+      "physicalCards": 21699,
+      "changedFindings": [
+        [
+          "Cordial Vampire",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Dragonfly Swarm",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Light of the Legion",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Walltop Sentries",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ]
+      ]
+    },
+    "pr85-any-responds": {
+      "physicalCards": 21699,
+      "changedFindings": [
+        [
+          "Cordial Vampire",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Light of the Legion",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ]
+      ]
+    },
+    "pr85-any-all": {
+      "physicalCards": 21699,
+      "changedFindings": [
+        [
+          "Cordial Vampire",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ],
+        [
+          "Light of the Legion",
+          "UNRESOLVED",
+          "CONFIRMED"
+        ]
+      ]
+    }
+  },
+  "historicalDeathScenarioReceiptsDecoded": 3,
+  "catalogCurrentGatePassed": true,
+  "catalogStrictHistoricalFingerprintMatch": false,
+  "installedCliAndExplorerExportSha256": "847a2575e3f1b92c3d4f9ec6c0d17a3b7179d1d86da9fea747e8b008d9cbe9ca",
+  "sourceRequirementsSha256": "04a578d8ff42d298f6f9881aafd036bf93f5891c02ac1a2dcf18a137db7f42ac",
+  "runningExplorerImageSha256": "6bfe4ee610e14b0f13bee787ec815e2bd97f5ecb4e9048a89c00c844ce1908f3"
+}

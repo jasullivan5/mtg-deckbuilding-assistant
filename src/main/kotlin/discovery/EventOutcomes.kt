@@ -44,7 +44,8 @@ import kotlinx.serialization.json.JsonElement
     @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val movement: TriggeredMovement? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val quantityEvidence: TriggeredQuantity? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val independentPopulationPrerequisite: IndependentPopulationPrerequisite? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val independentPopulationPrerequisite: IndependentPopulationPrerequisite? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val groupCounterRecipient: GroupCounterRecipient? = null
 )
 
 /** Only native references with an identified object and checkpoint. Other events bind their context differently. */
@@ -100,12 +101,14 @@ fun eventOperationDecisions(o: EventOutcome, requirement: ZoneEventRequirement):
         "Intersection with $requirement; native binding=${o.event.binding}; trigger=${o.event.trigger}"))
 
 private fun operationDecisions(o: EventOutcome, event: Decision, establishedQuantity: Boolean = true,
-    conditionalBranch: Boolean = false): List<Decision> = listOf(
+    conditionalBranch: Boolean = false, groupCounter: GroupCounterRecipient? = null): List<Decision> = listOf(
         event,
-        Decision("same-ability-outcome",if (conditionalBranch) Verdict.MATCH else o.confidence,"MECHANICAL",
+        Decision("same-ability-outcome",if (conditionalBranch) Verdict.MATCH else groupCounter?.context ?: o.confidence,"MECHANICAL",
             "${o.actionId} / ${o.path}; ${o.linkage}; unsupported conditions remain unresolved"),
-        Decision("outcome-recipient",if (o.recipient == "UNKNOWN") Verdict.UNKNOWN else Verdict.MATCH,
-            "MECHANICAL","Native outcome receiver=${o.recipient}; not a strategic value judgment"),
+        Decision("outcome-recipient",if (groupCounter != null || o.recipient != "UNKNOWN") Verdict.MATCH else Verdict.UNKNOWN,
+            "MECHANICAL",groupCounter?.let {
+                "Each eligible battlefield member at resolution: ${it.population}. The group can be empty."
+            } ?: "Native outcome receiver=${o.recipient}; not a strategic value judgment"),
         Decision("positive-outcome-quantity",
             o.quantityEvidence?.positivePotential?.takeIf { establishedQuantity && o.positiveQuantity == Verdict.UNKNOWN }
                 ?: o.positiveQuantity,"MECHANICAL",o.movement?.collection?.let {
@@ -158,7 +161,7 @@ internal fun deathResponseResults(catalog: dev.mtg.assistant.Catalog, outcomes: 
                 "A separate ${it.subtype} card can satisfy ${it.conditionPath} in the controller's graveyard at trigger detection and again at resolution.")
         }
         EvaluatedEventOutcome(outcome, operationDecisions(outcome, configuredDeathTrigger(event, configuration.token),
-            conditionalBranch = prerequisite != null) + listOfNotNull(populationDecision) + originalCard)
+            conditionalBranch = prerequisite != null, groupCounter = outcome.groupCounterRecipient) + listOfNotNull(populationDecision) + originalCard)
     }).filter { row ->
         potentiallyDeathZone(row.outcome.event.trigger) || potentialUninterpretedDeath(row.outcome.event.trigger)
     }.map { row ->

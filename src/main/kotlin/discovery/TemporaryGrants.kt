@@ -138,7 +138,7 @@ private fun TemporaryGrant.matchesEffect(): Boolean = when (val declaration = ef
     is GrantActivatedAbilityToGroupEffect -> target == EffectTarget.GroupRef(declaration.filter) &&
         duration == declaration.duration && declaration.ability.activateFromZone == Zone.BATTLEFIELD &&
         groupRecipient == TemporaryGroupRecipient(declaration.filter,Verdict.MATCH,Verdict.MATCH) &&
-        boundedBattlefieldGrant(declaration.filter,temporary = true)
+        boundedBattlefieldGroup(declaration.filter,temporary = true)
     else -> false
 }
 
