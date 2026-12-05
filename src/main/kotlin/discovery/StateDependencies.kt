@@ -77,14 +77,7 @@ private fun predicateCompatibility(c: Condition, anchor: StateAnchor): Verdict =
                 count.player==Player.EachOpponent && anchor.player==Player.You) Verdict.NO_MATCH else Verdict.UNKNOWN
             count.filter!=anchor.filter -> Verdict.UNKNOWN
             anchor.count<0 -> Verdict.NO_MATCH
-            else -> (when(c.operator) {
-                ComparisonOperator.LT -> anchor.count<limit
-                ComparisonOperator.LTE -> anchor.count<=limit
-                ComparisonOperator.EQ -> anchor.count==limit
-                ComparisonOperator.NEQ -> anchor.count!=limit
-                ComparisonOperator.GT -> anchor.count>limit
-                ComparisonOperator.GTE -> anchor.count>=limit
-            }).let { if(it) Verdict.MATCH else Verdict.NO_MATCH }
+            else -> if (comparePopulationCount(anchor.count, c.operator, limit)) Verdict.MATCH else Verdict.NO_MATCH
         }
     }
 }

@@ -43,7 +43,8 @@ import kotlinx.serialization.json.JsonElement
     @EncodeDefault(EncodeDefault.Mode.NEVER) val playerBinding: EventPlayerBinding? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val movement: TriggeredMovement? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val quantityEvidence: TriggeredQuantity? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val quantityEvidence: TriggeredQuantity? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val independentPopulationPrerequisite: IndependentPopulationPrerequisite? = null
 )
 
 /** Only native references with an identified object and checkpoint. Other events bind their context differently. */
@@ -98,9 +99,11 @@ fun eventOperationDecisions(o: EventOutcome, requirement: ZoneEventRequirement):
     operationDecisions(o, Decision("qualifying-event", eventIntersection(o.event, requirement), "MECHANICAL",
         "Intersection with $requirement; native binding=${o.event.binding}; trigger=${o.event.trigger}"))
 
-private fun operationDecisions(o: EventOutcome, event: Decision, establishedQuantity: Boolean = true): List<Decision> = listOf(
+private fun operationDecisions(o: EventOutcome, event: Decision, establishedQuantity: Boolean = true,
+    conditionalBranch: Boolean = false): List<Decision> = listOf(
         event,
-        Decision("same-ability-outcome",o.confidence,"MECHANICAL","${o.actionId} / ${o.path}; ${o.linkage}; unsupported conditions remain unresolved"),
+        Decision("same-ability-outcome",if (conditionalBranch) Verdict.MATCH else o.confidence,"MECHANICAL",
+            "${o.actionId} / ${o.path}; ${o.linkage}; unsupported conditions remain unresolved"),
         Decision("outcome-recipient",if (o.recipient == "UNKNOWN") Verdict.UNKNOWN else Verdict.MATCH,
             "MECHANICAL","Native outcome receiver=${o.recipient}; not a strategic value judgment"),
         Decision("positive-outcome-quantity",
@@ -148,7 +151,14 @@ internal fun deathResponseResults(catalog: dev.mtg.assistant.Catalog, outcomes: 
             listOf(Decision("movement-original-card", Verdict.NO_MATCH, "MECHANICAL",
                 "The instruction moves the original card from this death. A token that left the battlefield cannot make this move."))
             else emptyList()
-        EvaluatedEventOutcome(outcome, operationDecisions(outcome, configuredDeathTrigger(outcome.event, configuration.token)) + originalCard)
+        val prerequisite = outcome.independentPopulationPrerequisite
+        val event = if (prerequisite == null) outcome.event else outcome.event.copy(confidence = Verdict.MATCH)
+        val populationDecision = prerequisite?.let {
+            Decision("independent-population-prerequisite", Verdict.MATCH, "MECHANICAL",
+                "A separate ${it.subtype} card can satisfy ${it.conditionPath} in the controller's graveyard at trigger detection and again at resolution.")
+        }
+        EvaluatedEventOutcome(outcome, operationDecisions(outcome, configuredDeathTrigger(event, configuration.token),
+            conditionalBranch = prerequisite != null) + listOfNotNull(populationDecision) + originalCard)
     }).filter { row ->
         potentiallyDeathZone(row.outcome.event.trigger) || potentialUninterpretedDeath(row.outcome.event.trigger)
     }.map { row ->

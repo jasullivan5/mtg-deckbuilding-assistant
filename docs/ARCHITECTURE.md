@@ -51,6 +51,8 @@ Composed Discover batches compatible extraction settings. The configured death c
 
 Native definitions → effective Commander eligibility → shared native action/branch extraction → reusable facts/constraints → objective queries and policies → evidence/reporting and research diagnostics.
 
+The shared conditional walk binds simple controller-relative population checks to their native condition paths, evaluation checkpoints and literal branch polarity. Action evidence references existing facts and event outcomes. The configured death projection can use a separate qualifying graveyard card as a bounded compatibility witness while preserving the native intervening-if requirement at both checkpoints. [Conditional prerequisites](CONDITIONAL_PREREQUISITES.md)
+
 Ordered effect traversal retains explicit numeric stores and direct reads as optional `ActionEvidence` records. Each read refers to the exact preceding capture in its supported sequence. The capture points to any existing collection stages and uses the same amount bounds and triggered-input checkpoints as other mechanical evidence. The retained native action supplies the full expressions. A separate interpreter or objective-policy decision is unnecessary. [Action-local captures](ACTION_LOCAL_QUANTITIES.md)
 
 Files below are relative to `src/main/kotlin/`.

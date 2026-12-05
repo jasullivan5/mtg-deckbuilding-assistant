@@ -1,0 +1,79 @@
+{
+  "application": "460827e42fd37218f07c2138e62db18c28225279",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "oracleSnapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Scute Swarm": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/znr/cards/ScuteSwarm.kt",
+      "nativeLfSha256": "c18fc30050c5f0929ecd846b2a14918c317f0ce7590c3ae2aec05a2c6d1670b3",
+      "nativeSet": "znr",
+      "nativeCollector": "203",
+      "oracleId": "aa854d50-444c-49d9-bfb1-5476b33c1c0b",
+      "printingId": "ea630ba1-22f9-4a10-bdc6-0d03128214f4",
+      "sourceSet": "dsc",
+      "sourceCollector": "197",
+      "sourceRules": "Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.",
+      "expectation": "Six controlled lands are measured at resolution and select a copy instead of an Insect."
+    },
+    "Fathom Fleet Boarder": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/FathomFleetBoarder.kt",
+      "nativeLfSha256": "c0cd287e298d26d844d93e5b6b8fc93f9b0a42a09314886fc003bca6484bf605",
+      "nativeSet": "rix",
+      "nativeCollector": "71",
+      "oracleId": "cffcd887-660c-4646-9333-bcc8549f6609",
+      "printingId": "f447eb83-c805-4ba8-b9f2-0add092f6795",
+      "sourceSet": "rix",
+      "sourceCollector": "71",
+      "sourceRules": "When this creature enters, you lose 2 life unless you control another Pirate.",
+      "expectation": "On resolution, the source does not supply its own other-Pirate witness. An opponent's Pirate does not count."
+    },
+    "Dragonfly Swarm": {
+      "nativePath": "mtg-sets/2025/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tla/cards/DragonflySwarm.kt",
+      "nativeLfSha256": "58f543921acf7a37e1f2dd00e524e646ecfb32bf8264169e184172115a8eb5b4",
+      "nativeSet": "tla",
+      "nativeCollector": "215",
+      "oracleId": "83abf1d0-04e4-49e5-bf63-59f77829ffd1",
+      "printingId": "16be5cc4-b15a-4c5e-8a6e-05c87b519127",
+      "sourceSet": "tla",
+      "sourceCollector": "215",
+      "sourceRules": "Flying, ward {1} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nThis creature's power is equal to the number of noncreature, nonland cards in your graveyard.\nWhen this creature dies, if there's a Lesson card in your graveyard, draw a card.",
+      "expectation": "A Lesson in the controller's graveyard is required at both the death trigger and its resolution."
+    },
+    "Walltop Sentries": {
+      "nativePath": "mtg-sets/2025/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tla/cards/WalltopSentries.kt",
+      "nativeLfSha256": "1e7d2d9c85d1107f590974e47b2889afce1848b20be3b08d5d921e3637867f6e",
+      "nativeSet": "tla",
+      "nativeCollector": "202",
+      "oracleId": "fb3a0910-a582-41ef-b5b9-3cda1f1cd5ce",
+      "printingId": "e55f1c63-58f6-4e2b-aaeb-f2d5faca47a2",
+      "sourceSet": "tla",
+      "sourceCollector": "202",
+      "sourceRules": "Reach, deathtouch\nWhen this creature dies, if there's a Lesson card in your graveyard, you gain 2 life.",
+      "expectation": "Held-out death-trigger life gain with a controller-graveyard Lesson at both checkpoints."
+    },
+    "Attendant of Vraska": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/grn/cards/AttendantOfVraska.kt",
+      "nativeLfSha256": "3ad7172485d6ad7aaa493761ca13fc9bbbf9ad0c73d72c3099d0627fc1fd817d",
+      "nativeSet": "grn",
+      "nativeCollector": "271",
+      "oracleId": "9a639f82-24b6-4b54-8b9e-1fbc0f0094bf",
+      "printingId": "7f4840f1-3db3-4ba6-b75b-bbd87251a3af",
+      "sourceSet": "grn",
+      "sourceCollector": "271",
+      "sourceRules": "When this creature dies, if you control a Vraska planeswalker, you gain life equal to this creature's power.",
+      "expectation": "A Vraska planeswalker controlled by the ability controller is required at both death-trigger checkpoints. Life quantity is separate."
+    },
+    "Omnath, Locus of the Roil": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m20/cards/OmnathLocusOfTheRoil.kt",
+      "nativeLfSha256": "a808907cb7cca249bcc0053a2dd04effef9cd7ea50c95b98da6d9ef4a0a416ab",
+      "nativeSet": "m20",
+      "nativeCollector": "216",
+      "oracleId": "ffd34151-457a-4a93-82db-24b18319a06b",
+      "printingId": "6da6957b-8f52-4fc9-affe-e1e0db03fbe2",
+      "sourceSet": "ecc",
+      "sourceCollector": "130",
+      "sourceRules": "When Omnath enters, it deals damage to any target equal to the number of Elementals you control.\nLandfall — Whenever a land you control enters, put a +1/+1 counter on target Elemental you control. If you control eight or more lands, draw a card.",
+      "expectation": "Held-out landfall draw requires eight controlled lands at resolution. Earlier counter placement is independent."
+    }
+  }
+}
