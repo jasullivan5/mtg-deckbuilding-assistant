@@ -18,10 +18,11 @@ test('Cordial Vampire explains per-member counters and resolution-time membershi
   await page.getByRole('button', {name: 'Cordial Vampire', exact: true}).click();
   const detail = page.getByRole('region', {name: 'Composed result inspection'});
   const summary = detail.locator('summary').filter({hasText: /each eligible member at resolution/i});
-  await expect(summary).toContainText(/1 .*counter.*Vampire/i);
+  await expect(summary).toContainText(/1 .*counter.*Vampire permanent you control/i);
   if (!await summary.evaluate(element => (element.parentElement as HTMLDetailsElement).open)) await summary.click();
   await expect(detail.getByText(/projected battlefield when the instruction starts/i)).toBeVisible();
   await expect(detail.getByText(/affected object or its resolution checkpoint is unresolved/i)).toHaveCount(0);
+  await expect(detail.getByText(/other instructions in this ability remain partial/i)).toHaveCount(0);
   const screenshots = process.env.OUTCOME_SCREENSHOTS;
   if (screenshots) {
     await mkdir(screenshots, {recursive: true});

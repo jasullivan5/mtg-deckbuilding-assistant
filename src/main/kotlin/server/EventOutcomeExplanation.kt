@@ -193,7 +193,8 @@ internal fun eventOutcomeExplanation(row: ResultEvidence, o: EventOutcome): Path
                     "Trigger/branch/receiver context is not fully interpreted"
                 ))
         })
-        if(row.interpretation.startsWith("PARTIAL")) add("Other instructions in this ability remain partial or unsupported. This output does not certify the whole ability.")
+        val groupContextEstablished = o.groupCounterRecipient?.context == Verdict.MATCH && row.verdict == Verdict.MATCH
+        if(row.interpretation.startsWith("PARTIAL") && !groupContextEstablished) add("Other instructions in this ability remain partial or unsupported. This output does not certify the whole ability.")
         if(o.kind==OutcomeKind.CREATE_TOKEN && o.token?.creature==Verdict.NO_MATCH) add("This is a noncreature token. Treasure is an artifact, not a creature token or mana already produced; using it later requires a separate legal action.")
         add("This is conditional structural discovery, not successful gameplay execution or a judgment of deck value.")
     }

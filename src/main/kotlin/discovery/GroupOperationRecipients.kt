@@ -9,6 +9,7 @@ import com.wingedsheep.engine.state.components.identity.OwnerComponent
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
 import com.wingedsheep.sdk.scripting.effects.*
+import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import kotlinx.serialization.Serializable
 
@@ -64,8 +65,15 @@ internal fun groupOperationRecipient(effect: ForEachEffect, actionId: String, pa
         is ModifyStatsEffect -> listOf("powerModifier", "toughnessModifier")
         else -> emptyList()
     }
+    val filter = space.filter.baseFilter
+    val description = filter.copy(controllerPredicate = null).description
+    val controller = when (filter.controllerPredicate) {
+        ControllerPredicate.ControlledByYou -> " you control"
+        ControllerPredicate.ControlledByOpponent -> " an opponent controls"
+        else -> ""
+    }
     return GroupOperationRecipient("$actionId|$operation|GROUP_RECIPIENT", "$path.space.filter",
-        operation, "$operation.target", body.javaClass.simpleName, space.filter.baseFilter.description,
+        operation, "$operation.target", body.javaClass.simpleName, description + controller,
         space.filter.excludeSelf, execution, quantities.map { "$operation.$it" })
 }
 
