@@ -13,6 +13,7 @@ const characteristics = {POWER: 'Power', TOUGHNESS: 'Toughness'};
 const directions = {INCREASE: 'Increase', DECREASE: 'Decrease'};
 const affectedCreatures = {CONTROLLED: 'Creatures I control', OPPOSING: 'Opposing creatures', ANY: 'Any creatures'};
 const modificationDurations = {ANY: 'Any supported duration', END_OF_TURN: 'Until end of turn', ONGOING: 'Ongoing'};
+const keywordChanges = {GRANT: 'Grant', REMOVE: 'Remove'};
 const recipients = {CREATURE: 'Creature', ARTIFACT: 'Artifact'};
 const deathSubjects = {ANY: 'Any creature', TOKEN: 'Creature token', NONTOKEN: 'Nontoken creature'};
 const deathModes = {
@@ -31,7 +32,14 @@ type CharacteristicConfiguration = {
   recipient: keyof typeof affectedCreatures;
   duration: keyof typeof modificationDurations;
 };
-type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration;
+type KeywordConfiguration = {
+  type: 'keywords';
+  capability: string;
+  modification: keyof typeof keywordChanges;
+  recipient: keyof typeof affectedCreatures;
+  duration: keyof typeof modificationDurations;
+};
+type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration | KeywordConfiguration;
 type Component = {type: 'focused'; objective: string} | {type: 'configured'; configuration: Configuration} | {type: 'attribute'; selector: Selector};
 type Term = {role: Role; component: Component};
 type EditorTerm = {id: number; role: Role; kind: 'focused' | 'attribute'; value: string; configuration?: Configuration};
@@ -40,6 +48,7 @@ const defaultCounters: CounterConfiguration = {type: 'counters', counter: 'PLUS_
 const defaultCharacteristics: CharacteristicConfiguration = {
   type: 'characteristics', characteristic: 'POWER', direction: 'INCREASE', recipient: 'CONTROLLED', duration: 'ANY',
 };
+const defaultKeywords: KeywordConfiguration = {type: 'keywords', capability: 'FLYING', modification: 'GRANT', recipient: 'CONTROLLED', duration: 'ANY'};
 const defaultDeaths: DeathConfiguration = {type: 'deaths', token: 'ANY', modes: ['GENERATES', 'RESPONDS', 'SUPPLIES']};
 
 function configuredLabel(configuration: Configuration) {
@@ -57,6 +66,13 @@ function configuredLabel(configuration: Configuration) {
     const duration = configuration.duration === 'ANY' ? '' : ` · ${modificationDurations[configuration.duration]}`;
     return `${directions[configuration.direction]} the ${characteristics[configuration.characteristic].toLowerCase()} of ${subject[configuration.recipient]}${duration}`;
   }
+  if (configuration.type === 'keywords') {
+    const capability = configuration.capability.toLowerCase().replaceAll('_', ' ');
+    const subject = affectedCreatures[configuration.recipient];
+    const relation = configuration.modification === 'GRANT' ? 'to' : 'from';
+    const duration = configuration.duration === 'ANY' ? '' : ` · ${modificationDurations[configuration.duration]}`;
+    return `${keywordChanges[configuration.modification]} ${capability} ${relation} ${subject[0].toLowerCase()}${subject.slice(1)}${duration}`;
+  }
   const subtype = configuration.subtype === 'ANY' ? '' : `${subtypes[configuration.subtype]} `;
   const type = configuration.tokenType === 'ANY' ? '' : `${tokenTypes[configuration.tokenType].toLowerCase()} `;
   return `Create ${subtype}${type}tokens under my control`;
@@ -65,6 +81,18 @@ function configuredLabel(configuration: Configuration) {
 function ConfigurationEditor({configuration, index, onChange}: {
   configuration: Configuration; index: number; onChange: (configuration: Configuration) => void;
 }) {
+  const needsKeywords = configuration.type === 'keywords';
+  const [capabilities, setCapabilities] = useState<Record<string, string>>();
+  const [capabilityError, setCapabilityError] = useState('');
+  const [capabilityRetry, setCapabilityRetry] = useState(0);
+  useEffect(() => {
+    if (!needsKeywords) return;
+    const abort = new AbortController();
+    api<Record<string, string>>('keyword-capabilities', undefined, abort.signal)
+      .then(options => { setCapabilities(options); setCapabilityError(''); })
+      .catch(error => { if (!abort.signal.aborted) setCapabilityError(errorMessage(error)); });
+    return () => abort.abort();
+  }, [needsKeywords, capabilityRetry]);
   function property<K extends string>(name: string, value: K, choices: Record<K, string>, update: (value: K) => void) {
     return <label>{name}<select aria-label={`Component ${index} ${name.toLowerCase()}`} value={value}
       onChange={e => update(e.target.value as K)}>
@@ -90,6 +118,19 @@ function ConfigurationEditor({configuration, index, onChange}: {
     </fieldset>
     <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
     <p className="hint">The creature must be under your control just before it dies. Each selected contribution can qualify on its own. A supply ability provides an input for a separate death.</p>
+  </div>;
+  if (configuration.type === 'keywords') return <div className="composition-properties">
+    <div className="composition-property-fields">
+      {property('Capability', configuration.capability, capabilities ?? {FLYING: 'Flying'}, capability => onChange({...configuration, capability}))}
+      {property('Modification', configuration.modification, keywordChanges, modification => onChange({...configuration, modification}))}
+      {property('Affected creatures', configuration.recipient, affectedCreatures, recipient => onChange({...configuration, recipient}))}
+      {property('Duration', configuration.duration, modificationDurations, duration => onChange({...configuration, duration}))}
+    </div>
+    {capabilityError ? <p role="alert">Could not load keyword choices. <button type="button" onClick={() => {
+      setCapabilityError(''); setCapabilityRetry(attempt => attempt + 1);
+    }}>Retry keyword choices</button></p> : !capabilities && <p role="status">Loading keyword choices…</p>}
+    <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
+    <p className="hint">A removal affects a creature that already has the chosen keyword. An ongoing ability applies while its source and recipient qualify.</p>
   </div>;
   if (configuration.type === 'characteristics') return <div className="composition-properties">
     <div className="composition-property-fields">
@@ -256,13 +297,15 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                   const value = e.target.value;
                   update(term.id, {value, configuration: value === 'configure-tokens' ? defaultTokens
                      : value === 'configure-counters' ? defaultCounters : value === 'configure-deaths' ? defaultDeaths
-                    : value === 'configure-characteristics' ? defaultCharacteristics : undefined});
+                    : value === 'configure-characteristics' ? defaultCharacteristics
+                    : value === 'configure-keywords' ? defaultKeywords : undefined});
                 }}>
                 {options[term.kind].map(([id, name]) => <option value={id} key={id}
                   disabled={terms.some(other => other.id !== term.id && other.kind === term.kind && other.value === id)}>{name}</option>)}
                 {term.kind === 'focused' && <optgroup label="Configure an objective">
                   <option value="configure-tokens">Configure token creation</option>
                   <option value="configure-counters">Configure counter placement</option>
+                  <option value="configure-keywords">Configure creature keyword modification</option>
                   <option value="configure-characteristics">Configure power or toughness modification</option>
                   <option value="configure-deaths">Configure creature deaths</option>
                 </optgroup>}

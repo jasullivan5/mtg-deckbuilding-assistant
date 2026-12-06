@@ -118,6 +118,7 @@ private class AbilityText(private val action: ActionEvidence?, private val rows:
             KeywordRecipient.ANNOUNCED_TARGET -> "the selected permanent"
             KeywordRecipient.BATTLEFIELD_GROUP -> "each eligible permanent at resolution" +
                 (population?.let { " (${it.population}${if (it.excludesSource) ", except the source" else ""})" } ?: "")
+            KeywordRecipient.ATTACHED_HOST -> "the attached host"
             KeywordRecipient.UNRESOLVED -> "the recipient specified in the native instruction"
         }
         val verb = if (operation.change == KeywordChange.GRANT) "Grant" else "Remove"

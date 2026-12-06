@@ -13,14 +13,15 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.EncodeDefault
 
 @Serializable
-enum class FocusedObjective(val id: String) {
+enum class FocusedObjective(val id: String, val configurationRequired: Boolean = false) {
     @SerialName("own-nontoken-creature-deaths") DEATHS("own-nontoken-creature-deaths"),
     @SerialName("reanimate-own-creatures") REANIMATION("reanimate-own-creatures"),
     @SerialName("create-creature-tokens") TOKENS("create-creature-tokens"),
     @SerialName(DEATH_HISTORY_OBJECTIVE) DEATH_HISTORY(DEATH_HISTORY_OBJECTIVE),
     @SerialName(GRAVEYARD_CREATURE_OBJECTIVE) GRAVEYARD(GRAVEYARD_CREATURE_OBJECTIVE),
     @SerialName(COUNTER_OBJECTIVE) COUNTERS(COUNTER_OBJECTIVE),
-    @SerialName(CHARACTERISTIC_OBJECTIVE) CHARACTERISTICS(CHARACTERISTIC_OBJECTIVE)
+    @SerialName(CHARACTERISTIC_OBJECTIVE) CHARACTERISTICS(CHARACTERISTIC_OBJECTIVE, true),
+    @SerialName(KEYWORD_OBJECTIVE) KEYWORDS(KEYWORD_OBJECTIVE, true)
 }
 
 @Serializable enum class AttributeSelector(val cardType: CardType?) {
@@ -56,8 +57,8 @@ private val CompositionComponent.key: String get() = when (this) {
             "Select one or two focused objectives."
         }
         require(terms.count { it.component is CompositionComponent.Attribute } <= 2) { "Select at most two attributes." }
-        require(terms.none { it.component == CompositionComponent.Focused(FocusedObjective.CHARACTERISTICS) }) {
-            "Configure the characteristic modification component."
+        require(terms.none { (it.component as? CompositionComponent.Focused)?.objective?.configurationRequired == true }) {
+            "Configure the selected objective component."
         }
         require(terms.any { it.role == CompositionRole.INCLUDE }) { "Use Include for at least one component." }
         require(terms.count { it.role == CompositionRole.REQUIRE } <= 2) { "Use at most two Require components." }
@@ -193,7 +194,7 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
         focused.groupBy { focusedExtraction(it.family.id) }.forEach { (settings, objectives) ->
             input.chunked(1024).forEach { slice ->
                 check(!Thread.currentThread().isInterrupted) { "Composition interrupted" }
-                val extraction = settings.extract(slice)
+                val extraction = settings.extract(slice, inspectKeywordRecipients = objectives.any { it.family == FocusedObjective.KEYWORDS })
                 for (focus in objectives) {
                     val index = focus.index
                     val result = evaluateFocused(catalog, population, slice, focus.family.id, scopedEvidence = true, extracted = extraction,
@@ -247,7 +248,11 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
         val details = if (finding.scope != CompositionScope.ELIGIBLE) emptyList() else focused.map { focus ->
             val settings = focusedExtraction(focus.family.id)
             val input = listOf(card)
-            val extraction = extractions.getOrPut(settings) { settings.extract(input) }
+            val extraction = extractions.getOrPut(settings) {
+                settings.extract(input, inspectKeywordRecipients = focused.any {
+                    it.family == FocusedObjective.KEYWORDS && focusedExtraction(it.family.id) == settings
+                })
+            }
             val report = evaluateFocused(catalog, population, input, focus.family.id, scopedEvidence = true, extracted = extraction,
                 configuration = focus.configuration)
             check(report.results.map { it.reference() } == finding.components[focus.index].paths)

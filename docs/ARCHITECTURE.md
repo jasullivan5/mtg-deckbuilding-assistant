@@ -100,6 +100,10 @@ Files below are relative to `src/main/kotlin/`.
 
 The configured power and toughness objective projects shared stat and counter facts through the counter-capable extraction pass. It compares direction, recipient and duration on each contribution before composition evaluates independent component findings. A bounded witness can establish a single compatible creature for authored type, subtype and color filters. Native player bindings and unresolved conditions remain separate, and selected-card inspection reconstructs the same pathway references used in the compact export.
 
+### Keyword modification in composition
+
+Keyword configurations reuse the shared keyword operation and group evidence. When a composition requests the family, its existing extraction pass also retains a queryable recipient binding and recognizes bounded root static keyword declarations. Plain battlefield groups and the source use the same creature compatibility witness as characteristic modification. The keyword query compares exact capability, change, recipient, and duration before composition combines component results. Detailed inspection reconstructs evidence at the original native path.
+
 ## Eligibility and identity boundaries
 
 Discovery checks Commander format legality, then full identity subset, then optional conventional search. Unknown metadata and unsupported commander construction remain explicit. A candidate query does not validate a whole deck, singleton rules, companions or every special commander form.

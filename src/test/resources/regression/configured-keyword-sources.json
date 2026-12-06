@@ -1,0 +1,93 @@
+{
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "controls": [
+    {
+      "name": "Levitation",
+      "nativePrintingId": "ca18a2e7-6b01-4d10-82b5-0c1cb6ba0d2b",
+      "oraclePrintingId": "63e5124a-67c0-44ed-8085-28bf37816423",
+      "oracleEdition": "m12",
+      "oracleId": "94b703c4-5584-4913-8365-7e9f2f535c2d",
+      "oracleText": "Creatures you control have flying.",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ulg/cards/Levitation.kt",
+      "nativeSha256": "9460bd47ac7c0a2c21d30f6736cd63f7e0adac3fd21712af8b81d4248ebb1a0b",
+      "expectation": "Ongoing flying for creatures controlled by the source controller."
+    },
+    {
+      "name": "Winged Sliver",
+      "nativePrintingId": "03aa58b4-dbc2-414e-aa7a-f09360d59b3c",
+      "oraclePrintingId": "eb1fcaf2-fee3-4088-83e1-bcb72e8c0e88",
+      "oracleEdition": "cmm",
+      "oracleId": "24e96682-14ca-4a62-a920-2d686c8a5dbf",
+      "oracleText": "All Sliver creatures have flying.",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tmp/cards/WingedSliver.kt",
+      "nativeSha256": "537cbc2a423b831feb5cec11d33917f2211c6c8fc5812dc71d16baab1d9112a7",
+      "expectation": "Ongoing flying for Slivers, with no controller restriction."
+    },
+    {
+      "name": "Goblin Chieftain",
+      "nativePrintingId": "f5c8a4a4-1611-4188-9c59-8aefb016b5ad",
+      "oraclePrintingId": "89fcc35b-76fa-4408-8620-a1e11b2caf1f",
+      "oracleEdition": "jmp",
+      "oracleId": "368b4052-174e-4458-a6e6-eaf8093aa0fe",
+      "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nOther Goblin creatures you control get +1/+1 and have haste.",
+      "nativeSource": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/GoblinChieftain.kt",
+      "nativeSha256": "cad31dfe31a70ad6a646f05bf45510bd756cfcf47dbf7efdd3a947ff0ce1bcd5",
+      "expectation": "Ongoing haste for other Goblin creatures you control. Its own printed haste is independent."
+    },
+    {
+      "name": "Gravity Sphere",
+      "nativePrintingId": "a2749332-e99a-4a0c-b3a3-5578b552fa11",
+      "oraclePrintingId": "a2749332-e99a-4a0c-b3a3-5578b552fa11",
+      "oracleEdition": "leg",
+      "oracleId": "8ddf93fe-980b-4dc4-b56f-6a2ee50100a6",
+      "oracleText": "All creatures lose flying.",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/leg/cards/GravitySphere.kt",
+      "nativeSha256": "47e1c15345619ad9bf65799b7a2a1cc3fcd5cfcdb042e85a723a5736c698c460",
+      "expectation": "Ongoing flying removal from all creatures."
+    },
+    {
+      "name": "Radjan Spirit",
+      "nativePrintingId": "adf3ab1a-5714-4b69-bc51-3752312b2d1f",
+      "oraclePrintingId": "03701cfd-4343-4ba0-a0b9-32db69acde6c",
+      "oracleEdition": "me4",
+      "oracleId": "c9ffce6c-a113-4c9d-9148-5ace68f68793",
+      "oracleText": "{T}: Target creature loses flying until end of turn.",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/leg/cards/RadjanSpirit.kt",
+      "nativeSha256": "f553b616bd283e2aba2b22cf0d33cf40b6e2822124034ff52d126f6d5a978a5e",
+      "expectation": "A selected creature loses flying until end of turn."
+    },
+    {
+      "name": "Starforged Sword",
+      "nativePrintingId": "c23d8e96-b972-4c6c-b0c4-b6627621f048",
+      "oraclePrintingId": "c23d8e96-b972-4c6c-b0c4-b6627621f048",
+      "oracleEdition": "blb",
+      "oracleId": "2cdc1d82-30dc-4f0a-af20-33dde90269b1",
+      "oracleText": "Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, when it enters, they create a tapped 1/1 blue Fish creature token.)\nWhen this Equipment enters, if the gift was promised, attach this Equipment to target creature you control.\nEquipped creature gets +3/+3 and loses flying.\nEquip {3}",
+      "nativeSource": "mtg-sets/2024/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/blb/cards/StarforgedSword.kt",
+      "nativeSha256": "2a4d6a4f797d803b057286c5d78cfb6f6711ccc64ee8b08ad15ffd1eeb9850f5",
+      "expectation": "Ongoing flying removal on the equipped host. Attachment binding remains unresolved in the bounded query."
+    },
+    {
+      "name": "Short Circuit",
+      "nativePrintingId": "74fe0fb5-e994-41b1-a73d-4e68f7afdf34",
+      "oraclePrintingId": "74fe0fb5-e994-41b1-a73d-4e68f7afdf34",
+      "oracleEdition": "neo",
+      "oracleId": "5ea0e3a5-9c38-4da4-98a6-41c14be512d9",
+      "oracleText": "Flash\nEnchant artifact or creature\nAs long as enchanted permanent is a creature, it gets -3/-0 and loses flying.",
+      "nativeSource": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/neo/cards/ShortCircuit.kt",
+      "nativeSha256": "fdd02f67ab2edb8d7eec5f0260556f77cc1413030dfe24190ee12841269a0be1",
+      "expectation": "The enchanted creature loses flying. Attachment binding remains unresolved."
+    },
+    {
+      "name": "Air Elemental",
+      "nativePrintingId": "69c3b2a3-0daa-4d42-832d-fcdfda6555ea",
+      "oraclePrintingId": "a27efec0-40c4-48bc-a21a-3af28a6529b5",
+      "oracleEdition": "m20",
+      "oracleId": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+      "oracleText": "Flying",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/AirElemental.kt",
+      "nativeSha256": "b6a47b4d06786499d27218fea986c7a6031e1743793faf1b835213d77230bc0b",
+      "expectation": "The printed flying ability provides no modification pathway."
+    }
+  ]
+}

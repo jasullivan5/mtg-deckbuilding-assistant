@@ -54,18 +54,6 @@ private fun unrelatedNode(n: JsonObject,action: ActionEvidence?): Boolean {
     }
     return false
 }
-internal fun nativeAt(action: ActionEvidence?,path: String): JsonElement? {
-    if(action==null) return null
-    val relative=if(action.path in setOf("script","script.spell","script.unsupported")) path.removePrefix("script.") else path.removePrefix(action.path).removePrefix(".")
-    var current: JsonElement=action.native
-    if(relative.isEmpty()) return current
-    for(part in relative.split('.')) {
-        val field=part.substringBefore('[')
-        if(field.isNotEmpty()) current=(current as? JsonObject)?.get(field) ?: return null
-        Regex("\\[(\\d+)\\]").findAll(part).forEach { m -> current=(current as? JsonArray)?.getOrNull(m.groupValues[1].toInt()) ?: return null }
-    }
-    return current
-}
 private fun probableSacrifice(node: JsonObject?,action: ActionEvidence?,path: String,printedCreature: Boolean): Boolean {
     if(node==null || action==null || action.path in setOf("script","script.unsupported") || path.contains("grant",true)) return false
     if(action.path.contains("staticAbilities")) return false

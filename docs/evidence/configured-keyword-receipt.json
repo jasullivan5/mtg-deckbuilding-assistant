@@ -1,0 +1,858 @@
+{
+  "application": "f842c030d27aa054e07386348d0bd3144802abe9",
+  "fullTestRevision": "f842c030d27aa054e07386348d0bd3144802abe9",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "java": 25,
+  "heapLimitMiB": 1024,
+  "tests": {
+    "kotlinPassed": 1070,
+    "suites": 156,
+    "skipped": 0,
+    "browserPassed": 45,
+    "browserRetryRevision": "d69b6d55b8a043718ec4f7bdb3801417c8b8df89"
+  },
+  "predefinedComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "exactBytes": true,
+      "sha256": "40cd169c2dfdea36c2f6c05027931e18cc84c478f7849187a22810276fe5ad7b"
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "exactBytes": true,
+      "sha256": "28c32b75d11ae38281aea4edaf54fb1d1208017d3e21d8ac2c54c8c1b27c25fe"
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "exactBytes": true,
+      "sha256": "2838b4bfc1bff1d2ddb398e89bfea16577d0d70a7c078f0b674407f32948cf06"
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "exactBytes": true,
+      "sha256": "44bd2fd19a06a337f9fadf86214cfe792bc8acca25d8a32cc470d547c6bca9c5"
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "exactBytes": true,
+      "sha256": "9361c27575201f3aea1fb490c5a332ef7ed3b406374d80edac6a81767406c4e7"
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "exactBytes": true,
+      "sha256": "4fea2735d983667fdded4a5b7896e3a2c3e663f92c0efe007c2741946401aa06"
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "exactBytes": true,
+      "sha256": "fbfcd6a2679e7d5b1cc17d9fd311c7666471ddaa6d97e55211f4559db0a04c92"
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "exactBytes": true,
+      "sha256": "5a16e3a519567c10251023ae9b69776cf9697a1d3090e50504c4354347839515"
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "exactBytes": true,
+      "sha256": "b4cd56fc71501431144dbd254d9e92a4622293cf05293f9c5917fc75ffe78b32"
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "exactBytes": true,
+      "sha256": "e65df266213c4ae15669059208674b64a94166904f631e6acebcc1e7b2697959"
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "exactBytes": true,
+      "sha256": "d4ca6eabc22f80195a7df8f5c157eba0ee0b6e02bf86541d1062ada3679e889a"
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "exactBytes": true,
+      "sha256": "7bcbd3986d3c3ec4f8a99a8259f91bf6dea39cc1547fcd77783976e27226086f"
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "exactBytes": true,
+      "sha256": "651b656ce6edfe22682481d097faf6ad917131ec22f89879d96cf45bfbeba127"
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "exactBytes": true,
+      "sha256": "d673ccfc076eda0a1e31ff011e1e173c616d2deeccac68db18a0fb086a1fa03d"
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "exactBytes": true,
+      "sha256": "026acebbcc0251f22546643a23863c29b86b2b2a0e75bcb18fea683cd9e8ea24"
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "exactBytes": true,
+      "sha256": "737385e9de48a3b1a2b083292c1c373b52762f3075f9e056f61aea3c04057124"
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "exactBytes": true,
+      "sha256": "6f808249c713f0b84322f3e6725ad7fecc4e0a004500192dd30a204064814220"
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "exactBytes": true,
+      "sha256": "0406836dbe752fa7455f6c32ff35462e0252ea5e9aac6e795fe19fcc198f48c0"
+    }
+  },
+  "configuredReplays": {
+    "intersection": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 159,
+        "UNRESOLVED": 16209,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 3769,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "mixed-walker-settings": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2298,
+        "UNRESOLVED": 17833,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 6,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "token-broad": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 1935,
+        "UNRESOLVED": 18182,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 20,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "charge": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 29,
+        "UNRESOLVED": 17925,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2183,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "same-event-require": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 19,
+        "UNRESOLVED": 19086,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1032,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "token-responds": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 63,
+        "UNRESOLVED": 19327,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 747,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "any-responds": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 389,
+        "UNRESOLVED": 19722,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "any-all": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 3197,
+        "UNRESOLVED": 15742,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "power": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2320,
+        "UNRESOLVED": 17256,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 561,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "power-and-counters": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 818,
+        "UNRESOLVED": 18207,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1112,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "power-exclude-own-toughness-down": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2261,
+        "UNRESOLVED": 17252,
+        "EXCLUDED": 63,
+        "NOT_SELECTED": 561,
+        "OUTSIDE_SCOPE": 1562
+      }
+    }
+  },
+  "eligiblePathInventory": "2,059 grant keyword resolving, 1,062 grant keyword ongoing, 40 remove keyword resolving, 5 remove keyword ongoing",
+  "capabilities": {
+    "BANDING": "Banding",
+    "DEATHTOUCH": "Deathtouch",
+    "DEFENDER": "Defender",
+    "DESERTWALK": "Desertwalk",
+    "DOUBLE_STRIKE": "Double strike",
+    "EXALTED": "Exalted",
+    "FEAR": "Fear",
+    "FIRST_STRIKE": "First strike",
+    "FLANKING": "Flanking",
+    "FLYING": "Flying",
+    "FORESTWALK": "Forestwalk",
+    "HASTE": "Haste",
+    "HEXPROOF": "Hexproof",
+    "HORSEMANSHIP": "Horsemanship",
+    "INDESTRUCTIBLE": "Indestructible",
+    "INGEST": "Ingest",
+    "INTIMIDATE": "Intimidate",
+    "ISLANDWALK": "Islandwalk",
+    "LEGENDARY_LANDWALK": "Legendary landwalk",
+    "LIFELINK": "Lifelink",
+    "MENACE": "Menace",
+    "MOUNTAINWALK": "Mountainwalk",
+    "MYRIAD": "Myriad",
+    "NONBASIC_LANDWALK": "Nonbasic landwalk",
+    "PLAINSWALK": "Plainswalk",
+    "PROVOKE": "Provoke",
+    "PROWESS": "Prowess",
+    "REACH": "Reach",
+    "RIOT": "Riot",
+    "SHADOW": "Shadow",
+    "SHROUD": "Shroud",
+    "SKULK": "Skulk",
+    "SWAMPWALK": "Swampwalk",
+    "TRAMPLE": "Trample",
+    "VIGILANCE": "Vigilance"
+  },
+  "runtime": {
+    "flying": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2282,
+        "MATCH": 141,
+        "UNKNOWN": 215
+      },
+      "statuses": {
+        "CONFIRMED": 141,
+        "UNRESOLVED": 17714,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2282,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 135,
+        "ongoing": 9
+      },
+      "familyOverlaps": {
+        "temporary": 132,
+        "ongoing": 9
+      },
+      "serverMs": 20220,
+      "wallMs": 20242,
+      "exportMs": 523,
+      "bytes": 13776765,
+      "selectedCardMs": {
+        "Air Elemental": 45,
+        "Archangel Avacyn": 28,
+        "Bitter Reunion": 27,
+        "Expedite": 22,
+        "Fear of Falling": 23,
+        "Goblin Chieftain": 39,
+        "Gravity Sphere": 21,
+        "Levitation": 21,
+        "Mighty Leap": 24,
+        "Mu Yanling, Sky Dancer": 23,
+        "Quick Draw": 24,
+        "Radjan Spirit": 21,
+        "Restless Spire": 22,
+        "Shadowspear": 24,
+        "Short Circuit": 24,
+        "Starforged Sword": 24,
+        "Winged Sliver": 21
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 439937K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "flying-temporary": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2419,
+        "MATCH": 132,
+        "UNKNOWN": 87
+      },
+      "statuses": {
+        "CONFIRMED": 132,
+        "UNRESOLVED": 17586,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2419,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 135
+      },
+      "familyOverlaps": {
+        "temporary": 132
+      },
+      "serverMs": 14989,
+      "wallMs": 14992,
+      "exportMs": 163,
+      "bytes": 13777323,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 574144K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "flying-ongoing": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2492,
+        "UNKNOWN": 137,
+        "MATCH": 9
+      },
+      "statuses": {
+        "CONFIRMED": 9,
+        "UNRESOLVED": 17636,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2492,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "ongoing": 9
+      },
+      "familyOverlaps": {
+        "ongoing": 9
+      },
+      "serverMs": 13123,
+      "wallMs": 13139,
+      "exportMs": 160,
+      "bytes": 13779396,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 361941K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "flying-either": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2282,
+        "MATCH": 141,
+        "UNKNOWN": 215
+      },
+      "statuses": {
+        "CONFIRMED": 141,
+        "UNRESOLVED": 17714,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2282,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 135,
+        "ongoing": 9
+      },
+      "familyOverlaps": {
+        "temporary": 132,
+        "ongoing": 9
+      },
+      "serverMs": 13101,
+      "wallMs": 13104,
+      "exportMs": 150,
+      "bytes": 13776758,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 323080K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "haste": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2198,
+        "UNKNOWN": 287,
+        "MATCH": 153
+      },
+      "statuses": {
+        "CONFIRMED": 153,
+        "UNRESOLVED": 17786,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 122,
+        "ongoing": 34
+      },
+      "familyOverlaps": {
+        "temporary": 119,
+        "ongoing": 33,
+        "ongoing+temporary": 1
+      },
+      "serverMs": 12870,
+      "wallMs": 12873,
+      "exportMs": 146,
+      "bytes": 13776331,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 492508K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "haste-ongoing": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2436,
+        "UNKNOWN": 168,
+        "MATCH": 34
+      },
+      "statuses": {
+        "CONFIRMED": 34,
+        "UNRESOLVED": 17667,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2436,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "ongoing": 34
+      },
+      "familyOverlaps": {
+        "ongoing": 34
+      },
+      "serverMs": 12829,
+      "wallMs": 12832,
+      "exportMs": 152,
+      "bytes": 13778852,
+      "selectedCardMs": {
+        "Air Elemental": 21,
+        "Archangel Avacyn": 13,
+        "Bitter Reunion": 34,
+        "Expedite": 12,
+        "Fear of Falling": 23,
+        "Goblin Chieftain": 36,
+        "Gravity Sphere": 11,
+        "Levitation": 32,
+        "Mighty Leap": 32,
+        "Mu Yanling, Sky Dancer": 12,
+        "Quick Draw": 34,
+        "Radjan Spirit": 28,
+        "Restless Spire": 12,
+        "Shadowspear": 35,
+        "Short Circuit": 30,
+        "Starforged Sword": 31,
+        "Winged Sliver": 28
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 404686K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "indestructible": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2394,
+        "UNKNOWN": 133,
+        "MATCH": 111
+      },
+      "statuses": {
+        "CONFIRMED": 111,
+        "UNRESOLVED": 17632,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2394,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 105,
+        "ongoing": 7
+      },
+      "familyOverlaps": {
+        "temporary": 104,
+        "ongoing": 7
+      },
+      "serverMs": 12705,
+      "wallMs": 12707,
+      "exportMs": 145,
+      "bytes": 13777567,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 564691K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "indestructible-temporary": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2436,
+        "UNKNOWN": 98,
+        "MATCH": 104
+      },
+      "statuses": {
+        "CONFIRMED": 104,
+        "UNRESOLVED": 17597,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2436,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 105
+      },
+      "familyOverlaps": {
+        "temporary": 104
+      },
+      "serverMs": 12791,
+      "wallMs": 12817,
+      "exportMs": 145,
+      "bytes": 13777807,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 435983K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "remove-opposing-flying": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2629,
+        "UNKNOWN": 6,
+        "MATCH": 3
+      },
+      "statuses": {
+        "CONFIRMED": 3,
+        "UNRESOLVED": 17505,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2629,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "ongoing": 1,
+        "temporary": 2
+      },
+      "familyOverlaps": {
+        "ongoing": 1,
+        "temporary": 2
+      },
+      "serverMs": 12653,
+      "wallMs": 12671,
+      "exportMs": 143,
+      "bytes": 13779894,
+      "selectedCardMs": {
+        "Air Elemental": 37,
+        "Archangel Avacyn": 34,
+        "Bitter Reunion": 34,
+        "Expedite": 22,
+        "Fear of Falling": 32,
+        "Goblin Chieftain": 30,
+        "Gravity Sphere": 30,
+        "Levitation": 30,
+        "Mighty Leap": 12,
+        "Mu Yanling, Sky Dancer": 33,
+        "Quick Draw": 31,
+        "Radjan Spirit": 28,
+        "Restless Spire": 12,
+        "Shadowspear": 34,
+        "Short Circuit": 31,
+        "Starforged Sword": 31,
+        "Winged Sliver": 27
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 415759K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "remove-opposing-hexproof": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2635,
+        "MATCH": 3
+      },
+      "statuses": {
+        "CONFIRMED": 3,
+        "UNRESOLVED": 17499,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2635,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 3
+      },
+      "familyOverlaps": {
+        "temporary": 3
+      },
+      "serverMs": 12676,
+      "wallMs": 12689,
+      "exportMs": 131,
+      "bytes": 13779922,
+      "selectedCardMs": {
+        "Air Elemental": 25,
+        "Archangel Avacyn": 32,
+        "Bitter Reunion": 30,
+        "Expedite": 26,
+        "Fear of Falling": 12,
+        "Goblin Chieftain": 34,
+        "Gravity Sphere": 11,
+        "Levitation": 33,
+        "Mighty Leap": 29,
+        "Mu Yanling, Sky Dancer": 12,
+        "Quick Draw": 34,
+        "Radjan Spirit": 29,
+        "Restless Spire": 32,
+        "Shadowspear": 34,
+        "Short Circuit": 13,
+        "Starforged Sword": 31,
+        "Winged Sliver": 27
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 469137K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "judith": {
+      "input": 7725,
+      "component": {
+        "UNEXAMINED": 6771,
+        "NO_MATCH": 885,
+        "MATCH": 22,
+        "UNKNOWN": 47
+      },
+      "statuses": {
+        "CONFIRMED": 22,
+        "UNRESOLVED": 6818,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 885,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "pathwayFamilies": {
+        "temporary": 22
+      },
+      "familyOverlaps": {
+        "temporary": 22
+      },
+      "serverMs": 5020,
+      "wallMs": 5022,
+      "exportMs": 130,
+      "bytes": 11379135,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 499490K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "krenko": {
+      "input": 4306,
+      "component": {
+        "UNEXAMINED": 3653,
+        "NO_MATCH": 607,
+        "MATCH": 15,
+        "UNKNOWN": 31
+      },
+      "statuses": {
+        "CONFIRMED": 15,
+        "UNRESOLVED": 3684,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 607,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "pathwayFamilies": {
+        "temporary": 15
+      },
+      "familyOverlaps": {
+        "temporary": 15
+      },
+      "serverMs": 2506,
+      "wallMs": 2509,
+      "exportMs": 114,
+      "bytes": 10768896,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 619520K, used 416053K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "flying-or-power": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2282,
+        "MATCH": 141,
+        "UNKNOWN": 215
+      },
+      "statuses": {
+        "CONFIRMED": 2411,
+        "UNRESOLVED": 17695,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 31,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 135,
+        "ongoing": 9
+      },
+      "familyOverlaps": {
+        "temporary": 132,
+        "ongoing": 9
+      },
+      "serverMs": 25939,
+      "wallMs": 25945,
+      "exportMs": 170,
+      "bytes": 18389385,
+      "selectedCardMs": {
+        "Air Elemental": 40,
+        "Archangel Avacyn": 23,
+        "Bitter Reunion": 43,
+        "Expedite": 38,
+        "Fear of Falling": 34,
+        "Goblin Chieftain": 43,
+        "Gravity Sphere": 18,
+        "Levitation": 41,
+        "Mighty Leap": 32,
+        "Mu Yanling, Sky Dancer": 32,
+        "Quick Draw": 53,
+        "Radjan Spirit": 36,
+        "Restless Spire": 32,
+        "Shadowspear": 32,
+        "Short Circuit": 20,
+        "Starforged Sword": 42,
+        "Winged Sliver": 39
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 636928K, used 410271K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "haste-and-tokens": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2198,
+        "UNKNOWN": 287,
+        "MATCH": 153
+      },
+      "statuses": {
+        "CONFIRMED": 16,
+        "UNRESOLVED": 17468,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2653,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 122,
+        "ongoing": 34
+      },
+      "familyOverlaps": {
+        "temporary": 119,
+        "ongoing": 33,
+        "ongoing+temporary": 1
+      },
+      "serverMs": 13786,
+      "wallMs": 13790,
+      "exportMs": 196,
+      "bytes": 17817020,
+      "selectedCardMs": {
+        "Air Elemental": 39,
+        "Archangel Avacyn": 20,
+        "Bitter Reunion": 43,
+        "Expedite": 42,
+        "Fear of Falling": 32,
+        "Goblin Chieftain": 29,
+        "Gravity Sphere": 18,
+        "Levitation": 41,
+        "Mighty Leap": 18,
+        "Mu Yanling, Sky Dancer": 29,
+        "Quick Draw": 31,
+        "Radjan Spirit": 28,
+        "Restless Spire": 32,
+        "Shadowspear": 37,
+        "Short Circuit": 22,
+        "Starforged Sword": 33,
+        "Winged Sliver": 41
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 636928K, used 595475K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "indestructible-and-creature": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2394,
+        "UNKNOWN": 133,
+        "MATCH": 111
+      },
+      "statuses": {
+        "CONFIRMED": 61,
+        "UNRESOLVED": 10107,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 9969,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 105,
+        "ongoing": 7
+      },
+      "familyOverlaps": {
+        "temporary": 104,
+        "ongoing": 7
+      },
+      "serverMs": 12586,
+      "wallMs": 12614,
+      "exportMs": 230,
+      "bytes": 21710455,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 636928K, used 559401K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "flying-exclude-removal": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 17499,
+        "NO_MATCH": 2282,
+        "MATCH": 141,
+        "UNKNOWN": 215
+      },
+      "statuses": {
+        "CONFIRMED": 141,
+        "UNRESOLVED": 17714,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2282,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 135,
+        "ongoing": 9
+      },
+      "familyOverlaps": {
+        "temporary": 132,
+        "ongoing": 9
+      },
+      "serverMs": 12784,
+      "wallMs": 12787,
+      "exportMs": 201,
+      "bytes": 17987827,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 636928K, used 424476K [0x00000000c0000000, 0x0000000100000000)"
+    }
+  },
+  "setChecks": [
+    "duration and controller subsets",
+    "union with power increase",
+    "intersection with token creation",
+    "intersection with printed creature",
+    "proven flying-removal exclusion"
+  ]
+}
