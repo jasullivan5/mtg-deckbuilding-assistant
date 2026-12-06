@@ -93,8 +93,8 @@ class KeywordModificationTest : FunSpec({
         row.nativeOperation.jsonObject.getValue("keyword").jsonPrimitive.content shouldBe "HEXPROOF"
         row.keywordOperation?.change shouldBe KeywordChange.REMOVE
         explain(row).requirements.joinToString() shouldContain "needs to have hexproof"
-'        verdict(hexproof.copy(recipient = ModificationRecipient.ANY), "Quick Draw") shouldBe Verdict.NO_MATCH
-        verdict(hexproof.copy(capability = Keyword.FIRST_STRIKE, recipient = ModificationRecipient.ANY), "Quick Draw") shouldBe Verdict.UNKNOWN'
+        verdict(hexproof.copy(recipient = ModificationRecipient.ANY), "Quick Draw") shouldBe Verdict.NO_MATCH
+        verdict(hexproof.copy(capability = Keyword.FIRST_STRIKE, recipient = ModificationRecipient.ANY), "Quick Draw") shouldBe Verdict.UNKNOWN
         val spire = report(defaults.copy(capability = Keyword.FIRST_STRIKE)).results.single { it.card == "Restless Spire" }
         spire.verdict shouldBe Verdict.UNKNOWN
         spire.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.stage }.toSet() shouldBe
