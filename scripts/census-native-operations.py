@@ -54,6 +54,7 @@ def census(report, kinds):
         "cards": len({card for card, _, _ in keywords}),
         "byChange": distribution(lambda _, op, __: op["change"]),
         "byRecipient": distribution(lambda _, op, __: op["recipient"]),
+        "byBranchSupport": distribution(lambda _, op, __: op["branchSupport"]),
         "byAction": distribution(lambda action, _, __: action.split("|")[-1].split("[")[0]),
         "byTrigger": distribution(lambda _, __, native: native.get("trigger", {}).get("type", "NO_TRIGGER_ON_ACTION")),
         "complete": sum(op["capability"] is not None and op["recipient"] != "UNRESOLVED" and op["expiry"] is not None
