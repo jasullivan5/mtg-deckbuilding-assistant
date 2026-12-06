@@ -1,0 +1,952 @@
+{
+  "application": "7cdbe6ccee25c18625239492f494eb05683aadbf",
+  "fullTestRevision": "7cdbe6ccee25c18625239492f494eb05683aadbf",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "java": 25,
+  "heapLimitMiB": 1024,
+  "tests": {
+    "kotlinPassed": 1078,
+    "suites": 157,
+    "skipped": 0,
+    "browserPassed": 47
+  },
+  "predefinedComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "exactBytes": true,
+      "sha256": "40cd169c2dfdea36c2f6c05027931e18cc84c478f7849187a22810276fe5ad7b"
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "exactBytes": true,
+      "sha256": "28c32b75d11ae38281aea4edaf54fb1d1208017d3e21d8ac2c54c8c1b27c25fe"
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "exactBytes": true,
+      "sha256": "2838b4bfc1bff1d2ddb398e89bfea16577d0d70a7c078f0b674407f32948cf06"
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "exactBytes": true,
+      "sha256": "44bd2fd19a06a337f9fadf86214cfe792bc8acca25d8a32cc470d547c6bca9c5"
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "exactBytes": true,
+      "sha256": "9361c27575201f3aea1fb490c5a332ef7ed3b406374d80edac6a81767406c4e7"
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "exactBytes": true,
+      "sha256": "4fea2735d983667fdded4a5b7896e3a2c3e663f92c0efe007c2741946401aa06"
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "exactBytes": true,
+      "sha256": "fbfcd6a2679e7d5b1cc17d9fd311c7666471ddaa6d97e55211f4559db0a04c92"
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "exactBytes": true,
+      "sha256": "5a16e3a519567c10251023ae9b69776cf9697a1d3090e50504c4354347839515"
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "exactBytes": true,
+      "sha256": "b4cd56fc71501431144dbd254d9e92a4622293cf05293f9c5917fc75ffe78b32"
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "exactBytes": true,
+      "sha256": "e65df266213c4ae15669059208674b64a94166904f631e6acebcc1e7b2697959"
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "exactBytes": true,
+      "sha256": "d4ca6eabc22f80195a7df8f5c157eba0ee0b6e02bf86541d1062ada3679e889a"
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "exactBytes": true,
+      "sha256": "7bcbd3986d3c3ec4f8a99a8259f91bf6dea39cc1547fcd77783976e27226086f"
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "exactBytes": true,
+      "sha256": "651b656ce6edfe22682481d097faf6ad917131ec22f89879d96cf45bfbeba127"
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "exactBytes": true,
+      "sha256": "d673ccfc076eda0a1e31ff011e1e173c616d2deeccac68db18a0fb086a1fa03d"
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "exactBytes": true,
+      "sha256": "026acebbcc0251f22546643a23863c29b86b2b2a0e75bcb18fea683cd9e8ea24"
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "exactBytes": true,
+      "sha256": "737385e9de48a3b1a2b083292c1c373b52762f3075f9e056f61aea3c04057124"
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "exactBytes": true,
+      "sha256": "6f808249c713f0b84322f3e6725ad7fecc4e0a004500192dd30a204064814220"
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "exactBytes": true,
+      "sha256": "0406836dbe752fa7455f6c32ff35462e0252ea5e9aac6e795fe19fcc198f48c0"
+    }
+  },
+  "configuredReplays": {
+    "intersection": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 159,
+        "UNRESOLVED": 16209,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 3769,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "mixed-walker-settings": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2298,
+        "UNRESOLVED": 17833,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 6,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "token-broad": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 1935,
+        "UNRESOLVED": 18182,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 20,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "charge": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 29,
+        "UNRESOLVED": 17925,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2183,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "same-event-require": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 19,
+        "UNRESOLVED": 19086,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1032,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "token-responds": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 63,
+        "UNRESOLVED": 19327,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 747,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "any-responds": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 389,
+        "UNRESOLVED": 19722,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "any-all": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 3197,
+        "UNRESOLVED": 15742,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "power": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2320,
+        "UNRESOLVED": 17256,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 561,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "power-and-counters": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 818,
+        "UNRESOLVED": 18207,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1112,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "power-exclude-own-toughness-down": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2261,
+        "UNRESOLVED": 17252,
+        "EXCLUDED": 63,
+        "NOT_SELECTED": 561,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "flying-or-power": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2411,
+        "UNRESOLVED": 17695,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 31,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "remove-opposing-flying": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 3,
+        "UNRESOLVED": 17505,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2629,
+        "OUTSIDE_SCOPE": 1562
+      }
+    }
+  },
+  "runtime": {
+    "power4": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2904,
+        "UNEXAMINED": 13452,
+        "NO_MATCH": 2009,
+        "MATCH": 1772
+      },
+      "statuses": {
+        "CONFIRMED": 1772,
+        "UNRESOLVED": 16356,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2009,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 535,
+        "STAT_INCREASE": 1000,
+        "GRAVEYARD_ARRIVAL": 150,
+        "TOKEN": 95,
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 9
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1780,
+        "DEPENDS": 53
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1721,
+        "DEPENDS": 52
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2919,
+        "DEPENDS": 3
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 515,
+        "STAT_INCREASE": 977,
+        "GRAVEYARD_ARRIVAL": 148,
+        "TOKEN": 93,
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 9
+      },
+      "both": 1,
+      "serverMs": 21119,
+      "wallMs": 21141,
+      "exportMs": 377,
+      "bytes": 15247243,
+      "selectedCardMs": {
+        "Bloodghast": 61,
+        "Call of the Herd": 35,
+        "Craw Wurm": 29,
+        "Flamewake Phoenix": 36,
+        "Garruk's Packleader": 45,
+        "Garruk's Uprising": 21,
+        "Giant Growth": 18,
+        "Goblin Chieftain": 30,
+        "Hunted Horror": 28,
+        "Might of the Masses": 27,
+        "Raise the Alarm": 28,
+        "Rampaging Baloths": 14,
+        "Reanimate": 16,
+        "Steel Overseer": 15,
+        "Temur Battle Rage": 27,
+        "Travel Preparations": 28
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 501356K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power3": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2749,
+        "UNEXAMINED": 13452,
+        "NO_MATCH": 1884,
+        "MATCH": 2052
+      },
+      "statuses": {
+        "CONFIRMED": 2052,
+        "UNRESOLVED": 16201,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1884,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 626,
+        "STAT_INCREASE": 1101,
+        "GRAVEYARD_ARRIVAL": 167,
+        "TOKEN": 192,
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 11
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 2086,
+        "DEPENDS": 55
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 2001,
+        "DEPENDS": 54
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2763,
+        "DEPENDS": 4
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 603,
+        "STAT_INCREASE": 1076,
+        "GRAVEYARD_ARRIVAL": 164,
+        "TOKEN": 180,
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 11
+      },
+      "both": 3,
+      "serverMs": 15014,
+      "wallMs": 15017,
+      "exportMs": 184,
+      "bytes": 15242577,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 527064K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power6": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 3131,
+        "UNEXAMINED": 13452,
+        "NO_MATCH": 2149,
+        "MATCH": 1405
+      },
+      "statuses": {
+        "CONFIRMED": 1405,
+        "UNRESOLVED": 16583,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2149,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 447,
+        "STAT_INCREASE": 859,
+        "GRAVEYARD_ARRIVAL": 135,
+        "TOKEN": 17
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1458
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1405
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 3131,
+        "DEPENDS": 0
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 428,
+        "STAT_INCREASE": 837,
+        "GRAVEYARD_ARRIVAL": 133,
+        "TOKEN": 17
+      },
+      "both": 0,
+      "serverMs": 13710,
+      "wallMs": 13713,
+      "exportMs": 171,
+      "bytes": 15253224,
+      "selectedCardMs": {
+        "Bloodghast": 34,
+        "Call of the Herd": 30,
+        "Craw Wurm": 29,
+        "Flamewake Phoenix": 30,
+        "Garruk's Packleader": 29,
+        "Garruk's Uprising": 41,
+        "Giant Growth": 35,
+        "Goblin Chieftain": 31,
+        "Hunted Horror": 30,
+        "Might of the Masses": 27,
+        "Raise the Alarm": 29,
+        "Rampaging Baloths": 30,
+        "Reanimate": 32,
+        "Steel Overseer": 25,
+        "Temur Battle Rage": 31,
+        "Travel Preparations": 30
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 392048K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "toughness4": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2432,
+        "UNEXAMINED": 13452,
+        "NO_MATCH": 2760,
+        "MATCH": 1493
+      },
+      "statuses": {
+        "CONFIRMED": 1493,
+        "UNRESOLVED": 15884,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2760,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 566,
+        "GRAVEYARD_ARRIVAL": 144,
+        "STAT_INCREASE": 738,
+        "TOKEN": 96,
+        "EXISTING_CREATURE": 1
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1544,
+        "DEPENDS": 1
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1492,
+        "DEPENDS": 1
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2432,
+        "DEPENDS": 0
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 545,
+        "GRAVEYARD_ARRIVAL": 142,
+        "STAT_INCREASE": 721,
+        "TOKEN": 94,
+        "EXISTING_CREATURE": 1
+      },
+      "both": 0,
+      "serverMs": 13335,
+      "wallMs": 13363,
+      "exportMs": 144,
+      "bytes": 15253781,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 550050K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "contributes": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2919,
+        "UNEXAMINED": 13489,
+        "NO_MATCH": 2008,
+        "MATCH": 1721
+      },
+      "statuses": {
+        "CONFIRMED": 1721,
+        "UNRESOLVED": 16408,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2008,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 535,
+        "STAT_INCREASE": 1000,
+        "GRAVEYARD_ARRIVAL": 150,
+        "TOKEN": 95
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1780
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1721
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2919
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 515,
+        "STAT_INCREASE": 977,
+        "GRAVEYARD_ARRIVAL": 148,
+        "TOKEN": 93
+      },
+      "both": 0,
+      "serverMs": 13377,
+      "wallMs": 13379,
+      "exportMs": 152,
+      "bytes": 15230130,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 392458K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "depends": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 20077,
+        "MATCH": 52,
+        "NO_MATCH": 5,
+        "UNKNOWN": 3
+      },
+      "statuses": {
+        "CONFIRMED": 52,
+        "UNRESOLVED": 20080,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 5,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 9
+      },
+      "matchedPathsByMode": {
+        "DEPENDS": 53
+      },
+      "matchedCardsByMode": {
+        "DEPENDS": 52
+      },
+      "unknownCardsByMode": {
+        "DEPENDS": 3
+      },
+      "distinctCardsByFamily": {
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 9
+      },
+      "both": 0,
+      "serverMs": 13320,
+      "wallMs": 13322,
+      "exportMs": 129,
+      "bytes": 13044385,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 544371K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "judith": {
+      "input": 7725,
+      "component": {
+        "UNEXAMINED": 5228,
+        "UNKNOWN": 1066,
+        "MATCH": 574,
+        "NO_MATCH": 857
+      },
+      "statuses": {
+        "CONFIRMED": 574,
+        "UNRESOLVED": 6294,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 857,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "matchedPathsByFamily": {
+        "STAT_INCREASE": 355,
+        "COUNTER_PLACEMENT": 97,
+        "GRAVEYARD_ARRIVAL": 89,
+        "EXISTING_CREATURE": 17,
+        "TOKEN": 28
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 569,
+        "DEPENDS": 17
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 557,
+        "DEPENDS": 17
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 1069,
+        "DEPENDS": 0
+      },
+      "distinctCardsByFamily": {
+        "STAT_INCREASE": 350,
+        "COUNTER_PLACEMENT": 96,
+        "GRAVEYARD_ARRIVAL": 87,
+        "EXISTING_CREATURE": 17,
+        "TOKEN": 28
+      },
+      "both": 0,
+      "serverMs": 5180,
+      "wallMs": 5200,
+      "exportMs": 128,
+      "bytes": 11915060,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 571375K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "krenko": {
+      "input": 4306,
+      "component": {
+        "UNEXAMINED": 3033,
+        "UNKNOWN": 644,
+        "NO_MATCH": 332,
+        "MATCH": 297
+      },
+      "statuses": {
+        "CONFIRMED": 297,
+        "UNRESOLVED": 3677,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 332,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 38,
+        "STAT_INCREASE": 221,
+        "GRAVEYARD_ARRIVAL": 12,
+        "EXISTING_CREATURE": 13,
+        "TOKEN": 19
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 290,
+        "DEPENDS": 13
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 284,
+        "DEPENDS": 13
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 646,
+        "DEPENDS": 0
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 38,
+        "STAT_INCREASE": 218,
+        "GRAVEYARD_ARRIVAL": 11,
+        "EXISTING_CREATURE": 13,
+        "TOKEN": 19
+      },
+      "both": 0,
+      "serverMs": 2572,
+      "wallMs": 2575,
+      "exportMs": 124,
+      "bytes": 10992121,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 390829K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "contributes-or-depends": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2919,
+        "UNEXAMINED": 13489,
+        "NO_MATCH": 2008,
+        "MATCH": 1721
+      },
+      "statuses": {
+        "CONFIRMED": 1772,
+        "UNRESOLVED": 18365,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 0,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 535,
+        "STAT_INCREASE": 1000,
+        "GRAVEYARD_ARRIVAL": 150,
+        "TOKEN": 95
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1780
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1721
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2919
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 515,
+        "STAT_INCREASE": 977,
+        "GRAVEYARD_ARRIVAL": 148,
+        "TOKEN": 93
+      },
+      "both": 0,
+      "serverMs": 13421,
+      "wallMs": 13440,
+      "exportMs": 169,
+      "bytes": 18706924,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 527397K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "contributes-and-tokens": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2919,
+        "UNEXAMINED": 13489,
+        "NO_MATCH": 2008,
+        "MATCH": 1721
+      },
+      "statuses": {
+        "CONFIRMED": 202,
+        "UNRESOLVED": 17814,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2121,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 535,
+        "STAT_INCREASE": 1000,
+        "GRAVEYARD_ARRIVAL": 150,
+        "TOKEN": 95
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1780
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1721
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2919
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 515,
+        "STAT_INCREASE": 977,
+        "GRAVEYARD_ARRIVAL": 148,
+        "TOKEN": 93
+      },
+      "both": 0,
+      "serverMs": 27272,
+      "wallMs": 27293,
+      "exportMs": 198,
+      "bytes": 19271517,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 321748K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "depends-and-modifies": {
+      "input": 20137,
+      "component": {
+        "UNEXAMINED": 20077,
+        "MATCH": 52,
+        "NO_MATCH": 5,
+        "UNKNOWN": 3
+      },
+      "statuses": {
+        "CONFIRMED": 3,
+        "UNRESOLVED": 19568,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 566,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 9
+      },
+      "matchedPathsByMode": {
+        "DEPENDS": 53
+      },
+      "matchedCardsByMode": {
+        "DEPENDS": 52
+      },
+      "unknownCardsByMode": {
+        "DEPENDS": 3
+      },
+      "distinctCardsByFamily": {
+        "EXISTING_CREATURE": 44,
+        "ENTERING_CREATURE": 9
+      },
+      "both": 0,
+      "serverMs": 13300,
+      "wallMs": 13303,
+      "exportMs": 179,
+      "bytes": 17664950,
+      "selectedCardMs": {
+        "Bloodghast": 36,
+        "Call of the Herd": 30,
+        "Craw Wurm": 29,
+        "Flamewake Phoenix": 30,
+        "Garruk's Packleader": 29,
+        "Garruk's Uprising": 32,
+        "Giant Growth": 32,
+        "Goblin Chieftain": 24,
+        "Hunted Horror": 42,
+        "Might of the Masses": 39,
+        "Raise the Alarm": 31,
+        "Rampaging Baloths": 29,
+        "Reanimate": 31,
+        "Steel Overseer": 31,
+        "Temur Battle Rage": 33,
+        "Travel Preparations": 40
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 420967K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "contributes-and-creature": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2919,
+        "UNEXAMINED": 13489,
+        "NO_MATCH": 2008,
+        "MATCH": 1721
+      },
+      "statuses": {
+        "CONFIRMED": 968,
+        "UNRESOLVED": 9439,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 9730,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 535,
+        "STAT_INCREASE": 1000,
+        "GRAVEYARD_ARRIVAL": 150,
+        "TOKEN": 95
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1780
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1721
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2919
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 515,
+        "STAT_INCREASE": 977,
+        "GRAVEYARD_ARRIVAL": 148,
+        "TOKEN": 93
+      },
+      "both": 0,
+      "serverMs": 13096,
+      "wallMs": 13123,
+      "exportMs": 242,
+      "bytes": 23164014,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 603136K, used 505870K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "contributes-and-depends": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 2919,
+        "UNEXAMINED": 13489,
+        "NO_MATCH": 2008,
+        "MATCH": 1721
+      },
+      "statuses": {
+        "CONFIRMED": 1,
+        "UNRESOLVED": 18123,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2013,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "matchedPathsByFamily": {
+        "COUNTER_PLACEMENT": 535,
+        "STAT_INCREASE": 1000,
+        "GRAVEYARD_ARRIVAL": 150,
+        "TOKEN": 95
+      },
+      "matchedPathsByMode": {
+        "CONTRIBUTES": 1780
+      },
+      "matchedCardsByMode": {
+        "CONTRIBUTES": 1721
+      },
+      "unknownCardsByMode": {
+        "CONTRIBUTES": 2919
+      },
+      "distinctCardsByFamily": {
+        "COUNTER_PLACEMENT": 515,
+        "STAT_INCREASE": 977,
+        "GRAVEYARD_ARRIVAL": 148,
+        "TOKEN": 93
+      },
+      "both": 0,
+      "serverMs": 13330,
+      "wallMs": 13358,
+      "exportMs": 183,
+      "bytes": 18712721,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 604160K, used 394755K [0x00000000c0000000, 0x0000000100000000)"
+    }
+  },
+  "crossingChanges": {
+    "STAT_INCREASE": {
+      "3-to-4": {
+        "added": 89,
+        "removed": 190
+      },
+      "4-to-6": {
+        "added": 23,
+        "removed": 164
+      }
+    },
+    "COUNTER_PLACEMENT": {
+      "3-to-4": {
+        "added": 73,
+        "removed": 164
+      },
+      "4-to-6": {
+        "added": 11,
+        "removed": 99
+      }
+    },
+    "TOKEN": {
+      "3-to-4": {
+        "added": 0,
+        "removed": 97
+      },
+      "4-to-6": {
+        "added": 0,
+        "removed": 78
+      }
+    },
+    "GRAVEYARD_ARRIVAL": {
+      "3-to-4": {
+        "added": 0,
+        "removed": 17
+      },
+      "4-to-6": {
+        "added": 0,
+        "removed": 15
+      }
+    }
+  },
+  "setChecks": [
+    "dependency minimum implication",
+    "mode union",
+    "mode intersection",
+    "token intersection",
+    "modification intersection",
+    "printed attribute intersection"
+  ]
+}

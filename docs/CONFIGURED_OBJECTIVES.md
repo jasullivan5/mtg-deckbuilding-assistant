@@ -25,7 +25,7 @@ Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compos
 
 ## Subject binding and evidence
 
-The creature state configuration uses `{"type":"creature-state","characteristic":"POWER","threshold":4,"modes":["CONTRIBUTES","DEPENDS"]}`. These values are the defaults. The comparison is at least, and the subject is one creature you control. A stricter native minimum can imply the selected state. A weaker native minimum cannot establish that dependency. The selected modes are alternatives. Use two components to require both.
+The creature state configuration uses `{"type":"creature-state","characteristic":"POWER","threshold":4,"modes":["CONTRIBUTES","DEPENDS"]}`. These values are the defaults. The comparison is at least, and the subject is one creature you control. A stricter native minimum can imply the selected state. A weaker native minimum cannot establish that dependency. The selected modes are alternatives. Use two components to require both. [Creature state results and verification](CONFIGURED_CREATURE_STATES.md)
 
 The keyword component uses `{"type":"keywords","capability":"FLYING","modification":"GRANT","recipient":"CONTROLLED","duration":"ANY"}`. These values are the defaults. The capability list uses exact supported native keyword identities. Creature control and restrictions, keyword, direction, and duration must agree on one pathway. Ongoing results come from supported static abilities. Inspect exact action paths and conditions in **Original objective evidence**. [Keyword configuration results and verification](CONFIGURED_KEYWORD_OBJECTIVES.md)
 
