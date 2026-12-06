@@ -44,3 +44,5 @@
 - The [phased examination](COST_EXAMINATION.md) retains two original payment contradictions at engine `84fb6147`: tapped Mind Stone mana and Evolving Wilds completed under Explicit without paying the tap. The [separate correction](TAP_PAYMENT_CORRECTION.md) merged in engine PR #7 and application PR #44; old receipts remain revision-bound, and bounded corrected observations do not certify every activation cost. This research increment does not alter payment code or evidence.
 
 Completed phase reports, old counts and reproduction instructions belong to the movable historical export. [Repository layout](REPOSITORY_LAYOUT.md) distinguishes that material from retained current regression inputs and source evidence.
+
+- Native keyword-operation evidence covers bounded resolution-time grants and removals. Target legality, competing continuous effects, more complex recipients, ongoing conditions and other duration boundaries require native context or further interpretation. [Keyword operations](NATIVE_KEYWORD_OPERATIONS.md)

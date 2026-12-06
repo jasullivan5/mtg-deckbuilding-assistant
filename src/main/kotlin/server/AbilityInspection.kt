@@ -106,9 +106,33 @@ private class AbilityText(private val action: ActionEvidence?, private val rows:
             else -> gaps.add("An additional cost is not summarized. Its exact payment requirements remain in the ability record.")
         }
     }
-    private fun effect(n: JsonObject?) {
+    private fun keyword(path: String) {
+        val operation = action?.keywordOperations?.singleOrNull { it.path == path }
+        if (operation == null) {
+        gaps += "A keyword instruction needs native operation evidence."
+        return
+        }
+        val population = action?.groupOperationRecipients?.singleOrNull { it.id == operation.groupRecipientId }
+        val recipient = when (operation.recipient) {
+            KeywordRecipient.SOURCE -> "this permanent"
+            KeywordRecipient.ANNOUNCED_TARGET -> "the selected permanent"
+            KeywordRecipient.BATTLEFIELD_GROUP -> "each eligible permanent at resolution" +
+                (population?.let { " (${it.population}${if (it.excludesSource) ", except the source" else ""})" } ?: "")
+            KeywordRecipient.UNRESOLVED -> "the recipient specified in the native instruction"
+        }
+        val verb = if (operation.change == KeywordChange.GRANT) "Grant" else "Remove"
+        val relation = if (operation.change == KeywordChange.GRANT) "to" else "from"
+        val duration = if (operation.expiry == KeywordExpiry.TURN_CLEANUP) " until end of turn" else " for the native duration"
+        effects += "$verb ${operation.capability ?: operation.nativeKeyword} $relation $recipient$duration."
+        if (!operation.completeStructure()) gaps += "A keyword instruction has unresolved prerequisites. See ${operation.path}."
+    }
+
+    private fun effect(n: JsonObject?, path: String) {
         when (n.text("type")) {
-            "Composite" -> n.items("effects").forEach { effect(it.obj()) }
+            "Composite" -> n.items("effects").forEachIndexed { index, child -> effect(child.obj(), "$path.effects[$index]") }
+            "ForEach" -> if (action?.keywordOperations?.any { it.path == "$path.body" && it.groupRecipientId != null } == true) {
+                effect(n?.get("body").obj(), "$path.body")
+            } else gaps.add("An additional effect is not summarized; inspect the authored instruction before relying on it.")
             "MoveToZone" -> if (n.flag("byDestruction")) effects.add("Destroy ${target(n?.get("target").obj())}.")
                 else effects.add("Move ${target(n?.get("target").obj())} to ${n.text("destination")?.lowercase() ?: "the recorded destination"}.")
             "LoseLife" -> fixed(n?.get("amount").obj())?.let { amount -> effects.add("${target(n?.get("target").obj() ?: buildJsonObject { put("type", "PlayerRef"); put("player", buildJsonObject { put("type", "TargetOpponent") }) }).replaceFirstChar { it.uppercase() }} loses $amount life.") }
@@ -126,6 +150,7 @@ private class AbilityText(private val action: ActionEvidence?, private val rows:
                 ?: gaps.add("The damage amount needs inspection; it is not summarized as a fixed number.")
             "Sacrifice" -> effects.add("Sacrifice ${filterDescription(n?.get("filter").obj())}${if (n.flag("excludeSource")) ", other than this source" else ""}.")
             "SacrificeSelf" -> effects.add("Sacrifice this permanent.")
+            "GrantKeyword", "RemoveKeyword" -> keyword(path)
             else -> gaps.add("An additional effect is not summarized; inspect the authored instruction before relying on it.")
         }
     }
@@ -157,7 +182,9 @@ private class AbilityText(private val action: ActionEvidence?, private val rows:
             else gaps += "This trigger's timing needs inspection."
         }
         triggerDescription?.let { conditions += it }
-        effect(native?.get("effect").obj())
+        if (action?.path == "script.spell" && action.keywordOperations.isNotEmpty())
+            effect(native?.get("spellEffect").obj(), "script.spellEffect")
+        else effect(native?.get("effect").obj(), "${action?.path}.effect")
         if (activated) conditions += "You can activate it again while you have the resources and legal choices; timing limits still apply."
         if (rows.any { it.operation == "DAMAGE_POTENTIALLY_LETHAL" }) conditions += "Damage contributes a creature death only if it is lethal in that game state. Damage to a player does not itself make a creature die."
         if (rows.any { it.operation == "DESTROY" }) tradeoffs += "Indestructibility or replacement effects can prevent the destruction from causing a death. They do not undo the sacrifice payment."
@@ -197,7 +224,11 @@ fun abilityInspections(
         val title = narration.title(when (kind) { "ACTIVATED" -> "Ability with an activation cost"; "TRIGGERED", "STATE_TRIGGERED" -> "Ability triggered by an event"; "SPELL" -> "Spell instructions"; else -> "Ability details" } + " (${ordinal + 1})")
         val relevantParts = rows.filter { it.verdict != Verdict.NO_MATCH }
         val scope = "$title — ${mechanic(best)} ${if (best.costOrEffect.endsWith("COST")) "cost" else "relationship"}"
-        val questions = unsupported.filter { it.actionId == id || it.actionId == action?.associatedActionId }.map { unreadInstruction(it, title) } +
+        val keywordPaths = action?.keywordOperations.orEmpty().filter { it.completeStructure() }.mapTo(mutableSetOf()) { it.path }
+        val questions = unsupported.filter {
+            (it.actionId == id || it.actionId == action?.associatedActionId) &&
+                (it.actionId != id || it.path !in keywordPaths)
+        }.map { unreadInstruction(it, title) } +
             narration.gaps.distinct().map { ResearchConcern("An authored instruction needs inspection", it, "Read the exact ability record and source requirements.", EvidenceState.INCOMPLETE, title) } +
             rows.filter { it != best && it.decisions.any { d -> d.verdict == Verdict.UNKNOWN } }.map {
                 ResearchConcern("Another instruction has unresolved checks",
