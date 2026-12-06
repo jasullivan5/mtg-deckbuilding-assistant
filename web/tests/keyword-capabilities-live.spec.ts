@@ -59,9 +59,11 @@ test('opposing hexproof removal explains possession and duration at 390 pixels',
   await page.getByRole('textbox', {name: 'Filter by card name'}).fill('Shadowspear');
   await page.getByRole('button', {name: 'Shadowspear', exact: true}).click();
   const detail = page.getByRole('region', {name: 'Composed result inspection'});
-  await expect(detail.getByText(/Can remove hexproof.*until end of turn/)).toBeVisible();
-  await expect(detail.getByText(/needs to have hexproof/)).toBeVisible();
-  await expect(detail.getByText(/Eligible recipients.*opponent/)).toBeVisible();
+  const removal = detail.locator('details').filter({
+    has: page.locator('summary').filter({hasText: /Can remove hexproof.*until end of turn/}),
+  });
+  await expect(removal.getByText(/needs to have hexproof/)).toBeVisible();
+  await expect(removal.getByText(/Eligible recipients.*opponent/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   const screenshots = process.env.KEYWORD_SCREENSHOTS;
   if (screenshots) {
