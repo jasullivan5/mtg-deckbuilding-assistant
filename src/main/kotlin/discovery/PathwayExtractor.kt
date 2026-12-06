@@ -216,11 +216,14 @@ internal fun deathDependency(c: Condition): Pair<Verdict,ObjectScope> = when(c) 
 
 /** Native objects in, individual operations out. No card names or Oracle text are inspected. */
 class PathwayExtractor(private val inspectCardEntries: Boolean = false, private val inspectStateDependencies: Boolean = false,
-                       private val inspectCounters: Boolean = false, private val inspectKeywordRecipients: Boolean = false) {
+                       private val inspectCounters: Boolean = false, private val inspectKeywordRecipients: Boolean = false, private val inspectCharacteristicStates: Boolean = false) {
     val counterPlacements = mutableListOf<CounterPlacement>()
     internal val counterGroupContexts = mutableMapOf<Pair<String, String>, Pair<GroupOperationRecipient, Verdict>>()
     internal val counterSourceTypes = mutableMapOf<Pair<String, String>, Set<CardType>>()
     internal val keywordRecipients = mutableMapOf<Pair<String, String>, KeywordRecipientBinding>()
+    internal val creatureStateTokenBases = mutableMapOf<String, CreatureCharacteristicBase>()
+    internal val creatureStateTokenContexts = mutableMapOf<String, Verdict>()
+    internal val characteristicDependencies = mutableListOf<CharacteristicDependency>()
     internal val tokenSubjects = mutableMapOf<String, CreatedTokenSubject>()
     val counterModifiers = mutableListOf<CounterPlacementModifier>()
     val stateDependencies = mutableListOf<StateDependency>()
@@ -266,6 +269,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         counterPlacements.clear(); counterModifiers.clear(); counterGroupContexts.clear()
         counterSourceTypes.clear()
         tokenSubjects.clear(); keywordRecipients.clear()
+        creatureStateTokenBases.clear(); creatureStateTokenContexts.clear(); characteristicDependencies.clear()
         pathways.clear(); actions.clear(); unsupported.clear(); structuralSupport.clear(); facts.clear(); eventOutcomes.clear(); selfReturns.clear(); stateDependencies.clear()
         deathTriggerDeclarations.clear()
         for(c in cards) { card=c; inspectDefinition(c,"front") }
@@ -493,12 +497,31 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 independentDeathPrerequisite=independentDeathPrerequisite,
                 directBattlefieldStepTrigger=trigger is EventPattern.StepEvent && ability.activeZones == setOf(Zone.BATTLEFIELD) &&
                     ability.interveningIf == null && ability.triggerRestriction == null && !ability.controlledByTriggeringEntityController)
+            if (inspectCharacteristicStates) {
+                val triggerContext = if (ability.activeZones.isNotEmpty() && !ability.controlledByTriggeringEntityController &&
+                    ability.binding in setOf(TriggerBinding.ANY, TriggerBinding.OTHER) && extra.isEmpty() &&
+                    (trigger as? EventPattern.ZoneChangeEvent)?.requireEmergeSacrifice != true) Verdict.MATCH else Verdict.UNKNOWN
+                if (trigger is EventPattern.ZoneChangeEvent && trigger.to == Zone.BATTLEFIELD && trigger.excludeTo != Zone.BATTLEFIELD) {
+                    characteristicDependency(actionId, "$path.trigger", "$path.effect", PopulationCheckpoint.TRIGGER_DETECTION,
+                        CreatureStateRoute.ENTERING_CREATURE, trigger.filter, null, Zone.BATTLEFIELD, true, assumptions,
+                        triggerContext, ability.binding == TriggerBinding.OTHER)?.let(characteristicDependencies::add)
+                }
+                ability.triggerRestriction?.let {
+                    existentialCharacteristicDependency(it, actionId, "$path.triggerRestriction", "$path.effect",
+                        PopulationCheckpoint.TRIGGER_DETECTION, assumptions,
+                        if (!ability.controlledByTriggeringEntityController && ability.activeZones.isNotEmpty() && extra.isEmpty())
+                            Verdict.MATCH else Verdict.UNKNOWN)?.let(characteristicDependencies::add)
+                }
+            }
             if (levelTransition) issue("$path.trigger", trigger, "Native self-entry placeholder can also dispatch on leveling up")
             ability.interveningIf?.let { condition ->
                 recordState(condition,"$path.interveningIf","$path.effect",ability.effect,null,StateCheckpoint.TRIGGER_AND_RESOLUTION,
                     Frame(ability.allTargetRequirements,assumptions=assumptions,selfZone=sourceZone,event=event),
                     ability.triggerRestriction==null && ability.elseEffect==null && !ability.controlledByTriggeringEntityController &&
-                        ability.binding!=TriggerBinding.ATTACHED && ability.activeZones==setOf(Zone.BATTLEFIELD) && extra.isEmpty())
+                        ability.binding!=TriggerBinding.ATTACHED && ability.activeZones==setOf(Zone.BATTLEFIELD) && extra.isEmpty(),
+                    characteristicContext = if (ability.activeZones.isNotEmpty() && !ability.controlledByTriggeringEntityController &&
+                        ability.binding != TriggerBinding.ATTACHED && !levelTransition && extra.isEmpty() &&
+                        ability.elseEffect == null && ability.triggerRestriction == null) Verdict.MATCH else Verdict.UNKNOWN)
             }
             if(trigger is EventPattern.ZoneChangeEvent && trigger.from == Zone.BATTLEFIELD && trigger.to == Zone.GRAVEYARD) {
                 var eventScope=ObjectScope(trigger.filter)
@@ -1062,6 +1085,18 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed")+
             if(copySource!=null) listOf("Copy requires a legal available source with appropriate copiable characteristics, not merely a temporary animation") else emptyList()
         val detail=TokenCreation(creature,amount,positive,template,copySource,frame.tokenEvent ?: path,characteristics)
+        if (inspectCharacteristicStates) {
+            val id = "$actionId|$path|CREATE_TOKEN"
+            val base = when (e) {
+                is CreateTokenEffect -> CreatureCharacteristicBase(e.power.takeIf { e.dynamicPower == null },
+                    e.toughness.takeIf { e.dynamicToughness == null })
+                is CreatePredefinedTokenEffect -> com.wingedsheep.mtg.sets.tokens.PredefinedTokens.allTokens
+                    .firstOrNull { it.name == e.tokenType }?.fixedCreatureBase()
+                else -> null
+            }
+            base?.let { creatureStateTokenBases[id] = it }
+            creatureStateTokenContexts[id] = operationBranchSupport(frame)
+        }
         subject?.let { tokenSubjects["$actionId|$path|CREATE_TOKEN"] = it }
         facts+=MechanicalFact("$actionId|$path|CREATE_TOKEN",card.name,face,actionId,path,FactKind.CREATE_TOKEN,"CREATE_TOKEN","EFFECT",
             GameObjectFilter.Any,destinationZone=Zone.BATTLEFIELD,destinationController=controller,confidence=confidence,
@@ -1081,7 +1116,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         return true
     }
     private fun recordState(condition: Condition, conditionPath: String, outcomePath: String, yes: Effect, no: Effect?,
-                            checkpoint: StateCheckpoint, frame: Frame, boundedContext: Boolean, otherwisePath: String? = null) {
+                            checkpoint: StateCheckpoint, frame: Frame, boundedContext: Boolean, otherwisePath: String? = null,
+                            characteristicContext: Verdict = if (boundedContext) Verdict.MATCH else Verdict.UNKNOWN) {
         val populationCheckpoint = when (checkpoint) {
             StateCheckpoint.ACTIVATION -> PopulationCheckpoint.ACTIVATION
             StateCheckpoint.RESOLUTION -> PopulationCheckpoint.RESOLUTION_INSTRUCTION
@@ -1096,6 +1132,12 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 if (action.id == actionId)
                     actions[index] = action.copy(populationPrerequisites = action.populationPrerequisites + population)
             }
+        }
+        if (inspectCharacteristicStates) {
+            val timing = populationCheckpoint ?: PopulationCheckpoint.TRIGGER_AND_RESOLUTION
+            val support = if (yes == no) Verdict.NO_MATCH else characteristicContext
+            existentialCharacteristicDependency(condition, actionId, conditionPath, outcomePath, timing, frame.assumptions,
+                support)?.let(characteristicDependencies::add)
         }
         if(!inspectStateDependencies) return
         val scope=stateScope(condition)
@@ -1769,7 +1811,9 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 if(condition!=null) recordState(condition,"$path.gate.condition","$path.then",e.then,e.otherwise,
                     StateCheckpoint.RESOLUTION,frame,stateRootPath==path && e.decisionMaker==null && !frame.delayed &&
                         (frame.event==null || frame.event.confidence==Verdict.MATCH) && frame.factGuard==Verdict.MATCH,
-                    otherwisePath = e.otherwise?.let { "$path.otherwise" })
+                    otherwisePath = e.otherwise?.let { "$path.otherwise" },
+                    characteristicContext = if (e.decisionMaker == null && frame.populationContext && frame.actor == "YOU")
+                        operationBranchSupport(frame) else Verdict.UNKNOWN)
                 val assumptions=frame.assumptions+"Gate=${nativeJson.encodeToJsonElement(Gate.serializer(),e.gate)}; success branch"
                 val branch=frame.copy(returnGuard=all(listOf(frame.returnGuard,returnGateSupport(e.gate,frame.selfZone,e.decisionMaker))),outcomeGuard=if(e.gate is Gate.MayDecide) frame.outcomeGuard else Verdict.UNKNOWN,factGuard=if(condition!=null) Verdict.UNKNOWN else frame.factGuard,assumptions=assumptions,movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap())
                 when(val gate=e.gate) {

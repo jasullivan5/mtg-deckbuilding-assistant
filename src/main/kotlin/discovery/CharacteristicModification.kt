@@ -58,9 +58,9 @@ internal fun FocusedConfiguration.Characteristics.modifierDecisions(modifier: Co
 private fun FocusedConfiguration.Characteristics.counterDuration() = decision("modification-duration",
     verdict(duration == ModificationDuration.ANY), "Counters can remain on the object. Their placement has no end-of-turn or static-effect duration.")
 
-private fun FocusedConfiguration.Characteristics.statDecisions(fact: MechanicalFact, modification: StatModification,
+internal fun FocusedConfiguration.Characteristics.statDecisions(fact: MechanicalFact, modification: StatModification,
     recipients: CreatureRecipientCompatibility, sourceTypes: Set<CardType>?): List<Decision> {
-    val amount = if (characteristic == Characteristic.POWER) modification.power else modification.toughness
+    val amount = modification.amount(characteristic)
     val directionVerdict = if (direction == ModificationDirection.INCREASE) amount.increase else amount.decrease
     val durationVerdict = when {
         modification.duration == StatDuration.OTHER -> Verdict.UNKNOWN
@@ -78,8 +78,7 @@ private fun FocusedConfiguration.Characteristics.statDecisions(fact: MechanicalF
             StatDuration.OTHER -> "The native duration has no supported classification"
         }),
         decision("characteristic-recipient", recipients.evaluate(
-            ObjectScope(fact.objectFilter, fact.sourcePlayer, unresolved = fact.unresolved.firstOrNull(),
-                battlefield = fact.sourceZone == Zone.BATTLEFIELD || fact.sourceZone == null, ownerScope = fact.ownerScope),
+            fact.statRecipientScope(),
             recipient.controller, sourceTypes, sourceBound = modification.recipient == StatRecipient.SOURCE,
             excludedSource = fact.card.takeIf { modification.excludesSource }),
             fact.objectFilter.description + if (modification.excludesSource) ". Excludes the source." else "."),
@@ -120,3 +119,10 @@ internal fun characteristicModificationReport(catalog: Catalog, commander: Strin
             "Supported counters qualify for any supported duration. A replacement requires a separate qualifying placement.",
             "Characteristic setting, counter removal, unsupported recipient bindings and unclassified durations do not establish a contribution."))
 }
+
+internal fun StatModification.amount(characteristic: Characteristic) =
+    if (characteristic == Characteristic.POWER) power else toughness
+
+internal fun MechanicalFact.statRecipientScope() =
+    ObjectScope(objectFilter, sourcePlayer, unresolved = unresolved.firstOrNull(),
+        battlefield = sourceZone == Zone.BATTLEFIELD || sourceZone == null, ownerScope = ownerScope)

@@ -104,6 +104,10 @@ The configured power and toughness objective projects shared stat and counter fa
 
 Keyword configurations reuse the shared keyword operation and group evidence. When a composition requests the family, its existing extraction pass also retains a queryable recipient binding and recognizes bounded root static keyword declarations. Plain battlefield groups and the source use the same creature compatibility witness as characteristic modification. The keyword query compares exact capability, change, recipient, and duration before composition combines component results. Detailed inspection reconstructs evidence at the original native path.
 
+### Creature characteristic states in composition
+
+The characteristic-state extraction adds fixed token-template values and bounded native threshold conditions to the existing walker. The state projection uses a fixed printed creature as a conditional same-recipient witness for compatible increases and direct graveyard arrivals. Existing-creature checks and entrant event filters retain their native thresholds and evaluation checkpoints as distinct evidence. Each configuration evaluates its selected modes before applying the existing composition rules.
+
 ## Eligibility and identity boundaries
 
 Discovery checks Commander format legality, then full identity subset, then optional conventional search. Unknown metadata and unsupported commander construction remain explicit. A candidate query does not validate a whole deck, singleton rules, companions or every special commander form.

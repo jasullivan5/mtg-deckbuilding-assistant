@@ -1,0 +1,159 @@
+{
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "controls": [
+    {
+      "name": "Call of the Herd",
+      "nativePrintingId": "429a88cc-53db-4c5e-a061-f0f49a38c675",
+      "oraclePrintingId": "892cd7b7-58d0-4bc4-a904-4b64fadd7f3c",
+      "oracleEdition": "plst",
+      "oracleId": "ee243f81-f51c-4d9a-a396-f7cef84b46c1",
+      "oracleText": "Create a 3/3 green Elephant creature token.\nFlashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "nativeSource": "mtg-sets/2000-2002/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ody/cards/CallOfTheHerd.kt",
+      "nativeSha256": "9bc797b116c5070934d0974b14ae8a97a9a6295fff67186632740a0952236be8",
+      "expectation": "One 3/3 Elephant. Power and toughness 3 qualify; 4 and 6 do not on the template alone."
+    },
+    {
+      "name": "Raise the Alarm",
+      "nativePrintingId": "4be510c8-fc01-4374-ac04-7968d24480fe",
+      "oraclePrintingId": "6c7c8527-55f6-494d-b4f7-c427a5735053",
+      "oracleEdition": "cmr",
+      "oracleId": "5b2364d7-a811-4595-a1b4-224c70555ffa",
+      "oracleText": "Create two 1/1 white Soldier creature tokens.",
+      "nativeSource": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mrd/cards/RaiseTheAlarm.kt",
+      "nativeSha256": "529e69551da046466bfb95e563c5f0c119a976fed100af2b80f54fe1e06825c7",
+      "expectation": "Two 1/1 Soldiers. Count does not add power across creatures."
+    },
+    {
+      "name": "Rampaging Baloths",
+      "nativePrintingId": "66ae703d-b133-4749-9d38-216abe6c6647",
+      "oraclePrintingId": "84aa18de-6acc-46cc-8e28-3046790a6751",
+      "oracleEdition": "eoc",
+      "oracleId": "2d3e6549-6cc6-434f-a189-ba3b55e64c34",
+      "oracleText": "Trample\nLandfall — Whenever a land you control enters, create a 4/4 green Beast creature token.",
+      "nativeSource": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/RampagingBaloths.kt",
+      "nativeSha256": "c56c0f51d1bbf5e53e2434772d461946e9b76ecb19cfdb933b9d7f5ba334b15a",
+      "expectation": "Controlled land entry can create a 4/4 Beast. The card's own printed 6/6 is separate."
+    },
+    {
+      "name": "Reanimate",
+      "nativePrintingId": "ae1ef31c-8ca5-444c-8f39-e1d1827318f5",
+      "oraclePrintingId": "368b6903-5fc4-43e7-bd44-46b8107c8bb4",
+      "oracleEdition": "dsc",
+      "oracleId": "a044474a-cd72-4e9d-bd8d-a08f2de9cdc0",
+      "oracleText": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tmp/cards/Reanimate.kt",
+      "nativeSha256": "5bd60b8a0a6b831f958cb852d6977af6a7820c0dfa2117ea861b309c02846fdf",
+      "expectation": "Move a chosen creature card from a graveyard under your control. The chosen body supplies the base characteristics."
+    },
+    {
+      "name": "Bloodghast",
+      "nativePrintingId": "63870c81-63bf-4a9a-aeb5-74c6eaded9f1",
+      "oraclePrintingId": "cee85485-598f-4dfc-aa0b-7b1de86c7788",
+      "oracleEdition": "soc",
+      "oracleId": "e97f9c2b-b41e-4f36-9245-77c0ac125647",
+      "oracleText": "This creature can't block.\nThis creature has haste as long as an opponent has 10 or less life.\nLandfall — Whenever a land you control enters, you may return this card from your graveyard to the battlefield.",
+      "nativeSource": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/Bloodghast.kt",
+      "nativeSha256": "cf589bbf8eafb781839fcf9e74f09a5c1ca63a2dc81e0bf2a933cd0dd92024cd",
+      "expectation": "The source returns from your graveyard with a 2/1 printed basis."
+    },
+    {
+      "name": "Giant Growth",
+      "nativePrintingId": "367dbefe-3366-408e-9fcf-7dc00f8cc201",
+      "oraclePrintingId": "fd1f95bf-48ea-455a-8a6c-0249b11c8900",
+      "oracleEdition": "msh",
+      "oracleId": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+      "oracleText": "Target creature gets +3/+3 until end of turn.",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/GiantGrowth.kt",
+      "nativeSha256": "18c15366d1f6c24b33daa75220e23b3fea2f70e2ecd195e46c8bd1c7cf0ed060",
+      "expectation": "+3/+3 until end of turn to the same selected creature."
+    },
+    {
+      "name": "Travel Preparations",
+      "nativePrintingId": "e9654ae7-af2c-4956-be3a-68befa33f523",
+      "oraclePrintingId": "41190fb8-f5d5-4a8b-bdc8-a4516e7075b5",
+      "oracleEdition": "inr",
+      "oracleId": "8432729e-5fd4-4661-8b79-e41b1d03eb7b",
+      "oracleText": "Put a +1/+1 counter on each of up to two target creatures.\nFlashback {1}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "nativeSource": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/isd/cards/TravelPreparations.kt",
+      "nativeSha256": "7071d5cfe3fa84d8e476393487d56c4f81d86375e1637e44e3d15ee1fe5183f6",
+      "expectation": "+1/+1 on each selected creature. At least one legal target, per-member placement, continued presence, and no cancellation are required."
+    },
+    {
+      "name": "Flamewake Phoenix",
+      "nativePrintingId": "fefd5848-9fe1-4129-a5d7-e51606bf76ef",
+      "oraclePrintingId": "a94f008e-48a0-406b-83fa-99cd396831f8",
+      "oracleEdition": "fdn",
+      "oracleId": "9e43805d-3576-47d4-9331-524869ab99d0",
+      "oracleText": "Flying, haste\nThis creature attacks each combat if able.\nFerocious — At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may pay {R}. If you do, return this card from your graveyard to the battlefield.",
+      "nativeSource": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/frf/cards/FlamewakePhoenix.kt",
+      "nativeSha256": "0ac6fca01903488acd8d119523315c15f5a365e94213a17a7f2c7bcbfcaee348",
+      "expectation": "Native combat trigger requires a controlled power-4 creature at trigger and resolution. Payment is separate."
+    },
+    {
+      "name": "Garruk's Uprising",
+      "nativePrintingId": "71a4860a-8bb6-45c0-b00a-b4a42da33ab9",
+      "oraclePrintingId": "b58c4033-f764-42f6-966f-b7202a2babbf",
+      "oracleEdition": "ecc",
+      "oracleId": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "oracleText": "When this enchantment enters, if you control a creature with power 4 or greater, draw a card.\nCreatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever a creature you control with power 4 or greater enters, draw a card.",
+      "nativeSource": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m21/cards/GarruksUprising.kt",
+      "nativeSha256": "ce3503e4b5332660408756315c89a7ea0d5873f3bfd439589c7c529aebf14cdb",
+      "expectation": "Independent intervening-if (currently controlled power-4 creature) and entry event (the entrant's power at least 4)."
+    },
+    {
+      "name": "Garruk's Packleader",
+      "nativePrintingId": "dfaef299-7879-4f52-8ee4-701ed150b930",
+      "oraclePrintingId": "dafeafa0-b937-4387-8626-449a810486b4",
+      "oracleEdition": "c19",
+      "oracleId": "13279222-422d-4447-9451-2463b0c714c6",
+      "oracleText": "Whenever another creature you control with power 3 or greater enters, you may draw a card.",
+      "nativeSource": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/GarruksPackleader.kt",
+      "nativeSha256": "7f9c965581f7d526c1ac6556b9cb2b18a42eb6ed5128579ec690a86e60cf2081",
+      "expectation": "Another controlled creature with power 3+ must enter. Its own printed power is not a contribution."
+    },
+    {
+      "name": "Temur Battle Rage",
+      "nativePrintingId": "8a1dd786-f4e3-4951-b87b-82442edec016",
+      "oraclePrintingId": "375bc646-942e-4bf5-9c71-2c5471828e35",
+      "oracleEdition": "cmm",
+      "oracleId": "2fdc0d17-b683-4263-949e-4f74ec76badf",
+      "oracleText": "Target creature gains double strike until end of turn.\nFerocious — That creature also gains trample until end of turn if you control a creature with power 4 or greater.",
+      "nativeSource": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/frf/cards/TemurBattleRage.kt",
+      "nativeSha256": "a767afe0caa9e3e9213518f53ce5e6622b7b4fd0603c32f0159acc412b653dee",
+      "expectation": "Only the separate trample instruction checks whether you control a power-4 creature. Double strike is unconditional."
+    },
+    {
+      "name": "Craw Wurm",
+      "nativePrintingId": "bfed1a95-bd67-4e16-a781-81866028af2f",
+      "oraclePrintingId": "3875f73d-6108-488b-bd34-4cf2c23ce6b3",
+      "oracleEdition": "m10",
+      "oracleId": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+      "oracleText": "",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/CrawWurm.kt",
+      "nativeSha256": "224878caee07cd8bc3f25bdd16a13ad27804f03e9d6202d895eb7538e9b16edc",
+      "expectation": "The ordinary printed 6/4 creature provides no authored threshold-establishing pathway."
+    },
+    {
+      "name": "Hunted Horror",
+      "nativePrintingId": "0ca680e3-2d10-4a32-8b0c-8b0c6be96540",
+      "oraclePrintingId": "02f74866-d0ea-42ce-bc44-500219fb73d4",
+      "oracleEdition": "clb",
+      "oracleId": "3469463e-ed4d-44bb-81f3-42bbe09d34ad",
+      "oracleText": "Trample\nWhen this creature enters, target opponent creates two 3/3 green Centaur creature tokens with protection from black.",
+      "nativeSource": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rav/cards/HuntedHorror.kt",
+      "nativeSha256": "49807ab3cf33f8df5ff9f20e177e21633aa23a24b7407f39f66d7788d2e173e8",
+      "expectation": "The Centaur token recipients are controlled by the targeted opponent."
+    },
+    {
+      "name": "Hill Giant",
+      "nativePrintingId": "0ddb98e8-13fe-4786-83f7-b72c56db135a",
+      "oraclePrintingId": "14c2be6a-9ca6-4d3a-8dd0-db4ea40799f8",
+      "oracleEdition": "10e",
+      "oracleId": "342199e0-15b6-4824-83da-25caef2592b3",
+      "oracleText": "",
+      "nativeSource": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/HillGiant.kt",
+      "nativeSha256": "9a632b59eb4366ee80640421a487ee9d1b3b709e3ad389198229242f32574680",
+      "expectation": "The ordinary printed creature has no authored threshold-establishing action."
+    }
+  ]
+}
