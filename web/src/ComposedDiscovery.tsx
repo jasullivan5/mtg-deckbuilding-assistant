@@ -9,6 +9,10 @@ type Role = 'INCLUDE' | 'REQUIRE' | 'EXCLUDE';
 const tokenTypes = {ANY: 'Any supported token', CREATURE: 'Creature', ARTIFACT: 'Artifact'};
 const subtypes = {ANY: 'Any subtype', TREASURE: 'Treasure', ZOMBIE: 'Zombie'};
 const counters = {PLUS_ONE_PLUS_ONE: '+1/+1', CHARGE: 'Charge'};
+const characteristics = {POWER: 'Power', TOUGHNESS: 'Toughness'};
+const directions = {INCREASE: 'Increase', DECREASE: 'Decrease'};
+const affectedCreatures = {CONTROLLED: 'Creatures I control', OPPOSING: 'Opposing creatures', ANY: 'Any creatures'};
+const modificationDurations = {ANY: 'Any supported duration', END_OF_TURN: 'Until end of turn', ONGOING: 'Ongoing'};
 const recipients = {CREATURE: 'Creature', ARTIFACT: 'Artifact'};
 const deathSubjects = {ANY: 'Any creature', TOKEN: 'Creature token', NONTOKEN: 'Nontoken creature'};
 const deathModes = {
@@ -20,12 +24,22 @@ type DeathMode = keyof typeof deathModes;
 type TokenConfiguration = {type: 'tokens'; tokenType: keyof typeof tokenTypes; subtype: keyof typeof subtypes};
 type CounterConfiguration = {type: 'counters'; counter: keyof typeof counters; recipient: keyof typeof recipients};
 type DeathConfiguration = {type: 'deaths'; token: keyof typeof deathSubjects; modes: DeathMode[]};
-type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration;
+type CharacteristicConfiguration = {
+  type: 'characteristics';
+  characteristic: keyof typeof characteristics;
+  direction: keyof typeof directions;
+  recipient: keyof typeof affectedCreatures;
+  duration: keyof typeof modificationDurations;
+};
+type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration;
 type Component = {type: 'focused'; objective: string} | {type: 'configured'; configuration: Configuration} | {type: 'attribute'; selector: Selector};
 type Term = {role: Role; component: Component};
 type EditorTerm = {id: number; role: Role; kind: 'focused' | 'attribute'; value: string; configuration?: Configuration};
 const defaultTokens: TokenConfiguration = {type: 'tokens', tokenType: 'ANY', subtype: 'ANY'};
 const defaultCounters: CounterConfiguration = {type: 'counters', counter: 'PLUS_ONE_PLUS_ONE', recipient: 'CREATURE'};
+const defaultCharacteristics: CharacteristicConfiguration = {
+  type: 'characteristics', characteristic: 'POWER', direction: 'INCREASE', recipient: 'CONTROLLED', duration: 'ANY',
+};
 const defaultDeaths: DeathConfiguration = {type: 'deaths', token: 'ANY', modes: ['GENERATES', 'RESPONDS', 'SUPPLIES']};
 
 function configuredLabel(configuration: Configuration) {
@@ -37,6 +51,11 @@ function configuredLabel(configuration: Configuration) {
   if (configuration.type === 'counters') {
     const counter = configuration.counter === 'CHARGE' ? 'charge' : '+1/+1';
     return `Place ${counter} counters on ${recipients[configuration.recipient].toLowerCase()}s I control`;
+  }
+  if (configuration.type === 'characteristics') {
+    const subject = {CONTROLLED: 'creatures I control', OPPOSING: 'opposing creatures', ANY: 'any creatures'};
+    const duration = configuration.duration === 'ANY' ? '' : ` · ${modificationDurations[configuration.duration]}`;
+    return `${directions[configuration.direction]} the ${characteristics[configuration.characteristic].toLowerCase()} of ${subject[configuration.recipient]}${duration}`;
   }
   const subtype = configuration.subtype === 'ANY' ? '' : `${subtypes[configuration.subtype]} `;
   const type = configuration.tokenType === 'ANY' ? '' : `${tokenTypes[configuration.tokenType].toLowerCase()} `;
@@ -71,6 +90,16 @@ function ConfigurationEditor({configuration, index, onChange}: {
     </fieldset>
     <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
     <p className="hint">The creature must be under your control just before it dies. Each selected contribution can qualify on its own. A supply ability provides an input for a separate death.</p>
+  </div>;
+  if (configuration.type === 'characteristics') return <div className="composition-properties">
+    <div className="composition-property-fields">
+      {property('Characteristic', configuration.characteristic, characteristics, characteristic => onChange({...configuration, characteristic}))}
+      {property('Direction', configuration.direction, directions, direction => onChange({...configuration, direction}))}
+      {property('Affected creatures', configuration.recipient, affectedCreatures, recipient => onChange({...configuration, recipient}))}
+      {property('Duration', configuration.duration, modificationDurations, duration => onChange({...configuration, duration}))}
+    </div>
+    <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
+    <p className="hint">Any supported duration includes counter-based contributions. An effect that adds to a counter placement needs a separate qualifying placement.</p>
   </div>;
   return <div className="composition-properties">
     <div className="composition-property-fields">
@@ -226,13 +255,15 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                 onChange={e => {
                   const value = e.target.value;
                   update(term.id, {value, configuration: value === 'configure-tokens' ? defaultTokens
-                    : value === 'configure-counters' ? defaultCounters : value === 'configure-deaths' ? defaultDeaths : undefined});
+                     : value === 'configure-counters' ? defaultCounters : value === 'configure-deaths' ? defaultDeaths
+                    : value === 'configure-characteristics' ? defaultCharacteristics : undefined});
                 }}>
                 {options[term.kind].map(([id, name]) => <option value={id} key={id}
                   disabled={terms.some(other => other.id !== term.id && other.kind === term.kind && other.value === id)}>{name}</option>)}
                 {term.kind === 'focused' && <optgroup label="Configure an objective">
                   <option value="configure-tokens">Configure token creation</option>
                   <option value="configure-counters">Configure counter placement</option>
+                  <option value="configure-characteristics">Configure power or toughness modification</option>
                   <option value="configure-deaths">Configure creature deaths</option>
                 </optgroup>}
               </select></label>

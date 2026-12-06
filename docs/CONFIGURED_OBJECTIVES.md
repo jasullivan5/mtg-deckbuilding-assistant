@@ -1,11 +1,12 @@
 # Configured focused objectives
 
-Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compose objectives**. Select a Commander. In a focused component, choose **Configure token creation** or **Configure counter placement**, select the subject properties, then assign an Include, Require or Exclude role. Select a result and open **Original objective evidence** for the specific action, branch, configuration, decisions and prerequisites.
+Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compose objectives**. Select a Commander. In a focused component, choose a configured objective such as **Configure power or toughness modification**, select the subject properties, then assign an Include, Require or Exclude role. Select a result and open **Original objective evidence** for the specific action, branch, configuration, decisions and prerequisites.
 
 | Family | Subject properties | Contributions |
 | --- | --- | --- |
 | Token creation | Any supported token, Creature or Artifact. Any subtype, Treasure or Zombie. Tokens enter under your control. | Supported creation on an individual token variant. A trigger or choice stays part of its prerequisites. |
 | Counter placement | +1/+1 or charge counters. Creature or Artifact recipient under your control. | Direct placement and changes to a separate impending placement. Placement on entry stays distinct from instruction or replacement timing. |
+| Power or toughness modification | Power or toughness. Increase or decrease. Your creatures, opposing creatures, or either. Any supported duration, until end of turn, or ongoing. | Direct modifiers, fixed static modifiers, qualifying stat counter placements, and increases to a separate qualifying +1/+1 counter placement. |
 
 ## Try these searches
 
@@ -14,7 +15,11 @@ Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compos
 3. Include artifact token creation and Require the printed Artifact attribute. **Pirate's Pillage** creates Treasure but its printed card is a sorcery. **Solemn Simulacrum** supplies the printed attribute and has no emitted token-generation path.
 4. Include Zombie creature tokens. **Doomed Dissenter** qualifies and **Doomed Traveler** creates a Spirit. Switch to a broader artifact objective and inspect the unresolved copy path on **Scute Swarm**.
 
+5. Include an increase to your creatures' power. **Giant Growth** supplies a temporary bonus, **Goblin Chieftain** supplies an ongoing bonus for other Goblins you control, and **Hardened Scales** adds to a separate counter placement. To find cards with both a power contribution and a counter pathway, make counter placement a Require component. Each component can use a different ability.
+
 ## Subject binding and evidence
+
+The characteristic configuration uses `{"type":"characteristics","characteristic":"POWER","direction":"INCREASE","recipient":"CONTROLLED","duration":"ANY"}`. These values are the defaults. Within this component the selected characteristic, direction, recipient and duration apply to one contribution. A printed creature witnessing a known native filter establishes a possible recipient. The actual creature, controller, conditions and timing must still qualify in play. Counters qualify for **Any supported duration** and can remain on an object across turns. They have no duration of their own.
 
 Choose **Configure creature deaths** to investigate a creature you control moving from the battlefield to the graveyard. Select any creature, a creature token, or a nontoken creature. The three contribution modes are selected by default. Each selected mode can qualify a card by itself. For both a cause and a response, use two focused components and make the response a **Require**. Those components evaluate independent abilities or operations.
 
