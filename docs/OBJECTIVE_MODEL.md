@@ -55,7 +55,7 @@ Today's focused queries use their existing objective-specific policies, includin
 - **Require** restricts the result to candidates that satisfy the component.
 - **Exclude** removes matching candidates.
 
-The intended result is **(Include A OR Include B) AND Require C AND Require D, excluding E**. Preserve candidate identity, overlapping inclusion reasons, uncertainty, and provenance across the operations. Production Discover implements a flat subset with up to two focused objectives and two printed attribute selectors. Focused components can use predefined objectives or configured token, counter, creature-death, and power or toughness modifications. A death component can accept generation, response, or input supply as alternative contributions to one event. Separate components can require independent relationships. [Composed Discover](COMPOSED_DISCOVER.md) · [Configured objectives](CONFIGURED_OBJECTIVES.md)
+The intended result is **(Include A OR Include B) AND Require C AND Require D, excluding E**. Preserve candidate identity, overlapping inclusion reasons, uncertainty, and provenance across the operations. Production Discover implements a flat subset with up to two focused objectives and two printed attribute selectors. Focused components can use predefined objectives or configure token creation, counter placement, creature-death contributions, or power and toughness modifications. A death component can accept generation, response, or input supply as alternative contributions to one event. Separate components can require independent relationships. [Composed Discover](COMPOSED_DISCOVER.md) · [Configured objectives](CONFIGURED_OBJECTIVES.md)
 
 ### Commander exploration
 
