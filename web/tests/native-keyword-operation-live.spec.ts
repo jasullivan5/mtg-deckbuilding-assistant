@@ -13,11 +13,14 @@ test('Boromir shows the separate group keyword change on its sacrifice ability',
   await page.getByLabel('Card name').fill('Boromir, Warden of the Tower');
   await results.getByRole('button', {name: 'Boromir, Warden of the Tower', exact: true}).click();
   const detail = page.getByRole('region', {name: 'Result inspection'});
-  await expect(detail).toContainText(/Grant indestructible to each eligible permanent at resolution.*until end of turn/i);
-  await expect(detail).toContainText(/sacrifice this permanent to activate this ability/i);
+  const technical = detail.locator('summary').getByText('Technical investigation', {exact: true});
+  await technical.click();
+  await expect(detail.getByText(/Grant indestructible to each eligible permanent at resolution.*until end of turn/i, {exact: false}).first()).toBeVisible();
+  await expect(detail).toContainText(/Sacrifice Boromir:/i);
   const screenshots = process.env.OUTCOME_SCREENSHOTS;
   if (screenshots) {
     await mkdir(screenshots, {recursive: true});
     await detail.screenshot({path: join(screenshots, 'boromir-keyword-operations.jpg'), type: 'jpeg', quality: 86});
   }
 });
+
