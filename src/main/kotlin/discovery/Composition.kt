@@ -21,7 +21,8 @@ enum class FocusedObjective(val id: String, val configurationRequired: Boolean =
     @SerialName(GRAVEYARD_CREATURE_OBJECTIVE) GRAVEYARD(GRAVEYARD_CREATURE_OBJECTIVE),
     @SerialName(COUNTER_OBJECTIVE) COUNTERS(COUNTER_OBJECTIVE),
     @SerialName(CHARACTERISTIC_OBJECTIVE) CHARACTERISTICS(CHARACTERISTIC_OBJECTIVE, true),
-    @SerialName(KEYWORD_OBJECTIVE) KEYWORDS(KEYWORD_OBJECTIVE, true)
+    @SerialName(KEYWORD_OBJECTIVE) KEYWORDS(KEYWORD_OBJECTIVE, true),
+    @SerialName(CREATURE_STATE_OBJECTIVE) CREATURE_STATE(CREATURE_STATE_OBJECTIVE, true)
 }
 
 @Serializable enum class AttributeSelector(val cardType: CardType?) {
@@ -81,7 +82,8 @@ private val CompositionComponent.key: String get() = when (this) {
 @Serializable data class FocusedPathReference(
     val face: String, val actionId: String, val abilityPath: String, val branch: Contribution,
     val verdict: Verdict, val operation: String, val costOrEffect: String,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val deathMode: DeathContributionMode? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val deathMode: DeathContributionMode? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val characteristicStateMode: CharacteristicStateMode? = null
 )
 @Serializable data class ComponentEvidence(
     val termIndex: Int, val verdict: ComponentVerdict, val reason: String,
@@ -165,7 +167,7 @@ private fun scope(card: CardDefinition, eligibility: EligibilityEvidence) = when
 }
 
 private fun ResultEvidence.reference() =
-    FocusedPathReference(face, actionId, abilityPath, branch, verdict, operation, costOrEffect, deathContribution?.mode)
+    FocusedPathReference(face, actionId, abilityPath, branch, verdict, operation, costOrEffect, deathContribution?.mode, creatureState?.mode)
 
 private fun focusedEvidence(index: Int, paths: List<FocusedPathReference>, unsupported: Int): ComponentEvidence {
     val (verdict, reason) = when {
@@ -194,7 +196,9 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
         focused.groupBy { focusedExtraction(it.family.id) }.forEach { (settings, objectives) ->
             input.chunked(1024).forEach { slice ->
                 check(!Thread.currentThread().isInterrupted) { "Composition interrupted" }
-                val extraction = settings.extract(slice, inspectKeywordRecipients = objectives.any { it.family == FocusedObjective.KEYWORDS })
+                val extraction = settings.extract(slice,
+                    inspectKeywordRecipients = objectives.any { it.family == FocusedObjective.KEYWORDS },
+                    inspectCharacteristicStates = objectives.any { it.family == FocusedObjective.CREATURE_STATE })
                 for (focus in objectives) {
                     val index = focus.index
                     val result = evaluateFocused(catalog, population, slice, focus.family.id, scopedEvidence = true, extracted = extraction,
@@ -249,9 +253,10 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
             val settings = focusedExtraction(focus.family.id)
             val input = listOf(card)
             val extraction = extractions.getOrPut(settings) {
-                settings.extract(input, inspectKeywordRecipients = focused.any {
-                    it.family == FocusedObjective.KEYWORDS && focusedExtraction(it.family.id) == settings
-                })
+                val compatible = focused.filter { focusedExtraction(it.family.id) == settings }
+                settings.extract(input,
+                    inspectKeywordRecipients = compatible.any { it.family == FocusedObjective.KEYWORDS },
+                    inspectCharacteristicStates = compatible.any { it.family == FocusedObjective.CREATURE_STATE })
             }
             val report = evaluateFocused(catalog, population, input, focus.family.id, scopedEvidence = true, extracted = extraction,
                 configuration = focus.configuration)

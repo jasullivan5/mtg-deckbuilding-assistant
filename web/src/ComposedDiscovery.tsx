@@ -21,6 +21,8 @@ const deathModes = {
   RESPONDS: 'Responds when qualifying creatures die',
   SUPPLIES: 'Supplies or replenishes qualifying creatures',
 } as const;
+const stateModes = {CONTRIBUTES: 'Contributes to the state', DEPENDS: 'Depends on the state'} as const;
+type StateMode = keyof typeof stateModes;
 type DeathMode = keyof typeof deathModes;
 type TokenConfiguration = {type: 'tokens'; tokenType: keyof typeof tokenTypes; subtype: keyof typeof subtypes};
 type CounterConfiguration = {type: 'counters'; counter: keyof typeof counters; recipient: keyof typeof recipients};
@@ -39,7 +41,13 @@ type KeywordConfiguration = {
   recipient: keyof typeof affectedCreatures;
   duration: keyof typeof modificationDurations;
 };
-type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration | KeywordConfiguration;
+type CreatureStateConfiguration = {
+  type: 'creature-state';
+  characteristic: keyof typeof characteristics;
+  threshold: number;
+  modes: StateMode[];
+};
+type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration | KeywordConfiguration | CreatureStateConfiguration;
 type Component = {type: 'focused'; objective: string} | {type: 'configured'; configuration: Configuration} | {type: 'attribute'; selector: Selector};
 type Term = {role: Role; component: Component};
 type EditorTerm = {id: number; role: Role; kind: 'focused' | 'attribute'; value: string; configuration?: Configuration};
@@ -49,6 +57,7 @@ const defaultCharacteristics: CharacteristicConfiguration = {
   type: 'characteristics', characteristic: 'POWER', direction: 'INCREASE', recipient: 'CONTROLLED', duration: 'ANY',
 };
 const defaultKeywords: KeywordConfiguration = {type: 'keywords', capability: 'FLYING', modification: 'GRANT', recipient: 'CONTROLLED', duration: 'ANY'};
+const defaultCreatureState: CreatureStateConfiguration = {type: 'creature-state', characteristic: 'POWER', threshold: 4, modes: ['CONTRIBUTES', 'DEPENDS']};
 const defaultDeaths: DeathConfiguration = {type: 'deaths', token: 'ANY', modes: ['GENERATES', 'RESPONDS', 'SUPPLIES']};
 
 function configuredLabel(configuration: Configuration) {
@@ -65,6 +74,10 @@ function configuredLabel(configuration: Configuration) {
     const subject = {CONTROLLED: 'creatures I control', OPPOSING: 'opposing creatures', ANY: 'any creatures'};
     const duration = configuration.duration === 'ANY' ? '' : ` · ${modificationDurations[configuration.duration]}`;
     return `${directions[configuration.direction]} the ${characteristics[configuration.characteristic].toLowerCase()} of ${subject[configuration.recipient]}${duration}`;
+  }
+  if (configuration.type === 'creature-state') {
+    const modes = {CONTRIBUTES: 'contributes', DEPENDS: 'depends'};
+    return `My creature has ${characteristics[configuration.characteristic].toLowerCase()} ${configuration.threshold}+ · ${configuration.modes.map(mode => modes[mode]).join(' or ')}`;
   }
   if (configuration.type === 'keywords') {
     const capability = configuration.capability.toLowerCase().replaceAll('_', ' ');
@@ -118,6 +131,30 @@ function ConfigurationEditor({configuration, index, onChange}: {
     </fieldset>
     <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
     <p className="hint">The creature must be under your control just before it dies. Each selected contribution can qualify on its own. A supply ability provides an input for a separate death.</p>
+  </div>;
+  if (configuration.type === 'creature-state') return <div className="composition-properties">
+    <div className="composition-property-fields">
+      {property('Characteristic', configuration.characteristic, characteristics, characteristic => onChange({...configuration, characteristic}))}
+      <label>At least<select aria-label={`Component ${index} threshold`} value={configuration.threshold}
+        onChange={event => onChange({...configuration, threshold: Number(event.currentTarget.value)})}>
+        {Array.from({length: 12}, (_, i) => i + 1).map(value => <option value={value} key={value}>{value}</option>)}
+      </select></label>
+    </div>
+    <fieldset className="death-modes">
+      <legend>Ways to qualify</legend>
+      {defaultCreatureState.modes.map(mode => <label key={mode}>
+        <input type="checkbox" checked={configuration.modes.includes(mode)}
+          disabled={configuration.modes.length === 1 && configuration.modes.includes(mode)}
+          onChange={event => {
+            const checked = event.currentTarget.checked;
+            onChange({...configuration, modes: defaultCreatureState.modes.filter(value =>
+              value === mode ? checked : configuration.modes.includes(value))});
+          }}/>
+        {stateModes[mode]}
+      </label>)}
+    </fieldset>
+    <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
+    <p className="hint">The state concerns one creature you control. Either selected contribution can qualify. To require both, use separate components.</p>
   </div>;
   if (configuration.type === 'keywords') return <div className="composition-properties">
     <div className="composition-property-fields">
@@ -298,13 +335,15 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                   update(term.id, {value, configuration: value === 'configure-tokens' ? defaultTokens
                      : value === 'configure-counters' ? defaultCounters : value === 'configure-deaths' ? defaultDeaths
                     : value === 'configure-characteristics' ? defaultCharacteristics
-                    : value === 'configure-keywords' ? defaultKeywords : undefined});
+                    : value === 'configure-keywords' ? defaultKeywords
+                    : value === 'configure-creature-state' ? defaultCreatureState : undefined});
                 }}>
                 {options[term.kind].map(([id, name]) => <option value={id} key={id}
                   disabled={terms.some(other => other.id !== term.id && other.kind === term.kind && other.value === id)}>{name}</option>)}
                 {term.kind === 'focused' && <optgroup label="Configure an objective">
                   <option value="configure-tokens">Configure token creation</option>
                   <option value="configure-counters">Configure counter placement</option>
+                  <option value="configure-creature-state">Configure creature power or toughness state</option>
                   <option value="configure-keywords">Configure creature keyword modification</option>
                   <option value="configure-characteristics">Configure power or toughness modification</option>
                   <option value="configure-deaths">Configure creature deaths</option>

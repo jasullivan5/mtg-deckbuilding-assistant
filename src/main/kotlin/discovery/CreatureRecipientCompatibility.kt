@@ -11,11 +11,43 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** One native printed creature can witness a bounded intersection. Live state predicates stay unresolved. */
 internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
-    private data class Creature(val name: String, val types: Set<CardType>, val subtypes: Set<Subtype>?, val colors: Set<Color>?)
+    private data class Creature(
+        val name: String, val types: Set<CardType>, val subtypes: Set<Subtype>?, val colors: Set<Color>?,
+        val base: CreatureCharacteristicBase? = null
+    )
     private data class Request(val scope: ObjectScope, val controller: Controller?, val excludedSource: String?)
     private val groupResults = ConcurrentHashMap<Request, Verdict>()
     private val creatures = cards.asSequence().filter { it.isCreature }
-        .map { Creature(it.name, it.typeLine.cardTypes, it.typeLine.subtypes, it.colors) }.toList()
+        .map { Creature(it.name, it.typeLine.cardTypes, it.typeLine.subtypes, it.colors, it.fixedCreatureBase()) }.toList()
+    private val fixedCreatures by lazy { creatures.filter { it.base?.toughness?.let { value -> value > 0 } == true } }
+    private val fixedByName by lazy { fixedCreatures.associateBy { it.name } }
+    private val fixedByCharacteristic by lazy {
+        Characteristic.entries.associateWith { characteristic -> fixedCreatures
+            .mapNotNull { creature -> creature.base?.value(characteristic)?.let { it to creature } }
+            .groupBy({ it.first }, { it.second }).toSortedMap()
+        }
+    }
+
+    /** A fixed printed example and a compatible assignment for the very same recipient. */
+    fun characteristicWitness(scope: ObjectScope, characteristic: Characteristic, values: IntRange,
+        exactSource: String? = null, excludesSource: String? = null): CreatureStateWitness? {
+        if (values.isEmpty() || !scope.battlefield || !scope.possible || scope.unresolved != null ||
+            scope.printedSelfCreature == false) return null
+        val owners = Controller.entries.filter { owner ->
+            player(scope.actor, Controller.YOU, owner) == Verdict.MATCH && player(scope.ownerScope, owner, owner) == Verdict.MATCH &&
+                matches(scope.filter, Controller.YOU, owner, null) == Verdict.MATCH
+        }
+        if (owners.isEmpty()) return null
+        val candidates = if (exactSource != null) listOfNotNull(fixedByName[exactSource]).asSequence()
+        else fixedByCharacteristic.getValue(characteristic).asSequence()
+            .filter { (value, _) -> value in values }.flatMap { it.value.asSequence() }
+        return candidates.firstNotNullOfOrNull { creature ->
+            val base = creature.base?.value(characteristic)
+            if (base != null && base in values && creature.name != excludesSource &&
+                owners.any { matches(scope.filter, Controller.YOU, it, creature) == Verdict.MATCH })
+                CreatureStateWitness(creature.name, base) else null
+        }
+    }
 
     fun evaluate(scope: ObjectScope, controller: Controller?, sourceTypes: Set<CardType>? = null,
         sourceBound: Boolean = false, excludedSource: String? = null): Verdict =

@@ -77,6 +77,7 @@ fun mechanic(result: ResultEvidence): String = when {
     result.deathContribution?.mode == DeathContributionMode.GENERATES -> "Causes qualifying deaths"
     result.deathContribution?.mode == DeathContributionMode.RESPONDS -> "Responds to qualifying deaths"
     result.deathContribution?.mode == DeathContributionMode.SUPPLIES -> "Supplies creature inputs"
+    result.branch == Contribution.CREATURE_CHARACTERISTIC_STATE -> "Creature characteristic state"
     result.branch == Contribution.KEYWORD_MODIFICATION -> "Keyword modification"
     result.branch == Contribution.CHARACTERISTIC_MODIFICATION -> "Direct power or toughness modification"
     result.branch == Contribution.COUNTER_PLACEMENT -> "Places +1/+1 counters"
@@ -119,6 +120,45 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
     val death = result.deathContribution
     val deathSubject = death?.token?.subjectLabel ?: "nontoken creature you control"
     val recipientType = if (configuredCounter?.recipient == PlacementRecipient.ARTIFACT) "an artifact" else "a creature"
+    result.creatureState?.let { state ->
+        val characteristic = state.characteristic.name.lowercase()
+        val witness = state.witness
+        val summary = when (state.route) {
+            CreatureStateRoute.TOKEN -> if (witness != null)
+                "The token template has base $characteristic ${witness.startingValue}." else "The token's base $characteristic remains unresolved."
+            CreatureStateRoute.GRAVEYARD_ARRIVAL -> if (witness != null)
+                "Can bring a creature with printed $characteristic ${witness.startingValue} onto your battlefield."
+                else "The move needs a qualifying creature card."
+            CreatureStateRoute.STAT_INCREASE, CreatureStateRoute.COUNTER_PLACEMENT -> if (witness != null)
+                "Can raise the same creature's $characteristic from ${witness.startingValue} to ${witness.startingValue.toLong() + (witness.assumedIncrease ?: 0)}."
+                else "This modification needs a supported starting value and increase to establish the threshold."
+            CreatureStateRoute.EXISTING_CREATURE -> "Requires a creature you control with $characteristic ${state.requiredMinimum} or greater."
+            CreatureStateRoute.ENTERING_CREATURE -> "Requires the entering creature you control to have $characteristic ${state.requiredMinimum} or greater."
+        }
+        val timing = when (state.checkpoint) {
+            "BATTLEFIELD_ENTRY" -> "Check the resulting creature at battlefield entry."
+            "RESOLUTION_INSTRUCTION" -> "Check the recipient and amount as the instruction resolves."
+            "WHEN_STATIC_BONUS_STARTS_APPLYING" -> "The creature crosses the threshold when the ongoing bonus starts applying."
+            "ACTIVATION" -> "The requirement is checked when activating the ability."
+            "TRIGGER_DETECTION" -> "The requirement is checked when the ability would trigger."
+            "TRIGGER_AND_RESOLUTION" -> "The requirement is checked when the ability would trigger and again at resolution."
+            else -> "Use the native checkpoint in the action evidence."
+        }
+        val example = witness?.let {
+            when (state.route) {
+                CreatureStateRoute.STAT_INCREASE, CreatureStateRoute.COUNTER_PLACEMENT ->
+                    "Example · ${it.example} starts at its printed $characteristic. The same legal creature receives +${it.assumedIncrease}."
+                CreatureStateRoute.GRAVEYARD_ARRIVAL -> "Example · ${it.example} enters with its printed characteristic."
+                else -> null
+            }
+        }
+        return PathwayExplanation(summary, listOf(timing) + listOfNotNull(example) + result.prerequisites +
+            listOf("Native scope · ${result.affectedScope}."),
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
+            mechanic(result), if (state.mode == CharacteristicStateMode.DEPENDS)
+                "The minimum is a prerequisite for this mechanic." else
+                "The printed example assumes native conditions hold and no other effect changes the relevant characteristic.")
+    }
     result.keywordOperation?.let { operation ->
         val grant = operation.change == KeywordChange.GRANT
         val capability = (operation.capability ?: operation.nativeKeyword).lowercase()

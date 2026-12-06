@@ -1,5 +1,7 @@
 # Current research boundaries
 
+Creature characteristic states use bounded printed and token-template examples, fixed increments and supported native minimum predicates. Dynamic amounts and bases, unsupported movement or control relationships, counter interactions, arbitrary condition solving, and final projected stats remain outside confirmed coverage.
+
 Configured keyword modification handles exact supported battlefield keywords, turn-cleanup changes, and bounded ongoing static declarations. Attachment eligibility, conditional static truth, derived or parameterized capabilities, keyword counters, and other native duration families still limit coverage. Final projected keywords depend on native execution.
 
 Configured characteristic modification searches supported signed modifiers and counter contributions. It does not evaluate final power or toughness, characteristic setting, or counter removal. Limited native recipient witnesses establish compatible subjects under restrictions. State-dependent bindings, unsupported durations, and filters without a supported witness can remain unresolved.

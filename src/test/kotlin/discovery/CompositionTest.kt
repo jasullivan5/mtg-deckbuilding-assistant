@@ -44,6 +44,7 @@ class CompositionTest : FunSpec({
                 attr(requireRole, AttributeSelector.LAND), tokens.copy(role = requireRole))),
             expression.copy(terms = listOf(focus(include, FocusedObjective.CHARACTERISTICS))),
             expression.copy(terms = listOf(focus(include, FocusedObjective.KEYWORDS))),
+            expression.copy(terms = listOf(focus(include, FocusedObjective.CREATURE_STATE))),
             expression.copy(schemaVersion = 2), expression.copy(commander = " ")
         )
         invalid.forEach { shouldThrow<IllegalArgumentException> { it.validate() } }

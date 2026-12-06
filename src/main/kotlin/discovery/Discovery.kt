@@ -82,24 +82,27 @@ internal fun discoveryPopulation(catalog: Catalog, commanderName: String): Disco
 internal enum class FocusedExtraction {
     STANDARD, GRAVEYARD, STATE_DEPENDENCIES, COUNTERS;
 
-    fun extract(input: List<CardDefinition>, inspectKeywordRecipients: Boolean = false): PathwayExtractor = PathwayExtractor(
+    fun extract(input: List<CardDefinition>, inspectKeywordRecipients: Boolean = false,
+        inspectCharacteristicStates: Boolean = false): PathwayExtractor = PathwayExtractor(
         inspectCardEntries = this == GRAVEYARD,
         inspectStateDependencies = this == STATE_DEPENDENCIES,
         inspectCounters = this == COUNTERS,
-        inspectKeywordRecipients = inspectKeywordRecipients
+        inspectKeywordRecipients = inspectKeywordRecipients,
+        inspectCharacteristicStates = inspectCharacteristicStates
     ).extract(input)
 }
 
 internal fun focusedExtraction(objective: String): FocusedExtraction = when (objective) {
     GRAVEYARD_CREATURE_OBJECTIVE -> FocusedExtraction.GRAVEYARD
     DEATH_HISTORY_OBJECTIVE -> FocusedExtraction.STATE_DEPENDENCIES
-    COUNTER_OBJECTIVE, CHARACTERISTIC_OBJECTIVE -> FocusedExtraction.COUNTERS
+    COUNTER_OBJECTIVE, CHARACTERISTIC_OBJECTIVE, CREATURE_STATE_OBJECTIVE -> FocusedExtraction.COUNTERS
     else -> FocusedExtraction.STANDARD
 }
 
 internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, input: List<CardDefinition>,
     objective: String, conventionalQuery: String? = null, scopedEvidence: Boolean = false,
-    extracted: PathwayExtractor = focusedExtraction(objective).extract(input, inspectKeywordRecipients = objective == KEYWORD_OBJECTIVE),
+    extracted: PathwayExtractor = focusedExtraction(objective).extract(input,
+        inspectKeywordRecipients = objective == KEYWORD_OBJECTIVE, inspectCharacteristicStates = objective == CREATURE_STATE_OBJECTIVE),
     configuration: FocusedConfiguration? = null): DiscoveryReport {
     val (commander, allowed, roots, globalEligibility, byName, legal, eligible) = population
     val eligibility = if (scopedEvidence) input.map { byName.getValue(it.name) } else globalEligibility

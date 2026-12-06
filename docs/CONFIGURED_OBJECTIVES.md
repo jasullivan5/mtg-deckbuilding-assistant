@@ -8,6 +8,7 @@ Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compos
 | Counter placement | +1/+1 or charge counters. Creature or Artifact recipient under your control. | Direct placement and changes to a separate impending placement. Placement on entry stays distinct from instruction or replacement timing. |
 | Power or toughness modification | Power or toughness. Increase or decrease. Your creatures, opposing creatures, or either. Any supported duration, until end of turn, or ongoing. | Direct modifiers, fixed static modifiers, qualifying stat counter placements, and increases to a separate qualifying +1/+1 counter placement. |
 | Creature keyword modification | Specific battlefield keyword. Grant or remove. Your creatures, opposing creatures, or either. Any supported duration, until end of turn, or ongoing. | Changes from resolving instructions and bounded static abilities. |
+| Creature characteristic state | A creature you control with power or toughness at least 1–12. | A pathway that can reach the threshold, a mechanic that requires it, or either. |
 
 ## Try these searches
 
@@ -20,7 +21,11 @@ Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compos
 
 6. Include flying grants and add a power-increase Include. **Mighty Leap** can contribute through separate instructions. Switch to opposing hexproof removal to inspect **Shadowspear** and the prerequisite that the permanent already have hexproof.
 
+7. Choose the creature state editor for power 4+. Remove **Depends on the state** to look for threshold-reaching routes like **Rampaging Baloths**. Select only **Depends on the state** to see abilities like **Flamewake Phoenix** and the separate check at each native checkpoint.
+
 ## Subject binding and evidence
+
+The creature state configuration uses `{"type":"creature-state","characteristic":"POWER","threshold":4,"modes":["CONTRIBUTES","DEPENDS"]}`. These values are the defaults. The comparison is at least, and the subject is one creature you control. A stricter native minimum can imply the selected state. A weaker native minimum cannot establish that dependency. The selected modes are alternatives. Use two components to require both. [Creature state results and verification](CONFIGURED_CREATURE_STATES.md)
 
 The keyword component uses `{"type":"keywords","capability":"FLYING","modification":"GRANT","recipient":"CONTROLLED","duration":"ANY"}`. These values are the defaults. The capability list uses exact supported native keyword identities. Creature control and restrictions, keyword, direction, and duration must agree on one pathway. Ongoing results come from supported static abilities. Inspect exact action paths and conditions in **Original objective evidence**. [Keyword configuration results and verification](CONFIGURED_KEYWORD_OBJECTIVES.md)
 

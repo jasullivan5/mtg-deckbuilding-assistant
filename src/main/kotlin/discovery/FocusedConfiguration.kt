@@ -18,6 +18,7 @@ import kotlinx.serialization.Serializable
     CONTROLLED(Controller.YOU), OPPOSING(Controller.OPPONENT), ANY(null)
 }
 @Serializable enum class ModificationDuration { ANY, END_OF_TURN, ONGOING }
+@Serializable enum class CharacteristicStateMode { CONTRIBUTES, DEPENDS }
 @Serializable enum class DeathContributionMode { GENERATES, RESPONDS, SUPPLIES }
 
 /** Configuration describes the affected subject separately from the operation’s actor. */
@@ -46,6 +47,18 @@ import kotlinx.serialization.Serializable
         init { require(capability in objectiveKeywords) { "Select a supported creature keyword." } }
     }
 
+    @Serializable @SerialName("creature-state")
+    data class CreatureState(
+        val characteristic: Characteristic = Characteristic.POWER,
+        val threshold: Int = 4,
+        val modes: Set<CharacteristicStateMode> = CharacteristicStateMode.entries.toSet()
+    ) : FocusedConfiguration {
+        init {
+            require(threshold in 1..12) { "Choose a creature threshold between 1 and 12." }
+            require(modes.isNotEmpty()) { "Select at least one contribution to the creature state." }
+        }
+    }
+
     @Serializable @SerialName("deaths")
     data class Deaths(val token: DeathToken = DeathToken.ANY,
         val modes: Set<DeathContributionMode> = DeathContributionMode.entries.toSet()) : FocusedConfiguration {
@@ -58,6 +71,7 @@ internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
     is FocusedConfiguration.Counters -> FocusedObjective.COUNTERS
     is FocusedConfiguration.Characteristics -> FocusedObjective.CHARACTERISTICS
     is FocusedConfiguration.Keywords -> FocusedObjective.KEYWORDS
+    is FocusedConfiguration.CreatureState -> FocusedObjective.CREATURE_STATE
     is FocusedConfiguration.Deaths -> FocusedObjective.DEATHS
 }
 
@@ -70,6 +84,7 @@ internal val FocusedConfiguration.key: String get() = when (this) {
         else "counters:${counter.name}:${recipient.name}"
     is FocusedConfiguration.Characteristics -> "characteristics:${characteristic.name}:${direction.name}:${recipient.name}:${duration.name}"
     is FocusedConfiguration.Keywords -> "keywords:${capability.name}:${modification.name}:${recipient.name}:${duration.name}"
+    is FocusedConfiguration.CreatureState -> "creature-state:${characteristic.name}:$threshold:${modes.sorted().joinToString("+")}"
     is FocusedConfiguration.Deaths -> "deaths:${token.name}:${modes.sorted().joinToString("+")}"
 }
 
