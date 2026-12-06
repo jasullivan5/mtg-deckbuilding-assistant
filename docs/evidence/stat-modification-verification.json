@@ -1,0 +1,501 @@
+{
+  "mergedBaseline": "a67375eee343b8f6653312aff61a51a39b94d477",
+  "baselineExecuted": "1c62fb032a675e40a9ae37e204b5792ff32732a5",
+  "applicationExecuted": "86d882f1088203f24ed83951e73194306348a9c4",
+  "argentum": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "javaMajor": 25,
+  "heapLimitMiB": 1024,
+  "censusPopulation": 20143,
+  "statCoverage": {
+    "declarations": {
+      "dynamic_ongoing": {
+        "paths": 158,
+        "cards": 158,
+        "actions": 158
+      },
+      "fixed_ongoing": {
+        "paths": 1045,
+        "cards": 1004,
+        "actions": 1045
+      },
+      "resolving_additive": {
+        "paths": 2376,
+        "cards": 2203,
+        "actions": 2279
+      },
+      "setting_base": {
+        "paths": 158,
+        "cards": 144,
+        "actions": 148
+      }
+    },
+    "paths": 3096,
+    "cards": 2911,
+    "actions": 3008,
+    "byRecipient": {
+      "ANNOUNCED_TARGET": 999,
+      "BATTLEFIELD_GROUP": 500,
+      "SOURCE": 730,
+      "UNRESOLVED": 867
+    },
+    "byDuration": {
+      "ONGOING": 785,
+      "OTHER": 28,
+      "TURN_CLEANUP": 2283
+    },
+    "byBranch": {
+      "MATCH": 2585,
+      "UNKNOWN": 511
+    },
+    "powerIncrease": {
+      "MATCH": 2364,
+      "NO_MATCH": 539,
+      "UNKNOWN": 193
+    },
+    "powerDecrease": {
+      "MATCH": 384,
+      "NO_MATCH": 2558,
+      "UNKNOWN": 154
+    },
+    "toughnessIncrease": {
+      "MATCH": 1660,
+      "NO_MATCH": 1308,
+      "UNKNOWN": 128
+    },
+    "toughnessDecrease": {
+      "MATCH": 345,
+      "NO_MATCH": 2633,
+      "UNKNOWN": 118
+    },
+    "withSimplePopulationWitness": 21,
+    "usableDirectionalBinding": 1774
+  },
+  "predefinedComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "additiveActionEvidence": {
+        "addedStatLinks": 137,
+        "addedStatFacts": 1355
+      }
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "additiveActionEvidence": {
+        "addedStatLinks": 203,
+        "addedStatFacts": 1355
+      }
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "additiveActionEvidence": {
+        "addedStatLinks": 137,
+        "addedStatFacts": 1355
+      }
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "additiveActionEvidence": {
+        "addedStatLinks": 137,
+        "addedStatFacts": 1355
+      }
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "additiveActionEvidence": {
+        "addedStatLinks": 137,
+        "addedStatFacts": 1355
+      }
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "additiveActionEvidence": {
+        "addedStatLinks": 137,
+        "addedStatFacts": 1355
+      }
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "additiveActionEvidence": {
+        "addedStatLinks": 317,
+        "addedStatFacts": 3121
+      }
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "additiveActionEvidence": {
+        "addedStatLinks": 455,
+        "addedStatFacts": 3121
+      }
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "additiveActionEvidence": {
+        "addedStatLinks": 317,
+        "addedStatFacts": 3121
+      }
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "additiveActionEvidence": {
+        "addedStatLinks": 317,
+        "addedStatFacts": 3121
+      }
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "additiveActionEvidence": {
+        "addedStatLinks": 317,
+        "addedStatFacts": 3121
+      }
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "additiveActionEvidence": {
+        "addedStatLinks": 317,
+        "addedStatFacts": 3121
+      }
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "additiveActionEvidence": {
+        "addedStatLinks": 59,
+        "addedStatFacts": 745
+      }
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "additiveActionEvidence": {
+        "addedStatLinks": 80,
+        "addedStatFacts": 745
+      }
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "additiveActionEvidence": {
+        "addedStatLinks": 59,
+        "addedStatFacts": 745
+      }
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "additiveActionEvidence": {
+        "addedStatLinks": 59,
+        "addedStatFacts": 745
+      }
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "additiveActionEvidence": {
+        "addedStatLinks": 59,
+        "addedStatFacts": 745
+      }
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "additiveActionEvidence": {
+        "addedStatLinks": 59,
+        "addedStatFacts": 745
+      }
+    }
+  },
+  "fullKotlinSuite": {
+    "tests": 1059,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 154
+  },
+  "browser": {
+    "duration": 466474.876,
+    "expected": 41,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "historicalScopeDecodingPassed": true,
+  "currentCatalogGatePassed": true,
+  "compositionReplays": {
+    "againstImmediateBaseline": {
+      "intersection": {
+        "cards": 21699,
+        "matchesExceptRevision": true
+      },
+      "mixed-walker-settings": {
+        "cards": 21699,
+        "matchesExceptRevision": true
+      },
+      "token-broad": {
+        "cards": 21699,
+        "matchesExceptRevision": true
+      },
+      "charge": {
+        "cards": 21699,
+        "matchesExceptRevision": true
+      },
+      "same-event-require": {
+        "cards": 21699,
+        "matchesExceptRevision": true
+      },
+      "token-responds": {
+        "cards": 21699,
+        "matchesExceptRevision": true
+      }
+    },
+    "recentConfiguredSnapshots": {
+      "pr83-any-responds": {
+        "confirmedBefore": 385,
+        "confirmedAfter": 389
+      },
+      "pr83-any-all": {
+        "confirmedBefore": 3193,
+        "confirmedAfter": 3197
+      },
+      "pr84-any-responds": {
+        "confirmedBefore": 385,
+        "confirmedAfter": 389
+      },
+      "pr84-any-all": {
+        "confirmedBefore": 3193,
+        "confirmedAfter": 3197
+      },
+      "pr85-any-responds": {
+        "confirmedBefore": 387,
+        "confirmedAfter": 389
+      },
+      "pr85-any-all": {
+        "confirmedBefore": 3195,
+        "confirmedAfter": 3197
+      },
+      "pr86-any-responds": {
+        "confirmedBefore": 389,
+        "confirmedAfter": 389
+      },
+      "pr86-any-all": {
+        "confirmedBefore": 3197,
+        "confirmedAfter": 3197
+      },
+      "pr87-any-responds": {
+        "confirmedBefore": 389,
+        "confirmedAfter": 389
+      },
+      "pr87-any-all": {
+        "confirmedBefore": 3197,
+        "confirmedAfter": 3197
+      }
+    }
+  },
+  "installedCliAndExplorerExportSha256": "ecd07c8e47064b25b57887d3a902974185be29b1119c1868367347dfc6683ed6",
+  "sourceRequirementsSha256": "2f8b0d73aa32636fcfd2a1927c78f818756556284cb39eb0b47987d2192d2cd1",
+  "configuredMeasurements": {
+    "baseline": {
+      "any-responds": {
+        "durationMs": 19837,
+        "bytes": 13422925,
+        "counts": {
+          "CONFIRMED": 389,
+          "UNRESOLVED": 19722,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 614400K, used 553140K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aerie Mystics": 36,
+          "Aether Adept": 6,
+          "Archfiend of the Dross": 24,
+          "Baneblade Scoundrel": 24,
+          "Black Market": 5,
+          "Bloodchief Ascension": 6,
+          "Boromir, Warden of the Tower": 18,
+          "Brazen Upstart": 21,
+          "Cordial Vampire": 4,
+          "Death's Oasis": 26,
+          "Disfigure": 13,
+          "Fear of Lost Teeth": 16,
+          "Giant Growth": 14,
+          "Goblin Chieftain": 16,
+          "Luminarch Aspirant": 3,
+          "Luminous Broodmoth": 4,
+          "Rancor": 27,
+          "Shivan Phoenix": 13,
+          "The Cauldron of Eternity": 18,
+          "Unruly Mob": 13
+        }
+      },
+      "any-all": {
+        "durationMs": 16059,
+        "bytes": 15880376,
+        "counts": {
+          "CONFIRMED": 3197,
+          "UNRESOLVED": 15742,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 614400K, used 358637K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aerie Mystics": 2,
+          "Aether Adept": 3,
+          "Archfiend of the Dross": 13,
+          "Baneblade Scoundrel": 4,
+          "Black Market": 26,
+          "Bloodchief Ascension": 16,
+          "Boromir, Warden of the Tower": 15,
+          "Brazen Upstart": 18,
+          "Cordial Vampire": 28,
+          "Death's Oasis": 20,
+          "Disfigure": 27,
+          "Fear of Lost Teeth": 4,
+          "Giant Growth": 26,
+          "Goblin Chieftain": 17,
+          "Luminarch Aspirant": 15,
+          "Luminous Broodmoth": 17,
+          "Rancor": 14,
+          "Shivan Phoenix": 15,
+          "The Cauldron of Eternity": 17,
+          "Unruly Mob": 13
+        }
+      },
+      "warm-any-responds": {
+        "durationMs": 13738,
+        "bytes": 13422925,
+        "counts": {
+          "CONFIRMED": 389,
+          "UNRESOLVED": 19722,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 614400K, used 458967K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {}
+      },
+      "warm-any-all": {
+        "durationMs": 13574,
+        "bytes": 15880376,
+        "counts": {
+          "CONFIRMED": 3197,
+          "UNRESOLVED": 15742,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 614400K, used 472465K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {}
+      }
+    },
+    "candidate": {
+      "any-responds": {
+        "durationMs": 20012,
+        "bytes": 13422925,
+        "counts": {
+          "CONFIRMED": 389,
+          "UNRESOLVED": 19722,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 689152K, used 505768K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aerie Mystics": 15,
+          "Aether Adept": 7,
+          "Archfiend of the Dross": 33,
+          "Baneblade Scoundrel": 26,
+          "Black Market": 30,
+          "Bloodchief Ascension": 16,
+          "Boromir, Warden of the Tower": 14,
+          "Brazen Upstart": 21,
+          "Cordial Vampire": 27,
+          "Death's Oasis": 7,
+          "Disfigure": 4,
+          "Fear of Lost Teeth": 4,
+          "Giant Growth": 3,
+          "Goblin Chieftain": 13,
+          "Luminarch Aspirant": 15,
+          "Luminous Broodmoth": 17,
+          "Rancor": 17,
+          "Shivan Phoenix": 13,
+          "The Cauldron of Eternity": 18,
+          "Unruly Mob": 13
+        }
+      },
+      "any-all": {
+        "durationMs": 15856,
+        "bytes": 15880376,
+        "counts": {
+          "CONFIRMED": 3197,
+          "UNRESOLVED": 15742,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 689152K, used 367805K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {
+          "Aerie Mystics": 27,
+          "Aether Adept": 3,
+          "Archfiend of the Dross": 13,
+          "Baneblade Scoundrel": 18,
+          "Black Market": 13,
+          "Bloodchief Ascension": 17,
+          "Boromir, Warden of the Tower": 15,
+          "Brazen Upstart": 18,
+          "Cordial Vampire": 28,
+          "Death's Oasis": 19,
+          "Disfigure": 12,
+          "Fear of Lost Teeth": 17,
+          "Giant Growth": 14,
+          "Goblin Chieftain": 2,
+          "Luminarch Aspirant": 2,
+          "Luminous Broodmoth": 27,
+          "Rancor": 16,
+          "Shivan Phoenix": 14,
+          "The Cauldron of Eternity": 17,
+          "Unruly Mob": 14
+        }
+      },
+      "warm-any-responds": {
+        "durationMs": 13061,
+        "bytes": 13422925,
+        "counts": {
+          "CONFIRMED": 389,
+          "UNRESOLVED": 19722,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 26,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 689152K, used 530087K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {}
+      },
+      "warm-any-all": {
+        "durationMs": 13888,
+        "bytes": 15880376,
+        "counts": {
+          "CONFIRMED": 3197,
+          "UNRESOLVED": 15742,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 1198,
+          "OUTSIDE_SCOPE": 1562
+        },
+        "heap": "garbage-first heap   total reserved 1048576K, committed 689152K, used 547857K [0x00000000c0000000, 0x0000000100000000)",
+        "inspectMs": {}
+      }
+    }
+  }
+}
