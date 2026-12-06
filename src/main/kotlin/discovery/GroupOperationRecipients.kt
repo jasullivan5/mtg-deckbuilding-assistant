@@ -45,7 +45,7 @@ private fun ForEachEffect.boundedGroup(): IterationSpace.Group? {
         is ModifyStatsEffect -> body.target
         is MoveToZoneEffect -> body.target
         is TapUntapEffect -> body.target
-        else -> return null
+        else -> body.keywordInstruction()?.target ?: return null
     }
     return group.takeIf { target == EffectTarget.IterationEntity }
 }

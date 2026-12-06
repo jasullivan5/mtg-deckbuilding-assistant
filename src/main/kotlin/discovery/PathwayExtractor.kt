@@ -33,7 +33,8 @@ private data class Frame(val targets: List<TargetRequirement>, val tokenControll
     val operationGuard: Verdict = Verdict.MATCH, val operationPlayers: Player? = null,
     val counterTargetIteration: Boolean = false, val classAvailability: ClassAvailability? = null,
     val numericContext: Boolean = true, val independentDeathPrerequisite: IndependentPopulationPrerequisite? = null,
-    val populationContext: Boolean = true, val groupCounterRecipient: GroupCounterRecipient? = null)
+    val populationContext: Boolean = true, val groupCounterRecipient: GroupCounterRecipient? = null,
+    val keywordGroup: GroupOperationRecipient? = null, val keywordGroupBranch: Verdict? = null)
 private data class Removal(val effect: Effect, val target: EffectTarget?, val operation: String, val magnitude: Int? = null, val prerequisites: List<String> = emptyList(), val confidence: Verdict = Verdict.MATCH)
 private fun removal(e: Effect): Removal? = when(e) {
     is MoveToZoneEffect -> when {
@@ -1540,7 +1541,37 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         actions[index] = action.copy(quantityCaptures = captures, capturedQuantityUses = action.capturedQuantityUses + uses)
     }
 
+    private fun keywordBranchSupport(frame: Frame): Verdict = all(listOf(
+        frame.guardConfidence, frame.factGuard, frame.outcomeGuard, frame.operationGuard,
+        frame.event?.confidence ?: Verdict.MATCH, frame.classAvailability?.support ?: Verdict.MATCH,
+        if (frame.delayed || frame.resolutionCost) Verdict.UNKNOWN else Verdict.MATCH
+    ))
+
+    private fun recordKeywordOperation(e: Effect, path: String, frame: Frame) {
+        val instruction = e.keywordInstruction() ?: return
+        val target = instruction.target
+        val requirement = if (target is EffectTarget.BoundVariable)
+            frame.targets.singleOrNull { it.id == target.name } else targetRequirement(target, frame)
+        val group = frame.keywordGroup?.takeIf { it.operationPath == path && target == EffectTarget.IterationEntity }
+        val key = requirement?.id?.let { "target:$it" } ?: target.toString()
+        val binding = when {
+            group != null -> KeywordRecipient.BATTLEFIELD_GROUP
+            frame.delayed || frame.movementTargets.containsKey(key) -> KeywordRecipient.UNRESOLVED
+            target == EffectTarget.Self && frame.selfZone == Zone.BATTLEFIELD -> KeywordRecipient.SOURCE
+            frame.rootTargetSelection && requirement is TargetObject && requirement.filter.zone == Zone.BATTLEFIELD &&
+                requirement.filter.alternatives.isEmpty() && !requirement.unlimited && requirement.count == 1 &&
+                requirement.dynamicMinCount == null && requirement.dynamicMaxCount == null -> KeywordRecipient.ANNOUNCED_TARGET
+            else -> KeywordRecipient.UNRESOLVED
+        }
+        val branch = if (group != null) frame.keywordGroupBranch ?: Verdict.UNKNOWN else keywordBranchSupport(frame)
+        val operation = instruction.describeAt(path, binding, requirement?.id, group, branch)
+        val index = actions.lastIndex
+        val action = actions[index]
+        actions[index] = action.copy(keywordOperations = action.keywordOperations + operation)
+    }
+
     private fun walk(e: Effect,path: String,frame: Frame, numbers: QuantitySequence? = null) {
+        recordKeywordOperation(e, path, frame)
         recordCapturedQuantities(e, path, frame, numbers)
         numbers?.advance(e)
         val instructionFactStart=facts.size
@@ -1694,7 +1725,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     }
                 val owner = actions.lastIndex
                 val firstFact = facts.size
-                walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false,groupCounterRecipient=groupCounter))
+                val keywordGroup = group?.takeIf { e.body.keywordInstruction() != null }
+                walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false,
+                    groupCounterRecipient=groupCounter, keywordGroup=keywordGroup,
+                    keywordGroupBranch=keywordGroup?.let { keywordBranchSupport(frame) }))
                 if (group != null) {
                     val action = actions[owner]
                     val links = facts.subList(firstFact, facts.size).filter {
