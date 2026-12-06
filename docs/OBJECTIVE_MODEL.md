@@ -24,6 +24,8 @@ Interpretation is outcome-neutral. A condition may select, enable, or suppress a
 
 Improvements to shared interpretation should add understanding across previously integrated cards as well as future objectives. [Building-block research](OBJECTIVE_BUILDING_BLOCKS.md) · [Conditional causal evidence](CONDITIONAL_CAUSAL_DISCOVERY.md) · [Triggered operations evidence](TRIGGERED_OPERATIONS_DISCOVERY.md) · [Translation assurance](TRANSLATION_RELIABILITY.md)
 
+Prioritize mechanical interpretation when it enables useful reusable facts, corrects materially inaccurate facts, resolves consequential objective-discovery uncertainty, or supports a defined verification or contextual evaluation need. Unsupported native structures alone are insufficient justification for further interpretation. Choose the level of detail needed for the question and leave concrete execution to Argentum.
+
 ## B. Composable Objective Discovery
 
 Let players define what they want to accomplish and discover cards and commanders with relevant mechanical relationships. The working model has two component types:

@@ -46,3 +46,5 @@
 Completed phase reports, old counts and reproduction instructions belong to the movable historical export. [Repository layout](REPOSITORY_LAYOUT.md) distinguishes that material from retained current regression inputs and source evidence.
 
 - Native keyword-operation evidence covers bounded resolution-time grants and removals. Target legality, competing continuous effects, more complex recipients, ongoing conditions and other duration boundaries require native context or further interpretation. [Keyword operations](NATIVE_KEYWORD_OPERATIONS.md)
+
+- Direct additive stat facts cover resolving modifiers and fixed root statics. Base-setting, counters and creature-state thresholds have separate semantics. Exact outcomes, complex dynamic amounts, attachment and other unsupported recipients remain outside this interpretation. [Stat facts](STAT_MODIFICATION_FACTS.md)

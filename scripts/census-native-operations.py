@@ -27,6 +27,7 @@ def census(report, kinds):
     traversed = {key(row) for row in report["structuralSupport"]}
     families = defaultdict(dict)
     keywords = {}
+    stat_declarations = defaultdict(dict)
     for action in report["actions"]:
         root = action["path"]
         if root == "script":
@@ -35,12 +36,23 @@ def census(report, kinds):
             keywords[action["card"], action["face"], op["path"]] = (action["id"], op, action["native"])
         for path, node in nodes(action["native"], root):
             kind = node.get("type")
-            if kind not in kinds:
+            if kind not in kinds and kind not in {
+                "GrantDynamicStats", "SetBasePowerToughnessDynamicStatic", "SetBasePowerToughnessStatic"
+            }:
                 continue
             if root == "script.spell" and not path.startswith("script.spell.spellEffect"):
                 continue
             path = path.replace("script.spell.spellEffect", "script.spellEffect", 1)
-            families[kind][action["card"], action["face"], path] = action["id"]
+            row = (action["card"], action["face"], path)
+            families[kind][row] = action["id"]
+            stat_family = (
+                "resolving_additive" if kind == "ModifyStats" and "powerModifier" in node else
+                "fixed_ongoing" if kind == "ModifyStats" and "powerBonus" in node else
+                "dynamic_ongoing" if kind == "GrantDynamicStats" else
+                "setting_base" if kind in {"SetBaseStats","SetBasePowerToughnessStatic","SetBasePowerToughnessDynamicStatic"} else None
+            )
+            if stat_family:
+                stat_declarations[stat_family][row] = action["id"]
     def count(paths):
         return len(paths)
     def distribution(category):
@@ -65,7 +77,33 @@ def census(report, kinds):
         "ongoingCondition": sum(op["ongoingConditionPath"] is not None for _, op, _ in keywords.values()),
         "unresolvedBranch": sum(op["branchSupport"] != "MATCH" for _, op, _ in keywords.values()),
     }
-    return {"keywords": keyword_summary, "population": len(report["mechanicalInputCards"]), "engine": report["argentumCommit"],
+    stat_facts = {key(row): row for row in report["facts"] if row.get("statModification")}
+    def stat_distribution(category):
+        result = defaultdict(int)
+        for row in stat_facts.values():
+            result[category(row, row["statModification"])] += 1
+        return dict(sorted(result.items()))
+    stat_summary = {
+        "declarations": {kind: {"paths": len(rows), "cards": len({r[0] for r in rows}),
+                                 "actions": len(set(rows.values()))}
+                         for kind, rows in sorted(stat_declarations.items())},
+        "paths": len(stat_facts), "cards": len({r[0] for r in stat_facts}),
+        "actions": len({row["actionId"] for row in stat_facts.values()}),
+        "byRecipient": stat_distribution(lambda _, stat: stat["recipient"]),
+        "byDuration": stat_distribution(lambda _, stat: stat["duration"]),
+        "byBranch": stat_distribution(lambda row, _: row["confidence"]),
+        "powerIncrease": stat_distribution(lambda _, stat: stat["power"]["increase"]),
+        "powerDecrease": stat_distribution(lambda _, stat: stat["power"]["decrease"]),
+        "toughnessIncrease": stat_distribution(lambda _, stat: stat["toughness"]["increase"]),
+        "toughnessDecrease": stat_distribution(lambda _, stat: stat["toughness"]["decrease"]),
+        "withSimplePopulationWitness": sum(any(stat[axis]["requiresNonemptyPopulation"]
+             for axis in ("power","toughness")) for stat in (row["statModification"] for row in stat_facts.values())),
+        "usableDirectionalBinding": sum(row["confidence"] == "MATCH" and not row["unresolved"] and
+            any(row["statModification"][axis][sign] == "MATCH"
+                for axis in ("power", "toughness") for sign in ("increase", "decrease"))
+            for row in stat_facts.values()),
+    }
+    return {"stats": stat_summary, "keywords": keyword_summary, "population": len(report["mechanicalInputCards"]), "engine": report["argentumCommit"],
             "families": {
                 kind: {"container": kind in CONTAINERS, "paths": count(rows),
                        "actions": len(set(rows.values())), "cards": len({row[0] for row in rows}),
