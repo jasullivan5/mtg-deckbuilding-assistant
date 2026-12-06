@@ -42,10 +42,12 @@ class CompositionTest : FunSpec({
             expression.copy(terms = listOf(deaths, tokens.copy(role = exclude), attr(exclude, AttributeSelector.CREATURE))),
             expression.copy(terms = listOf(deaths, attr(requireRole, AttributeSelector.CREATURE),
                 attr(requireRole, AttributeSelector.LAND), tokens.copy(role = requireRole))),
+            expression.copy(terms = listOf(focus(include, FocusedObjective.CHARACTERISTICS))),
             expression.copy(schemaVersion = 2), expression.copy(commander = " ")
         )
         invalid.forEach { shouldThrow<IllegalArgumentException> { it.validate() } }
-        FocusedObjective.entries.map { it.id }.toSet() shouldBe dev.mtg.assistant.explorer.objectives.map { it.id }.toSet()
+        FocusedObjective.entries.filterNot { it == FocusedObjective.CHARACTERISTICS }.map { it.id }.toSet() shouldBe
+            dev.mtg.assistant.explorer.objectives.map { it.id }.toSet()
     }
 
     test("Include Require and Exclude preserve unknown, unexamined and proven rejection") {
