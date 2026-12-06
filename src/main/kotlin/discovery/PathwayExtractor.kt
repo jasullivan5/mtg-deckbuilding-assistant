@@ -34,7 +34,7 @@ private data class Frame(val targets: List<TargetRequirement>, val tokenControll
     val counterTargetIteration: Boolean = false, val classAvailability: ClassAvailability? = null,
     val numericContext: Boolean = true, val independentDeathPrerequisite: IndependentPopulationPrerequisite? = null,
     val populationContext: Boolean = true, val groupCounterRecipient: GroupCounterRecipient? = null,
-    val keywordGroup: GroupOperationRecipient? = null, val keywordGroupBranch: Verdict? = null)
+    val directOperationGroup: GroupOperationRecipient? = null, val directOperationBranch: Verdict? = null)
 private data class Removal(val effect: Effect, val target: EffectTarget?, val operation: String, val magnitude: Int? = null, val prerequisites: List<String> = emptyList(), val confidence: Verdict = Verdict.MATCH)
 private fun removal(e: Effect): Removal? = when(e) {
     is MoveToZoneEffect -> when {
@@ -546,6 +546,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             val wrapper = a as? ConditionalStaticAbility
             val grant = wrapper?.ability ?: a
             val staticPath = "script.staticAbilities[$i]"
+            if (a is ModifyStats) recordStaticStatModification(a, staticPath)
             val conditional = wrapper?.takeIf { grant is GrantActivatedAbility || grant is GrantTriggeredAbility }
                 ?.let { conditionalGrantEvidence(staticPath, it.condition, grant) }
             val grantPath = conditional?.innerPath ?: staticPath
@@ -1541,7 +1542,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         actions[index] = action.copy(quantityCaptures = captures, capturedQuantityUses = action.capturedQuantityUses + uses)
     }
 
-    private fun keywordBranchSupport(frame: Frame): Verdict = all(listOf(
+    private fun operationBranchSupport(frame: Frame): Verdict = all(listOf(
         frame.guardConfidence, frame.factGuard, frame.outcomeGuard, frame.operationGuard,
         frame.event?.confidence ?: Verdict.MATCH, frame.classAvailability?.support ?: Verdict.MATCH,
         if (frame.delayed || frame.resolutionCost) Verdict.UNKNOWN else Verdict.MATCH
@@ -1552,7 +1553,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val target = instruction.target
         val requirement = if (target is EffectTarget.BoundVariable)
             frame.targets.singleOrNull { it.id == target.name } else targetRequirement(target, frame)
-        val group = frame.keywordGroup?.takeIf { it.operationPath == path && target == EffectTarget.IterationEntity }
+        val group = frame.directOperationGroup?.takeIf { it.operationPath == path && target == EffectTarget.IterationEntity }
         val key = requirement?.id?.let { "target:$it" } ?: target.toString()
         val binding = when {
             group != null -> KeywordRecipient.BATTLEFIELD_GROUP
@@ -1563,14 +1564,83 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 requirement.dynamicMinCount == null && requirement.dynamicMaxCount == null -> KeywordRecipient.ANNOUNCED_TARGET
             else -> KeywordRecipient.UNRESOLVED
         }
-        val branch = if (group != null) frame.keywordGroupBranch ?: Verdict.UNKNOWN else keywordBranchSupport(frame)
+        val branch = if (group != null) frame.directOperationBranch ?: Verdict.UNKNOWN else operationBranchSupport(frame)
         val operation = instruction.describeAt(path, binding, requirement?.id, group, branch)
         val index = actions.lastIndex
         val action = actions[index]
         actions[index] = action.copy(keywordOperations = action.keywordOperations + operation)
     }
 
+    private fun addStatModification(path: String, native: JsonElement, scope: ObjectScope, branch: Verdict,
+        power: DynamicAmount, toughness: DynamicAmount, duration: StatDuration, recipient: StatRecipient,
+        prerequisites: List<String>, excludesSource: Boolean = false, groupId: String? = null, origin: String = "EFFECT") {
+        val modification = StatModification(statDirection(power), statDirection(toughness), duration, recipient,
+            excludesSource, groupId)
+        val unidentified = "Native stat recipient is unresolved".takeIf { recipient == StatRecipient.UNRESOLVED }
+        facts += MechanicalFact("$actionId|$path|STAT_MODIFICATION", card.name, face, actionId, path,
+            FactKind.STAT_MODIFICATION, "STAT_MODIFICATION", origin, scope.filter,
+            sourceZone = scope.zone ?: Zone.BATTLEFIELD.takeIf { scope.battlefield }, sourcePlayer = scope.actor,
+            confidence = branch, prerequisites = prerequisites, native = native, binding = recipient.name,
+            unresolved = listOfNotNull(unidentified, scope.unresolved).distinct(), ownerScope = scope.ownerScope,
+            statModification = modification)
+    }
+
+    private fun recordStaticStatModification(ability: ModifyStats, path: String) {
+        val filter = ability.filter
+        val recipient = when {
+            filter == GroupFilter.source() -> StatRecipient.SOURCE
+            boundedBattlefieldGroup(filter) -> StatRecipient.BATTLEFIELD_GROUP
+            else -> StatRecipient.UNRESOLVED
+        }
+        val scope = if (recipient == StatRecipient.SOURCE) {
+            ObjectScope(if (selfCreature) GameObjectFilter.Creature else GameObjectFilter.Any, actor = "YOU")
+        } else ObjectScope(filter.baseFilter, actor = when (filter.baseFilter.controllerPredicate) {
+            ControllerPredicate.ControlledByYou -> "YOU"
+            ControllerPredicate.ControlledByOpponent -> "OPPONENT"
+            else -> "ANY"
+        })
+        addStatModification(path, actionNative, scope, Verdict.MATCH, DynamicAmount.Fixed(ability.powerBonus),
+            DynamicAmount.Fixed(ability.toughnessBonus), StatDuration.ONGOING, recipient,
+            listOf("The static ability must be active and the permanent must qualify"), filter.excludeSelf,
+            origin = "STATIC")
+    }
+
+    private fun recordResolvingStatModification(effect: ModifyStatsEffect, path: String, frame: Frame) {
+        val target = effect.target
+        val requirement = if (target is EffectTarget.BoundVariable) frame.targets.singleOrNull { it.id == target.name }
+            else targetRequirement(target, frame)
+        val group = frame.directOperationGroup?.takeIf { it.operationPath == path && target == EffectTarget.IterationEntity }
+        val key = requirement?.id?.let { "target:$it" } ?: target.toString()
+        val recipient = when {
+            frame.delayed || frame.movementTargets.containsKey(key) -> StatRecipient.UNRESOLVED
+            group != null -> StatRecipient.BATTLEFIELD_GROUP
+            target == EffectTarget.Self && frame.selfZone == Zone.BATTLEFIELD -> StatRecipient.SOURCE
+            frame.rootTargetSelection && requirement is TargetObject && requirement.filter.zone == Zone.BATTLEFIELD &&
+                requirement.filter.alternatives.isEmpty() && !requirement.unlimited && requirement.count == 1 &&
+                requirement.dynamicMinCount == null && requirement.dynamicMaxCount == null -> StatRecipient.ANNOUNCED_TARGET
+            else -> StatRecipient.UNRESOLVED
+        }
+        val scope = targetScope(target, frame, selfCreature)
+        val controller = when (scope.filter.controllerPredicate) {
+            ControllerPredicate.ControlledByYou -> frame.actor
+            ControllerPredicate.ControlledByOpponent -> if (frame.actor == "YOU") "OPPONENT" else "UNKNOWN"
+            else -> if (recipient == StatRecipient.ANNOUNCED_TARGET) "ANY" else scope.actor
+        }
+        val action = actionNative as? JsonObject
+        val anyPlayerMayActivate = (action?.get("restrictions") as? JsonArray).orEmpty().any {
+            (it as? JsonObject)?.get("type") == JsonPrimitive("AnyPlayerMay")
+        }
+        val sourceControl = if (recipient == StatRecipient.SOURCE &&
+            (anyPlayerMayActivate || action?.get("controlledByTriggeringEntityController") == JsonPrimitive(true)))
+            "UNKNOWN" else controller
+        val branch = if (group == null) operationBranchSupport(frame) else frame.directOperationBranch ?: Verdict.UNKNOWN
+        val duration = if (effect.duration == Duration.EndOfTurn) StatDuration.TURN_CLEANUP else StatDuration.OTHER
+        addStatModification(path, effect.tree(), scope.copy(actor = sourceControl), branch, effect.powerModifier,
+            effect.toughnessModifier, duration, recipient, frame.assumptions, group?.excludesSource == true, group?.id)
+    }
+
     private fun walk(e: Effect,path: String,frame: Frame, numbers: QuantitySequence? = null) {
+        if (e is ModifyStatsEffect) recordResolvingStatModification(e, path, frame)
         recordKeywordOperation(e, path, frame)
         recordCapturedQuantities(e, path, frame, numbers)
         numbers?.advance(e)
@@ -1725,10 +1795,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     }
                 val owner = actions.lastIndex
                 val firstFact = facts.size
-                val keywordGroup = group?.takeIf { e.body.keywordInstruction() != null }
+                val directGroup = group?.takeIf { e.body is ModifyStatsEffect || e.body.keywordInstruction() != null }
                 walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false,
-                    groupCounterRecipient=groupCounter, keywordGroup=keywordGroup,
-                    keywordGroupBranch=keywordGroup?.let { keywordBranchSupport(frame) }))
+                    groupCounterRecipient=groupCounter, directOperationGroup=directGroup,
+                    directOperationBranch=directGroup?.let { operationBranchSupport(frame) }))
                 if (group != null) {
                     val action = actions[owner]
                     val links = facts.subList(firstFact, facts.size).filter {

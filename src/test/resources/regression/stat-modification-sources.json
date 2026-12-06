@@ -1,0 +1,136 @@
+{
+  "application": "a67375eee343b8f6653312aff61a51a39b94d477",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "oracleSnapshot": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "cases": {
+    "Giant Growth": {
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/GiantGrowth.kt",
+      "nativeLfSha256": "18c15366d1f6c24b33daa75220e23b3fea2f70e2ecd195e46c8bd1c7cf0ed060",
+      "nativeSet": "lea",
+      "nativeCollector": "197",
+      "oracleId": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+      "printingId": "fd1f95bf-48ea-455a-8a6c-0249b11c8900",
+      "sourceSet": "msh",
+      "sourceCollector": "167",
+      "oracleText": "Target creature gets +3/+3 until end of turn.",
+      "nativeRulings": [],
+      "declarationRoot": "script.spellEffect",
+      "expectation": "A selected creature can get +3/+3 until cleanup, including either player's creature."
+    },
+    "Disfigure": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/Disfigure.kt",
+      "nativeLfSha256": "16262432d7bc9b00431f3a85a58fc31037c057a8a5d2d709f899f33e274bdf03",
+      "nativeSet": "zen",
+      "nativeCollector": "87",
+      "oracleId": "77eafe49-b9c5-461d-89c5-cec217dd2974",
+      "printingId": "aaa9c6f1-3938-448b-bdc3-22420c5984d3",
+      "sourceSet": "bro",
+      "sourceCollector": "91",
+      "oracleText": "Target creature gets -2/-2 until end of turn.",
+      "nativeRulings": [],
+      "declarationRoot": "script.spellEffect",
+      "expectation": "The selected creature gets -2/-2 until cleanup. The modifier alone does not assert a death."
+    },
+    "Flowstone Giant": {
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/tmp/cards/FlowstoneGiant.kt",
+      "nativeLfSha256": "df3add17a6b3244f85e83d748e8d0d5e641741cae63bdde93e06059b44950f7e",
+      "nativeSet": "tmp",
+      "nativeCollector": "174",
+      "oracleId": "f9558fa5-2513-47e0-9af9-85db5cae4146",
+      "printingId": "46e8240a-d882-4f60-8960-1856284e04a0",
+      "sourceSet": "tmp",
+      "sourceCollector": "174",
+      "oracleText": "{R}: This creature gets +2/-2 until end of turn.",
+      "nativeRulings": [],
+      "declarationRoot": "script.activatedAbilities[0].effect",
+      "expectation": "One self-relative activation gives +2/-2 until cleanup. The two axes have opposite directions."
+    },
+    "Castle Embereth": {
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/eld/cards/CastleEmbereth.kt",
+      "nativeLfSha256": "6cb8bbe067e74b2cd4d3150a7d2017ccb32c6c8fad36dd6b1448e24b5ca70c7c",
+      "nativeSet": "eld",
+      "nativeCollector": "239",
+      "oracleId": "91fbb25b-8521-483f-88b0-77778d25f7fd",
+      "printingId": "337f2d97-b317-4c10-b151-7acccf38fca8",
+      "sourceSet": "tdc",
+      "sourceCollector": "347",
+      "oracleText": "This land enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{1}{R}{R}, {T}: Creatures you control get +1/+0 until end of turn.",
+      "nativeRulings": [],
+      "declarationRoot": "script.activatedAbilities[1].effect",
+      "expectation": "Controlled creatures can each get +1/+0 until cleanup."
+    },
+    "Goblin Chieftain": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/GoblinChieftain.kt",
+      "nativeLfSha256": "cad31dfe31a70ad6a646f05bf45510bd756cfcf47dbf7efdd3a947ff0ce1bcd5",
+      "nativeSet": "m10",
+      "nativeCollector": "139",
+      "oracleId": "368b4052-174e-4458-a6e6-eaf8093aa0fe",
+      "printingId": "89fcc35b-76fa-4408-8620-a1e11b2caf1f",
+      "sourceSet": "jmp",
+      "sourceCollector": "324",
+      "oracleText": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nOther Goblin creatures you control get +1/+1 and have haste.",
+      "nativeRulings": [],
+      "declarationRoot": "script.staticAbilities[0]",
+      "expectation": "Other controlled Goblin creatures get an ongoing +1/+1. The source exclusion and subtype are literal."
+    },
+    "Might of the Masses": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/roe/cards/MightOfTheMasses.kt",
+      "nativeLfSha256": "e835b5c2b3b80e12ea5d497aa578ca961af5c98bef2458a21e438baac0496371",
+      "nativeSet": "roe",
+      "nativeCollector": "196",
+      "oracleId": "f73416a8-40e5-4791-948f-147ef2221ee7",
+      "printingId": "9900f47d-e1ec-411d-92f3-aed8e01ee535",
+      "sourceSet": "2xm",
+      "sourceCollector": "176",
+      "oracleText": "Target creature gets +1/+1 until end of turn for each creature you control.",
+      "nativeRulings": [],
+      "declarationRoot": "script.spellEffect",
+      "expectation": "Either player's selected creature gets a bonus equal to the number of creatures the spell controller controls. Zero and positive are both possible."
+    },
+    "Turn to Frog": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m12/cards/TurnToFrog.kt",
+      "nativeLfSha256": "c9aa9811eadd14ec63dfc9d0c66b6d173de606bc5b2d7c6d50d1ebf8eb5e0d78",
+      "nativeSet": "m12",
+      "nativeCollector": "78",
+      "oracleId": "74c4c1e2-c50d-4c8f-889a-0d5674dc6d67",
+      "printingId": "5c2410cc-4094-48c4-a219-b4fc385b3746",
+      "sourceSet": "clu",
+      "sourceCollector": "103",
+      "oracleText": "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+      "nativeRulings": [
+        [
+          "2014-07-18",
+          "The creature will lose all other colors and creature types, but it will retain any other card types (such as artifact) or supertypes (such as legendary) it may have."
+        ],
+        [
+          "2014-07-18",
+          "Turn to Frog overwrites all previous effects that set the creature's base power and toughness to specific values. Any power- or toughness-setting effects that start to apply after Turn to Frog resolves will overwrite this effect."
+        ],
+        [
+          "2014-07-18",
+          "If the affected creature gains an ability after Turn to Frog resolves, it will keep that ability."
+        ],
+        [
+          "2014-07-18",
+          "Effects that modify a creature's power and/or toughness, such as the effect of Titanic Growth, will apply to the creature no matter when they started to take effect. The same is true for any counters that change its power and/or toughness and effects that switch its power and toughness."
+        ]
+      ],
+      "declarationRoot": "script.spellEffect",
+      "expectation": "Sets base power and toughness to 1/1. This is not a signed additive modifier."
+    },
+    "Steel Overseer": {
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/SteelOverseer.kt",
+      "nativeLfSha256": "1eff84424d36439512351fca021e4d54178aa540d3e1ea73828b27d316fe4837",
+      "nativeSet": "m11",
+      "nativeCollector": "214",
+      "oracleId": "986ae327-f433-4c58-93dc-afc544b9bfcb",
+      "printingId": "7601fbf2-916f-44b2-837a-201fd8304613",
+      "sourceSet": "eoc",
+      "sourceCollector": "144",
+      "oracleText": "{T}: Put a +1/+1 counter on each artifact creature you control.",
+      "nativeRulings": [],
+      "declarationRoot": "script.activatedAbilities[0].effect",
+      "expectation": "Places +1/+1 counters on controlled artifact creatures. The instruction is not a direct additive stat modifier."
+    }
+  }
+}
