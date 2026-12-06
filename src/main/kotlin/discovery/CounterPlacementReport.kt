@@ -6,7 +6,8 @@ import dev.mtg.assistant.Catalog
 
 internal fun counterPlacementReport(catalog: Catalog, commander: String, identity: List<String>, query: String?,
     eligibility: List<EligibilityEvidence>, counts: Map<String, Int>, extracted: PathwayExtractor, inputCards: List<String>,
-    configuration: FocusedConfiguration.Counters? = null): DiscoveryReport {
+    configuration: FocusedConfiguration.Counters? = null,
+    characteristic: FocusedConfiguration.Characteristics? = null): DiscoveryReport {
     val byName = eligibility.associateBy { it.card }
     val artifact = configuration?.recipient == PlacementRecipient.ARTIFACT
     val recipients = Requirements(creature = !artifact, controller = Controller.YOU)
@@ -31,13 +32,20 @@ internal fun counterPlacementReport(catalog: Catalog, commander: String, identit
             localSupport = if (verdict == Verdict.UNKNOWN) SupportStatus.PARTIALLY_SUPPORTED else SupportStatus.SUPPORTED,
             counterPlacement = placement, counterModifier = modifier)
     }
-    val results = extracted.counterPlacements.map {
+    val results = extracted.counterPlacements.asSequence().filter {
+        characteristic == null || it.type == CounterType.PLUS_ONE_PLUS_ONE || it.type == CounterType.MINUS_ONE_MINUS_ONE
+    }.map {
         val sourceTypes = if (it.target == EffectTarget.Self && it.recipient.sourceCreature != null)
             extracted.counterSourceTypes[it.action.card to it.action.face] else null
-        row(it.action, Contribution.COUNTER_PLACEMENT, counterPlacementDecisions(it, question.type, recipients, artifact, sourceTypes), placement = it)
-    } + extracted.counterModifiers.map {
-        row(it.action, Contribution.COUNTER_MODIFICATION, counterModifierDecisions(it, question, artifact,
-            extracted.counterSourceTypes[it.action.card to it.action.face]), modifier = it)
+        val decisions = if (characteristic != null) characteristic.placementDecisions(it, catalog.creatureRecipients, sourceTypes,
+            extracted.counterGroupContexts[it.action.actionId to it.action.path])
+            else counterPlacementDecisions(it, question.type, recipients, artifact, sourceTypes)
+        row(it.action, Contribution.COUNTER_PLACEMENT, decisions, placement = it)
+    }.toList() + extracted.counterModifiers.map {
+        val sourceTypes = extracted.counterSourceTypes[it.action.card to it.action.face]
+        val decisions = if (characteristic != null) characteristic.modifierDecisions(it, catalog.creatureRecipients, sourceTypes)
+            else counterModifierDecisions(it, question, artifact, sourceTypes)
+        row(it.action, Contribution.COUNTER_MODIFICATION, decisions, modifier = it)
     }
     val matches = results.filter { it.verdict == Verdict.MATCH }
     return DiscoveryReport(objective = COUNTER_OBJECTIVE, commander = commander, allowedIdentity = identity, conventionalQuery = query,

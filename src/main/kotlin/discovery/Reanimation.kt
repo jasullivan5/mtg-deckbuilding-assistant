@@ -14,6 +14,8 @@ fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String
     if(objective==DEATH_HISTORY_OBJECTIVE) return stateBeneficiaryReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards)
     if(objective==COUNTER_OBJECTIVE) return counterPlacementReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards,
         configuration as? FocusedConfiguration.Counters)
+    if (configuration is FocusedConfiguration.Characteristics)
+        return characteristicModificationReport(catalog, commander, identity, query, eligibility, counts, extracted, inputCards, configuration)
     val tokens=objective=="create-creature-tokens"
     val tokenConfiguration = configuration as? FocusedConfiguration.Tokens
     val genericTokens = tokenConfiguration != null && tokenConfiguration.tokenType != CreatedTokenType.CREATURE

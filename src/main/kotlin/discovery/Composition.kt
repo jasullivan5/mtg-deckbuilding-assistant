@@ -19,7 +19,8 @@ enum class FocusedObjective(val id: String) {
     @SerialName("create-creature-tokens") TOKENS("create-creature-tokens"),
     @SerialName(DEATH_HISTORY_OBJECTIVE) DEATH_HISTORY(DEATH_HISTORY_OBJECTIVE),
     @SerialName(GRAVEYARD_CREATURE_OBJECTIVE) GRAVEYARD(GRAVEYARD_CREATURE_OBJECTIVE),
-    @SerialName(COUNTER_OBJECTIVE) COUNTERS(COUNTER_OBJECTIVE)
+    @SerialName(COUNTER_OBJECTIVE) COUNTERS(COUNTER_OBJECTIVE),
+    @SerialName(CHARACTERISTIC_OBJECTIVE) CHARACTERISTICS(CHARACTERISTIC_OBJECTIVE)
 }
 
 @Serializable enum class AttributeSelector(val cardType: CardType?) {
@@ -55,6 +56,9 @@ private val CompositionComponent.key: String get() = when (this) {
             "Select one or two focused objectives."
         }
         require(terms.count { it.component is CompositionComponent.Attribute } <= 2) { "Select at most two attributes." }
+        require(terms.none { it.component == CompositionComponent.Focused(FocusedObjective.CHARACTERISTICS) }) {
+            "Configure the characteristic modification component."
+        }
         require(terms.any { it.role == CompositionRole.INCLUDE }) { "Use Include for at least one component." }
         require(terms.count { it.role == CompositionRole.REQUIRE } <= 2) { "Use at most two Require components." }
         require(terms.count { it.role == CompositionRole.EXCLUDE } <= 1) { "Use at most one Exclude component." }

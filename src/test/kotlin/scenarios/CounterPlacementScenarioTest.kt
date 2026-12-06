@@ -16,6 +16,24 @@ class CounterPlacementScenarioTest : FunSpec({
     fun card(name: String) = checkNotNull(catalog.card(name))
     val plus = CounterType.PLUS_ONE_PLUS_ONE
 
+    test("Steel Overseer places one counter per controlled artifact creature") {
+        val overseer = card("Steel Overseer")
+        val ordinary = card("Walking Corpse")
+        val d = scenarioDriver(overseer, ordinary)
+        val me = d.player1
+        val source = d.putCreatureOnBattlefield(me, overseer.name)
+        val other = d.putCreatureOnBattlefield(me, overseer.name)
+        d.putCreatureOnBattlefield(d.player2, overseer.name)
+        d.putCreatureOnBattlefield(me, ordinary.name)
+        d.removeSummoningSickness(source)
+
+        d.submit(ActivateAbility(me, source, overseer.activatedAbilities.single().id)).error shouldBe null
+        d.resolvePendingActions()
+        val placements = d.events.filterIsInstance<CountersAddedEvent>().filter { it.counterType == plus }
+        placements.associate { it.entityId to it.amount } shouldBe mapOf(source to 1, other to 1)
+        placements.size shouldBe 2
+    }
+
     test("Doubling Season doubles Jace Beleren's entry but skips the loyalty cost") {
         val season = card("Doubling Season")
         val jace = card("Jace Beleren")

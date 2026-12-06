@@ -39,7 +39,7 @@ enum class PlacementOrigin { EFFECT, COST, TURN_BASED, UNKNOWN }
     val battlefield: Boolean = true,
     val unresolved: String? = null
 ) {
-    private fun scope() = ObjectScope(
+    internal fun scope() = ObjectScope(
         filter, actor = controller, printedSelfCreature = sourceCreature,
         battlefield = battlefield, unresolved = unresolved
     )
@@ -103,7 +103,11 @@ fun counterPlacementDecisions(fact: CounterPlacement, type: CounterType, recipie
     )
 
 fun counterModifierDecisions(fact: CounterPlacementModifier, question: CounterQuestion,
-                             artifact: Boolean = false, sourceTypes: Set<CardType>? = null): List<Decision> {
+                             artifact: Boolean = false, sourceTypes: Set<CardType>? = null): List<Decision> =
+    counterModifierDecisions(fact, question, fact.recipientCompatibility(question.recipient, artifact, sourceTypes), artifact)
+
+internal fun counterModifierDecisions(fact: CounterPlacementModifier, question: CounterQuestion,
+                                      recipientVerdict: Verdict, artifact: Boolean = false): List<Decision> {
     val event = fact.pattern as? EventPattern.CounterPlacementEvent
     val counterType = when {
         event == null -> Verdict.UNKNOWN
@@ -119,7 +123,7 @@ fun counterModifierDecisions(fact: CounterPlacementModifier, question: CounterQu
     }
     val decisions = listOf(
         Decision("modified-counter-type", counterType, "MECHANICAL", fact.pattern.description),
-        Decision("modified-recipient", fact.recipientCompatibility(question.recipient, artifact, sourceTypes), "MECHANICAL",
+        Decision("modified-recipient", recipientVerdict, "MECHANICAL",
             (if (artifact) "Artifact recipient under your control. Native pattern: " else "") +
                 (event?.recipient?.description ?: "Uninterpreted placement pattern")),
         Decision("positive-original-placement", if (question.amount != null && question.amount <= 0) Verdict.NO_MATCH else Verdict.MATCH,

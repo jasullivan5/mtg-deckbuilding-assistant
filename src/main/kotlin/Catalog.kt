@@ -11,6 +11,7 @@ import com.wingedsheep.search.SearchService
 class Catalog(extensionDefinitions: List<dev.mtg.assistant.extensions.ExtensionDefinition> = dev.mtg.assistant.extensions.Extensions.all,
     private val correctionPlan: () -> dev.mtg.assistant.eligibility.CorrectionPlan? = { dev.mtg.assistant.eligibility.ApprovedEligibility.plan }) {
     val eligibility by lazy { dev.mtg.assistant.eligibility.EligibilityResolver(dev.mtg.assistant.discovery.physicalCards(cards),correctionPlan()) }
+    internal val creatureRecipients by lazy { dev.mtg.assistant.discovery.CreatureRecipientCompatibility(cards) }
     private val origins = mutableMapOf<String, dev.mtg.assistant.extensions.Provenance>()
     fun provenance(name: String) = origins[name] ?: dev.mtg.assistant.extensions.Provenance("UPSTREAM_ARGENTUM", dev.mtg.assistant.discovery.ARGENTUM_REPOSITORY_URL + "/tree/" + dev.mtg.assistant.discovery.ARGENTUM_SHA)
     private val reviews = mutableMapOf<String, dev.mtg.assistant.extensions.DefinitionReview>()

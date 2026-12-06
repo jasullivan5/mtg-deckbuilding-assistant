@@ -92,7 +92,7 @@ internal enum class FocusedExtraction {
 internal fun focusedExtraction(objective: String): FocusedExtraction = when (objective) {
     GRAVEYARD_CREATURE_OBJECTIVE -> FocusedExtraction.GRAVEYARD
     DEATH_HISTORY_OBJECTIVE -> FocusedExtraction.STATE_DEPENDENCIES
-    COUNTER_OBJECTIVE -> FocusedExtraction.COUNTERS
+    COUNTER_OBJECTIVE, CHARACTERISTIC_OBJECTIVE -> FocusedExtraction.COUNTERS
     else -> FocusedExtraction.STANDARD
 }
 

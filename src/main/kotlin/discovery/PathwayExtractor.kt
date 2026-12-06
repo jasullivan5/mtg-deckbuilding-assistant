@@ -218,6 +218,7 @@ internal fun deathDependency(c: Condition): Pair<Verdict,ObjectScope> = when(c) 
 class PathwayExtractor(private val inspectCardEntries: Boolean = false, private val inspectStateDependencies: Boolean = false,
                        private val inspectCounters: Boolean = false) {
     val counterPlacements = mutableListOf<CounterPlacement>()
+    internal val counterGroupContexts = mutableMapOf<Pair<String, String>, Pair<GroupOperationRecipient, Verdict>>()
     internal val counterSourceTypes = mutableMapOf<Pair<String, String>, Set<CardType>>()
     internal val tokenSubjects = mutableMapOf<String, CreatedTokenSubject>()
     val counterModifiers = mutableListOf<CounterPlacementModifier>()
@@ -261,7 +262,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     })
 
     fun extract(cards: List<CardDefinition>): PathwayExtractor {
-        counterPlacements.clear(); counterModifiers.clear()
+        counterPlacements.clear(); counterModifiers.clear(); counterGroupContexts.clear()
         counterSourceTypes.clear()
         tokenSubjects.clear()
         pathways.clear(); actions.clear(); unsupported.clear(); structuralSupport.clear(); facts.clear(); eventOutcomes.clear(); selfReturns.clear(); stateDependencies.clear()
@@ -1283,7 +1284,12 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             prerequisites, frame.classAvailability), type, amount, PlacementTiming.RESOLUTION, recipient, target, frame.targets,
             frame.optional || requirement?.optional == true || effect is AddCountersUpToEffect,
             quantity, context)
-        if (inspectCounters) counterPlacements += placement
+        if (inspectCounters) {
+            counterPlacements += placement
+            frame.directOperationGroup?.takeIf { it.operationPath == path && target == EffectTarget.IterationEntity }?.let {
+                counterGroupContexts[actionId to path] = it to (frame.directOperationBranch ?: Verdict.UNKNOWN)
+            }
+        }
         val checkpoint = event?.let { recordTriggeredPlacement(placement, it, frame, requirement) }
         recordCounterSupport(path, effect, if (inspectCounters) counterSupportConfidence(context, quantity, recipient)
             else all(listOf(context, quantity, checkpoint ?: Verdict.UNKNOWN)))
@@ -1795,7 +1801,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     }
                 val owner = actions.lastIndex
                 val firstFact = facts.size
-                val directGroup = group?.takeIf { e.body is ModifyStatsEffect || e.body.keywordInstruction() != null }
+                val directGroup = group?.takeIf { e.body is ModifyStatsEffect || e.body.keywordInstruction() != null ||
+                    inspectCounters && (e.body is AddCountersEffect || e.body is AddDynamicCountersEffect) }
                 walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false,
                     groupCounterRecipient=groupCounter, directOperationGroup=directGroup,
                     directOperationBranch=directGroup?.let { operationBranchSupport(frame) }))

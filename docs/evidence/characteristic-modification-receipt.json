@@ -1,0 +1,667 @@
+{
+  "application": "913b6e409e10d40289c592e3e7fed5099fca6c4f",
+  "completeTestRevision": "1e6e1a5bdd7e571420b17d021941551452e1ac5a",
+  "engine": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+  "java": 25,
+  "heapLimitMiB": 1024,
+  "verification": {
+    "kotlinTests": 1064,
+    "suites": 155,
+    "skipped": 0,
+    "browser": 43
+  },
+  "predefinedComparisons": {
+    "judith-create-creature-tokens": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 840,
+      "exactBytes": true,
+      "sha256": "40cd169c2dfdea36c2f6c05027931e18cc84c478f7849187a22810276fe5ad7b"
+    },
+    "judith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 22,
+      "exactBytes": true,
+      "sha256": "28c32b75d11ae38281aea4edaf54fb1d1208017d3e21d8ac2c54c8c1b27c25fe"
+    },
+    "judith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 4552,
+      "exactBytes": true,
+      "sha256": "2838b4bfc1bff1d2ddb398e89bfea16577d0d70a7c078f0b674407f32948cf06"
+    },
+    "judith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 728,
+      "exactBytes": true,
+      "sha256": "44bd2fd19a06a337f9fadf86214cfe792bc8acca25d8a32cc470d547c6bca9c5"
+    },
+    "judith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 2675,
+      "exactBytes": true,
+      "sha256": "9361c27575201f3aea1fb490c5a332ef7ed3b406374d80edac6a81767406c4e7"
+    },
+    "judith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 7728,
+      "resultRows": 1811,
+      "exactBytes": true,
+      "sha256": "4fea2735d983667fdded4a5b7896e3a2c3e663f92c0efe007c2741946401aa06"
+    },
+    "kenrith-create-creature-tokens": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2520,
+      "exactBytes": true,
+      "sha256": "fbfcd6a2679e7d5b1cc17d9fd311c7666471ddaa6d97e55211f4559db0a04c92"
+    },
+    "kenrith-creature-died-this-turn": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 42,
+      "exactBytes": true,
+      "sha256": "5a16e3a519567c10251023ae9b69776cf9697a1d3090e50504c4354347839515"
+    },
+    "kenrith-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7875,
+      "exactBytes": true,
+      "sha256": "b4cd56fc71501431144dbd254d9e92a4622293cf05293f9c5917fc75ffe78b32"
+    },
+    "kenrith-place-plus-one-counters": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 2549,
+      "exactBytes": true,
+      "sha256": "e65df266213c4ae15669059208674b64a94166904f631e6acebcc1e7b2697959"
+    },
+    "kenrith-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 7370,
+      "exactBytes": true,
+      "sha256": "d4ca6eabc22f80195a7df8f5c157eba0ee0b6e02bf86541d1062ada3679e889a"
+    },
+    "kenrith-stock-own-graveyard": {
+      "eligiblePhysicalCards": 20143,
+      "resultRows": 3334,
+      "exactBytes": true,
+      "sha256": "7bcbd3986d3c3ec4f8a99a8259f91bf6dea39cc1547fcd77783976e27226086f"
+    },
+    "krenko-create-creature-tokens": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 463,
+      "exactBytes": true,
+      "sha256": "651b656ce6edfe22682481d097faf6ad917131ec22f89879d96cf45bfbeba127"
+    },
+    "krenko-creature-died-this-turn": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2,
+      "exactBytes": true,
+      "sha256": "d673ccfc076eda0a1e31ff011e1e173c616d2deeccac68db18a0fb086a1fa03d"
+    },
+    "krenko-own-nontoken-creature-deaths": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 2342,
+      "exactBytes": true,
+      "sha256": "026acebbcc0251f22546643a23863c29b86b2b2a0e75bcb18fea683cd9e8ea24"
+    },
+    "krenko-place-plus-one-counters": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 360,
+      "exactBytes": true,
+      "sha256": "737385e9de48a3b1a2b083292c1c373b52762f3075f9e056f61aea3c04057124"
+    },
+    "krenko-reanimate-own-creatures": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 1061,
+      "exactBytes": true,
+      "sha256": "6f808249c713f0b84322f3e6725ad7fecc4e0a004500192dd30a204064814220"
+    },
+    "krenko-stock-own-graveyard": {
+      "eligiblePhysicalCards": 4308,
+      "resultRows": 790,
+      "exactBytes": true,
+      "sha256": "0406836dbe752fa7455f6c32ff35462e0252ea5e9aac6e795fe19fcc198f48c0"
+    }
+  },
+  "configuredReplays": {
+    "intersection": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 159,
+        "UNRESOLVED": 16209,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 3769,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "mixed-walker-settings": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 2298,
+        "UNRESOLVED": 17833,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 6,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "token-broad": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 1935,
+        "UNRESOLVED": 18182,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 20,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "charge": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 29,
+        "UNRESOLVED": 17925,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2183,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "same-event-require": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 19,
+        "UNRESOLVED": 19086,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1032,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "token-responds": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 63,
+        "UNRESOLVED": 19327,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 747,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "any-responds": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 389,
+        "UNRESOLVED": 19722,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 26,
+        "OUTSIDE_SCOPE": 1562
+      }
+    },
+    "any-all": {
+      "population": 20137,
+      "counts": {
+        "CONFIRMED": 3197,
+        "UNRESOLVED": 15742,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      }
+    }
+  },
+  "runtime": {
+    "power": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 1676,
+        "UNEXAMINED": 15580,
+        "MATCH": 2320,
+        "NO_MATCH": 561
+      },
+      "statuses": {
+        "CONFIRMED": 2320,
+        "UNRESOLVED": 17256,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 561,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "placement": 989,
+        "temporary": 1238,
+        "ongoing": 179,
+        "replacement": 17
+      },
+      "cardFamilyOverlaps": {
+        "placement": 931,
+        "temporary": 1192,
+        "ongoing": 175,
+        "placement+temporary": 5,
+        "replacement": 15,
+        "placement+replacement": 2
+      },
+      "serverMs": 20657,
+      "wallMs": 20679,
+      "exportMs": 261,
+      "bytes": 14181762,
+      "selectedCardMs": {
+        "Branching Evolution": 36,
+        "Castle Embereth": 22,
+        "Disfigure": 16,
+        "Flowstone Giant": 40,
+        "Giant Growth": 20,
+        "Goblin Chieftain": 45,
+        "Grizzly Bears": 31,
+        "Hardened Scales": 13,
+        "Might of the Masses": 13,
+        "Skinrender": 16,
+        "Steel Overseer": 29,
+        "Travel Preparations": 13,
+        "Turn to Frog": 14
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 621568K, used 370259K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power-temporary": {
+      "input": 20137,
+      "component": {
+        "NO_MATCH": 2806,
+        "UNEXAMINED": 15580,
+        "UNKNOWN": 554,
+        "MATCH": 1197
+      },
+      "statuses": {
+        "CONFIRMED": 1197,
+        "UNRESOLVED": 16134,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2806,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 1238
+      },
+      "cardFamilyOverlaps": {
+        "temporary": 1197
+      },
+      "serverMs": 14739,
+      "wallMs": 14742,
+      "exportMs": 168,
+      "bytes": 14205675,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 621568K, used 406323K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power-ongoing": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 520,
+        "NO_MATCH": 3862,
+        "UNEXAMINED": 15580,
+        "MATCH": 175
+      },
+      "statuses": {
+        "CONFIRMED": 175,
+        "UNRESOLVED": 16100,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 3862,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "ongoing": 179
+      },
+      "cardFamilyOverlaps": {
+        "ongoing": 175
+      },
+      "serverMs": 13611,
+      "wallMs": 13627,
+      "exportMs": 159,
+      "bytes": 14224331,
+      "selectedCardMs": {
+        "Branching Evolution": 33,
+        "Castle Embereth": 30,
+        "Disfigure": 29,
+        "Flowstone Giant": 30,
+        "Giant Growth": 37,
+        "Goblin Chieftain": 13,
+        "Grizzly Bears": 12,
+        "Hardened Scales": 12,
+        "Might of the Masses": 33,
+        "Skinrender": 28,
+        "Steel Overseer": 30,
+        "Travel Preparations": 13,
+        "Turn to Frog": 13
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 621568K, used 374081K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "opposing-toughness-down": {
+      "input": 20137,
+      "component": {
+        "NO_MATCH": 4173,
+        "UNEXAMINED": 15580,
+        "UNKNOWN": 193,
+        "MATCH": 191
+      },
+      "statuses": {
+        "CONFIRMED": 191,
+        "UNRESOLVED": 15773,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 4173,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "temporary": 165,
+        "placement": 22,
+        "ongoing": 7
+      },
+      "cardFamilyOverlaps": {
+        "temporary": 162,
+        "placement": 22,
+        "ongoing": 7
+      },
+      "serverMs": 13222,
+      "wallMs": 13225,
+      "exportMs": 136,
+      "bytes": 14225005,
+      "selectedCardMs": {
+        "Branching Evolution": 25,
+        "Castle Embereth": 31,
+        "Disfigure": 30,
+        "Flowstone Giant": 29,
+        "Giant Growth": 31,
+        "Goblin Chieftain": 29,
+        "Grizzly Bears": 12,
+        "Hardened Scales": 32,
+        "Might of the Masses": 30,
+        "Skinrender": 35,
+        "Steel Overseer": 23,
+        "Travel Preparations": 31,
+        "Turn to Frog": 12
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 621568K, used 339867K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "any-power-up": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 1685,
+        "UNEXAMINED": 15580,
+        "MATCH": 2322,
+        "NO_MATCH": 550
+      },
+      "statuses": {
+        "CONFIRMED": 2322,
+        "UNRESOLVED": 17265,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 550,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "placement": 991,
+        "temporary": 1238,
+        "ongoing": 179,
+        "replacement": 17
+      },
+      "cardFamilyOverlaps": {
+        "placement": 933,
+        "temporary": 1192,
+        "ongoing": 175,
+        "placement+temporary": 5,
+        "replacement": 15,
+        "placement+replacement": 2
+      },
+      "serverMs": 13015,
+      "wallMs": 13031,
+      "exportMs": 157,
+      "bytes": 14181691,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 621568K, used 406582K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "judith": {
+      "input": 7725,
+      "component": {
+        "UNEXAMINED": 6018,
+        "UNKNOWN": 600,
+        "MATCH": 777,
+        "NO_MATCH": 330
+      },
+      "statuses": {
+        "CONFIRMED": 777,
+        "UNRESOLVED": 6618,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 330,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "pathwayFamilies": {
+        "temporary": 509,
+        "placement": 237,
+        "ongoing": 51,
+        "replacement": 1
+      },
+      "cardFamilyOverlaps": {
+        "temporary": 496,
+        "placement": 228,
+        "placement+temporary": 1,
+        "ongoing": 51,
+        "replacement": 1
+      },
+      "serverMs": 5150,
+      "wallMs": 5153,
+      "exportMs": 119,
+      "bytes": 11540094,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 621568K, used 447792K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "krenko": {
+      "input": 4306,
+      "component": {
+        "UNEXAMINED": 3415,
+        "UNKNOWN": 397,
+        "MATCH": 453,
+        "NO_MATCH": 41
+      },
+      "statuses": {
+        "CONFIRMED": 453,
+        "UNRESOLVED": 3812,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 41,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "pathwayFamilies": {
+        "temporary": 341,
+        "placement": 107,
+        "ongoing": 21
+      },
+      "cardFamilyOverlaps": {
+        "temporary": 330,
+        "placement": 101,
+        "placement+temporary": 1,
+        "ongoing": 21
+      },
+      "serverMs": 2544,
+      "wallMs": 2567,
+      "exportMs": 120,
+      "bytes": 10808632,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 621568K, used 376829K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power-or-tokens": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 1676,
+        "UNEXAMINED": 15580,
+        "MATCH": 2320,
+        "NO_MATCH": 561
+      },
+      "statuses": {
+        "CONFIRMED": 3703,
+        "UNRESOLVED": 16428,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 6,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "placement": 989,
+        "temporary": 1238,
+        "ongoing": 179,
+        "replacement": 17
+      },
+      "cardFamilyOverlaps": {
+        "placement": 931,
+        "temporary": 1192,
+        "ongoing": 175,
+        "placement+temporary": 5,
+        "replacement": 15,
+        "placement+replacement": 2
+      },
+      "serverMs": 26943,
+      "wallMs": 26967,
+      "exportMs": 187,
+      "bytes": 18218910,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 638976K, used 514308K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power-and-counters": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 1676,
+        "UNEXAMINED": 15580,
+        "MATCH": 2320,
+        "NO_MATCH": 561
+      },
+      "statuses": {
+        "CONFIRMED": 818,
+        "UNRESOLVED": 18207,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1112,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "placement": 989,
+        "temporary": 1238,
+        "ongoing": 179,
+        "replacement": 17
+      },
+      "cardFamilyOverlaps": {
+        "placement": 931,
+        "temporary": 1192,
+        "ongoing": 175,
+        "placement+temporary": 5,
+        "replacement": 15,
+        "placement+replacement": 2
+      },
+      "serverMs": 13292,
+      "wallMs": 13295,
+      "exportMs": 183,
+      "bytes": 18242865,
+      "selectedCardMs": {
+        "Branching Evolution": 44,
+        "Castle Embereth": 31,
+        "Disfigure": 53,
+        "Flowstone Giant": 38,
+        "Giant Growth": 45,
+        "Goblin Chieftain": 31,
+        "Grizzly Bears": 31,
+        "Hardened Scales": 18,
+        "Might of the Masses": 41,
+        "Skinrender": 45,
+        "Steel Overseer": 50,
+        "Travel Preparations": 37,
+        "Turn to Frog": 31
+      },
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 638976K, used 497496K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power-and-creature": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 1676,
+        "UNEXAMINED": 15580,
+        "MATCH": 2320,
+        "NO_MATCH": 561
+      },
+      "statuses": {
+        "CONFIRMED": 1685,
+        "UNRESOLVED": 9540,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 8912,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "placement": 989,
+        "temporary": 1238,
+        "ongoing": 179,
+        "replacement": 17
+      },
+      "cardFamilyOverlaps": {
+        "placement": 931,
+        "temporary": 1192,
+        "ongoing": 175,
+        "placement+temporary": 5,
+        "replacement": 15,
+        "placement+replacement": 2
+      },
+      "serverMs": 12719,
+      "wallMs": 12724,
+      "exportMs": 229,
+      "bytes": 22116788,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 638976K, used 586013K [0x00000000c0000000, 0x0000000100000000)"
+    },
+    "power-exclude-own-toughness-down": {
+      "input": 20137,
+      "component": {
+        "UNKNOWN": 1676,
+        "UNEXAMINED": 15580,
+        "MATCH": 2320,
+        "NO_MATCH": 561
+      },
+      "statuses": {
+        "CONFIRMED": 2261,
+        "UNRESOLVED": 17252,
+        "EXCLUDED": 63,
+        "NOT_SELECTED": 561,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "pathwayFamilies": {
+        "placement": 989,
+        "temporary": 1238,
+        "ongoing": 179,
+        "replacement": 17
+      },
+      "cardFamilyOverlaps": {
+        "placement": 931,
+        "temporary": 1192,
+        "ongoing": 175,
+        "placement+temporary": 5,
+        "replacement": 15,
+        "placement+replacement": 2
+      },
+      "serverMs": 13031,
+      "wallMs": 13055,
+      "exportMs": 198,
+      "bytes": 18834397,
+      "selectedCardMs": {},
+      "sampledHeap": "garbage-first heap   total reserved 1048576K, committed 638976K, used 602539K [0x00000000c0000000, 0x0000000100000000)"
+    }
+  },
+  "recipientCoverage": {
+    "composedCardSetChecks": [
+      "union",
+      "counter intersection",
+      "printed-attribute intersection",
+      "proven exclusion"
+    ],
+    "nativeTypeSubtypeColorWitnessPaths": 201,
+    "nativeTypeSubtypeColorWitnessCards": 195,
+    "witnessExamples": [
+      [
+        "Goblin Chieftain",
+        "script.staticAbilities[0]"
+      ],
+      [
+        "Goblin King",
+        "script.staticAbilities[0]"
+      ],
+      [
+        "Lord of Atlantis",
+        "script.staticAbilities[0]"
+      ]
+    ],
+    "groupPlacementContextAmendedPaths": 86,
+    "groupPlacementContextAmendedCards": 84,
+    "overlappingReasonsOnUnresolvedDirectPaths": {
+      "binding": 742,
+      "context": 384,
+      "direction": 181,
+      "duration": 13
+    }
+  }
+}

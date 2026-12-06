@@ -77,6 +77,7 @@ fun mechanic(result: ResultEvidence): String = when {
     result.deathContribution?.mode == DeathContributionMode.GENERATES -> "Causes qualifying deaths"
     result.deathContribution?.mode == DeathContributionMode.RESPONDS -> "Responds to qualifying deaths"
     result.deathContribution?.mode == DeathContributionMode.SUPPLIES -> "Supplies creature inputs"
+    result.branch == Contribution.CHARACTERISTIC_MODIFICATION -> "Direct power or toughness modification"
     result.branch == Contribution.COUNTER_PLACEMENT -> "Places +1/+1 counters"
     result.branch == Contribution.COUNTER_MODIFICATION -> "Modifies +1/+1 counter placement"
     result.branch==Contribution.STATE_BENEFICIARY -> if(result.verdict==Verdict.MATCH) "Depends on death history" else "Death history check"
@@ -113,14 +114,53 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
 
 private fun describePathway(result: ResultEvidence, action: ActionEvidence?, configuration: FocusedConfiguration?): PathwayExplanation {
     val configuredCounter = configuration as? FocusedConfiguration.Counters
+    val characteristic = configuration as? FocusedConfiguration.Characteristics
     val death = result.deathContribution
     val deathSubject = death?.token?.subjectLabel ?: "nontoken creature you control"
     val recipientType = if (configuredCounter?.recipient == PlacementRecipient.ARTIFACT) "an artifact" else "a creature"
+    result.statModification?.let { stat ->
+        fun signed(amount: StatDirection): String? {
+            val fixed = amount.bounds.lower?.takeIf { it == amount.bounds.upper } ?: return null
+            return if (fixed >= 0) "+$fixed" else "$fixed"
+        }
+        val fixedPower = signed(stat.power)
+        val fixedToughness = signed(stat.toughness)
+        val change = if (fixedPower != null && fixedToughness != null) "$fixedPower/$fixedToughness"
+            else "a variable power or toughness adjustment"
+        val recipient = when (stat.recipient) {
+            StatRecipient.SOURCE -> "The source"
+            StatRecipient.ANNOUNCED_TARGET -> "A qualifying chosen creature"
+            StatRecipient.BATTLEFIELD_GROUP -> "Each qualifying permanent"
+            StatRecipient.UNRESOLVED -> "The native recipient"
+        }
+        val timing = when (stat.duration) {
+            StatDuration.TURN_CLEANUP -> "until end of turn"
+            StatDuration.ONGOING -> "while the static ability remains active"
+            StatDuration.OTHER -> "for the duration specified by the ability"
+        }
+        val prerequisites = result.prerequisites + action?.prerequisites.orEmpty() + listOfNotNull(
+            "Eligible recipients must match “${result.affectedScope}”.".takeUnless { stat.recipient == StatRecipient.SOURCE },
+            "The source is excluded.".takeIf { stat.excludesSource },
+            "The population used to calculate this amount must be nonempty for the requested change.".takeIf {
+                (if (characteristic?.characteristic == Characteristic.TOUGHNESS) stat.toughness else stat.power).requiresNonemptyPopulation
+            })
+        return PathwayExplanation("$recipient can receive $change $timing.", prerequisites.distinct(),
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason }, mechanic(result), change)
+    }
     result.counterPlacement?.let { fact ->
         val summary = if (fact.timing == PlacementTiming.ENTRY)
             "This placement happens as the permanent enters the battlefield. ${fact.action.description}."
         else "${fact.action.description.replace("context target 0", "the chosen target")}."
         val choices = fact.targets.map { "Native target selection: ${it.description}." }
+        val group = action?.groupOperationRecipients?.singleOrNull { it.operationPath == result.abilityPath }
+        if (characteristic != null) return PathwayExplanation(
+            group?.let { "Can place ${fact.amount.description} ${fact.type.printed} counter on each qualifying permanent." } ?: summary,
+            fact.action.prerequisites + choices + costDescriptions(action?.native.obj()?.get("cost").obj()) + listOf(
+                "Eligible recipients must match “${fact.recipient.filter.description}”.",
+                "A qualifying creature must receive the counters. Counters can remain on that object across turns. Replacement effects and cancellation can affect the stat change.") +
+                listOfNotNull("The group excludes the source.".takeIf { group?.excludesSource == true }),
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
+            "Places ${fact.type.printed} counters", "Quantity per recipient: ${fact.amount.description}")
         return PathwayExplanation(summary, fact.action.prerequisites + choices +
             "The qualifying recipient is $recipientType you control at the placement checkpoint.",
             result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
@@ -151,7 +191,8 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
                 listOfNotNull("Only placements from effects qualify. Placement costs and turn-based placements are excluded.".takeIf { fact.effectsOnly }),
             result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
             configuredCounter?.let { "Modifies ${it.counter.native.printed} counter placement" } ?: mechanic(result),
-            "Another operation must initiate the placement.")
+            if (characteristic == null) "Another operation must initiate the placement."
+            else "A separate qualifying placement must occur. The resulting counters can remain on that object across turns.")
     }
     result.conditionalCost?.let { cost ->
         val timing = if (cost.checkpoint == PaymentCheckpoint.CASTING) "casting" else "activation"

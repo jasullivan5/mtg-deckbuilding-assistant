@@ -11,15 +11,29 @@ import kotlinx.serialization.Serializable
     PLUS_ONE_PLUS_ONE(CounterType.PLUS_ONE_PLUS_ONE), CHARGE(CounterType.CHARGE)
 }
 @Serializable enum class PlacementRecipient { CREATURE, ARTIFACT }
+@Serializable enum class Characteristic { POWER, TOUGHNESS }
+@Serializable enum class ModificationDirection { INCREASE, DECREASE }
+@Serializable enum class ModificationRecipient(val controller: Controller?) {
+    CONTROLLED(Controller.YOU), OPPOSING(Controller.OPPONENT), ANY(null)
+}
+@Serializable enum class ModificationDuration { ANY, END_OF_TURN, ONGOING }
 @Serializable enum class DeathContributionMode { GENERATES, RESPONDS, SUPPLIES }
 
-/** The affected subject is controlled by YOU. The operation's actor can be independent. */
+/** Configuration describes the affected subject separately from the operation’s actor. */
 @Serializable sealed interface FocusedConfiguration {
     @Serializable @SerialName("tokens")
     data class Tokens(val tokenType: CreatedTokenType, val subtype: CreatedTokenSubtype) : FocusedConfiguration
 
     @Serializable @SerialName("counters")
     data class Counters(val counter: PlacementCounter, val recipient: PlacementRecipient) : FocusedConfiguration
+
+    @Serializable @SerialName("characteristics")
+    data class Characteristics(
+        val characteristic: Characteristic = Characteristic.POWER,
+        val direction: ModificationDirection = ModificationDirection.INCREASE,
+        val recipient: ModificationRecipient = ModificationRecipient.CONTROLLED,
+        val duration: ModificationDuration = ModificationDuration.ANY
+    ) : FocusedConfiguration
 
     @Serializable @SerialName("deaths")
     data class Deaths(val token: DeathToken = DeathToken.ANY,
@@ -31,6 +45,7 @@ import kotlinx.serialization.Serializable
 internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
     is FocusedConfiguration.Tokens -> FocusedObjective.TOKENS
     is FocusedConfiguration.Counters -> FocusedObjective.COUNTERS
+    is FocusedConfiguration.Characteristics -> FocusedObjective.CHARACTERISTICS
     is FocusedConfiguration.Deaths -> FocusedObjective.DEATHS
 }
 
@@ -41,6 +56,7 @@ internal val FocusedConfiguration.key: String get() = when (this) {
     is FocusedConfiguration.Counters ->
         if (counter == PlacementCounter.PLUS_ONE_PLUS_ONE && recipient == PlacementRecipient.CREATURE) family.id
         else "counters:${counter.name}:${recipient.name}"
+    is FocusedConfiguration.Characteristics -> "characteristics:${characteristic.name}:${direction.name}:${recipient.name}:${duration.name}"
     is FocusedConfiguration.Deaths -> "deaths:${token.name}:${modes.sorted().joinToString("+")}"
 }
 
