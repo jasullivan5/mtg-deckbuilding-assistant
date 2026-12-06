@@ -43,10 +43,11 @@ class CompositionTest : FunSpec({
             expression.copy(terms = listOf(deaths, attr(requireRole, AttributeSelector.CREATURE),
                 attr(requireRole, AttributeSelector.LAND), tokens.copy(role = requireRole))),
             expression.copy(terms = listOf(focus(include, FocusedObjective.CHARACTERISTICS))),
+            expression.copy(terms = listOf(focus(include, FocusedObjective.KEYWORDS))),
             expression.copy(schemaVersion = 2), expression.copy(commander = " ")
         )
         invalid.forEach { shouldThrow<IllegalArgumentException> { it.validate() } }
-        FocusedObjective.entries.filterNot { it == FocusedObjective.CHARACTERISTICS }.map { it.id }.toSet() shouldBe
+        FocusedObjective.entries.filterNot { it.configurationRequired }.map { it.id }.toSet() shouldBe
             dev.mtg.assistant.explorer.objectives.map { it.id }.toSet()
     }
 

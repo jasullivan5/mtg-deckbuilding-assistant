@@ -7,6 +7,7 @@ Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compos
 | Token creation | Any supported token, Creature or Artifact. Any subtype, Treasure or Zombie. Tokens enter under your control. | Supported creation on an individual token variant. A trigger or choice stays part of its prerequisites. |
 | Counter placement | +1/+1 or charge counters. Creature or Artifact recipient under your control. | Direct placement and changes to a separate impending placement. Placement on entry stays distinct from instruction or replacement timing. |
 | Power or toughness modification | Power or toughness. Increase or decrease. Your creatures, opposing creatures, or either. Any supported duration, until end of turn, or ongoing. | Direct modifiers, fixed static modifiers, qualifying stat counter placements, and increases to a separate qualifying +1/+1 counter placement. |
+| Creature keyword modification | Specific battlefield keyword. Grant or remove. Your creatures, opposing creatures, or either. Any supported duration, until end of turn, or ongoing. | Changes from resolving instructions and bounded static abilities. |
 
 ## Try these searches
 
@@ -17,7 +18,11 @@ Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compos
 
 5. Include an increase to your creatures' power. **Giant Growth** supplies a temporary bonus, **Goblin Chieftain** supplies an ongoing bonus for other Goblins you control, and **Hardened Scales** adds to a separate counter placement. To find cards with both a power contribution and a counter pathway, make counter placement a Require component. Each component can use a different ability.
 
+6. Include flying grants and add a power-increase Include. **Mighty Leap** can contribute through separate instructions. Switch to opposing hexproof removal to inspect **Shadowspear** and the prerequisite that the permanent already have hexproof.
+
 ## Subject binding and evidence
+
+The keyword component uses `{"type":"keywords","capability":"FLYING","modification":"GRANT","recipient":"CONTROLLED","duration":"ANY"}`. These values are the defaults. The capability list uses exact supported native keyword identities. Creature control and restrictions, keyword, direction, and duration must agree on one pathway. Ongoing results come from supported static abilities. Inspect exact action paths and conditions in **Original objective evidence**.
 
 The characteristic configuration uses `{"type":"characteristics","characteristic":"POWER","direction":"INCREASE","recipient":"CONTROLLED","duration":"ANY"}`. These values are the defaults. Within this component the selected characteristic, direction, recipient and duration apply to one contribution. A printed creature witnessing a known native filter establishes a possible recipient. The actual creature, controller, conditions and timing must still qualify in play. Counters qualify for **Any supported duration** and can remain on an object across turns. They have no duration of their own. [Characteristic modification results and verification](CHARACTERISTIC_MODIFICATION_OBJECTIVES.md)
 

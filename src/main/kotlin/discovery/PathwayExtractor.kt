@@ -216,10 +216,11 @@ internal fun deathDependency(c: Condition): Pair<Verdict,ObjectScope> = when(c) 
 
 /** Native objects in, individual operations out. No card names or Oracle text are inspected. */
 class PathwayExtractor(private val inspectCardEntries: Boolean = false, private val inspectStateDependencies: Boolean = false,
-                       private val inspectCounters: Boolean = false) {
+                       private val inspectCounters: Boolean = false, private val inspectKeywordRecipients: Boolean = false) {
     val counterPlacements = mutableListOf<CounterPlacement>()
     internal val counterGroupContexts = mutableMapOf<Pair<String, String>, Pair<GroupOperationRecipient, Verdict>>()
     internal val counterSourceTypes = mutableMapOf<Pair<String, String>, Set<CardType>>()
+    internal val keywordRecipients = mutableMapOf<Pair<String, String>, KeywordRecipientBinding>()
     internal val tokenSubjects = mutableMapOf<String, CreatedTokenSubject>()
     val counterModifiers = mutableListOf<CounterPlacementModifier>()
     val stateDependencies = mutableListOf<StateDependency>()
@@ -264,7 +265,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     fun extract(cards: List<CardDefinition>): PathwayExtractor {
         counterPlacements.clear(); counterModifiers.clear(); counterGroupContexts.clear()
         counterSourceTypes.clear()
-        tokenSubjects.clear()
+        tokenSubjects.clear(); keywordRecipients.clear()
         pathways.clear(); actions.clear(); unsupported.clear(); structuralSupport.clear(); facts.clear(); eventOutcomes.clear(); selfReturns.clear(); stateDependencies.clear()
         deathTriggerDeclarations.clear()
         for(c in cards) { card=c; inspectDefinition(c,"front") }
@@ -548,6 +549,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             val grant = wrapper?.ability ?: a
             val staticPath = "script.staticAbilities[$i]"
             if (a is ModifyStats) recordStaticStatModification(a, staticPath)
+            if (inspectKeywordRecipients) recordStaticKeywordOperation(grant, staticPath, wrapper)
             val conditional = wrapper?.takeIf { grant is GrantActivatedAbility || grant is GrantTriggeredAbility }
                 ?.let { conditionalGrantEvidence(staticPath, it.condition, grant) }
             val grantPath = conditional?.innerPath ?: staticPath
@@ -1575,6 +1577,48 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val index = actions.lastIndex
         val action = actions[index]
         actions[index] = action.copy(keywordOperations = action.keywordOperations + operation)
+        if (!inspectKeywordRecipients) return
+        val native = actionNative as? JsonObject
+        val restrictions = native?.get("restrictions") as? JsonArray
+        val unknownActor = frame.actor != "YOU" ||
+            restrictions.orEmpty().any { (it as? JsonPrimitive)?.contentOrNull == "AnyPlayerMay" ||
+                (it as? JsonObject)?.get("type") == JsonPrimitive("AnyPlayerMay") } ||
+            native?.get("controlledByTriggeringEntityController") == JsonPrimitive(true)
+        val scope = when {
+            binding == KeywordRecipient.UNRESOLVED -> ObjectScope(unresolved = "Keyword recipient binding is unresolved.")
+            unknownActor -> ObjectScope(unresolved = "The native player-relative context is unresolved.")
+            binding == KeywordRecipient.SOURCE && !selfCreature ->
+                ObjectScope(unresolved = "The source requires a separate creature-type relationship.")
+            else -> targetScope(target, frame, selfCreature)
+        }
+        val activation = frame.returnSource?.takeIf { it.kind == "ACTIVATED" }
+        val activationSupport = all(listOf(activation?.confidence ?: Verdict.MATCH,
+            activation?.sourceCostCompatibility.takeIf { binding == KeywordRecipient.SOURCE } ?: Verdict.MATCH))
+        val requirements = frame.assumptions.filterNot { group != null && it.startsWith("Iteration=") } + listOfNotNull(
+            frame.returnSource?.activationCost?.let { "Activation costs include $it." },
+            (e as? GrantKeywordEffect)?.condition?.let { "While ${it.description}." },
+            "The selected permanent must be a legal recipient when the instruction resolves.".takeIf {
+                binding == KeywordRecipient.ANNOUNCED_TARGET
+            },
+            group?.let { "Membership is determined at battlefield iteration entry." }
+        )
+        keywordRecipients[action.id to path] = KeywordRecipientBinding(scope, requirements, group?.excludesSource == true, activationSupport)
+    }
+
+    private fun recordStaticKeywordOperation(ability: StaticAbility, path: String, wrapper: ConditionalStaticAbility?) {
+        val leaf = if (wrapper == null) path else "$path.ability"
+        val (operation, filter) = ability.keywordProjection(leaf, "$path.condition".takeIf { wrapper != null }) ?: return
+        val scope = when (operation.recipient) {
+            KeywordRecipient.SOURCE -> ObjectScope(filter.baseFilter, actor = "YOU", printedSelfCreature = selfCreature)
+            KeywordRecipient.BATTLEFIELD_GROUP -> ObjectScope(filter.baseFilter)
+            KeywordRecipient.ATTACHED_HOST -> ObjectScope(filter.baseFilter, unresolved = "The exact attached-host relationship is unresolved.")
+            else -> ObjectScope(filter.baseFilter, unresolved = "The static recipient filter is outside the bounded subset.")
+        }
+        val action = actions.last()
+        actions[actions.lastIndex] = action.copy(keywordOperations = action.keywordOperations + operation)
+        val requirements = listOf("The static ability must be active and the recipient must qualify.") +
+            listOfNotNull(wrapper?.let { "Native condition must hold: ${it.condition.description}." })
+        keywordRecipients[action.id to leaf] = KeywordRecipientBinding(scope, requirements, filter.excludeSelf)
     }
 
     private fun addStatModification(path: String, native: JsonElement, scope: ObjectScope, branch: Verdict,

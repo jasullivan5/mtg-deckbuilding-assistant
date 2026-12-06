@@ -77,6 +77,7 @@ fun mechanic(result: ResultEvidence): String = when {
     result.deathContribution?.mode == DeathContributionMode.GENERATES -> "Causes qualifying deaths"
     result.deathContribution?.mode == DeathContributionMode.RESPONDS -> "Responds to qualifying deaths"
     result.deathContribution?.mode == DeathContributionMode.SUPPLIES -> "Supplies creature inputs"
+    result.branch == Contribution.KEYWORD_MODIFICATION -> "Keyword modification"
     result.branch == Contribution.CHARACTERISTIC_MODIFICATION -> "Direct power or toughness modification"
     result.branch == Contribution.COUNTER_PLACEMENT -> "Places +1/+1 counters"
     result.branch == Contribution.COUNTER_MODIFICATION -> "Modifies +1/+1 counter placement"
@@ -118,6 +119,31 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
     val death = result.deathContribution
     val deathSubject = death?.token?.subjectLabel ?: "nontoken creature you control"
     val recipientType = if (configuredCounter?.recipient == PlacementRecipient.ARTIFACT) "an artifact" else "a creature"
+    result.keywordOperation?.let { operation ->
+        val grant = operation.change == KeywordChange.GRANT
+        val capability = (operation.capability ?: operation.nativeKeyword).lowercase()
+        val verb = if (grant) "Can grant" else "Can remove"
+        val relation = if (grant) "to" else "from"
+        val ongoing = operation.applicationCheckpoint == KeywordCheckpoint.STATIC_WHILE_ACTIVE
+        val timing = when {
+            ongoing -> "while the static ability is active"
+            operation.expiry == KeywordExpiry.TURN_CLEANUP -> "until end of turn"
+            else -> "for the native duration"
+        }
+        val subject = when (operation.recipient) {
+            KeywordRecipient.ANNOUNCED_TARGET -> "a chosen creature that meets the recipient restrictions"
+            KeywordRecipient.BATTLEFIELD_GROUP -> "each qualifying creature"
+            else -> result.affectedScope
+        }
+        val requirements = result.prerequisites + listOfNotNull(
+            "Eligible recipients · ${result.affectedScope}.".takeIf {
+                operation.recipient in setOf(KeywordRecipient.ANNOUNCED_TARGET, KeywordRecipient.BATTLEFIELD_GROUP)
+            },
+            "The recipient needs to have $capability for removing it to change its abilities.".takeUnless { grant })
+        return PathwayExplanation("$verb $capability $relation $subject $timing.", requirements,
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason }, mechanic(result),
+            if (ongoing) "A continuous change for qualifying creatures." else "The change is applied as the instruction resolves.")
+    }
     result.statModification?.let { stat ->
         fun signed(amount: StatDirection): String? {
             val fixed = amount.bounds.lower?.takeIf { it == amount.bounds.upper } ?: return null

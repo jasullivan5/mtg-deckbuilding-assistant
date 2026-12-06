@@ -16,6 +16,8 @@ fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String
         configuration as? FocusedConfiguration.Counters)
     if (configuration is FocusedConfiguration.Characteristics)
         return characteristicModificationReport(catalog, commander, identity, query, eligibility, counts, extracted, inputCards, configuration)
+    if (configuration is FocusedConfiguration.Keywords)
+        return keywordModificationReport(catalog, commander, identity, query, eligibility, counts, extracted, inputCards, configuration)
     val tokens=objective=="create-creature-tokens"
     val tokenConfiguration = configuration as? FocusedConfiguration.Tokens
     val genericTokens = tokenConfiguration != null && tokenConfiguration.tokenType != CreatedTokenType.CREATURE

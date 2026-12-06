@@ -1,5 +1,7 @@
 # Current research boundaries
 
+Configured keyword modification handles exact supported battlefield keywords, turn-cleanup changes, and bounded ongoing static declarations. Attachment eligibility, conditional static truth, derived or parameterized capabilities, keyword counters, and other native duration families still limit coverage. Final projected keywords depend on native execution.
+
 Configured characteristic modification searches supported signed modifiers and counter contributions. It does not evaluate final power or toughness, characteristic setting, or counter removal. Limited native recipient witnesses establish compatible subjects under restrictions. State-dependent bindings, unsupported durations, and filters without a supported witness can remain unresolved.
 
 [README](../README.md#current-state-and-authority) owns current status; [objective direction](OBJECTIVE_MODEL.md) separates adopted direction from unvalidated hypotheses.

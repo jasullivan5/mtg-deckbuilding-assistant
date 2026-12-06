@@ -2,6 +2,7 @@ package dev.mtg.assistant.discovery
 
 import com.wingedsheep.sdk.core.CardType
 import com.wingedsheep.sdk.core.CounterType
+import com.wingedsheep.sdk.core.Keyword
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -35,6 +36,16 @@ import kotlinx.serialization.Serializable
         val duration: ModificationDuration = ModificationDuration.ANY
     ) : FocusedConfiguration
 
+    @Serializable @SerialName("keywords")
+    data class Keywords(
+        val capability: Keyword = Keyword.FLYING,
+        val modification: KeywordChange = KeywordChange.GRANT,
+        val recipient: ModificationRecipient = ModificationRecipient.CONTROLLED,
+        val duration: ModificationDuration = ModificationDuration.ANY
+    ) : FocusedConfiguration {
+        init { require(capability in objectiveKeywords) { "Select a supported creature keyword." } }
+    }
+
     @Serializable @SerialName("deaths")
     data class Deaths(val token: DeathToken = DeathToken.ANY,
         val modes: Set<DeathContributionMode> = DeathContributionMode.entries.toSet()) : FocusedConfiguration {
@@ -46,6 +57,7 @@ internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
     is FocusedConfiguration.Tokens -> FocusedObjective.TOKENS
     is FocusedConfiguration.Counters -> FocusedObjective.COUNTERS
     is FocusedConfiguration.Characteristics -> FocusedObjective.CHARACTERISTICS
+    is FocusedConfiguration.Keywords -> FocusedObjective.KEYWORDS
     is FocusedConfiguration.Deaths -> FocusedObjective.DEATHS
 }
 
@@ -57,6 +69,7 @@ internal val FocusedConfiguration.key: String get() = when (this) {
         if (counter == PlacementCounter.PLUS_ONE_PLUS_ONE && recipient == PlacementRecipient.CREATURE) family.id
         else "counters:${counter.name}:${recipient.name}"
     is FocusedConfiguration.Characteristics -> "characteristics:${characteristic.name}:${direction.name}:${recipient.name}:${duration.name}"
+    is FocusedConfiguration.Keywords -> "keywords:${capability.name}:${modification.name}:${recipient.name}:${duration.name}"
     is FocusedConfiguration.Deaths -> "deaths:${token.name}:${modes.sorted().joinToString("+")}"
 }
 

@@ -3,6 +3,11 @@ package dev.mtg.assistant.discovery
 import com.wingedsheep.sdk.core.AbilityFlag
 import com.wingedsheep.sdk.core.Keyword
 import com.wingedsheep.sdk.scripting.Duration
+import com.wingedsheep.sdk.scripting.GrantKeyword
+import com.wingedsheep.sdk.scripting.RemoveKeywordStatic
+import com.wingedsheep.sdk.scripting.StaticAbility
+import com.wingedsheep.sdk.scripting.filters.unified.GroupFilter
+import com.wingedsheep.sdk.scripting.filters.unified.Scope
 import com.wingedsheep.sdk.scripting.effects.Effect
 import com.wingedsheep.sdk.scripting.effects.GrantKeywordEffect
 import com.wingedsheep.sdk.scripting.effects.RemoveKeywordEffect
@@ -10,9 +15,9 @@ import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import kotlinx.serialization.Serializable
 
 @Serializable enum class KeywordChange { GRANT, REMOVE }
-@Serializable enum class KeywordRecipient { SOURCE, ANNOUNCED_TARGET, BATTLEFIELD_GROUP, UNRESOLVED }
+@Serializable enum class KeywordRecipient { SOURCE, ANNOUNCED_TARGET, BATTLEFIELD_GROUP, UNRESOLVED, ATTACHED_HOST }
 @Serializable enum class KeywordExpiry { TURN_CLEANUP }
-@Serializable enum class KeywordCheckpoint { RESOLVING_INSTRUCTION }
+@Serializable enum class KeywordCheckpoint { RESOLVING_INSTRUCTION, STATIC_WHILE_ACTIVE }
 
 /** Paths refer to the native instruction retained by the owning ActionEvidence. */
 @Serializable data class KeywordOperation(
@@ -29,7 +34,9 @@ import kotlinx.serialization.Serializable
     val applicationCheckpoint: KeywordCheckpoint = KeywordCheckpoint.RESOLVING_INSTRUCTION
 ) {
     fun completeStructure(): Boolean = capability != null && recipient != KeywordRecipient.UNRESOLVED &&
-        expiry != null && ongoingConditionPath == null && branchSupport == Verdict.MATCH
+        recipient != KeywordRecipient.ATTACHED_HOST &&
+        (expiry != null || applicationCheckpoint == KeywordCheckpoint.STATIC_WHILE_ACTIVE) &&
+        ongoingConditionPath == null && branchSupport == Verdict.MATCH
 }
 
 internal data class NativeKeywordInstruction(
@@ -53,3 +60,28 @@ internal fun NativeKeywordInstruction.describeAt(
     recipient, targetRequirementId, group?.id,
     KeywordExpiry.TURN_CLEANUP.takeIf { duration == Duration.EndOfTurn },
     "$path.condition".takeIf { hasOngoingCondition }, branchSupport)
+
+/** Query bindings point back to the original operation and its owning action. */
+internal data class KeywordRecipientBinding(
+    val scope: ObjectScope,
+    val prerequisites: List<String>,
+    val excludesSource: Boolean = false,
+    val activationSupport: Verdict = Verdict.MATCH
+)
+
+internal fun StaticAbility.keywordProjection(path: String, conditionPath: String?):
+    Pair<KeywordOperation, GroupFilter>? {
+    val (keyword, filter, change) = when (this) {
+        is GrantKeyword -> Triple(keyword, filter, KeywordChange.GRANT)
+        is RemoveKeywordStatic -> Triple(keyword, filter, KeywordChange.REMOVE)
+        else -> return null
+    }
+    val recipient = when {
+        filter == GroupFilter.source() -> KeywordRecipient.SOURCE
+        filter.scope == Scope.AttachedTo -> KeywordRecipient.ATTACHED_HOST
+        boundedBattlefieldGroup(filter) -> KeywordRecipient.BATTLEFIELD_GROUP
+        else -> KeywordRecipient.UNRESOLVED
+    }
+    return KeywordOperation(path, change, keyword, capabilityNames[keyword], recipient, null, null, null,
+        conditionPath, Verdict.MATCH, KeywordCheckpoint.STATIC_WHILE_ACTIVE) to filter
+}

@@ -95,6 +95,10 @@ internal class ExplorerServer(
                     "engineMode" to EngineBuild.mode, "applicationRevision" to revision)); return
             }
             "/api/v1/objectives" -> if (x.requestMethod == "GET") { x.json(200, objectives); return }
+            "/api/v1/keyword-capabilities" -> if (x.requestMethod == "GET") {
+                x.json(200, objectiveKeywords.sortedBy { it.displayName }.associate { it.name to it.displayName })
+                return
+            }
             "/api/v1/progress/history" -> if (x.requestMethod == "GET") {
                 val source = javaClass.getResource("/research-history.json")
                 if (source == null) x.json(404, ApiError("BASELINE_UNAVAILABLE", "No retained comparable baseline is packaged."))
