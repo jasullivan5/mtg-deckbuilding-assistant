@@ -2,6 +2,8 @@
 
 Launch the Explorer with `.\scripts\explorer.ps1` and open **Discover → Compose objectives**. Select a Commander. In a focused component, choose a configured objective such as **Configure power or toughness modification**, select the subject properties, then assign an Include, Require or Exclude role. Select a result and open **Original objective evidence** for the specific action, branch, configuration, decisions and prerequisites.
 
+In counter placement, power or toughness modification, and keyword modification, open **Narrow the recipient** to choose artifact and token status. Both choices describe the same object affected by the ability. **Recipient type → Artifact** still includes any artifact, including artifact creatures. To ask for artifact creatures, choose **Creature** as the recipient type and **Artifact** as its status. A printed Artifact attribute in a separate composition component describes the contributing card. [Subject constraints and examples](SUBJECT_CONSTRAINTS.md)
+
 | Family | Subject properties | Contributions |
 | --- | --- | --- |
 | Token creation | Any supported token, Creature or Artifact. Any subtype, Treasure or Zombie. Tokens enter under your control. | Supported creation on an individual token variant. A trigger or choice stays part of its prerequisites. |

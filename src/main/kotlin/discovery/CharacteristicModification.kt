@@ -13,7 +13,7 @@ private fun verdict(matches: Boolean) = if (matches) Verdict.MATCH else Verdict.
 internal fun FocusedConfiguration.Characteristics.placementDecisions(evidence: CounterPlacementEvidence): List<Decision> {
     val required = if (direction == ModificationDirection.INCREASE) CounterType.PLUS_ONE_PLUS_ONE else CounterType.MINUS_ONE_MINUS_ONE
     return evidence.decisions(required, RecipientKind.CREATURE, recipient.controller,
-        "characteristic-direction", "characteristic-recipient") + counterDuration()
+        "characteristic-direction", "characteristic-recipient", subject) + counterDuration()
 }
 
 internal fun FocusedConfiguration.Characteristics.modifierDecisions(modifier: CounterPlacementModifier,
@@ -24,7 +24,7 @@ internal fun FocusedConfiguration.Characteristics.modifierDecisions(modifier: Co
         is CounterTransformation.Multiplicative -> verdict(change.factor > 1)
     }
     return counterModifierDecisions(modifier, CounterQuestion(CounterType.PLUS_ONE_PLUS_ONE,
-        Requirements(controller = recipient.controller)), modifier.supportedRecipient(recipients, RecipientKind.CREATURE, recipient.controller, sourceTypes)) + listOf(
+        Requirements(controller = recipient.controller)), modifier.supportedRecipient(recipients, RecipientKind.CREATURE, recipient.controller, sourceTypes, subject)) + listOf(
         decision("characteristic-direction", verdict(direction == ModificationDirection.INCREASE),
             "Only increases from additional +1/+1 counters are supported for replacement effects"),
         decision("positive-counter-contribution", positiveAdditional, "Must increase a separate positive +1/+1 counter placement"),
@@ -57,7 +57,7 @@ internal fun FocusedConfiguration.Characteristics.statDecisions(fact: Mechanical
         decision("characteristic-recipient", recipients.evaluate(
             fact.statRecipientScope(),
             recipient.controller, sourceTypes, sourceBound = modification.recipient == StatRecipient.SOURCE,
-            excludedSource = fact.card.takeIf { modification.excludesSource }),
+            excludedSource = fact.card.takeIf { modification.excludesSource }, constraints = subject),
             fact.objectFilter.description + if (modification.excludesSource) ". Excludes the source." else "."),
         decision("modification-context", fact.confidence, "Native branch and action prerequisites apply")
     )
