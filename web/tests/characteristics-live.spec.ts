@@ -32,9 +32,9 @@ test('characteristic composition explains restricted and counter-based increases
   await detail.getByText('Original objective evidence', {exact: true}).first().click();
   await expect(detail.locator('pre').first()).toContainText('characteristics:POWER:INCREASE:CONTROLLED:ANY');
   await detail.getByText('Original objective evidence', {exact: true}).first().click();
-  await page.getByRole('button', {name: /Needs evidence/}).click();
   await inspect('Steel Overseer');
   await expect(detail.getByText(/Eligible recipients.*artifact/i)).toBeVisible();
+  await expect(detail.getByText(/start of battlefield iteration: artifact creature/i).first()).toBeVisible();
   const screenshots = process.env.CHARACTERISTIC_SCREENSHOTS;
   if (screenshots) {
     await mkdir(screenshots, {recursive: true});
