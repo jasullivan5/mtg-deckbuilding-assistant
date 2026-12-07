@@ -21,7 +21,7 @@ class CounterPlacementConsolidationTest : FunSpec({
     val commander = "Kenrith, the Returned King"
     val population by lazy { discoveryPopulation(catalog, commander) }
     val names = setOf("Steel Overseer", "Abzan Ascendancy", "Kaya, Geist Hunter", "Sandstorm Salvager",
-        "Travel Preparations", "Hardened Scales", "Doubling Season")
+        "Travel Preparations", "Hardened Scales", "Doubling Season", "Animating Faerie", "Katsumasa, the Animator")
     val cohort by lazy { population.eligible.filter { it.name in names } }
     val extraction by lazy { FocusedExtraction.COUNTERS.extract(cohort, inspectKeywordRecipients = true,
         inspectCharacteristicStates = true) }
@@ -90,6 +90,17 @@ class CounterPlacementConsolidationTest : FunSpec({
         // A source-relative instruction cannot borrow a token witness from the population.
         printedOnly.evaluate(ObjectScope(filter(CardPredicate.IsToken), printedSelfCreature = true), Controller.YOU,
             sourceBound = true, sourceTypes = setOf(CardType.CREATURE)) shouldBe Verdict.UNKNOWN
+    }
+
+    test("a negated creature selector can precede a change to the recipient's type") {
+        val animated = result(report(FocusedConfiguration.Characteristics()), "Animating Faerie")
+        animated.verdict shouldBe Verdict.UNKNOWN
+        animated.decisions.single { it.stage == "characteristic-recipient" }.verdict shouldBe Verdict.UNKNOWN
+        val keyword = report(FocusedConfiguration.Keywords()).results.single {
+            it.card == "Katsumasa, the Animator" && it.keywordOperation?.nativeKeyword == "FLYING"
+        }
+        keyword.verdict shouldBe Verdict.UNKNOWN
+        result(report(artifacts), "Animating Faerie").verdict shouldBe Verdict.MATCH
     }
 
     test("a non-bounded group still needs a supported iteration context") {

@@ -134,7 +134,12 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
         is CardPredicate.HasAnyOfSubtypes -> truth(subject.subtypes?.any { it in predicate.subtypes })
         is CardPredicate.And -> all(predicate.predicates.map { predicate(it, subject) })
         is CardPredicate.Or -> any(predicate.predicates.map { predicate(it, subject) })
-        is CardPredicate.Not -> negate(predicate(predicate.predicate, subject))
+        is CardPredicate.Not -> {
+            // A negated creature selector can precede a type change in the same action.
+            // Preserve uncertainty for a later creature recipient without a projected-type link.
+            if (predicate.predicate == CardPredicate.IsCreature && subject.creature != false) Verdict.UNKNOWN
+            else negate(predicate(predicate.predicate, subject))
+        }
         else -> Verdict.UNKNOWN
     }
 
