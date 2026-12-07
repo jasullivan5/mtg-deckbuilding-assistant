@@ -33,6 +33,10 @@ The helper evaluates one otherwise applicable replacement in isolation. It does 
 
 The remainder of this document records the original additive delivery in PR #53, including its earlier verdicts and limitations.
 
+## Shared placement interpretation
+
+Counter, characteristic-modification, and characteristic-state queries use the same recipient, quantity, and context evidence. A supported group placement applies the quantity per member of the native battlefield filter at iteration entry. Native prerequisites still govern the action, and the group may be empty. A recipient witness can be an eligible printed permanent or a registered native token template, with the same object satisfying its type, token status, and owner/controller constraints. A characteristic-state contribution also needs its own same-recipient starting-value witness. [Consolidation evidence](SHARED_COUNTER_PLACEMENT.md)
+
 ## Implementation
 
 **Put +1/+1 counters on creatures I control** (`place-plus-one-counters`) queries two independent records from the existing native walker. A placement retains the issuing action and leaf path, counter type, amount expression, affected object or target group, choice and binding, branch prerequisites and entry or resolution checkpoint. A modifier retains its native declaration, the impending-operation pattern, active zones, placing-player restrictions and signed change. It requires a separate positive placement. Both records retain the typed native node and link to the existing ability/action evidence. The shared predicates can ask about other counter types and recipients and can test an isolated replacement against a concrete count and source zone.

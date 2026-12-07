@@ -35,9 +35,9 @@ data class GroupOperationRecipient(
 @Serializable
 data class GroupCounterRecipient(val operationId: String, val population: String, val context: Verdict)
 
-private fun ForEachEffect.boundedGroup(): IterationSpace.Group? {
+private fun ForEachEffect.boundedGroup(tokenStatus: Boolean = false): IterationSpace.Group? {
     val group = space as? IterationSpace.Group ?: return null
-    if (!boundedBattlefieldGroup(group.filter)) return null
+    if (!boundedBattlefieldGroup(group.filter, tokenStatus = tokenStatus)) return null
     val target = when (val body = body) {
         is AddCountersEffect -> body.target
         is AddDynamicCountersEffect -> body.target
@@ -50,8 +50,9 @@ private fun ForEachEffect.boundedGroup(): IterationSpace.Group? {
     return group.takeIf { target == EffectTarget.IterationEntity }
 }
 
-internal fun groupOperationRecipient(effect: ForEachEffect, actionId: String, path: String): GroupOperationRecipient? {
-    val space = effect.boundedGroup() ?: return null
+internal fun groupOperationRecipient(effect: ForEachEffect, actionId: String, path: String,
+    tokenStatus: Boolean = false): GroupOperationRecipient? {
+    val space = effect.boundedGroup(tokenStatus) ?: return null
     val body = effect.body
     val operation = "$path.body"
     val execution = when {

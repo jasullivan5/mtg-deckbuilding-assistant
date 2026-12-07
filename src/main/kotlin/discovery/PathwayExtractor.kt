@@ -1315,9 +1315,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             requirement != null && !requirement.unlimited && requirement.count == 0 -> Verdict.NO_MATCH
             else -> Verdict.MATCH
         }
-        val context = all(listOf(frame.guardConfidence, frame.factGuard, frame.outcomeGuard, countSupport,
+        val instructionContext = all(listOf(countSupport,
             if (frame.delayed || frame.resolutionCost || effect is AddCountersWithLimitEffect || frame.classAvailability?.support == Verdict.UNKNOWN ||
                 frame.event?.confidence == Verdict.UNKNOWN) Verdict.UNKNOWN else Verdict.MATCH))
+        val context = all(listOf(frame.guardConfidence, frame.factGuard, frame.outcomeGuard, instructionContext))
         val prerequisites = frame.assumptions + listOfNotNull(
             "Chosen targets must still be legal. At least one qualifying recipient must be chosen.".takeIf { requirement != null },
             "Only the current chosen target receives this quantity in each iteration.".takeIf { frame.counterTargetIteration },
@@ -1328,14 +1329,16 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             prerequisites, frame.classAvailability), type, amount, PlacementTiming.RESOLUTION, recipient, target, frame.targets,
             frame.optional || requirement?.optional == true || effect is AddCountersUpToEffect,
             quantity, context)
+        val group = frame.directOperationGroup?.takeIf {
+            inspectCounters && it.operationPath == path && target == EffectTarget.IterationEntity
+        }
+        val groupContext = group?.let { all(listOf(frame.directOperationBranch ?: Verdict.UNKNOWN, instructionContext)) }
         if (inspectCounters) {
             counterPlacements += placement
-            frame.directOperationGroup?.takeIf { it.operationPath == path && target == EffectTarget.IterationEntity }?.let {
-                counterGroupContexts[actionId to path] = it to (frame.directOperationBranch ?: Verdict.UNKNOWN)
-            }
+            if (group != null && groupContext != null) counterGroupContexts[actionId to path] = group to groupContext
         }
         val checkpoint = event?.let { recordTriggeredPlacement(placement, it, frame, requirement) }
-        recordCounterSupport(path, effect, if (inspectCounters) counterSupportConfidence(context, quantity, recipient)
+        recordCounterSupport(path, effect, if (inspectCounters) counterSupportConfidence(groupContext ?: context, quantity, recipient)
             else all(listOf(context, quantity, checkpoint ?: Verdict.UNKNOWN)))
         return true
     }
@@ -1889,17 +1892,19 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     }
                 val owner = actions.lastIndex
                 val firstFact = facts.size
-                val directGroup = group?.takeIf { e.body is ModifyStatsEffect || e.body.keywordInstruction() != null ||
-                    inspectCounters && (e.body is AddCountersEffect || e.body is AddDynamicCountersEffect) }
+                val directCounter = inspectCounters && (e.body is AddCountersEffect || e.body is AddDynamicCountersEffect)
+                val directGroup = (group ?: if (directCounter) groupOperationRecipient(e, actionId, path, tokenStatus = true) else null)
+                    ?.takeIf { directCounter || e.body is ModifyStatsEffect || e.body.keywordInstruction() != null }
+                val retainedGroup = group ?: directGroup
                 walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false,
                     groupCounterRecipient=groupCounter, directOperationGroup=directGroup,
                     directOperationBranch=directGroup?.let { operationBranchSupport(frame) }))
-                if (group != null) {
+                if (retainedGroup != null) {
                     val action = actions[owner]
                     val links = facts.subList(firstFact, facts.size).filter {
-                        it.actionId == action.id && it.path == group.operationPath
+                        it.actionId == action.id && it.path == retainedGroup.operationPath
                     }.map { it.id }
-                    actions[owner] = action.copy(groupOperationRecipients = action.groupOperationRecipients + group.copy(factIds = links))
+                    actions[owner] = action.copy(groupOperationRecipients = action.groupOperationRecipients + retainedGroup.copy(factIds = links))
                 }
             }
             is GatherCardsEffect -> {

@@ -91,17 +91,6 @@ data class CounterQuestion(
     val currentClassLevel: Int? = null
 )
 
-fun counterPlacementDecisions(fact: CounterPlacement, type: CounterType, recipient: Requirements,
-                              artifact: Boolean = false, sourceTypes: Set<CardType>? = null): List<Decision> =
-    listOf(
-        Decision("counter-type", if (fact.type == type) Verdict.MATCH else Verdict.NO_MATCH, "MECHANICAL", fact.type.printed),
-        Decision("counter-recipient",
-            if (artifact) fact.recipient.artifactCompatibility(recipient, sourceTypes) else fact.recipient.compatible(recipient),
-            "MECHANICAL", if (artifact) "Artifact recipient under your control. Native filter: ${fact.recipient.filter.description}" else fact.recipient.filter.description),
-        Decision("positive-placement", fact.quantity, "MECHANICAL", "Quantity per eligible recipient: ${fact.amount.description}"),
-        Decision("placement-context", fact.context, "MECHANICAL", "Native ${fact.timing} and branch requirements apply")
-    )
-
 fun counterModifierDecisions(fact: CounterPlacementModifier, question: CounterQuestion,
                              artifact: Boolean = false, sourceTypes: Set<CardType>? = null): List<Decision> =
     counterModifierDecisions(fact, question, fact.recipientCompatibility(question.recipient, artifact, sourceTypes), artifact)

@@ -2,7 +2,6 @@ package dev.mtg.assistant.discovery
 
 import com.wingedsheep.sdk.core.CounterType
 import com.wingedsheep.sdk.core.Zone
-import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.Catalog
 import kotlinx.serialization.json.JsonElement
@@ -127,13 +126,11 @@ internal fun creatureStateReport(catalog: Catalog, commander: String, identity: 
             for (placement in extracted.counterPlacements) {
                 if (placement.type != CounterType.PLUS_ONE_PLUS_ONE) continue
                 val origin = placement.action
-                val group = extracted.counterGroupContexts[origin.actionId to origin.path]
-                val sourceBound = placement.target == EffectTarget.Self || placement.recipient.sourceCreature != null
-                val types = extracted.counterSourceTypes[origin.card to origin.face].takeIf { sourceBound }
-                val checks = projection.placementDecisions(placement, catalog.creatureRecipients, types, group)
+                val placementEvidence = extracted.placementEvidence(placement, catalog.creatureRecipients)
+                val checks = projection.placementDecisions(placementEvidence)
                 val increase = (placement.amount as? DynamicAmount.Fixed)?.amount.takeIf { placement.timing == PlacementTiming.RESOLUTION }
-                val witness = configuration.crossing(catalog, placement.recipient.scope(), checks, increase,
-                    sourceBound, origin.card, origin.face, group?.first?.excludesSource == true)
+                val witness = configuration.crossing(catalog, placementEvidence.scope, checks, increase,
+                    placementEvidence.sourceBound, origin.card, origin.face, placementEvidence.excludedSource != null)
                 row(origin.card, origin.face, origin.actionId, origin.path, placement.recipient.filter.description, origin.native,
                     configuration.contribution(CreatureStateRoute.COUNTER_PLACEMENT,
                         if (placement.timing == PlacementTiming.ENTRY) "BATTLEFIELD_ENTRY" else "RESOLUTION_INSTRUCTION", witness),

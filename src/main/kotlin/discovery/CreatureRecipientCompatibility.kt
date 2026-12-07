@@ -1,5 +1,6 @@
 package dev.mtg.assistant.discovery
 
+import com.wingedsheep.mtg.sets.tokens.PredefinedTokens
 import com.wingedsheep.sdk.core.CardType
 import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.core.Subtype
@@ -9,17 +10,39 @@ import com.wingedsheep.sdk.scripting.predicates.CardPredicate
 import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
 import java.util.concurrent.ConcurrentHashMap
 
-/** One native printed creature can witness a bounded intersection. Live state predicates stay unresolved. */
+internal enum class RecipientKind(val creature: Boolean, val artifact: Boolean) {
+    CREATURE(true, false), ARTIFACT(false, true), ARTIFACT_CREATURE(true, true)
+}
+
+/** One object and one owner/controller assignment must satisfy the complete native filter. */
 internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
-    private data class Creature(
-        val name: String, val types: Set<CardType>, val subtypes: Set<Subtype>?, val colors: Set<Color>?,
+    private data class Subject(
+        val creature: Boolean?, val artifact: Boolean?, val token: Boolean?,
+        val name: String? = null, val types: Set<CardType>? = null,
+        val subtypes: Set<Subtype>? = null, val colors: Set<Color>? = null,
         val base: CreatureCharacteristicBase? = null
-    )
-    private data class Request(val scope: ObjectScope, val controller: Controller?, val excludedSource: String?)
-    private val groupResults = ConcurrentHashMap<Request, Verdict>()
-    private val creatures = cards.asSequence().filter { it.isCreature }
-        .map { Creature(it.name, it.typeLine.cardTypes, it.typeLine.subtypes, it.colors, it.fixedCreatureBase()) }.toList()
-    private val fixedCreatures by lazy { creatures.filter { it.base?.toughness?.let { value -> value > 0 } == true } }
+    ) {
+        fun fits(kind: RecipientKind): Verdict = all(listOf(
+            if (kind.creature) truth(creature) else Verdict.MATCH,
+            if (kind.artifact) truth(artifact) else Verdict.MATCH
+        ))
+    }
+
+    private data class Request(val scope: ObjectScope, val controller: Controller?, val excludedSource: String?,
+        val kind: RecipientKind)
+    private data class Players(val controller: Controller, val owner: Controller, val binding: Verdict)
+
+    private fun subjects(definitions: List<CardDefinition>, token: Boolean) = definitions.asSequence()
+        .filter { it.isCreature || CardType.ARTIFACT in it.typeLine.cardTypes }
+        .map { Subject(it.isCreature, CardType.ARTIFACT in it.typeLine.cardTypes, token, it.name,
+            it.typeLine.cardTypes, it.typeLine.subtypes, it.colors, it.fixedCreatureBase()) }.toList()
+
+    private val printed = subjects(cards, token = false)
+    private val witnesses by lazy {
+        val tokens = subjects(PredefinedTokens.allTokens, token = true)
+        RecipientKind.entries.associateWith { kind -> (tokens + printed).filter { it.fits(kind) == Verdict.MATCH } }
+    }
+    private val fixedCreatures by lazy { printed.filter { it.base?.toughness?.let { value -> value > 0 } == true } }
     private val fixedByName by lazy { fixedCreatures.associateBy { it.name } }
     private val fixedByCharacteristic by lazy {
         Characteristic.entries.associateWith { characteristic -> fixedCreatures
@@ -27,102 +50,110 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
             .groupBy({ it.first }, { it.second }).toSortedMap()
         }
     }
+    private val compatibility = ConcurrentHashMap<Request, Verdict>()
 
-    /** A fixed printed example and a compatible assignment for the very same recipient. */
+    /** Threshold crossing has its own fixed printed starting-value requirement. */
     fun characteristicWitness(scope: ObjectScope, characteristic: Characteristic, values: IntRange,
         exactSource: String? = null, excludesSource: String? = null): CreatureStateWitness? {
         if (values.isEmpty() || !scope.battlefield || !scope.possible || scope.unresolved != null ||
             scope.printedSelfCreature == false) return null
-        val owners = Controller.entries.filter { owner ->
-            player(scope.actor, Controller.YOU, owner) == Verdict.MATCH && player(scope.ownerScope, owner, owner) == Verdict.MATCH &&
-                matches(scope.filter, Controller.YOU, owner, null) == Verdict.MATCH
-        }
-        if (owners.isEmpty()) return null
+        val players = assignments(scope, Controller.YOU).filter { it.binding == Verdict.MATCH }
+        if (players.isEmpty()) return null
         val candidates = if (exactSource != null) listOfNotNull(fixedByName[exactSource]).asSequence()
         else fixedByCharacteristic.getValue(characteristic).asSequence()
             .filter { (value, _) -> value in values }.flatMap { it.value.asSequence() }
         return candidates.firstNotNullOfOrNull { creature ->
             val base = creature.base?.value(characteristic)
             if (base != null && base in values && creature.name != excludesSource &&
-                owners.any { matches(scope.filter, Controller.YOU, it, creature) == Verdict.MATCH })
-                CreatureStateWitness(creature.name, base) else null
+                players.any { matches(scope.filter, it, creature) == Verdict.MATCH })
+                CreatureStateWitness(checkNotNull(creature.name), base) else null
         }
     }
 
     fun evaluate(scope: ObjectScope, controller: Controller?, sourceTypes: Set<CardType>? = null,
-        sourceBound: Boolean = false, excludedSource: String? = null): Verdict =
-        if (sourceBound) evaluateWitness(scope, controller, sourceTypes, true, excludedSource)
-        else groupResults.computeIfAbsent(Request(scope, controller, excludedSource)) {
-            evaluateWitness(scope, controller, sourceTypes, false, excludedSource)
+        sourceBound: Boolean = false, excludedSource: String? = null, kind: RecipientKind = RecipientKind.CREATURE): Verdict =
+        if (sourceBound) evaluateWitness(scope, controller, excludedSource, kind, Subject(
+            sourceTypes?.contains(CardType.CREATURE) ?: scope.printedSelfCreature,
+            sourceTypes?.contains(CardType.ARTIFACT), token = null, types = sourceTypes))
+        else compatibility.computeIfAbsent(Request(scope, controller, excludedSource, kind)) {
+            evaluateWitness(scope, controller, excludedSource, kind, source = null)
         }
 
-    private fun evaluateWitness(scope: ObjectScope, controller: Controller?, sourceTypes: Set<CardType>?,
-        sourceBound: Boolean, excludedSource: String?): Verdict {
-        if (!scope.battlefield || !scope.possible || scope.printedSelfCreature == false ||
-            sourceTypes != null && CardType.CREATURE !in sourceTypes) return Verdict.NO_MATCH
-        val assignments = Controller.entries.filter { controller == null || it == controller }.flatMap { controlledBy ->
-            Controller.entries.map { ownedBy ->
-                controlledBy to ownedBy to all(listOf(player(scope.actor, controlledBy, ownedBy),
-                    player(scope.ownerScope, ownedBy, ownedBy),
-                    if (scope.unresolved == null) Verdict.MATCH else Verdict.UNKNOWN))
-            }
-        }.filter { it.second != Verdict.NO_MATCH }
-        if (assignments.isEmpty()) return Verdict.NO_MATCH
+    private fun assignments(scope: ObjectScope, controller: Controller?) =
+        Controller.entries.filter { controller == null || it == controller }.flatMap { controlledBy ->
+            Controller.entries.map { ownedBy -> Players(controlledBy, ownedBy, all(listOf(
+                player(scope.actor, controlledBy, ownedBy), player(scope.ownerScope, ownedBy, ownedBy),
+                if (scope.unresolved == null) Verdict.MATCH else Verdict.UNKNOWN))) }
+        }.filter { it.binding != Verdict.NO_MATCH }
 
-        // A failed printed witness search says nothing about projected characteristics.
-        // Only proven incompatibility in the abstract filter can give a hard negative.
-        val possible = assignments.map { (pair, context) ->
-            pair to all(listOf(context, matches(scope.filter, pair.first, pair.second, null)))
-        }
-        val abstract = any(possible.map { it.second })
-        if (abstract != Verdict.MATCH) return abstract
-        val viable = possible.filter { it.second == Verdict.MATCH }.map { it.first }
-        val candidates = if (sourceBound) sequenceOf(Creature("", sourceTypes ?: setOf(CardType.CREATURE), null, null))
-            else creatures.asSequence().filter { it.name != excludedSource }
-        if (sourceBound && sourceTypes == null && scope.printedSelfCreature != true) return Verdict.UNKNOWN
-        return if (candidates.any { creature -> viable.any { (controller, owner) ->
-            matches(scope.filter, controller, owner, creature) == Verdict.MATCH
-        } }) Verdict.MATCH else Verdict.UNKNOWN
+    private fun evaluateWitness(scope: ObjectScope, controller: Controller?, excludedSource: String?,
+        kind: RecipientKind, source: Subject?): Verdict {
+        if (!scope.battlefield || !scope.possible || kind.creature && scope.printedSelfCreature == false) return Verdict.NO_MATCH
+        val players = assignments(scope, controller)
+        val shapes = source?.let(::listOf) ?: shapesByKind.getValue(kind)
+            .filter { scope.printedSelfCreature == null || scope.printedSelfCreature == it.creature }
+        fun compatible(player: Players, subject: Subject) = all(listOf(player.binding, subject.fits(kind),
+            matches(scope.filter, player, subject)))
+        // Shape checks can disprove contradictory type/token constraints. They never supply a positive witness.
+        if (players.none { pair -> shapes.any { compatible(pair, it) != Verdict.NO_MATCH } }) return Verdict.NO_MATCH
+        val possible = players.filter { it.binding == Verdict.MATCH }
+        if (possible.isEmpty() || scope.filter.statePredicates.isNotEmpty()) return Verdict.UNKNOWN
+        if (source != null) return any(possible.map { compatible(it, source) })
+        val candidates = witnesses.getValue(kind)
+        return if (candidates.any { subject ->
+            (excludedSource == null || subject.token == true || subject.name != excludedSource) &&
+                (scope.printedSelfCreature == null || scope.printedSelfCreature == subject.creature) &&
+                possible.any { compatible(it, subject) == Verdict.MATCH }
+        }) Verdict.MATCH else Verdict.UNKNOWN
     }
 
-    private fun matches(filter: GameObjectFilter, controller: Controller, owner: Controller, creature: Creature?): Verdict =
-        all(filter.cardPredicates.map { predicate(it, creature) } +
-            playerPredicate(filter.controllerPredicate, controller, owner) +
+    private fun matches(filter: GameObjectFilter, players: Players, subject: Subject): Verdict =
+        all(filter.cardPredicates.map { predicate(it, subject) } +
+            playerPredicate(filter.controllerPredicate, players) +
             (if (filter.statePredicates.isEmpty()) Verdict.MATCH else Verdict.UNKNOWN) +
-            (if (filter.anyOf.isEmpty()) Verdict.MATCH else any(filter.anyOf.map { matches(it, controller, owner, creature) })))
+            (if (filter.anyOf.isEmpty()) Verdict.MATCH else any(filter.anyOf.map { matches(it, players, subject) })))
 
-    private fun predicate(predicate: CardPredicate, creature: Creature?): Verdict = when (predicate) {
-        CardPredicate.IsCreature, CardPredicate.IsPermanent -> Verdict.MATCH
-        CardPredicate.IsNoncreature, CardPredicate.IsInstant, CardPredicate.IsSorcery -> Verdict.NO_MATCH
-        CardPredicate.IsNontoken -> if (creature == null || creature.name.isNotEmpty()) Verdict.MATCH else Verdict.UNKNOWN
-        CardPredicate.IsArtifact -> creature?.let { truth(CardType.ARTIFACT in it.types) } ?: Verdict.MATCH
-        CardPredicate.IsNonartifact -> creature?.let { truth(CardType.ARTIFACT !in it.types) } ?: Verdict.MATCH
-        CardPredicate.IsEnchantment -> creature?.let { truth(CardType.ENCHANTMENT in it.types) } ?: Verdict.MATCH
-        CardPredicate.IsLand -> creature?.let { truth(CardType.LAND in it.types) } ?: Verdict.MATCH
-        CardPredicate.IsPlaneswalker -> creature?.let { truth(CardType.PLANESWALKER in it.types) } ?: Verdict.MATCH
-        CardPredicate.IsBattle -> creature?.let { truth(CardType.BATTLE in it.types) } ?: Verdict.MATCH
-        CardPredicate.IsColorless -> characteristic(creature, creature?.colors?.let { it.isEmpty() })
-        is CardPredicate.HasColor -> characteristic(creature, creature?.colors?.let { predicate.color in it })
-        is CardPredicate.HasSubtype -> characteristic(creature, creature?.subtypes?.let { predicate.subtype in it })
-        is CardPredicate.HasAnyOfSubtypes -> characteristic(creature, creature?.subtypes?.let { types ->
-            predicate.subtypes.any { it in types }
-        })
-        is CardPredicate.And -> all(predicate.predicates.map { predicate(it, creature) })
-        is CardPredicate.Or -> any(predicate.predicates.map { predicate(it, creature) })
+    private fun predicate(predicate: CardPredicate, subject: Subject): Verdict = when (predicate) {
+        CardPredicate.IsCreature -> truth(subject.creature)
+        CardPredicate.IsNoncreature -> truth(subject.creature?.not())
+        CardPredicate.IsArtifact -> truth(subject.artifact)
+        CardPredicate.IsNonartifact -> truth(subject.artifact?.not())
+        CardPredicate.IsToken -> truth(subject.token)
+        CardPredicate.IsNontoken -> truth(subject.token?.not())
+        CardPredicate.IsPermanent -> Verdict.MATCH
+        CardPredicate.IsInstant, CardPredicate.IsSorcery -> Verdict.NO_MATCH
+        CardPredicate.IsEnchantment -> truth(subject.types?.contains(CardType.ENCHANTMENT))
+        CardPredicate.IsNonenchantment -> truth(subject.types?.contains(CardType.ENCHANTMENT)?.not())
+        CardPredicate.IsLand -> truth(subject.types?.contains(CardType.LAND))
+        CardPredicate.IsNonland -> truth(subject.types?.contains(CardType.LAND)?.not())
+        CardPredicate.IsPlaneswalker -> truth(subject.types?.contains(CardType.PLANESWALKER))
+        CardPredicate.IsBattle -> truth(subject.types?.contains(CardType.BATTLE))
+        CardPredicate.IsColorless -> truth(subject.colors?.isEmpty())
+        is CardPredicate.HasColor -> truth(subject.colors?.contains(predicate.color))
+        is CardPredicate.HasSubtype -> truth(subject.subtypes?.contains(predicate.subtype))
+        is CardPredicate.HasAnyOfSubtypes -> truth(subject.subtypes?.any { it in predicate.subtypes })
+        is CardPredicate.And -> all(predicate.predicates.map { predicate(it, subject) })
+        is CardPredicate.Or -> any(predicate.predicates.map { predicate(it, subject) })
+        is CardPredicate.Not -> {
+            // A negated creature selector can precede a type change in the same action.
+            // Preserve uncertainty for a later creature recipient without a projected-type link.
+            if (predicate.predicate == CardPredicate.IsCreature && subject.creature != false) Verdict.UNKNOWN
+            else negate(predicate(predicate.predicate, subject))
+        }
         else -> Verdict.UNKNOWN
     }
 
-    private fun playerPredicate(predicate: ControllerPredicate?, controller: Controller, owner: Controller): Verdict =
-        when (predicate) {
-            null, ControllerPredicate.ControlledByAny -> Verdict.MATCH
-            ControllerPredicate.ControlledByYou -> truth(controller == Controller.YOU)
-            ControllerPredicate.ControlledByOpponent -> truth(controller == Controller.OPPONENT)
-            ControllerPredicate.OwnedByYou -> truth(owner == Controller.YOU)
-            ControllerPredicate.OwnedByOpponent -> truth(owner == Controller.OPPONENT)
-            is ControllerPredicate.And -> all(predicate.predicates.map { playerPredicate(it, controller, owner) })
-            is ControllerPredicate.Or -> any(predicate.predicates.map { playerPredicate(it, controller, owner) })
-            else -> Verdict.UNKNOWN
-        }
+    private fun playerPredicate(predicate: ControllerPredicate?, players: Players): Verdict = when (predicate) {
+        null, ControllerPredicate.ControlledByAny -> Verdict.MATCH
+        ControllerPredicate.ControlledByYou -> truth(players.controller == Controller.YOU)
+        ControllerPredicate.ControlledByOpponent -> truth(players.controller == Controller.OPPONENT)
+        ControllerPredicate.OwnedByYou -> truth(players.owner == Controller.YOU)
+        ControllerPredicate.OwnedByOpponent -> truth(players.owner == Controller.OPPONENT)
+        is ControllerPredicate.And -> all(predicate.predicates.map { playerPredicate(it, players) })
+        is ControllerPredicate.Or -> any(predicate.predicates.map { playerPredicate(it, players) })
+        is ControllerPredicate.Not -> negate(playerPredicate(predicate.predicate, players))
+        else -> Verdict.UNKNOWN
+    }
 
     private fun player(binding: String, player: Controller, owner: Controller): Verdict = when (binding) {
         "ANY" -> Verdict.MATCH
@@ -131,8 +162,22 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
         else -> Verdict.UNKNOWN
     }
 
-    private fun characteristic(creature: Creature?, actual: Boolean?): Verdict =
-        actual?.let(::truth) ?: if (creature == null) Verdict.MATCH else Verdict.UNKNOWN
+    private companion object {
+        fun truth(value: Boolean?): Verdict = when (value) {
+            true -> Verdict.MATCH
+            false -> Verdict.NO_MATCH
+            null -> Verdict.UNKNOWN
+        }
+        fun negate(verdict: Verdict) = when (verdict) {
+            Verdict.MATCH -> Verdict.NO_MATCH
+            Verdict.NO_MATCH -> Verdict.MATCH
+            Verdict.UNKNOWN -> Verdict.UNKNOWN
+        }
 
-    private fun truth(value: Boolean) = if (value) Verdict.MATCH else Verdict.NO_MATCH
+        val shapesByKind = RecipientKind.entries.associateWith { kind ->
+            val options = listOf(false, true)
+            options.flatMap { creature -> options.flatMap { artifact -> options.map { token -> Subject(creature, artifact, token) } } }
+                .filter { it.fits(kind) == Verdict.MATCH }
+        }
+    }
 }
