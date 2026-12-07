@@ -76,9 +76,14 @@ internal fun keywordModificationReport(catalog: Catalog, commander: String, iden
                 val card = checkNotNull(catalog.card(action.card))
                 val provenance = catalog.provenance(action.card)
                 val eligible = byName.getValue(action.card)
-                val recipient = catalog.creatureRecipients.evaluate(binding.scope, configuration.recipient.controller,
-                    sourceBound = operation.recipient == KeywordRecipient.SOURCE,
-                    excludedSource = action.card.takeIf { binding.excludesSource })
+                val self = operation.recipient == KeywordRecipient.SOURCE
+                val excluded = action.card.takeIf { binding.excludesSource }
+                val ordinary = catalog.creatureRecipients.evaluate(binding.scope, configuration.recipient.controller,
+                    sourceBound = self, excludedSource = excluded)
+                val recipient = if (ordinary != Verdict.MATCH || configuration.subject == SubjectConstraints()) ordinary
+                else catalog.creatureRecipients.evaluate(binding.scope, configuration.recipient.controller,
+                    sourceTypes = extracted.counterSourceTypes[action.card to action.face].takeIf { self },
+                    sourceBound = self, excludedSource = excluded, constraints = configuration.subject)
                 val native = nativeAt(action, operation.path)
                 val decisions = configuration.decisions(operation, recipient, binding, native != null)
                 val verdict = all(decisions.map { it.verdict })

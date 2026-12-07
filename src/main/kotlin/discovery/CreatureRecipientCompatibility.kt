@@ -22,14 +22,24 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
         val subtypes: Set<Subtype>? = null, val colors: Set<Color>? = null,
         val base: CreatureCharacteristicBase? = null
     ) {
-        fun fits(kind: RecipientKind): Verdict = all(listOf(
+        fun fits(kind: RecipientKind, constraints: SubjectConstraints = SubjectConstraints()): Verdict = all(listOf(
             if (kind.creature) truth(creature) else Verdict.MATCH,
-            if (kind.artifact) truth(artifact) else Verdict.MATCH
+            if (kind.artifact) truth(artifact) else Verdict.MATCH,
+            when (constraints.artifact) {
+                ArtifactConstraint.ANY -> Verdict.MATCH
+                ArtifactConstraint.ARTIFACT -> truth(artifact)
+                ArtifactConstraint.NONARTIFACT -> truth(artifact?.not())
+            },
+            when (constraints.token) {
+                TokenConstraint.ANY -> Verdict.MATCH
+                TokenConstraint.TOKEN -> truth(token)
+                TokenConstraint.NONTOKEN -> truth(token?.not())
+            }
         ))
     }
 
     private data class Request(val scope: ObjectScope, val controller: Controller?, val excludedSource: String?,
-        val kind: RecipientKind)
+        val kind: RecipientKind, val constraints: SubjectConstraints)
     private data class Players(val controller: Controller, val owner: Controller, val binding: Verdict)
 
     private fun subjects(definitions: List<CardDefinition>, token: Boolean) = definitions.asSequence()
@@ -38,8 +48,8 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
             it.typeLine.cardTypes, it.typeLine.subtypes, it.colors, it.fixedCreatureBase()) }.toList()
 
     private val printed = subjects(cards, token = false)
+    private val tokens by lazy { subjects(PredefinedTokens.allTokens, token = true) }
     private val witnesses by lazy {
-        val tokens = subjects(PredefinedTokens.allTokens, token = true)
         RecipientKind.entries.associateWith { kind -> (tokens + printed).filter { it.fits(kind) == Verdict.MATCH } }
     }
     private val fixedCreatures by lazy { printed.filter { it.base?.toughness?.let { value -> value > 0 } == true } }
@@ -71,12 +81,18 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
     }
 
     fun evaluate(scope: ObjectScope, controller: Controller?, sourceTypes: Set<CardType>? = null,
-        sourceBound: Boolean = false, excludedSource: String? = null, kind: RecipientKind = RecipientKind.CREATURE): Verdict =
-        if (sourceBound) evaluateWitness(scope, controller, excludedSource, kind, Subject(
-            sourceTypes?.contains(CardType.CREATURE) ?: scope.printedSelfCreature,
-            sourceTypes?.contains(CardType.ARTIFACT), token = null, types = sourceTypes))
-        else compatibility.computeIfAbsent(Request(scope, controller, excludedSource, kind)) {
-            evaluateWitness(scope, controller, excludedSource, kind, source = null)
+        sourceBound: Boolean = false, excludedSource: String? = null, kind: RecipientKind = RecipientKind.CREATURE,
+        constraints: SubjectConstraints = SubjectConstraints(), printedSource: Boolean = sourceTypes != null): Verdict =
+        if (sourceBound) {
+            val source = Subject(sourceTypes?.contains(CardType.CREATURE) ?: scope.printedSelfCreature,
+                sourceTypes?.contains(CardType.ARTIFACT), token = null, types = sourceTypes)
+            val broad = evaluateWitness(scope, controller, excludedSource, kind, source, SubjectConstraints())
+            if (broad != Verdict.MATCH || constraints == SubjectConstraints()) broad
+            else evaluateWitness(scope, controller, excludedSource, kind,
+                // A known authored source witnesses its printed, nontoken form. Token-copy identity stays unresolved.
+                source.copy(token = false.takeIf { printedSource && constraints.token == TokenConstraint.NONTOKEN }), constraints)
+        } else compatibility.computeIfAbsent(Request(scope, controller, excludedSource, kind, constraints)) {
+            evaluateWitness(scope, controller, excludedSource, kind, source = null, constraints = constraints)
         }
 
     private fun assignments(scope: ObjectScope, controller: Controller?) =
@@ -87,19 +103,19 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
         }.filter { it.binding != Verdict.NO_MATCH }
 
     private fun evaluateWitness(scope: ObjectScope, controller: Controller?, excludedSource: String?,
-        kind: RecipientKind, source: Subject?): Verdict {
+        kind: RecipientKind, source: Subject?, constraints: SubjectConstraints): Verdict {
         if (!scope.battlefield || !scope.possible || kind.creature && scope.printedSelfCreature == false) return Verdict.NO_MATCH
         val players = assignments(scope, controller)
         val shapes = source?.let(::listOf) ?: shapesByKind.getValue(kind)
             .filter { scope.printedSelfCreature == null || scope.printedSelfCreature == it.creature }
-        fun compatible(player: Players, subject: Subject) = all(listOf(player.binding, subject.fits(kind),
+        fun compatible(player: Players, subject: Subject) = all(listOf(player.binding, subject.fits(kind, constraints),
             matches(scope.filter, player, subject)))
         // Shape checks can disprove contradictory type/token constraints. They never supply a positive witness.
         if (players.none { pair -> shapes.any { compatible(pair, it) != Verdict.NO_MATCH } }) return Verdict.NO_MATCH
         val possible = players.filter { it.binding == Verdict.MATCH }
         if (possible.isEmpty() || scope.filter.statePredicates.isNotEmpty()) return Verdict.UNKNOWN
         if (source != null) return any(possible.map { compatible(it, source) })
-        val candidates = witnesses.getValue(kind)
+        val candidates = if (constraints.token == TokenConstraint.TOKEN) tokens else witnesses.getValue(kind)
         return if (candidates.any { subject ->
             (excludedSource == null || subject.token == true || subject.name != excludedSource) &&
                 (scope.printedSelfCreature == null || scope.printedSelfCreature == subject.creature) &&

@@ -354,13 +354,13 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             removal.effect.tree(),dependency=dependency,dependencyVerdict=all(listOf(dep.first,improvement,targetCompatible,removal.confidence,frame.guardConfidence)),circumstances=circumstances("DEPENDENCY",dep.second,frame))
     }
     private fun inspectDefinition(def: CardDefinition, label: String) {
-        if (inspectCounters) counterSourceTypes[card.name to label] = def.typeLine.cardTypes
+        if (inspectCounters || inspectKeywordRecipients) counterSourceTypes[card.name to label] = def.typeLine.cardTypes
         inspectScript(def.script,label,def.isCreature,def.isClass,def.manaCost,def.keywordAbilities,def.isAura)
         def.backFace?.let { inspectDefinition(it,"$label.backFace") }
         def.flipSide?.let { inspectDefinition(it,"$label.flipSide") }
         def.cardFaces.forEachIndexed { i,f ->
             val faceLabel = "$label.cardFaces[$i]:${f.name}"
-            if (inspectCounters) counterSourceTypes[card.name to faceLabel] = f.typeLine.cardTypes
+            if (inspectCounters || inspectKeywordRecipients) counterSourceTypes[card.name to faceLabel] = f.typeLine.cardTypes
             inspectScript(f.script,faceLabel,f.typeLine.isCreature,f.typeLine.isClass,f.manaCost,aura=f.typeLine.isAura)
         }
     }

@@ -3,6 +3,7 @@ package dev.mtg.assistant.discovery
 import com.wingedsheep.sdk.core.CardType
 import com.wingedsheep.sdk.core.CounterType
 import com.wingedsheep.sdk.core.Keyword
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -12,6 +13,30 @@ import kotlinx.serialization.Serializable
     PLUS_ONE_PLUS_ONE(CounterType.PLUS_ONE_PLUS_ONE), CHARGE(CounterType.CHARGE)
 }
 @Serializable enum class PlacementRecipient { CREATURE, ARTIFACT }
+@Serializable enum class ArtifactConstraint { ANY, ARTIFACT, NONARTIFACT }
+@Serializable enum class TokenConstraint { ANY, TOKEN, NONTOKEN }
+
+@Serializable
+data class SubjectConstraints(
+    val artifact: ArtifactConstraint = ArtifactConstraint.ANY,
+    val token: TokenConstraint = TokenConstraint.ANY
+) {
+    internal val suffix: String get() = if (this == SubjectConstraints()) "" else ":subject:${artifact.name}:${token.name}"
+
+    internal fun label(artifactRecipient: Boolean = false): String {
+        val prefix = when {
+            artifactRecipient || artifact == ArtifactConstraint.ARTIFACT -> "artifact "
+            artifact == ArtifactConstraint.NONARTIFACT -> "nonartifact "
+            else -> ""
+        }
+        val noun = if (artifactRecipient) "" else "creature "
+        return when (token) {
+            TokenConstraint.ANY -> if (artifactRecipient) "artifacts" else "${prefix}creatures"
+            TokenConstraint.TOKEN -> "$prefix${noun}tokens"
+            TokenConstraint.NONTOKEN -> if (artifactRecipient) "nontoken artifacts" else "nontoken ${prefix}creatures"
+        }
+    }
+}
 @Serializable enum class Characteristic { POWER, TOUGHNESS }
 @Serializable enum class ModificationDirection { INCREASE, DECREASE }
 @Serializable enum class ModificationRecipient(val controller: Controller?) {
@@ -27,14 +52,26 @@ import kotlinx.serialization.Serializable
     data class Tokens(val tokenType: CreatedTokenType, val subtype: CreatedTokenSubtype) : FocusedConfiguration
 
     @Serializable @SerialName("counters")
-    data class Counters(val counter: PlacementCounter, val recipient: PlacementRecipient) : FocusedConfiguration
+    data class Counters(val counter: PlacementCounter, val recipient: PlacementRecipient,
+        @EncodeDefault(EncodeDefault.Mode.NEVER) val subject: SubjectConstraints = SubjectConstraints()
+    ) : FocusedConfiguration {
+        init {
+            require(recipient != PlacementRecipient.ARTIFACT || subject.artifact != ArtifactConstraint.NONARTIFACT) {
+                "An artifact recipient cannot also be nonartifact."
+            }
+        }
+
+        internal val recipientSubject get() = if (recipient == PlacementRecipient.ARTIFACT)
+            subject.copy(artifact = ArtifactConstraint.ANY) else subject
+    }
 
     @Serializable @SerialName("characteristics")
     data class Characteristics(
         val characteristic: Characteristic = Characteristic.POWER,
         val direction: ModificationDirection = ModificationDirection.INCREASE,
         val recipient: ModificationRecipient = ModificationRecipient.CONTROLLED,
-        val duration: ModificationDuration = ModificationDuration.ANY
+        val duration: ModificationDuration = ModificationDuration.ANY,
+        @EncodeDefault(EncodeDefault.Mode.NEVER) val subject: SubjectConstraints = SubjectConstraints()
     ) : FocusedConfiguration
 
     @Serializable @SerialName("keywords")
@@ -42,7 +79,8 @@ import kotlinx.serialization.Serializable
         val capability: Keyword = Keyword.FLYING,
         val modification: KeywordChange = KeywordChange.GRANT,
         val recipient: ModificationRecipient = ModificationRecipient.CONTROLLED,
-        val duration: ModificationDuration = ModificationDuration.ANY
+        val duration: ModificationDuration = ModificationDuration.ANY,
+        @EncodeDefault(EncodeDefault.Mode.NEVER) val subject: SubjectConstraints = SubjectConstraints()
     ) : FocusedConfiguration {
         init { require(capability in objectiveKeywords) { "Select a supported creature keyword." } }
     }
@@ -80,10 +118,10 @@ internal val FocusedConfiguration.key: String get() = when (this) {
         if (tokenType == CreatedTokenType.CREATURE && subtype == CreatedTokenSubtype.ANY) family.id
         else "tokens:${tokenType.name}:${subtype.name}"
     is FocusedConfiguration.Counters ->
-        if (counter == PlacementCounter.PLUS_ONE_PLUS_ONE && recipient == PlacementRecipient.CREATURE) family.id
-        else "counters:${counter.name}:${recipient.name}"
-    is FocusedConfiguration.Characteristics -> "characteristics:${characteristic.name}:${direction.name}:${recipient.name}:${duration.name}"
-    is FocusedConfiguration.Keywords -> "keywords:${capability.name}:${modification.name}:${recipient.name}:${duration.name}"
+        (if (counter == PlacementCounter.PLUS_ONE_PLUS_ONE && recipient == PlacementRecipient.CREATURE) family.id
+        else "counters:${counter.name}:${recipient.name}") + recipientSubject.suffix
+    is FocusedConfiguration.Characteristics -> "characteristics:${characteristic.name}:${direction.name}:${recipient.name}:${duration.name}${subject.suffix}"
+    is FocusedConfiguration.Keywords -> "keywords:${capability.name}:${modification.name}:${recipient.name}:${duration.name}${subject.suffix}"
     is FocusedConfiguration.CreatureState -> "creature-state:${characteristic.name}:$threshold:${modes.sorted().joinToString("+")}"
     is FocusedConfiguration.Deaths -> "deaths:${token.name}:${modes.sorted().joinToString("+")}"
 }

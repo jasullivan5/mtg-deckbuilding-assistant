@@ -96,6 +96,10 @@ Files below are relative to `src/main/kotlin/`.
 | Translation assurance | `extensions/TranslationAssurance.kt`, packaged `translation-assurance.json`; exact definition/implementation/evidence bundle and independent-approval checks |
 | Diagnostics and frozen reviews | `audit/Diagnostics.kt`, `RootDiagnostics.kt`, `Benchmark.kt`, `CrossObjective.kt`; coverage, inconsistencies, comparisons and report differences |
 
+### Recipient constraints in composition
+
+Schema-version-1 counter, characteristic, and keyword configurations may supply a shared `subject` with artifact and token status. Unrestricted defaults preserve canonical keys and historical serialization. The witness matcher includes both restrictions in its cache key and applies them to one recipient and one owner/controller assignment. Objective policies still apply the native quantity, transformation, branch, and duration checks independently. [Subject constraints](SUBJECT_CONSTRAINTS.md)
+
 ### Characteristic modification in composition
 
 The configured power and toughness objective projects shared stat and counter facts through the counter-capable extraction pass. It compares direction, recipient and duration on each contribution before composition evaluates independent component findings. A bounded witness can establish a single compatible creature for authored type, subtype and color filters. Native player bindings and unresolved conditions remain separate, and selected-card inspection reconstructs the same pathway references used in the compact export.

@@ -102,7 +102,19 @@ fun mechanic(result: ResultEvidence): String = when {
 }
 
 fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuration: FocusedConfiguration? = null): PathwayExplanation {
-    if (result.deathContribution == null) return describePathway(result, action, configuration)
+    if (result.deathContribution == null) {
+        val explanation = describePathway(result, action, configuration)
+        val subject = when (configuration) {
+            is FocusedConfiguration.Counters -> configuration.recipientSubject
+            is FocusedConfiguration.Characteristics -> configuration.subject
+            is FocusedConfiguration.Keywords -> configuration.subject
+            else -> return explanation
+        }
+        if (subject == SubjectConstraints()) return explanation
+        val artifact = configuration is FocusedConfiguration.Counters && configuration.recipient == PlacementRecipient.ARTIFACT
+        return explanation.copy(requirements = explanation.requirements +
+            "Requested recipient restriction: ${subject.label(artifact)}.")
+    }
     val death = result.deathContribution
     val explanation = describePathway(result, action, configuration)
     return explanation.copy(

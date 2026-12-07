@@ -15,6 +15,9 @@ const affectedCreatures = {CONTROLLED: 'Creatures I control', OPPOSING: 'Opposin
 const modificationDurations = {ANY: 'Any supported duration', END_OF_TURN: 'Until end of turn', ONGOING: 'Ongoing'};
 const keywordChanges = {GRANT: 'Grant', REMOVE: 'Remove'};
 const recipients = {CREATURE: 'Creature', ARTIFACT: 'Artifact'};
+const artifactStatuses = {ANY: 'Any', ARTIFACT: 'Artifact', NONARTIFACT: 'Nonartifact'};
+const tokenStatuses = {ANY: 'Any', TOKEN: 'Token', NONTOKEN: 'Nontoken'};
+type SubjectConstraints = {artifact?: keyof typeof artifactStatuses; token?: keyof typeof tokenStatuses};
 const deathSubjects = {ANY: 'Any creature', TOKEN: 'Creature token', NONTOKEN: 'Nontoken creature'};
 const deathModes = {
   GENERATES: 'Causes qualifying creatures to die',
@@ -25,7 +28,7 @@ const stateModes = {CONTRIBUTES: 'Contributes to the state', DEPENDS: 'Depends o
 type StateMode = keyof typeof stateModes;
 type DeathMode = keyof typeof deathModes;
 type TokenConfiguration = {type: 'tokens'; tokenType: keyof typeof tokenTypes; subtype: keyof typeof subtypes};
-type CounterConfiguration = {type: 'counters'; counter: keyof typeof counters; recipient: keyof typeof recipients};
+type CounterConfiguration = {type: 'counters'; counter: keyof typeof counters; recipient: keyof typeof recipients; subject?: SubjectConstraints};
 type DeathConfiguration = {type: 'deaths'; token: keyof typeof deathSubjects; modes: DeathMode[]};
 type CharacteristicConfiguration = {
   type: 'characteristics';
@@ -33,6 +36,7 @@ type CharacteristicConfiguration = {
   direction: keyof typeof directions;
   recipient: keyof typeof affectedCreatures;
   duration: keyof typeof modificationDurations;
+  subject?: SubjectConstraints;
 };
 type KeywordConfiguration = {
   type: 'keywords';
@@ -40,6 +44,7 @@ type KeywordConfiguration = {
   modification: keyof typeof keywordChanges;
   recipient: keyof typeof affectedCreatures;
   duration: keyof typeof modificationDurations;
+  subject?: SubjectConstraints;
 };
 type CreatureStateConfiguration = {
   type: 'creature-state';
@@ -60,6 +65,17 @@ const defaultKeywords: KeywordConfiguration = {type: 'keywords', capability: 'FL
 const defaultCreatureState: CreatureStateConfiguration = {type: 'creature-state', characteristic: 'POWER', threshold: 4, modes: ['CONTRIBUTES', 'DEPENDS']};
 const defaultDeaths: DeathConfiguration = {type: 'deaths', token: 'ANY', modes: ['GENERATES', 'RESPONDS', 'SUPPLIES']};
 
+function subjectLabel(configuration: CounterConfiguration | CharacteristicConfiguration | KeywordConfiguration) {
+  const counter = configuration.type === 'counters';
+  const artifactRecipient = counter && configuration.recipient === 'ARTIFACT';
+  const {artifact = 'ANY', token = 'ANY'} = configuration.subject ?? {};
+  const modifier = artifact === 'ANY' || artifactRecipient ? '' : `${artifactStatuses[artifact].toLowerCase()} `;
+  const noun = artifactRecipient ? 'artifact' : `${modifier}creature`;
+  const plural = token === 'TOKEN' ? `${noun} tokens` : `${token === 'NONTOKEN' ? 'nontoken ' : ''}${noun}s`;
+  if (counter || configuration.recipient === 'CONTROLLED') return `${plural} I control`;
+  return `${configuration.recipient === 'OPPOSING' ? 'opposing' : 'any'} ${plural}`;
+}
+
 function configuredLabel(configuration: Configuration) {
   if (configuration.type === 'deaths') {
     const subjects = {ANY: 'My creatures die', TOKEN: 'My creature tokens die', NONTOKEN: 'My nontoken creatures die'};
@@ -68,12 +84,11 @@ function configuredLabel(configuration: Configuration) {
   }
   if (configuration.type === 'counters') {
     const counter = configuration.counter === 'CHARGE' ? 'charge' : '+1/+1';
-    return `Place ${counter} counters on ${recipients[configuration.recipient].toLowerCase()}s I control`;
+    return `Place ${counter} counters on ${subjectLabel(configuration)}`;
   }
   if (configuration.type === 'characteristics') {
-    const subject = {CONTROLLED: 'creatures I control', OPPOSING: 'opposing creatures', ANY: 'any creatures'};
     const duration = configuration.duration === 'ANY' ? '' : ` · ${modificationDurations[configuration.duration]}`;
-    return `${directions[configuration.direction]} the ${characteristics[configuration.characteristic].toLowerCase()} of ${subject[configuration.recipient]}${duration}`;
+    return `${directions[configuration.direction]} the ${characteristics[configuration.characteristic].toLowerCase()} of ${subjectLabel(configuration)}${duration}`;
   }
   if (configuration.type === 'creature-state') {
     const modes = {CONTRIBUTES: 'contributes', DEPENDS: 'depends'};
@@ -81,10 +96,9 @@ function configuredLabel(configuration: Configuration) {
   }
   if (configuration.type === 'keywords') {
     const capability = configuration.capability.toLowerCase().replaceAll('_', ' ');
-    const subject = affectedCreatures[configuration.recipient];
     const relation = configuration.modification === 'GRANT' ? 'to' : 'from';
     const duration = configuration.duration === 'ANY' ? '' : ` · ${modificationDurations[configuration.duration]}`;
-    return `${keywordChanges[configuration.modification]} ${capability} ${relation} ${subject[0].toLowerCase()}${subject.slice(1)}${duration}`;
+    return `${keywordChanges[configuration.modification]} ${capability} ${relation} ${subjectLabel(configuration)}${duration}`;
   }
   const subtype = configuration.subtype === 'ANY' ? '' : `${subtypes[configuration.subtype]} `;
   const type = configuration.tokenType === 'ANY' ? '' : `${tokenTypes[configuration.tokenType].toLowerCase()} `;
@@ -111,6 +125,20 @@ function ConfigurationEditor({configuration, index, onChange}: {
       onChange={e => update(e.target.value as K)}>
       {Object.entries(choices).map(([key, label]) => <option key={key} value={key}>{String(label)}</option>)}
     </select></label>;
+  }
+  function subjectOptions(config: CounterConfiguration | CharacteristicConfiguration | KeywordConfiguration) {
+    const {artifact = 'ANY', token = 'ANY'} = config.subject ?? {};
+    function update(next: Required<SubjectConstraints>) {
+      onChange({...config, subject: next.artifact === 'ANY' && next.token === 'ANY' ? undefined : next});
+    }
+    return <details className="recipient-options">
+      <summary>Narrow the recipient</summary>
+      <div className="composition-property-fields">
+        {(config.type !== 'counters' || config.recipient === 'CREATURE') &&
+          property('Artifact status', artifact, artifactStatuses, value => update({artifact: value, token}))}
+        {property('Token status', token, tokenStatuses, value => update({artifact, token: value}))}
+      </div>
+    </details>;
   }
   if (configuration.type === 'deaths') return <div className="composition-properties">
     <div className="composition-property-fields">
@@ -163,6 +191,7 @@ function ConfigurationEditor({configuration, index, onChange}: {
       {property('Affected creatures', configuration.recipient, affectedCreatures, recipient => onChange({...configuration, recipient}))}
       {property('Duration', configuration.duration, modificationDurations, duration => onChange({...configuration, duration}))}
     </div>
+    {subjectOptions(configuration)}
     {capabilityError ? <p role="alert">Could not load keyword choices. <button type="button" onClick={() => {
       setCapabilityError(''); setCapabilityRetry(attempt => attempt + 1);
     }}>Retry keyword choices</button></p> : !capabilities && <p role="status">Loading keyword choices…</p>}
@@ -176,6 +205,7 @@ function ConfigurationEditor({configuration, index, onChange}: {
       {property('Affected creatures', configuration.recipient, affectedCreatures, recipient => onChange({...configuration, recipient}))}
       {property('Duration', configuration.duration, modificationDurations, duration => onChange({...configuration, duration}))}
     </div>
+    {subjectOptions(configuration)}
     <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
     <p className="hint">Any supported duration includes counter-based contributions. An effect that adds to a counter placement needs a separate qualifying placement.</p>
   </div>;
@@ -186,9 +216,13 @@ function ConfigurationEditor({configuration, index, onChange}: {
         {property('Token subtype', configuration.subtype, subtypes, subtype => onChange({...configuration, subtype}))}
       </> : <>
         {property('Counter type', configuration.counter, counters, counter => onChange({...configuration, counter}))}
-        {property('Recipient type', configuration.recipient, recipients, recipient => onChange({...configuration, recipient}))}
+        {property('Recipient type', configuration.recipient, recipients, recipient => onChange({...configuration, recipient,
+          subject: recipient === 'ARTIFACT' ?
+            (configuration.subject?.token && configuration.subject.token !== 'ANY' ? {token: configuration.subject.token} : undefined)
+            : configuration.subject}))}
       </>}
     </div>
+    {configuration.type === 'counters' && subjectOptions(configuration)}
     <p className="composition-preview"><strong>{configuredLabel(configuration)}.</strong></p>
     <p className="hint">{configuration.type === 'tokens'
       ? 'Type and subtype describe the same token the ability creates.'

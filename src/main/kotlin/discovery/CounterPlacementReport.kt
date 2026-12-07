@@ -10,6 +10,7 @@ internal fun counterPlacementReport(catalog: Catalog, commander: String, identit
     val byName = eligibility.associateBy { it.card }
     val artifact = configuration?.recipient == PlacementRecipient.ARTIFACT
     val kind = if (artifact) RecipientKind.ARTIFACT else RecipientKind.CREATURE
+    val constraints = configuration?.recipientSubject ?: SubjectConstraints()
     val recipients = Requirements(creature = !artifact, controller = Controller.YOU)
     val question = CounterQuestion(configuration?.counter?.native ?: CounterType.PLUS_ONE_PLUS_ONE, recipients)
     fun row(origin: CounterAction, branch: Contribution, decisions: List<Decision>,
@@ -37,13 +38,13 @@ internal fun counterPlacementReport(catalog: Catalog, commander: String, identit
     }.map {
         val evidence = extracted.placementEvidence(it, catalog.creatureRecipients)
         val decisions = if (characteristic != null) characteristic.placementDecisions(evidence)
-            else evidence.decisions(question.type, kind, recipients.controller)
+            else evidence.decisions(question.type, kind, recipients.controller, constraints = constraints)
         row(it.action, Contribution.COUNTER_PLACEMENT, decisions, placement = it)
     }.toList() + extracted.counterModifiers.map {
         val sourceTypes = extracted.counterSourceTypes[it.action.card to it.action.face]
         val decisions = if (characteristic != null) characteristic.modifierDecisions(it, catalog.creatureRecipients, sourceTypes)
             else counterModifierDecisions(it, question,
-                it.supportedRecipient(catalog.creatureRecipients, kind, recipients.controller, sourceTypes), artifact)
+                it.supportedRecipient(catalog.creatureRecipients, kind, recipients.controller, sourceTypes, constraints), artifact)
         row(it.action, Contribution.COUNTER_MODIFICATION, decisions, modifier = it)
     }
     val matches = results.filter { it.verdict == Verdict.MATCH }
