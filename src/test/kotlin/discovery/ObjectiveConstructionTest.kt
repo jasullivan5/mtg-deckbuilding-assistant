@@ -70,8 +70,9 @@ class ObjectiveConstructionTest : FunSpec({
             configuration = FocusedConfiguration.Counters(PlacementCounter.PLUS_ONE_PLUS_ONE, PlacementRecipient.CREATURE))
             .results.single { it.card == placement.route.path.card && it.abilityPath == placement.route.path.path }
         legacy.nativeOperation shouldBe placement.route.native
-        legacy.verdict shouldBe Verdict.UNKNOWN
-        legacy.decisions.single { it.stage == "placement-context" }.verdict shouldBe Verdict.UNKNOWN
+        legacy.counterPlacement?.context shouldBe Verdict.UNKNOWN
+        legacy.verdict shouldBe Verdict.MATCH
+        legacy.decisions.single { it.stage == "placement-context" }.verdict shouldBe Verdict.MATCH
         placement.decisions.single { it.stage == "placement-context" }.verdict shouldBe Verdict.MATCH
     }
 

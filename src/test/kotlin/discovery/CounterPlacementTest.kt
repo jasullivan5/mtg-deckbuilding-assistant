@@ -22,7 +22,8 @@ class CounterPlacementTest : FunSpec({
     val ours = Requirements(controller = Controller.YOU)
     fun extract(name: String) = PathwayExtractor(inspectCounters = true).extract(listOf(checkNotNull(catalog.card(name))))
     fun placement(fact: CounterPlacement, recipient: Requirements = ours) =
-        all(counterPlacementDecisions(fact, plus, recipient).map { it.verdict })
+        all(CounterPlacementEvidence(fact, catalog.creatureRecipients, sourceTypes = null, groupContext = null)
+            .decisions(plus, RecipientKind.CREATURE, recipient.controller).map { it.verdict })
 
     test("authored multipliers preserve the issuing action, factor and separate restrictions") {
         val q = CounterQuestion(plus, ours, amount = 2, placer = Controller.OPPONENT, sourceZone = Zone.BATTLEFIELD)

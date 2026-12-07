@@ -152,7 +152,9 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
                 else -> null
             }
         }
-        return PathwayExplanation(summary, listOf(timing) + listOfNotNull(example) + result.prerequisites +
+        val group = action?.groupOperationRecipients?.singleOrNull { it.operationPath == result.abilityPath }
+            .takeIf { state.route == CreatureStateRoute.COUNTER_PLACEMENT }
+        return PathwayExplanation(summary, listOf(timing) + listOfNotNull(example, group?.counterPopulation()) + result.prerequisites +
             listOf("Native scope · ${result.affectedScope}."),
             result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
             mechanic(result), if (state.mode == CharacteristicStateMode.DEPENDS)
@@ -219,15 +221,17 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
         else "${fact.action.description.replace("context target 0", "the chosen target")}."
         val choices = fact.targets.map { "Native target selection: ${it.description}." }
         val group = action?.groupOperationRecipients?.singleOrNull { it.operationPath == result.abilityPath }
+        val groupSummary = group?.let { "Can place ${fact.amount.description} ${fact.type.printed} counter on each qualifying permanent." }
+        val groupRequirements = group?.let { listOf(it.counterPopulation()) + costDescriptions(action.native.obj()?.get("cost").obj()) }.orEmpty()
         if (characteristic != null) return PathwayExplanation(
-            group?.let { "Can place ${fact.amount.description} ${fact.type.printed} counter on each qualifying permanent." } ?: summary,
+            groupSummary ?: summary,
             fact.action.prerequisites + choices + costDescriptions(action?.native.obj()?.get("cost").obj()) + listOf(
                 "Eligible recipients must match “${fact.recipient.filter.description}”.",
                 "A qualifying creature must receive the counters. Counters can remain on that object across turns. Replacement effects and cancellation can affect the stat change.") +
-                listOfNotNull("The group excludes the source.".takeIf { group?.excludesSource == true }),
+                listOfNotNull(group?.counterPopulation()),
             result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
             "Places ${fact.type.printed} counters", "Quantity per recipient: ${fact.amount.description}")
-        return PathwayExplanation(summary, fact.action.prerequisites + choices +
+        return PathwayExplanation(groupSummary ?: summary, fact.action.prerequisites + choices + groupRequirements +
             "The qualifying recipient is $recipientType you control at the placement checkpoint.",
             result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
             configuredCounter?.let { "Places ${it.counter.native.printed} counters" } ?: mechanic(result),
@@ -355,3 +359,7 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
     }
     return PathwayExplanation(relationship, requirements.distinct(), unknowns, mechanic(result), outcome)
 }
+
+private fun GroupOperationRecipient.counterPopulation() =
+    "Determine the group at the start of battlefield iteration: $population." +
+        if (excludesSource) " The group excludes the source." else ""

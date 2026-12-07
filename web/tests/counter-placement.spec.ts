@@ -34,6 +34,12 @@ for (const width of [1365, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await (width === 390 ? placement : detail).screenshot({path: `${output}/travel-preparations-${width}.png`});
 
+    await search.fill('Steel Overseer');
+    await expect(detail.getByRole('heading', {name: 'Steel Overseer', exact: true})).toBeVisible();
+    await expect(placement).toContainText('each qualifying permanent');
+    await expect(placement).toContainText(/start of battlefield iteration.*artifact/i);
+    await (width === 390 ? placement : detail).screenshot({path: `${output}/steel-overseer-${width}.png`});
+
     await search.clear();
     await mechanic.selectOption('Modifies +1/+1 counter placement');
     await search.fill('Hardened Scales');

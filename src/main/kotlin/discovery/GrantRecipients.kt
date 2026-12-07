@@ -45,7 +45,7 @@ internal fun sharedGrantRecipientProblems(card: CardDefinition, filter: GroupFil
     return listOfNotNull(problem)
 }
 
-internal fun boundedBattlefieldGroup(group: GroupFilter, temporary: Boolean = false): Boolean {
+internal fun boundedBattlefieldGroup(group: GroupFilter, temporary: Boolean = false, tokenStatus: Boolean = false): Boolean {
     val filter = group.baseFilter
     val types = setOf(CardPredicate.IsCreature, CardPredicate.IsPermanent, CardPredicate.IsArtifact) +
         if (temporary) setOf(CardPredicate.IsLand) else emptySet()
@@ -56,6 +56,7 @@ internal fun boundedBattlefieldGroup(group: GroupFilter, temporary: Boolean = fa
         filter.cardPredicates.any { it in types } &&
         filter.cardPredicates.all {
             it in types || temporary && it == CardPredicate.IsColorless ||
+                tokenStatus && (it == CardPredicate.IsToken || it == CardPredicate.IsNontoken) ||
                 it is CardPredicate.HasSubtype || it is CardPredicate.HasColor
         }
 }
