@@ -68,7 +68,7 @@ Commander-first and objective-first are equally valid entry points in the intend
 
 Selecting a commander applies the commander-selection gate and deck color-identity constraints while preserving the underlying objectives. Selection is optional during exploration and required before assembling a complete Commander deck. Guided exploration should suggest connections grounded in recognized mechanical capabilities. A shared noun or complementary candidate list is insufficient evidence for a card-to-card interaction.
 
-Today the six predefined single-objective queries use a selected commander. Compose objectives can begin with the integrated Commander-format-legal population and apply a commander later without changing the expression. Discovering commander candidates from an expression remains future work. [Current objective inventory](../README.md#current-objectives)
+Today the six predefined single-objective queries use a selected commander. Compose objectives can begin with the integrated Commander-format-legal population and apply a commander later without changing the expression. After an unscoped run, candidate browsing shows a commander’s own component evidence and the confirmed integrated card population permitted by its full color identity. [Commander candidate exploration](COMMANDER_CANDIDATE_EXPLORATION.md)
 
 ## C. Deck Construction and Contextual Evaluation
 

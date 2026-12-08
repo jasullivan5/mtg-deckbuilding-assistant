@@ -98,7 +98,7 @@ class ExplorerServerTest : FunSpec({
             kenrith.card.components.first().verdict shouldBe ComponentVerdict.UNEXAMINED
             kenrith.card.components.last().verdict shouldBe ComponentVerdict.MATCH
             page(CommanderCandidateRequest(query = "Kenrith, the Returned King", focusedOnly = true)).total shouldBe 0
-            val blocked = page(CommanderCandidateRequest(query = "The Prismatic Piper", blocked = true)).candidates.single()
+            val blocked = page(CommanderCandidateRequest(query = "Cultist of the Absolute", blocked = true)).candidates.single()
             blocked.blockers.any { it.code == CommanderBlocker.UNSUPPORTED_CONSTRUCTION } shouldBe true
             request(server, "$route/${blocked.card.index}/select", "{}").statusCode() shouldBe 422
             request(server, route, """{"offset":-1}""").statusCode() shouldBe 400
