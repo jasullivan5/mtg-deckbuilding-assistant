@@ -15,7 +15,17 @@ class SelfReplenishmentDiscoveryTest : FunSpec({
         for(raw in spec.getValue("cases").jsonArray) {
             val c=raw.jsonObject;val name=c.getValue("card").jsonPrimitive.content;val expected=c.getValue("expected").jsonPrimitive.content
             val native=catalog.card(name)
-            if(expected=="MISSING") { (native==null) shouldBe true;continue }
+            if (expected == "MISSING") {
+                val admitted = requireNotNull(native) { "Previously missing $name is expected in the integrated catalog" }
+                val extracted = PathwayExtractor().extract(listOf(admitted))
+                val current = selfReplenishment(extracted.selfReturns, extracted.facts)
+                when (name) {
+                    "Tenacious Dead" -> current.single().verdict shouldBe Verdict.MATCH
+                    "Mimic Vat" -> current.isEmpty() shouldBe true
+                    else -> error("No reviewed current expectation for $name")
+                }
+                continue
+            }
             val x=PathwayExtractor().extract(listOf(native ?: error("Missing native source control $name")))
             val rows=selfReplenishment(x.selfReturns,x.facts)
             when(expected) {

@@ -31,9 +31,13 @@ class InteractionInvestigatorTest : FunSpec({
             .digest(Files.readString(path).replace("\r\n", "\n").toByteArray())
             .joinToString("") { "%02x".format(it) }
         for (row in frozen.getValue("sources").jsonArray.map { it.jsonObject }) {
-            hash(root.parent.resolve("argentum-engine").resolve(text(row, "nativePath"))) shouldBe text(row, "nativeLfSha256")
+            hash(TestFiles.engineSource(text(row, "nativePath"))) shouldBe text(row, "nativeLfSha256")
         }
-        hash(root.resolve(text(frozen, "nativeReceiptPath"))) shouldBe text(frozen, "nativeReceiptSha256")
+        val receiptFile = root.resolve(text(frozen, "nativeReceiptPath"))
+        hash(receiptFile) shouldBe text(frozen, "nativeReceiptSha256")
+        val receipt = reportJson.decodeFromString<NativeDeathReceipt>(Files.readString(receiptFile))
+        receipt.engine shouldBe text(frozen, "engine")
+        receipt.application shouldBe "cd4646f606501b820836735512a57b945ef46dbc"
         for (row in frozen.getValue("controls").jsonArray.map { it.jsonObject }) {
             val producer = text(row, "producer")
             val responder = text(row, "responder")
@@ -44,7 +48,7 @@ class InteractionInvestigatorTest : FunSpec({
                 conditions, expected, responder))
             val path = result.results.single { it.card == responder }.paths.single()
             path.verdict shouldBe expected
-            path.recordings.isNotEmpty() shouldBe row.getValue("recorded").jsonPrimitive.boolean
+            path.recordings.isNotEmpty() shouldBe (receipt.engine == ARGENTUM_SHA && row.getValue("recorded").jsonPrimitive.boolean)
             for (recording in path.recordings) {
                 recording.engine shouldBe ARGENTUM_SHA
                 recording.application shouldBe "cd4646f606501b820836735512a57b945ef46dbc"

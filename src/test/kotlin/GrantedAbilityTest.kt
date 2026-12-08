@@ -19,11 +19,10 @@ class GrantedAbilityTest : FunSpec({
     fun grant(name: String)=extract(name).actions.flatMap { it.grantedAbilities }.single()
     test("five frozen source controls retain exact native hashes and distinct printing identities") {
         val root=Path.of(System.getProperty("assistant.projectRoot"))
-        val engine=System.getenv("ARGENTUM_ENGINE_DIR")?.let(Path::of) ?: root.parent.resolve("argentum-engine")
         val sources=Json.parseToJsonElement(Files.readString(root.resolve("src/test/resources/regression/granted-ability-sources.json"))).jsonObject.getValue("cases").jsonArray
         sources.map { it.jsonObject.getValue("printingId") }.distinct().size shouldBe 5
         for(c in sources.map { it.jsonObject }) {
-            val text=Files.readString(engine.resolve(c.getValue("nativePath").jsonPrimitive.content)).replace("\r\n","\n")
+            val text=Files.readString(TestFiles.engineSource(c.getValue("nativePath").jsonPrimitive.content)).replace("\r\n","\n")
             MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) } shouldBe c.getValue("nativeLfSha256").jsonPrimitive.content
         }
     }

@@ -21,7 +21,7 @@ class TemporaryGrantTest : FunSpec({
             "src/test/resources/regression/temporary-grant-sources.json"))).jsonObject.getValue("cases").jsonArray
         cases.map { it.jsonObject.getValue("printingId") }.distinct().size shouldBe 5
         for (row in cases.map { it.jsonObject }) {
-            val native = root.parent.resolve("argentum-engine").resolve(row.getValue("nativePath").jsonPrimitive.content)
+            val native = TestFiles.engineSource(row.getValue("nativePath").jsonPrimitive.content)
             val bytes = Files.readString(native).replace("\r\n", "\n").toByteArray()
             MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) } shouldBe
                 row.getValue("nativeLfSha256").jsonPrimitive.content

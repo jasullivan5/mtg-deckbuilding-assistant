@@ -22,7 +22,7 @@ class ResourceManaTest : FunSpec({
         val cards = snapshot.getValue("cases").jsonArray.map { it.jsonObject }
         cards.map { it.getValue("printingId") }.distinct().size shouldBe 5
         for (row in cards + snapshot.getValue("resource").jsonObject) {
-            val path = root.parent.resolve("argentum-engine").resolve(row.getValue("nativePath").jsonPrimitive.content)
+            val path = TestFiles.engineSource(row.getValue("nativePath").jsonPrimitive.content)
             val bytes = Files.readString(path).replace("\r\n", "\n").toByteArray()
             MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) } shouldBe
                 row.getValue("nativeLfSha256").jsonPrimitive.content
