@@ -180,7 +180,13 @@ test('commander candidates keep own evidence, compatible pools and the completed
   await expect(apply).toBeEnabled();
   const shots = process.env.COMMANDER_CANDIDATE_SCREENSHOTS;
   if (shots) {
-    await expect(detail.getByText('Checking image…', {exact: true})).toHaveCount(0, {timeout: 25_000});
+    const picture = detail.locator('figure.picture');
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate(figure => {
+      const image = figure.querySelector('img');
+      return image ? image.complete && image.naturalWidth > 0
+        : !!figure.querySelector('.image-fallback') && !figure.textContent?.includes('Checking image');
+    }), {timeout: 25_000}).toBe(true);
     await mkdir(shots, {recursive: true});
     await page.screenshot({path: join(shots, 'commander-candidates-desktop.jpg'), quality: 86, fullPage: true});
     await page.setViewportSize({width: 390, height: 850});
