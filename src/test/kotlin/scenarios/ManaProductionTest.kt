@@ -6,6 +6,7 @@ import com.wingedsheep.engine.core.ChooseColorDecision
 import com.wingedsheep.engine.core.ColorChosenResponse
 import com.wingedsheep.engine.core.PaymentStrategy
 import com.wingedsheep.sdk.core.Color
+import com.wingedsheep.sdk.scripting.effects.ManaExpiry
 import com.wingedsheep.sdk.scripting.effects.ManaRestriction
 import dev.mtg.assistant.discovery.*
 import io.kotest.core.spec.style.FunSpec
@@ -79,9 +80,14 @@ class ManaProductionTest : FunSpec({
         g.submit(CastSpell(g.player1, spell, paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
         g.stackSize shouldBe 2
         g.state.resourceManaPool(g.player1).total shouldBe 0
+        g.state.resourceManaPool(g.player1).restrictedMana shouldBe emptyList()
         g.bothPass().error shouldBe null
-        g.state.resourceManaPool(g.player1).red shouldBe 1
+        val kept = g.state.resourceManaPool(g.player1).restrictedMana.single()
+        kept.color shouldBe Color.RED
+        kept.expiry shouldBe ManaExpiry.KEPT_UNTIL_END_OF_TURN
+        kept.restriction shouldBe ManaRestriction.AnySpend
         g.state.resourceManaPool(g.player2).total shouldBe 0
+        g.state.resourceManaPool(g.player2).restrictedMana shouldBe emptyList()
         g.stackSize shouldBe 1
     }
 
