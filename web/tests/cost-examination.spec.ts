@@ -53,8 +53,8 @@ test('Phased cost examination preserves source and native failures without indep
   expect(index.populationSha256).toBe(frozen.populationSha256);
   expect(index.counts.definition_available_cards).toBe(23717); // Current association on the same pinned source population.
   expect(index.counts.commander_legal_physical_cards).toBe(32109);
-  expect(index.counts.source_review_current_cards).toBe(13);
-  expect(index.counts.source_review_scopes_current).toBe(14);
+  expect(index.counts.source_review_current_cards).toBe(14);
+  expect(index.counts.source_review_scopes_current).toBe(15);
   expect(index.counts.execution_observations_current).toBe(sameEngine?53:0);
   expect(index.counts.execution_current_fail_cards).toBe(sameEngine?2:0);
   expect(index.qualification.QUALIFIED).toBe(0);
