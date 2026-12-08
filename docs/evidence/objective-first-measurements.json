@@ -1,0 +1,1532 @@
+{
+  "health": {
+    "status": "ready",
+    "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "engineMode": "app-stable",
+    "applicationRevision": "89d7ccd4292cc36f965c07a27faba19a249e0e4e"
+  },
+  "queries": {
+    "global-tokens": {
+      "evaluated": 21021,
+      "counts": {
+        "CONFIRMED": 1581,
+        "UNRESOLVED": 18929,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 511,
+        "OUTSIDE_SCOPE": 678
+      },
+      "scope": {
+        "ELIGIBLE": 21021,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 884,
+      "matchingPaths": 1695,
+      "bytes": 14335064,
+      "sha256": "5fc9ced5e183d65cf023a7e819e4f15c39d40ebf4629315f9287e8accd6c61b5",
+      "responseMs": 22611,
+      "serverMs": 22584,
+      "extractionMs": 19454,
+      "exportMs": 603,
+      "inspectionMs": {},
+      "heapKiB": 314323,
+      "own": {},
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "kenrith-tokens": {
+      "evaluated": 20137,
+      "counts": {
+        "CONFIRMED": 1526,
+        "UNRESOLVED": 18130,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 481,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "scope": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 1636,
+      "bytes": 13602646,
+      "sha256": "bbc0682d4ef4a34087571993af6032dbea8c61686129c7bcc6f83935dca598ad",
+      "responseMs": 15550,
+      "serverMs": 15547,
+      "extractionMs": 14783,
+      "exportMs": 171,
+      "inspectionMs": {},
+      "heapKiB": 582705,
+      "own": {
+        "Kenrith, the Returned King": [
+          "UNEXAMINED"
+        ]
+      },
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "judith-tokens": {
+      "evaluated": 7725,
+      "counts": {
+        "CONFIRMED": 455,
+        "UNRESOLVED": 7026,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 244,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "scope": {
+        "ELIGIBLE": 7725,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 12412
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 478,
+      "bytes": 11309889,
+      "sha256": "5c3825ab749a04a3b75fd221bb9e5d06f1fd7e441bc764a346d11b6b4f09a5bf",
+      "responseMs": 5807,
+      "serverMs": 5805,
+      "extractionMs": 5409,
+      "exportMs": 123,
+      "inspectionMs": {},
+      "heapKiB": 393952,
+      "own": {
+        "Judith, the Scourge Diva": [
+          "UNEXAMINED"
+        ]
+      },
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "krenko-tokens": {
+      "evaluated": 4306,
+      "counts": {
+        "CONFIRMED": 241,
+        "UNRESOLVED": 3923,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 142,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "scope": {
+        "ELIGIBLE": 4306,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 15831
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 253,
+      "bytes": 10697191,
+      "sha256": "dd943ea6ff1fdd5963362c39e1fd4679673aa28e9b16bbd7a4fec23eee48aef7",
+      "responseMs": 3012,
+      "serverMs": 2995,
+      "extractionMs": 2746,
+      "exportMs": 101,
+      "inspectionMs": {},
+      "heapKiB": 365878,
+      "own": {
+        "Krenko, Mob Boss": [
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "global-deaths": {
+      "evaluated": 21021,
+      "counts": {
+        "CONFIRMED": 3301,
+        "UNRESOLVED": 16458,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1262,
+        "OUTSIDE_SCOPE": 678
+      },
+      "scope": {
+        "ELIGIBLE": 21021,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 884,
+      "matchingPaths": 3794,
+      "bytes": 16705228,
+      "sha256": "301a8c2f2dd25b6a78e65fbf9eec7e897676f9d8aec5dcf29a35eb9528791e58",
+      "responseMs": 15218,
+      "serverMs": 15207,
+      "extractionMs": 14063,
+      "exportMs": 182,
+      "inspectionMs": {},
+      "heapKiB": 487211,
+      "own": {},
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "kenrith-deaths": {
+      "evaluated": 20137,
+      "counts": {
+        "CONFIRMED": 3197,
+        "UNRESOLVED": 15742,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1198,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "scope": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 3678,
+      "bytes": 15880376,
+      "sha256": "5a4ebbbeeca36401f08e30e4a5766e6194cc95e554e8b9c183dd0e8353afc5ff",
+      "responseMs": 13390,
+      "serverMs": 13376,
+      "extractionMs": 12806,
+      "exportMs": 148,
+      "inspectionMs": {},
+      "heapKiB": 352365,
+      "own": {
+        "Kenrith, the Returned King": [
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "judith-deaths": {
+      "evaluated": 7725,
+      "counts": {
+        "CONFIRMED": 1414,
+        "UNRESOLVED": 5639,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 672,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "scope": {
+        "ELIGIBLE": 7725,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 12412
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 1623,
+      "bytes": 12558781,
+      "sha256": "93369c18d3f02c68708104b6b4f6f4fcb3a63c824af5e70d24209adfb3e38ce9",
+      "responseMs": 5135,
+      "serverMs": 5132,
+      "extractionMs": 4830,
+      "exportMs": 140,
+      "inspectionMs": {},
+      "heapKiB": 347722,
+      "own": {
+        "Judith, the Scourge Diva": [
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "krenko-deaths": {
+      "evaluated": 4306,
+      "counts": {
+        "CONFIRMED": 572,
+        "UNRESOLVED": 3301,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 433,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "scope": {
+        "ELIGIBLE": 4306,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 15831
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 622,
+      "bytes": 11336173,
+      "sha256": "5055fb8eacbbd2dbc8b47a4e1603db32e018bc49cbc6c2c53f2c668b7f805ffe",
+      "responseMs": 2544,
+      "serverMs": 2517,
+      "extractionMs": 2334,
+      "exportMs": 124,
+      "inspectionMs": {},
+      "heapKiB": 371867,
+      "own": {
+        "Krenko, Mob Boss": [
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "global-counters": {
+      "evaluated": 21021,
+      "counts": {
+        "CONFIRMED": 994,
+        "UNRESOLVED": 19298,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 729,
+        "OUTSIDE_SCOPE": 678
+      },
+      "scope": {
+        "ELIGIBLE": 21021,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 884,
+      "matchingPaths": 1053,
+      "bytes": 14362126,
+      "sha256": "2278385fa941743cf06720c28cbe104f1085a822cdf3d73ce4b8e1ef78cd41cc",
+      "responseMs": 14909,
+      "serverMs": 14888,
+      "extractionMs": 13916,
+      "exportMs": 144,
+      "inspectionMs": {},
+      "heapKiB": 531389,
+      "own": {},
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "counters",
+                "counter": "PLUS_ONE_PLUS_ONE",
+                "recipient": "CREATURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "kenrith-counters": {
+      "evaluated": 20137,
+      "counts": {
+        "CONFIRMED": 955,
+        "UNRESOLVED": 18541,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 641,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "scope": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 1008,
+      "bytes": 13620515,
+      "sha256": "1ab174f37948385936fab3e71ae0f59049dae47752999c35ab22bf34ff73f4e5",
+      "responseMs": 12768,
+      "serverMs": 12766,
+      "extractionMs": 12407,
+      "exportMs": 139,
+      "inspectionMs": {},
+      "heapKiB": 529627,
+      "own": {
+        "Kenrith, the Returned King": [
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "counters",
+                "counter": "PLUS_ONE_PLUS_ONE",
+                "recipient": "CREATURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "judith-counters": {
+      "evaluated": 7725,
+      "counts": {
+        "CONFIRMED": 230,
+        "UNRESOLVED": 7239,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 256,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "scope": {
+        "ELIGIBLE": 7725,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 12412
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 238,
+      "bytes": 11286583,
+      "sha256": "fabec12d01a56b068e1381d68baeafa0b288b1d0cdd66de00ed150b871dce1cf",
+      "responseMs": 5169,
+      "serverMs": 5142,
+      "extractionMs": 4908,
+      "exportMs": 116,
+      "inspectionMs": {},
+      "heapKiB": 491402,
+      "own": {
+        "Judith, the Scourge Diva": [
+          "UNEXAMINED"
+        ]
+      },
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "counters",
+                "counter": "PLUS_ONE_PLUS_ONE",
+                "recipient": "CREATURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "krenko-counters": {
+      "evaluated": 4306,
+      "counts": {
+        "CONFIRMED": 102,
+        "UNRESOLVED": 4070,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 134,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "scope": {
+        "ELIGIBLE": 4306,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 15831
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 107,
+      "bytes": 10674742,
+      "sha256": "14e9ccc30cbe3ff4ceacd7e243df0f88278ed22c58c27eaf410757befead6043",
+      "responseMs": 2548,
+      "serverMs": 2546,
+      "extractionMs": 2378,
+      "exportMs": 110,
+      "inspectionMs": {},
+      "heapKiB": 545835,
+      "own": {
+        "Krenko, Mob Boss": [
+          "UNEXAMINED"
+        ]
+      },
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "counters",
+                "counter": "PLUS_ONE_PLUS_ONE",
+                "recipient": "CREATURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "global-restricted-haste": {
+      "evaluated": 21021,
+      "counts": {
+        "CONFIRMED": 140,
+        "UNRESOLVED": 18547,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2334,
+        "OUTSIDE_SCOPE": 678
+      },
+      "scope": {
+        "ELIGIBLE": 21021,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 884,
+      "matchingPaths": 143,
+      "bytes": 14512967,
+      "sha256": "3c2f40727548943e633a4118d6c145f867341cf1811f79de63e2cd15788ba583",
+      "responseMs": 14894,
+      "serverMs": 14865,
+      "extractionMs": 13632,
+      "exportMs": 141,
+      "inspectionMs": {
+        "Doomed Dissenter": 45,
+        "Bitter Reunion": 45
+      },
+      "heapKiB": 542812,
+      "own": {},
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "subject": {
+                  "artifact": "ARTIFACT"
+                }
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "kenrith-restricted-haste": {
+      "evaluated": 20137,
+      "counts": {
+        "CONFIRMED": 138,
+        "UNRESOLVED": 17752,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2247,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "scope": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 141,
+      "bytes": 13776751,
+      "sha256": "a119bf4282e69dfa28918091f44395d3fd4b746e5e53b8b5603504ecb6a9ca7a",
+      "responseMs": 12829,
+      "serverMs": 12809,
+      "extractionMs": 12446,
+      "exportMs": 142,
+      "inspectionMs": {
+        "Doomed Dissenter": 36,
+        "Bitter Reunion": 31
+      },
+      "heapKiB": 422075,
+      "own": {
+        "Kenrith, the Returned King": [
+          "UNKNOWN"
+        ]
+      },
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "subject": {
+                  "artifact": "ARTIFACT"
+                }
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "judith-restricted-haste": {
+      "evaluated": 7725,
+      "counts": {
+        "CONFIRMED": 113,
+        "UNRESOLVED": 6914,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 698,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "scope": {
+        "ELIGIBLE": 7725,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 12412
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 115,
+      "bytes": 11377245,
+      "sha256": "83639fada4fd949b535b1d00f7f366a4fbd12bc3b7ac5bca211201a2e4bf4ca9",
+      "responseMs": 5148,
+      "serverMs": 5130,
+      "extractionMs": 4907,
+      "exportMs": 116,
+      "inspectionMs": {
+        "Doomed Dissenter": 30,
+        "Bitter Reunion": 30
+      },
+      "heapKiB": 447143,
+      "own": {
+        "Judith, the Scourge Diva": [
+          "UNEXAMINED"
+        ]
+      },
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "subject": {
+                  "artifact": "ARTIFACT"
+                }
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "krenko-restricted-haste": {
+      "evaluated": 4306,
+      "counts": {
+        "CONFIRMED": 105,
+        "UNRESOLVED": 3769,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 432,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "scope": {
+        "ELIGIBLE": 4306,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 15831
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 107,
+      "bytes": 10767059,
+      "sha256": "58d9a066221f8e34dd3b87ec0ee6f40ce6eb60847e65a4a7ddf457f23de6e46a",
+      "responseMs": 2523,
+      "serverMs": 2504,
+      "extractionMs": 2345,
+      "exportMs": 127,
+      "inspectionMs": {
+        "Doomed Dissenter": 25,
+        "Bitter Reunion": 27
+      },
+      "heapKiB": 456087,
+      "own": {
+        "Krenko, Mob Boss": [
+          "UNEXAMINED"
+        ]
+      },
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "subject": {
+                  "artifact": "ARTIFACT"
+                }
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "global-power4": {
+      "evaluated": 21021,
+      "counts": {
+        "CONFIRMED": 1822,
+        "UNRESOLVED": 17103,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2096,
+        "OUTSIDE_SCOPE": 678
+      },
+      "scope": {
+        "ELIGIBLE": 21021,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 884,
+      "matchingPaths": 1888,
+      "bytes": 16048017,
+      "sha256": "99b6919e4ffa84a542caac9be0f273b131ac9fdecfc4e164a928cd3235f29305",
+      "responseMs": 14249,
+      "serverMs": 14233,
+      "extractionMs": 13588,
+      "exportMs": 171,
+      "inspectionMs": {},
+      "heapKiB": 565476,
+      "own": {},
+      "stateModes": {
+        "CONTRIBUTES": 1770,
+        "DEPENDS": 53
+      },
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "creature-state",
+                "characteristic": "POWER",
+                "threshold": 4,
+                "modes": [
+                  "CONTRIBUTES",
+                  "DEPENDS"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "kenrith-power4": {
+      "evaluated": 20137,
+      "counts": {
+        "CONFIRMED": 1772,
+        "UNRESOLVED": 16356,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2009,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "scope": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 1833,
+      "bytes": 15247243,
+      "sha256": "c252d65f48af4de9d19d1d5129ab2e0b2e03d0bd3e46fafafb479444e1b235d0",
+      "responseMs": 13280,
+      "serverMs": 13278,
+      "extractionMs": 12761,
+      "exportMs": 167,
+      "inspectionMs": {},
+      "heapKiB": 474054,
+      "own": {
+        "Kenrith, the Returned King": [
+          "MATCH"
+        ]
+      },
+      "stateModes": {
+        "CONTRIBUTES": 1721,
+        "DEPENDS": 52
+      },
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "creature-state",
+                "characteristic": "POWER",
+                "threshold": 4,
+                "modes": [
+                  "CONTRIBUTES",
+                  "DEPENDS"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "judith-power4": {
+      "evaluated": 7725,
+      "counts": {
+        "CONFIRMED": 574,
+        "UNRESOLVED": 6294,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 857,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "scope": {
+        "ELIGIBLE": 7725,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 12412
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 586,
+      "bytes": 11915060,
+      "sha256": "735c7b5c2c0a8a39e31eff8733822e083ff8a7e9051ea7fef1cc3c58082507e8",
+      "responseMs": 5091,
+      "serverMs": 5071,
+      "extractionMs": 4853,
+      "exportMs": 123,
+      "inspectionMs": {},
+      "heapKiB": 634282,
+      "own": {
+        "Judith, the Scourge Diva": [
+          "MATCH"
+        ]
+      },
+      "stateModes": {
+        "CONTRIBUTES": 557,
+        "DEPENDS": 17
+      },
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "creature-state",
+                "characteristic": "POWER",
+                "threshold": 4,
+                "modes": [
+                  "CONTRIBUTES",
+                  "DEPENDS"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "krenko-power4": {
+      "evaluated": 4306,
+      "counts": {
+        "CONFIRMED": 297,
+        "UNRESOLVED": 3677,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 332,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "scope": {
+        "ELIGIBLE": 4306,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 15831
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 303,
+      "bytes": 10992121,
+      "sha256": "9cf6dc69e593e25bd4db63186cb889eede3b9d024962786b10d7832aaf2bc11e",
+      "responseMs": 2722,
+      "serverMs": 2707,
+      "extractionMs": 2531,
+      "exportMs": 116,
+      "inspectionMs": {},
+      "heapKiB": 399308,
+      "own": {
+        "Krenko, Mob Boss": [
+          "NO_MATCH"
+        ]
+      },
+      "stateModes": {
+        "CONTRIBUTES": 284,
+        "DEPENDS": 13
+      },
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "creature-state",
+                "characteristic": "POWER",
+                "threshold": 4,
+                "modes": [
+                  "CONTRIBUTES",
+                  "DEPENDS"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "global-tokens-and-creature": {
+      "evaluated": 21021,
+      "counts": {
+        "CONFIRMED": 846,
+        "UNRESOLVED": 10778,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 9397,
+        "OUTSIDE_SCOPE": 678
+      },
+      "scope": {
+        "ELIGIBLE": 21021,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 884,
+      "matchingPaths": 1695,
+      "bytes": 22621114,
+      "sha256": "3eb119b25ab1448240468d10ef6fda2037c6c4b325d5946c4c47257f8a1cb446",
+      "responseMs": 14511,
+      "serverMs": 14507,
+      "extractionMs": 13651,
+      "exportMs": 246,
+      "inspectionMs": {
+        "Doomed Dissenter": 36,
+        "Bitter Reunion": 32
+      },
+      "heapKiB": 554160,
+      "own": {},
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "kenrith-tokens-and-creature": {
+      "evaluated": 20137,
+      "counts": {
+        "CONFIRMED": 825,
+        "UNRESOLVED": 10370,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 8942,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "scope": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 1636,
+      "bytes": 21537958,
+      "sha256": "ccaaf0ab501d46c90dc5160d22497f4b69302c7bb7ea11a9bbb31dbab0353aa7",
+      "responseMs": 15846,
+      "serverMs": 15826,
+      "extractionMs": 15176,
+      "exportMs": 221,
+      "inspectionMs": {
+        "Doomed Dissenter": 14,
+        "Bitter Reunion": 15
+      },
+      "heapKiB": 377291,
+      "own": {
+        "Kenrith, the Returned King": [
+          "UNEXAMINED",
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "judith-tokens-and-creature": {
+      "evaluated": 7725,
+      "counts": {
+        "CONFIRMED": 233,
+        "UNRESOLVED": 3728,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 3764,
+        "OUTSIDE_SCOPE": 13974
+      },
+      "scope": {
+        "ELIGIBLE": 7725,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 12412
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 478,
+      "bytes": 14352914,
+      "sha256": "b3633007ce58d113d117730b5327b11ed8e1b091d9d969f0f96859c6d1ae2bf8",
+      "responseMs": 5466,
+      "serverMs": 5450,
+      "extractionMs": 5170,
+      "exportMs": 176,
+      "inspectionMs": {
+        "Doomed Dissenter": 14,
+        "Bitter Reunion": 16
+      },
+      "heapKiB": 419186,
+      "own": {
+        "Judith, the Scourge Diva": [
+          "UNEXAMINED",
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "krenko-tokens-and-creature": {
+      "evaluated": 4306,
+      "counts": {
+        "CONFIRMED": 112,
+        "UNRESOLVED": 1913,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2281,
+        "OUTSIDE_SCOPE": 17393
+      },
+      "scope": {
+        "ELIGIBLE": 4306,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 15831
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 253,
+      "bytes": 12395556,
+      "sha256": "80f7ab17e0d9d32beeaea871a12b25429c9cc89f44487eacace35761fad2d073",
+      "responseMs": 2839,
+      "serverMs": 2836,
+      "extractionMs": 2616,
+      "exportMs": 121,
+      "inspectionMs": {
+        "Doomed Dissenter": 16,
+        "Bitter Reunion": 15
+      },
+      "heapKiB": 464895,
+      "own": {
+        "Krenko, Mob Boss": [
+          "MATCH",
+          "MATCH"
+        ]
+      },
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "global-deaths-or-haste": {
+      "evaluated": 21021,
+      "counts": {
+        "CONFIRMED": 3420,
+        "UNRESOLVED": 17535,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 66,
+        "OUTSIDE_SCOPE": 678
+      },
+      "scope": {
+        "ELIGIBLE": 21021,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 884,
+      "matchingPaths": 3937,
+      "bytes": 21097637,
+      "sha256": "3dc57c89d069b95a64ae4f4fdc19fa7c659d4a745ce346eed8750e3f865e9a87",
+      "responseMs": 15044,
+      "serverMs": 15024,
+      "extractionMs": 14211,
+      "exportMs": 208,
+      "inspectionMs": {},
+      "heapKiB": 495239,
+      "own": {},
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "subject": {
+                  "artifact": "ARTIFACT"
+                }
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    },
+    "kenrith-deaths-or-haste": {
+      "evaluated": 20137,
+      "counts": {
+        "CONFIRMED": 3315,
+        "UNRESOLVED": 16758,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 64,
+        "OUTSIDE_SCOPE": 1562
+      },
+      "scope": {
+        "ELIGIBLE": 20137,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 27,
+        "IDENTITY_UNRESOLVED": 884,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "format": {
+        "MATCH": 21033,
+        "UNKNOWN": 639,
+        "NO_MATCH": 27
+      },
+      "unresolvedIdentityEvaluated": 0,
+      "matchingPaths": 3819,
+      "bytes": 20086816,
+      "sha256": "a863d2de5e860fa3d8ae0eba5a0ebde8590f0e6cbef20bd92fe4f33ab090091a",
+      "responseMs": 14251,
+      "serverMs": 14248,
+      "extractionMs": 13424,
+      "exportMs": 210,
+      "inspectionMs": {},
+      "heapKiB": 326625,
+      "own": {
+        "Kenrith, the Returned King": [
+          "MATCH",
+          "UNKNOWN"
+        ]
+      },
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "subject": {
+                  "artifact": "ARTIFACT"
+                }
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      }
+    }
+  },
+  "predefinedReportSha256": {
+    "judith-create-creature-tokens.json": "40cd169c2dfdea36c2f6c05027931e18cc84c478f7849187a22810276fe5ad7b",
+    "judith-creature-died-this-turn.json": "28c32b75d11ae38281aea4edaf54fb1d1208017d3e21d8ac2c54c8c1b27c25fe",
+    "judith-own-nontoken-creature-deaths.json": "2838b4bfc1bff1d2ddb398e89bfea16577d0d70a7c078f0b674407f32948cf06",
+    "judith-place-plus-one-counters.json": "5d8373c31562575dc6a03a8171f4757f7edb7cc101d008b27678250b07a10914",
+    "judith-reanimate-own-creatures.json": "9361c27575201f3aea1fb490c5a332ef7ed3b406374d80edac6a81767406c4e7",
+    "judith-stock-own-graveyard.json": "4fea2735d983667fdded4a5b7896e3a2c3e663f92c0efe007c2741946401aa06",
+    "kenrith-create-creature-tokens.json": "fbfcd6a2679e7d5b1cc17d9fd311c7666471ddaa6d97e55211f4559db0a04c92",
+    "kenrith-creature-died-this-turn.json": "5a16e3a519567c10251023ae9b69776cf9697a1d3090e50504c4354347839515",
+    "kenrith-own-nontoken-creature-deaths.json": "b4cd56fc71501431144dbd254d9e92a4622293cf05293f9c5917fc75ffe78b32",
+    "kenrith-place-plus-one-counters.json": "8ca887fcda2dfd2429408cb84a979f028f5eeafdb473e7edd0a44d2f425f41d5",
+    "kenrith-reanimate-own-creatures.json": "d4ca6eabc22f80195a7df8f5c157eba0ee0b6e02bf86541d1062ada3679e889a",
+    "kenrith-stock-own-graveyard.json": "7bcbd3986d3c3ec4f8a99a8259f91bf6dea39cc1547fcd77783976e27226086f",
+    "krenko-create-creature-tokens.json": "651b656ce6edfe22682481d097faf6ad917131ec22f89879d96cf45bfbeba127",
+    "krenko-creature-died-this-turn.json": "d673ccfc076eda0a1e31ff011e1e173c616d2deeccac68db18a0fb086a1fa03d",
+    "krenko-own-nontoken-creature-deaths.json": "026acebbcc0251f22546643a23863c29b86b2b2a0e75bcb18fea683cd9e8ea24",
+    "krenko-place-plus-one-counters.json": "df0f2e56fcc991a95970aa23597d7ea5bcc887dd05486a08393264c9581cb02c",
+    "krenko-reanimate-own-creatures.json": "6f808249c713f0b84322f3e6725ad7fecc4e0a004500192dd30a204064814220",
+    "krenko-stock-own-graveyard.json": "0406836dbe752fa7455f6c32ff35462e0252ea5e9aac6e795fe19fcc198f48c0"
+  },
+  "identicalConfiguredReplays": [
+    "judith-charge-artifact",
+    "judith-grant-flying",
+    "judith-growth-artifact",
+    "judith-growth-creature",
+    "judith-raise-power",
+    "judith-state-power4",
+    "kenrith-charge-artifact",
+    "kenrith-grant-flying",
+    "kenrith-growth-artifact",
+    "kenrith-growth-creature",
+    "kenrith-power-and-counters",
+    "kenrith-raise-power",
+    "kenrith-state-power4",
+    "kenrith-tokens-or-counters",
+    "krenko-charge-artifact",
+    "krenko-grant-flying",
+    "krenko-growth-artifact",
+    "krenko-growth-creature",
+    "krenko-raise-power",
+    "krenko-state-power4"
+  ]
+}
