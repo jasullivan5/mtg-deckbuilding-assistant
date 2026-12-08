@@ -1,0 +1,146 @@
+{
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "snapshotSha256": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "controls": {
+    "Sol Ring": {
+      "expected": "Tap to add two colorless units.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/SolRing.kt",
+      "nativeLfSha256": "c36d7f02a6bc2c84e198ff75907fd4444afbc966f71ebd0371ed9f27ecc50f2d",
+      "source": {
+        "oracleId": "b6f0f019-4e70-4fa5-92dd-8cb3b8e44108",
+        "snapshotPrinting": "f01703b6-b81f-4618-83cb-96aae2dab86f",
+        "source": "https://scryfall.com/card/acmm/70/sol-ring-sol-ring?utm_source=api"
+      }
+    },
+    "Dark Ritual": {
+      "expected": "Resolve to add three black units after a separate black payment.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/DarkRitual.kt",
+      "nativeLfSha256": "07b1181c12170f7ed90a1d66471c0bb4862958ef35a40c56e28e32753f360e4d",
+      "source": {
+        "oracleId": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "snapshotPrinting": "11e12a84-e7be-4afc-a230-c2e644743fa8",
+        "source": "https://scryfall.com/card/msc/793/dark-ritual?utm_source=api"
+      }
+    },
+    "Birgi, God of Storytelling": {
+      "expected": "A cast triggers one red unit with extended retention.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/khm/cards/BirgiGodOfStorytelling.kt",
+      "nativeLfSha256": "6e606f6c39bd0cd2e9dc3949ec89d7109ce39c00337564bfa73d84bd58625466",
+      "source": {
+        "oracleId": "fb81e4d3-1d8c-4779-be62-87cf49277e51",
+        "snapshotPrinting": "44657ab1-0a6a-4a5f-9688-86f239083821",
+        "source": "https://scryfall.com/card/khm/123/birgi-god-of-storytelling-harnfel-horn-of-bounty?utm_source=api"
+      }
+    },
+    "Birds of Paradise": {
+      "expected": "Choose one colored unit.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/BirdsOfParadise.kt",
+      "nativeLfSha256": "c1834a0a7c61cf701705b3e0a711a9e7720cd606922e201f0912a200830f5038",
+      "source": {
+        "oracleId": "d3a0b660-358c-41bd-9cd2-41fbf3491b1a",
+        "snapshotPrinting": "492c2f9a-51e7-4e0f-9899-23bf43ea988b",
+        "source": "https://scryfall.com/card/msc/170/birds-of-paradise?utm_source=api"
+      }
+    },
+    "Ancient Ziggurat": {
+      "expected": "One chosen colored unit restricted to creature spells.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/conflux/cards/AncientZiggurat.kt",
+      "nativeLfSha256": "2cf65bcda036f107184ac28547f5a28634cb7df790d55dd2f0d0d9e5cf4c8e63",
+      "source": {
+        "oracleId": "0baabe39-72ae-47bd-a095-cbf7eb8a6361",
+        "snapshotPrinting": "136f1e4e-ca24-45cb-a39c-4dd159bb1488",
+        "source": "https://scryfall.com/card/ecc/144/ancient-ziggurat?utm_source=api"
+      }
+    },
+    "Firemind Vessel": {
+      "expected": "Two units of different colors.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/war/cards/FiremindVessel.kt",
+      "nativeLfSha256": "845f939a6a7193717325ae6cdc035448e0a9a1a88afbb6b0c9832287120f36ab",
+      "source": {
+        "oracleId": "d8afd7b0-7cd0-4caf-ac43-a0e24a93ca09",
+        "snapshotPrinting": "165eee28-202d-4543-87b4-b9d39e8c8472",
+        "source": "https://scryfall.com/card/cmm/383/firemind-vessel?utm_source=api"
+      }
+    },
+    "Arcane Signet": {
+      "expected": "The commander identity supplies the available choices.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/eld/cards/ArcaneSignet.kt",
+      "nativeLfSha256": "0ec1b4dd2c08804f6b5ead2d8ba056114647b996cb6e53b728d3579371781482",
+      "source": {
+        "oracleId": "ae03ecd8-c4a7-4217-86ba-699d3aa4fb80",
+        "snapshotPrinting": "d3778926-cf30-4124-aecf-9e6154f13366",
+        "source": "https://scryfall.com/card/acmm/44/arcane-signet-arcane-signet?utm_source=api"
+      }
+    },
+    "Spectral Searchlight": {
+      "expected": "A chosen player chooses their own color and receives one unit.",
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rav/cards/SpectralSearchlight.kt",
+      "nativeLfSha256": "e3f73da469c47c4114f44fb57f9cf1aabc171175f2ce94aadd33b3763ce4553f",
+      "source": {
+        "oracleId": "511b1174-8ef7-4d17-93de-01b9b81bda6a",
+        "snapshotPrinting": "542eed4a-8a15-4829-8bc3-5637574e1398",
+        "source": "https://scryfall.com/card/cmm/411/spectral-searchlight?utm_source=api"
+      }
+    },
+    "Mana Geyser": {
+      "expected": "Tapped enemy lands determine red quantity.",
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/5dn/cards/ManaGeyser.kt",
+      "nativeLfSha256": "1bfe243a0b6464b51f39b6b1d502bb84826861620536f9f39fd8455542d8ec01",
+      "source": {
+        "oracleId": "a8dba58b-2956-492e-ae30-49db2ae68e53",
+        "snapshotPrinting": "dfbda387-3c7d-4c80-97c3-60c9d4757244",
+        "source": "https://scryfall.com/card/soc/247/mana-geyser?utm_source=api"
+      }
+    },
+    "Black Market": {
+      "expected": "The black mana trigger depends on charge counters.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/mmq/cards/BlackMarket.kt",
+      "nativeLfSha256": "0afafff7851441d2ee4d4a9a2b296644644070c1f5bd65523d32ea4ce1818297",
+      "source": {
+        "oracleId": "21338b71-37f5-4121-9b84-565025ebcd17",
+        "snapshotPrinting": "78c80c6d-f3ae-48d3-ba6a-b9b738e1affb",
+        "source": "https://scryfall.com/card/clb/739/black-market?utm_source=api"
+      }
+    },
+    "Dark Fortress": {
+      "expected": "Separate colorless and conditional black-or-red tap abilities.",
+      "nativePath": "mtg-sets/2026/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/msh/cards/DarkFortress.kt",
+      "nativeLfSha256": "0d046707c1a9336d279908c112b54565bee9d0ab268b978f98f5ee8b063f6004",
+      "source": {
+        "oracleId": "40760bfa-a423-487c-ba29-043b2d00c736",
+        "snapshotPrinting": "c16fd43c-7c47-4c1b-860f-91146532e89d",
+        "source": "https://scryfall.com/card/msh/264/dark-fortress?utm_source=api"
+      }
+    },
+    "Pitiless Plunderer": {
+      "expected": "A death triggers Treasure creation.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rix/cards/PitilessPlunderer.kt",
+      "nativeLfSha256": "d661960782424cf316d085daf4cfd0a04f2d6ac7b99088b31ba2310391c5ffe0",
+      "source": {
+        "oracleId": "a784481f-eccb-4112-bb38-04a659319660",
+        "snapshotPrinting": "5b5cd187-857a-44dd-8595-a52857a0b753",
+        "source": "https://scryfall.com/card/lcc/208/pitiless-plunderer?utm_source=api"
+      }
+    },
+    "Cultivate": {
+      "expected": "Land access via movement.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/Cultivate.kt",
+      "nativeLfSha256": "39547c3b022c1122130966edd040a0e1c53196f0270ced4d71a6d134b7942dde",
+      "source": {
+        "oracleId": "8b755881-a72d-4e21-a369-d2924eb4585a",
+        "snapshotPrinting": "e60deb92-f7dd-4f4e-9036-e47dd586f985",
+        "source": "https://scryfall.com/card/msc/172/cultivate?utm_source=api"
+      }
+    },
+    "Foundry Inspector": {
+      "expected": "A cost reduction changes a payment requirement.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/kld/cards/FoundryInspector.kt",
+      "nativeLfSha256": "cff9f85ece2a1e45186c9021f1aad0673e949287284754ead0a769827b4c6b29",
+      "source": {
+        "oracleId": "bb62d07a-1043-425f-97cc-f522b769367d",
+        "snapshotPrinting": "f2c1f7f7-dcab-4b53-b184-9e7e6c7865fa",
+        "source": "https://scryfall.com/card/abro/59/foundry-inspector-foundry-inspector?utm_source=api"
+      }
+    }
+  }
+}

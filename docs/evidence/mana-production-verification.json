@@ -1,0 +1,262 @@
+{
+  "baselineApplication": "21f1348d666b9e549292ac1c34158ee7fcf0d017",
+  "applicationRuntime": "c6c316d1100e8a698c89b4916e48402b985f44ff",
+  "applicationFullSuiteCheckout": "4800c1ccbd9d785efb2db9a57ca0cf0f69ab8dc9",
+  "applicationBrowserCheckout": "96220ff854059c0eac89d1ea2b20050b5b2487d1",
+  "applicationInitialSuiteCheckout": "96220ff854059c0eac89d1ea2b20050b5b2487d1",
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "java": 25,
+  "exitCodes": {
+    "browser-driver": 1,
+    "browser-retry": 0,
+    "catalog": 0,
+    "census": 0,
+    "focused": 0,
+    "frontend": 0,
+    "historical": 1,
+    "install": 0,
+    "measure": 0,
+    "parity": 0,
+    "predefined": 0,
+    "replay": 0,
+    "suite-initial": 1,
+    "suite-retry": 0,
+    "suite": 0
+  },
+  "retryNotes": {
+    "browser-driver": "Windows blocked loopback before the test runner started. Browser rerun with local permissions passed.",
+    "suite-initial": "The Birgi fixture read the ordinary red pool field. The native executor stores extended-expiry mana as a tagged AnySpend unit. The corrected fixture checks the native unit and its expiry.",
+    "historical": "Prior reports decoded with zero changes. Native observation supplied to the current command was decoded and rejected by the expected engine revision guard."
+  },
+  "commands": [
+    ".\\dev.ps1 test --tests '*ManaProductionTest' :assistant:installDist",
+    ".\\dev.ps1 test --rerun",
+    "pnpm build",
+    "pnpm exec playwright test tests/composition-live.spec.ts tests/interface.spec.ts",
+    "bash scripts/verify.sh catalog",
+    "discover --commander <commander> --objective <predefined> --json",
+    "research mana-production-census --output <path>",
+    "research compose --request <colorless-artifact> --output <path> [--card 'Sol Ring']",
+    "audit diff --before <historical-token-report> --after <historical-token-report> --json",
+    "research death-interaction --producer 'Viscera Seer' --responder 'Pitiless Plunderer' --observations <historical-native-receipt>"
+  ],
+  "kotlinTests": {
+    "tests": 1102,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "browserTestsPassed": 13,
+  "predefinedByteIdentical": {
+    "judith-create-creature-tokens.json": "ea9e46753ee64a2ecad7fa7bf599c56d4435e96227b98bccd1adc86405d71e07",
+    "judith-creature-died-this-turn.json": "b53b3b9ac82a6de2d6ca7aa6a66d66e94891ff8e64555b69807e4320bfad700f",
+    "judith-own-nontoken-creature-deaths.json": "40c37d3919ddf415ee8ef6a688a6abfb7a7cc791452e6fd4947615c050d07911",
+    "judith-place-plus-one-counters.json": "26e2fcc834c8895ea878eab4cbde029aa875af93ad518b7bedad85585b83d469",
+    "judith-reanimate-own-creatures.json": "94a9dcdc95cefcfa384fde16bef530ddf2632fa5b39ad8465cb2fda202eeb5b1",
+    "judith-stock-own-graveyard.json": "b45948aca7c17cd1460cb5770c6d15ac152f5b1face454774d6cdcd7fd1af871",
+    "kenrith-create-creature-tokens.json": "516e2be5bd448b641385deb6c44ecec5cbb512953946e1675874c02edf129829",
+    "kenrith-creature-died-this-turn.json": "7126e09d02a93dfcb57a7ff3ace12c8a7830695b18798a664157ac99a5a301c6",
+    "kenrith-own-nontoken-creature-deaths.json": "6187d1ced67093c5069f058e1c35273c5876e6e2c609f6e30931cd8bd4ec4e6a",
+    "kenrith-place-plus-one-counters.json": "44a31837120786485771fd6cde436e8443c453efd5a5b7bd7afb7d8413b4b40f",
+    "kenrith-reanimate-own-creatures.json": "f7a0597fddad1e6e57956816f365a343b2ab9c409f7005a2d304ff6acfbd2f97",
+    "kenrith-stock-own-graveyard.json": "16884a728bb0a3df98befd52fabfc5b2d1ec721fbd7a85e011f3f793189ec557",
+    "krenko-create-creature-tokens.json": "8d9f4e39b595fd04beba0c06bce22e1d9332d126e452c4e6324139ad8dead361",
+    "krenko-creature-died-this-turn.json": "b4d6182265caaa8d039dafd416edf2dd34666454e763f3876c626d4fb2402a43",
+    "krenko-own-nontoken-creature-deaths.json": "fda34226918bc3be84937c6bef8a2b3d659ef47dd225660f4b1809dc7d0fcbb8",
+    "krenko-place-plus-one-counters.json": "c52dec79b05cb6bac8130b200503c1c66bb8988dab02106bbf09c1add4b14db5",
+    "krenko-reanimate-own-creatures.json": "0f37051558d3920dd29dbcac1703f02dac2fb08e60acc9c03eef2471fb0368e8",
+    "krenko-stock-own-graveyard.json": "b7492b9ad63df52d66dd898474d30feeb2b7d6b59b57f9ef53ef73593dbaf98e"
+  },
+  "unchangedComposeReplays": [
+    {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "sha256": "baf941fbfd5f75df9119ad61cc821d4865116bd5dca5cc054e1f9e6ced10bc48"
+    },
+    {
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths",
+                "token": "ANY",
+                "modes": [
+                  "GENERATES",
+                  "RESPONDS",
+                  "SUPPLIES"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "sha256": "f77912ef160f00eb246d1593df659865fcbcc2a896f1c58b1914f0adca465f88"
+    },
+    {
+      "request": {
+        "commander": "Kozilek, the Great Distortion",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "counters",
+                "counter": "PLUS_ONE_PLUS_ONE",
+                "recipient": "CREATURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "sha256": "f7687d260ed98121a17dbea250182acab35e1ae1afc78355949d1bcff4e59a98"
+    },
+    {
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "modification": "GRANT",
+                "recipient": "CONTROLLED",
+                "duration": "ANY",
+                "subject": {
+                  "artifact": "ARTIFACT",
+                  "token": "ANY"
+                }
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "sha256": "75e10e65073705c9eea7b530ff4a7d2acb0b95657623c8a6f4cd372d54388684"
+    },
+    {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "creature-state",
+                "characteristic": "POWER",
+                "threshold": 4,
+                "modes": [
+                  "CONTRIBUTES",
+                  "DEPENDS"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "sha256": "9af38193c2f8bf00b726675d03e3e86f203e055822b5a9d02c27048747e9f312"
+    },
+    {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths",
+                "token": "ANY",
+                "modes": [
+                  "GENERATES",
+                  "RESPONDS",
+                  "SUPPLIES"
+                ]
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          },
+          {
+            "role": "EXCLUDE",
+            "component": {
+              "type": "attribute",
+              "selector": "POWER_4"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "sha256": "c4114cc1cf9c0982c1bc56b3ea403b07e6f6ed3884340199b7499e2c26fbd3a2"
+    },
+    {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "ARTIFACT"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "sha256": "a793cc802b218c0be36ec4f308b17c554988ca4d12621170cf5931b440623806"
+    }
+  ],
+  "parity": {
+    "exportSha256": "f8e8c8df02f7d75c9f7f35b88c8722f28c0e861b12e5fe35e37b0740e6b5d285",
+    "selectedCard": "Sol Ring",
+    "selectedEvidenceSameDecodedJson": true
+  },
+  "scenarioTestSha256": "f3c2bcfeeccddfa641ce28c73c1b946685fd91cb9e42c76f417de79109a11982",
+  "historicalChangeCount": 0,
+  "historicalNativeReceiptSha256": "0787b26b90102330d5919039f6697b01dc866433683bb5d65d57890262eab682",
+  "screenshots": {
+    "mana-objective-desktop.jpg": "76dc67cb9ed5752f1dd0e549bc6d451b1fda4d755d33f8dc570d2539135107e9",
+    "mana-objective-narrow.jpg": "53c397f9c3cb4ac7b551b178100b66b986e516edc0ab1db8a5fc670c7e9f5226"
+  }
+}
