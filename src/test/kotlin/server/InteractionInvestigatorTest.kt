@@ -63,8 +63,8 @@ class InteractionInvestigatorTest : FunSpec({
         val name = "Viscera Seer"
         val req = InteractionSearchRequest(name, service.producer(name).actions.single().id)
         val first = service.search(req)
-        first.physicalCards shouldBe 21699
-        first.evaluated shouldBe InteractionCount(1149, 1184)
+        first.physicalCards shouldBe 24103
+        first.evaluated shouldBe InteractionCount(1257, 1294)
         first.counts.values.sumOf { it.declarations } shouldBe first.evaluated.declarations
         first.results.size shouldBe 12
         val second = service.search(req.copy(page = 1))
