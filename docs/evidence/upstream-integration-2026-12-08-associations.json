@@ -1,0 +1,20 @@
+{
+  "engine": "7ca8baeffffede07f13b5867139a3404f49f9097",
+  "application": "5f3fca7ebb81dd8ae50e6ebe1e597e0c9ddfea81",
+  "sourceSha256": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "nativeIdentitySha256": "42e3ab76d102659f6412c588e50b1b315136ed993b41298f8ed60cf817b1e4bd",
+  "eligible": 32109,
+  "previousConfident": 21319,
+  "candidateConfident": 23717,
+  "changedOrigins": [
+    [
+      "Predatory Urge",
+      "APPLICATION_EXTENSION",
+      "UPSTREAM_ARGENTUM"
+    ]
+  ],
+  "confidentLost": [],
+  "frozenReferenceSha256": "c22434d2abf3f5f1443508bf03b18c20ebf10e774436fde6c162d92abe185911",
+  "previousAssociationsSha256": "bbef5717b63248982ada5b2502779123ce7f0724a7d1bb1b7d1c748652f3cc71",
+  "candidateAssociationsSha256": "4e44473b06bf2d8623d1e9f1f61f2b30a93058b7b49154ff774d38b259a1ac76"
+}
