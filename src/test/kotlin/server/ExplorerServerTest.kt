@@ -75,6 +75,47 @@ class ExplorerServerTest : FunSpec({
         }
     }
 
+    test("candidate browsing preserves mechanical evidence and applies the completed expression") {
+        val expression = CompositionRequest(null, listOf(
+            CompositionTerm(CompositionRole.INCLUDE, CompositionComponent.Focused(FocusedObjective.TOKENS)),
+            CompositionTerm(CompositionRole.REQUIRE, CompositionComponent.Attribute(AttributeSelector.CREATURE))))
+        ExplorerServer(catalog, 0, revision = "candidate-test").use { server ->
+            server.start()
+            val original = reportJson.decodeFromString<CompositionRunSummary>(
+                request(server, "composition", reportJson.encodeToString(expression)).body())
+            val route = "compositions/${original.runId}/candidates"
+            fun page(query: CommanderCandidateRequest) = reportJson.decodeFromString<CommanderCandidatePage>(
+                request(server, route, reportJson.encodeToString(query)).body())
+            val all = page(CommanderCandidateRequest())
+            all.candidates.size shouldBe 20
+            all.candidates.map { it.card.card } shouldBe all.candidates.map { it.card.card }.sorted()
+            all.applicationRevision shouldBe "candidate-test"
+            (all.unresolvedCardIdentity.evaluated > 0) shouldBe true
+            val krenko = page(CommanderCandidateRequest(query = "Krenko, Mob Boss")).candidates.single()
+            page(CommanderCandidateRequest(query = "Krenko, Mob Boss", focusedOnly = true)).candidates.single() shouldBe krenko
+            krenko.card.status shouldBe CompositionStatus.CONFIRMED
+            val kenrith = page(CommanderCandidateRequest(query = "Kenrith, the Returned King")).candidates.single()
+            kenrith.card.components.first().verdict shouldBe ComponentVerdict.UNEXAMINED
+            kenrith.card.components.last().verdict shouldBe ComponentVerdict.MATCH
+            page(CommanderCandidateRequest(query = "Kenrith, the Returned King", focusedOnly = true)).total shouldBe 0
+            val blocked = page(CommanderCandidateRequest(query = "Cultist of the Absolute", blocked = true)).candidates.single()
+            blocked.blockers.any { it.code == CommanderBlocker.UNSUPPORTED_CONSTRUCTION } shouldBe true
+            request(server, "$route/${blocked.card.index}/select", "{}").statusCode() shouldBe 422
+            request(server, route, """{"offset":-1}""").statusCode() shouldBe 400
+            request(server, "$route/${krenko.card.index}/select").statusCode() shouldBe 405
+            val detail = reportJson.decodeFromString<CompositionInspector>(
+                request(server, "compositions/${original.runId}/cards/${krenko.card.index}").body()).detail
+            detail.card.components.first().paths.any { it.verdict == Verdict.MATCH } shouldBe true
+            val selected = reportJson.decodeFromString<CompositionRunSummary>(
+                request(server, "$route/${krenko.card.index}/select", "{}").body())
+            selected.report.request shouldBe expression.copy(commander = "Krenko, Mob Boss")
+            selected.report.counts.getValue(CompositionStatus.CONFIRMED) shouldBe krenko.compatible?.confirmed
+            selected.report.evaluatedPhysicalCards shouldBe krenko.compatible?.evaluated
+            selected.report.counts.getValue(CompositionStatus.UNRESOLVED) shouldBe krenko.compatible?.unresolved
+            request(server, "$route/${krenko.card.index}/select", "{}").statusCode() shouldBe 410
+        }
+    }
+
     test("Lab registry exposes verified printings and only allows curated fresh runs") {
         ExplorerServer(catalog, 0, revision = "lab-http-test").use { server ->
             server.start()

@@ -96,6 +96,10 @@ Files below are relative to `src/main/kotlin/`.
 | Translation assurance | `extensions/TranslationAssurance.kt`, packaged `translation-assurance.json`; exact definition/implementation/evidence bundle and independent-approval checks |
 | Diagnostics and frozen reviews | `audit/Diagnostics.kt`, `RootDiagnostics.kt`, `Benchmark.kt`, `CrossObjective.kt`; coverage, inconsistencies, comparisons and report differences |
 
+### Commander candidates from composition
+
+The latest Commander-independent composition can project integrated single-commander candidates using the existing inspection gate. The candidate index retains references to the same compact physical rows and aggregates authoritative identities over the five-color mask space. Candidate selection reapplies the retained request through the ordinary Compose route and gate. The optional dated source inventory remains a separate Progress view. [Commander candidate exploration](COMMANDER_CANDIDATE_EXPLORATION.md)
+
 ### Recipient constraints in composition
 
 Schema-version-1 counter, characteristic, and keyword configurations may supply a shared `subject` with artifact and token status. Unrestricted defaults preserve canonical keys and historical serialization. The witness matcher includes both restrictions in its cache key and applies them to one recipient and one owner/controller assignment. Objective policies still apply the native quantity, transformation, branch, and duration checks independently. [Subject constraints](SUBJECT_CONSTRAINTS.md)

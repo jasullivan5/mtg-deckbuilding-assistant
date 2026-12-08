@@ -1,5 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
-import {api, type Objective} from './api';
+import {api, type CardImage, type Objective} from './api';
+import {CardPicture} from './CardPicture';
+import {CandidateList, type Candidate} from './CommanderCandidates';
 
 const attributes = {
   CREATURE: 'Creature', ARTIFACT: 'Artifact', LAND: 'Land', POWER_4: 'Printed power at least 4',
@@ -242,8 +244,8 @@ const scopeLabels: Record<string, string> = {
   IDENTITY_UNRESOLVED: 'Full Commander color identity is unresolved.',
   IDENTITY_INELIGIBLE: 'Outside the selected Commander’s color identity.',
 };
-type Finding = {
-  index: number; card: string; scope: string; colorIdentity: string[]; identityAuthoritative?: boolean;
+export type Finding = {
+  index: number; card: string; scope: string; status: Category; colorIdentity: string[]; identityAuthoritative?: boolean;
   deckEligibility: Verdict | null; components: {
     termIndex: number; verdict: Verdict; reason: string; pathCount: number; unsupportedRecords: number;
     attribute: {characteristic: string | null; face: string | null} | null;
@@ -294,6 +296,10 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
   const [busy, setBusy] = useState(false);
   const [run, setRun] = useState<Run>();
   const [error, setError] = useState('');
+  const [view, setView] = useState<'cards' | 'commanders'>('cards');
+  const [candidate, setCandidate] = useState<Candidate>();
+  const [candidateImage, setCandidateImage] = useState<CardImage>();
+  const [submittedTerms, setSubmittedTerms] = useState('');
   const [category, setCategory] = useState<Category>('CONFIRMED');
   const [offset, setOffset] = useState(0);
   const [query, setQuery] = useState('');
@@ -305,6 +311,12 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
   const [detailRetry, setDetailRetry] = useState(0);
   const detailRef = useRef<HTMLElement>(null);
   const runId = run?.runId;
+  const encoded: Term[] = terms.map(({role, kind, value, configuration}) => ({role, component: configuration
+    ? {type: 'configured', configuration} : kind === 'focused'
+    ? {type: 'focused', objective: value} : {type: 'attribute', selector: value as Selector}}));
+  const expression = JSON.stringify(encoded);
+  const changedTerms = !!run && submittedTerms !== expression;
+  const changedCommander = !!run && (commander.trim() || null) !== run.report.request.commander;
   const focusedCount = terms.filter(term => term.kind === 'focused').length;
   const attributeCount = terms.length - focusedCount;
   const options = {
@@ -318,13 +330,13 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
       : attributes[component.selector];
   }
   useEffect(() => {
-    if (!runId) return;
+    if (!runId || view !== 'cards') return;
     const abort = new AbortController();
     api<Page>(`compositions/${runId}/page`, {status: category, offset, query}, abort.signal)
       .then(data => { if (!abort.signal.aborted) setPage(data); })
       .catch(error => { if (!abort.signal.aborted) setPageError(errorMessage(error)); });
     return () => abort.abort();
-  }, [runId, category, offset, query]);
+  }, [runId, category, offset, query, view]);
   useEffect(() => {
     if (!runId || !selected) return;
     const abort = new AbortController();
@@ -333,6 +345,27 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
       .catch(error => { if (!abort.signal.aborted) setDetailError(errorMessage(error)); });
     return () => abort.abort();
   }, [runId, selected, detailRetry]);
+
+  useEffect(() => {
+    if (!runId || !candidate) return;
+    const abort = new AbortController();
+    api<CardImage>(`compositions/${runId}/candidates/${candidate.card.index}/image`, undefined, abort.signal)
+      .then(image => { if (!abort.signal.aborted) setCandidateImage(image); })
+      .catch(() => {
+        if (!abort.signal.aborted) setCandidateImage({index: candidate.card.index, card: candidate.card.card,
+          status: 'UNAVAILABLE', reason: 'Verified image metadata is unavailable.', faces: [],
+          algorithm: 'printing-face-image-v1', printingId: null, oracleId: null, set: null, collectorNumber: null,
+          sourceUrl: null, fetchedAt: null, metadataSha256: null});
+      });
+    return () => abort.abort();
+  }, [runId, candidate]);
+
+  function chooseCandidate(next?: Candidate, keyboard?: boolean) {
+    if (!next || next.card.index !== candidate?.card.index) {
+      setCandidate(next); setCandidateImage(undefined); select(next?.card);
+    }
+    if (keyboard) requestAnimationFrame(() => detailRef.current?.focus());
+  }
 
   function select(finding?: Finding) {
     setInspector(undefined); setDetailError(''); setSelected(finding);
@@ -349,14 +382,18 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
     const role = kind === 'attribute' && !terms.some(term => term.role === 'REQUIRE') ? 'REQUIRE' : 'INCLUDE';
     setTerms([...terms, {id: nextId.current++, role, kind, value: option[0]}]);
   }
-  async function submit() {
+  async function submit(name = commander.trim() || null, fromCandidate?: Candidate) {
+    if (fromCandidate && (!runId || changedTerms || changedCommander)) return;
     setBusy(true); onRunning(true); setRun(undefined); clearPage(); setError('');
-    setCategory('CONFIRMED'); setOffset(0); setQuery('');
-    const encoded: Term[] = terms.map(({role, kind, value, configuration}) => ({role, component: configuration
-      ? {type: 'configured', configuration} : kind === 'focused'
-      ? {type: 'focused', objective: value} : {type: 'attribute', selector: value as Selector}}));
-    try { setRun(await api<Run>('composition', {schemaVersion: 1, commander: commander.trim() || null, terms: encoded})); }
-    catch (error) { setError(errorMessage(error)); }
+    setCategory('CONFIRMED'); setOffset(0); setQuery(''); setView('cards'); chooseCandidate();
+    try {
+      const result = fromCandidate
+        ? await api<Run>(`compositions/${runId}/candidates/${fromCandidate.card.index}/select`, {})
+        : await api<Run>('composition', {schemaVersion: 1, commander: name, terms: encoded});
+      setCommander(result.report.request.commander ?? '');
+      setSubmittedTerms(expression);
+      setRun(result);
+    } catch (error) { setError(errorMessage(error)); }
     finally { setBusy(false); onRunning(false); }
   }
   return <>
@@ -370,8 +407,8 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
         </div>
         <p className="hint" id="composition-population">Leave Commander blank to explore integrated Commander-format-legal cards.
           Choose a commander to apply deck eligibility without changing your objectives.</p>
-        {run && (commander.trim() || null) !== run.report.request.commander &&
-          <p className="hint">Find composed matches to apply the changed Commander selection.</p>}
+        {changedCommander && <p className="hint">Find composed matches to apply the changed Commander selection.</p>}
+        {changedTerms && <p className="hint">The results below use the completed expression. Find composed matches to apply your edits.</p>}
         <datalist id="composition-commanders"><option>Kenrith, the Returned King</option><option>Judith, the Scourge Diva</option><option>Krenko, Mob Boss</option></datalist>
         <fieldset disabled={busy}>
           <legend>Composition</legend>
@@ -425,14 +462,24 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
           <ul className="composition-expression">{run.report.request.terms.map((term, i) => <li key={i}>{roleLabel(term.role)} {label(term)}</li>)}</ul></div>
         <p className="hint">Structural criteria · {(run.durationMs / 1000).toFixed(1)} s</p>
       </section>
-      <nav className="categories composition-categories" aria-label="Composed result categories">
+      {run.report.commander === null
+        ? <nav className="actions" aria-label="Composition result view">
+          <button aria-pressed={view === 'cards'} onClick={() => {chooseCandidate(); setView('cards');}}>Relevant cards</button>
+          <button aria-pressed={view === 'commanders'} onClick={() => {chooseCandidate(); setView('commanders');}}>Commander candidates</button>
+        </nav>
+        : <div className="actions"><button onClick={() => {setCommander(''); void submit(null);}}>
+          Explore without a commander
+        </button></div>}
+      {view === 'cards' && <nav className="categories composition-categories" aria-label="Composed result categories">
         {(Object.keys(categories) as Category[]).map(id => <button aria-pressed={category === id} key={id}
           onClick={() => { if (id !== category || offset) {clearPage(); setOffset(0); setCategory(id);} }}>
           <span className="category-count">{run.report.counts[id].toLocaleString()}</span>{categories[id]}<small>cards</small>
         </button>)}
-      </nav>
+      </nav>}
       <div className="workspace">
-        <section aria-label="Composed matches">
+        {view === 'commanders' && runId ? <CandidateList key={runId} runId={runId}
+          selected={candidate} onSelect={chooseCandidate} colorLabel={colorIdentityLabel}/>
+        : <section aria-label="Composed matches">
           <label>Filter by card name<input value={query} maxLength={100} onChange={e => {
             clearPage(); setOffset(0); setQuery(e.target.value);
           }}/></label>
@@ -464,9 +511,25 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
             <button disabled={page.previousOffset === null} onClick={() => {clearPage(); setOffset(page.previousOffset!);}}>Previous cards</button>
             <button disabled={page.nextOffset === null} onClick={() => {clearPage(); setOffset(page.nextOffset!);}}>Next cards</button>
           </div>}
-        </section>
+        </section>}
         <section className="detail" id="composed-inspection" aria-label="Composed result inspection" tabIndex={-1} ref={detailRef}>
-          <h2>{selected?.card ?? 'Select a card to inspect'}</h2>
+          <h2>{selected?.card ?? (view === 'commanders' ? 'Select a commander to inspect' : 'Select a card to inspect')}</h2>
+          {candidate && <div className="candidate-summary">
+            <CardPicture key={candidate.card.index} image={candidateImage}/>
+            <div>
+              <p>Color identity · {colorIdentityLabel(candidate.card)}</p>
+              <p>Own card · {categories[candidate.card.status] ?? 'Outside scope'}</p>
+              {candidate.compatible && <>
+                <h3>Compatible card population</h3>
+                <p>{candidate.compatible.confirmed.toLocaleString()} confirmed · {candidate.compatible.unresolved.toLocaleString()} need objective evidence</p>
+                <p className="hint">Counts include the commander’s own card if it qualifies.</p>
+                <button className="primary" disabled={changedTerms || changedCommander} onClick={() => void submit(null, candidate)}>
+                  Select {candidate.card.card} as commander
+                </button>
+              </>}
+              {candidate.blockers.map(blocker => <p key={blocker.code}>{blocker.reason}</p>)}
+            </div>
+          </div>}
           {selected && !inspector && !detailError && <p role="status">Loading card evidence…</p>}
           {detailError && <div><p role="alert" className="warning">{detailError}</p>
             <button onClick={() => {setDetailError(''); setDetailRetry(detailRetry + 1);}}>Retry card evidence</button></div>}

@@ -1,5 +1,6 @@
 package dev.mtg.assistant.explorer
 
+import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.discovery.*
 import kotlinx.serialization.Serializable
 import java.util.UUID
@@ -16,10 +17,12 @@ import java.util.concurrent.TimeUnit
     val previousOffset: Int?, val nextOffset: Int?, val cards: List<ComposedCard>)
 @Serializable internal data class CompositionInspector(val detail: ComposedCardDetail, val explanations: List<List<PathwayExplanation>>)
 
-internal class StoredComposition(private val discovery: ComposedDiscovery, durationMs: Long) {
+internal class StoredComposition(private val discovery: ComposedDiscovery, durationMs: Long, catalog: Catalog) {
     val id: String = UUID.randomUUID().toString()
     val report get() = discovery.report
     val summary = CompositionRunSummary(id, durationMs, report.summary, TimeUnit.NANOSECONDS.toMillis(discovery.extractionNanos))
+
+    val commanders by lazy { CompositionCommanders(report, catalog) }
 
     fun page(request: CompositionPageRequest): CompositionPage {
         val cards = report.cards.filter { it.status == request.status && it.card.contains(request.query.trim(), ignoreCase = true) }
