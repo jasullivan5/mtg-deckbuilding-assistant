@@ -219,6 +219,7 @@ test('mana composition shows gross colorless output and activation cost on the s
   const detail = page.getByRole('region', {name: 'Composed result inspection'});
   await expect(detail.getByText('Activated ability · Add 2 mana to your mana pool · MATCH')).toBeVisible();
   await expect(detail.getByText('Output type: colorless.')).toBeVisible();
+  await expect(detail.getByText(/^Tap this source/)).toBeVisible();
   await expect(detail.getByText('Requirement met', {exact: true})).toBeVisible();
   const directory = process.env.MANA_OBJECTIVE_SCREENSHOTS;
   if (directory) {
