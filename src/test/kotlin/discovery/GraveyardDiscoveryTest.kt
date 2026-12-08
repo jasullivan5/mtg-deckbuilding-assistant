@@ -92,6 +92,16 @@ class GraveyardDiscoveryTest : FunSpec({
         facts("Elderfang Disciple").single().sourcePlayer shouldBe "OPPONENT"
     }
 
+    test("a same-name discard payment retains its movement and unresolved relationship") {
+        val sphinx = catalog.card("Sphinx of the Chimes")!!
+        val extracted = PathwayExtractor(inspectCardEntries = true).extract(listOf(sphinx))
+        val fact = extracted.facts.single { it.cardEntry?.route == GraveyardRoute.DISCARD }
+        fact.cardEntry!!.count shouldBe 2
+        fact.costOrEffect shouldBe "ACTIVATION_COST"
+        fact.unresolved.any { it.contains("share a name") } shouldBe true
+        evaluateStateEntry(fact, GraveyardRoute.DISCARD).verdict shouldBe Verdict.UNKNOWN
+    }
+
     test("discarding the source uses the actual card type and retains the activation requirements") {
         for (name in listOf("Twinshot Sniper", "Harvester of Misery", "Reinforced Ronin", "Trumpeting Carnosaur")) {
             val row = rows(name).single { it.stateEntry?.route == GraveyardRoute.DISCARD }

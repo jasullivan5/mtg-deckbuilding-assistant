@@ -56,6 +56,22 @@ class AbilityInspectionTest : FunSpec({
         ability.uncertainties.any { "has not resolved the land/creature type overlap" in it } shouldBe true
         ability.evidence.single { it.id == "mechanic" }.state shouldBe EvidenceState.INCOMPLETE
     }
+    test("random native targeting is not described as a player choice") {
+        val evidence = card("Attrition")
+        val actionId = evidence.abilities.single().actionId
+        val actions = evidence.actions.map { action ->
+            if (action.id != actionId) action else {
+                val node = action.native.jsonObject
+                val key = "targetRequirements"
+                val target = node.getValue(key).jsonArray.single().jsonObject
+                val randomTarget = JsonObject(target + ("chooser" to JsonPrimitive("Random")))
+                action.copy(native = JsonObject(node + (key to JsonArray(listOf(randomTarget)))))
+            }
+        }
+        val ability = abilityInspections(evidence.results, actions, evidence.unsupported, null, emptyList()).single()
+        ability.conditions.any { "selected at random" in it } shouldBe true
+        ability.conditions.any { it.startsWith("Choose") } shouldBe false
+    }
     test("Acolyte's alternatives and other life effects stay together without upgrading verification") {
         val ability = card("Acolyte of Aclazotz").abilities.single()
         ability.costs.any { "(a creature) or (an artifact)" in it && "other than this source" in it } shouldBe true

@@ -74,7 +74,7 @@ class TranslationAssuranceTest : FunSpec({
     }
     val catalog by lazy { Catalog() }
     test("historical evidence retains its implementation binding with one blocked concern and upstream unassessed") {
-        Extensions.all.size shouldBe 10
+        Extensions.all.size shouldBe 9
         Extensions.all.forEach { ext ->
             val a=catalog.translationAssurance(ext.definition.name)!!
             a.qualification shouldBe if(ext.definition.name==Tatterkite.name) QualificationState.BLOCKED else QualificationState.PROVISIONAL
@@ -82,7 +82,6 @@ class TranslationAssuranceTest : FunSpec({
             a.evidence!!.independentApproval shouldBe null
         }
         catalog.translationAssurance("Forest") shouldBe null
-        catalog.card("Predatory Urge") shouldBe PredatoryUrge
         adoptedNativeDefinitions.forEach { native ->
             catalog.provenance(native.name).origin shouldBe "UPSTREAM_ARGENTUM"
             val assurance=catalog.translationAssurance(native.name)!!
