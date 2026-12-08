@@ -1,0 +1,110 @@
+{
+  "application": "ee43898b8f3ee22d0aaa5907071a55e349604d92",
+  "engine": {
+    "revision": "7ca8baeffffede07f13b5867139a3404f49f9097",
+    "implementationSha256": "ca58051d254457fcea35da252ff952622a6a57ef7485bc21d9b7ef450f2a27dc",
+    "mode": "candidate"
+  },
+  "gate": "bash scripts/verify.sh full",
+  "junit": {
+    "tests": 1096,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0
+  },
+  "catalogSummarySha256": "4e338b9f9b1a1daa1afc0c0a4656b56b34f746cf9260cb8f96f41f375db48446",
+  "catalogSummary": {
+    "mode": "current",
+    "passed": true,
+    "currentChecksPassed": true,
+    "historicalFingerprintsMatch": false,
+    "actualEngineCommit": "7ca8baeffffede07f13b5867139a3404f49f9097",
+    "historicalBaselineEngineCommit": "4133241856227d1d36269e92aaba633bbaf93f5c",
+    "normalization": "Only runtime/native URL revision and declared exact path relocations; historical evidence contents and mechanical fields untouched",
+    "checks": {
+      "judith-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "judith-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-a": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-b": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "krenko-c": {
+        "sameActualEngineAcrossRuns": true,
+        "sameCompleteReportExceptDeclaredProvenance": false,
+        "zeroConfirmedBenchmarkMismatches": true
+      },
+      "identicalDiffEmpty": true
+    }
+  },
+  "benchmarks": {
+    "judith-a-benchmark": {
+      "reviewedCases": 13,
+      "confirmedMismatchCases": 0,
+      "sha256": "fb2b820551de61f7c0cf190ccdebac90ea75e9269059bd90636cbfe6767cc745"
+    },
+    "judith-b-benchmark": {
+      "reviewedCases": 12,
+      "confirmedMismatchCases": 0,
+      "sha256": "752faf17a2580a48bb19cc3f7219675eddcea3cdfbcff2fdaee79f80c267bcdc"
+    },
+    "judith-c-benchmark": {
+      "reviewedCases": 16,
+      "confirmedMismatchCases": 0,
+      "sha256": "de8b3934def292948553e77a678f3756da325efebce294e2b19a82b6d11831c9"
+    },
+    "krenko-a-benchmark": {
+      "reviewedCases": 13,
+      "confirmedMismatchCases": 0,
+      "sha256": "68ad685acdc21007e9b03ce8f303772cd9480457de7deb7b69bcf9a5f7f727a2"
+    },
+    "krenko-b-benchmark": {
+      "reviewedCases": 12,
+      "confirmedMismatchCases": 0,
+      "sha256": "599b5e233684e1c863d6914206e700237e132b93b041e7efb908adf65088f63d"
+    },
+    "krenko-c-benchmark": {
+      "reviewedCases": 16,
+      "confirmedMismatchCases": 0,
+      "sha256": "fb88d55396000e42462f5df1b97fdbb4138effe18e444b7cf8af6da0e3ec8d0f"
+    }
+  },
+  "objectiveConstructionSweep": {
+    "passed": true,
+    "maxHeapBytes": 1073741824,
+    "commonPathVerdicts": 31473,
+    "nativeVariantDifferences": 0,
+    "provenanceDifferences": 0,
+    "populations": {
+      "Kenrith, the Returned King": {
+        "nonbasicPhysicalCards": 22446,
+        "populationSha256": "5125531c2b5c8aed0e3203f408b930d5d9725bf014a94a573a67add9a7e19d0f",
+        "sampledHeapBytes": 789753168
+      },
+      "Judith, the Scourge Diva": {
+        "nonbasicPhysicalCards": 8646,
+        "populationSha256": "389f711b92adf0ef6de7e39962c68ece8a1c72f55a7eaae208cb0c55e7643b6d",
+        "sampledHeapBytes": 789438960
+      }
+    },
+    "rawSha256": "e49c17ac676fbec0542dc94447cbdcf29cf54e59c294e3e5912cea3fd989525e"
+  }
+}
