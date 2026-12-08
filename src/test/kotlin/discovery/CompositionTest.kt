@@ -180,7 +180,7 @@ class CompositionTest : FunSpec({
         val expression = CompositionRequest("Krenko, Mob Boss", listOf(tokens, attr(include, AttributeSelector.CREATURE)))
         val report = ComposedDiscovery(catalog, expression, "test").report
         report.summary.allowedIdentity shouldBe listOf("RED")
-        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 4308
+        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 4845
         report.cards.single { it.card == "Doomed Dissenter" }.let {
             it.scope shouldBe CompositionScope.IDENTITY_INELIGIBLE
             it.status shouldBe CompositionStatus.OUTSIDE_SCOPE

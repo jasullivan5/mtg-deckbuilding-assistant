@@ -12,6 +12,8 @@
 | Common ancestor | `1e2783f51bdd0436f7bc45ed6e2fce1c8c13a796` |
 | Two-parent engine merge | `80c83f7fd0eabba5923295132fef55027f952b35` |
 | Engine candidate with reviewed printing metadata | `8e280cbcdfbc11540bb2382984a6ef35bc8a31f1` |
+| Engine candidate with retained test migrated to the native cost service | `7ca8baeffffede07f13b5867139a3404f49f9097` |
+| Application paired with both candidate builds | `5f3fca7ebb81dd8ae50e6ebe1e597e0c9ddfea81` |
 
 The remote checks initially reproduced 46 fork-only and 706 upstream-only commits. Upstream published one additional Conflux batch during fetch. A second remote check confirmed the fetched tip, which was pinned with 707 upstream-only commits. Only the maintained fork’s upstream-tracking `main` was fast-forwarded to that tip after an ancestry check. The candidate merge has the recorded `app-stable` and pinned upstream commits as direct parents.
 
@@ -41,7 +43,25 @@ The baseline installation, 17 Git Bash setup guards, 12 PowerShell setup guards 
 
 The stable installed CLI checked the pinned snapshot at 1 GiB. It found 39,049 source records and 32,109 eligible physical cards. There were 21,319 confident native associations, of which 21,309 used engine definitions and ten used application extensions. The report records 10,760 missing definitions, 28 identity-review cases, two ambiguous mappings and 1,252 effective metadata discrepancies. These are dated source comparisons. Native registration, a physical identity association, correct metadata, structural interpretation, execution and independent qualification each have their own evidence requirements.
 
-The engine’s [native CI matrix](https://github.com/jasullivan5/argentum-engine/actions/runs/48013248769) was dispatched for `8e280cbc…`. Review the per-job results alongside any local runs. CI on a candidate branch does not activate application compatibility or replace the local procedure.
+## Candidate catalog and execution
+
+The merge at `80c83f7f…` compiled with the unmodified application, whose installed CLI then rejected the duplicate Predatory Urge on catalog construction. The adapted application installed and opened the production catalog on `8e280cbc…` and reinstalled against `7ca8baef…`. The latter changes only how the mandatory-tap test obtains the `CostHandler` from the existing engine service. Both candidates retain the same production sources. The catalog receipt below was measured on `8e280cbc…` with application `5f3fca7e…`.
+
+| Unit | Stable | Candidate | Change |
+| --- | ---: | ---: | ---: |
+| Native registry names, including separately looked-up faces | 22,137 | 24,565 | +2,428 |
+| Native lookup representations including variants | 23,662 | 26,185 | +2,523 |
+| Native physical roots | 21,689 | 24,094 | +2,405 |
+| Integrated physical roots | 21,699 | 24,103 | +2,404 |
+| Effective Commander-format legal native roots | 21,023 | 23,422 | +2,399 |
+| Distinct explicit printing references in set modules | 14,773 | 16,238 | +1,465 |
+| Confident associations to the fixed legal source population | 21,319 | 23,717 | +2,398 |
+| Source records with available definitions and effective metadata agreement | 20,067 | 22,376 | +2,309 |
+| Effective metadata discrepancies among confidently associated source records | 1,252 | 1,341 | +89 |
+
+Predatory Urge accounts for the one-card difference between growth in native and integrated roots. The comparison found zero removed native root names, zero renames by verified Oracle ID, zero eligibility changes among shared roots, and 136 changed serialized definitions among previously represented native roots. The known printing and face variants are counted separately. The pinned external denominator remained 32,109 eligible records. The candidate retains the 28 identity-review cases and two ambiguous mappings. This counts availability and identity association. It does not qualify the new definitions.
+
+The initial [native CI matrix](https://github.com/jasullivan5/argentum-engine/actions/runs/48013248769) and [hosted compatibility attempt](https://github.com/jasullivan5/argentum-engine/actions/runs/48013633037) used `8e280cbc…`. The compiler reported the missing `spellCounterer` argument in the retained `MandatoryTapPaymentTest`. The revised test obtains the engine-wired service and retains its direct payment and effect-tap assertions. The initial 2017–2022 job received Maven HTTP 429 during dependency resolution. The [current native CI matrix](https://github.com/jasullivan5/argentum-engine/actions/runs/48014905772) and [current hosted compatibility gate](https://github.com/jasullivan5/argentum-engine/actions/runs/48014910614) use `7ca8baef…`.
 
 ## Delivery and rollback
 
