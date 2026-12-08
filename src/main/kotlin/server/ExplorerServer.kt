@@ -229,30 +229,36 @@ internal class ExplorerServer(
         val request = x.readRequest<CompositionRequest>("Supply a version 1 composition expression.", showValidation = true) {
             it.validate()
         } ?: return
-        runResearch(x, invalidateDiscovery = true) { _, startedNanos ->
-            request.commander?.let { name ->
-                val inspected = inspectCommander(catalog, name)
-                if (!inspected.selectable) return@runResearch Response(422, reportJson.encodeToJsonElement(ApiError(
-                    "COMMANDER_BLOCKED", "This commander cannot be selected in this catalog.", inspected)))
-            }
-            val discovery = ComposedDiscovery(catalog, request, revision)
-            val elapsed = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedNanos)
-            val run = StoredComposition(discovery, elapsed)
-            val body = reportJson.encodeToJsonElement(run.summary)
-            if (System.nanoTime() - startedNanos >= TimeUnit.SECONDS.toNanos(timeoutSeconds))
-                Response(504, reportJson.encodeToJsonElement(timeoutError()))
-            else {
-                latest = RetainedRun.Composed(run)
-                Response(200, body)
-            }
+        runResearch(x, invalidateDiscovery = true) { _, startedNanos -> compose(request, startedNanos) }
+    }
+
+    private fun compose(request: CompositionRequest, startedNanos: Long): Response {
+        request.commander?.let { name ->
+            val inspected = inspectCommander(catalog, name)
+            if (!inspected.selectable) return Response(422, reportJson.encodeToJsonElement(ApiError(
+                "COMMANDER_BLOCKED", "This commander cannot be selected in this catalog.", inspected)))
         }
+        val discovery = ComposedDiscovery(catalog, request, revision)
+        val elapsed = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedNanos)
+        val run = StoredComposition(discovery, elapsed, catalog)
+        val body = reportJson.encodeToJsonElement(run.summary)
+        if (System.nanoTime() - startedNanos >= TimeUnit.SECONDS.toNanos(timeoutSeconds))
+            return Response(504, reportJson.encodeToJsonElement(timeoutError()))
+        latest = RetainedRun.Composed(run)
+        return Response(200, body)
     }
 
     private fun compositionEvidence(x: HttpExchange, path: String) {
         val parts = path.removePrefix("/api/v1/compositions/").split('/')
+        if (parts.size == 4 && parts[1] == "candidates" && parts[3] == "select") {
+            selectCompositionCommander(x, parts[0], parts[2]); return
+        }
         val run = (latest as? RetainedRun.Composed)?.run
         if (run == null || parts.firstOrNull() != run.id) {
             x.json(410, ApiError("RUN_EXPIRED", "Only the latest Discover run is retained.")); return
+        }
+        if (parts.getOrNull(1) == "candidates") {
+            compositionCandidates(x, run, parts.drop(2)); return
         }
         if (parts.size == 2 && parts[1] == "page") {
             val request = x.readRequest<CompositionPageRequest>("Supply a result category and valid page offset.") { it.validate() } ?: return
@@ -276,6 +282,54 @@ internal class ExplorerServer(
         }
         x.json(404, ApiError("NOT_FOUND", "No such card or evidence route in this run."))
     }
+
+    private fun compositionCandidates(x: HttpExchange, run: StoredComposition, parts: List<String>) {
+        if (run.report.summary.commander != null) {
+            x.json(422, ApiError("COMMANDER_SCOPE", "Explore candidates from a completed run without a commander.")); return
+        }
+        if (parts.isEmpty()) {
+            val request = x.readRequest<CommanderCandidateRequest>("Supply a valid candidate filter.") { it.validate() } ?: return
+            runResearch(x) { _, _ ->
+                if ((latest as? RetainedRun.Composed)?.run !== run) expiredComposition()
+                else exportResponse(run.commanders.page(run.id, request))
+            }
+            return
+        }
+        val index = parts.first().toIntOrNull()
+        if (index == null || parts.size != 2 || parts[1] != "image") {
+            x.json(404, ApiError("NOT_FOUND", "No such candidate route.")); return
+        }
+        if (x.requestMethod != "GET") { x.json(405, ApiError("METHOD_NOT_ALLOWED", "Use GET.")); return }
+        val candidate = run.commanders.candidate(index)
+        if (candidate == null) x.json(404, ApiError("NOT_FOUND", "No such commander candidate."))
+        else x.json(200, images.resolve(listOf(index to checkNotNull(catalog.card(candidate.card.card)))).single())
+    }
+
+    private fun selectCompositionCommander(x: HttpExchange, runId: String, value: String) {
+        if (x.requestMethod != "POST") { x.json(405, ApiError("METHOD_NOT_ALLOWED", "Use POST.")); return }
+        x.readRequest<JsonObject>("Supply an empty selection request.") { require(it.isEmpty()) } ?: return
+        val index = value.toIntOrNull()
+        if (index == null) { x.json(404, ApiError("NOT_FOUND", "No such commander candidate.")); return }
+        runResearch(x) { _, startedNanos ->
+            val request = selectionRequest(runId, index)
+            if (request != null) {
+                latest = null
+                compose(request, startedNanos)
+            } else if ((latest as? RetainedRun.Composed)?.run?.id != runId) expiredComposition()
+            else Response(422, reportJson.encodeToJsonElement(
+                ApiError("COMMANDER_BLOCKED", "Choose a selectable commander from the unscoped run.")))
+        }
+    }
+
+    private fun selectionRequest(runId: String, index: Int): CompositionRequest? {
+        val run = (latest as? RetainedRun.Composed)?.run?.takeIf { it.id == runId } ?: return null
+        if (run.report.summary.commander != null) return null
+        val candidate = run.commanders.candidate(index)?.takeIf { it.compatible != null } ?: return null
+        return run.report.summary.request.copy(commander = candidate.card.card)
+    }
+
+    private fun expiredComposition() = Response(410, reportJson.encodeToJsonElement(
+        ApiError("RUN_EXPIRED", "Only the latest Discover run is retained.")))
 
     private fun runResearch(x: HttpExchange, invalidateDiscovery: Boolean = false, work: (Instant, Long) -> Response) {
         if (!occupied.compareAndSet(false, true)) { x.json(409, ApiError("BUSY", "Research is still running. Wait before retrying.")); return }

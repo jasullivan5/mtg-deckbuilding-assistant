@@ -142,3 +142,55 @@ test('objective-first composition preserves the expression when selecting, chang
   const cleared = await evaluate(null);
   expect(cleared).toEqual(global);
 });
+
+test('commander candidates keep own evidence, compatible pools and the completed expression separate', async ({page}) => {
+  test.setTimeout(240_000);
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Compose objectives'}).click();
+  const controls = page.getByRole('region', {name: 'Composed discovery controls'});
+  const objective = controls.getByRole('combobox', {name: 'Component 1 objective'});
+  await objective.selectOption('create-creature-tokens');
+  await controls.getByRole('button', {name: 'Add attribute'}).click();
+  const globalResponse = page.waitForResponse(r => r.url().endsWith('/api/v1/composition') && r.ok(), {timeout: 125_000});
+  await controls.getByRole('button', {name: 'Find composed matches'}).click();
+  const global = await (await globalResponse).json();
+  await page.getByRole('button', {name: 'Commander candidates', exact: true}).click();
+  const list = page.getByRole('region', {name: 'Commander candidates'});
+  const name = list.getByRole('textbox', {name: 'Filter by commander name'});
+  const show = list.getByRole('combobox', {name: 'Show'});
+  await expect(list.getByRole('button', {name: 'Next commanders'})).toBeEnabled({timeout: 20_000});
+  await name.fill('Kenrith, the Returned King');
+  await expect(list.getByRole('button', {name: 'Kenrith, the Returned King', exact: true})).toBeVisible();
+  await show.selectOption('focused');
+  await expect(list.getByText('No commanders in this view.')).toBeVisible();
+  await name.fill('Krenko, Mob Boss');
+  const pick = list.getByRole('button', {name: 'Krenko, Mob Boss', exact: true});
+  await expect(pick).toContainText('Confirmed own focused contribution');
+  await pick.focus();
+  await page.keyboard.press('Enter');
+  const detail = page.getByRole('region', {name: 'Composed result inspection'});
+  await expect(detail).toBeFocused();
+  await expect(detail.getByText('Inclusion reason', {exact: true})).toBeVisible();
+  await expect(detail.getByText('Requirement met', {exact: true})).toBeVisible();
+  await expect(detail.getByText(/Counts include the commander’s own card/)).toBeVisible();
+  const apply = detail.getByRole('button', {name: 'Select Krenko, Mob Boss as commander'});
+  await controls.getByRole('combobox', {name: 'Component 2 role'}).selectOption('INCLUDE');
+  await expect(apply).toBeDisabled();
+  await controls.getByRole('combobox', {name: 'Component 2 role'}).selectOption('REQUIRE');
+  await expect(apply).toBeEnabled();
+  const shots = process.env.COMMANDER_CANDIDATE_SCREENSHOTS;
+  if (shots) {
+    await mkdir(shots, {recursive: true});
+    await page.screenshot({path: join(shots, 'commander-candidates-desktop.jpg'), quality: 86, fullPage: true});
+    await page.setViewportSize({width: 390, height: 850});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.screenshot({path: join(shots, 'commander-candidates-narrow.jpg'), quality: 86, fullPage: true});
+  }
+  const selected = page.waitForResponse(r => r.url().endsWith('/select') && r.ok(), {timeout: 125_000});
+  await apply.click();
+  const scoped = await (await selected).json();
+  expect(scoped.report.request).toEqual({...global.report.request, commander: 'Krenko, Mob Boss'});
+  const returned = page.waitForResponse(r => r.url().endsWith('/api/v1/composition') && r.ok(), {timeout: 125_000});
+  await page.getByRole('button', {name: 'Explore without a commander'}).click();
+  expect((await (await returned).json()).report).toEqual(global.report);
+});
