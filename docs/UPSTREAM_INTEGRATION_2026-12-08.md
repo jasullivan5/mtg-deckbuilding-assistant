@@ -1,6 +1,6 @@
 # Full upstream Argentum integration, December 8
 
-**Candidate for Product Studio review. The complete local application gate passed. Keep the current deployed pair during review.**
+**Candidate for Product Studio review. The complete local application gate and hosted Linux compatibility gate passed. Keep the current deployed pair during review.**
 
 | Reference | Revision |
 | --- | --- |
@@ -123,7 +123,7 @@ The application retry before reassociation exposed stale test assumptions as wel
 
 The [hosted compatibility rerun](https://github.com/jasullivan5/argentum-engine/actions/runs/48037418949) ran 1,096 Kotlin tests on application `70f4d982…` and engine `7ca8baef…`. One test failed and one opt-in research sweep was skipped. The failing source control bound the entire native token registry file to the historical Treasure review. The upstream addition of Land Mine changes that file and leaves the Treasure declaration byte-identical. The updated control retains the historical whole-file assertion on its recorded revision, checks the Treasure declaration against the digest derived from that file, and keeps the registered mana ability and all five card source assertions. The original receipt and fixture remain unchanged.
 
-The [follow-up hosted job](https://github.com/jasullivan5/argentum-engine/actions/runs/48090110718) selects the exact `ee43898b…` application and `7ca8baef…` engine pair.
+The [follow-up hosted job](https://github.com/jasullivan5/argentum-engine/actions/runs/48090110718) passed on the exact `ee43898b…` application and `7ca8baef…` engine pair. It passed native rules, application bootstrap and Kotlin tests, all 17 Bash setup guards, and the current installed-CLI catalog gate. The Treasure source check passed on Linux and the job uploaded its compatibility evidence.
 
 The same clean pair passed bootstrap and the exact-revision Windows setup fixtures with JDK 25. Git Bash passed all 17 guards, PowerShell passed 12 guards with five Bash-only checks skipped, and all three Oracle snapshot checks passed.
 
