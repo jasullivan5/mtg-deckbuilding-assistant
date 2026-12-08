@@ -46,15 +46,16 @@ data class Pathway(val card: CardDefinition, val face: String, val actionId: Str
     val incidentalRemoval: Boolean = false, val dependency: String? = null,
     val dependencyVerdict: Verdict = Verdict.UNKNOWN, val relationship: String = "UNRESOLVED", val operationCompatibility: Verdict = Verdict.MATCH,
     val circumstances: Circumstances? = null, val opposingRemovalAssociation: Verdict = Verdict.NO_MATCH, val factId: String? = null)
-@Serializable data class EligibilityEvidence(val card: String, val format: Verdict, val deck: Verdict,
+@Serializable data class EligibilityEvidence(val card: String, val format: Verdict, val deck: Verdict?,
     val identity: List<String>, val reason: String, val provenance: dev.mtg.assistant.extensions.Provenance? = null,
-    val effectiveMetadata: dev.mtg.assistant.eligibility.EffectiveEligibility? = null)
+    val effectiveMetadata: dev.mtg.assistant.eligibility.EffectiveEligibility? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val identityAuthoritative: Boolean? = null)
 @Serializable data class ResultEvidence(val card: String, val identifier: String, val face: String,
     val actionId: String, val abilityPath: String, val branch: Contribution, val verdict: Verdict,
     val operation: String, val costOrEffect: String, val affectedScope: String,
     val prerequisites: List<String>, val dependency: String?, val nativeOperation: JsonElement,
     val decisions: List<Decision>, val sourceReferences: List<String>,
-    val commanderLegality: Verdict, val deckEligibility: Verdict,
+    val commanderLegality: Verdict, val deckEligibility: Verdict?,
     val interpretation: String = "STRUCTURAL_POTENTIAL_NOT_GAMEPLAY_VERIFIED",
     val contributionClassification: Contribution? = null,
     val controllerCompatibility: Verdict = Verdict.UNKNOWN,
@@ -77,7 +78,7 @@ data class Pathway(val card: CardDefinition, val face: String, val actionId: Str
     @EncodeDefault(EncodeDefault.Mode.NEVER) val keywordOperation: KeywordOperation? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val creatureState: CreatureStateEvidence? = null)
 @Serializable data class DiscoveryReport(val argentumCommit: String = ARGENTUM_SHA, val objective: String,
-    val commander: String, val allowedIdentity: List<String>, val conventionalQuery: String?,
+    val commander: String?, val allowedIdentity: List<String>?, val conventionalQuery: String?,
     val counts: Map<String, Int>, val eligibility: List<EligibilityEvidence>, val results: List<ResultEvidence>,
     val actions: List<ActionEvidence>, val unsupported: List<Unsupported>, val limitations: List<String>,
     val structuralSupport: List<StructuralSupport> = emptyList(),

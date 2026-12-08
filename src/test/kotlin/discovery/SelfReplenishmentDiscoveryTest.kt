@@ -44,7 +44,7 @@ class SelfReplenishmentDiscoveryTest : FunSpec({
         report.results.single { it.card=="Wolfbat" && it.branch==Contribution.INTRINSIC_CREATURE_INPUT }.verdict shouldBe Verdict.UNKNOWN
         val x=PathwayExtractor().extract(listOf(catalog.card("Wolfbat")!!))
         originalCreatureSelfReturns(x.selfReturns,x.facts).single().verdict shouldBe Verdict.MATCH
-        val b=discover(catalog,report.commander,objective="reanimate-own-creatures")
+        val b=discover(catalog,requireNotNull(report.commander),objective="reanimate-own-creatures")
         b.results.any { it.card=="Wolfbat" && it.verdict==Verdict.MATCH } shouldBe true
         b.results.any { it.card=="Reanimate" && it.verdict==Verdict.MATCH } shouldBe true
         report.results.none { it.card=="Reanimate" && it.branch==Contribution.INTRINSIC_CREATURE_INPUT && it.verdict==Verdict.MATCH } shouldBe true

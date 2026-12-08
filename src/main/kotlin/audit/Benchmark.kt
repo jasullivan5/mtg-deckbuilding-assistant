@@ -109,7 +109,7 @@ fun evaluateBenchmark(report: DiscoveryReport,review: ReviewedBenchmark,sha256: 
             else -> "REVIEWED_CASES_MATCH"
         })
     }
-    return BenchmarkReport(review.reviewVersion,sha256,report.commander,
+    return BenchmarkReport(review.reviewVersion,sha256,requireNotNull(report.commander),
         linkedMapOf("reviewed_cases" to rows.size,"reviewed_cards" to cards.size,"confirmed_evaluable_cases" to confirmed.size,
             "confirmed_expected_accepted_pathways" to positive.size,"confirmed_expected_excluded_cases" to excluded.size,"confirmed_mechanical_positive_cases" to mechanical.size,
             "expected_unknown_interpretation_boundaries" to confirmed.count { it.expected.expectedMechanical==Verdict.UNKNOWN },

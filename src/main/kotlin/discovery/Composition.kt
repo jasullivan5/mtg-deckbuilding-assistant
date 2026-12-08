@@ -48,10 +48,10 @@ private val CompositionComponent.key: String get() = when (this) {
     is CompositionComponent.Attribute -> "attribute:${selector.name}"
 }
 @Serializable data class CompositionTerm(val role: CompositionRole, val component: CompositionComponent)
-@Serializable data class CompositionRequest(val commander: String, val terms: List<CompositionTerm>, val schemaVersion: Int = 1) {
+@Serializable data class CompositionRequest(val commander: String?, val terms: List<CompositionTerm>, val schemaVersion: Int = 1) {
     fun validate() {
         require(schemaVersion == 1) { "Unsupported composition request version." }
-        require(commander.isNotBlank() && commander.length <= 200 && commander.none(Char::isISOControl)) {
+        require(commander == null || (commander.isNotBlank() && commander.length <= 200 && commander.none(Char::isISOControl))) {
             "Select one Commander by exact name."
         }
         require(terms.count { it.component.family != null } in 1..2) {
@@ -93,14 +93,16 @@ private val CompositionComponent.key: String get() = when (this) {
 @Serializable data class ComposedCard(
     val index: Int, val card: String, val identity: CompositionIdentity, val scope: CompositionScope,
     val status: CompositionStatus, val components: List<ComponentEvidence>, val colorIdentity: List<String>,
-    val commanderLegality: Verdict, val deckEligibility: Verdict, val recordedQualification: QualificationState?
+    val commanderLegality: Verdict, val deckEligibility: Verdict?, val recordedQualification: QualificationState?,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val identityAuthoritative: Boolean? = null
 )
 @Serializable data class CompositionSummary(
-    val applicationRevision: String, val argentumCommit: String, val commander: String,
-    val allowedIdentity: List<String>, val request: CompositionRequest, val integratedPhysicalCards: Int,
-    val commanderEligibleBeforeBasicLandExclusion: Int, val evaluatedPhysicalCards: Int,
+    val applicationRevision: String, val argentumCommit: String, val commander: String?,
+    val allowedIdentity: List<String>?, val request: CompositionRequest, val integratedPhysicalCards: Int,
+    val commanderEligibleBeforeBasicLandExclusion: Int?, val evaluatedPhysicalCards: Int,
     val counts: Map<CompositionStatus, Int>, val scopeCounts: Map<CompositionScope, Int>,
-    val limitations: List<String>, val schemaVersion: Int = 1
+    val limitations: List<String>, val schemaVersion: Int = 1,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val formatEligibleBeforeBasicLandExclusion: Int? = null
 )
 @Serializable data class CompositionReport(val summary: CompositionSummary, val cards: List<ComposedCard>)
 @Serializable data class ComposedFocusedDetail(
@@ -187,6 +189,9 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
     private val focused = request.terms.mapIndexedNotNull { index, term ->
         term.component.family?.let { Focus(index, it, (term.component as? CompositionComponent.Configured)?.configuration, term.component.key) }
     }
+    var extractionNanos: Long = 0
+        private set
+
     val report: CompositionReport = run {
         val scopeByName = definitions.associate { it.name to scope(it, population.byName.getValue(it.name)) }
         val input = definitions.filter { scopeByName.getValue(it.name) == CompositionScope.ELIGIBLE }
@@ -196,9 +201,11 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
         focused.groupBy { focusedExtraction(it.family.id) }.forEach { (settings, objectives) ->
             input.chunked(1024).forEach { slice ->
                 check(!Thread.currentThread().isInterrupted) { "Composition interrupted" }
+                val extractionStarted = System.nanoTime()
                 val extraction = settings.extract(slice,
                     inspectKeywordRecipients = objectives.any { it.family == FocusedObjective.KEYWORDS },
                     inspectCharacteristicStates = objectives.any { it.family == FocusedObjective.CREATURE_STATE })
+                extractionNanos += System.nanoTime() - extractionStarted
                 for (focus in objectives) {
                     val index = focus.index
                     val result = evaluateFocused(catalog, population, slice, focus.family.id, scopedEvidence = true, extracted = extraction,
@@ -230,10 +237,12 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
             }
             ComposedCard(index, card.name, identity, status, if (status == CompositionScope.ELIGIBLE)
                 compositionStatus(request.terms, components) else CompositionStatus.OUTSIDE_SCOPE, components,
-                eligibility.identity, eligibility.format, eligibility.deck, catalog.translationAssurance(card.name)?.qualification)
+                eligibility.identity, eligibility.format, eligibility.deck, catalog.translationAssurance(card.name)?.qualification,
+                eligibility.identityAuthoritative)
         }
-        CompositionReport(CompositionSummary(revision, ARGENTUM_SHA, population.commander.name,
-            population.allowed.map { it.name }.sorted(), request, definitions.size, population.eligible.size, input.size,
+        CompositionReport(CompositionSummary(revision, ARGENTUM_SHA, population.commander?.name,
+            population.allowed?.map { it.name }?.sorted(), request, definitions.size,
+            population.eligible.size.takeIf { population.commander != null }, input.size,
             CompositionStatus.entries.associateWith { status -> cards.count { it.status == status } },
             CompositionScope.entries.associateWith { status -> cards.count { it.scope == status } },
             listOf(
@@ -242,7 +251,7 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
                 "Objective decisions are structural. Their prerequisites still apply independently.",
                 "A missing pathway is unexamined. Exclusion requires a supported positive match.",
                 "Unique Oracle IDs are native catalog associations. Original source qualification is available separately."
-            )), cards)
+            ), formatEligibleBeforeBasicLandExclusion = population.legal.size.takeIf { population.commander == null }), cards)
     }
 
     fun card(index: Int): ComposedCardDetail? {

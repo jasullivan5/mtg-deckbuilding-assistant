@@ -65,7 +65,7 @@ private fun FocusedConfiguration.Keywords.decisions(operation: KeywordOperation,
     )
 }
 
-internal fun keywordModificationReport(catalog: Catalog, commander: String, identity: List<String>, query: String?,
+internal fun keywordModificationReport(catalog: Catalog, commander: String?, identity: List<String>?, query: String?,
     eligibility: List<EligibilityEvidence>, counts: Map<String, Int>, extracted: PathwayExtractor, inputCards: List<String>,
     configuration: FocusedConfiguration.Keywords): DiscoveryReport {
     val byName = eligibility.associateBy { it.card }

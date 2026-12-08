@@ -100,14 +100,14 @@ class StoredRun(
     private val eligibility = report.eligibility.groupBy { it.card }
     private val assurance = report.translationAssurance.groupBy { it.card }
     private val arrivals = report.conditionalArrivals.groupBy { it.card }
-    private val deathPayoffCommander = catalog.card(report.commander)?.takeIf {
+    private val deathPayoffCommander = catalog.card(requireNotNull(report.commander))?.takeIf {
         commanderObjectiveConnection(it, report.objective) != null
     }?.name
     val id: String = UUID.randomUUID().toString()
     val summary = RunSummary(
         runId = id, startedAt = started.toString(), durationMs = durationMs,
         applicationRevision = revision, argentumCommit = report.argentumCommit, engineMode = EngineBuild.mode,
-        commander = report.commander, objective = report.objective, allowedIdentity = report.allowedIdentity,
+        commander = requireNotNull(report.commander), objective = report.objective, allowedIdentity = requireNotNull(report.allowedIdentity),
         counts = report.counts, pathwayCounts = Verdict.entries.associate { v -> v.name to report.results.count { it.verdict == v } },
         limitations = report.limitations,
         cards = (results.keys + unsupported.keys).sorted().mapIndexed { index, card ->

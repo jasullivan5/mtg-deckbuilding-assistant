@@ -243,15 +243,16 @@ const scopeLabels: Record<string, string> = {
   IDENTITY_INELIGIBLE: 'Outside the selected Commander’s color identity.',
 };
 type Finding = {
-  index: number; card: string; scope: string; components: {
+  index: number; card: string; scope: string; colorIdentity: string[]; identityAuthoritative?: boolean;
+  deckEligibility: Verdict | null; components: {
     termIndex: number; verdict: Verdict; reason: string; pathCount: number; unsupportedRecords: number;
     attribute: {characteristic: string | null; face: string | null} | null;
   }[];
 };
 type Run = {runId: string; durationMs: number; report: {
-  applicationRevision: string; argentumCommit: string; commander: string; allowedIdentity: string[];
-  request: {terms: Term[]}; evaluatedPhysicalCards: number; integratedPhysicalCards: number;
-  commanderEligibleBeforeBasicLandExclusion: number; counts: Record<Category, number>;
+  applicationRevision: string; argentumCommit: string; commander: string | null; allowedIdentity: string[] | null;
+  request: {commander: string | null; terms: Term[]}; evaluatedPhysicalCards: number; integratedPhysicalCards: number;
+  commanderEligibleBeforeBasicLandExclusion: number | null; formatEligibleBeforeBasicLandExclusion?: number; counts: Record<Category, number>;
   scopeCounts: Record<string, number>; limitations: string[];
 }};
 type Page = {runId: string; total: number; offset: number; previousOffset: number | null; nextOffset: number | null; cards: Finding[]};
@@ -262,6 +263,12 @@ type Inspector = {
   };
   explanations: {summary: string; requirements: string[]; unknowns: string[]; outcome: string}[][];
 };
+function colorIdentityLabel(card: Finding) {
+  if (card.identityAuthoritative === false || card.deckEligibility === 'UNKNOWN') {
+    return card.colorIdentity.length ? `Unresolved (${card.colorIdentity.join(', ').toLowerCase()} recorded)` : 'Unresolved';
+  }
+  return card.colorIdentity.join(', ').toLowerCase() || 'Colorless';
+}
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : String(error);
 const roleLabel = (role: Role) => ({INCLUDE: 'Include', REQUIRE: 'Require', EXCLUDE: 'Exclude'})[role];
 function decisionLabel(role: Role, verdict: Verdict) {
@@ -348,15 +355,23 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
     const encoded: Term[] = terms.map(({role, kind, value, configuration}) => ({role, component: configuration
       ? {type: 'configured', configuration} : kind === 'focused'
       ? {type: 'focused', objective: value} : {type: 'attribute', selector: value as Selector}}));
-    try { setRun(await api<Run>('composition', {schemaVersion: 1, commander, terms: encoded})); }
+    try { setRun(await api<Run>('composition', {schemaVersion: 1, commander: commander.trim() || null, terms: encoded})); }
     catch (error) { setError(errorMessage(error)); }
     finally { setBusy(false); onRunning(false); }
   }
   return <>
     <section className="controls composition-controls" aria-label="Composed discovery controls">
       <form onSubmit={e => { e.preventDefault(); void submit(); }}>
-        <label>Commander<input value={commander} onChange={e => setCommander(e.target.value)}
-          required maxLength={200} disabled={busy} list="composition-commanders"/></label>
+        <div className="actions">
+          <label>Commander<input value={commander} onChange={e => setCommander(e.target.value)}
+            placeholder="No commander selected" aria-describedby="composition-population"
+            maxLength={200} disabled={busy} list="composition-commanders"/></label>
+          {commander && <button type="button" disabled={busy} onClick={() => setCommander('')}>Clear commander</button>}
+        </div>
+        <p className="hint" id="composition-population">Leave Commander blank to explore integrated Commander-format-legal cards.
+          Choose a commander to apply deck eligibility without changing your objectives.</p>
+        {run && (commander.trim() || null) !== run.report.request.commander &&
+          <p className="hint">Find composed matches to apply the changed Commander selection.</p>}
         <datalist id="composition-commanders"><option>Kenrith, the Returned King</option><option>Judith, the Scourge Diva</option><option>Krenko, Mob Boss</option></datalist>
         <fieldset disabled={busy}>
           <legend>Composition</legend>
@@ -397,14 +412,16 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
             <button type="button" disabled={attributeCount === 2} onClick={() => add('attribute')}>Add attribute</button>
           </div>
         </fieldset>
-        <div className="actions"><button className="primary" disabled={busy || !objectives.length || !commander.trim()}>Find composed matches</button></div>
+        <div className="actions"><button className="primary" disabled={busy || !objectives.length}>Find composed matches</button></div>
       </form>
       {busy && <p role="status">Evaluating composition…</p>}
       {error && <p role="alert" className="warning">{error}</p>}
     </section>
     {run && <>
       <section className="run-summary" aria-label="Completed composition">
-        <div><h2>Composed results</h2><p>{run.report.commander} · {run.report.evaluatedPhysicalCards.toLocaleString()} eligible cards evaluated</p>
+        <div><h2>Composed results</h2>{run.report.commander
+          ? <p>{run.report.commander} · {run.report.evaluatedPhysicalCards.toLocaleString()} eligible cards evaluated</p>
+          : <p>No commander selected · {run.report.evaluatedPhysicalCards.toLocaleString()} integrated Commander-format-legal cards evaluated. Deck eligibility unassessed.</p>}
           <ul className="composition-expression">{run.report.request.terms.map((term, i) => <li key={i}>{roleLabel(term.role)} {label(term)}</li>)}</ul></div>
         <p className="hint">Structural criteria · {(run.durationMs / 1000).toFixed(1)} s</p>
       </section>
@@ -430,6 +447,7 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                 if (!event.detail) requestAnimationFrame(() => detailRef.current?.focus());
               }}>
               <strong>{finding.card}</strong>
+              <small>Color identity · {colorIdentityLabel(finding)}</small>
               {finding.components.filter(component => component.verdict === 'MATCH').map(component => {
                 const term = run.report.request.terms[component.termIndex];
                 return <small key={component.termIndex}>{roleLabel(term.role)} · {label(term)}</small>;
@@ -456,8 +474,10 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
         </section>
       </div>
       <details className="provenance"><summary>Composition scope and source revisions</summary>
-        <p>{run.report.integratedPhysicalCards.toLocaleString()} integrated physical cards · {run.report.commanderEligibleBeforeBasicLandExclusion.toLocaleString()} Commander-eligible before basic-land exclusion.</p>
-        <p>Allowed color identity {run.report.allowedIdentity.join(', ') || 'colorless'}</p>
+        <p>{run.report.integratedPhysicalCards.toLocaleString()} integrated physical cards · {run.report.commanderEligibleBeforeBasicLandExclusion === null
+          ? `${run.report.formatEligibleBeforeBasicLandExclusion?.toLocaleString()} Commander-format-legal`
+          : `${run.report.commanderEligibleBeforeBasicLandExclusion.toLocaleString()} Commander-eligible`} before basic-land exclusion.</p>
+        {run.report.allowedIdentity && <p>Allowed color identity {run.report.allowedIdentity.join(', ') || 'colorless'}</p>}
         <ul>{run.report.limitations.map(limitation => <li key={limitation}>{limitation}</li>)}</ul>
         <p>Application <code>{run.report.applicationRevision}</code><br/>Argentum <code>{run.report.argentumCommit}</code></p>
         <Technical label="Exact population counts" value={run.report.scopeCounts}/>
@@ -470,7 +490,8 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
 function CardReasons({inspector, terms, label}: {inspector: Inspector; terms: Term[]; label: (term: Term) => string}) {
   const {detail, explanations} = inspector;
   return <>
-    <p className="hint">{detail.typeLine}</p>
+    <p className="hint">{detail.typeLine} · Color identity {colorIdentityLabel(detail.card)}</p>
+    {detail.card.deckEligibility === null && <p>Deck eligibility unassessed.</p>}
     {scopeLabels[detail.card.scope] && <p>{scopeLabels[detail.card.scope]}</p>}
     {detail.card.components.map(component => {
       const term = terms[component.termIndex];

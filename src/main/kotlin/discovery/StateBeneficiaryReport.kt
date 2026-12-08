@@ -7,7 +7,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import com.wingedsheep.sdk.scripting.effects.Effect
 import com.wingedsheep.sdk.scripting.conditions.CreatureDiedThisTurnCondition
 
-internal fun stateBeneficiaryReport(catalog: Catalog,commander: String,identity: List<String>,query: String?,
+internal fun stateBeneficiaryReport(catalog: Catalog,commander: String?,identity: List<String>?,query: String?,
     eligibility: List<EligibilityEvidence>,counts: Map<String,Int>,extracted: PathwayExtractor,inputCards: List<String>): DiscoveryReport {
     val byName=eligibility.associateBy { it.card }
     val results=extracted.stateDependencies.filter { it.scope==StateScope.DEATH_HISTORY }.map { d ->

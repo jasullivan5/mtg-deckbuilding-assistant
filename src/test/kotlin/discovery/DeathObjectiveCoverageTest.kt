@@ -64,7 +64,7 @@ class DeathObjectiveCoverageTest : FunSpec({
         source("doomed-dissenter").getValue("oracle_text").jsonPrimitive.content.contains("dies") shouldBe true
         rows("Doomed Dissenter").any { it.branch==Contribution.DEATH_TRIGGERED_OUTCOME && it.verdict==Verdict.MATCH } shouldBe true
         report.facts.any { it.card == "Doomed Dissenter" && it.kind == FactKind.CREATE_TOKEN } shouldBe true
-        val tokens = discover(catalog, report.commander, objective = "create-creature-tokens")
+        val tokens = discover(catalog, requireNotNull(report.commander), objective = "create-creature-tokens")
         tokens.results.any { it.card == "Doomed Dissenter" && it.verdict == Verdict.MATCH } shouldBe true
     }
     test("life changes and self-player damage do not become creature removal merely because death triggers them") {

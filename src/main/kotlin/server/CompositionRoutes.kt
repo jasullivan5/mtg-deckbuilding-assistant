@@ -3,8 +3,10 @@ package dev.mtg.assistant.explorer
 import dev.mtg.assistant.discovery.*
 import kotlinx.serialization.Serializable
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 
-@Serializable internal data class CompositionRunSummary(val runId: String, val durationMs: Long, val report: CompositionSummary)
+@Serializable internal data class CompositionRunSummary(val runId: String, val durationMs: Long, val report: CompositionSummary,
+    val extractionMs: Long)
 @Serializable internal data class CompositionPageRequest(val status: CompositionStatus, val offset: Int = 0, val query: String = "") {
     fun validate() {
         require(offset in 0..100_000 && query.length <= 100 && query.none(Char::isISOControl)) { "Invalid result offset or card filter." }
@@ -17,7 +19,7 @@ import java.util.UUID
 internal class StoredComposition(private val discovery: ComposedDiscovery, durationMs: Long) {
     val id: String = UUID.randomUUID().toString()
     val report get() = discovery.report
-    val summary = CompositionRunSummary(id, durationMs, report.summary)
+    val summary = CompositionRunSummary(id, durationMs, report.summary, TimeUnit.NANOSECONDS.toMillis(discovery.extractionNanos))
 
     fun page(request: CompositionPageRequest): CompositionPage {
         val cards = report.cards.filter { it.status == request.status && it.card.contains(request.query.trim(), ignoreCase = true) }

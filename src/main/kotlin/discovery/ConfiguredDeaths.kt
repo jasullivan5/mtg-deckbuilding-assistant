@@ -118,7 +118,7 @@ private fun configuredResponses(catalog: Catalog, extracted: PathwayExtractor, b
     return interpreted + unresolved
 }
 
-private fun configuredSupplies(catalog: Catalog, commander: String, identity: List<String>, eligibility: List<EligibilityEvidence>,
+private fun configuredSupplies(catalog: Catalog, commander: String?, identity: List<String>?, eligibility: List<EligibilityEvidence>,
     extracted: PathwayExtractor, token: DeathToken): List<ResultEvidence> = buildList {
     val names = eligibility.map { it.card }
     if (token != DeathToken.NONTOKEN) {
@@ -141,7 +141,7 @@ private fun configuredSupplies(catalog: Catalog, commander: String, identity: Li
     }
 }
 
-internal fun configuredDeathReport(catalog: Catalog, commander: String, identity: List<String>, eligibility: List<EligibilityEvidence>,
+internal fun configuredDeathReport(catalog: Catalog, commander: String?, identity: List<String>?, eligibility: List<EligibilityEvidence>,
     extracted: PathwayExtractor, configuration: FocusedConfiguration.Deaths): DiscoveryReport {
     val byName = eligibility.associateBy { it.card }
     val results = DeathContributionMode.entries.filter { it in configuration.modes }.flatMap { mode ->

@@ -3,7 +3,7 @@ package dev.mtg.assistant.discovery
 import com.wingedsheep.sdk.core.CounterType
 import dev.mtg.assistant.Catalog
 
-internal fun counterPlacementReport(catalog: Catalog, commander: String, identity: List<String>, query: String?,
+internal fun counterPlacementReport(catalog: Catalog, commander: String?, identity: List<String>?, query: String?,
     eligibility: List<EligibilityEvidence>, counts: Map<String, Int>, extracted: PathwayExtractor, inputCards: List<String>,
     configuration: FocusedConfiguration.Counters? = null,
     characteristic: FocusedConfiguration.Characteristics? = null): DiscoveryReport {
