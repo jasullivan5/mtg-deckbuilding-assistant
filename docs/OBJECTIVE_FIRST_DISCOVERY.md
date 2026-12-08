@@ -59,6 +59,8 @@ Set `"commander": null` in the [schema-1 composition example](COMPOSED_DISCOVER.
 
 ## Commander exploration follow-up
 
+The candidate browser implements this follow-up on the expanded December catalog. The measurements below describe PR #95's original population. [Commander candidate exploration](COMMANDER_CANDIDATE_EXPLORATION.md)
+
 The existing Commander inventory supplies the bounded single-commander selection gate, blocked configurations and missing or unresolved native associations. The dated source inventory in the [global coverage report](GLOBAL_COMMANDER_COVERAGE.md) recorded 1,466 passing candidates out of 3,436 SDK-identified single candidates. This measurement describes the dated snapshot and the current single-commander selection boundary.
 
 The objective-first findings can already answer two independent questions. On token creation, Krenko's own card has a matching pathway, while Judith and Kenrith are unexamined for that objective. Their permitted pools contain 241, 455 and 1,526 confirmed roots respectively, including the commander root if it matches. Only 29 of the 32 possible color masks occurred among the authoritative token matches. Summing those bins reproduced all three permitted-pool counts. The other 55 Commander-independent token matches had incomplete color identity. Deck suitability, access and performance remain unassessed.

@@ -1,0 +1,1619 @@
+{
+  "health": {
+    "status": "ready",
+    "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+    "engineMode": "app-stable",
+    "applicationRevision": "bb1f43c4e988eb7b0c59a7c1f72987e04ba33a69"
+  },
+  "queries": {
+    "tokens": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            },
+            "role": "INCLUDE"
+          }
+        ]
+      },
+      "responseMs": 84823,
+      "extractionMs": 75090,
+      "reportBytes": 15903967,
+      "sha256": "af9ff7e35abcccbaa1daead7f784c09533d4fe99c75cc904889b4406e6cfd722",
+      "firstCandidatePageMs": 6432,
+      "firstCandidatePageBytes": 15635,
+      "remainingPagesMs": 1740,
+      "globalHeapKiB": 434429,
+      "heapKiB": 602796,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 1718,
+        "UNRESOLVED": 21186,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 515,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 62,
+        "unresolved": 881
+      },
+      "ownFocused": 220,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 278,
+            "unresolved": 4421
+          },
+          "inspectionMs": 95
+        },
+        "Kenrith, the Returned King": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1656,
+            "unresolved": 20305
+          },
+          "inspectionMs": 49
+        },
+        "Judith, the Scourge Diva": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 506,
+            "unresolved": 7892
+          },
+          "inspectionMs": 52
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 66,
+            "unresolved": 1344
+          },
+          "inspectionMs": 49
+        },
+        "Esika, God of the Tree": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1656,
+            "unresolved": 20305
+          },
+          "inspectionMs": 315
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {
+        "Krenko, Mob Boss": {
+          "responseMs": 10914,
+          "evaluated": 4843,
+          "confirmed": 278,
+          "unresolved": 4421
+        },
+        "Kenrith, the Returned King": {
+          "responseMs": 44416,
+          "evaluated": 22446,
+          "confirmed": 1656,
+          "unresolved": 20305
+        },
+        "Judith, the Scourge Diva": {
+          "responseMs": 17585,
+          "evaluated": 8646,
+          "confirmed": 506,
+          "unresolved": 7892
+        },
+        "Kozilek, the Great Distortion": {
+          "responseMs": 3014,
+          "evaluated": 1441,
+          "confirmed": 66,
+          "unresolved": 1344
+        },
+        "Esika, God of the Tree": {
+          "responseMs": 54262,
+          "evaluated": 22446,
+          "confirmed": 1656,
+          "unresolved": 20305
+        }
+      }
+    },
+    "deaths": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            },
+            "role": "INCLUDE"
+          }
+        ]
+      },
+      "responseMs": 63021,
+      "extractionMs": 59199,
+      "reportBytes": 18507213,
+      "sha256": "26960da62847cc76e0c7c88f711b3bb1c5ab06f83b1058d47bcc73e8c7d5def5",
+      "firstCandidatePageMs": 5181,
+      "firstCandidatePageBytes": 15644,
+      "remainingPagesMs": 4969,
+      "globalHeapKiB": 513870,
+      "heapKiB": 493037,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 3591,
+        "UNRESOLVED": 18464,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1364,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 118,
+        "unresolved": 787
+      },
+      "ownFocused": 381,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 637,
+            "unresolved": 3745
+          },
+          "inspectionMs": 31
+        },
+        "Kenrith, the Returned King": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 3473,
+            "unresolved": 17677
+          },
+          "inspectionMs": 5
+        },
+        "Judith, the Scourge Diva": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 1546,
+            "unresolved": 6375
+          },
+          "inspectionMs": 47
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 161,
+            "unresolved": 1115
+          },
+          "inspectionMs": 24
+        },
+        "Esika, God of the Tree": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNKNOWN"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 3473,
+            "unresolved": 17677
+          },
+          "inspectionMs": 26
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {
+        "Judith, the Scourge Diva": {
+          "responseMs": 23165,
+          "evaluated": 8646,
+          "confirmed": 1546,
+          "unresolved": 6375
+        }
+      }
+    },
+    "counters": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "counters",
+                "counter": "PLUS_ONE_PLUS_ONE",
+                "recipient": "CREATURE"
+              }
+            },
+            "role": "INCLUDE"
+          }
+        ]
+      },
+      "responseMs": 69946,
+      "extractionMs": 65575,
+      "reportBytes": 15961522,
+      "sha256": "4990b8fa1c9446115763a2e7323a559ac65c9937ee2d69e92a9bf10f8516e9f3",
+      "firstCandidatePageMs": 4486,
+      "firstCandidatePageBytes": 15605,
+      "remainingPagesMs": 863,
+      "globalHeapKiB": 402293,
+      "heapKiB": 481750,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 1052,
+        "UNRESOLVED": 21536,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 831,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 39,
+        "unresolved": 840
+      },
+      "ownFocused": 181,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 109,
+            "unresolved": 4566
+          },
+          "inspectionMs": 94
+        },
+        "Kenrith, the Returned King": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1013,
+            "unresolved": 20696
+          },
+          "inspectionMs": 73
+        },
+        "Judith, the Scourge Diva": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 247,
+            "unresolved": 8088
+          },
+          "inspectionMs": 69
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 39,
+            "unresolved": 1311
+          },
+          "inspectionMs": 69
+        },
+        "Esika, God of the Tree": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1013,
+            "unresolved": 20696
+          },
+          "inspectionMs": 70
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {
+        "Kozilek, the Great Distortion": {
+          "responseMs": 3408,
+          "evaluated": 1441,
+          "confirmed": 39,
+          "unresolved": 1311
+        }
+      }
+    },
+    "power": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "characteristics"
+              }
+            },
+            "role": "INCLUDE"
+          }
+        ]
+      },
+      "responseMs": 52403,
+      "extractionMs": 50654,
+      "reportBytes": 16593903,
+      "sha256": "b792e8a54981bdbba6ecb360a24c708cdc62565ad2d16785e0b9af99b026e0be",
+      "firstCandidatePageMs": 2823,
+      "firstCandidatePageBytes": 15577,
+      "remainingPagesMs": 990,
+      "globalHeapKiB": 460393,
+      "heapKiB": 567581,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 2574,
+        "UNRESOLVED": 20195,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 650,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 88,
+        "unresolved": 859
+      },
+      "ownFocused": 287,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 481,
+            "unresolved": 4317
+          },
+          "inspectionMs": 30
+        },
+        "Kenrith, the Returned King": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 2486,
+            "unresolved": 19336
+          },
+          "inspectionMs": 31
+        },
+        "Judith, the Scourge Diva": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 829,
+            "unresolved": 7455
+          },
+          "inspectionMs": 33
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 63,
+            "unresolved": 1345
+          },
+          "inspectionMs": 27
+        },
+        "Esika, God of the Tree": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 2486,
+            "unresolved": 19336
+          },
+          "inspectionMs": 36
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {
+        "Kenrith, the Returned King": {
+          "responseMs": 41946,
+          "evaluated": 22446,
+          "confirmed": 2486,
+          "unresolved": 19336
+        }
+      }
+    },
+    "haste": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "keywords",
+                "capability": "HASTE",
+                "subject": {
+                  "artifact": "ARTIFACT"
+                }
+              }
+            },
+            "role": "INCLUDE"
+          }
+        ]
+      },
+      "responseMs": 38117,
+      "extractionMs": 35586,
+      "reportBytes": 16135577,
+      "sha256": "b7287c41913e42b26a946edc010244939a63c569a31d40f607b3b569c155557c",
+      "firstCandidatePageMs": 4207,
+      "firstCandidatePageBytes": 15631,
+      "remainingPagesMs": 859,
+      "globalHeapKiB": 359188,
+      "heapKiB": 588595,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 157,
+        "UNRESOLVED": 20628,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2634,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 3,
+        "unresolved": 876
+      },
+      "ownFocused": 19,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 117,
+            "unresolved": 4232
+          },
+          "inspectionMs": 48
+        },
+        "Kenrith, the Returned King": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNKNOWN"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 154,
+            "unresolved": 19752
+          },
+          "inspectionMs": 48
+        },
+        "Judith, the Scourge Diva": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 125,
+            "unresolved": 7727
+          },
+          "inspectionMs": 33
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 2,
+            "unresolved": 1295
+          },
+          "inspectionMs": 27
+        },
+        "Esika, God of the Tree": {
+          "own": "NOT_SELECTED",
+          "components": [
+            "NO_MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 154,
+            "unresolved": 19752
+          },
+          "inspectionMs": 29
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {
+        "Krenko, Mob Boss": {
+          "responseMs": 8928,
+          "evaluated": 4843,
+          "confirmed": 117,
+          "unresolved": 4232
+        }
+      }
+    },
+    "state": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "creature-state",
+                "characteristic": "POWER",
+                "threshold": 4,
+                "modes": [
+                  "CONTRIBUTES",
+                  "DEPENDS"
+                ]
+              }
+            },
+            "role": "INCLUDE"
+          }
+        ]
+      },
+      "responseMs": 49119,
+      "extractionMs": 47303,
+      "reportBytes": 17793765,
+      "sha256": "708310a5d921b6159da3b6244dfdeeb39ef537481b969d368715036e49122d54",
+      "firstCandidatePageMs": 3725,
+      "firstCandidatePageBytes": 15607,
+      "remainingPagesMs": 1099,
+      "globalHeapKiB": 429639,
+      "heapKiB": 499485,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 1956,
+        "UNRESOLVED": 19197,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 2266,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 55,
+        "unresolved": 827
+      },
+      "ownFocused": 198,
+      "depends": [
+        "Ruby, Daring Tracker",
+        "The Chief Warg"
+      ],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "NOT_SELECTED",
+          "components": [
+            "NO_MATCH"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 320,
+            "unresolved": 4163
+          },
+          "inspectionMs": 43
+        },
+        "Kenrith, the Returned King": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1901,
+            "unresolved": 18370
+          },
+          "inspectionMs": 32
+        },
+        "Judith, the Scourge Diva": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 612,
+            "unresolved": 7112
+          },
+          "inspectionMs": 39
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 42,
+            "unresolved": 1300
+          },
+          "inspectionMs": 33
+        },
+        "Esika, God of the Tree": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1901,
+            "unresolved": 18370
+          },
+          "inspectionMs": 49
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {
+        "Judith, the Scourge Diva": {
+          "responseMs": 19457,
+          "evaluated": 8646,
+          "confirmed": 612,
+          "unresolved": 7112
+        }
+      }
+    },
+    "large": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            },
+            "role": "INCLUDE"
+          },
+          {
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths"
+              }
+            },
+            "role": "INCLUDE"
+          },
+          {
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            },
+            "role": "REQUIRE"
+          },
+          {
+            "component": {
+              "type": "attribute",
+              "selector": "POWER_4"
+            },
+            "role": "EXCLUDE"
+          }
+        ]
+      },
+      "responseMs": 56969,
+      "extractionMs": 53295,
+      "reportBytes": 41101045,
+      "sha256": "270347d080bf41a1c2d99d16fdc44b0dbd24272116b4748c9b43d711908fe774",
+      "firstCandidatePageMs": 3727,
+      "firstCandidatePageBytes": 34822,
+      "remainingPagesMs": 2586,
+      "globalHeapKiB": 424544,
+      "heapKiB": 888058,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 1599,
+        "UNRESOLVED": 8456,
+        "EXCLUDED": 3063,
+        "NOT_SELECTED": 10301,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 40,
+        "unresolved": 326
+      },
+      "ownFocused": 381,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH",
+            "MATCH",
+            "MATCH",
+            "NO_MATCH"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 269,
+            "unresolved": 1379
+          },
+          "inspectionMs": 31
+        },
+        "Kenrith, the Returned King": {
+          "own": "EXCLUDED",
+          "components": [
+            "UNEXAMINED",
+            "MATCH",
+            "MATCH",
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1559,
+            "unresolved": 8130
+          },
+          "inspectionMs": 48
+        },
+        "Judith, the Scourge Diva": {
+          "own": "CONFIRMED",
+          "components": [
+            "UNEXAMINED",
+            "MATCH",
+            "MATCH",
+            "NO_MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 677,
+            "unresolved": 2640
+          },
+          "inspectionMs": 32
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "EXCLUDED",
+          "components": [
+            "UNEXAMINED",
+            "UNEXAMINED",
+            "MATCH",
+            "MATCH"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 48,
+            "unresolved": 241
+          },
+          "inspectionMs": 27
+        },
+        "Esika, God of the Tree": {
+          "own": "UNRESOLVED",
+          "components": [
+            "UNEXAMINED",
+            "UNKNOWN",
+            "MATCH",
+            "UNKNOWN"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 1559,
+            "unresolved": 8130
+          },
+          "inspectionMs": 30
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {
+        "Krenko, Mob Boss": {
+          "responseMs": 11181,
+          "evaluated": 4843,
+          "confirmed": 269,
+          "unresolved": 1379
+        }
+      }
+    },
+    "attribute-only": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            },
+            "role": "INCLUDE"
+          },
+          {
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            },
+            "role": "INCLUDE"
+          }
+        ]
+      },
+      "responseMs": 31501,
+      "extractionMs": 30426,
+      "reportBytes": 25099627,
+      "sha256": "10a3a555fb99ebae7925fca0579b2c638c1db2f80e000ba9b27d859bdf91bfa3",
+      "firstCandidatePageMs": 2619,
+      "firstCandidatePageBytes": 23739,
+      "remainingPagesMs": 722,
+      "globalHeapKiB": 899007,
+      "heapKiB": 899007,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 13913,
+        "UNRESOLVED": 9287,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 219,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 527,
+        "unresolved": 430
+      },
+      "ownFocused": 220,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "CONFIRMED",
+          "components": [
+            "MATCH",
+            "MATCH"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 2476,
+            "unresolved": 2295
+          },
+          "inspectionMs": 33
+        },
+        "Kenrith, the Returned King": {
+          "own": "CONFIRMED",
+          "components": [
+            "UNEXAMINED",
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 13386,
+            "unresolved": 8857
+          },
+          "inspectionMs": 51
+        },
+        "Judith, the Scourge Diva": {
+          "own": "CONFIRMED",
+          "components": [
+            "UNEXAMINED",
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 4778,
+            "unresolved": 3759
+          },
+          "inspectionMs": 25
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "CONFIRMED",
+          "components": [
+            "UNEXAMINED",
+            "MATCH"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 456,
+            "unresolved": 964
+          },
+          "inspectionMs": 20
+        },
+        "Esika, God of the Tree": {
+          "own": "CONFIRMED",
+          "components": [
+            "UNEXAMINED",
+            "MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 13386,
+            "unresolved": 8857
+          },
+          "inspectionMs": 27
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {}
+    },
+    "component-only": {
+      "request": {
+        "schemaVersion": 1,
+        "commander": null,
+        "terms": [
+          {
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            },
+            "role": "INCLUDE"
+          },
+          {
+            "component": {
+              "type": "attribute",
+              "selector": "ARTIFACT"
+            },
+            "role": "REQUIRE"
+          }
+        ]
+      },
+      "responseMs": 42591,
+      "extractionMs": 40930,
+      "reportBytes": 25385979,
+      "sha256": "bcac7857a0bb907f0283f7f08ad3041a4bcc6ba7b233f737abbe2cad004b8c95",
+      "firstCandidatePageMs": 4111,
+      "firstCandidatePageBytes": 24200,
+      "remainingPagesMs": 1290,
+      "globalHeapKiB": 930367,
+      "heapKiB": 930367,
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 187,
+        "UNRESOLVED": 2420,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 20812,
+        "OUTSIDE_SCOPE": 684
+      },
+      "scope": {
+        "ELIGIBLE": 23419,
+        "BASIC_LAND": 12,
+        "FORMAT_UNRESOLVED": 639,
+        "FORMAT_INELIGIBLE": 33,
+        "IDENTITY_UNRESOLVED": 0,
+        "IDENTITY_INELIGIBLE": 0
+      },
+      "identityMasks": 30,
+      "selectable": 1931,
+      "blocked": 346,
+      "unresolvedEligibilityOrIdentity": 320,
+      "unsupportedConstruction": 35,
+      "unresolvedCardIdentity": {
+        "evaluated": 973,
+        "confirmed": 26,
+        "unresolved": 377
+      },
+      "ownFocused": 220,
+      "depends": [],
+      "controls": {
+        "Krenko, Mob Boss": {
+          "own": "NOT_SELECTED",
+          "components": [
+            "MATCH",
+            "NO_MATCH"
+          ],
+          "identity": [
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 4843,
+            "confirmed": 70,
+            "unresolved": 1235
+          },
+          "inspectionMs": 32
+        },
+        "Kenrith, the Returned King": {
+          "own": "NOT_SELECTED",
+          "components": [
+            "UNEXAMINED",
+            "NO_MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 161,
+            "unresolved": 2043
+          },
+          "inspectionMs": 33
+        },
+        "Judith, the Scourge Diva": {
+          "own": "NOT_SELECTED",
+          "components": [
+            "UNEXAMINED",
+            "NO_MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "RED"
+          ],
+          "compatible": {
+            "evaluated": 8646,
+            "confirmed": 85,
+            "unresolved": 1385
+          },
+          "inspectionMs": 38
+        },
+        "Kozilek, the Great Distortion": {
+          "own": "NOT_SELECTED",
+          "components": [
+            "UNEXAMINED",
+            "NO_MATCH"
+          ],
+          "identity": [],
+          "compatible": {
+            "evaluated": 1441,
+            "confirmed": 49,
+            "unresolved": 1086
+          },
+          "inspectionMs": 42
+        },
+        "Esika, God of the Tree": {
+          "own": "NOT_SELECTED",
+          "components": [
+            "UNEXAMINED",
+            "NO_MATCH"
+          ],
+          "identity": [
+            "BLACK",
+            "BLUE",
+            "GREEN",
+            "RED",
+            "WHITE"
+          ],
+          "compatible": {
+            "evaluated": 22446,
+            "confirmed": 161,
+            "unresolved": 2043
+          },
+          "inspectionMs": 51
+        }
+      },
+      "blockerControls": {
+        "Golos, Tireless Pilgrim": [
+          "NOT_COMMANDER_LEGAL"
+        ],
+        "Cultist of the Absolute": [
+          "UNSUPPORTED_CONSTRUCTION"
+        ]
+      },
+      "scoped": {}
+    }
+  },
+  "warmProgress": {
+    "returnMs": 49451,
+    "candidatesMs": 3038,
+    "progressMs": 75389,
+    "progressBytes": 642249,
+    "heapKiB": 916727,
+    "returnedReportSha256": "270347d080bf41a1c2d99d16fdc44b0dbd24272116b4748c9b43d711908fe774"
+  },
+  "predefinedReportSha256": {
+    "judith-create-creature-tokens.json": "ea9e46753ee64a2ecad7fa7bf599c56d4435e96227b98bccd1adc86405d71e07",
+    "judith-creature-died-this-turn.json": "b53b3b9ac82a6de2d6ca7aa6a66d66e94891ff8e64555b69807e4320bfad700f",
+    "judith-own-nontoken-creature-deaths.json": "40c37d3919ddf415ee8ef6a688a6abfb7a7cc791452e6fd4947615c050d07911",
+    "judith-place-plus-one-counters.json": "26e2fcc834c8895ea878eab4cbde029aa875af93ad518b7bedad85585b83d469",
+    "judith-reanimate-own-creatures.json": "94a9dcdc95cefcfa384fde16bef530ddf2632fa5b39ad8465cb2fda202eeb5b1",
+    "judith-stock-own-graveyard.json": "b45948aca7c17cd1460cb5770c6d15ac152f5b1face454774d6cdcd7fd1af871",
+    "kenrith-create-creature-tokens.json": "516e2be5bd448b641385deb6c44ecec5cbb512953946e1675874c02edf129829",
+    "kenrith-creature-died-this-turn.json": "7126e09d02a93dfcb57a7ff3ace12c8a7830695b18798a664157ac99a5a301c6",
+    "kenrith-own-nontoken-creature-deaths.json": "6187d1ced67093c5069f058e1c35273c5876e6e2c609f6e30931cd8bd4ec4e6a",
+    "kenrith-place-plus-one-counters.json": "44a31837120786485771fd6cde436e8443c453efd5a5b7bd7afb7d8413b4b40f",
+    "kenrith-reanimate-own-creatures.json": "f7a0597fddad1e6e57956816f365a343b2ab9c409f7005a2d304ff6acfbd2f97",
+    "kenrith-stock-own-graveyard.json": "16884a728bb0a3df98befd52fabfc5b2d1ec721fbd7a85e011f3f793189ec557",
+    "krenko-create-creature-tokens.json": "8d9f4e39b595fd04beba0c06bce22e1d9332d126e452c4e6324139ad8dead361",
+    "krenko-creature-died-this-turn.json": "b4d6182265caaa8d039dafd416edf2dd34666454e763f3876c626d4fb2402a43",
+    "krenko-own-nontoken-creature-deaths.json": "fda34226918bc3be84937c6bef8a2b3d659ef47dd225660f4b1809dc7d0fcbb8",
+    "krenko-place-plus-one-counters.json": "c52dec79b05cb6bac8130b200503c1c66bb8988dab02106bbf09c1add4b14db5",
+    "krenko-reanimate-own-creatures.json": "0f37051558d3920dd29dbcac1703f02dac2fb08e60acc9c03eef2471fb0368e8",
+    "krenko-stock-own-graveyard.json": "b7492b9ad63df52d66dd898474d30feeb2b7d6b59b57f9ef53ef73593dbaf98e"
+  },
+  "composeReplays": {
+    "mergedMain": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+        "engineMode": "app-stable",
+        "applicationRevision": "61e76a560ff9c01e12de660f399c498148980ff3"
+      },
+      "queries": {},
+      "replays": [
+        {
+          "case": "tokens",
+          "commander": null,
+          "sha256": "087275aab13c23fb7f0bace72e3786971ee2a5bfb7cdb25b1d72216bf9ed0f22"
+        },
+        {
+          "case": "deaths",
+          "commander": "Judith, the Scourge Diva",
+          "sha256": "b41d0304b4dad2a18c3fddf540a6a3d261c477e12961896f87f012e95f908ea9"
+        },
+        {
+          "case": "counters",
+          "commander": "Kozilek, the Great Distortion",
+          "sha256": "755557e699a3a6dadcaf9cd2813a890c7859f60df0132633163371d9c47e210d"
+        },
+        {
+          "case": "haste",
+          "commander": "Krenko, Mob Boss",
+          "sha256": "d4bfaccfea298dd491d738475f9d2a0238097a4fffe3af8ad47a5a4573378cf3"
+        },
+        {
+          "case": "state",
+          "commander": null,
+          "sha256": "2512f9b6ee4bc800fc68320212a9d37cb47078c2c2e11e363a9340dec5610937"
+        },
+        {
+          "case": "large",
+          "commander": null,
+          "sha256": "36a8a186dfa99fa253dbfe8439195c45e44704e4532bedfae8ae738cefbef4fe"
+        },
+        {
+          "case": "component-only",
+          "commander": null,
+          "sha256": "141a412978a856dd8940aa4c9fd704985f18d9ab71d22050ac1d9960bbdf9f77"
+        }
+      ]
+    },
+    "candidate": {
+      "health": {
+        "status": "ready",
+        "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+        "engineMode": "app-stable",
+        "applicationRevision": "bb1f43c4e988eb7b0c59a7c1f72987e04ba33a69"
+      },
+      "queries": {},
+      "replays": [
+        {
+          "case": "tokens",
+          "commander": null,
+          "sha256": "af9ff7e35abcccbaa1daead7f784c09533d4fe99c75cc904889b4406e6cfd722"
+        },
+        {
+          "case": "deaths",
+          "commander": "Judith, the Scourge Diva",
+          "sha256": "2e637ea0f6a2d7b2d1b7ac81eb04f56cca29ffcb1299f11d38962ee3530f5129"
+        },
+        {
+          "case": "counters",
+          "commander": "Kozilek, the Great Distortion",
+          "sha256": "fc5cb247952f776873b8aa42d6930f78700fb1f80dc4890687ff70c43521d04a"
+        },
+        {
+          "case": "haste",
+          "commander": "Krenko, Mob Boss",
+          "sha256": "6ded23e03b5505c391b7bc5f847c878b1413ece36eb41899bc021971028b8ecb"
+        },
+        {
+          "case": "state",
+          "commander": null,
+          "sha256": "708310a5d921b6159da3b6244dfdeeb39ef537481b969d368715036e49122d54"
+        },
+        {
+          "case": "large",
+          "commander": null,
+          "sha256": "270347d080bf41a1c2d99d16fdc44b0dbd24272116b4748c9b43d711908fe774"
+        },
+        {
+          "case": "component-only",
+          "commander": null,
+          "sha256": "bcac7857a0bb907f0283f7f08ad3041a4bcc6ba7b233f737abbe2cad004b8c95"
+        }
+      ]
+    },
+    "comparison": "Equal after removing applicationRevision"
+  },
+  "verification": {
+    "jvm": "Temurin JDK 25.0.4.1",
+    "cleanServerTestRetryApplication": "8fd7ee413423c7b6a4f79d3a50591b521ae16644",
+    "fullKotlinRun": {
+      "passed": 1095,
+      "timedOut": 1,
+      "skippedOptIn": 1
+    },
+    "isolatedServerTestsPassed": 11,
+    "browserRegressionChecksPassed": 14,
+    "frontendApplication": "487ae08772514638287730dd17cbeca97de87569",
+    "currentCatalogGate": "PASS",
+    "historicalArchive": {
+      "judithReportChanges": 0,
+      "outdatedNativeReceipt": "Decoded. Rejected by the existing engine revision guard."
+    },
+    "installedCliParity": {
+      "report": "byte-identical",
+      "cardEvidence": "equal"
+    }
+  }
+}
