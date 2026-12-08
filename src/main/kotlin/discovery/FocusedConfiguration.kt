@@ -97,6 +97,11 @@ data class SubjectConstraints(
         }
     }
 
+    @Serializable @SerialName("mana")
+    data class Mana(val color: ManaColor = ManaColor.ANY, val minimum: Int = 1) : FocusedConfiguration {
+        init { require(minimum in 1..6) { "Choose a minimum mana amount from 1 to 6." } }
+    }
+
     @Serializable @SerialName("deaths")
     data class Deaths(val token: DeathToken = DeathToken.ANY,
         val modes: Set<DeathContributionMode> = DeathContributionMode.entries.toSet()) : FocusedConfiguration {
@@ -105,6 +110,7 @@ data class SubjectConstraints(
 }
 
 internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
+    is FocusedConfiguration.Mana -> FocusedObjective.MANA
     is FocusedConfiguration.Tokens -> FocusedObjective.TOKENS
     is FocusedConfiguration.Counters -> FocusedObjective.COUNTERS
     is FocusedConfiguration.Characteristics -> FocusedObjective.CHARACTERISTICS
@@ -114,6 +120,7 @@ internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
 }
 
 internal val FocusedConfiguration.key: String get() = when (this) {
+    is FocusedConfiguration.Mana -> "mana:${color.name}:$minimum"
     is FocusedConfiguration.Tokens ->
         if (tokenType == CreatedTokenType.CREATURE && subtype == CreatedTokenSubtype.ANY) family.id
         else "tokens:${tokenType.name}:${subtype.name}"

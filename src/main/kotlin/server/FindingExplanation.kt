@@ -127,6 +127,35 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
 }
 
 private fun describePathway(result: ResultEvidence, action: ActionEvidence?, configuration: FocusedConfiguration?): PathwayExplanation {
+    result.manaProduction?.let { mana ->
+        val actionText = when (result.circumstances?.actionKind) {
+            "ACTIVATED" -> "Activated ability"
+            "TRIGGERED", "STATE_TRIGGERED" -> "Triggered ability"
+            "SPELL" -> "Resolving spell"
+            else -> "Native action"
+        }
+        val choice = when (mana.choice) {
+            ManaChoice.FIXED -> "Output type: ${mana.colorDescription}."
+            ManaChoice.ONE_COLOR -> "Choose one color for the whole output: ${mana.colorDescription}."
+            ManaChoice.DISTRIBUTED -> "Distribute the total among ${mana.colorDescription}."
+            ManaChoice.DISTINCT_COLORS -> "Each unit must use a different color among ${mana.colorDescription}."
+            ManaChoice.UNRESOLVED -> "Output colors: ${mana.colorDescription}."
+        }
+        val recipient = when (mana.receiver) {
+            "YOU" -> "your mana pool"
+            "OPPONENT", "OPPONENTS" -> "an opposing mana pool"
+            else -> "the native recipient’s mana pool"
+        }
+        return PathwayExplanation(
+            "$actionText · Add ${mana.amountDescription} mana to $recipient",
+            (result.prerequisites + costDescriptions(action?.native.obj()?.get("cost").obj()) + listOf(choice,
+                "Legal timing, targets and costs apply before this gross output can be produced.") +
+                listOfNotNull(mana.restriction, "The recipient chooses the color.".takeIf { mana.chooser == "RECIPIENT" },
+                    "Mana expiry: ${mana.expiry?.lowercase()?.replace('_', ' ')}.".takeIf { mana.expiry != null && mana.expiry != "END_OF_TURN" }) +
+                mana.spendingRiders).distinct(),
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason }, "Mana production"
+        )
+    }
     val configuredCounter = configuration as? FocusedConfiguration.Counters
     val characteristic = configuration as? FocusedConfiguration.Characteristics
     val death = result.deathContribution

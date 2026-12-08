@@ -216,7 +216,8 @@ internal fun deathDependency(c: Condition): Pair<Verdict,ObjectScope> = when(c) 
 
 /** Native objects in, individual operations out. No card names or Oracle text are inspected. */
 class PathwayExtractor(private val inspectCardEntries: Boolean = false, private val inspectStateDependencies: Boolean = false,
-                       private val inspectCounters: Boolean = false, private val inspectKeywordRecipients: Boolean = false, private val inspectCharacteristicStates: Boolean = false) {
+                       private val inspectCounters: Boolean = false, private val inspectKeywordRecipients: Boolean = false, private val inspectCharacteristicStates: Boolean = false,
+                       private val inspectManaProduction: Boolean = false) {
     val counterPlacements = mutableListOf<CounterPlacement>()
     internal val counterGroupContexts = mutableMapOf<Pair<String, String>, Pair<GroupOperationRecipient, Verdict>>()
     internal val counterSourceTypes = mutableMapOf<Pair<String, String>, Set<CardType>>()
@@ -1738,7 +1739,24 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             effect.toughnessModifier, duration, recipient, frame.assumptions, group?.excludesSource == true, group?.id)
     }
 
+    private fun recordManaProduction(effect: Effect, path: String, frame: Frame) {
+        if (grantedSource || frame.resolutionCost) return
+        val recipient = if (effect is AddManaOfChoiceEffect) playerScope(effect.recipient, frame) else frame.actor
+        val production = manaInstruction(effect, recipient) ?: return
+        val confidence = all(listOf(operationBranchSupport(frame),
+            if (frame.iteration != null || !frame.rootTargetSelection ||
+                (actionNative as? JsonObject)?.get("controlledByTriggeringEntityController") == JsonPrimitive(true))
+                Verdict.UNKNOWN else Verdict.MATCH))
+        facts += MechanicalFact("$actionId|$path|MANA_PRODUCTION", card.name, face, actionId, path, FactKind.MANA_PRODUCTION,
+            "MANA_PRODUCTION", "EFFECT", GameObjectFilter.Any, sourceZone = frame.selfZone,
+            sourcePlayer = frame.actor, destinationController = recipient, confidence = confidence,
+            prerequisites = frame.assumptions, native = effect.tree(), binding = "ACTION_CONTROLLER",
+            circumstances = circumstances("EFFECT", ObjectScope(battlefield = false, actor = frame.actor), frame),
+            manaProduction = production)
+    }
+
     private fun walk(e: Effect,path: String,frame: Frame, numbers: QuantitySequence? = null) {
+        if (inspectManaProduction) recordManaProduction(e, path, frame)
         if (e is ModifyStatsEffect) recordResolvingStatModification(e, path, frame)
         recordKeywordOperation(e, path, frame)
         recordCapturedQuantities(e, path, frame, numbers)
