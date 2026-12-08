@@ -1,10 +1,10 @@
 import {expect, test} from '@playwright/test';
-import {mkdir} from 'node:fs/promises';
+import {mkdir, readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 test.skip(!process.env.EXPLORER_URL, 'Set EXPLORER_URL to a running Kotlin application.');
 
-test('live searches separate a recorded match, a token exclusion, and an uninterpreted event', async ({page}) => {
+test('live searches preserve revision-bound evidence, a token exclusion, and an uninterpreted event', async ({page}) => {
   const capture = process.env.INTERACTION_SCREENSHOTS;
   if (capture) await mkdir(capture, {recursive: true});
   await page.goto('/');
@@ -32,8 +32,15 @@ test('live searches separate a recorded match, a token exclusion, and an uninter
   }
   const pitiless = await find('Pitiless Plunderer');
   await expect(pitiless.getByText(/create 1 Treasure token/)).toBeVisible();
-  await pitiless.getByText('Recorded native examples (1)', {exact: true}).click();
-  await expect(pitiless.getByText('Treasure entered the battlefield.', {exact: false})).toBeVisible();
+  const health = await page.request.get('/api/v1/health');
+  expect(health.ok()).toBe(true);
+  const frozen = JSON.parse(await readFile(new URL('../../src/test/resources/regression/interaction-investigator-controls.json', import.meta.url), 'utf8'));
+  if ((await health.json()).argentumCommit === frozen.engine) {
+    await pitiless.getByText('Recorded native examples (1)', {exact: true}).click();
+    await expect(pitiless.getByText('Treasure entered the battlefield.', {exact: false})).toBeVisible();
+  } else {
+    await expect(pitiless.getByText('Recorded native examples', {exact: false})).toHaveCount(0);
+  }
   await pitiless.getByText('Technical provenance', {exact: true}).click();
   await expect(pitiless.getByText('script.activatedAbilities[0].cost.atom', {exact: true}).filter({visible: true})).toBeVisible();
   if (capture) await investigator.screenshot({path: join(capture, 'interaction-match.jpg'), type: 'jpeg', quality: 87});

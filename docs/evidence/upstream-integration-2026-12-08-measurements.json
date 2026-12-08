@@ -1,0 +1,1400 @@
+{
+  "predefined": {
+    "stableRevision": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+    "candidate": {
+      "engine": "7ca8baeffffede07f13b5867139a3404f49f9097",
+      "application": "5f3fca7ebb81dd8ae50e6ebe1e597e0c9ddfea81"
+    },
+    "reports": [
+      {
+        "file": "judith-create-creature-tokens.json",
+        "baselineSha256": "40cd169c2dfdea36c2f6c05027931e18cc84c478f7849187a22810276fe5ad7b",
+        "candidateSha256": "7ad027bc958755013e9dbaf59f6a40f57923aa14c8287b670c7f5636ae7ff75b",
+        "commander": "Judith, the Scourge Diva",
+        "objective": "create-creature-tokens",
+        "beforeInputs": 7728,
+        "afterInputs": 8649,
+        "commonInputs": 7728,
+        "addedInputs": 921,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 51
+      },
+      {
+        "file": "judith-creature-died-this-turn.json",
+        "baselineSha256": "28c32b75d11ae38281aea4edaf54fb1d1208017d3e21d8ac2c54c8c1b27c25fe",
+        "candidateSha256": "b68e10b8600f5e3748278fd3caf1ead176c5d7dcbf00f554e142a665afd98475",
+        "commander": "Judith, the Scourge Diva",
+        "objective": "creature-died-this-turn",
+        "beforeInputs": 7728,
+        "afterInputs": 8649,
+        "commonInputs": 7728,
+        "addedInputs": 921,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 1
+      },
+      {
+        "file": "judith-own-nontoken-creature-deaths.json",
+        "baselineSha256": "2838b4bfc1bff1d2ddb398e89bfea16577d0d70a7c078f0b674407f32948cf06",
+        "candidateSha256": "7acab68fe2bd09e053073248d844840e03ce929ec7def954f021a8a7dd3b3db3",
+        "commander": "Judith, the Scourge Diva",
+        "objective": "own-nontoken-creature-deaths",
+        "beforeInputs": 7728,
+        "afterInputs": 8649,
+        "commonInputs": 7728,
+        "addedInputs": 921,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 60
+      },
+      {
+        "file": "judith-place-plus-one-counters.json",
+        "baselineSha256": "5d8373c31562575dc6a03a8171f4757f7edb7cc101d008b27678250b07a10914",
+        "candidateSha256": "ae55ebd3e004441fa587d13caab26ecef29c619a59cf582c4865901bb868ff7d",
+        "commander": "Judith, the Scourge Diva",
+        "objective": "place-plus-one-counters",
+        "beforeInputs": 7728,
+        "afterInputs": 8649,
+        "commonInputs": 7728,
+        "addedInputs": 921,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 17
+      },
+      {
+        "file": "judith-reanimate-own-creatures.json",
+        "baselineSha256": "9361c27575201f3aea1fb490c5a332ef7ed3b406374d80edac6a81767406c4e7",
+        "candidateSha256": "29df303c3b5c4a8fe94f662099300dbb81acc40d7c6318484588a79f396b6275",
+        "commander": "Judith, the Scourge Diva",
+        "objective": "reanimate-own-creatures",
+        "beforeInputs": 7728,
+        "afterInputs": 8649,
+        "commonInputs": 7728,
+        "addedInputs": 921,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 14
+      },
+      {
+        "file": "judith-stock-own-graveyard.json",
+        "baselineSha256": "4fea2735d983667fdded4a5b7896e3a2c3e663f92c0efe007c2741946401aa06",
+        "candidateSha256": "5d9982ca37885e78e1f7293225ed38ac1af8a7a798013ae17224f15bf4959b24",
+        "commander": "Judith, the Scourge Diva",
+        "objective": "stock-own-graveyard",
+        "beforeInputs": 7728,
+        "afterInputs": 8649,
+        "commonInputs": 7728,
+        "addedInputs": 921,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 51
+      },
+      {
+        "file": "kenrith-create-creature-tokens.json",
+        "baselineSha256": "fbfcd6a2679e7d5b1cc17d9fd311c7666471ddaa6d97e55211f4559db0a04c92",
+        "candidateSha256": "9a88746ac43a670ca0049be3e119ad0da6721cafce25c98ece2c033be49a0a17",
+        "commander": "Kenrith, the Returned King",
+        "objective": "create-creature-tokens",
+        "beforeInputs": 20143,
+        "afterInputs": 22452,
+        "commonInputs": 20143,
+        "addedInputs": 2309,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 130
+      },
+      {
+        "file": "kenrith-creature-died-this-turn.json",
+        "baselineSha256": "5a16e3a519567c10251023ae9b69776cf9697a1d3090e50504c4354347839515",
+        "candidateSha256": "a3e26efdf771bc985de49f98cbac51c8a830e9b38f901a203e55f0b2ad8e74bc",
+        "commander": "Kenrith, the Returned King",
+        "objective": "creature-died-this-turn",
+        "beforeInputs": 20143,
+        "afterInputs": 22452,
+        "commonInputs": 20143,
+        "addedInputs": 2309,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 3
+      },
+      {
+        "file": "kenrith-own-nontoken-creature-deaths.json",
+        "baselineSha256": "b4cd56fc71501431144dbd254d9e92a4622293cf05293f9c5917fc75ffe78b32",
+        "candidateSha256": "91eb0275da8c51c74b6fa410fb2614e7bb12cb7beeabc08f7561dd6b0a9ae1d0",
+        "commander": "Kenrith, the Returned King",
+        "objective": "own-nontoken-creature-deaths",
+        "beforeInputs": 20143,
+        "afterInputs": 22452,
+        "commonInputs": 20143,
+        "addedInputs": 2309,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 111
+      },
+      {
+        "file": "kenrith-place-plus-one-counters.json",
+        "baselineSha256": "8ca887fcda2dfd2429408cb84a979f028f5eeafdb473e7edd0a44d2f425f41d5",
+        "candidateSha256": "a466cb3b9e11e45db90000ddacfa6a9c29b508e0c92d1a129215cd6f1738b763",
+        "commander": "Kenrith, the Returned King",
+        "objective": "place-plus-one-counters",
+        "beforeInputs": 20143,
+        "afterInputs": 22452,
+        "commonInputs": 20143,
+        "addedInputs": 2309,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 58
+      },
+      {
+        "file": "kenrith-reanimate-own-creatures.json",
+        "baselineSha256": "d4ca6eabc22f80195a7df8f5c157eba0ee0b6e02bf86541d1062ada3679e889a",
+        "candidateSha256": "9c85ed7064d198a2f789c476469856ddf221a8863da8f2aca321a026006c1b10",
+        "commander": "Kenrith, the Returned King",
+        "objective": "reanimate-own-creatures",
+        "beforeInputs": 20143,
+        "afterInputs": 22452,
+        "commonInputs": 20143,
+        "addedInputs": 2309,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 22
+      },
+      {
+        "file": "kenrith-stock-own-graveyard.json",
+        "baselineSha256": "7bcbd3986d3c3ec4f8a99a8259f91bf6dea39cc1547fcd77783976e27226086f",
+        "candidateSha256": "024cd8d44b9273cc3318f3bbbd22fee231fa37509b5e1d36d5b923923c69a6a7",
+        "commander": "Kenrith, the Returned King",
+        "objective": "stock-own-graveyard",
+        "beforeInputs": 20143,
+        "afterInputs": 22452,
+        "commonInputs": 20143,
+        "addedInputs": 2309,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 111
+      },
+      {
+        "file": "krenko-create-creature-tokens.json",
+        "baselineSha256": "651b656ce6edfe22682481d097faf6ad917131ec22f89879d96cf45bfbeba127",
+        "candidateSha256": "a1e82a432f01e75d5cea13142771309f5f537e931638724251271e85136fb9ec",
+        "commander": "Krenko, Mob Boss",
+        "objective": "create-creature-tokens",
+        "beforeInputs": 4308,
+        "afterInputs": 4845,
+        "commonInputs": 4308,
+        "addedInputs": 537,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 37
+      },
+      {
+        "file": "krenko-creature-died-this-turn.json",
+        "baselineSha256": "d673ccfc076eda0a1e31ff011e1e173c616d2deeccac68db18a0fb086a1fa03d",
+        "candidateSha256": "58cd85fb9e38eba4a20ef7418f5c6fd03008cb97f84f0c28bd6cccfd3df38223",
+        "commander": "Krenko, Mob Boss",
+        "objective": "creature-died-this-turn",
+        "beforeInputs": 4308,
+        "afterInputs": 4845,
+        "commonInputs": 4308,
+        "addedInputs": 537,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 1
+      },
+      {
+        "file": "krenko-own-nontoken-creature-deaths.json",
+        "baselineSha256": "026acebbcc0251f22546643a23863c29b86b2b2a0e75bcb18fea683cd9e8ea24",
+        "candidateSha256": "bc842688b9f7d3cd2e2fcf0264e3e4569237cf0bc11c9720007599d8e6619d5a",
+        "commander": "Krenko, Mob Boss",
+        "objective": "own-nontoken-creature-deaths",
+        "beforeInputs": 4308,
+        "afterInputs": 4845,
+        "commonInputs": 4308,
+        "addedInputs": 537,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 24
+      },
+      {
+        "file": "krenko-place-plus-one-counters.json",
+        "baselineSha256": "df0f2e56fcc991a95970aa23597d7ea5bcc887dd05486a08393264c9581cb02c",
+        "candidateSha256": "6e8ed9ddf1f29336e252a08841ccad9dbf8eb5cf72768fb0e63ba4bd0e852f3a",
+        "commander": "Krenko, Mob Boss",
+        "objective": "place-plus-one-counters",
+        "beforeInputs": 4308,
+        "afterInputs": 4845,
+        "commonInputs": 4308,
+        "addedInputs": 537,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 7
+      },
+      {
+        "file": "krenko-reanimate-own-creatures.json",
+        "baselineSha256": "6f808249c713f0b84322f3e6725ad7fecc4e0a004500192dd30a204064814220",
+        "candidateSha256": "bc8adbc683ced14bc54bb816b6ed1535481b7f1165e8e8bdc0a720d1e7308841",
+        "commander": "Krenko, Mob Boss",
+        "objective": "reanimate-own-creatures",
+        "beforeInputs": 4308,
+        "afterInputs": 4845,
+        "commonInputs": 4308,
+        "addedInputs": 537,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 2
+      },
+      {
+        "file": "krenko-stock-own-graveyard.json",
+        "baselineSha256": "0406836dbe752fa7455f6c32ff35462e0252ea5e9aac6e795fe19fcc198f48c0",
+        "candidateSha256": "d34c8bc17c5dddfd8ef8932cd843d140736270b766a1ab988ac8979d88672302",
+        "commander": "Krenko, Mob Boss",
+        "objective": "stock-own-graveyard",
+        "beforeInputs": 4308,
+        "afterInputs": 4845,
+        "commonInputs": 4308,
+        "addedInputs": 537,
+        "lostInputs": [],
+        "commonLostConfirmedCards": [],
+        "unchangedDefinitionLostConfirmedCards": [],
+        "newlyAdmittedMatches": 19
+      }
+    ]
+  },
+  "configuredAndComposed": {
+    "stable": {
+      "status": "ready",
+      "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "engineMode": "app-stable",
+      "applicationRevision": "110f2704a12a3410c2fab011d03027d9daa4017e"
+    },
+    "candidate": {
+      "status": "ready",
+      "argentumCommit": "7ca8baeffffede07f13b5867139a3404f49f9097",
+      "engineMode": "candidate",
+      "applicationRevision": "5f3fca7ebb81dd8ae50e6ebe1e597e0c9ddfea81"
+    },
+    "queries": {
+      "kenrith-deaths": {
+        "stable": {
+          "bytes": 15880376,
+          "sha256": "5b181f6ef152a574bb53c991ab1bc20ffdeca298cb0aeaf94da4f36a3b58b292",
+          "responseMs": 14376,
+          "exportMs": 164,
+          "sampledHeapKiB": 483175,
+          "detailMs": {
+            "Doomed Dissenter": 5,
+            "Bitter Reunion": 4
+          }
+        },
+        "candidate": {
+          "bytes": 17594132,
+          "sha256": "badf998d5edcba294bf77bea3c77a296e8f28202e8b181f0b52e3a9dcb3dfe79",
+          "responseMs": 15811,
+          "exportMs": 174,
+          "sampledHeapKiB": 608542,
+          "detailMs": {
+            "Doomed Dissenter": 24,
+            "Bitter Reunion": 4
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 15742,
+          "CONFIRMED": 3197,
+          "NOT_SELECTED": 1198
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 17677,
+          "CONFIRMED": 3473,
+          "NOT_SELECTED": 1296
+        },
+        "newlyEvaluatedConfirmed": 276,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "warm-global-tokens": {
+        "stable": {
+          "bytes": 14335064,
+          "sha256": "3a5dd7935d6053a160f350e2b684316533ee1bd0f243ca08f58d9e4be6236014",
+          "responseMs": 16443,
+          "exportMs": 162,
+          "sampledHeapKiB": 492049,
+          "detailMs": {
+            "Doomed Dissenter": 25,
+            "Bitter Reunion": 15
+          }
+        },
+        "candidate": {
+          "bytes": 15903967,
+          "sha256": "2982dd9d6eb1f42ef077515c1716e09e73daa1b4d076c328a5f2f2e7c6bfcb76",
+          "responseMs": 18105,
+          "exportMs": 271,
+          "sampledHeapKiB": 489797,
+          "detailMs": {
+            "Doomed Dissenter": 31,
+            "Bitter Reunion": 16
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18929,
+          "CONFIRMED": 1581,
+          "NOT_SELECTED": 511
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 21186,
+          "CONFIRMED": 1718,
+          "NOT_SELECTED": 515
+        },
+        "newlyEvaluatedConfirmed": 137,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "global-restricted-haste": {
+        "stable": {
+          "bytes": 14512967,
+          "sha256": "45a03949b834d64d42b89a9c054fe5044d7883abb65dae645799910852061474",
+          "responseMs": 16225,
+          "exportMs": 152,
+          "sampledHeapKiB": 538924,
+          "detailMs": {
+            "Doomed Dissenter": 31,
+            "Bitter Reunion": 32
+          }
+        },
+        "candidate": {
+          "bytes": 16135577,
+          "sha256": "79d1a4c392b0bbb4b7472d23e1fafa485ac98e08109775c5e6994f0cde27d089",
+          "responseMs": 16993,
+          "exportMs": 156,
+          "sampledHeapKiB": 597577,
+          "detailMs": {
+            "Doomed Dissenter": 31,
+            "Bitter Reunion": 33
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18547,
+          "NOT_SELECTED": 2334,
+          "CONFIRMED": 140
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 20628,
+          "NOT_SELECTED": 2634,
+          "CONFIRMED": 157
+        },
+        "newlyEvaluatedConfirmed": 17,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "cold-global-tokens": {
+        "stable": {
+          "bytes": 14335064,
+          "sha256": "3a5dd7935d6053a160f350e2b684316533ee1bd0f243ca08f58d9e4be6236014",
+          "responseMs": 24044,
+          "exportMs": 592,
+          "sampledHeapKiB": 307732,
+          "detailMs": {
+            "Doomed Dissenter": 67,
+            "Bitter Reunion": 29
+          }
+        },
+        "candidate": {
+          "bytes": 15903967,
+          "sha256": "2982dd9d6eb1f42ef077515c1716e09e73daa1b4d076c328a5f2f2e7c6bfcb76",
+          "responseMs": 26914,
+          "exportMs": 317,
+          "sampledHeapKiB": 351947,
+          "detailMs": {
+            "Doomed Dissenter": 75,
+            "Bitter Reunion": 39
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18929,
+          "CONFIRMED": 1581,
+          "NOT_SELECTED": 511
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 21186,
+          "CONFIRMED": 1718,
+          "NOT_SELECTED": 515
+        },
+        "newlyEvaluatedConfirmed": 137,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-growth-artifact": {
+        "stable": {
+          "bytes": 13629726,
+          "sha256": "c012e6001884b37f9196f3cacc9df90686d51b332229d745a78f46a4abad57da",
+          "responseMs": 14099,
+          "exportMs": 128,
+          "sampledHeapKiB": 449432,
+          "detailMs": {
+            "Doomed Dissenter": 30,
+            "Bitter Reunion": 13
+          }
+        },
+        "candidate": {
+          "bytes": 15149346,
+          "sha256": "7ab0a24064765e832e94a1f07e1c0a20cab268468e8b89a1a3fbf5463fdf9238",
+          "responseMs": 15193,
+          "exportMs": 151,
+          "sampledHeapKiB": 477292,
+          "detailMs": {
+            "Doomed Dissenter": 26,
+            "Bitter Reunion": 15
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18271,
+          "NOT_SELECTED": 1372,
+          "CONFIRMED": 494
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 20348,
+          "NOT_SELECTED": 1587,
+          "CONFIRMED": 511
+        },
+        "newlyEvaluatedConfirmed": 17,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-tokens-and-creature": {
+        "stable": {
+          "bytes": 21537958,
+          "sha256": "2962a9d78e7e135c632c7a64706d9fbe156c97e31f0075d8f6a8ef52f787338c",
+          "responseMs": 13003,
+          "exportMs": 210,
+          "sampledHeapKiB": 527938,
+          "detailMs": {
+            "Doomed Dissenter": 35,
+            "Bitter Reunion": 31
+          }
+        },
+        "candidate": {
+          "bytes": 23936595,
+          "sha256": "ba39931387a7e2dc827c6578d3c7fcd94af65a3aa4704df9829ece654034463e",
+          "responseMs": 14554,
+          "exportMs": 249,
+          "sampledHeapKiB": 557684,
+          "detailMs": {
+            "Doomed Dissenter": 33,
+            "Bitter Reunion": 30
+          }
+        },
+        "stableStatuses": {
+          "NOT_SELECTED": 8942,
+          "UNRESOLVED": 10370,
+          "CONFIRMED": 825
+        },
+        "candidateStatuses": {
+          "NOT_SELECTED": 10022,
+          "UNRESOLVED": 11542,
+          "CONFIRMED": 882
+        },
+        "newlyEvaluatedConfirmed": 57,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "global-tokens-and-creature": {
+        "stable": {
+          "bytes": 22621114,
+          "sha256": "e061d95ae38b51382ab727e4179d64cb8b4636ff8055fc35d9cf826d57f06412",
+          "responseMs": 14351,
+          "exportMs": 227,
+          "sampledHeapKiB": 320717,
+          "detailMs": {
+            "Doomed Dissenter": 26,
+            "Bitter Reunion": 21
+          }
+        },
+        "candidate": {
+          "bytes": 25133243,
+          "sha256": "3b156d7f1d92b400a5419f695f13260c0bd13e313075392938dc3e56c2ebec15",
+          "responseMs": 15200,
+          "exportMs": 251,
+          "sampledHeapKiB": 476853,
+          "detailMs": {
+            "Doomed Dissenter": 30,
+            "Bitter Reunion": 29
+          }
+        },
+        "stableStatuses": {
+          "NOT_SELECTED": 9397,
+          "UNRESOLVED": 10778,
+          "CONFIRMED": 846
+        },
+        "candidateStatuses": {
+          "NOT_SELECTED": 10522,
+          "UNRESOLVED": 11993,
+          "CONFIRMED": 904
+        },
+        "newlyEvaluatedConfirmed": 58,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-charge-artifact": {
+        "stable": {
+          "bytes": 13639260,
+          "sha256": "d394ad779d939c2e3981ff1e106f97c90dba0761fa06dfebf78e17dae7825db3",
+          "responseMs": 13049,
+          "exportMs": 148,
+          "sampledHeapKiB": 437934,
+          "detailMs": {
+            "Doomed Dissenter": 37,
+            "Bitter Reunion": 32
+          }
+        },
+        "candidate": {
+          "bytes": 15158905,
+          "sha256": "9a2a93d10e92e9f360fac9207b9131c3e3c90e23484c8fed898af521bc0cbf74",
+          "responseMs": 14846,
+          "exportMs": 144,
+          "sampledHeapKiB": 431966,
+          "detailMs": {
+            "Doomed Dissenter": 34,
+            "Bitter Reunion": 31
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 17925,
+          "NOT_SELECTED": 2183,
+          "CONFIRMED": 29
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 19971,
+          "NOT_SELECTED": 2426,
+          "CONFIRMED": 49
+        },
+        "newlyEvaluatedConfirmed": 20,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-restricted-haste": {
+        "stable": {
+          "bytes": 13776751,
+          "sha256": "af87ef3d20fb01be22def3e16d8fdd2681cc67792fddeee014cc797156d5e5d8",
+          "responseMs": 13405,
+          "exportMs": 145,
+          "sampledHeapKiB": 563079,
+          "detailMs": {
+            "Doomed Dissenter": 27,
+            "Bitter Reunion": 16
+          }
+        },
+        "candidate": {
+          "bytes": 15319789,
+          "sha256": "38940a9eae46c4309a1e556e15c96220c72403cfae46811c642fe0c73939aee3",
+          "responseMs": 14658,
+          "exportMs": 181,
+          "sampledHeapKiB": 450096,
+          "detailMs": {
+            "Doomed Dissenter": 15,
+            "Bitter Reunion": 30
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 17752,
+          "NOT_SELECTED": 2247,
+          "CONFIRMED": 138
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 19752,
+          "NOT_SELECTED": 2540,
+          "CONFIRMED": 154
+        },
+        "newlyEvaluatedConfirmed": 16,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-power4": {
+        "stable": {
+          "bytes": 15247243,
+          "sha256": "75216e248b7f67c7bf7a135a97faa4b7adaf1fe6f2703409e89d4e3e78cad914",
+          "responseMs": 13332,
+          "exportMs": 154,
+          "sampledHeapKiB": 516573,
+          "detailMs": {
+            "Doomed Dissenter": 38,
+            "Bitter Reunion": 30
+          }
+        },
+        "candidate": {
+          "bytes": 16907797,
+          "sha256": "ff8e067c7b16a524eb46d157a770be2b7784d7c8a4b1a86948653ab486bab54c",
+          "responseMs": 15371,
+          "exportMs": 171,
+          "sampledHeapKiB": 423392,
+          "detailMs": {
+            "Doomed Dissenter": 23,
+            "Bitter Reunion": 29
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 16356,
+          "NOT_SELECTED": 2009,
+          "CONFIRMED": 1772
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 18370,
+          "NOT_SELECTED": 2175,
+          "CONFIRMED": 1901
+        },
+        "newlyEvaluatedConfirmed": 129,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-counters": {
+        "stable": {
+          "bytes": 13620515,
+          "sha256": "726a5860b2b38c9906c339181d39d218a1b8488c7637bb32b45b9125a3b852c8",
+          "responseMs": 13026,
+          "exportMs": 148,
+          "sampledHeapKiB": 376008,
+          "detailMs": {
+            "Doomed Dissenter": 36,
+            "Bitter Reunion": 13
+          }
+        },
+        "candidate": {
+          "bytes": 15139155,
+          "sha256": "4c7aee986bf9142c0a70d709953a677e231f6392f8974635b941108eefa5cfca",
+          "responseMs": 14541,
+          "exportMs": 166,
+          "sampledHeapKiB": 543621,
+          "detailMs": {
+            "Doomed Dissenter": 30,
+            "Bitter Reunion": 31
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18541,
+          "NOT_SELECTED": 641,
+          "CONFIRMED": 955
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 20696,
+          "NOT_SELECTED": 737,
+          "CONFIRMED": 1013
+        },
+        "newlyEvaluatedConfirmed": 58,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "global-counters": {
+        "stable": {
+          "bytes": 14362126,
+          "sha256": "9841ca7af0a87ca1a49760981a6a378332bdb7c8ce44027d5e238cd703068708",
+          "responseMs": 14663,
+          "exportMs": 149,
+          "sampledHeapKiB": 554494,
+          "detailMs": {
+            "Doomed Dissenter": 36,
+            "Bitter Reunion": 31
+          }
+        },
+        "candidate": {
+          "bytes": 15961522,
+          "sha256": "74e3f50e30213b8a9cb47c366e13ed70abfc0bdeac7c90bcd471c89edf8dbbdb",
+          "responseMs": 15607,
+          "exportMs": 169,
+          "sampledHeapKiB": 355197,
+          "detailMs": {
+            "Doomed Dissenter": 34,
+            "Bitter Reunion": 31
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 19298,
+          "NOT_SELECTED": 729,
+          "CONFIRMED": 994
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 21536,
+          "NOT_SELECTED": 831,
+          "CONFIRMED": 1052
+        },
+        "newlyEvaluatedConfirmed": 58,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-restricted-token-haste": {
+        "stable": {
+          "bytes": 13777053,
+          "sha256": "534b6ea7facd91d85b50027334435b411f534dab95a73ac6757ee07f2372a616",
+          "responseMs": 12878,
+          "exportMs": 151,
+          "sampledHeapKiB": 396713,
+          "detailMs": {
+            "Doomed Dissenter": 31,
+            "Bitter Reunion": 41
+          }
+        },
+        "candidate": {
+          "bytes": 15320106,
+          "sha256": "8a88b09ec49b417c9c6d9a984c231cec119ed0868622711664790c54cba30fdb",
+          "responseMs": 14337,
+          "exportMs": 165,
+          "sampledHeapKiB": 511525,
+          "detailMs": {
+            "Doomed Dissenter": 39,
+            "Bitter Reunion": 31
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 17772,
+          "NOT_SELECTED": 2247,
+          "CONFIRMED": 118
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 19773,
+          "NOT_SELECTED": 2540,
+          "CONFIRMED": 133
+        },
+        "newlyEvaluatedConfirmed": 15,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-tokens": {
+        "stable": {
+          "bytes": 13602646,
+          "sha256": "8934b80e2a84435ea852d14435d25964ec20c3fb551cb0b6625d65bb4a86d0c6",
+          "responseMs": 14275,
+          "exportMs": 141,
+          "sampledHeapKiB": 468324,
+          "detailMs": {
+            "Doomed Dissenter": 37,
+            "Bitter Reunion": 31
+          }
+        },
+        "candidate": {
+          "bytes": 15092941,
+          "sha256": "7bb45baf1f61cbd0548a4e4524d6782de8d8ef814e93a50b2206bc86b98176bd",
+          "responseMs": 16065,
+          "exportMs": 189,
+          "sampledHeapKiB": 390533,
+          "detailMs": {
+            "Doomed Dissenter": 18,
+            "Bitter Reunion": 18
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18130,
+          "CONFIRMED": 1526,
+          "NOT_SELECTED": 481
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 20305,
+          "CONFIRMED": 1656,
+          "NOT_SELECTED": 485
+        },
+        "newlyEvaluatedConfirmed": 130,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "krenko-tokens": {
+        "stable": {
+          "bytes": 10697191,
+          "sha256": "e8534675116b6324a9aec6e04e43cf6290834fa806d7efacb9bce2b39bfcd3dc",
+          "responseMs": 2685,
+          "exportMs": 99,
+          "sampledHeapKiB": 346003,
+          "detailMs": {
+            "Doomed Dissenter": 19,
+            "Bitter Reunion": 27
+          }
+        },
+        "candidate": {
+          "bytes": 11887691,
+          "sha256": "0ce71d62f1ff64e6aec27e0274ebb51e8d3efb7caf28ab411c6a4aa6de6100e8",
+          "responseMs": 3031,
+          "exportMs": 136,
+          "sampledHeapKiB": 530790,
+          "detailMs": {
+            "Doomed Dissenter": 15,
+            "Bitter Reunion": 14
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 3923,
+          "CONFIRMED": 241,
+          "NOT_SELECTED": 142
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 4421,
+          "CONFIRMED": 278,
+          "NOT_SELECTED": 144
+        },
+        "newlyEvaluatedConfirmed": 37,
+        "commonInputs": 4306,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "global-power4": {
+        "stable": {
+          "bytes": 16048017,
+          "sha256": "e7dcaf02e302f6d1a9bb9222f4aa932e499f19b8c8fdb07512443f3658f4528f",
+          "responseMs": 14753,
+          "exportMs": 163,
+          "sampledHeapKiB": 361978,
+          "detailMs": {
+            "Doomed Dissenter": 38,
+            "Bitter Reunion": 33
+          }
+        },
+        "candidate": {
+          "bytes": 17793765,
+          "sha256": "e783a24aa19061e8f4c013c0a5ad669a4148fe0b17f363beefa6e03b7f863dba",
+          "responseMs": 16274,
+          "exportMs": 201,
+          "sampledHeapKiB": 506529,
+          "detailMs": {
+            "Doomed Dissenter": 18,
+            "Bitter Reunion": 17
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 17103,
+          "NOT_SELECTED": 2096,
+          "CONFIRMED": 1822
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 19197,
+          "NOT_SELECTED": 2266,
+          "CONFIRMED": 1956
+        },
+        "newlyEvaluatedConfirmed": 134,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "judith-tokens": {
+        "stable": {
+          "bytes": 11309889,
+          "sha256": "d1716623e8db2969c11dab9461ce0923a7ade526cd4721fd174f0d4a62b751c8",
+          "responseMs": 5291,
+          "exportMs": 134,
+          "sampledHeapKiB": 532015,
+          "detailMs": {
+            "Doomed Dissenter": 15,
+            "Bitter Reunion": 15
+          }
+        },
+        "candidate": {
+          "bytes": 12563989,
+          "sha256": "e9495bc9faa4a7fb07ba7d5e96b3cada28fd908cd8bd879122e92a74556e14cb",
+          "responseMs": 6107,
+          "exportMs": 129,
+          "sampledHeapKiB": 461876,
+          "detailMs": {
+            "Doomed Dissenter": 23,
+            "Bitter Reunion": 16
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 7026,
+          "NOT_SELECTED": 244,
+          "CONFIRMED": 455
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 7892,
+          "NOT_SELECTED": 248,
+          "CONFIRMED": 506
+        },
+        "newlyEvaluatedConfirmed": 51,
+        "commonInputs": 7725,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "global-restricted-token-haste": {
+        "stable": {
+          "bytes": 14513284,
+          "sha256": "dbffece9dde36c3a5ebe7be317246451b7e64db423faa0d7f7db807493095414",
+          "responseMs": 13636,
+          "exportMs": 153,
+          "sampledHeapKiB": 364214,
+          "detailMs": {
+            "Doomed Dissenter": 29,
+            "Bitter Reunion": 13
+          }
+        },
+        "candidate": {
+          "bytes": 16135909,
+          "sha256": "42aa8fd7f0d57dbe7499cec92b757be034ec10124f7e9c35af5e2638848a7049",
+          "responseMs": 15221,
+          "exportMs": 173,
+          "sampledHeapKiB": 587622,
+          "detailMs": {
+            "Doomed Dissenter": 23,
+            "Bitter Reunion": 14
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18568,
+          "NOT_SELECTED": 2334,
+          "CONFIRMED": 119
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 20650,
+          "NOT_SELECTED": 2634,
+          "CONFIRMED": 135
+        },
+        "newlyEvaluatedConfirmed": 16,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "global-deaths": {
+        "stable": {
+          "bytes": 16705228,
+          "sha256": "e6cd19aff0c3199637d9ae684cf346066ef5b9fad62873886603f99e16b20cce",
+          "responseMs": 15857,
+          "exportMs": 166,
+          "sampledHeapKiB": 497148,
+          "detailMs": {
+            "Doomed Dissenter": 27,
+            "Bitter Reunion": 4
+          }
+        },
+        "candidate": {
+          "bytes": 18507213,
+          "sha256": "742d658b21c91bde5dfef3aead8fb5460f3b14af095edc62c9b5244efd30533d",
+          "responseMs": 16704,
+          "exportMs": 181,
+          "sampledHeapKiB": 396993,
+          "detailMs": {
+            "Doomed Dissenter": 24,
+            "Bitter Reunion": 27
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 16458,
+          "CONFIRMED": 3301,
+          "NOT_SELECTED": 1262
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 18464,
+          "CONFIRMED": 3591,
+          "NOT_SELECTED": 1364
+        },
+        "newlyEvaluatedConfirmed": 290,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      }
+    },
+    "scopeParity": {
+      "kenrith-deaths": [
+        20137,
+        22446
+      ],
+      "kenrith-tokens-and-creature": [
+        20137,
+        22446
+      ],
+      "kenrith-restricted-haste": [
+        20137,
+        22446
+      ],
+      "kenrith-power4": [
+        20137,
+        22446
+      ],
+      "kenrith-counters": [
+        20137,
+        22446
+      ],
+      "kenrith-restricted-token-haste": [
+        20137,
+        22446
+      ],
+      "kenrith-tokens": [
+        20137,
+        22446
+      ],
+      "krenko-tokens": [
+        4306,
+        4843
+      ],
+      "judith-tokens": [
+        7725,
+        8646
+      ]
+    },
+    "errors": [
+      {},
+      {
+        "progress/verification": "HTTP Error 500: Internal Server Error"
+      }
+    ],
+    "diagnostics": [
+      {
+        "progress": {
+          "bytes": 596345,
+          "sha256": "742650bcfa0d9f30741fb79f5fa191e20649fbec2bbdb55fb693d198d8d65207",
+          "sampledHeapKiB": 799022,
+          "detailMs": {}
+        },
+        "progress/global": {
+          "bytes": 96690750,
+          "sha256": "a64d989df84fadc2fd97a09d99a32c3695b669b2aab57ebe5d4f9f7efb01540a",
+          "sampledHeapKiB": 807233,
+          "detailMs": {}
+        },
+        "progress/mechanics": {
+          "bytes": 90647096,
+          "sha256": "a91c7471bba2da829fa82dc0cac9d97eab0c56526d898323e289a14a376cfa5c",
+          "sampledHeapKiB": 786799,
+          "detailMs": {}
+        },
+        "progress/verification": {
+          "bytes": 11551035,
+          "sha256": "a1db00b312b4ae3e5405e29315451eed7ac863628d3a80fa8a95236b1a184e5a",
+          "sampledHeapKiB": 981093,
+          "detailMs": {}
+        }
+      },
+      {
+        "progress": {
+          "bytes": 642249,
+          "sha256": "e6a9b25ae3df9a13dadc0fe28a23c9d6503dae6057b309549576a7267e2a3c4b",
+          "sampledHeapKiB": 826547,
+          "detailMs": {}
+        },
+        "progress/global": {
+          "bytes": 101322801,
+          "sha256": "54a57ced370f7e817a68684ffe003d4b61a16b26e5a12b9ef5b22f960771d776",
+          "sampledHeapKiB": 836637,
+          "detailMs": {}
+        },
+        "progress/mechanics": {
+          "bytes": 98566701,
+          "sha256": "f40de750faf92e1223305a30e53d2c80cd03be48c0aac12f7f1137d6788934c2",
+          "sampledHeapKiB": 776830,
+          "detailMs": {}
+        }
+      }
+    ]
+  },
+  "additionalConfigured": {
+    "stable": {
+      "status": "ready",
+      "argentumCommit": "0878d800edbec56f0c82dac080ae4fec32816b5f",
+      "engineMode": "app-stable",
+      "applicationRevision": "110f2704a12a3410c2fab011d03027d9daa4017e"
+    },
+    "candidate": {
+      "status": "ready",
+      "argentumCommit": "7ca8baeffffede07f13b5867139a3404f49f9097",
+      "engineMode": "candidate",
+      "applicationRevision": "5f3fca7ebb81dd8ae50e6ebe1e597e0c9ddfea81"
+    },
+    "queries": {
+      "global-raise-power": {
+        "stable": {
+          "bytes": 14932610,
+          "sha256": "33bf57e63a6ff22a0bd4cd42ab98d43ed5603300025bd81f9d0b33dd569d4faf",
+          "responseMs": 21973,
+          "exportMs": 605,
+          "sampledHeapKiB": 522050,
+          "detailMs": {
+            "Doomed Dissenter": 35,
+            "Bitter Reunion": 27
+          }
+        },
+        "candidate": {
+          "bytes": 16593903,
+          "sha256": "c08618676e5612a21e61480bd9bf2f9a02095c73d416f50849774ec4bcdb1216",
+          "responseMs": 25001,
+          "exportMs": 302,
+          "sampledHeapKiB": 344454,
+          "detailMs": {
+            "Doomed Dissenter": 36,
+            "Bitter Reunion": 40
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18029,
+          "CONFIRMED": 2407,
+          "NOT_SELECTED": 585
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 20195,
+          "CONFIRMED": 2574,
+          "NOT_SELECTED": 650
+        },
+        "newlyEvaluatedConfirmed": 167,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "global-treasure": {
+        "stable": {
+          "bytes": 14336813,
+          "sha256": "390faa3be2342fdd69e92b10dc74f293baa891bdbb4245894d6112853fcbecd1",
+          "responseMs": 15040,
+          "exportMs": 146,
+          "sampledHeapKiB": 673549,
+          "detailMs": {
+            "Doomed Dissenter": 34,
+            "Bitter Reunion": 14
+          }
+        },
+        "candidate": {
+          "bytes": 15906618,
+          "sha256": "27ff771f71e709d05568384cf1457c533be639b723a72eaeec57a927e457038a",
+          "responseMs": 16592,
+          "exportMs": 186,
+          "sampledHeapKiB": 610286,
+          "detailMs": {
+            "Doomed Dissenter": 44,
+            "Bitter Reunion": 15
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18888,
+          "NOT_SELECTED": 1944,
+          "CONFIRMED": 189
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 21125,
+          "NOT_SELECTED": 2105,
+          "CONFIRMED": 189
+        },
+        "newlyEvaluatedConfirmed": 0,
+        "commonInputs": 21021,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-raise-power": {
+        "stable": {
+          "bytes": 14181717,
+          "sha256": "8c222ecb14b5765ef48cb84828f9b111d8b120db17d5d28b3727a61ebda7396a",
+          "responseMs": 15230,
+          "exportMs": 172,
+          "sampledHeapKiB": 510740,
+          "detailMs": {
+            "Doomed Dissenter": 33,
+            "Bitter Reunion": 14
+          }
+        },
+        "candidate": {
+          "bytes": 15761309,
+          "sha256": "b31842538da2a74f6d3934d5d65f31932fb11cc3cb3176f1e3e02c7bcfb6c22c",
+          "responseMs": 17007,
+          "exportMs": 196,
+          "sampledHeapKiB": 485325,
+          "detailMs": {
+            "Doomed Dissenter": 16,
+            "Bitter Reunion": 16
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 17253,
+          "CONFIRMED": 2323,
+          "NOT_SELECTED": 561
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 19336,
+          "CONFIRMED": 2486,
+          "NOT_SELECTED": 624
+        },
+        "newlyEvaluatedConfirmed": 163,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      },
+      "kenrith-treasure": {
+        "stable": {
+          "bytes": 13604649,
+          "sha256": "f816cf20a1598a30646e0a47bbbbdc059fa6f0fe56d5d6a9129260fd74131705",
+          "responseMs": 13788,
+          "exportMs": 126,
+          "sampledHeapKiB": 665049,
+          "detailMs": {
+            "Doomed Dissenter": 24,
+            "Bitter Reunion": 31
+          }
+        },
+        "candidate": {
+          "bytes": 15095804,
+          "sha256": "b95ad699bb7020628811b53c15bf1da91e93e17ebd0135fd6b3bae9e44565727",
+          "responseMs": 15097,
+          "exportMs": 151,
+          "sampledHeapKiB": 509570,
+          "detailMs": {
+            "Doomed Dissenter": 16,
+            "Bitter Reunion": 16
+          }
+        },
+        "stableStatuses": {
+          "UNRESOLVED": 18089,
+          "NOT_SELECTED": 1865,
+          "CONFIRMED": 183
+        },
+        "candidateStatuses": {
+          "UNRESOLVED": 20246,
+          "NOT_SELECTED": 2017,
+          "CONFIRMED": 183
+        },
+        "newlyEvaluatedConfirmed": 0,
+        "commonInputs": 20137,
+        "lostInputs": [],
+        "lostConfirmedInCommon": []
+      }
+    },
+    "scopeParity": {
+      "kenrith-raise-power": [
+        20137,
+        22446
+      ],
+      "kenrith-treasure": [
+        20137,
+        22446
+      ]
+    },
+    "errors": [
+      {},
+      {}
+    ],
+    "diagnostics": [
+      {},
+      {}
+    ]
+  },
+  "refreshedVerification": {
+    "queries": {},
+    "diagnostics": {
+      "progress/verification": {
+        "bytes": 12491861,
+        "sha256": "85f3ddb8acbdfb87bbaeb1475f9f1394be97e9a5f08e60ee74dcecb30f120d7b",
+        "ms": 42973,
+        "heap": "20952:\ngarbage-first heap   total reserved 1048576K, committed 891904K, used 416332K [0x00000000c0000000, 0x0000000100000000)\n region size 1024K, 36 young (36864K), 25 survivors (25600K)"
+      }
+    },
+    "errors": {},
+    "health": {
+      "status": "ready",
+      "argentumCommit": "7ca8baeffffede07f13b5867139a3404f49f9097",
+      "engineMode": "candidate",
+      "applicationRevision": "4c5769afd63996ef2a1519f5ab743dba57c478e3"
+    },
+    "startupMs": 22466
+  },
+  "commonPopulation": {
+    "newNativeRoots": 2405,
+    "newNativeCommanderLegalRoots": 2399,
+    "newIntegratedRoots": 2404,
+    "removedNativeRootNames": 0,
+    "renamesByUniqueOracleId": 0,
+    "nativeCanonicalDefinitionChanges": 136,
+    "eligibilityChanges": 0
+  },
+  "externalCoverage": {
+    "snapshotSha256": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+    "stable": {
+      "raw_snapshot_records": 39049,
+      "duplicate_records_collapsed": 0,
+      "distinct_snapshot_records": 39049,
+      "eligible_oracle_cards": 32109,
+      "excluded_records": 6940,
+      "unresolved_pool_records": 0,
+      "confident_oracle_id_matches": 21319,
+      "confident_native_identity_associations": 21319,
+      "existing_native_oracle_id_matches": 23,
+      "enriched_identity_associations": 21296,
+      "native_physical_definitions": 21699,
+      "matched_upstream_definitions": 21309,
+      "matched_application_extensions": 10,
+      "identity_review_required": 28,
+      "identity_conflicts": 0,
+      "native_metadata_discrepancies": 1258,
+      "effective_metadata_discrepancies": 1252,
+      "approved_corrections_in_external_pool": 6,
+      "native_not_evaluated": 32109,
+      "native_mechanical_unresolved_any_objective": 0,
+      "native_eligibility_disagreements": 1258,
+      "missing_investigated": 0,
+      "missing_uninvestigated": 10760,
+      "native_available": 20067,
+      "native_metadata_unresolved": 1252,
+      "native_mechanically_unresolved": 0,
+      "native_definition_missing": 10760,
+      "ambiguous_mapping": 2,
+      "native_identity_review_required": 28,
+      "source_legal_records": 32116,
+      "source_banned_records": 83,
+      "source_not_legal_records": 6850,
+      "source_restricted_records": 0,
+      "source_unknown_legality_records": 0
+    },
+    "candidate": {
+      "raw_snapshot_records": 39049,
+      "duplicate_records_collapsed": 0,
+      "distinct_snapshot_records": 39049,
+      "eligible_oracle_cards": 32109,
+      "excluded_records": 6940,
+      "unresolved_pool_records": 0,
+      "confident_oracle_id_matches": 23717,
+      "confident_native_identity_associations": 23717,
+      "existing_native_oracle_id_matches": 23,
+      "enriched_identity_associations": 23694,
+      "native_physical_definitions": 24103,
+      "matched_upstream_definitions": 23708,
+      "matched_application_extensions": 9,
+      "identity_review_required": 28,
+      "identity_conflicts": 0,
+      "native_metadata_discrepancies": 1347,
+      "effective_metadata_discrepancies": 1341,
+      "approved_corrections_in_external_pool": 6,
+      "native_not_evaluated": 32109,
+      "native_mechanical_unresolved_any_objective": 0,
+      "native_eligibility_disagreements": 1347,
+      "missing_investigated": 0,
+      "missing_uninvestigated": 8362,
+      "native_available": 22376,
+      "native_metadata_unresolved": 1341,
+      "native_mechanically_unresolved": 0,
+      "native_definition_missing": 8362,
+      "ambiguous_mapping": 2,
+      "native_identity_review_required": 28,
+      "source_legal_records": 32116,
+      "source_banned_records": 83,
+      "source_not_legal_records": 6850,
+      "source_restricted_records": 0,
+      "source_unknown_legality_records": 0
+    }
+  }
+}

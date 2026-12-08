@@ -21,7 +21,7 @@ class ConditionalGrantTest : FunSpec({
             "src/test/resources/regression/conditional-grant-sources.json"))).jsonObject.getValue("cases").jsonArray
         rows.map { it.jsonObject.getValue("printingId") }.distinct().size shouldBe 6
         for (item in rows.map { it.jsonObject }) {
-            val native = root.parent.resolve("argentum-engine").resolve(item.getValue("nativePath").jsonPrimitive.content)
+            val native = TestFiles.engineSource(item.getValue("nativePath").jsonPrimitive.content)
             val bytes = Files.readString(native).replace("\r\n", "\n").toByteArray()
             MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) } shouldBe
                 item.getValue("nativeLfSha256").jsonPrimitive.content

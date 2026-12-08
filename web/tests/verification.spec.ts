@@ -19,8 +19,11 @@ test('Verification separates reference cards partial scopes dated observations a
   expect(costBaseline.counts.execution_observations_current).toBe(39); // Immutable Increment 4 baseline; fresh boundary observations are additive.
   expect(data.counts.commander_legal_physical_cards).toBe(32109);
   expect(baseline.counts.definition_available_cards).toBe(16927); // Frozen reference native availability is not rewritten.
-  expect(data.counts.definition_available_cards).toBe(21319); // Separate current native association.
-  expect(data.counts.source_review_current_cards).toBe(13);
+  expect(data.counts.definition_available_cards).toBe(23717); // Current association on the same pinned source population.
+  expect(data.counts.source_review_current_cards).toBe(14);
+  expect(data.evidence).toContainEqual(expect.objectContaining({freshness:'CURRENT',record:expect.objectContaining({
+    card:'Qasali Pridemage',kind:'SOURCE_REVIEW',reference:'src/test/resources/fidelity/sacrifice-challenge/requirements.json'
+  })}));
   const sameEngine=data.engine===costBaseline.engine;
   expect(data.counts.execution_current_cards).toBe(sameEngine?13:0);
   expect(data.counts.execution_observations_current).toBe(sameEngine?53:0);

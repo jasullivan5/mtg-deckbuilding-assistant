@@ -15,8 +15,6 @@ data class ExtensionDefinition(val definition: CardDefinition, val provenance: P
 /** Native definitions only. Registration is fail-closed on names, face aliases, and Oracle identity. */
 object Extensions {
     val all: List<ExtensionDefinition> by lazy { listOf(
-        ExtensionDefinition(PredatoryUrge,Provenance("APPLICATION_EXTENSION","src/main/kotlin/extensions/PredatoryUrge.kt","2026-10-28"),
-            DefinitionReview(listOf("src/test/kotlin/scenarios/PredatoryUrgeScenarioTest.kt"))),
         ExtensionDefinition(SwordOfTruthAndJustice,Provenance("APPLICATION_EXTENSION","src/main/kotlin/extensions/SwordOfTruthAndJustice.kt","2026-10-28"),
             DefinitionReview(listOf("src/test/kotlin/scenarios/SwordOfTruthAndJusticeScenarioTest.kt"))),
         ExtensionDefinition(SavageConception,Provenance("APPLICATION_EXTENSION","src/main/kotlin/extensions/SavageConception.kt","2026-10-28"),

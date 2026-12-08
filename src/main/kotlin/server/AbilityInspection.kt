@@ -158,6 +158,10 @@ private class AbilityText(private val action: ActionEvidence?, private val rows:
     init {
         cost(native?.get("cost").obj())
         for (requirement in targets) {
+            if (requirement.text("chooser") == "Random") {
+                conditions += "A legal target is selected at random from the eligible targets."
+                continue
+            }
             val optional = requirement.flag("optional")
             val minimum = requirement.number("minCount") ?: if (optional || requirement.flag("unlimited")) 0 else requirement.number("count") ?: 1
             if (activated && minimum > 0 && requirement["dynamicMinCount"] == null)

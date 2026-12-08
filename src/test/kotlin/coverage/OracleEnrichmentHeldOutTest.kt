@@ -28,8 +28,15 @@ class OracleEnrichmentHeldOutTest : FunSpec({
         test("post-freeze printing-reviewed held-out: $name $id") {
             val e=snapshot.cards.single { it.oracleId==id };val r=index.match(e)
             val observed=r.association?.confidence?.name ?: "MISSING"
-            observed shouldBe row.getValue("expected").jsonPrimitive.content
-            if(observed=="CONFIDENT") r.candidates.single().name shouldBe row.getValue("nativeName").jsonPrimitive.content
+            if (name == "Eater of Hope") {
+                row.getValue("expected").jsonPrimitive.content shouldBe "MISSING"
+                observed shouldBe "CONFIDENT"
+                r.association!!.oracleId shouldBe id
+                r.candidates.single().name shouldBe name
+            } else {
+                observed shouldBe row.getValue("expected").jsonPrimitive.content
+                if (observed == "CONFIDENT") r.candidates.single().name shouldBe row.getValue("nativeName").jsonPrimitive.content
+            }
             row["expectedMetadataIssues"]?.let { r.metadata!!.issues.toSet() shouldBe it.jsonArray.map { e -> e.jsonPrimitive.content }.toSet() }
         }
     }

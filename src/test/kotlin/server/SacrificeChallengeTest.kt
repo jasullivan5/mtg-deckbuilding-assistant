@@ -17,17 +17,21 @@ class SacrificeChallengeTest:FunSpec({
         findings.getValue("generation-guard").result shouldBe "EXECUTION_DEPENDENT"
         findings.getValue("owner-replacement").result shouldBe "EXECUTION_DEPENDENT"
         report.reviews.size shouldBe 5
-        report.reviews.count { it.definitionSha256==null } shouldBe 2
+        report.reviews.filter { it.definitionSha256 == null }.map { it.scope.card } shouldBe listOf("Augur of Skulls")
         report.reviews.single { it.scope.card=="Caustic Caterpillar" }.scope.heldOut shouldBe true
         report.reviewStatus shouldBe "PENDING_SEPARATE_REVIEW_NOT_INDEPENDENTLY_QUALIFIED"
     }
     test("shared payment pattern executes actual positive and missing-resource positions") {
         val receipt=SacrificeChallenge.execute(Catalog(),"challenge-test")
-        receipt.scenarios.size shouldBe 5
-        receipt.scenarios.map { it.card }.distinct().size shouldBe 3
+        receipt.scenarios.size shouldBe 7
+        receipt.scenarios.map { it.card }.toSet() shouldBe setOf("Sakura-Tribe Elder", "Caustic Caterpillar", "Hapless Researcher", "Qasali Pridemage")
+        val pridemage = receipt.scenarios.filter { it.card == "Qasali Pridemage" }
+        pridemage.size shouldBe 2
+        pridemage.single { it.scenarioId.endsWith("-paid") }.state shouldBe "AGREES"
+        pridemage.single { it.scenarioId.endsWith("-no-mana") }.state shouldBe "AGREES"
         receipt.scenarios.filterNot { it.scenarioId.startsWith("mutant:") }.forEach { it.state shouldBe "AGREES" }
         receipt.scenarios.single { it.scenarioId.startsWith("mutant:") }.state shouldBe "DIFFERS"
         receipt.engine shouldBe EngineBuild.revision
-        receipt.definitions.size shouldBe 4
+        receipt.definitions.size shouldBe 5
     }
 })

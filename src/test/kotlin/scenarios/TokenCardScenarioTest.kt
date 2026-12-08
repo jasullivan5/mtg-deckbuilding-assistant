@@ -19,7 +19,7 @@ class TokenCardScenarioTest : ScenarioTestBase() {
         val blossom=Bitterblossom.name
         cardRegistry.register(listOf(KrenkosCommand,Bitterblossom,
             card("Fixture Token Protection") {
-                typeLine="Enchantment";staticAbility { ability=GrantCantLoseGame }
+                typeLine="Enchantment";staticAbility { ability=GrantCantLoseGame() }
             },
             card("Fixture Enchantment Removal") {
                 manaCost="{0}";typeLine="Instant"

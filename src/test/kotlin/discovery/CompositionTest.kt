@@ -6,6 +6,7 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.serialization.json.*
 import java.security.MessageDigest
+import java.util.zip.GZIPInputStream
 
 private fun focus(role: CompositionRole, objective: FocusedObjective) =
     CompositionTerm(role, CompositionComponent.Focused(objective))
@@ -112,10 +113,17 @@ class CompositionTest : FunSpec({
 
     test("full Kenrith union matches frozen independent membership and action references") {
         val report = union.report
-        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe control.getValue("unfilteredEligible").jsonPrimitive.int
-        report.summary.counts[CompositionStatus.CONFIRMED] shouldBe
+        val stablePopulation = requireNotNull(javaClass.getResourceAsStream("/regression/composed-discovery-stable-inputs.json.gz"))
+            .let { GZIPInputStream(it).bufferedReader(Charsets.UTF_8).use { reader -> reportJson.decodeFromString<List<String>>(reader.readText()) } }
+        stablePopulation.toSet().size shouldBe control.getValue("unfilteredEligible").jsonPrimitive.int
+        val stableNames = stablePopulation.toSet()
+        val common = report.cards.filter { it.card in stableNames }
+        common.map { it.card }.toSet() shouldBe stableNames
+        common.all { it.scope in setOf(CompositionScope.ELIGIBLE, CompositionScope.BASIC_LAND) } shouldBe true
+        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 22452
+        common.count { it.status == CompositionStatus.CONFIRMED } shouldBe
             control.getValue("unionCount").jsonPrimitive.int + additions("newUnionAdmissions").size
-        val both = report.cards.filter { it.components.count { component -> component.verdict == ComponentVerdict.MATCH } == 2 }
+        val both = common.filter { it.components.count { component -> component.verdict == ComponentVerdict.MATCH } == 2 }
         both.map { it.card } shouldBe (control.getValue("overlap").jsonArray.map { it.jsonPrimitive.content } +
             additions("newOverlap")).sorted()
         val byName = report.cards.associateBy { it.card }
@@ -128,7 +136,7 @@ class CompositionTest : FunSpec({
         }
         val focused = control.getValue("focus").jsonObject
         listOf(FocusedObjective.DEATHS, FocusedObjective.TOKENS).forEachIndexed { index, objective ->
-            val names = report.cards.filter { it.components.getOrNull(index)?.verdict == ComponentVerdict.MATCH }
+            val names = common.filter { it.components.getOrNull(index)?.verdict == ComponentVerdict.MATCH }
                 .map { it.card }.filterNot { objective == FocusedObjective.DEATHS && it in addedDeaths }
             val digest = MessageDigest.getInstance("SHA-256").digest(names.joinToString("\n").toByteArray())
                 .joinToString("") { "%02x".format(it) }
@@ -180,7 +188,7 @@ class CompositionTest : FunSpec({
         val expression = CompositionRequest("Krenko, Mob Boss", listOf(tokens, attr(include, AttributeSelector.CREATURE)))
         val report = ComposedDiscovery(catalog, expression, "test").report
         report.summary.allowedIdentity shouldBe listOf("RED")
-        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 4308
+        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 4845
         report.cards.single { it.card == "Doomed Dissenter" }.let {
             it.scope shouldBe CompositionScope.IDENTITY_INELIGIBLE
             it.status shouldBe CompositionStatus.OUTSIDE_SCOPE

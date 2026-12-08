@@ -837,11 +837,15 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             val route = if (discard == null) GraveyardRoute.MILL else GraveyardRoute.DISCARD
             val count = discard?.count ?: (c as CostAtom.Mill).count
             val zone = if (discard == null) Zone.LIBRARY else Zone.HAND
+            val nameRestriction = if (discard?.sameName == true && count > 1)
+                "All discarded cards must share a name. A payable same-name group has not been established." else null
             recordMovement(path,nativeJson.encodeToJsonElement(CostAtom.serializer(),c),
                 ObjectScope(discard?.filter ?: GameObjectFilter.Any,battlefield=false,zone=zone,zonePlayer=frame.actor,ownerScope=frame.actor),
-                Zone.GRAVEYARD,"OWNER",frame,selection=c.description,confidence=if(count>0) Verdict.MATCH else Verdict.NO_MATCH,
+                Zone.GRAVEYARD,"OWNER",frame,selection=c.description,extra=listOfNotNull(nameRestriction),
+                confidence=when { count <= 0 -> Verdict.NO_MATCH; nameRestriction != null -> Verdict.UNKNOWN; else -> Verdict.MATCH },
                 role=origin,cardEntry=CardEntry(route,count,random=discard?.random == true))
-            support(path,c,SupportStatus.SUPPORTED,"Native fixed-count graveyard entry payment; actual cards and destination remain conditional")
+            if (nameRestriction != null) support(path,c,SupportStatus.PARTIALLY_SUPPORTED,nameRestriction)
+            else support(path,c,SupportStatus.SUPPORTED,"Native fixed-count graveyard entry payment; actual cards and destination remain conditional")
             return
         }
         val filter=when(c) {

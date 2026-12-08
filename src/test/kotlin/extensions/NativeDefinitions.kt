@@ -6,7 +6,8 @@ import dev.mtg.assistant.Catalog
 private val adoptedCatalog by lazy { Catalog() }
 val adoptedNativeDefinitions get() = listOf(SpinedTyrranax, MightOfMurasa, LabyrinthOfSkophos,
     GaladhrimAmbush, HourOfPromise, ThroneOfMakindi, PlanewideCelebration, TyriteSanctum,
-    KrenkosCommand, Bitterblossom, JudithTheScourgeDiva, OviyaPashiriSageLifecrafter)
+    KrenkosCommand, Bitterblossom, JudithTheScourgeDiva, OviyaPashiriSageLifecrafter, NativePredatoryUrge)
+val NativePredatoryUrge get() = adoptedCatalog.card("Predatory Urge")!!
 val SpinedTyrranax get() = adoptedCatalog.card("Spined Tyrranax")!!
 val MightOfMurasa get() = adoptedCatalog.card("Might of Murasa")!!
 val LabyrinthOfSkophos get() = adoptedCatalog.card("Labyrinth of Skophos")!!

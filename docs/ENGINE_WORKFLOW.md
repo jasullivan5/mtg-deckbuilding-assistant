@@ -24,6 +24,8 @@ The application's **Verify** workflow and the maintained engine branch's **CI** 
 
 For explicit candidate validation only, set ARGENTUM_ENGINE_DIR to an absolute clean isolated engine checkout and ARGENTUM_CANDIDATE_REVISION to its exact 40-character HEAD. Use the usual wrappers. Unset both afterward. Setup refuses branch/origin/dirty mismatches and never advances a candidate. Engine main tracks upstream; upstream merging is not ordinary application work.
 
+The [December 8 integration report](UPSTREAM_INTEGRATION_2026-12-08.md) records the separately authorized full upstream attempt, its pinned revisions, and coordinated review.
+
 ## Complete local verification
 
 1. From a clean application checkout, record `git rev-parse HEAD` and `git -C ../argentum-engine rev-parse HEAD`. For a candidate, record the isolated checkout's HEAD instead. Use JDK 25, Python 3, Node and pnpm as described in the [README](../README.md).

@@ -32,7 +32,7 @@ test('Cards Commanders Objectives and reusable fidelity expose actual separate p
     'stock-own-graveyard','place-plus-one-counters',
   ]);
   expect(new Set(objectives.objectives.map((o:{counts:Record<string,number>})=>o.counts.eligible_physical_cards_examined)).size).toBe(1);
-  expect(objectives.population.length).toBe(7728);
+  expect(objectives.population.length).toBe(8649);
   await expect(dashboard.locator('#objectives')).toContainText('Not measured at catalog scale');
   expect(pilot.counts.reviewed_ability_scopes).toBe(6);
   expect(pilot.counts.held_out_native_checks_supported).toBe(2);
