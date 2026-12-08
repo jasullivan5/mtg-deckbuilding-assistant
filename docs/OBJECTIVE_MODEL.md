@@ -66,9 +66,9 @@ Commander-first and objective-first are equally valid entry points in the intend
 - **Commander-first** starts with a commander, inspects its recognized mechanics, and explores related objectives and selectors.
 - **Objective-first** starts by constructing objectives and discovering relevant cards and commander candidates, then selects a commander.
 
-Selecting a commander adds Commander legality and color-identity constraints while preserving the underlying objectives. Selection is optional during exploration and required before assembling a complete Commander deck. Guided exploration should suggest connections grounded in recognized mechanical capabilities. A shared noun or complementary candidate list is insufficient evidence for a card-to-card interaction.
+Selecting a commander applies the commander-selection gate and deck color-identity constraints while preserving the underlying objectives. Selection is optional during exploration and required before assembling a complete Commander deck. Guided exploration should suggest connections grounded in recognized mechanical capabilities. A shared noun or complementary candidate list is insufficient evidence for a card-to-card interaction.
 
-Today Discover uses one selected Commander and six focused objectives, including the counter-placement query. A player can use an objective individually or combine existing components in the composed workflow. Objective-first Commander discovery remains future work. [Current objective inventory](../README.md#current-objectives)
+Today the six predefined single-objective queries use a selected commander. Compose objectives can begin with the integrated Commander-format-legal population and apply a commander later without changing the expression. Discovering commander candidates from an expression remains future work. [Current objective inventory](../README.md#current-objectives)
 
 ## C. Deck Construction and Contextual Evaluation
 

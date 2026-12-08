@@ -1,8 +1,8 @@
 # Composed Discover
 
-Launch Explorer from the repository with `.\scripts\explorer.ps1` and choose **Discover → Compose objectives**. Select a Commander, set the component roles, then choose **Find composed matches**. Select a result to see each inclusion or requirement separately. Open **Original objective evidence** for the native action, branch, decisions, prerequisites and source references.
+Launch Explorer from the repository with `.\scripts\explorer.ps1` and choose **Discover → Compose objectives**. Set the component roles, then choose **Find composed matches**. Leave Commander blank to explore the integrated Commander-format-legal population or choose a commander to apply the existing deck eligibility checks. You can select, change, or clear the commander and run the same expression again. Select a result to see each inclusion or requirement separately. Open **Original objective evidence** for the native action, branch, decisions, prerequisites and source references.
 
-Use up to two distinct focused objectives and up to two of Creature, Artifact, Land and Printed power at least 4. Focused objectives can be predefined or configured for token creation, counter placement, creature-death contributions, power and toughness modification, or creature keyword changes. Include admits any positive component. Every Require needs a positive finding. Exclude removes only a demonstrated match. A missing focused pathway is unexamined. An unresolved exclusion stays visible on a retained card. Basic lands are outside the composed population. [Configured objectives](CONFIGURED_OBJECTIVES.md)
+Use up to two distinct focused objectives and up to two of Creature, Artifact, Land and Printed power at least 4. Focused objectives can be predefined or configured for token creation, counter placement, creature-death contributions, power and toughness modification, creature keyword changes, or creature characteristic states. Include admits any positive component. Every Require needs a positive finding. Exclude removes only a demonstrated match. A missing focused pathway is unexamined. An unresolved exclusion stays visible on a retained card. Basic lands are outside the composed population. [Configured objectives](CONFIGURED_OBJECTIVES.md)
 
 ## Try these searches
 
@@ -12,11 +12,11 @@ Use up to two distinct focused objectives and up to two of Creature, Artifact, L
 
 ## Interpretation and provenance
 
-Kotlin establishes one effective Commander population with the existing legality and color-identity workflow. Evaluation uses native physical roots, 1,024-card slices and existing focused policies. Objectives with identical walker settings share extraction within each slice. Graveyard entries, death-history dependencies and counters retain their own settings. Compact pathway references survive the complete search. Selecting a card evaluates its same focused policies on that root and checks the original references before returning the evidence.
+Kotlin starts with the same effective format legality workflow for both populations. A selected commander adds the existing full color-identity assessment. Without one, deck eligibility is unassessed and confirmed format-legal roots with incomplete color identity can still be evaluated mechanically. Evaluation uses native physical roots, 1,024-card slices and existing focused policies. Objectives with identical walker settings share extraction within each slice. Graveyard entries, death-history dependencies and counters retain their own settings. Compact pathway references survive the complete search. Selecting a card evaluates its same focused policies on that root and checks the original references before returning the evidence.
 
 A unique native Oracle ID identifies the physical root where present. Missing or nonunique IDs keep separate native keys and an explicit join limitation. Back and flip aliases are excluded by the existing catalog projection. Compiled upstream data and approved extensions supply characteristics. Type reads the primary printed face for supported layouts. Split types and alternate-face power stay unresolved. Numeric power comes from fixed native base power. Native identity association and recorded translation assurance remain separately inspectable.
 
-An expression describes supported structural membership. Each path retains its own costs, source, effects, conditions and limits. The integrated population excludes source-only cards and unresolved eligibility. The search leaves gameplay feasibility, simultaneous execution and deck value unassessed.
+An expression describes supported structural membership. Each path retains its own costs, source, effects, conditions and limits. The integrated population excludes source-only cards and cards with unresolved format legality. Commander-scoped runs also exclude cards with unresolved deck eligibility. The search leaves gameplay feasibility, simultaneous execution and deck value unassessed.
 
 ## Observed searches
 
@@ -44,7 +44,7 @@ The live JVM reported a 1 GiB maximum. The largest sampled heap use after a quer
 
 ## Reproduction and verification
 
-The headless command and Explorer use the same Kotlin service.
+The headless command and Explorer use the same Kotlin service. Set `"commander": null` for a Commander-independent run. Null deck eligibility and allowed identity mean those checks were unassessed. An empty allowed identity belongs to a selected colorless commander. Existing selected-commander requests retain their schema and meaning.
 
 ```json
 {
@@ -78,4 +78,4 @@ All 45 interface and live Edge cases passed across the initial run and two targe
 
 ## Product Studio follow-up
 
-Observe whether players can explain why a card qualifies and identify what remains unresolved. The next scope decision can then compare richer focused components with additional printed selectors or objective-first Commander exploration.
+[Objective-first workflow, verification and next steps](OBJECTIVE_FIRST_DISCOVERY.md)

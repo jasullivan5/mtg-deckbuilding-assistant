@@ -74,7 +74,7 @@ class SacrificeBoundaryTest : FunSpec({
         ObjectScope(com.wingedsheep.sdk.scripting.GameObjectFilter.Land, "YOU").compatible(Requirements(controller = Controller.YOU, token = TokenStatus.NONTOKEN)) shouldBe Verdict.UNKNOWN // Unsupported overlap, not impossibility.
     }
     test("intrinsic self returns supply creature inputs without being labeled as deaths") {
-        val returns = discover(catalog, report.commander, objective = "reanimate-own-creatures")
+        val returns = discover(catalog, requireNotNull(report.commander), objective = "reanimate-own-creatures")
         for (name in listOf("Reassembling Skeleton", "Bloodghast")) {
             report.eligibility.single { it.card == name }.deck shouldBe Verdict.MATCH
             report.results.any { it.card == name && it.branch==Contribution.INTRINSIC_CREATURE_INPUT && it.verdict==Verdict.MATCH } shouldBe true

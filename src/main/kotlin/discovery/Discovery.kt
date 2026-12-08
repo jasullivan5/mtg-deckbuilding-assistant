@@ -57,25 +57,31 @@ fun discover(catalog: Catalog, commanderName: String, conventionalQuery: String?
     return evaluateFocused(catalog, population, input, objective, conventionalQuery)
 }
 
-internal data class DiscoveryPopulation(val commander: CardDefinition, val allowed: Set<Color>,
+internal data class DiscoveryPopulation(val commander: CardDefinition?, val allowed: Set<Color>?,
     val roots: List<CardDefinition>, val eligibility: List<EligibilityEvidence>,
     val byName: Map<String, EligibilityEvidence>, val legal: List<CardDefinition>, val eligible: List<CardDefinition>)
 
-internal fun discoveryPopulation(catalog: Catalog, commanderName: String): DiscoveryPopulation {
-    val commander=resolveCommander(catalog,commanderName)
-    val allowed=catalog.eligibility.resolve(commander).colors + identityRestrictions(commander)
+internal fun discoveryPopulation(catalog: Catalog, commanderName: String?): DiscoveryPopulation {
+    val commander = commanderName?.let { resolveCommander(catalog, it) }
+    val allowed = commander?.let { catalog.eligibility.resolve(it).colors + identityRestrictions(it) }
+    val allowedNames = allowed?.map { it.name }?.sorted()
     val roots=physicalCards(catalog.cards)
     val eligibility=roots.map { card ->
         val metadata=catalog.eligibility.resolve(card)
         val format=metadata.commanderLegality
         // Filter B is independent; the actual pipeline below requires Filter A first.
-        val deck=selectedCommanderEligibility(card,allowed,metadata)
+        val deck = allowed?.let { selectedCommanderEligibility(card, it, metadata) }
         EligibilityEvidence(card.name,format,deck,(if(metadata.authoritativeIdentity) metadata.colors + identityRestrictions(card) else fullIdentity(card)).map { it.name }.sorted(),
-            (if(metadata.corrections.isEmpty()) "format from verified source legalFormats; identity must be a full subset of ${allowed.map { it.name }.sorted()}" else "format/full identity from native metadata plus reviewed source-bound corrections; original values retained; identity subset of ${allowed.map { it.name }.sorted()}"),catalog.provenance(card.name),metadata.takeIf { it.corrections.isNotEmpty() })
+            when {
+                allowed == null -> "Commander format from effective eligibility metadata; deck eligibility not assessed"
+                metadata.corrections.isEmpty() -> "format from verified source legalFormats; identity must be a full subset of $allowedNames"
+                else -> "format/full identity from native metadata plus reviewed source-bound corrections; original values retained; identity subset of $allowedNames"
+            }, catalog.provenance(card.name), metadata.takeIf { it.corrections.isNotEmpty() },
+            metadata.authoritativeIdentity.takeIf { allowed == null })
     }
     val byName=eligibility.associateBy { it.card }
     val legal=roots.filter { byName.getValue(it.name).format == Verdict.MATCH }
-    val eligible=legal.filter { byName.getValue(it.name).deck == Verdict.MATCH }
+    val eligible = if (allowed == null) legal else legal.filter { byName.getValue(it.name).deck == Verdict.MATCH }
     return DiscoveryPopulation(commander, allowed, roots, eligibility, byName, legal, eligible)
 }
 
@@ -99,21 +105,25 @@ internal fun focusedExtraction(objective: String): FocusedExtraction = when (obj
     else -> FocusedExtraction.STANDARD
 }
 
+private val deckCountKeys = setOf("commander_eligible_cards", "identity_unknown_legal_cards")
+
 internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, input: List<CardDefinition>,
     objective: String, conventionalQuery: String? = null, scopedEvidence: Boolean = false,
     extracted: PathwayExtractor = focusedExtraction(objective).extract(input,
         inspectKeywordRecipients = objective == KEYWORD_OBJECTIVE, inspectCharacteristicStates = objective == CREATURE_STATE_OBJECTIVE),
     configuration: FocusedConfiguration? = null): DiscoveryReport {
     val (commander, allowed, roots, globalEligibility, byName, legal, eligible) = population
+    val commanderName = commander?.name
+    val allowedNames = allowed?.map { it.name }?.sorted()
     val eligibility = if (scopedEvidence) input.map { byName.getValue(it.name) } else globalEligibility
     if (configuration is FocusedConfiguration.Deaths)
-        return configuredDeathReport(catalog, commander.name, allowed.map { it.name }.sorted(), eligibility, extracted, configuration)
-    if(objective != "own-nontoken-creature-deaths") return factObjectiveReport(catalog,commander.name,allowed.map { it.name }.sorted(),conventionalQuery,eligibility,
+        return configuredDeathReport(catalog, commanderName, allowedNames, eligibility, extracted, configuration)
+    if(objective != "own-nontoken-creature-deaths") return factObjectiveReport(catalog,commanderName,allowedNames,conventionalQuery,eligibility,
         linkedMapOf("authored_physical_cards" to roots.size,"upstream_authored_physical_cards" to roots.count { catalog.provenance(it.name).origin=="UPSTREAM_ARGENTUM" },
             "application_extension_physical_cards" to roots.count { catalog.provenance(it.name).origin=="APPLICATION_EXTENSION" },"registry_names_including_faces" to catalog.cards.size,
             "commander_legal_cards" to legal.size,"format_legality_unknown_cards" to globalEligibility.count { it.format==Verdict.UNKNOWN },
             "commander_eligible_cards" to eligible.size,"identity_unknown_legal_cards" to legal.count { byName.getValue(it.name).deck==Verdict.UNKNOWN },
-            "mechanical_input_cards_after_conventional_search" to input.size),extracted,input.map { it.name },objective,configuration)
+            "mechanical_input_cards_after_conventional_search" to input.size).let { if (allowed == null) it - deckCountKeys else it },extracted,input.map { it.name },objective,configuration)
     val direct=evaluateDeathGeneration(extracted.pathways)
     // Independent branch: never downstream of direct-generation or its policy.
     val enhanced=MechanicalQuery(extracted.pathways.filter { it.branch == Contribution.DEATH_ENHANCED_REMOVAL })
@@ -164,8 +174,8 @@ internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, 
         "unsupported_structure_records" to extracted.unsupported.size,
         "cards_with_unsupported_structures" to extracted.unsupported.map { it.card }.distinct().size
     )
-    return DiscoveryReport(objective="own-nontoken-creature-deaths",commander=commander.name,
-        allowedIdentity=allowed.map { it.name }.sorted(),conventionalQuery=conventionalQuery,counts=counts,
+    return DiscoveryReport(objective="own-nontoken-creature-deaths",commander=commanderName,
+        allowedIdentity=allowedNames,conventionalQuery=conventionalQuery,counts=if (allowed == null) counts - deckCountKeys else counts,
         eligibility=eligibility,results=results,actions=extracted.actions,unsupported=extracted.unsupported,limitations=discoveryLimitations,structuralSupport=extracted.structuralSupport,facts=extracted.facts,mechanicalInputCards=input.map { it.name },translationAssurance=eligibility.mapNotNull { catalog.translationAssurance(it.card) },
         conditionalArrivals=conditionalSacrificeArrivals(direct,extracted.facts),eventOutcomes=extracted.eventOutcomes,selfReturns=extracted.selfReturns)
 }

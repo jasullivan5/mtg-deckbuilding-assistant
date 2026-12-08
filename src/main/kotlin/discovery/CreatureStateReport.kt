@@ -32,7 +32,7 @@ private fun crossingDecision(witness: CreatureStateWitness?) = stateDecision("sa
     if (witness == null) "No bounded same-creature starting value and fixed increase establish a crossing."
     else "Assume ${witness.example} has its printed value ${witness.startingValue} at the checkpoint. The same creature receives +${witness.assumedIncrease}.")
 
-internal fun creatureStateReport(catalog: Catalog, commander: String, identity: List<String>, query: String?,
+internal fun creatureStateReport(catalog: Catalog, commander: String?, identity: List<String>?, query: String?,
     eligibility: List<EligibilityEvidence>, counts: Map<String, Int>, extracted: PathwayExtractor, inputCards: List<String>,
     configuration: FocusedConfiguration.CreatureState): DiscoveryReport {
     val byName = eligibility.associateBy { it.card }

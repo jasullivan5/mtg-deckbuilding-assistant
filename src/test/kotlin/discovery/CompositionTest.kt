@@ -52,6 +52,43 @@ class CompositionTest : FunSpec({
             dev.mtg.assistant.explorer.objectives.map { it.id }.toSet()
     }
 
+    test("objective-first composition round trips explicit null and preserves scoped mechanical findings") {
+        val request = CompositionRequest(null, listOf(tokens, attr(requireRole, AttributeSelector.CREATURE)))
+        val json = reportJson.encodeToString(request)
+        json.contains("\"commander\":null") shouldBe true
+        reportJson.decodeFromString<CompositionRequest>(json) shouldBe request
+        shouldThrow<kotlinx.serialization.SerializationException> {
+            reportJson.decodeFromString<CompositionRequest>(json.replace("\"commander\":null,", ""))
+        }
+
+        val discovery = ComposedDiscovery(catalog, request, "test")
+        val global = discovery.report
+        val scoped = ComposedDiscovery(catalog, request.copy(commander = "Krenko, Mob Boss"), "test").report
+        global.summary.commander shouldBe null
+        global.summary.allowedIdentity shouldBe null
+        global.summary.commanderEligibleBeforeBasicLandExclusion shouldBe null
+        global.summary.formatEligibleBeforeBasicLandExclusion shouldBe global.cards.count { it.commanderLegality == Verdict.MATCH }
+        global.cards.all { it.deckEligibility == null && it.identityAuthoritative != null } shouldBe true
+        global.cards.associate { it.card to it.scope }.getValue("Forest") shouldBe CompositionScope.BASIC_LAND
+
+        val byIndex = global.cards.associateBy { it.index }
+        scoped.cards.filter { it.scope == CompositionScope.ELIGIBLE }.forEach { card ->
+            val unscoped = byIndex.getValue(card.index)
+            unscoped.scope shouldBe CompositionScope.ELIGIBLE
+            unscoped.identity shouldBe card.identity
+            unscoped.components shouldBe card.components
+            unscoped.status shouldBe card.status
+        }
+        val dissenter = global.cards.single { it.card == "Doomed Dissenter" }
+        dissenter.colorIdentity shouldBe listOf("BLACK")
+        dissenter.status shouldBe CompositionStatus.CONFIRMED
+        scoped.cards[dissenter.index].scope shouldBe CompositionScope.IDENTITY_INELIGIBLE
+        val detail = requireNotNull(discovery.card(dissenter.index))
+        detail.eligibility.deck shouldBe null
+        detail.focused.flatMap { it.results }.all { it.deckEligibility == null } shouldBe true
+        reportJson.decodeFromString<CompositionSummary>(reportJson.encodeToString(global.summary)) shouldBe global.summary
+    }
+
     test("Include Require and Exclude preserve unknown, unexamined and proven rejection") {
         val terms = listOf(deaths, attr(include, AttributeSelector.LAND), tokens.copy(role = requireRole),
             attr(exclude, AttributeSelector.POWER_4))

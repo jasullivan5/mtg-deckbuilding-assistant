@@ -80,3 +80,63 @@ test('composed Discover supports attribute-only inclusion and basic-land scope a
   await page.getByRole('button', {name: 'Forest', exact: true}).click();
   await expect(detail.getByText('Basic lands are outside composed Discover.')).toBeVisible();
 });
+
+test('objective-first composition preserves the expression when selecting, changing and clearing a commander', async ({page}) => {
+  test.setTimeout(180_000);
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Compose objectives'}).click();
+  const controls = page.getByRole('region', {name: 'Composed discovery controls'});
+  const commander = controls.getByRole('combobox', {name: 'Commander', exact: true});
+  await expect(commander).toHaveValue('');
+  await controls.getByRole('combobox', {name: 'Component 1 objective'}).selectOption('create-creature-tokens');
+  await controls.getByRole('button', {name: 'Add attribute'}).click();
+  await expect(controls.getByRole('combobox', {name: 'Component 2 role'})).toHaveValue('REQUIRE');
+  const submit = controls.getByRole('button', {name: 'Find composed matches'});
+  const summary = page.getByRole('region', {name: 'Completed composition'});
+  async function evaluate(name: string | null) {
+    const response = page.waitForResponse(r => r.url().endsWith('/api/v1/composition') && r.request().method() === 'POST');
+    await submit.click();
+    const result = await response;
+    expect(result.ok()).toBe(true);
+    const run = await result.json();
+    expect(result.request().postDataJSON().commander).toBe(name);
+    expect(run.report.request.commander).toBe(name);
+    await expect(summary.getByText(name ?? /No commander selected/)).toBeVisible();
+    return run.report;
+  }
+  const global = await evaluate(null);
+  expect(global.allowedIdentity).toBeNull();
+  const filter = page.getByRole('textbox', {name: 'Filter by card name'});
+  const dissenter = page.getByRole('button', {name: 'Doomed Dissenter', exact: true});
+  const detail = page.getByRole('region', {name: 'Composed result inspection'});
+  await filter.fill('Doomed Dissenter');
+  await dissenter.click();
+  await expect(detail.getByText('Deck eligibility unassessed.')).toBeVisible();
+  await expect(detail.getByText(/Color identity black/)).toBeVisible();
+  const screenshots = process.env.OBJECTIVE_FIRST_SCREENSHOTS;
+  if (screenshots) {
+    await mkdir(screenshots, {recursive: true});
+    await page.screenshot({path: join(screenshots, 'objective-first-desktop.jpg'), type: 'jpeg', quality: 86, fullPage: true});
+  }
+
+  await commander.fill('Krenko, Mob Boss');
+  await expect(controls.getByText('Find composed matches to apply the changed Commander selection.')).toBeVisible();
+  expect((await evaluate('Krenko, Mob Boss')).request.terms).toEqual(global.request.terms);
+  await page.getByRole('button', {name: /Outside scope/}).click();
+  await filter.fill('Doomed Dissenter');
+  await dissenter.click();
+  await expect(detail.getByText('Outside the selected Commander’s color identity.', {exact: true})).toBeVisible();
+  await commander.fill('Judith, the Scourge Diva');
+  expect((await evaluate('Judith, the Scourge Diva')).request.terms).toEqual(global.request.terms);
+  await filter.fill('Doomed Dissenter');
+  await dissenter.click();
+  await expect(detail.getByText('Inclusion reason', {exact: true})).toBeVisible();
+  await page.setViewportSize({width: 390, height: 850});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  if (screenshots) {
+    await page.screenshot({path: join(screenshots, 'selected-commander-narrow.jpg'), type: 'jpeg', quality: 86, fullPage: true});
+  }
+  await controls.getByRole('button', {name: 'Clear commander'}).click();
+  const cleared = await evaluate(null);
+  expect(cleared).toEqual(global);
+});

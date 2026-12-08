@@ -7,7 +7,7 @@ import dev.mtg.assistant.objectives.stateEntryEvidence
 import kotlinx.serialization.json.*
 
 /** Project shared fact decisions into discovery results; native traversal lives in PathwayExtractor. */
-fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String>,query: String?,
+fun factObjectiveReport(catalog: Catalog,commander: String?,identity: List<String>?,query: String?,
     eligibility: List<EligibilityEvidence>,counts: Map<String,Int>,extracted: PathwayExtractor,inputCards: List<String>,
     objective: String = "reanimate-own-creatures", configuration: FocusedConfiguration? = null,
     selectFact: ((MechanicalFact) -> Boolean)? = null, extraDecision: ((MechanicalFact) -> Decision?)? = null): DiscoveryReport {
@@ -110,6 +110,6 @@ fun factObjectiveReport(catalog: Catalog,commander: String,identity: List<String
         structuralSupport=support,facts=extracted.facts,mechanicalInputCards=inputCards,translationAssurance=eligibility.mapNotNull { catalog.translationAssurance(it.card) },eventOutcomes=extracted.eventOutcomes,selfReturns=extracted.selfReturns)
 }
 
-fun reanimationReport(catalog: Catalog,commander: String,identity: List<String>,query: String?,
+fun reanimationReport(catalog: Catalog,commander: String?,identity: List<String>?,query: String?,
     eligibility: List<EligibilityEvidence>,counts: Map<String,Int>,extracted: PathwayExtractor,inputCards: List<String>) =
     factObjectiveReport(catalog,commander,identity,query,eligibility,counts,extracted,inputCards)

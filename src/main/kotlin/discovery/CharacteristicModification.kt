@@ -63,7 +63,7 @@ internal fun FocusedConfiguration.Characteristics.statDecisions(fact: Mechanical
     )
 }
 
-internal fun characteristicModificationReport(catalog: Catalog, commander: String, identity: List<String>, query: String?,
+internal fun characteristicModificationReport(catalog: Catalog, commander: String?, identity: List<String>?, query: String?,
     eligibility: List<EligibilityEvidence>, counts: Map<String, Int>, extracted: PathwayExtractor, inputCards: List<String>,
     configuration: FocusedConfiguration.Characteristics): DiscoveryReport {
     val counters = counterPlacementReport(catalog, commander, identity, query, eligibility, counts, extracted, inputCards,

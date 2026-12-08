@@ -177,7 +177,7 @@ class GraveyardDiscoveryTest : FunSpec({
         nativeMill.fact.sourcePlayer shouldBe "ANY"
         rows("Reassembling Skeleton") shouldBe emptyList()
         rows("Murder") shouldBe emptyList()
-        val deaths = discover(catalog, report.commander, conventionalQuery = "name:Murder")
+        val deaths = discover(catalog, requireNotNull(report.commander), conventionalQuery = "name:Murder")
         deaths.results.single { it.card == "Murder" }.policyAcceptance shouldBe Verdict.NO_MATCH
     }
 })

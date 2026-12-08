@@ -230,9 +230,11 @@ internal class ExplorerServer(
             it.validate()
         } ?: return
         runResearch(x, invalidateDiscovery = true) { _, startedNanos ->
-            val inspected = inspectCommander(catalog, request.commander)
-            if (!inspected.selectable) return@runResearch Response(422, reportJson.encodeToJsonElement(ApiError(
-                "COMMANDER_BLOCKED", "This commander cannot be selected in this catalog.", inspected)))
+            request.commander?.let { name ->
+                val inspected = inspectCommander(catalog, name)
+                if (!inspected.selectable) return@runResearch Response(422, reportJson.encodeToJsonElement(ApiError(
+                    "COMMANDER_BLOCKED", "This commander cannot be selected in this catalog.", inspected)))
+            }
             val discovery = ComposedDiscovery(catalog, request, revision)
             val elapsed = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedNanos)
             val run = StoredComposition(discovery, elapsed)

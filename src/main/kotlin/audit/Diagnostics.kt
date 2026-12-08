@@ -108,12 +108,12 @@ private fun work(type: String) = when(type) {
     else -> "Review native fields and enclosing action; add a reusable interpreter only with positive and negative tests"
 }
 fun coverage(cards: List<CardDefinition>, report: DiscoveryReport): CoverageReport =
-    coverageChunks(sequenceOf(cards to report),report.commander,report.objective)
+    coverageChunks(sequenceOf(cards to report),requireNotNull(report.commander),report.objective)
 
 /** A catalog observation need not retain extraction for every card at the same time. */
 internal fun coverageByCard(cards: List<CardDefinition>, template: DiscoveryReport,
     project: (CardDefinition) -> DiscoveryReport): CoverageReport =
-    coverageChunks(cards.asSequence().map { listOf(it) to project(it) },template.commander,template.objective)
+    coverageChunks(cards.asSequence().map { listOf(it) to project(it) },requireNotNull(template.commander),template.objective)
 
 private fun coverageChunks(chunks: Sequence<Pair<List<CardDefinition>,DiscoveryReport>>,
     commander: String, objective: String): CoverageReport {
@@ -229,7 +229,7 @@ fun examine(cards: List<CardDefinition>, report: DiscoveryReport, benchmark: Ben
     }
     val sorted=findings.sortedWith(compareBy<Finding> { it.check }.thenBy { it.card }.thenBy { it.path })
     val roots=rootIssues(sorted,report,benchmark,cards)
-    return Examination(report.commander,sorted.groupingBy { it.check }.eachCount().toSortedMap(),sorted,roots,
+    return Examination(requireNotNull(report.commander),sorted.groupingBy { it.check }.eachCount().toSortedMap(),sorted,roots,
         roots.groupBy { it.category.name }.mapValues { (_,rs) -> rs.sumOf { it.recordCount } }.toSortedMap(),benchmark,engineeringTasks(roots),objective=report.objective)
 }
 @Serializable data class Change(val key: String, val kind: String, val before: JsonElement?, val after: JsonElement?, val attribution: List<String> = emptyList())
@@ -297,7 +297,7 @@ internal fun diffRecorded(before: DiscoveryReport, after: DiscoveryReport, oldCo
     compare("PATHWAY",oldPaths.mapValues { tree(it.value,beforeNodes) },newPaths.mapValues { tree(it.value,afterNodes) })
     fun cardClasses(r: DiscoveryReport)=r.results.filter { it.verdict == Verdict.MATCH }.groupBy { it.card }.mapValues { (_,v)-> JsonArray(v.map { it.branch.name }.distinct().sorted().map(::JsonPrimitive)) }
     compare("ACCEPTED_CARD_CLASSIFICATIONS",cardClasses(before),cardClasses(after))
-    compare("ELIGIBILITY",before.eligibility.associate { it.card to buildJsonObject { put("format",it.format.name);put("deck",it.deck.name);put("identity",reportJson.encodeToJsonElement(it.identity)) } },after.eligibility.associate { it.card to buildJsonObject { put("format",it.format.name);put("deck",it.deck.name);put("identity",reportJson.encodeToJsonElement(it.identity)) } })
+    compare("ELIGIBILITY",before.eligibility.associate { it.card to buildJsonObject { put("format",it.format.name);put("deck",it.deck?.name);put("identity",reportJson.encodeToJsonElement(it.identity)) } },after.eligibility.associate { it.card to buildJsonObject { put("format",it.format.name);put("deck",it.deck?.name);put("identity",reportJson.encodeToJsonElement(it.identity)) } })
     fun issues(r: DiscoveryReport)=r.unsupported.groupBy { "${it.card}|${it.face}|${it.path}|${it.nativeType}" }.mapValues { (_,v) -> JsonArray(v.sortedBy { it.reason }.map { reportJson.encodeToJsonElement(it) }) }
     compare("UNSUPPORTED",issues(before),issues(after))
     if(oldCoverage != null && newCoverage != null) {
@@ -322,7 +322,7 @@ internal fun diffRecorded(before: DiscoveryReport, after: DiscoveryReport, oldCo
         if(o!=r && o.verdict==r.verdict && o.contributionClassification==r.contributionClassification && decisions(o,"POLICY")==decisions(r,"POLICY") && decisions(o,"MECHANICAL")==decisions(r,"MECHANICAL") && !structureChange(o,r) && !annotationChange(o,r) && !constraintChange(o,r)) record("EXPLANATION_ONLY_CHANGED")
         if(key.substringBefore("|variant:") in ambiguous && o!=r) record("UNRESOLVED_PATHWAY_IDENTITY_CHANGE")
     }
-    return ChangeReport(before.commander,after.commander,same,changes.groupingBy { it.kind }.eachCount().toSortedMap(),changes,transitions.toSortedMap(),ambiguous,before.counts,after.counts)
+    return ChangeReport(requireNotNull(before.commander),requireNotNull(after.commander),same,changes.groupingBy { it.kind }.eachCount().toSortedMap(),changes,transitions.toSortedMap(),ambiguous,before.counts,after.counts)
 }
 fun coverageSummary(r: CoverageReport) = buildString {
     appendLine("Coverage: ${r.commander}; ${r.inputCards} cards; ${r.encounteredTypedNodes} independently encountered typed nodes; ${r.groups.size} structural groups")

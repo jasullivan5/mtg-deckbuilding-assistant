@@ -55,6 +55,7 @@ export function App() {
   const [objectives, setObjectives] = useState<Objective[]>([]);
   const [health, setHealth] = useState<Health | null>(null);
   const [commander, setCommander] = useState(judith);
+  const [compositionCommander, setCompositionCommander] = useState('');
   const [objective, setObjective] = useState(creatureDeaths);
   const [compositionMode, setCompositionMode] = useState(false);
   const [composing, setComposing] = useState(false);
@@ -188,7 +189,7 @@ export function App() {
         <button aria-pressed={compositionMode} disabled={composing || !!busy} onClick={() => setCompositionMode(true)}>Compose objectives</button>
       </nav>
       {compositionMode && <Suspense fallback={<p role="status">Loading composition controls…</p>}>
-        <ComposedDiscovery commander={commander} setCommander={value => {changed(); setCommander(value);}}
+        <ComposedDiscovery commander={compositionCommander} setCommander={setCompositionCommander}
           objectives={objectives} selectedObjective={objective} onRunning={value => {if (value) changed(); setComposing(value);}}/>
       </Suspense>}
       <div hidden={compositionMode}>

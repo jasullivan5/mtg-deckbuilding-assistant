@@ -20,7 +20,7 @@ The running application and live Git are the living sources of product direction
 
 | Available today | Detail and evidence |
 | --- | --- |
-| Discover: six focused queries, bounded composition, readable findings and prerequisites | [Explorer](docs/EXPLORER.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) |
+| Discover: six focused queries, Commander-first and objective-first composition, readable findings and prerequisites | [Explorer](docs/EXPLORER.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) |
 | Progress: representation, bounded commander selection, objective reach, scoped trust and historical gains | [Progress](docs/RESEARCH_PROGRESS.md), [global coverage](docs/GLOBAL_COMMANDER_COVERAGE.md), [verification coverage](docs/VERIFICATION_COVERAGE.md) |
 | Complete printed-payment comparison and phased examination, including two recorded Explicit tap-payment failures | [Cost fidelity](docs/ACTIVATION_COST_FIDELITY.md), [latest examination](docs/PRODUCT_STUDIO_COST_EXAMINATION.md) |
 | Curated fresh native scenarios in **Developer research index** | [Mechanical Verification Lab](docs/MECHANICAL_VERIFICATION_LAB.md); specified positions, not deck simulation |
