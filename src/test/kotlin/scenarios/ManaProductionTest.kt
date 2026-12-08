@@ -42,6 +42,7 @@ class ManaProductionTest : FunSpec({
         facts("Ancient Ziggurat").single().manaProduction?.restriction shouldBe ManaRestriction.CreatureSpellsOnly.description
         facts("Pitiless Plunderer") shouldBe emptyList()
         facts("Cultivate") shouldBe emptyList()
+        facts("Foundry Inspector") shouldBe emptyList()
         facts("Abundant Growth") shouldBe emptyList()
         PathwayExtractor().extract(listOf(card("Sol Ring"))).facts.none { it.manaProduction != null } shouldBe true
     }
@@ -66,6 +67,22 @@ class ManaProductionTest : FunSpec({
         g.bothPass().error shouldBe null
         g.state.resourceManaPool(g.player1).black shouldBe 3
         g.state.resourceManaPool(g.player2).total shouldBe 0
+    }
+
+    test("a native cast trigger adds its mana on resolution for its controller") {
+        val birgi = card("Birgi, God of Storytelling")
+        val ornithopter = card("Ornithopter")
+        verdict(birgi.name, ManaColor.RED) shouldBe Verdict.MATCH
+        val g = scenarioDriver(birgi, ornithopter)
+        g.putCreatureOnBattlefield(g.player1, birgi.name)
+        val spell = g.putCardInHand(g.player1, ornithopter.name)
+        g.submit(CastSpell(g.player1, spell, paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
+        g.stackSize shouldBe 2
+        g.state.resourceManaPool(g.player1).total shouldBe 0
+        g.bothPass().error shouldBe null
+        g.state.resourceManaPool(g.player1).red shouldBe 1
+        g.state.resourceManaPool(g.player2).total shouldBe 0
+        g.stackSize shouldBe 1
     }
 
     test("native colored choice keeps the spending restriction on the resulting unit") {

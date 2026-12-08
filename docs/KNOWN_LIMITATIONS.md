@@ -1,5 +1,7 @@
 # Current research boundaries
 
+Direct mana production supports native fixed output, known color choices and bounded amounts. Commander- and state-dependent colors, unresolved recipients and insufficiently bounded amounts remain uncertain. The configured objective leaves ability grants, mana modifiers, token creation, extra land plays and cost reductions as separate relationships. [Mana production](MANA_PRODUCTION.md)
+
 Commander candidate exploration covers integrated physical cards recognized by the existing single-commander gate. It displays own objective contributions and compatible pool counts separately. Source-only cards, unsupported configurations, cards with unresolved full identity, and contextual deck performance remain outside the confirmed compatible pool. [Commander candidate exploration](COMMANDER_CANDIDATE_EXPLORATION.md)
 
 Commander-independent composition evaluates integrated physical roots with confirmed Commander-format legality and excludes basic lands. Deck eligibility remains unassessed until a commander is selected. Cards outside the integrated catalog and cards whose format legality remains unresolved are outside the evaluated population. Erroneous or incomplete color identity can still limit later deck eligibility. [Objective-first discovery](OBJECTIVE_FIRST_DISCOVERY.md)
