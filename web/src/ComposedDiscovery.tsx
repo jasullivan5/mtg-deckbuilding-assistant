@@ -362,7 +362,7 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
   return <>
     <section className="controls composition-controls" aria-label="Composed discovery controls">
       <form onSubmit={e => { e.preventDefault(); void submit(); }}>
-        <div className="actions">
+        <div className="actions composition-commander">
           <label>Commander<input value={commander} onChange={e => setCommander(e.target.value)}
             placeholder="No commander selected" aria-describedby="composition-population"
             maxLength={200} disabled={busy} list="composition-commanders"/></label>

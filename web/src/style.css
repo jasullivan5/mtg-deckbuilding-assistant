@@ -101,6 +101,8 @@ input, select { display: block; width: 100%; margin-top: 7px; background: #101b2
 .discovery-modes { margin-bottom: 16px; }
 .discovery-modes [aria-pressed=true] { border-color: #b6d9c3; background: #2a4246; }
 .composition-controls form { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.composition-commander { align-items: end; }
+.composition-commander label { flex: 0 1 21rem; min-width: 0; }
 .composition-controls fieldset { margin: 0; min-width: 0; border: 1px solid #42575c; border-radius: 8px; padding: 12px; }
 .composition-controls legend { color: #c2e3d5; padding-inline: 6px; }
 .composition-controls fieldset p { margin: 0 0 10px; }
