@@ -1,0 +1,150 @@
+{
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "snapshot": "oracle-cards-20261026210159.jsonl.gz",
+  "snapshotSha256": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "controls": {
+    "Divination": {
+      "expectation": "Draw two for the caster at resolution.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/Divination.kt",
+      "nativeLfSha256": "d30633d5ce8d320839be11fae733eddaa228f585f82963748d66a1d4cf22357c",
+      "source": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "id": "cb3b35b8-f321-46d8-a441-6b9a6efa9021",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api",
+        "oracle_text": "Draw two cards."
+      }
+    },
+    "Faithless Looting": {
+      "expectation": "Draw two before a separate instruction to discard two.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/dka/cards/FaithlessLooting.kt",
+      "nativeLfSha256": "3189d4dc2e5dc08c4c59f89dcd662039e8cff0b37670036c84a5f181623c9876",
+      "source": {
+        "oracle_id": "3d6fa57a-aa53-4b5c-b8af-a7612c823117",
+        "id": "fc019ffa-4461-4f3d-ab8d-e4d20e77ca0c",
+        "scryfall_uri": "https://scryfall.com/card/soc/244/faithless-looting?utm_source=api",
+        "oracle_text": "Draw two cards, then discard two cards.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+      }
+    },
+    "Sign in Blood": {
+      "expectation": "The chosen player draws two and separately loses two life.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/SigninBlood.kt",
+      "nativeLfSha256": "ac9efcba1bbf7bb1b6d0067d0ef44e9693513681153b5fbd8b751d6243a28c22",
+      "source": {
+        "oracle_id": "c6207f6a-a624-4754-88f5-dbe700c841ff",
+        "id": "b89d9372-8682-4a61-a003-8bccfbb6cbb4",
+        "scryfall_uri": "https://scryfall.com/card/dsc/156/sign-in-blood?utm_source=api",
+        "oracle_text": "Target player draws two cards and loses 2 life."
+      }
+    },
+    "Phyrexian Arena": {
+      "expectation": "Controller draws one and loses one on their upkeep.",
+      "nativePath": "mtg-sets/2000-2002/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/apc/cards/PhyrexianArena.kt",
+      "nativeLfSha256": "eff126a30762c7408a9d7412ce3213d425471385149fbda2b1740644d520454c",
+      "source": {
+        "oracle_id": "ee579a32-a048-4335-b966-231ba731cdea",
+        "id": "0784b6f0-9ebf-43d2-ba0f-a6bc93ba0c48",
+        "scryfall_uri": "https://scryfall.com/card/fdn/180/phyrexian-arena?utm_source=api",
+        "oracle_text": "At the beginning of your upkeep, you draw a card and lose 1 life."
+      }
+    },
+    "Revitalize": {
+      "expectation": "The caster gains three and draws one through separate operations.",
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m19/cards/Revitalize.kt",
+      "nativeLfSha256": "7ee2bf7937a7dc1404cb64fbd19cbd6d1a6a19501f9da3f844c768b76f44c4fd",
+      "source": {
+        "oracle_id": "b1385b03-cb4b-4812-857f-7421f1df39af",
+        "id": "3a9fb75e-c8e5-417b-83d4-5105af9c66c1",
+        "scryfall_uri": "https://scryfall.com/card/khm/23/revitalize?utm_source=api",
+        "oracle_text": "You gain 3 life.\nDraw a card."
+      }
+    },
+    "Healing Salve": {
+      "expectation": "One chosen mode lets target player gain three; the other prevents damage.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/HealingSalve.kt",
+      "nativeLfSha256": "5a7f04060751d145e8c6ae0965028bc415b7cdc1b6b01d4c4c24d77876b4e053",
+      "source": {
+        "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+        "id": "0ff82aba-9022-4eff-a6dc-67365360d646",
+        "scryfall_uri": "https://scryfall.com/card/dvd/14/healing-salve?utm_source=api",
+        "oracle_text": "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn."
+      }
+    },
+    "Wall of Hope": {
+      "expectation": "Its damage trigger can gain life from the captured amount.",
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lgn/cards/WallofHope.kt",
+      "nativeLfSha256": "df3339906bc8bb16f7c1558b9917754eb5d961cc7aeb3353ef3d2b9c39594b27",
+      "source": {
+        "oracle_id": "e43055c7-2245-4544-b0b4-ee30dc1ebf14",
+        "id": "b463b3e1-e314-4a65-a89e-0712f630b016",
+        "scryfall_uri": "https://scryfall.com/card/lgn/24/wall-of-hope?utm_source=api",
+        "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt damage, you gain that much life."
+      }
+    },
+    "Elixir of Immortality": {
+      "expectation": "Activate for five life and a separate shuffle.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m11/cards/ElixirofImmortality.kt",
+      "nativeLfSha256": "86b526fe9fd7f4d57d2d8de8e92316475531841d935b9804090a159866515ab7",
+      "source": {
+        "oracle_id": "204b71fc-4d5f-40dd-903d-56c733171d84",
+        "id": "6741ab27-9e1f-4aa5-96b9-b450eda7c5c2",
+        "scryfall_uri": "https://scryfall.com/card/c21/243/elixir-of-immortality?utm_source=api",
+        "oracle_text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library."
+      }
+    },
+    "Demonic Tutor": {
+      "expectation": "Search puts a card into hand without drawing.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/DemonicTutor.kt",
+      "nativeLfSha256": "1d1abd8434a56a82af0f32a4b27311fe1088a540cc7a5234d4ee50aa7e9e600b",
+      "source": {
+        "oracle_id": "82004860-e589-4e38-8d61-8c0210e4ea39",
+        "id": "a24b4cb6-cebb-428b-8654-74347a6a8d63",
+        "scryfall_uri": "https://scryfall.com/card/cmm/150/demonic-tutor?utm_source=api",
+        "oracle_text": "Search your library for a card, put that card into your hand, then shuffle."
+      }
+    },
+    "Mind Spring": {
+      "expectation": "The caster draws a quantity set by X.",
+      "nativePath": "mtg-sets/2024/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/blb/cards/MindSpring.kt",
+      "nativeLfSha256": "2048f6b07d265e59ec63a63792c1e42a3c62d38e879d5a77e0e636b35c91cb15",
+      "source": {
+        "oracle_id": "3428287b-cfd5-45bc-b5f9-1e3f5a425a68",
+        "id": "e7e7d174-eb7c-41ad-a241-cfbfdc71e3a7",
+        "scryfall_uri": "https://scryfall.com/card/blb/389/mind-spring?utm_source=api",
+        "oracle_text": "Draw X cards."
+      }
+    },
+    "Zulaport Cutthroat": {
+      "expectation": "Death trigger loses opposing life and separately gains controller life.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bfz/cards/ZulaportCutthroat.kt",
+      "nativeLfSha256": "c833fae638092582d9b08011bbb8bbcec4641f13ccb9a68628cf7ccc8a95ed15",
+      "source": {
+        "oracle_id": "76b003e0-15af-4f22-bdf2-1ade5430964a",
+        "id": "c43609fb-3cee-44e0-98d0-3ecaba1d5767",
+        "scryfall_uri": "https://scryfall.com/card/soc/233/zulaport-cutthroat?utm_source=api",
+        "oracle_text": "Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life."
+      }
+    },
+    "Vampire Nighthawk": {
+      "expectation": "Intrinsic lifelink alone is outside direct-effect admission.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/zen/cards/VampireNighthawk.kt",
+      "nativeLfSha256": "119324342e8682cd69625b5251ac7031915aa0897f01b1b90bc904e199b757d9",
+      "source": {
+        "oracle_id": "feb244f8-bcb1-44cf-9940-2719221a7309",
+        "id": "7aff07f9-9528-4149-9af0-f4e3c66c9dc5",
+        "scryfall_uri": "https://scryfall.com/card/fdn/757/vampire-nighthawk?utm_source=api",
+        "oracle_text": "Flying\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)"
+      }
+    },
+    "Howling Mine": {
+      "expectation": "The active player draws a card under untapped condition; controller identity is unresolved.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/HowlingMine.kt",
+      "nativeLfSha256": "21cfc77bfdf217cdc60dd9ca8c50381631006ddac26d0a5768885a5daf4c2db2",
+      "source": {
+        "oracle_id": "d26b27db-a567-4631-b4b6-7294222fbdd1",
+        "id": "cdae9939-03a4-4561-92cd-01f498d29a7a",
+        "scryfall_uri": "https://scryfall.com/card/c16/257/howling-mine?utm_source=api",
+        "oracle_text": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card."
+      }
+    }
+  }
+}
