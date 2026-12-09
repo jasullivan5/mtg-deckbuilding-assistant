@@ -96,6 +96,10 @@ Files below are relative to `src/main/kotlin/`.
 | Translation assurance | `extensions/TranslationAssurance.kt`, packaged `translation-assurance.json`; exact definition/implementation/evidence bundle and independent-approval checks |
 | Diagnostics and frozen reviews | `audit/Diagnostics.kt`, `RootDiagnostics.kt`, `Benchmark.kt`, `CrossObjective.kt`; coverage, inconsistencies, comparisons and report differences |
 
+### Player event generation in composition
+
+The shared walker exposes direct draw and life-gain pathways when a composition requests either configuration. The adapter retains an existing trigger outcome where available and uses the same recipient, branch and amount evidence for other supported actions. Both configurations share extraction and differ by native operation kind and minimum. [Card draw and life gain](PLAYER_EVENT_OBJECTIVES.md)
+
 ### Mana production in composition
 
 The shared walker can retain a typed direct mana fact when a composition requests the mana objective. The fact records the native operation, recipient, choice semantics, shared amount bounds, branch and spending restrictions. The configured objective applies its color and minimum to a single fact. Existing grants and resource-creation evidence remain separately inspectable. A commander’s candidate pool uses the same existing scoped-card aggregation. [Mana production](MANA_PRODUCTION.md)

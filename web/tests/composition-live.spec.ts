@@ -234,3 +234,35 @@ test('mana composition shows gross colorless output and activation cost on the s
   await page.getByRole('textbox', {name: 'Filter by commander name'}).fill('Krenko, Mob Boss');
   await expect(page.getByRole('button', {name: 'Krenko, Mob Boss', exact: true})).toContainText('confirmed compatible cards');
 });
+
+test('draw and life gain show separate native operations on desktop and narrow layouts', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Compose objectives'}).click();
+  const editor = page.getByRole('region', {name: 'Composed discovery controls'});
+  await editor.getByRole('combobox', {name: 'Component 1 objective'}).selectOption('configure-draw');
+  await editor.getByRole('button', {name: 'Add objective'}).click();
+  await editor.getByRole('combobox', {name: 'Component 2 objective'}).selectOption('configure-life-gain');
+  await editor.getByRole('combobox', {name: 'Component 2 role'}).selectOption('REQUIRE');
+  await editor.getByRole('combobox', {name: 'Component 2 minimum life gained'}).selectOption('3');
+  await editor.getByRole('button', {name: 'Find composed matches'}).click();
+  const run = page.getByRole('region', {name: 'Completed composition'});
+  await expect(run.getByText('Require Gain at least 3 life')).toBeVisible({timeout: 125_000});
+  await page.getByRole('textbox', {name: 'Filter by card name'}).fill('Revitalize');
+  await page.getByRole('button', {name: 'Revitalize', exact: true}).click();
+  const detail = page.getByRole('region', {name: 'Composed result inspection'});
+  await expect(detail.getByText('Draw 1 card · MATCH')).toBeVisible();
+  await expect(detail.getByText('Gain 3 life · MATCH')).toBeVisible();
+  await expect(detail.getByText('Recipient: you.').first()).toBeVisible();
+  const directory = process.env.PLAYER_EVENT_SCREENSHOTS;
+  if (directory) {
+    await mkdir(directory, {recursive: true});
+    await page.screenshot({path: join(directory, 'draw-life-desktop.jpg'), quality: 87, fullPage: true});
+    await page.setViewportSize({width: 390, height: 850});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.screenshot({path: join(directory, 'draw-life-narrow.jpg'), quality: 87, fullPage: true});
+  }
+  await page.getByRole('button', {name: 'Commander candidates', exact: true}).click();
+  await expect(page.getByRole('button', {name: 'Next commanders'})).toBeEnabled({timeout: 20_000});
+  await page.getByRole('textbox', {name: 'Filter by commander name'}).fill('Kenrith, the Returned King');
+  await expect(page.getByRole('button', {name: 'Kenrith, the Returned King', exact: true})).toContainText('confirmed compatible cards');
+});

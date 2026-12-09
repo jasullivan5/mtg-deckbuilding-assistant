@@ -121,6 +121,11 @@ fun researchCommand(args: List<String>, catalog: () -> Catalog, out: (String)->U
     val text = when(command) {
         "resource-chain" -> reportJson.encodeToString(dev.mtg.assistant.discovery.ResourceChainReport.serializer(),
             dev.mtg.assistant.discovery.resourceChainCommand(options,catalog(),revision))
+        "player-event-census" -> {
+            require(options.keys == setOf("--output"))
+            reportJson.encodeToString(dev.mtg.assistant.discovery.PlayerEventCensus.serializer(),
+                dev.mtg.assistant.discovery.playerEventCensus(catalog(), revision))
+        }
         "mana-production-census" -> {
             require(options.keys == setOf("--output"))
             reportJson.encodeToString(dev.mtg.assistant.discovery.ManaProductionCensus.serializer(),

@@ -22,6 +22,8 @@ fun factObjectiveReport(catalog: Catalog,commander: String?,identity: List<Strin
         return creatureStateReport(catalog, commander, identity, query, eligibility, counts, extracted, inputCards, configuration)
     if (configuration is FocusedConfiguration.Mana)
         return manaProductionReport(catalog, commander, identity, query, eligibility, counts, extracted, inputCards, configuration)
+    if (configuration is FocusedConfiguration.PlayerEvent)
+        return playerEventReport(catalog, commander, identity, query, eligibility, counts, extracted, inputCards, configuration)
     val tokens=objective=="create-creature-tokens"
     val tokenConfiguration = configuration as? FocusedConfiguration.Tokens
     val genericTokens = tokenConfiguration != null && tokenConfiguration.tokenType != CreatedTokenType.CREATURE

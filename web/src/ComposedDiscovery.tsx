@@ -56,7 +56,8 @@ type CreatureStateConfiguration = {
 };
 const manaColors = {ANY: 'Any mana', WHITE: 'White', BLUE: 'Blue', BLACK: 'Black', RED: 'Red', GREEN: 'Green', COLORLESS: 'Colorless'};
 type ManaConfiguration = {type: 'mana'; color: keyof typeof manaColors; minimum: number};
-type Configuration = ManaConfiguration | TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration | KeywordConfiguration | CreatureStateConfiguration;
+type PlayerEventConfiguration = {type: 'player-event'; event: 'DRAW' | 'GAIN_LIFE'; minimum: number};
+type Configuration = PlayerEventConfiguration | ManaConfiguration | TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration | KeywordConfiguration | CreatureStateConfiguration;
 type Component = {type: 'focused'; objective: string} | {type: 'configured'; configuration: Configuration} | {type: 'attribute'; selector: Selector};
 type Term = {role: Role; component: Component};
 type EditorTerm = {id: number; role: Role; kind: 'focused' | 'attribute'; value: string; configuration?: Configuration};
@@ -66,6 +67,8 @@ const defaultCharacteristics: CharacteristicConfiguration = {
   type: 'characteristics', characteristic: 'POWER', direction: 'INCREASE', recipient: 'CONTROLLED', duration: 'ANY',
 };
 const defaultKeywords: KeywordConfiguration = {type: 'keywords', capability: 'FLYING', modification: 'GRANT', recipient: 'CONTROLLED', duration: 'ANY'};
+const defaultDraw: PlayerEventConfiguration = {type: 'player-event', event: 'DRAW', minimum: 1};
+const defaultLifeGain: PlayerEventConfiguration = {type: 'player-event', event: 'GAIN_LIFE', minimum: 1};
 const defaultMana: ManaConfiguration = {type: 'mana', color: 'ANY', minimum: 1};
 const defaultCreatureState: CreatureStateConfiguration = {type: 'creature-state', characteristic: 'POWER', threshold: 4, modes: ['CONTRIBUTES', 'DEPENDS']};
 const defaultDeaths: DeathConfiguration = {type: 'deaths', token: 'ANY', modes: ['GENERATES', 'RESPONDS', 'SUPPLIES']};
@@ -109,6 +112,10 @@ function configuredLabel(configuration: Configuration) {
     const color = configuration.color === 'ANY' ? '' : `${manaColors[configuration.color].toLowerCase()} `;
     const amount = configuration.minimum > 1 ? `at least ${configuration.minimum} ` : '';
     return `Add ${amount}${color}mana to my mana pool`;
+  }
+  if (configuration.type === 'player-event') {
+    const amount = configuration.minimum === 1 ? 'one or more' : `at least ${configuration.minimum}`;
+    return configuration.event === 'DRAW' ? `Draw ${amount} cards` : `Gain ${amount} life`;
   }
   const subtype = configuration.subtype === 'ANY' ? '' : `${subtypes[configuration.subtype]} `;
   const type = configuration.tokenType === 'ANY' ? '' : `${tokenTypes[configuration.tokenType].toLowerCase()} `;
@@ -161,6 +168,17 @@ function ConfigurationEditor({configuration, index, onChange}: {
     </select></label>
     <p className="hint">Count mana added by one operation, before accounting for its costs.</p>
   </div>;
+  if (configuration.type === 'player-event') {
+    const draw = configuration.event === 'DRAW';
+    return <div className="composition-properties">
+      <label>{draw ? 'Minimum cards drawn' : 'Minimum life gained'}<select
+        aria-label={`Component ${index} ${draw ? 'minimum cards drawn' : 'minimum life gained'}`} value={configuration.minimum}
+        onChange={e => onChange({...configuration, minimum: Number(e.target.value)})}>
+        {Array.from({length: draw ? 6 : 10}, (_, i) => <option key={i + 1}>{i + 1}</option>)}
+      </select></label>
+      <p className="hint">{draw ? 'Count cards you can draw from one operation.' : 'Count life you can gain from one operation.'}</p>
+    </div>;
+  }
   if (configuration.type === 'deaths') return <div className="composition-properties">
     <div className="composition-property-fields">
       {property('Dying creature', configuration.token, deathSubjects, token => onChange({...configuration, token}))}
@@ -442,6 +460,8 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                     : value === 'configure-characteristics' ? defaultCharacteristics
                     : value === 'configure-keywords' ? defaultKeywords
                     : value === 'configure-creature-state' ? defaultCreatureState
+                    : value === 'configure-draw' ? defaultDraw
+                    : value === 'configure-life-gain' ? defaultLifeGain
                     : value === 'configure-mana' ? defaultMana : undefined});
                 }}>
                 {options[term.kind].map(([id, name]) => <option value={id} key={id}
@@ -449,6 +469,8 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                 {term.kind === 'focused' && <optgroup label="Configure an objective">
                   <option value="configure-tokens">Configure token creation</option>
                   <option value="configure-mana">Configure mana production</option>
+                  <option value="configure-draw">Configure card draw</option>
+                  <option value="configure-life-gain">Configure life gain</option>
                   <option value="configure-counters">Configure counter placement</option>
                   <option value="configure-creature-state">Configure creature power or toughness state</option>
                   <option value="configure-keywords">Configure creature keyword modification</option>

@@ -34,7 +34,8 @@ private data class Frame(val targets: List<TargetRequirement>, val tokenControll
     val counterTargetIteration: Boolean = false, val classAvailability: ClassAvailability? = null,
     val numericContext: Boolean = true, val independentDeathPrerequisite: IndependentPopulationPrerequisite? = null,
     val populationContext: Boolean = true, val groupCounterRecipient: GroupCounterRecipient? = null,
-    val directOperationGroup: GroupOperationRecipient? = null, val directOperationBranch: Verdict? = null)
+    val directOperationGroup: GroupOperationRecipient? = null, val directOperationBranch: Verdict? = null,
+    val directPlayerEventMode: Pair<String, Verdict>? = null)
 private data class Removal(val effect: Effect, val target: EffectTarget?, val operation: String, val magnitude: Int? = null, val prerequisites: List<String> = emptyList(), val confidence: Verdict = Verdict.MATCH)
 private fun removal(e: Effect): Removal? = when(e) {
     is MoveToZoneEffect -> when {
@@ -217,7 +218,8 @@ internal fun deathDependency(c: Condition): Pair<Verdict,ObjectScope> = when(c) 
 /** Native objects in, individual operations out. No card names or Oracle text are inspected. */
 class PathwayExtractor(private val inspectCardEntries: Boolean = false, private val inspectStateDependencies: Boolean = false,
                        private val inspectCounters: Boolean = false, private val inspectKeywordRecipients: Boolean = false, private val inspectCharacteristicStates: Boolean = false,
-                       private val inspectManaProduction: Boolean = false) {
+                       private val inspectManaProduction: Boolean = false, private val inspectPlayerEvents: Boolean = false) {
+    internal val playerEventPaths = mutableListOf<PlayerEventPath>()
     val counterPlacements = mutableListOf<CounterPlacement>()
     internal val counterGroupContexts = mutableMapOf<Pair<String, String>, Pair<GroupOperationRecipient, Verdict>>()
     internal val counterSourceTypes = mutableMapOf<Pair<String, String>, Set<CardType>>()
@@ -272,7 +274,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         tokenSubjects.clear(); keywordRecipients.clear()
         creatureStateTokenBases.clear(); creatureStateTokenContexts.clear(); characteristicDependencies.clear()
         pathways.clear(); actions.clear(); unsupported.clear(); structuralSupport.clear(); facts.clear(); eventOutcomes.clear(); selfReturns.clear(); stateDependencies.clear()
-        deathTriggerDeclarations.clear()
+        deathTriggerDeclarations.clear(); playerEventPaths.clear()
         for(c in cards) { card=c; inspectDefinition(c,"front") }
         if (inspectStateDependencies || actions.any { it.populationPrerequisites.isNotEmpty() }) linkConditionalBranches()
         return this
@@ -1739,6 +1741,43 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             effect.toughnessModifier, duration, recipient, frame.assumptions, group?.excludesSource == true, group?.id)
     }
 
+    private fun recordPlayerEvent(effect: Effect, kind: PlayerEventKind, amount: DynamicAmount, target: EffectTarget,
+        path: String, frame: Frame, numbers: QuantitySequence?, outcome: EventOutcome?) {
+        if (grantedSource || frame.resolutionCost) return
+        val (recipient, binding) = eventOperationRecipient(target, frame, false)
+        val requirement = targetRequirement(target, frame)
+        val announcementTarget = frame.rootTargetSelection && requirement != null && frame.targets.singleOrNull() == requirement
+        val chosenPlayer = (requirement as? TargetPlayer)?.takeIf { announcementTarget && it.permitsChoosingController() }
+        val receiver = when {
+            requirement != null -> when {
+                chosenPlayer != null -> Verdict.MATCH
+                announcementTarget && requirement is TargetOpponent -> Verdict.NO_MATCH
+                else -> Verdict.UNKNOWN
+            }
+            recipient == "YOU" || recipient == "ANY" -> Verdict.MATCH
+            recipient == "OPPONENT" -> Verdict.NO_MATCH
+            else -> Verdict.UNKNOWN
+        }
+        val trigger = outcome?.quantityEvidence ?: quantityEvidence(amount, frame)
+        val capture = (amount as? DynamicAmount.VariableReference)?.let { numbers?.captures?.get(it.variableName) }
+            ?.takeIf { it.unresolved == null && frame.numericContext && !frame.delayed }
+        val bounds = capture?.bounds ?: trigger?.bounds ?: amountBounds(amount)
+        val branch = frame.directPlayerEventMode?.takeIf { it.first == path }?.second ?: operationBranchSupport(frame)
+        val confidence = all(listOf(branch, outcome?.confidence ?: Verdict.MATCH,
+            if (!frame.rootTargetSelection || frame.iteration != null || actionKind == "STATE_TRIGGERED" ||
+                (actionNative as? JsonObject)?.get("controlledByTriggeringEntityController") == JsonPrimitive(true))
+                Verdict.UNKNOWN else Verdict.MATCH))
+        val production = PlayerEventProduction(kind, amount, bounds,
+            if (chosenPlayer != null) binding.copy(requirement = chosenPlayer) else binding, receiver,
+            confidence, frame.optional, capture?.checkpoint ?: trigger?.checkpoint?.name ?: "RESOLUTION")
+        val requirements = (outcome?.prerequisites ?: frame.assumptions) + listOfNotNull(
+            "You must be a legal target on announcement and remain legal on resolution.".takeIf { chosenPlayer != null },
+            "The optional operation must be chosen.".takeIf { frame.optional },
+            capture?.let { "Reads the native value stored at ${it.path}." })
+        playerEventPaths += PlayerEventPath(card.name, face, actionId, path, production, requirements,
+            outcome?.native ?: effect.tree(), circumstances("EFFECT", ObjectScope(battlefield = false, actor = frame.actor), frame), outcome)
+    }
+
     private fun recordManaProduction(effect: Effect, path: String, frame: Frame) {
         if (grantedSource || frame.resolutionCost) return
         val recipient = if (effect is AddManaOfChoiceEffect) playerScope(effect.recipient, frame) else frame.actor
@@ -1788,6 +1827,9 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 quantityEvidence = quantityEvidence(e.count, frame),
                 independentPopulationPrerequisite = independentDeathPrerequisite(path, frame, recipient == "YOU"))
         }
+        if (inspectPlayerEvents && e is DrawCardsEffect)
+            recordPlayerEvent(e, PlayerEventKind.DRAW, e.count, e.target, path, frame, numbers,
+                eventOutcomes.lastOrNull()?.takeIf { it.actionId == actionId && it.path == path && it.kind == OutcomeKind.DRAW_CARDS })
         if(e is CreateTokenBatchEffect) {
             val controller=e.controller?.let { playerScope(it,frame) } ?: frame.actor
             support(path,e,SupportStatus.SUPPORTED,"One creation event; each native group retains its own characteristics/quantity and shared receiver")
@@ -1871,12 +1913,17 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 val parent=rootEffect; rootEffect=m.effect
                 val branch=frame.copy(returnGuard=Verdict.UNKNOWN,outcomeGuard=Verdict.UNKNOWN,targets=frame.targets+m.targetRequirements,
                     assumptions=frame.assumptions+"Mode $i selected; chooseCount=${e.chooseCount}; mode mana=${m.additionalManaCost}; extra-mode cost=${e.additionalCostPerExtraMode}",movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap())
+                val directPlayerEventMode = if (inspectPlayerEvents && actionKind == "SPELL" && path == "script.spellEffect" &&
+                    e.chooseCount == 1 && e.minChooseCount == 1 && e.dynamicChooseCount == null &&
+                    e.dynamicMinChooseCount == null && !e.allowRepeat && !e.chooseAllIfBlightPaid &&
+                    !e.excludePreviouslyChosenModes && !e.excludeModesChosenThisTurn)
+                    "$path.modes[$i].effect" to operationBranchSupport(frame) else null
                 if(actionKind=="SPELL" && path=="script.spellEffect") {
                     val costs=m.additionalCosts ?: baseCastingCosts
                     costs.forEachIndexed { j,c -> castingCost(c,if(m.additionalCosts==null) "script.additionalCosts[$j]" else "$path.modes[$i].additionalCosts[$j]",branch.copy(assumptions=branch.assumptions+"Mode costs override base costs when present")) }
                     support("$path.modes[$i]",m,SupportStatus.SUPPORTED,"Root spell mode cost and target association interpreted; this is not a claim that every child effect is supported")
                 } else if(m.additionalCosts!=null || m.additionalManaCost!=null) issue("$path.modes[$i]",m,"Nested/non-casting mode cost activation semantics unresolved; no casting cost inferred")
-                walk(m.effect,"$path.modes[$i].effect",branch)
+                walk(m.effect,"$path.modes[$i].effect",branch.copy(directPlayerEventMode = directPlayerEventMode))
                 rootEffect=parent
                 }
             }
@@ -2052,6 +2099,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             }
             is LoseLifeEffect, is GainLifeEffect -> {
                 val operation = recordPlayerOperation(e, path, frame)
+                if (inspectPlayerEvents && e is GainLifeEffect)
+                    recordPlayerEvent(e, PlayerEventKind.GAIN_LIFE, e.amount, e.target, path, frame, numbers, operation)
                 if (operation != null && operation.recipient != "UNKNOWN" && operation.positiveQuantity != Verdict.UNKNOWN)
                     support(path, e, SupportStatus.SUPPORTED, "Direct life change retains its native player and fixed amount")
                 else issue(path, e, "Effect not interpreted; native action retained (may contain further capabilities)")
