@@ -12,6 +12,10 @@ In counter placement, power or toughness modification, and keyword modification,
 | Creature keyword modification | Specific battlefield keyword. Grant or remove. Your creatures, opposing creatures, or either. Any supported duration, until end of turn, or ongoing. | Changes from resolving instructions and bounded static abilities. |
 | Creature characteristic state | A creature you control with power or toughness at least 1–12. | A pathway that can reach the threshold, a mechanic that requires it, or either. |
 
+## Direct mana production
+
+Choose **Configure mana production** in Compose objectives. Set the mana type and the minimum number of units from one operation. The default matches positive output for you. A color-specific minimum applies to that color within the same native choice. Compose can combine the result with printed attributes, Treasure creation, or another focused objective. [Mana production](MANA_PRODUCTION.md)
+
 ## Try these searches
 
 1. Include Treasure and Require Creature token creation. **Magma Opus** can qualify through the activation that creates Treasure and the spell that creates an Elemental. Selecting Creature and Treasure inside a single component instead rejects both paths because neither token meets both properties.

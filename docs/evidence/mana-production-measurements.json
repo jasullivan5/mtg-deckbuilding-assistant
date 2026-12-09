@@ -1,0 +1,986 @@
+{
+  "health": {
+    "status": "ready",
+    "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+    "engineMode": "app-stable",
+    "applicationRevision": "c6c316d1100e8a698c89b4916e48402b985f44ff"
+  },
+  "queries": {
+    "any": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 1458,
+        "UNRESOLVED": 21961,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 0,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 601172,
+      "responseMs": 24489,
+      "extractionMs": 21485,
+      "exportBytes": 15798827,
+      "sha256": "a130cf48f2af56dc8455bb247a52fde203ddd5f406986505d240987a9ca61cb0",
+      "details": {
+        "Sol Ring": {
+          "status": "CONFIRMED",
+          "ms": 58,
+          "bytes": 9116,
+          "scopes": [
+            {
+              "family": "AddColorlessMana",
+              "choice": "FIXED",
+              "colors": [
+                "COLORLESS"
+              ],
+              "colorDescription": "colorless",
+              "amount": {
+                "lower": 2,
+                "upper": 2
+              },
+              "amountDescription": "2",
+              "receiver": "YOU",
+              "chooser": null,
+              "restriction": null,
+              "expiry": "END_OF_TURN",
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Dark Ritual": {
+          "status": "CONFIRMED",
+          "ms": 24,
+          "bytes": 8817,
+          "scopes": [
+            {
+              "family": "AddMana",
+              "choice": "FIXED",
+              "colors": [
+                "BLACK"
+              ],
+              "colorDescription": "black",
+              "amount": {
+                "lower": 3,
+                "upper": 3
+              },
+              "amountDescription": "3",
+              "receiver": "YOU",
+              "chooser": null,
+              "restriction": null,
+              "expiry": "END_OF_TURN",
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Birgi, God of Storytelling": {
+          "status": "CONFIRMED",
+          "ms": 26,
+          "bytes": 21330,
+          "scopes": [
+            {
+              "family": "AddMana",
+              "choice": "FIXED",
+              "colors": [
+                "RED"
+              ],
+              "colorDescription": "red",
+              "amount": {
+                "lower": 1,
+                "upper": 1
+              },
+              "amountDescription": "1",
+              "receiver": "YOU",
+              "chooser": null,
+              "restriction": null,
+              "expiry": "KEPT_UNTIL_END_OF_TURN",
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Birds of Paradise": {
+          "status": "CONFIRMED",
+          "ms": 44,
+          "bytes": 9878,
+          "scopes": [
+            {
+              "family": "AddManaOfChoice",
+              "choice": "ONE_COLOR",
+              "colors": [
+                "WHITE",
+                "BLUE",
+                "BLACK",
+                "RED",
+                "GREEN"
+              ],
+              "colorDescription": "any color",
+              "amount": {
+                "lower": 1,
+                "upper": 1
+              },
+              "amountDescription": "1",
+              "receiver": "YOU",
+              "chooser": "CONTROLLER",
+              "restriction": null,
+              "expiry": null,
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Arcane Signet": {
+          "status": "UNRESOLVED",
+          "ms": 16,
+          "bytes": 10164,
+          "scopes": [
+            {
+              "family": "AddManaOfChoice",
+              "choice": "ONE_COLOR",
+              "colors": null,
+              "colorDescription": "any color in your commander's color identity",
+              "amount": {
+                "lower": 1,
+                "upper": 1
+              },
+              "amountDescription": "1",
+              "receiver": "YOU",
+              "chooser": "CONTROLLER",
+              "restriction": null,
+              "expiry": null,
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Firemind Vessel": {
+          "status": "CONFIRMED",
+          "ms": 15,
+          "bytes": 11197,
+          "scopes": [
+            {
+              "family": "AddDynamicMana",
+              "choice": "DISTINCT_COLORS",
+              "colors": [
+                "WHITE",
+                "BLUE",
+                "BLACK",
+                "RED",
+                "GREEN"
+              ],
+              "colorDescription": "white, blue, black, red, green",
+              "amount": {
+                "lower": 2,
+                "upper": 2
+              },
+              "amountDescription": "2",
+              "receiver": "YOU",
+              "chooser": "CONTROLLER",
+              "restriction": null,
+              "expiry": "END_OF_TURN",
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Ancient Ziggurat": {
+          "status": "CONFIRMED",
+          "ms": 15,
+          "bytes": 10184,
+          "scopes": [
+            {
+              "family": "AddManaOfChoice",
+              "choice": "ONE_COLOR",
+              "colors": [
+                "WHITE",
+                "BLUE",
+                "BLACK",
+                "RED",
+                "GREEN"
+              ],
+              "colorDescription": "any color",
+              "amount": {
+                "lower": 1,
+                "upper": 1
+              },
+              "amountDescription": "1",
+              "receiver": "YOU",
+              "chooser": "CONTROLLER",
+              "restriction": "Spend this mana only to cast creature spells",
+              "expiry": null,
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Spectral Searchlight": {
+          "status": "UNRESOLVED",
+          "ms": 16,
+          "bytes": 11794,
+          "scopes": [
+            {
+              "family": "AddManaOfChoice",
+              "choice": "ONE_COLOR",
+              "colors": [
+                "WHITE",
+                "BLUE",
+                "BLACK",
+                "RED",
+                "GREEN"
+              ],
+              "colorDescription": "any color",
+              "amount": {
+                "lower": 1,
+                "upper": 1
+              },
+              "amountDescription": "1",
+              "receiver": "UNKNOWN",
+              "chooser": "RECIPIENT",
+              "restriction": null,
+              "expiry": null,
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Pitiless Plunderer": {
+          "status": "UNRESOLVED",
+          "ms": 17,
+          "bytes": 11226,
+          "scopes": []
+        },
+        "Cultivate": {
+          "status": "UNRESOLVED",
+          "ms": 20,
+          "bytes": 24696,
+          "scopes": []
+        },
+        "Foundry Inspector": {
+          "status": "UNRESOLVED",
+          "ms": 15,
+          "bytes": 4856,
+          "scopes": []
+        },
+        "Forest": {
+          "status": "OUTSIDE_SCOPE",
+          "ms": 2,
+          "bytes": 1206,
+          "scopes": []
+        },
+        "Wastes": {
+          "status": "OUTSIDE_SCOPE",
+          "ms": 2,
+          "bytes": 1177,
+          "scopes": []
+        },
+        "Guild Globe": {
+          "status": "CONFIRMED",
+          "ms": 16,
+          "bytes": 15539,
+          "scopes": [
+            {
+              "family": "AddDynamicMana",
+              "choice": "DISTINCT_COLORS",
+              "colors": [
+                "WHITE",
+                "BLUE",
+                "BLACK",
+                "RED",
+                "GREEN"
+              ],
+              "colorDescription": "white, blue, black, red, green",
+              "amount": {
+                "lower": 2,
+                "upper": 2
+              },
+              "amountDescription": "2",
+              "receiver": "YOU",
+              "chooser": "CONTROLLER",
+              "restriction": null,
+              "expiry": "END_OF_TURN",
+              "spendingRiders": []
+            }
+          ]
+        },
+        "Black Market": {
+          "status": "UNRESOLVED",
+          "ms": 17,
+          "bytes": 15032,
+          "scopes": [
+            {
+              "family": "AddMana",
+              "choice": "FIXED",
+              "colors": [
+                "BLACK"
+              ],
+              "colorDescription": "black",
+              "amount": {
+                "lower": null,
+                "upper": null
+              },
+              "amountDescription": "this creature's the number of charge counters",
+              "receiver": "YOU",
+              "chooser": null,
+              "restriction": null,
+              "expiry": "END_OF_TURN",
+              "spendingRiders": []
+            }
+          ]
+        }
+      },
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "MATCH": 1458,
+          "UNKNOWN": 159
+        },
+        "visibleMatchingActions": 2062,
+        "visibleMatchingPaths": 2182,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 1968,
+          "script.sagaChapters": 14,
+          "script.spell": 24,
+          "script.triggeredAbilities": 56
+        }
+      }
+    },
+    "green": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "GREEN",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 610,
+        "UNRESOLVED": 21907,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 902,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 345070,
+      "responseMs": 17246,
+      "extractionMs": 16784,
+      "exportBytes": 15816385,
+      "sha256": "b6a1a04c87703a86be76a4e2ad7f24efb62495d04c30f3dfbf76dc6505a7849b",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "NO_MATCH": 902,
+          "MATCH": 610,
+          "UNKNOWN": 105
+        },
+        "visibleMatchingActions": 637,
+        "visibleMatchingPaths": 637,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 613,
+          "script.sagaChapters": 3,
+          "script.spell": 8,
+          "script.triggeredAbilities": 13
+        }
+      }
+    },
+    "colorless": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "COLORLESS",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 398,
+        "UNRESOLVED": 21827,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1194,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 618438,
+      "responseMs": 16468,
+      "extractionMs": 16038,
+      "exportBytes": 15820524,
+      "sha256": "64cee509931f8dcbeb4bbf7ca75d0983065e63cacaafd5f92c057fcac317fe01",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "NO_MATCH": 1194,
+          "MATCH": 398,
+          "UNKNOWN": 25
+        },
+        "visibleMatchingActions": 402,
+        "visibleMatchingPaths": 402,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 398,
+          "script.triggeredAbilities": 4
+        }
+      }
+    },
+    "two": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 2
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 199,
+        "UNRESOLVED": 21945,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1275,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 427231,
+      "responseMs": 19281,
+      "extractionMs": 18793,
+      "exportBytes": 15823689,
+      "sha256": "837982dc14ce6820e714b8ebacb980067c323e2a1dc048cdb17b457d6c174a13",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "NO_MATCH": 1275,
+          "UNKNOWN": 143,
+          "MATCH": 199
+        },
+        "visibleMatchingActions": 207,
+        "visibleMatchingPaths": 221,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 150,
+          "script.sagaChapters": 7,
+          "script.spell": 19,
+          "script.triggeredAbilities": 31
+        }
+      }
+    },
+    "two-green": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "GREEN",
+                "minimum": 2
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 67,
+        "UNRESOLVED": 21876,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1476,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 397611,
+      "responseMs": 16345,
+      "extractionMs": 15910,
+      "exportBytes": 15826345,
+      "sha256": "7a1c4d728de762bd6296f051001427875d8ff2a0a8037f20de9feeb9be1d50aa",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "NO_MATCH": 1476,
+          "UNKNOWN": 74,
+          "MATCH": 67
+        },
+        "visibleMatchingActions": 67,
+        "visibleMatchingPaths": 67,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 56,
+          "script.sagaChapters": 2,
+          "script.spell": 5,
+          "script.triggeredAbilities": 4
+        }
+      }
+    },
+    "green-creature": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "GREEN",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 189,
+        "UNRESOLVED": 12829,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 10401,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 592421,
+      "responseMs": 15933,
+      "extractionMs": 15392,
+      "exportBytes": 25044253,
+      "sha256": "5fd11fef69117bc2e5d33332ea7fcd90e77c166e66c84e384ff286e7e371d59e",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "NO_MATCH": 902,
+          "MATCH": 610,
+          "UNKNOWN": 105
+        },
+        "visibleMatchingActions": 637,
+        "visibleMatchingPaths": 637,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 613,
+          "script.sagaChapters": 3,
+          "script.spell": 8,
+          "script.triggeredAbilities": 13
+        }
+      }
+    },
+    "colorless-artifact": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "COLORLESS",
+                "minimum": 2
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "ARTIFACT"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 26,
+        "UNRESOLVED": 2306,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 21087,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 609797,
+      "responseMs": 15720,
+      "extractionMs": 15270,
+      "exportBytes": 25305805,
+      "sha256": "f8e8c8df02f7d75c9f7f35b88c8722f28c0e861b12e5fe35e37b0740e6b5d285",
+      "details": {
+        "Sol Ring": {
+          "status": "CONFIRMED",
+          "ms": 25,
+          "bytes": 9498,
+          "scopes": [
+            {
+              "family": "AddColorlessMana",
+              "choice": "FIXED",
+              "colors": [
+                "COLORLESS"
+              ],
+              "colorDescription": "colorless",
+              "amount": {
+                "lower": 2,
+                "upper": 2
+              },
+              "amountDescription": "2",
+              "receiver": "YOU",
+              "chooser": null,
+              "restriction": null,
+              "expiry": "END_OF_TURN",
+              "spendingRiders": []
+            }
+          ]
+        }
+      },
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "NO_MATCH": 1542,
+          "MATCH": 50,
+          "UNKNOWN": 25
+        },
+        "visibleMatchingActions": 50,
+        "visibleMatchingPaths": 50,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 47,
+          "script.triggeredAbilities": 3
+        }
+      }
+    },
+    "mana-or-treasure": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "tokens",
+                "tokenType": "ARTIFACT",
+                "subtype": "TREASURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 1641,
+        "UNRESOLVED": 21778,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 0,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 416979,
+      "responseMs": 17458,
+      "extractionMs": 16043,
+      "exportBytes": 20471549,
+      "sha256": "e0f825ef93863225f45b6b61bb54862ecf535aaec95c05f8bb4e1e93fe7cee3f",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "MATCH": 1458,
+          "UNKNOWN": 159
+        },
+        "visibleMatchingActions": 2062,
+        "visibleMatchingPaths": 2182,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 1968,
+          "script.sagaChapters": 14,
+          "script.spell": 24,
+          "script.triggeredAbilities": 56
+        }
+      },
+      "treasureUnion": {
+        "mana": 1458,
+        "treasure": 189,
+        "both": 6
+      }
+    },
+    "two-and-power": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 2
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "characteristics",
+                "characteristic": "POWER",
+                "direction": "INCREASE",
+                "recipient": "CONTROLLED",
+                "duration": "ANY"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 10,
+        "UNRESOLVED": 21494,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1915,
+        "OUTSIDE_SCOPE": 684
+      },
+      "heapKiB": 496443,
+      "responseMs": 31645,
+      "extractionMs": 30262,
+      "exportBytes": 21190642,
+      "sha256": "bd1f3d50f5f32e73ced228a7f0b747e4587472b5c1ffa6f732826d11a90e3769",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 21802,
+          "NO_MATCH": 1275,
+          "UNKNOWN": 143,
+          "MATCH": 199
+        },
+        "visibleMatchingActions": 207,
+        "visibleMatchingPaths": 221,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 150,
+          "script.sagaChapters": 7,
+          "script.spell": 19,
+          "script.triggeredAbilities": 31
+        }
+      }
+    },
+    "kenrith": {
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 22446,
+      "counts": {
+        "CONFIRMED": 1333,
+        "UNRESOLVED": 21113,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 0,
+        "OUTSIDE_SCOPE": 1657
+      },
+      "heapKiB": 588854,
+      "responseMs": 15299,
+      "extractionMs": 14797,
+      "exportBytes": 14983478,
+      "sha256": "72114c8c8bee554a84858a1edc581d8a655cdd82acf7fb21b382c07ce842c45a",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 20965,
+          "MATCH": 1333,
+          "UNKNOWN": 148
+        },
+        "visibleMatchingActions": 1921,
+        "visibleMatchingPaths": 2037,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 1831,
+          "script.sagaChapters": 14,
+          "script.spell": 24,
+          "script.triggeredAbilities": 52
+        }
+      }
+    },
+    "judith": {
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 8646,
+      "counts": {
+        "CONFIRMED": 532,
+        "UNRESOLVED": 8114,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 0,
+        "OUTSIDE_SCOPE": 15457
+      },
+      "heapKiB": 559180,
+      "responseMs": 5868,
+      "extractionMs": 5586,
+      "exportBytes": 12527566,
+      "sha256": "ce9dadce62302ebc4b32654a12c9fb9c1b2c8095a598d7643eae518b77faf338",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 8036,
+          "MATCH": 532,
+          "UNKNOWN": 78
+        },
+        "visibleMatchingActions": 657,
+        "visibleMatchingPaths": 666,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 597,
+          "script.sagaChapters": 9,
+          "script.spell": 17,
+          "script.triggeredAbilities": 34
+        }
+      }
+    },
+    "krenko": {
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 4843,
+      "counts": {
+        "CONFIRMED": 397,
+        "UNRESOLVED": 4446,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 0,
+        "OUTSIDE_SCOPE": 19260
+      },
+      "heapKiB": 353034,
+      "responseMs": 3062,
+      "extractionMs": 2858,
+      "exportBytes": 11895558,
+      "sha256": "bfcf5cff48afbddf2b0554a1048d312180fe7a9d51c6d7241e709dc2b6c932e3",
+      "details": {},
+      "manaComponent": {
+        "physicalCardVerdicts": {
+          "UNEXAMINED": 4380,
+          "MATCH": 397,
+          "UNKNOWN": 66
+        },
+        "visibleMatchingActions": 472,
+        "visibleMatchingPaths": 475,
+        "visibleMatchingActionsByAnchor": {
+          "script.activatedAbilities": 425,
+          "script.sagaChapters": 9,
+          "script.spell": 14,
+          "script.triggeredAbilities": 24
+        }
+      }
+    }
+  },
+  "replays": [],
+  "candidates": {
+    "firstMs": 1703,
+    "firstBytes": 15650,
+    "selectable": 1931,
+    "blocked": 346,
+    "unresolvedIdentity": {
+      "evaluated": 973,
+      "confirmed": 125,
+      "unresolved": 848
+    },
+    "controls": {
+      "Kenrith, the Returned King": {
+        "evaluated": 22446,
+        "confirmed": 1333,
+        "unresolved": 21113
+      },
+      "Judith, the Scourge Diva": {
+        "evaluated": 8646,
+        "confirmed": 532,
+        "unresolved": 8114
+      },
+      "Krenko, Mob Boss": {
+        "evaluated": 4843,
+        "confirmed": 397,
+        "unresolved": 4446
+      }
+    }
+  }
+}

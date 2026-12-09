@@ -1,0 +1,106 @@
+{
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "inputCards": 22452,
+  "families": {
+    "AddManaOfChoice": 375,
+    "AddMana": 1569,
+    "AddColorlessMana": 383,
+    "AddDynamicMana": 35,
+    "AdditionalManaOnSourceTap": 23,
+    "AdditionalManaOnTap": 13,
+    "AddOneManaOfEachColorAmong": 4
+  },
+  "byAction": {
+    "AddManaOfChoice script.staticAbilities": 41,
+    "AddMana script.activatedAbilities": 1387,
+    "AddManaOfChoice script.activatedAbilities": 305,
+    "AddMana script.triggeredAbilities": 87,
+    "AddColorlessMana script.spell": 11,
+    "AddColorlessMana script.activatedAbilities": 342,
+    "AddManaOfChoice script.classLevels": 2,
+    "AddDynamicMana script.activatedAbilities": 23,
+    "AddManaOfChoice script.spell": 7,
+    "AddMana script.sagaChapters": 23,
+    "AdditionalManaOnSourceTap script.staticAbilities": 22,
+    "AddMana script.staticAbilities": 15,
+    "AddColorlessMana script.staticAbilities": 5,
+    "AddMana script.spell": 56,
+    "AddManaOfChoice script.triggeredAbilities": 16,
+    "AddColorlessMana script.triggeredAbilities": 25,
+    "AdditionalManaOnTap script.staticAbilities": 13,
+    "AddOneManaOfEachColorAmong script.activatedAbilities": 4,
+    "AddMana script.unsupported": 1,
+    "AddDynamicMana script.staticAbilities": 2,
+    "AddDynamicMana script.triggeredAbilities": 6,
+    "AddDynamicMana script.spell": 4,
+    "AdditionalManaOnSourceTap script.spell": 1,
+    "AddManaOfChoice script.sagaChapters": 4
+  },
+  "choiceExamples": {
+    "AnyColor/default": [
+      "A Realm Reborn",
+      "Abandoned Outpost",
+      "Abundant Growth",
+      "Accomplished Alchemist",
+      "Alchemist's Talent",
+      "All-Fates Scroll",
+      "Alloy Myr",
+      "Ally Encampment"
+    ],
+    "ManaColorSet.Specific": [
+      "Abzan Devotee",
+      "Dark Fortress",
+      "Domri, Chaos Bringer",
+      "Gathering Place",
+      "Glamorous Outlaw",
+      "Gleaming Bastion",
+      "Hidden Lair",
+      "Huatli, Poet of Unity"
+    ],
+    "ManaColorSet.CommanderIdentity": [
+      "Arcane Signet",
+      "Command Tower",
+      "Commander's Sphere",
+      "Path of Ancestry"
+    ],
+    "ManaColorSet.AmongLinkedExiledCards": [
+      "Chrome Mox",
+      "Pit of Offerings"
+    ],
+    "ManaColorSet.SourceChosenColor": [
+      "Coldsteel Heart",
+      "Crossroads Village",
+      "Edgewall Inn",
+      "Heraldic Banner",
+      "Mirage Mesa",
+      "Night Market",
+      "Quirion Elves",
+      "Shimmerdrift Vale"
+    ],
+    "ManaColorSet.AmongCardsInGraveyard": [
+      "Corrupted Grafstone"
+    ],
+    "ManaColorSet.LandsCouldProduce": [
+      "Exotic Orchard",
+      "Incubation Druid"
+    ],
+    "ManaColorSet.ColorsOf": [
+      "Katilda, Dawnhart Prime",
+      "Omnath, Locus of All",
+      "Tazri, Stalwart Survivor"
+    ],
+    "ManaColorSet.AmongPermanents": [
+      "Mox Amber"
+    ],
+    "ManaColorSet.ExceptChosenColor": [
+      "Open the Omenpaths"
+    ],
+    "ManaColorSet.Union": [
+      "Thriving Bluff",
+      "Thriving Grove",
+      "Thriving Heath",
+      "Thriving Isle",
+      "Thriving Moor"
+    ]
+  }
+}

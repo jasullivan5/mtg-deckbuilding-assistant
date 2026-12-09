@@ -22,7 +22,8 @@ enum class FocusedObjective(val id: String, val configurationRequired: Boolean =
     @SerialName(COUNTER_OBJECTIVE) COUNTERS(COUNTER_OBJECTIVE),
     @SerialName(CHARACTERISTIC_OBJECTIVE) CHARACTERISTICS(CHARACTERISTIC_OBJECTIVE, true),
     @SerialName(KEYWORD_OBJECTIVE) KEYWORDS(KEYWORD_OBJECTIVE, true),
-    @SerialName(CREATURE_STATE_OBJECTIVE) CREATURE_STATE(CREATURE_STATE_OBJECTIVE, true)
+    @SerialName(CREATURE_STATE_OBJECTIVE) CREATURE_STATE(CREATURE_STATE_OBJECTIVE, true),
+    @SerialName(MANA_OBJECTIVE) MANA(MANA_OBJECTIVE, true)
 }
 
 @Serializable enum class AttributeSelector(val cardType: CardType?) {
@@ -204,7 +205,8 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
                 val extractionStarted = System.nanoTime()
                 val extraction = settings.extract(slice,
                     inspectKeywordRecipients = objectives.any { it.family == FocusedObjective.KEYWORDS },
-                    inspectCharacteristicStates = objectives.any { it.family == FocusedObjective.CREATURE_STATE })
+                    inspectCharacteristicStates = objectives.any { it.family == FocusedObjective.CREATURE_STATE },
+                    inspectManaProduction = objectives.any { it.family == FocusedObjective.MANA })
                 extractionNanos += System.nanoTime() - extractionStarted
                 for (focus in objectives) {
                     val index = focus.index
@@ -265,7 +267,8 @@ internal class ComposedDiscovery(private val catalog: Catalog, val request: Comp
                 val compatible = focused.filter { focusedExtraction(it.family.id) == settings }
                 settings.extract(input,
                     inspectKeywordRecipients = compatible.any { it.family == FocusedObjective.KEYWORDS },
-                    inspectCharacteristicStates = compatible.any { it.family == FocusedObjective.CREATURE_STATE })
+                    inspectCharacteristicStates = compatible.any { it.family == FocusedObjective.CREATURE_STATE },
+                    inspectManaProduction = compatible.any { it.family == FocusedObjective.MANA })
             }
             val report = evaluateFocused(catalog, population, input, focus.family.id, scopedEvidence = true, extracted = extraction,
                 configuration = focus.configuration)

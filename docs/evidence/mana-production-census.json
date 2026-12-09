@@ -1,0 +1,227 @@
+{
+    "application": "c6c316d1100e8a698c89b4916e48402b985f44ff",
+    "engine": "67524460605edf4fc8113f1588b886f911480449",
+    "physicalCards": 24103,
+    "nativeFamilies": {
+        "AddColorlessMana": {
+            "cards": 469,
+            "actions": 476,
+            "paths": 480
+        },
+        "AddDynamicMana": {
+            "cards": 42,
+            "actions": 42,
+            "paths": 42
+        },
+        "AddMana": {
+            "cards": 1023,
+            "actions": 1509,
+            "paths": 1642
+        },
+        "AddManaOfChoice": {
+            "cards": 434,
+            "actions": 452,
+            "paths": 455
+        },
+        "AddOneManaOfEachColorAmong": {
+            "cards": 4,
+            "actions": 4,
+            "paths": 4
+        },
+        "AdditionalManaOnSourceTap": {
+            "cards": 25,
+            "actions": 25,
+            "paths": 25
+        },
+        "AdditionalManaOnTap": {
+            "cards": 13,
+            "actions": 13,
+            "paths": 13
+        },
+        "LoseUnspentMana": {
+            "cards": 1,
+            "actions": 1,
+            "paths": 1
+        }
+    },
+    "nativeContexts": {
+        "script.activatedAbilities": {
+            "cards": 1559,
+            "actions": 2201,
+            "paths": 2308
+        },
+        "script.classLevels": {
+            "cards": 2,
+            "actions": 2,
+            "paths": 2
+        },
+        "script.sagaChapters": {
+            "cards": 17,
+            "actions": 23,
+            "paths": 28
+        },
+        "script.spell": {
+            "cards": 57,
+            "actions": 57,
+            "paths": 70
+        },
+        "script.staticAbilities": {
+            "cards": 101,
+            "actions": 103,
+            "paths": 103
+        },
+        "script.triggeredAbilities": {
+            "cards": 126,
+            "actions": 130,
+            "paths": 150
+        },
+        "script.unsupported": {
+            "cards": 1,
+            "actions": 1,
+            "paths": 1
+        }
+    },
+    "nativeVariants": {
+        "ManaColorSet.AmongCardsInGraveyard": {
+            "cards": 2,
+            "actions": 2,
+            "paths": 2
+        },
+        "ManaColorSet.AmongLinkedExiledCards": {
+            "cards": 2,
+            "actions": 2,
+            "paths": 2
+        },
+        "ManaColorSet.AmongPermanents": {
+            "cards": 2,
+            "actions": 2,
+            "paths": 2
+        },
+        "ManaColorSet.ColorsOf": {
+            "cards": 3,
+            "actions": 3,
+            "paths": 3
+        },
+        "ManaColorSet.CommanderIdentity": {
+            "cards": 4,
+            "actions": 4,
+            "paths": 4
+        },
+        "ManaColorSet.ExceptChosenColor": {
+            "cards": 1,
+            "actions": 1,
+            "paths": 1
+        },
+        "ManaColorSet.LandsCouldProduce": {
+            "cards": 6,
+            "actions": 6,
+            "paths": 6
+        },
+        "ManaColorSet.SourceChosenColor": {
+            "cards": 16,
+            "actions": 18,
+            "paths": 18
+        },
+        "ManaColorSet.Specific": {
+            "cards": 25,
+            "actions": 25,
+            "paths": 25
+        },
+        "ManaColorSet.Union": {
+            "cards": 5,
+            "actions": 5,
+            "paths": 5
+        },
+        "nested-ability": {
+            "cards": 82,
+            "actions": 85,
+            "paths": 85
+        },
+        "spending-restriction": {
+            "cards": 142,
+            "actions": 147,
+            "paths": 164
+        },
+        "variable-amount": {
+            "cards": 126,
+            "actions": 130,
+            "paths": 130
+        }
+    },
+    "interpreted": {
+        "AddColorlessMana": {
+            "cards": 440,
+            "actions": 445,
+            "paths": 449
+        },
+        "AddDynamicMana": {
+            "cards": 40,
+            "actions": 40,
+            "paths": 40
+        },
+        "AddMana": {
+            "cards": 997,
+            "actions": 1477,
+            "paths": 1608
+        },
+        "AddManaOfChoice": {
+            "cards": 377,
+            "actions": 391,
+            "paths": 392
+        },
+        "AddOneManaOfEachColorAmong": {
+            "cards": 4,
+            "actions": 4,
+            "paths": 4
+        }
+    },
+    "defaultVerdicts": {
+        "MATCH": {
+            "cards": 1527,
+            "actions": 2151,
+            "paths": 2271
+        },
+        "UNKNOWN": {
+            "cards": 193,
+            "actions": 201,
+            "paths": 222
+        }
+    },
+    "declarationsWithoutDirectFact": {
+        "AddColorlessMana": {
+            "cards": 31,
+            "actions": 31,
+            "paths": 31
+        },
+        "AddDynamicMana": {
+            "cards": 2,
+            "actions": 2,
+            "paths": 2
+        },
+        "AddMana": {
+            "cards": 29,
+            "actions": 32,
+            "paths": 34
+        },
+        "AddManaOfChoice": {
+            "cards": 60,
+            "actions": 61,
+            "paths": 63
+        },
+        "AdditionalManaOnSourceTap": {
+            "cards": 25,
+            "actions": 25,
+            "paths": 25
+        },
+        "AdditionalManaOnTap": {
+            "cards": 13,
+            "actions": 13,
+            "paths": 13
+        },
+        "LoseUnspentMana": {
+            "cards": 1,
+            "actions": 1,
+            "paths": 1
+        }
+    }
+}

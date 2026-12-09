@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 /** Small operation view of native SDK nodes. No card model, strategy labels, or second walker. */
-@Serializable enum class FactKind { MOVE_OBJECT, SACRIFICE, DAMAGE, TOUGHNESS_CHANGE, CAST_PERMISSION, CREATE_TOKEN, OTHER_OPERATION, STAT_MODIFICATION }
+@Serializable enum class FactKind { MOVE_OBJECT, SACRIFICE, DAMAGE, TOUGHNESS_CHANGE, CAST_PERMISSION, CREATE_TOKEN, OTHER_OPERATION, STAT_MODIFICATION, MANA_PRODUCTION }
 @Serializable data class SacrificeChoice(val count: Int, val excludesSource: Boolean)
 @Serializable enum class GraveyardRoute { SACRIFICE, MILL, DISCARD }
 @Serializable data class CardEntry(val route: GraveyardRoute, val count: Int?, val random: Boolean = false,
@@ -31,7 +31,8 @@ import kotlinx.serialization.json.JsonElement
     /** Fixed-count choice of controlled permanents. Destination is nominal before replacements. */
     val sacrificeChoice: SacrificeChoice? = null,
     val cardEntry: CardEntry? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val statModification: StatModification? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val statModification: StatModification? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val manaProduction: ManaProduction? = null
 )
 
 data class FactConstraints(val impossible: Boolean = false, val kind: FactKind? = null, val creature: Boolean = false,

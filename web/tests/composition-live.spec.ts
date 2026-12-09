@@ -201,3 +201,36 @@ test('commander candidates keep own evidence, compatible pools and the completed
   await page.getByRole('button', {name: 'Explore without a commander'}).click();
   expect((await (await returned).json()).report).toEqual(global.report);
 });
+
+test('mana composition shows gross colorless output and activation cost on the same pathway', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Compose objectives'}).click();
+  const editor = page.getByRole('region', {name: 'Composed discovery controls'});
+  await editor.getByRole('combobox', {name: 'Component 1 objective'}).selectOption('configure-mana');
+  await editor.getByRole('combobox', {name: 'Component 1 mana type'}).selectOption('COLORLESS');
+  await editor.getByRole('combobox', {name: 'Component 1 minimum amount'}).selectOption('2');
+  await editor.getByRole('button', {name: 'Add attribute'}).click();
+  await editor.getByRole('combobox', {name: 'Component 2 attribute'}).selectOption('ARTIFACT');
+  await editor.getByRole('button', {name: 'Find composed matches'}).click();
+  const run = page.getByRole('region', {name: 'Completed composition'});
+  await expect(run.getByText('Include Add at least 2 colorless mana to my mana pool')).toBeVisible({timeout: 125_000});
+  await page.getByRole('textbox', {name: 'Filter by card name'}).fill('Sol Ring');
+  await page.getByRole('button', {name: 'Sol Ring', exact: true}).click();
+  const detail = page.getByRole('region', {name: 'Composed result inspection'});
+  await expect(detail.getByText('Activated ability · Add 2 mana to your mana pool · MATCH')).toBeVisible();
+  await expect(detail.getByText('Output type: colorless.')).toBeVisible();
+  await expect(detail.getByText(/^Tap this source/)).toBeVisible();
+  await expect(detail.getByText('Requirement met', {exact: true})).toBeVisible();
+  const directory = process.env.MANA_OBJECTIVE_SCREENSHOTS;
+  if (directory) {
+    await mkdir(directory, {recursive: true});
+    await page.screenshot({path: join(directory, 'mana-objective-desktop.jpg'), quality: 87, fullPage: true});
+    await page.setViewportSize({width: 390, height: 850});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.screenshot({path: join(directory, 'mana-objective-narrow.jpg'), quality: 87, fullPage: true});
+  }
+  await page.getByRole('button', {name: 'Commander candidates', exact: true}).click();
+  await expect(page.getByRole('button', {name: 'Next commanders'})).toBeEnabled({timeout: 20_000});
+  await page.getByRole('textbox', {name: 'Filter by commander name'}).fill('Krenko, Mob Boss');
+  await expect(page.getByRole('button', {name: 'Krenko, Mob Boss', exact: true})).toContainText('confirmed compatible cards');
+});

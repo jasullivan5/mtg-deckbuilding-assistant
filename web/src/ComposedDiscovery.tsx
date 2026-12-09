@@ -54,7 +54,9 @@ type CreatureStateConfiguration = {
   threshold: number;
   modes: StateMode[];
 };
-type Configuration = TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration | KeywordConfiguration | CreatureStateConfiguration;
+const manaColors = {ANY: 'Any mana', WHITE: 'White', BLUE: 'Blue', BLACK: 'Black', RED: 'Red', GREEN: 'Green', COLORLESS: 'Colorless'};
+type ManaConfiguration = {type: 'mana'; color: keyof typeof manaColors; minimum: number};
+type Configuration = ManaConfiguration | TokenConfiguration | CounterConfiguration | DeathConfiguration | CharacteristicConfiguration | KeywordConfiguration | CreatureStateConfiguration;
 type Component = {type: 'focused'; objective: string} | {type: 'configured'; configuration: Configuration} | {type: 'attribute'; selector: Selector};
 type Term = {role: Role; component: Component};
 type EditorTerm = {id: number; role: Role; kind: 'focused' | 'attribute'; value: string; configuration?: Configuration};
@@ -64,6 +66,7 @@ const defaultCharacteristics: CharacteristicConfiguration = {
   type: 'characteristics', characteristic: 'POWER', direction: 'INCREASE', recipient: 'CONTROLLED', duration: 'ANY',
 };
 const defaultKeywords: KeywordConfiguration = {type: 'keywords', capability: 'FLYING', modification: 'GRANT', recipient: 'CONTROLLED', duration: 'ANY'};
+const defaultMana: ManaConfiguration = {type: 'mana', color: 'ANY', minimum: 1};
 const defaultCreatureState: CreatureStateConfiguration = {type: 'creature-state', characteristic: 'POWER', threshold: 4, modes: ['CONTRIBUTES', 'DEPENDS']};
 const defaultDeaths: DeathConfiguration = {type: 'deaths', token: 'ANY', modes: ['GENERATES', 'RESPONDS', 'SUPPLIES']};
 
@@ -101,6 +104,11 @@ function configuredLabel(configuration: Configuration) {
     const relation = configuration.modification === 'GRANT' ? 'to' : 'from';
     const duration = configuration.duration === 'ANY' ? '' : ` · ${modificationDurations[configuration.duration]}`;
     return `${keywordChanges[configuration.modification]} ${capability} ${relation} ${subjectLabel(configuration)}${duration}`;
+  }
+  if (configuration.type === 'mana') {
+    const color = configuration.color === 'ANY' ? '' : `${manaColors[configuration.color].toLowerCase()} `;
+    const amount = configuration.minimum > 1 ? `at least ${configuration.minimum} ` : '';
+    return `Add ${amount}${color}mana to my mana pool`;
   }
   const subtype = configuration.subtype === 'ANY' ? '' : `${subtypes[configuration.subtype]} `;
   const type = configuration.tokenType === 'ANY' ? '' : `${tokenTypes[configuration.tokenType].toLowerCase()} `;
@@ -142,6 +150,17 @@ function ConfigurationEditor({configuration, index, onChange}: {
       </div>
     </details>;
   }
+  if (configuration.type === 'mana') return <div className="composition-properties">
+    <label>Mana type<select aria-label={`Component ${index} mana type`} value={configuration.color}
+      onChange={e => onChange({...configuration, color: e.target.value as ManaConfiguration['color']})}>
+      {Object.entries(manaColors).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+    </select></label>
+    <label>Minimum amount<select aria-label={`Component ${index} minimum amount`} value={configuration.minimum}
+      onChange={e => onChange({...configuration, minimum: Number(e.target.value)})}>
+      {[1, 2, 3, 4, 5, 6].map(amount => <option key={amount}>{amount}</option>)}
+    </select></label>
+    <p className="hint">Count mana added by one operation, before accounting for its costs.</p>
+  </div>;
   if (configuration.type === 'deaths') return <div className="composition-properties">
     <div className="composition-property-fields">
       {property('Dying creature', configuration.token, deathSubjects, token => onChange({...configuration, token}))}
@@ -422,12 +441,14 @@ export default function ComposedDiscovery({commander, setCommander, objectives, 
                      : value === 'configure-counters' ? defaultCounters : value === 'configure-deaths' ? defaultDeaths
                     : value === 'configure-characteristics' ? defaultCharacteristics
                     : value === 'configure-keywords' ? defaultKeywords
-                    : value === 'configure-creature-state' ? defaultCreatureState : undefined});
+                    : value === 'configure-creature-state' ? defaultCreatureState
+                    : value === 'configure-mana' ? defaultMana : undefined});
                 }}>
                 {options[term.kind].map(([id, name]) => <option value={id} key={id}
                   disabled={terms.some(other => other.id !== term.id && other.kind === term.kind && other.value === id)}>{name}</option>)}
                 {term.kind === 'focused' && <optgroup label="Configure an objective">
                   <option value="configure-tokens">Configure token creation</option>
+                  <option value="configure-mana">Configure mana production</option>
                   <option value="configure-counters">Configure counter placement</option>
                   <option value="configure-creature-state">Configure creature power or toughness state</option>
                   <option value="configure-keywords">Configure creature keyword modification</option>
