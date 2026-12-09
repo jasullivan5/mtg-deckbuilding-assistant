@@ -90,7 +90,12 @@ internal fun playerEventReport(catalog: Catalog, commander: String?, identity: L
             "Counts are per recipient and per native instruction. Costs, other effects and separate occurrences remain independent.",
             "Actual drawing or life gain depends on native execution, legal choices and applicable replacement effects.",
             "Indirect production, unbound quantities and unsupported player or branch contexts need separate evidence."),
-        structuralSupport = extracted.structuralSupport, facts = extracted.facts, mechanicalInputCards = input,
+        structuralSupport = extracted.structuralSupport.map { support ->
+            if (support.status == SupportStatus.UNSUPPORTED && support.actionId to support.path in interpreted)
+                support.copy(status = SupportStatus.SUPPORTED,
+                    reason = "The direct player operation is interpreted for this configuration. See its separate recipient, quantity and branch decisions.")
+            else support
+        }, facts = extracted.facts, mechanicalInputCards = input,
         translationAssurance = eligibility.mapNotNull { catalog.translationAssurance(it.card) },
         eventOutcomes = extracted.eventOutcomes, selfReturns = extracted.selfReturns)
 }

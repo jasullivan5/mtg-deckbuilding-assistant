@@ -130,7 +130,12 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
     result.playerEvent?.let { effect ->
         val draw = effect.kind == PlayerEventKind.DRAW
         val amount = effect.amount.description
-        val operation = if (draw) "Draw $amount ${if (amount == "1") "card" else "cards"}" else "Gain $amount life"
+        val operation = when {
+            effect.amount is com.wingedsheep.sdk.scripting.values.DynamicAmount.Fixed ->
+                if (draw) "Draw $amount ${if (amount == "1") "card" else "cards"}" else "Gain $amount life"
+            draw -> "Draw cards equal to $amount"
+            else -> "Gain life equal to $amount"
+        }
         val requirements = listOf("Recipient: ${effect.binding.description}.",
             "Quantity checkpoint: ${effect.checkpoint.lowercase().replace('_', ' ')}.",
             if (draw) "Cards must be available to draw. Native draw restrictions and replacements can change the result."
