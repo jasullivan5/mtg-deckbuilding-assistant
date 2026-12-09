@@ -20,6 +20,10 @@ Choose **Configure mana production** in Compose objectives. Set the mana type an
 
 Choose **Configure card draw** or **Configure life gain**. The minimum applies to one direct instruction and one eligible recipient. A qualifying instruction can affect you as the acting player, the ability controller, a legal choice of player, or a member of an explicitly supported all-player effect. Separate draws, gains, costs and other effects are shown independently. [Card draw and life gain](PLAYER_EVENT_OBJECTIVES.md)
 
+## Noncombat damage and explicit life loss
+
+Choose **Configure noncombat opponent damage** or **Configure explicit opponent life loss**. Set a minimum from one instruction affecting one opponent. The damage result retains the actual native source, including a bounded selected permanent. A life-loss result requires a native explicit loss instruction. [Opponent damage and life loss](OPPONENT_PLAYER_EVENTS.md)
+
 ## Try these searches
 
 1. Include Treasure and Require Creature token creation. **Magma Opus** can qualify through the activation that creates Treasure and the spell that creates an Elemental. Selecting Creature and Treasure inside a single component instead rejects both paths because neither token meets both properties.

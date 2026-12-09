@@ -100,6 +100,8 @@ Files below are relative to `src/main/kotlin/`.
 
 The shared walker exposes direct draw and life-gain pathways when a composition requests either configuration. The adapter retains an existing trigger outcome where available and uses the same recipient, branch and amount evidence for other supported actions. Both configurations share extraction and differ by native operation kind and minimum. [Card draw and life gain](PLAYER_EVENT_OBJECTIVES.md)
 
+The same adapter supports opponent-directed damage and explicit life loss. It checks the appropriate recipient and minimum on one native instruction, with a separate damage-source decision for the spell, ability source or a bounded announced object. [Opponent damage and life loss](OPPONENT_PLAYER_EVENTS.md)
+
 ### Mana production in composition
 
 The shared walker can retain a typed direct mana fact when a composition requests the mana objective. The fact records the native operation, recipient, choice semantics, shared amount bounds, branch and spending restrictions. The configured objective applies its color and minimum to a single fact. Existing grants and resource-creation evidence remain separately inspectable. A commander’s candidate pool uses the same existing scoped-card aggregation. [Mana production](MANA_PRODUCTION.md)

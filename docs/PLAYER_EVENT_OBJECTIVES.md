@@ -2,7 +2,7 @@
 
 Open **Discover → Compose objectives** and choose **Configure card draw** or **Configure life gain**. The default minimum is one. Draw supports minima from 1 to 6 and life gain supports 1 to 10. The ranges cover common fixed outputs and allow larger instructions to qualify. Leave Commander blank for the integrated Commander-format-legal population, or select a commander for its scoped pool. Both objectives work with Commander candidates and retain their normal Include, Require, and Exclude roles.
 
-Try **Include Draw one or more cards** and **Require Gain at least 3 life**. Revitalize shows separate instructions to draw one card and gain three life. **Draw at least two cards AND printed Creature** instead asks for an authored creature type alongside draw evidence. The browser run confirmed 42 cards for this expression. Each component can use a different ability. Sequencing and execution require separate evidence.
+Try **Include Draw one or more cards** and **Require Gain at least 3 life**. Revitalize shows separate instructions to draw one card and gain three life. The browser run confirmed 42 cards for this draw-and-life-gain expression. The separate **Draw at least two cards AND printed Creature** expression confirmed 81 cards in the retained unscoped measurement. Both evaluated 23,419 integrated nonbasic format-eligible cards. [Measurement receipt](evidence/player-event-measurements.json) Each component can use a different ability. Sequencing and execution require separate evidence.
 
 ## What qualifies
 
