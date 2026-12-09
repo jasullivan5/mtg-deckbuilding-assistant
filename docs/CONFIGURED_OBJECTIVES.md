@@ -16,6 +16,10 @@ In counter placement, power or toughness modification, and keyword modification,
 
 Choose **Configure mana production** in Compose objectives. Set the mana type and the minimum number of units from one operation. The default matches positive output for you. A color-specific minimum applies to that color within the same native choice. Compose can combine the result with printed attributes, Treasure creation, or another focused objective. [Mana production](MANA_PRODUCTION.md)
 
+## Card draw and life gain
+
+Choose **Configure card draw** or **Configure life gain**. The minimum applies to one direct instruction and one eligible recipient. A qualifying instruction can affect you as the acting player, the ability controller, a legal choice of player, or a member of an explicitly supported all-player effect. Separate draws, gains, costs and other effects are shown independently. [Card draw and life gain](PLAYER_EVENT_OBJECTIVES.md)
+
 ## Try these searches
 
 1. Include Treasure and Require Creature token creation. **Magma Opus** can qualify through the activation that creates Treasure and the spell that creates an Elemental. Selecting Creature and Treasure inside a single component instead rejects both paths because neither token meets both properties.

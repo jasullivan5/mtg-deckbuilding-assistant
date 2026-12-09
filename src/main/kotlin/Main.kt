@@ -33,6 +33,7 @@ Usage:
   mtg-assistant research death-event-census --output <new-census.json>
   mtg-assistant research resource-chain --producer <card> --consumer <card> [--color BLACK]
       [--observations <native-receipt.json>] --output <new-report.json>
+  mtg-assistant research player-event-census --output <new-census.json>
   mtg-assistant research mana-production-census --output <new-census.json>
   mtg-assistant research resource-mana-census --output <new-census.json>
   mtg-assistant research baseline --oracle-cards <snapshot> --output <new-baseline.json.gz>

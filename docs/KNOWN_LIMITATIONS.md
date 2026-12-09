@@ -1,5 +1,7 @@
 # Current research boundaries
 
+Configured draw and life gain apply a minimum to one direct instruction and the acting player as recipient. Special draw and life-change executors, damage-dependent gains including lifelink, and unresolved targets, quantities and branch contexts remain outside confirmed coverage. Argentum evaluates actual amounts and replacements. [Card draw and life gain](PLAYER_EVENT_OBJECTIVES.md)
+
 Direct mana production supports native fixed output, known color choices and bounded amounts. Commander- and state-dependent colors, unresolved recipients and insufficiently bounded amounts remain uncertain. The configured objective leaves ability grants, mana modifiers, token creation, extra land plays and cost reductions as separate relationships. [Mana production](MANA_PRODUCTION.md)
 
 Commander candidate exploration covers integrated physical cards recognized by the existing single-commander gate. It displays own objective contributions and compatible pool counts separately. Source-only cards, unsupported configurations, cards with unresolved full identity, and contextual deck performance remain outside the confirmed compatible pool. [Commander candidate exploration](COMMANDER_CANDIDATE_EXPLORATION.md)

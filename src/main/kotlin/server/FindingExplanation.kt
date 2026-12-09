@@ -127,6 +127,21 @@ fun explain(result: ResultEvidence, action: ActionEvidence? = null, configuratio
 }
 
 private fun describePathway(result: ResultEvidence, action: ActionEvidence?, configuration: FocusedConfiguration?): PathwayExplanation {
+    result.playerEvent?.let { effect ->
+        val draw = effect.kind == PlayerEventKind.DRAW
+        val amount = effect.amount.description
+        val operation = if (draw) "Draw $amount ${if (amount == "1") "card" else "cards"}" else "Gain $amount life"
+        val requirements = listOf("Recipient: ${effect.binding.description}.",
+            "Quantity checkpoint: ${effect.checkpoint.lowercase().replace('_', ' ')}.",
+            if (draw) "Cards must be available to draw. Native draw restrictions and replacements can change the result."
+            else "Native life-gain restrictions and replacements can change the result.")
+        return PathwayExplanation(
+            operation,
+            (result.prerequisites + costDescriptions(action?.native.obj()?.get("cost").obj()) + requirements).distinct(),
+            result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
+            if (draw) "Card draw" else "Life gain"
+        )
+    }
     result.manaProduction?.let { mana ->
         val actionText = when (result.circumstances?.actionKind) {
             "ACTIVATED" -> "Activated ability"
