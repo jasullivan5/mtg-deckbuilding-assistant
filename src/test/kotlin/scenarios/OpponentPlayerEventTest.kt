@@ -12,6 +12,7 @@ import com.wingedsheep.sdk.scripting.targets.AnyTarget
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.discovery.*
+import dev.mtg.assistant.explorer.explain
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 
@@ -100,6 +101,19 @@ class OpponentPlayerEventTest : FunSpec({
         verdict(stored, damage, 4) shouldBe Verdict.NO_MATCH
         FocusedConfiguration.PlayerEvent(damage, 3).key shouldBe "deal-noncombat-player-damage:3"
         FocusedConfiguration.PlayerEvent(loss, 3).key shouldBe "cause-opponent-life-loss:3"
+    }
+
+    test("damage explanations distinguish the preventable and unpreventable Arrow Storm branches") {
+        val card = native("Arrow Storm")
+        val configuration = FocusedConfiguration.PlayerEvent(damage)
+        val report = evaluateFocused(catalog, discoveryPopulation(catalog, null), listOf(card), PLAYER_DAMAGE_OBJECTIVE,
+            scopedEvidence = true, configuration = configuration)
+        val byAmount = report.results.associateBy { it.playerEvent?.bounds?.lower }
+        val raid = explain(byAmount.getValue(5L), configuration = configuration).requirements
+        val ordinary = explain(byAmount.getValue(4L), configuration = configuration).requirements
+        raid.contains("The authored damage instruction cannot be prevented.") shouldBe true
+        raid.contains("Native prevention and replacement can change the actual damage.") shouldBe false
+        ordinary.contains("Native prevention and replacement can change the actual damage.") shouldBe true
     }
 
     test("Lightning Bolt can damage an opponent, its caster, or a creature from the spell itself") {

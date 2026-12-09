@@ -145,7 +145,10 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
         val restriction = when (effect.kind) {
             PlayerEventKind.DRAW -> "Cards must be available to draw. Native draw restrictions and replacements can change the result."
             PlayerEventKind.GAIN_LIFE -> "Native life-gain restrictions and replacements can change the result."
-            PlayerEventKind.DAMAGE -> "Native prevention and replacement can change the actual damage."
+            PlayerEventKind.DAMAGE ->
+                if (result.nativeOperation.obj()?.get("cantBePrevented") == JsonPrimitive(true))
+                    "Native replacement effects can change the actual damage."
+                else "Native prevention and replacement can change the actual damage."
             PlayerEventKind.LOSE_LIFE -> "Native life-loss restrictions and replacement can change the actual loss."
         }
         val requirements = listOf("Recipient: ${effect.binding.description}.",
