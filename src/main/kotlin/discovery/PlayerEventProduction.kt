@@ -1,18 +1,31 @@
 package dev.mtg.assistant.discovery
 
+import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import com.wingedsheep.sdk.scripting.targets.TargetPlayer
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.Catalog
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 internal const val DRAW_OBJECTIVE = "draw-cards"
 internal const val LIFE_GAIN_OBJECTIVE = "gain-life"
+internal const val PLAYER_DAMAGE_OBJECTIVE = "deal-noncombat-player-damage"
+internal const val LIFE_LOSS_OBJECTIVE = "cause-opponent-life-loss"
 
 @Serializable
-enum class PlayerEventKind(val outcome: OutcomeKind, val maximumMinimum: Int) {
-    DRAW(OutcomeKind.DRAW_CARDS, 6), GAIN_LIFE(OutcomeKind.GAIN_LIFE, 10)
+enum class PlayerEventKind(val outcome: OutcomeKind, val maximumMinimum: Int, val opponent: Boolean = false) {
+    DRAW(OutcomeKind.DRAW_CARDS, 6),
+    GAIN_LIFE(OutcomeKind.GAIN_LIFE, 10),
+    DAMAGE(OutcomeKind.DEAL_PLAYER_DAMAGE, 10, opponent = true),
+    LOSE_LIFE(OutcomeKind.LOSE_LIFE, 10, opponent = true)
 }
+
+@Serializable data class PlayerDamageSource(
+    val target: EffectTarget?,
+    val description: String,
+    val compatibility: Verdict,
+)
 
 @Serializable
 data class PlayerEventProduction(
@@ -24,6 +37,7 @@ data class PlayerEventProduction(
     val branchCompatibility: Verdict,
     val optional: Boolean,
     val checkpoint: String,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val damageSource: PlayerDamageSource? = null,
 )
 
 internal data class PlayerEventPath(
@@ -44,14 +58,18 @@ internal data class PlayerEventPath(
             lower != null && lower >= minimum -> Verdict.MATCH
             else -> Verdict.UNKNOWN
         }
+        val recipientRequirement = if (production.kind.opponent) "An opponent of the action's player must be eligible."
+            else "The action's player must be an eligible recipient."
         return listOf(
             Decision("player-event-recipient", production.recipientCompatibility, "MECHANICAL",
-                "Recipient: ${production.binding.description}. The action's player must be an eligible recipient."),
+                "Recipient: ${production.binding.description}. $recipientRequirement"),
             Decision("player-event-quantity", amount, "MECHANICAL",
                 "One instruction must supply at least $minimum per player. Native amount: ${production.amount.description}."),
             Decision("player-event-branch", production.branchCompatibility, "MECHANICAL",
                 "The native action, timing and selected branch must permit this operation."),
-        )
+        ) + listOfNotNull(production.damageSource?.let {
+            Decision("player-event-damage-source", it.compatibility, "MECHANICAL", "Damage source: ${it.description}.")
+        })
     }
 }
 
@@ -88,7 +106,9 @@ internal fun playerEventReport(catalog: Catalog, commander: String?, identity: L
         unsupported = extracted.unsupported.filter { it.actionId to it.path !in interpreted },
         limitations = discoveryLimitations + listOf(
             "Counts are per recipient and per native instruction. Costs, other effects and separate occurrences remain independent.",
-            "Actual drawing or life gain depends on native execution, legal choices and applicable replacement effects.",
+            if (configuration.event.opponent)
+                "Actual damage or life loss depends on native execution, legal choices and applicable prevention or replacement effects."
+            else "Actual drawing or life gain depends on native execution, legal choices and applicable replacement effects.",
             "Indirect production, unbound quantities and unsupported player or branch contexts need separate evidence."),
         structuralSupport = extracted.structuralSupport.map { support ->
             if (support.status == SupportStatus.UNSUPPORTED && support.actionId to support.path in interpreted)

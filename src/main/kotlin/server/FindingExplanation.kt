@@ -131,20 +131,39 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
         val draw = effect.kind == PlayerEventKind.DRAW
         val amount = effect.amount.description
         val operation = when {
+            effect.kind == PlayerEventKind.DAMAGE ->
+                if (effect.amount is com.wingedsheep.sdk.scripting.values.DynamicAmount.Fixed) "Deal $amount noncombat damage"
+                else "Deal noncombat damage equal to $amount"
+            effect.kind == PlayerEventKind.LOSE_LIFE ->
+                if (effect.amount is com.wingedsheep.sdk.scripting.values.DynamicAmount.Fixed) "Lose $amount life"
+                else "Lose life equal to $amount"
             effect.amount is com.wingedsheep.sdk.scripting.values.DynamicAmount.Fixed ->
                 if (draw) "Draw $amount ${if (amount == "1") "card" else "cards"}" else "Gain $amount life"
             draw -> "Draw cards equal to $amount"
             else -> "Gain life equal to $amount"
         }
+        val restriction = when (effect.kind) {
+            PlayerEventKind.DRAW -> "Cards must be available to draw. Native draw restrictions and replacements can change the result."
+            PlayerEventKind.GAIN_LIFE -> "Native life-gain restrictions and replacements can change the result."
+            PlayerEventKind.DAMAGE ->
+                if (result.nativeOperation.obj()?.get("cantBePrevented") == JsonPrimitive(true))
+                    "Native replacement effects can change the actual damage."
+                else "Native prevention and replacement can change the actual damage."
+            PlayerEventKind.LOSE_LIFE -> "Native life-loss restrictions and replacement can change the actual loss."
+        }
         val requirements = listOf("Recipient: ${effect.binding.description}.",
-            "Quantity checkpoint: ${effect.checkpoint.lowercase().replace('_', ' ')}.",
-            if (draw) "Cards must be available to draw. Native draw restrictions and replacements can change the result."
-            else "Native life-gain restrictions and replacements can change the result.")
+            "Quantity checkpoint: ${effect.checkpoint.lowercase().replace('_', ' ')}.", restriction) +
+            listOfNotNull(effect.damageSource?.let { "Damage source: ${it.description}." })
         return PathwayExplanation(
             operation,
             (result.prerequisites + costDescriptions(action?.native.obj()?.get("cost").obj()) + requirements).distinct(),
             result.decisions.filter { it.verdict == Verdict.UNKNOWN }.map { it.reason },
-            if (draw) "Card draw" else "Life gain"
+            when (effect.kind) {
+                PlayerEventKind.DRAW -> "Card draw"
+                PlayerEventKind.GAIN_LIFE -> "Life gain"
+                PlayerEventKind.DAMAGE -> "Noncombat damage"
+                PlayerEventKind.LOSE_LIFE -> "Explicit life loss"
+            }
         )
     }
     result.manaProduction?.let { mana ->

@@ -218,7 +218,8 @@ internal fun deathDependency(c: Condition): Pair<Verdict,ObjectScope> = when(c) 
 /** Native objects in, individual operations out. No card names or Oracle text are inspected. */
 class PathwayExtractor(private val inspectCardEntries: Boolean = false, private val inspectStateDependencies: Boolean = false,
                        private val inspectCounters: Boolean = false, private val inspectKeywordRecipients: Boolean = false, private val inspectCharacteristicStates: Boolean = false,
-                       private val inspectManaProduction: Boolean = false, private val inspectPlayerEvents: Boolean = false) {
+                       private val inspectManaProduction: Boolean = false, private val inspectPlayerEvents: Boolean = false,
+                       private val inspectOpponentEvents: Boolean = inspectPlayerEvents) {
     internal val playerEventPaths = mutableListOf<PlayerEventPath>()
     val counterPlacements = mutableListOf<CounterPlacement>()
     internal val counterGroupContexts = mutableMapOf<Pair<String, String>, Pair<GroupOperationRecipient, Verdict>>()
@@ -1741,14 +1742,50 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             effect.toughnessModifier, duration, recipient, frame.assumptions, group?.excludesSource == true, group?.id)
     }
 
+    private fun playerDamageSource(effect: DealDamageEffect, frame: Frame): PlayerDamageSource {
+        val target = effect.damageSource
+        if (target == null || target == EffectTarget.Self) {
+            val description = if (actionKind == "SPELL") "the resolving spell" else "the source of the ability"
+            return PlayerDamageSource(target, description, Verdict.MATCH)
+        }
+        val chosen = targetRequirement(target, frame) as? TargetObject
+        val bindingKey = chosen?.id?.let { "target:$it" } ?: target.toString()
+        if (frame.rootTargetSelection && frame.targets.singleOrNull() == chosen && chosen != null &&
+            bindingKey !in frame.movementTargets &&
+            chosen.count == 1 && !chosen.unlimited && chosen.dynamicMinCount == null && chosen.dynamicMaxCount == null &&
+            chosen.filter.zone == Zone.BATTLEFIELD) {
+            return PlayerDamageSource(target, "the permanent selected as the damage source (${chosen.description})", Verdict.MATCH)
+        }
+        return PlayerDamageSource(target, "the native source reference ${target.description} remains unresolved", Verdict.UNKNOWN)
+    }
+
     private fun recordPlayerEvent(effect: Effect, kind: PlayerEventKind, amount: DynamicAmount, target: EffectTarget,
         path: String, frame: Frame, numbers: QuantitySequence?, outcome: EventOutcome?) {
         if (grantedSource || frame.resolutionCost) return
-        val (recipient, binding) = eventOperationRecipient(target, frame, false)
+        val damage = effect as? DealDamageEffect
+        val (recipient, binding) = eventOperationRecipient(target, frame, damage != null)
         val requirement = targetRequirement(target, frame)
         val announcementTarget = frame.rootTargetSelection && requirement != null && frame.targets.singleOrNull() == requirement
         val chosenPlayer = (requirement as? TargetPlayer)?.takeIf { announcementTarget && it.permitsChoosingController() }
-        val receiver = when {
+        val choiceIncludesOpponent = kind.opponent && announcementTarget && requirement != null &&
+            requirement.count == 1 && !requirement.unlimited &&
+            requirement.dynamicMinCount == null && requirement.dynamicMaxCount == null && when (requirement) {
+                is TargetPlayer -> requirement.permitsChoosingController()
+                is TargetOpponent -> requirement.restriction == null
+                is AnyTarget -> damage != null && requirement.filter == GameObjectFilter.Any && requirement.chooser == TargetChooser.Controller
+                is TargetCreatureOrPlayer, is TargetOpponentOrPlaneswalker,
+                is TargetPermanentOrPlayer, is TargetPlayerOrPlaneswalker -> damage != null
+                else -> false
+            }
+        val receiver = if (kind.opponent) when {
+            choiceIncludesOpponent -> Verdict.MATCH
+            announcementTarget && (requirement is TargetObject || requirement is TargetCreatureOrPlaneswalker) -> Verdict.NO_MATCH
+            requirement != null -> Verdict.UNKNOWN
+            recipient == "OPPONENT" || recipient == "ANY" -> Verdict.MATCH
+            recipient == "YOU" -> Verdict.NO_MATCH
+            target == EffectTarget.Self || target == EffectTarget.IterationEntity && frame.iteration != null -> Verdict.NO_MATCH
+            else -> Verdict.UNKNOWN
+        } else when {
             requirement != null -> when {
                 chosenPlayer != null -> Verdict.MATCH
                 announcementTarget && requirement is TargetOpponent -> Verdict.NO_MATCH
@@ -1763,15 +1800,27 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             ?.takeIf { it.unresolved == null && frame.numericContext && !frame.delayed }
         val bounds = capture?.bounds ?: trigger?.bounds ?: amountBounds(amount)
         val branch = frame.directPlayerEventMode?.takeIf { it.first == path }?.second ?: operationBranchSupport(frame)
-        val confidence = all(listOf(branch, outcome?.confidence ?: Verdict.MATCH,
+        val confidence = all(listOf(branch, if (damage == null) outcome?.confidence ?: Verdict.MATCH else Verdict.MATCH,
             if (!frame.rootTargetSelection || frame.iteration != null || actionKind == "STATE_TRIGGERED" ||
                 (actionNative as? JsonObject)?.get("controlledByTriggeringEntityController") == JsonPrimitive(true))
                 Verdict.UNKNOWN else Verdict.MATCH))
         val production = PlayerEventProduction(kind, amount, bounds,
-            if (chosenPlayer != null) binding.copy(requirement = chosenPlayer) else binding, receiver,
-            confidence, frame.optional, capture?.checkpoint ?: trigger?.checkpoint?.name ?: "RESOLUTION")
+            when {
+                chosenPlayer != null -> binding.copy(requirement = chosenPlayer)
+                kind.opponent && requirement != null -> binding.copy(requirement = requirement,
+                    description = if (requirement is TargetObject || requirement is TargetCreatureOrPlaneswalker)
+                        "the selected nonplayer target" else binding.description)
+                else -> binding
+            }, receiver, confidence, frame.optional, capture?.checkpoint ?: trigger?.checkpoint?.name ?: "RESOLUTION",
+            damage?.let { playerDamageSource(it, frame) })
         val requirements = (outcome?.prerequisites ?: frame.assumptions) + listOfNotNull(
-            "You must be a legal target on announcement and remain legal on resolution.".takeIf { chosenPlayer != null },
+            "You must be a legal target on announcement and remain legal on resolution.".takeIf { chosenPlayer != null && !kind.opponent },
+            "Choose a legal opposing player on announcement and retain that legal target at resolution.".takeIf { choiceIncludesOpponent },
+            "The selected damage source must remain legally bound at resolution.".takeIf {
+                damage?.damageSource != null && damage.damageSource != EffectTarget.Self &&
+                    production.damageSource?.compatibility == Verdict.MATCH
+            },
+            "The authored damage instruction cannot be prevented.".takeIf { damage?.cantBePrevented == true },
             "The optional operation must be chosen.".takeIf { frame.optional },
             capture?.let { "Reads the native value stored at ${it.path}." })
         playerEventPaths += PlayerEventPath(card.name, face, actionId, path, production, requirements,
@@ -1799,7 +1848,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         if (e is ModifyStatsEffect) recordResolvingStatModification(e, path, frame)
         recordKeywordOperation(e, path, frame)
         recordCapturedQuantities(e, path, frame, numbers)
-        numbers?.advance(e)
+        if (!inspectOpponentEvents || e !is DealDamageEffect) numbers?.advance(e)
         val instructionFactStart=facts.size
         recordTemporaryGrant(e,path,frame)
         val collectionUses = traceCollectionUse(e,path,frame)
@@ -1812,7 +1861,13 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             return
         }
         if(recordToken(e,path,frame)) return
-        if (e is DealDamageEffect) recordPlayerOperation(e, path, frame)
+        if (e is DealDamageEffect) {
+            val outcome = recordPlayerOperation(e, path, frame)
+            if (inspectOpponentEvents) {
+                recordPlayerEvent(e, PlayerEventKind.DAMAGE, e.amount, e.target, path, frame, numbers, outcome)
+                numbers?.advance(e)
+            }
+        }
         if(e is DrawCardsEffect && frame.event!=null) {
             if(actionKind=="GRANTED_TRIGGERED") add(path,"DRAW_CARDS","EFFECT",ObjectScope(battlefield=false,actor=playerScope(e.target,frame)),e.tree(),frame)
             val context=frame.event
@@ -1913,7 +1968,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 val parent=rootEffect; rootEffect=m.effect
                 val branch=frame.copy(returnGuard=Verdict.UNKNOWN,outcomeGuard=Verdict.UNKNOWN,targets=frame.targets+m.targetRequirements,
                     assumptions=frame.assumptions+"Mode $i selected; chooseCount=${e.chooseCount}; mode mana=${m.additionalManaCost}; extra-mode cost=${e.additionalCostPerExtraMode}",movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap())
-                val directPlayerEventMode = if (inspectPlayerEvents && actionKind == "SPELL" && path == "script.spellEffect" &&
+                val directPlayerEventMode = if ((inspectPlayerEvents || inspectOpponentEvents) && actionKind == "SPELL" && path == "script.spellEffect" &&
                     e.chooseCount == 1 && e.minChooseCount == 1 && e.dynamicChooseCount == null &&
                     e.dynamicMinChooseCount == null && !e.allowRepeat && !e.chooseAllIfBlightPaid &&
                     !e.excludePreviouslyChosenModes && !e.excludeModesChosenThisTurn)
@@ -2101,6 +2156,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 val operation = recordPlayerOperation(e, path, frame)
                 if (inspectPlayerEvents && e is GainLifeEffect)
                     recordPlayerEvent(e, PlayerEventKind.GAIN_LIFE, e.amount, e.target, path, frame, numbers, operation)
+                if (inspectOpponentEvents && e is LoseLifeEffect)
+                    recordPlayerEvent(e, PlayerEventKind.LOSE_LIFE, e.amount, e.target, path, frame, numbers, operation)
                 if (operation != null && operation.recipient != "UNKNOWN" && operation.positiveQuantity != Verdict.UNKNOWN)
                     support(path, e, SupportStatus.SUPPORTED, "Direct life change retains its native player and fixed amount")
                 else issue(path, e, "Effect not interpreted; native action retained (may contain further capabilities)")

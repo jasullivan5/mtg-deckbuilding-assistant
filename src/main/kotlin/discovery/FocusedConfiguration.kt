@@ -120,7 +120,12 @@ data class SubjectConstraints(
 
 internal val FocusedConfiguration.family: FocusedObjective get() = when (this) {
     is FocusedConfiguration.Mana -> FocusedObjective.MANA
-    is FocusedConfiguration.PlayerEvent -> if (event == PlayerEventKind.DRAW) FocusedObjective.DRAW else FocusedObjective.LIFE_GAIN
+    is FocusedConfiguration.PlayerEvent -> when (event) {
+        PlayerEventKind.DRAW -> FocusedObjective.DRAW
+        PlayerEventKind.GAIN_LIFE -> FocusedObjective.LIFE_GAIN
+        PlayerEventKind.DAMAGE -> FocusedObjective.PLAYER_DAMAGE
+        PlayerEventKind.LOSE_LIFE -> FocusedObjective.LIFE_LOSS
+    }
     is FocusedConfiguration.Tokens -> FocusedObjective.TOKENS
     is FocusedConfiguration.Counters -> FocusedObjective.COUNTERS
     is FocusedConfiguration.Characteristics -> FocusedObjective.CHARACTERISTICS

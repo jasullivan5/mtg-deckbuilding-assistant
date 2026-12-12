@@ -1,0 +1,226 @@
+{
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "snapshotSha256": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+  "controls": {
+    "Lightning Bolt": {
+      "expectation": "Three damage from the spell, with a legal opponent-player alternative.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/LightningBolt.kt",
+      "nativeLfSha256": "b01cf0ad3ef3e76d4cc5a6b9f22b166cb5e9626dd43938fcf7c58d6ac3b7d347",
+      "source": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "id": "7673784e-db4b-43a1-8d55-1bb9fc1e284f",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target."
+      }
+    },
+    "Lava Spike": {
+      "expectation": "Three damage to one player or planeswalker.",
+      "nativePath": "mtg-sets/2003-2007/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/chk/cards/LavaSpike.kt",
+      "nativeLfSha256": "7e178a0b4dd90f21a0f35c52ef440ffe30d7399c9bcdb2236cf01b5b570d58ec",
+      "source": {
+        "oracle_id": "2837888c-bfa8-4955-9334-0605ad409f7e",
+        "id": "79c21c1f-eaa4-454d-a1c7-b41466d0a428",
+        "scryfall_uri": "https://scryfall.com/card/uma/136/lava-spike?utm_source=api",
+        "oracle_text": "Lava Spike deals 3 damage to target player or planeswalker."
+      }
+    },
+    "Impact Tremors": {
+      "expectation": "One separately to each opponent when a creature you control enters.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/dtk/cards/ImpactTremors.kt",
+      "nativeLfSha256": "84d97fe794ce98d6125bcd192a5b72edda4a60d31f505c7e21d70240ed186add",
+      "source": {
+        "oracle_id": "9242cd3e-1a71-4700-8182-9c1005616033",
+        "id": "d0b7cecf-b51b-4d30-b7e9-cd7976271e07",
+        "scryfall_uri": "https://scryfall.com/card/fdn/717/impact-tremors?utm_source=api",
+        "oracle_text": "Whenever a creature you control enters, this enchantment deals 1 damage to each opponent."
+      }
+    },
+    "Guttersnipe": {
+      "expectation": "Two separately to each opponent when you cast an instant or sorcery.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/rtr/cards/Guttersnipe.kt",
+      "nativeLfSha256": "787df4759fc7f5544d5dc8d71dee56da84bfbbe4aaf5cd71f418f210b163c746",
+      "source": {
+        "oracle_id": "c6bdaf76-6a03-4695-9c4b-f040e73435af",
+        "id": "f6bb1ffc-2251-4655-b8f9-4c8047dd5d5f",
+        "scryfall_uri": "https://scryfall.com/card/hoc/196/guttersnipe?utm_source=api",
+        "oracle_text": "Whenever you cast an instant or sorcery spell, this creature deals 2 damage to each opponent."
+      }
+    },
+    "Chandra's Ignition": {
+      "expectation": "The selected creature supplies damage equal to its power to other creatures and each opponent.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ori/cards/ChandrasIgnition.kt",
+      "nativeLfSha256": "790c75e89997af5bd6f3520c62ab1e279afb674a96e63ea792d90abcefb479ca",
+      "source": {
+        "oracle_id": "f61680da-606e-4d16-b0a0-361aa5210901",
+        "id": "960f45a3-f9cf-41e6-b813-f3dee620a944",
+        "scryfall_uri": "https://scryfall.com/card/lcc/220/chandras-ignition?utm_source=api",
+        "oracle_text": "Target creature you control deals damage equal to its power to each other creature and each opponent."
+      }
+    },
+    "Earthquake": {
+      "expectation": "Each player and each nonflying creature separately takes the chosen X amount from the spell.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/Earthquake.kt",
+      "nativeLfSha256": "bc94f36218a57738631b10373d03bfea55497a5dca5131f77137241a61e03138",
+      "source": {
+        "oracle_id": "9a40614b-50a3-422c-849e-53c8b7d3d204",
+        "id": "7cf2f3c7-66b2-48f6-97ef-09150903df7e",
+        "scryfall_uri": "https://scryfall.com/card/cm2/95/earthquake?utm_source=api",
+        "oracle_text": "Earthquake deals X damage to each creature without flying and each player."
+      }
+    },
+    "Prodigal Sorcerer": {
+      "expectation": "The ability source deals one damage to a legal target.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/ProdigalSorcerer.kt",
+      "nativeLfSha256": "d4ff0358f80764b20b92e19f5fb05216bd0167f3a825e3f177cd1f06f5dbc366",
+      "source": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "id": "50aef269-55f9-4d84-8bc5-29e794297f11",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api",
+        "oracle_text": "{T}: This creature deals 1 damage to any target."
+      }
+    },
+    "Necropotence": {
+      "expectation": "Paying life for its own activation is a separate cost.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ice/cards/Necropotence.kt",
+      "nativeLfSha256": "be2cc13fbe03f449a9fb42222148df789666cfc7058b63ec770f1f840bd7ad1c",
+      "source": {
+        "oracle_id": "94a844d2-0574-45a7-b347-e0e329767c42",
+        "id": "c89c6895-b0f8-444a-9c89-c6b4fd027b3e",
+        "scryfall_uri": "https://scryfall.com/card/ima/98/necropotence?utm_source=api",
+        "oracle_text": "Skip your draw step.\nWhenever you discard a card, exile that card from your graveyard.\nPay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step."
+      }
+    },
+    "Fireball": {
+      "expectation": "Variable divided spell damage.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/Fireball.kt",
+      "nativeLfSha256": "2a271f8e1c27f7e2737160b79095ffb6c0b3a4b69f087118b8a6c2cfb728eb29",
+      "source": {
+        "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+        "id": "df45a43e-a5b7-4fd4-873b-7b3c021be198",
+        "scryfall_uri": "https://scryfall.com/card/clb/175/fireball?utm_source=api",
+        "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets."
+      }
+    },
+    "Flame Slash": {
+      "expectation": "Fixed damage to a creature target only.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/roe/cards/FlameSlash.kt",
+      "nativeLfSha256": "ad71b504ef6cb32d55d50d5929222b35ad235dbeab080548417d66f8102c7c0d",
+      "source": {
+        "oracle_id": "8d98d674-6811-4d45-b22a-63792e272a2b",
+        "id": "15affc1b-2ebb-4934-87a2-10e89eafe894",
+        "scryfall_uri": "https://scryfall.com/card/cn2/157/flame-slash?utm_source=api",
+        "oracle_text": "Flame Slash deals 4 damage to target creature."
+      }
+    },
+    "Hill Giant": {
+      "expectation": "Printed power without a noncombat damage instruction.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/HillGiant.kt",
+      "nativeLfSha256": "9a632b59eb4366ee80640421a487ee9d1b3b709e3ad389198229242f32574680",
+      "source": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "id": "14c2be6a-9ca6-4d3a-8dd0-db4ea40799f8",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api",
+        "oracle_text": ""
+      }
+    },
+    "Blood Artist": {
+      "expectation": "Target player loses one while the controller gains one.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/avr/cards/BloodArtist.kt",
+      "nativeLfSha256": "bb35d153f6c19fef1a34a5176d9a4b3571aa24dbc788aa0ee3968f257eb0e757",
+      "source": {
+        "oracle_id": "310f141c-7f37-4729-aed6-dd9c09db448d",
+        "id": "b5275d76-2947-4219-be21-614c7421614a",
+        "scryfall_uri": "https://scryfall.com/card/soc/209/blood-artist?utm_source=api",
+        "oracle_text": "Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life."
+      }
+    },
+    "Zulaport Cutthroat": {
+      "expectation": "Each opponent loses one while the controller gains one.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/bfz/cards/ZulaportCutthroat.kt",
+      "nativeLfSha256": "c833fae638092582d9b08011bbb8bbcec4641f13ccb9a68628cf7ccc8a95ed15",
+      "source": {
+        "oracle_id": "76b003e0-15af-4f22-bdf2-1ade5430964a",
+        "id": "c43609fb-3cee-44e0-98d0-3ecaba1d5767",
+        "scryfall_uri": "https://scryfall.com/card/soc/233/zulaport-cutthroat?utm_source=api",
+        "oracle_text": "Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life."
+      }
+    },
+    "Sanguine Bond": {
+      "expectation": "Target opponent loses the amount captured by the life-gain trigger.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/SanguineBond.kt",
+      "nativeLfSha256": "e099444f93d66a038c588fb0a509e4058b58686a5e5655d1c8ec26c0964a5e46",
+      "source": {
+        "oracle_id": "73089a39-a2f6-4aa2-a058-e6551475153d",
+        "id": "ad4de9f1-7a39-45af-828e-c59234d9e9b9",
+        "scryfall_uri": "https://scryfall.com/card/c21/153/sanguine-bond?utm_source=api",
+        "oracle_text": "Whenever you gain life, target opponent loses that much life."
+      }
+    },
+    "Sign in Blood": {
+      "expectation": "The same chosen player draws two and explicitly loses two.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/m10/cards/SignInBlood.kt",
+      "nativeLfSha256": "ac9efcba1bbf7bb1b6d0067d0ef44e9693513681153b5fbd8b751d6243a28c22",
+      "source": {
+        "oracle_id": "c6207f6a-a624-4754-88f5-dbe700c841ff",
+        "id": "b89d9372-8682-4a61-a003-8bccfbb6cbb4",
+        "scryfall_uri": "https://scryfall.com/card/dsc/156/sign-in-blood?utm_source=api",
+        "oracle_text": "Target player draws two cards and loses 2 life."
+      }
+    },
+    "Phyrexian Arena": {
+      "expectation": "Its controller alone loses one.",
+      "nativePath": "mtg-sets/2000-2002/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/apc/cards/PhyrexianArena.kt",
+      "nativeLfSha256": "eff126a30762c7408a9d7412ce3213d425471385149fbda2b1740644d520454c",
+      "source": {
+        "oracle_id": "ee579a32-a048-4335-b966-231ba731cdea",
+        "id": "0784b6f0-9ebf-43d2-ba0f-a6bc93ba0c48",
+        "scryfall_uri": "https://scryfall.com/card/fdn/180/phyrexian-arena?utm_source=api",
+        "oracle_text": "At the beginning of your upkeep, you draw a card and lose 1 life."
+      }
+    },
+    "Ad Nauseam": {
+      "expectation": "The controller loses life during a repeated instruction.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ala/cards/AdNauseam.kt",
+      "nativeLfSha256": "d4e9f234fe9b07e7cbcc9843fb1f5308c6af3fd6bb5f9cce3da728f9be820e8a",
+      "source": {
+        "oracle_id": "981b0e21-e5e6-4a1e-bfde-679d56623f7f",
+        "id": "a9f2c53e-ff58-4aa8-89a6-4f45628cc571",
+        "scryfall_uri": "https://scryfall.com/card/2xm/76/ad-nauseam?utm_source=api",
+        "oracle_text": "Reveal the top card of your library and put that card into your hand. You lose life equal to its mana value. You may repeat this process any number of times."
+      }
+    },
+    "Tree of Perdition": {
+      "expectation": "Exchange with a target opponent is a separate operation.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/emn/cards/TreeOfPerdition.kt",
+      "nativeLfSha256": "fcbda14c40424a88cecf847bfe0810aea71a0fe74a3ae65554138035b0270a83",
+      "source": {
+        "oracle_id": "0cdece2a-0bdf-4e6d-9ddc-4a8d58b2ec29",
+        "id": "750b4c88-26c7-43ec-b6b9-ece3263dfd59",
+        "scryfall_uri": "https://scryfall.com/card/ecc/49/tree-of-perdition?utm_source=api",
+        "oracle_text": "Defender\n{T}: Exchange target opponent's life total with this creature's toughness."
+      }
+    },
+    "Arrow Storm": {
+      "expectation": "The Raid branch deals five damage that cannot be prevented. The ordinary branch deals four.",
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ktk/cards/ArrowStorm.kt",
+      "nativeLfSha256": "b0826ccbb44400861c5bc2967d0908793f854a7570e211df5bef68bbe49151d7",
+      "source": {
+        "oracle_id": "a0ce2f5a-9c0b-4801-9105-72f84d8a4a1f",
+        "id": "c57534fb-2591-4003-aeec-6452faa4a759",
+        "scryfall_uri": "https://scryfall.com/card/ktk/98/arrow-storm?utm_source=api",
+        "oracle_text": "Arrow Storm deals 4 damage to any target.\nRaid — If you attacked this turn, instead Arrow Storm deals 5 damage to that permanent or player and the damage can't be prevented."
+      }
+    },
+    "Healing Salve": {
+      "expectation": "Prevention mode prevents the next three damage to a selected target.",
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/HealingSalve.kt",
+      "nativeLfSha256": "5a7f04060751d145e8c6ae0965028bc415b7cdc1b6b01d4c4c24d77876b4e053",
+      "source": {
+        "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+        "id": "0ff82aba-9022-4eff-a6dc-67365360d646",
+        "scryfall_uri": "https://scryfall.com/card/dvd/14/healing-salve?utm_source=api",
+        "oracle_text": "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn."
+      }
+    }
+  }
+}

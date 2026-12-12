@@ -1,5 +1,7 @@
 # Current research boundaries
 
+Configured opponent damage and life loss cover direct native instructions and bounded recipient alternatives. Combat, distributed damage, indirect drain, life payments, and life-total changes retain separate mechanics. Unbound damage sources and dynamic quantities can leave outcomes unresolved. [Opponent damage and life loss](OPPONENT_PLAYER_EVENTS.md)
+
 Configured draw and life gain apply a minimum to one direct instruction and the acting player as recipient. Special draw and life-change executors, implicit gains from lifelink, and unresolved targets, quantities and branch contexts remain outside confirmed coverage. Argentum evaluates actual amounts and replacements. [Card draw and life gain](PLAYER_EVENT_OBJECTIVES.md)
 
 Direct mana production supports native fixed output, known color choices and bounded amounts. Commander- and state-dependent colors, unresolved recipients and insufficiently bounded amounts remain uncertain. The configured objective leaves ability grants, mana modifiers, token creation, extra land plays and cost reductions as separate relationships. [Mana production](MANA_PRODUCTION.md)

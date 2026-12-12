@@ -266,3 +266,42 @@ test('draw and life gain show separate native operations on desktop and narrow l
   await page.getByRole('textbox', {name: 'Filter by commander name'}).fill('Kenrith, the Returned King');
   await expect(page.getByRole('button', {name: 'Kenrith, the Returned King', exact: true})).toContainText('confirmed compatible cards');
 });
+
+test('opponent damage and explicit loss show separate native pathways on desktop and narrow layouts', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('button', {name: 'Compose objectives'}).click();
+  const editor = page.getByRole('region', {name: 'Composed discovery controls'});
+  await editor.getByRole('combobox', {name: 'Component 1 objective'}).selectOption('configure-damage');
+  await editor.getByRole('combobox', {name: 'Component 1 minimum damage'}).selectOption('3');
+  await editor.getByRole('button', {name: 'Add objective'}).click();
+  await editor.getByRole('combobox', {name: 'Component 2 objective'}).selectOption('configure-life-loss');
+  await editor.getByRole('button', {name: 'Find composed matches'}).click();
+  const run = page.getByRole('region', {name: 'Completed composition'});
+  await expect(run.getByText('Include Deal at least 3 noncombat damage to an opponent')).toBeVisible({timeout: 125_000});
+
+  const filter = page.getByRole('textbox', {name: 'Filter by card name'});
+  const detail = page.getByRole('region', {name: 'Composed result inspection'});
+  await filter.fill('Lightning Bolt');
+  await page.getByRole('button', {name: 'Lightning Bolt', exact: true}).click();
+  await expect(detail.getByText('Deal 3 noncombat damage · MATCH')).toBeVisible();
+  await expect(detail.getByText('Damage source: the resolving spell.')).toBeVisible();
+  await expect(detail.getByText('Choose a legal opposing player on announcement and retain that legal target at resolution.')).toBeVisible();
+
+  const directory = process.env.OPPONENT_EVENT_SCREENSHOTS;
+  if (directory) {
+    await mkdir(directory, {recursive: true});
+    await page.screenshot({path: join(directory, 'opponent-events-desktop.jpg'), quality: 87, fullPage: true});
+  }
+  await page.setViewportSize({width: 390, height: 850});
+  await filter.fill('Blood Artist');
+  await page.getByRole('button', {name: 'Blood Artist', exact: true}).click();
+  await expect(detail.getByText('Lose 1 life · MATCH')).toBeVisible();
+  await expect(detail.getByText('Recipient: the targeted player.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  if (directory) await page.screenshot({path: join(directory, 'opponent-events-narrow.jpg'), quality: 87, fullPage: true});
+
+  await page.getByRole('button', {name: 'Commander candidates', exact: true}).click();
+  await expect(page.getByRole('button', {name: 'Next commanders'})).toBeEnabled({timeout: 20_000});
+  await page.getByRole('textbox', {name: 'Filter by commander name'}).fill('Kenrith, the Returned King');
+  await expect(page.getByRole('button', {name: 'Kenrith, the Returned King', exact: true})).toContainText('confirmed compatible cards');
+});

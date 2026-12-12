@@ -90,14 +90,15 @@ internal enum class FocusedExtraction {
 
     fun extract(input: List<CardDefinition>, inspectKeywordRecipients: Boolean = false,
         inspectCharacteristicStates: Boolean = false, inspectManaProduction: Boolean = false,
-        inspectPlayerEvents: Boolean = false): PathwayExtractor = PathwayExtractor(
+        inspectPlayerEvents: Boolean = false, inspectOpponentEvents: Boolean = false): PathwayExtractor = PathwayExtractor(
         inspectCardEntries = this == GRAVEYARD,
         inspectStateDependencies = this == STATE_DEPENDENCIES,
         inspectCounters = this == COUNTERS,
         inspectKeywordRecipients = inspectKeywordRecipients,
         inspectCharacteristicStates = inspectCharacteristicStates,
         inspectManaProduction = inspectManaProduction,
-        inspectPlayerEvents = inspectPlayerEvents
+        inspectPlayerEvents = inspectPlayerEvents,
+        inspectOpponentEvents = inspectOpponentEvents
     ).extract(input)
 }
 
@@ -115,7 +116,8 @@ internal fun evaluateFocused(catalog: Catalog, population: DiscoveryPopulation, 
     extracted: PathwayExtractor = focusedExtraction(objective).extract(input,
         inspectKeywordRecipients = objective == KEYWORD_OBJECTIVE, inspectCharacteristicStates = objective == CREATURE_STATE_OBJECTIVE,
         inspectManaProduction = objective == MANA_OBJECTIVE,
-        inspectPlayerEvents = objective == DRAW_OBJECTIVE || objective == LIFE_GAIN_OBJECTIVE),
+        inspectPlayerEvents = objective == DRAW_OBJECTIVE || objective == LIFE_GAIN_OBJECTIVE,
+        inspectOpponentEvents = objective == PLAYER_DAMAGE_OBJECTIVE || objective == LIFE_LOSS_OBJECTIVE),
     configuration: FocusedConfiguration? = null): DiscoveryReport {
     val (commander, allowed, roots, globalEligibility, byName, legal, eligible) = population
     val commanderName = commander?.name
