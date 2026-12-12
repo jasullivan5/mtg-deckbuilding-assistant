@@ -1,0 +1,1295 @@
+{
+  "health": {
+    "status": "ready",
+    "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+    "engineMode": "app-stable",
+    "applicationRevision": "896c7d0f44a873aee28ded6155a2f8d136f814ef"
+  },
+  "queries": {
+    "damage": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 612,
+        "UNRESOLVED": 22096,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 711,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 21485,
+            "NO_MATCH": 711,
+            "MATCH": 612,
+            "UNKNOWN": 611
+          },
+          "visibleMatchingActions": 643,
+          "visibleMatchingPaths": 643
+        }
+      ],
+      "responseMs": 26085,
+      "extractionMs": 23161,
+      "heapKiB": 477194,
+      "exportBytes": 15793375,
+      "sha256": "f6340c57eb9d9996a4f6424001f4f21817e962e73463bacb023ece2c38d7233a",
+      "controls": {
+        "Lightning Bolt": {
+          "status": "CONFIRMED",
+          "ms": 54,
+          "bytes": 10627,
+          "paths": [
+            {
+              "path": "script.spellEffect",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 3,
+                "upper": 3
+              },
+              "recipient": "the targeted player",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the resolving spell",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        },
+        "Lava Spike": {
+          "status": "CONFIRMED",
+          "ms": 24,
+          "bytes": 10375,
+          "paths": [
+            {
+              "path": "script.spellEffect",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 3,
+                "upper": 3
+              },
+              "recipient": "the targeted player",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the resolving spell",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        },
+        "Impact Tremors": {
+          "status": "CONFIRMED",
+          "ms": 24,
+          "bytes": 17290,
+          "paths": [
+            {
+              "path": "script.triggeredAbilities[0].effect",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 1,
+                "upper": 1
+              },
+              "recipient": "each opponent",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the source of the ability",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        },
+        "Guttersnipe": {
+          "status": "CONFIRMED",
+          "ms": 26,
+          "bytes": 16281,
+          "paths": [
+            {
+              "path": "script.triggeredAbilities[0].effect",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 2,
+                "upper": 2
+              },
+              "recipient": "each opponent",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the source of the ability",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        },
+        "Fireball": {
+          "status": "UNRESOLVED",
+          "ms": 45,
+          "bytes": 13861,
+          "paths": [
+            {
+              "path": "script.spellEffect.effects[1].body",
+              "verdict": "UNKNOWN",
+              "bounds": {
+                "lower": null,
+                "upper": null
+              },
+              "recipient": "the unresolved player",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the resolving spell",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        },
+        "Chandra's Ignition": {
+          "status": "UNRESOLVED",
+          "ms": 30,
+          "bytes": 20813,
+          "paths": [
+            {
+              "path": "script.spellEffect.effects[0].body",
+              "verdict": "NO_MATCH",
+              "bounds": {
+                "lower": null,
+                "upper": null
+              },
+              "recipient": "the unresolved player",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": {
+                  "type": "BoundVariable",
+                  "name": "t0",
+                  "description": null
+                },
+                "description": "the permanent selected as the damage source (target creature you control)",
+                "compatibility": "MATCH"
+              }
+            },
+            {
+              "path": "script.spellEffect.effects[1]",
+              "verdict": "UNKNOWN",
+              "bounds": {
+                "lower": null,
+                "upper": null
+              },
+              "recipient": "each opponent",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": {
+                  "type": "BoundVariable",
+                  "name": "t0",
+                  "description": null
+                },
+                "description": "the permanent selected as the damage source (target creature you control)",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        },
+        "Hill Giant": {
+          "status": "UNRESOLVED",
+          "ms": 15,
+          "bytes": 3789,
+          "paths": []
+        },
+        "Flame Slash": {
+          "status": "NOT_SELECTED",
+          "ms": 34,
+          "bytes": 11190,
+          "paths": [
+            {
+              "path": "script.spellEffect",
+              "verdict": "NO_MATCH",
+              "bounds": {
+                "lower": 4,
+                "upper": 4
+              },
+              "recipient": "the selected nonplayer target",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the resolving spell",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        },
+        "Prodigal Sorcerer": {
+          "status": "CONFIRMED",
+          "ms": 17,
+          "bytes": 10554,
+          "paths": [
+            {
+              "path": "script.activatedAbilities[0].effect",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 1,
+                "upper": 1
+              },
+              "recipient": "the targeted player",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the source of the ability",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "damage3": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 3
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 195,
+        "UNRESOLVED": 21946,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1278,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 21485,
+            "NO_MATCH": 1278,
+            "UNKNOWN": 461,
+            "MATCH": 195
+          },
+          "visibleMatchingActions": 200,
+          "visibleMatchingPaths": 200
+        }
+      ],
+      "responseMs": 17704,
+      "extractionMs": 17214,
+      "heapKiB": 455352,
+      "exportBytes": 15801464,
+      "sha256": "4dddd3696292877192d91140019b72b6d1e8c68cabc910ea7a3132f4e7660a47"
+    },
+    "damage5": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 5
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 45,
+        "UNRESOLVED": 21859,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1515,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 21485,
+            "NO_MATCH": 1515,
+            "UNKNOWN": 374,
+            "MATCH": 45
+          },
+          "visibleMatchingActions": 45,
+          "visibleMatchingPaths": 45
+        }
+      ],
+      "responseMs": 17153,
+      "extractionMs": 16685,
+      "heapKiB": 403290,
+      "exportBytes": 15804456,
+      "sha256": "b74c33393dd43d869552e43ca9ce178e1ac7fff3af52520362fc75107af15bf0"
+    },
+    "loss": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 251,
+        "UNRESOLVED": 22940,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 228,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 22680,
+            "MATCH": 251,
+            "NO_MATCH": 228,
+            "UNKNOWN": 260
+          },
+          "visibleMatchingActions": 261,
+          "visibleMatchingPaths": 261
+        }
+      ],
+      "responseMs": 16518,
+      "extractionMs": 16091,
+      "heapKiB": 491056,
+      "exportBytes": 15447358,
+      "sha256": "4197e5a86b8b85deb819c35a5e7eb930444f336bed0924be6357cc54ba77db5a",
+      "controls": {
+        "Blood Artist": {
+          "status": "CONFIRMED",
+          "ms": 17,
+          "bytes": 17893,
+          "paths": [
+            {
+              "path": "script.triggeredAbilities[0].effect.effects[0]",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 1,
+                "upper": 1
+              },
+              "recipient": "the targeted player",
+              "checkpoint": "RESOLUTION",
+              "source": null
+            }
+          ]
+        },
+        "Zulaport Cutthroat": {
+          "status": "CONFIRMED",
+          "ms": 16,
+          "bytes": 18130,
+          "paths": [
+            {
+              "path": "script.triggeredAbilities[0].effect.effects[0]",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 1,
+                "upper": 1
+              },
+              "recipient": "each opponent",
+              "checkpoint": "RESOLUTION",
+              "source": null
+            }
+          ]
+        },
+        "Sanguine Bond": {
+          "status": "CONFIRMED",
+          "ms": 23,
+          "bytes": 13175,
+          "paths": [
+            {
+              "path": "script.triggeredAbilities[0].effect",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 1,
+                "upper": null
+              },
+              "recipient": "the targeted opponent",
+              "checkpoint": "CAPTURED_EVENT",
+              "source": null
+            }
+          ]
+        },
+        "Sign in Blood": {
+          "status": "CONFIRMED",
+          "ms": 37,
+          "bytes": 8918,
+          "paths": [
+            {
+              "path": "script.spellEffect.effects[1]",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 2,
+                "upper": 2
+              },
+              "recipient": "the targeted player",
+              "checkpoint": "RESOLUTION",
+              "source": null
+            }
+          ]
+        },
+        "Phyrexian Arena": {
+          "status": "NOT_SELECTED",
+          "ms": 39,
+          "bytes": 13837,
+          "paths": [
+            {
+              "path": "script.triggeredAbilities[0].effect.effects[1]",
+              "verdict": "NO_MATCH",
+              "bounds": {
+                "lower": 1,
+                "upper": 1
+              },
+              "recipient": "you",
+              "checkpoint": "RESOLUTION",
+              "source": null
+            }
+          ]
+        },
+        "Ad Nauseam": {
+          "status": "UNRESOLVED",
+          "ms": 16,
+          "bytes": 5755,
+          "paths": []
+        },
+        "Tree of Perdition": {
+          "status": "UNRESOLVED",
+          "ms": 16,
+          "bytes": 5457,
+          "paths": []
+        }
+      }
+    },
+    "loss2": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 2
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 115,
+        "UNRESOLVED": 22888,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 416,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 22680,
+            "NO_MATCH": 416,
+            "MATCH": 115,
+            "UNKNOWN": 208
+          },
+          "visibleMatchingActions": 117,
+          "visibleMatchingPaths": 117
+        }
+      ],
+      "responseMs": 16186,
+      "extractionMs": 15764,
+      "heapKiB": 392591,
+      "exportBytes": 15449992,
+      "sha256": "9046faba9fc244783be33f8f8be7c34e806511d69c4cde8906ba7c8f15c3d135"
+    },
+    "loss5": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 5
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 5,
+        "UNRESOLVED": 22789,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 625,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 22680,
+            "NO_MATCH": 625,
+            "UNKNOWN": 109,
+            "MATCH": 5
+          },
+          "visibleMatchingActions": 5,
+          "visibleMatchingPaths": 5
+        }
+      ],
+      "responseMs": 16086,
+      "extractionMs": 15643,
+      "heapKiB": 600111,
+      "exportBytes": 15452282,
+      "sha256": "cb1b4af0776dbdad550ec45c1b16d18190b09f107201e427c53052710af2564b"
+    },
+    "damage3-creature": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 3
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 44,
+        "UNRESOLVED": 12623,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 10752,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 21485,
+            "NO_MATCH": 1278,
+            "UNKNOWN": 461,
+            "MATCH": 195
+          },
+          "visibleMatchingActions": 200,
+          "visibleMatchingPaths": 200
+        },
+        {
+          "verdicts": {
+            "NO_MATCH": 10226,
+            "MATCH": 13099,
+            "UNKNOWN": 94
+          },
+          "visibleMatchingActions": 0,
+          "visibleMatchingPaths": 0
+        }
+      ],
+      "responseMs": 16150,
+      "extractionMs": 15610,
+      "heapKiB": 364411,
+      "exportBytes": 25029010,
+      "sha256": "2a64ec029ba433ed92fd27b8e9cb4f05fb6286d35b889d78e0bdad59c097196b"
+    },
+    "damage-or-loss": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 863,
+        "UNRESOLVED": 22556,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 0,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 21485,
+            "NO_MATCH": 711,
+            "MATCH": 612,
+            "UNKNOWN": 611
+          },
+          "visibleMatchingActions": 643,
+          "visibleMatchingPaths": 643
+        },
+        {
+          "verdicts": {
+            "UNEXAMINED": 22680,
+            "MATCH": 251,
+            "NO_MATCH": 228,
+            "UNKNOWN": 260
+          },
+          "visibleMatchingActions": 261,
+          "visibleMatchingPaths": 261
+        }
+      ],
+      "responseMs": 16545,
+      "extractionMs": 15787,
+      "heapKiB": 513301,
+      "exportBytes": 20009162,
+      "sha256": "484e2af41afb8dec21b0b3ca2f48a6ed4ba193dbadbe0316629c1280b7f3542b",
+      "both": 0,
+      "controls": {
+        "Lightning Bolt": {
+          "status": "CONFIRMED",
+          "ms": 50,
+          "bytes": 15983,
+          "paths": [
+            {
+              "path": "script.spellEffect",
+              "verdict": "MATCH",
+              "bounds": {
+                "lower": 3,
+                "upper": 3
+              },
+              "recipient": "the targeted player",
+              "checkpoint": "RESOLUTION",
+              "source": {
+                "target": null,
+                "description": "the resolving spell",
+                "compatibility": "MATCH"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "loss-and-gain": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "GAIN_LIFE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 127,
+        "UNRESOLVED": 23064,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 228,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 22680,
+            "MATCH": 251,
+            "NO_MATCH": 228,
+            "UNKNOWN": 260
+          },
+          "visibleMatchingActions": 261,
+          "visibleMatchingPaths": 261
+        },
+        {
+          "verdicts": {
+            "UNEXAMINED": 22184,
+            "MATCH": 770,
+            "UNKNOWN": 465
+          },
+          "visibleMatchingActions": 801,
+          "visibleMatchingPaths": 801
+        }
+      ],
+      "responseMs": 17276,
+      "extractionMs": 16483,
+      "heapKiB": 554539,
+      "exportBytes": 19770944,
+      "sha256": "8aef4f3e9e611380b7c13dd227c750bcd9e9120568e0ae15cb668b84b50bc6ac"
+    },
+    "damage-and-tokens": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "tokens",
+                "tokenType": "CREATURE",
+                "subtype": "ANY"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 28,
+        "UNRESOLVED": 22178,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 1213,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 21485,
+            "NO_MATCH": 711,
+            "MATCH": 612,
+            "UNKNOWN": 611
+          },
+          "visibleMatchingActions": 643,
+          "visibleMatchingPaths": 643
+        },
+        {
+          "verdicts": {
+            "UNEXAMINED": 20863,
+            "MATCH": 1718,
+            "UNKNOWN": 323,
+            "NO_MATCH": 515
+          },
+          "visibleMatchingActions": 1815,
+          "visibleMatchingPaths": 1839
+        }
+      ],
+      "responseMs": 18777,
+      "extractionMs": 17261,
+      "heapKiB": 373224,
+      "exportBytes": 20469965,
+      "sha256": "75da109d1ce14a4743b61748210cced708984d910901e6e2fd141c05cbf6ad68"
+    },
+    "loss-and-mana": {
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 23419,
+      "counts": {
+        "CONFIRMED": 5,
+        "UNRESOLVED": 23186,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 228,
+        "OUTSIDE_SCOPE": 684
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 22680,
+            "MATCH": 251,
+            "NO_MATCH": 228,
+            "UNKNOWN": 260
+          },
+          "visibleMatchingActions": 261,
+          "visibleMatchingPaths": 261
+        },
+        {
+          "verdicts": {
+            "UNEXAMINED": 21802,
+            "MATCH": 1458,
+            "UNKNOWN": 159
+          },
+          "visibleMatchingActions": 2062,
+          "visibleMatchingPaths": 2182
+        }
+      ],
+      "responseMs": 16813,
+      "extractionMs": 16035,
+      "heapKiB": 435169,
+      "exportBytes": 20018197,
+      "sha256": "2f26b8a6dbfc64a1e52552e1509ffc77ab88a2fd5e52ab9b16ead8d84698a6ae"
+    },
+    "kenrith-damage": {
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 22446,
+      "counts": {
+        "CONFIRMED": 596,
+        "UNRESOLVED": 21154,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 696,
+        "OUTSIDE_SCOPE": 1657
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 20559,
+            "NO_MATCH": 696,
+            "MATCH": 596,
+            "UNKNOWN": 595
+          },
+          "visibleMatchingActions": 626,
+          "visibleMatchingPaths": 626
+        }
+      ],
+      "responseMs": 15299,
+      "extractionMs": 14795,
+      "heapKiB": 549301,
+      "exportBytes": 15000952,
+      "sha256": "cc0ddf18b77ef550304ec35773d326bfe88efb4cb8488361d810875d62a990c6"
+    },
+    "kenrith-loss": {
+      "request": {
+        "commander": "Kenrith, the Returned King",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 22446,
+      "counts": {
+        "CONFIRMED": 241,
+        "UNRESOLVED": 21984,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 221,
+        "OUTSIDE_SCOPE": 1657
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 21733,
+            "MATCH": 241,
+            "NO_MATCH": 221,
+            "UNKNOWN": 251
+          },
+          "visibleMatchingActions": 250,
+          "visibleMatchingPaths": 250
+        }
+      ],
+      "responseMs": 15055,
+      "extractionMs": 14620,
+      "heapKiB": 568161,
+      "exportBytes": 14661503,
+      "sha256": "69489bbfec54ef15590e53151060cb62364d70381a988fc7da46a1651d8d1597"
+    },
+    "judith-damage": {
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 8646,
+      "counts": {
+        "CONFIRMED": 475,
+        "UNRESOLVED": 7706,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 465,
+        "OUTSIDE_SCOPE": 15457
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 7281,
+            "NO_MATCH": 465,
+            "UNKNOWN": 425,
+            "MATCH": 475
+          },
+          "visibleMatchingActions": 501,
+          "visibleMatchingPaths": 501
+        }
+      ],
+      "responseMs": 6241,
+      "extractionMs": 5946,
+      "heapKiB": 557112,
+      "exportBytes": 12735671,
+      "sha256": "ee01eb256c169f623ff1ea20b2dbf5655da3dc70cc0683dfe1c89f3a5c4f35e4"
+    },
+    "judith-loss": {
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 8646,
+      "counts": {
+        "CONFIRMED": 196,
+        "UNRESOLVED": 8259,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 191,
+        "OUTSIDE_SCOPE": 15457
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 8071,
+            "MATCH": 196,
+            "UNKNOWN": 188,
+            "NO_MATCH": 191
+          },
+          "visibleMatchingActions": 204,
+          "visibleMatchingPaths": 204
+        }
+      ],
+      "responseMs": 6173,
+      "extractionMs": 5895,
+      "heapKiB": 432652,
+      "exportBytes": 12503208,
+      "sha256": "ad5b4b8eb65da495d4139546e03e49d333a8a15f880ab5c4b79d42c0fe72e75d"
+    },
+    "krenko-damage": {
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DAMAGE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 4843,
+      "counts": {
+        "CONFIRMED": 398,
+        "UNRESOLVED": 4035,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 410,
+        "OUTSIDE_SCOPE": 19260
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 3691,
+            "NO_MATCH": 410,
+            "UNKNOWN": 344,
+            "MATCH": 398
+          },
+          "visibleMatchingActions": 418,
+          "visibleMatchingPaths": 418
+        }
+      ],
+      "responseMs": 3174,
+      "extractionMs": 2974,
+      "heapKiB": 366299,
+      "exportBytes": 12090525,
+      "sha256": "f5db386648b3219cc9b883824fb0a54ce585589ebc632c47b45bc6a1cb0cabac"
+    },
+    "krenko-loss": {
+      "request": {
+        "commander": "Krenko, Mob Boss",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "LOSE_LIFE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "evaluated": 4843,
+      "counts": {
+        "CONFIRMED": 7,
+        "UNRESOLVED": 4832,
+        "EXCLUDED": 0,
+        "NOT_SELECTED": 4,
+        "OUTSIDE_SCOPE": 19260
+      },
+      "componentDecisions": [
+        {
+          "verdicts": {
+            "UNEXAMINED": 4825,
+            "NO_MATCH": 4,
+            "MATCH": 7,
+            "UNKNOWN": 7
+          },
+          "visibleMatchingActions": 7,
+          "visibleMatchingPaths": 7
+        }
+      ],
+      "responseMs": 3186,
+      "extractionMs": 2983,
+      "heapKiB": 466878,
+      "exportBytes": 11774657,
+      "sha256": "a5db26383ea7e197974ace9b5d406aa0bf9d723a23fabb080e441287339be495"
+    }
+  },
+  "candidates": {
+    "damage": {
+      "firstResponseMs": 1896,
+      "firstPageBytes": 15648,
+      "pools": {
+        "Kenrith, the Returned King": {
+          "evaluated": 22446,
+          "confirmed": 596,
+          "unresolved": 21154
+        },
+        "Judith, the Scourge Diva": {
+          "evaluated": 8646,
+          "confirmed": 475,
+          "unresolved": 7706
+        },
+        "Krenko, Mob Boss": {
+          "evaluated": 4843,
+          "confirmed": 398,
+          "unresolved": 4035
+        }
+      },
+      "selectable": 1931,
+      "blocked": 346
+    },
+    "loss": {
+      "firstResponseMs": 1246,
+      "firstPageBytes": 15625,
+      "pools": {
+        "Kenrith, the Returned King": {
+          "evaluated": 22446,
+          "confirmed": 241,
+          "unresolved": 21984
+        },
+        "Judith, the Scourge Diva": {
+          "evaluated": 8646,
+          "confirmed": 196,
+          "unresolved": 8259
+        },
+        "Krenko, Mob Boss": {
+          "evaluated": 4843,
+          "confirmed": 7,
+          "unresolved": 4832
+        }
+      },
+      "selectable": 1931,
+      "blocked": 346
+    }
+  },
+  "replayed": [],
+  "evaluatedInBoth": {
+    "Caesar, Legion's Emperor": [
+      "UNKNOWN",
+      "NO_MATCH"
+    ],
+    "Cut // Ribbons": [
+      "NO_MATCH",
+      "UNKNOWN"
+    ],
+    "Dread Presence": [
+      "UNKNOWN",
+      "NO_MATCH"
+    ],
+    "Imskir Iron-Eater": [
+      "UNKNOWN",
+      "NO_MATCH"
+    ],
+    "Maestros Charm": [
+      "NO_MATCH",
+      "UNKNOWN"
+    ],
+    "Nicol Bolas, the Deceiver": [
+      "MATCH",
+      "NO_MATCH"
+    ],
+    "Path to the World Tree": [
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "Psychic Purge": [
+      "MATCH",
+      "UNKNOWN"
+    ],
+    "Smoldering Tar": [
+      "NO_MATCH",
+      "MATCH"
+    ],
+    "Sol'Kanar the Tainted": [
+      "NO_MATCH",
+      "UNKNOWN"
+    ],
+    "Sorin the Mirthless": [
+      "MATCH",
+      "NO_MATCH"
+    ],
+    "Sorin, Grim Nemesis": [
+      "NO_MATCH",
+      "UNKNOWN"
+    ],
+    "Toil // Trouble": [
+      "UNKNOWN",
+      "MATCH"
+    ]
+  }
+}

@@ -1,0 +1,939 @@
+{
+  "application": "896c7d0f44a873aee28ded6155a2f8d136f814ef",
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "physicalCards": 24103,
+  "native": {
+    "DAMAGE/activated": {
+      "cards": 487,
+      "actions": 543,
+      "paths": 583
+    },
+    "DAMAGE/other": {
+      "cards": 65,
+      "actions": 74,
+      "paths": 81
+    },
+    "DAMAGE/spell": {
+      "cards": 885,
+      "actions": 887,
+      "paths": 1046
+    },
+    "DAMAGE/triggered": {
+      "cards": 692,
+      "actions": 730,
+      "paths": 772
+    },
+    "DRAW/activated": {
+      "cards": 645,
+      "actions": 667,
+      "paths": 678
+    },
+    "DRAW/other": {
+      "cards": 106,
+      "actions": 124,
+      "paths": 128
+    },
+    "DRAW/spell": {
+      "cards": 790,
+      "actions": 790,
+      "paths": 828
+    },
+    "DRAW/triggered": {
+      "cards": 1192,
+      "actions": 1257,
+      "paths": 1277
+    },
+    "DividedDamage/activated": {
+      "cards": 8,
+      "actions": 8,
+      "paths": 8
+    },
+    "DividedDamage/other": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "DividedDamage/spell": {
+      "cards": 26,
+      "actions": 26,
+      "paths": 26
+    },
+    "DividedDamage/triggered": {
+      "cards": 10,
+      "actions": 11,
+      "paths": 11
+    },
+    "DrainLife/activated": {
+      "cards": 4,
+      "actions": 4,
+      "paths": 4
+    },
+    "DrainLife/other": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "DrainLife/spell": {
+      "cards": 5,
+      "actions": 5,
+      "paths": 5
+    },
+    "DrainLife/triggered": {
+      "cards": 25,
+      "actions": 26,
+      "paths": 26
+    },
+    "ExchangeLifeTotals/activated": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "ExchangeLifeTotals/spell": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "ExchangeLifeTotals/triggered": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "GAIN_LIFE/activated": {
+      "cards": 231,
+      "actions": 236,
+      "paths": 238
+    },
+    "GAIN_LIFE/other": {
+      "cards": 48,
+      "actions": 57,
+      "paths": 57
+    },
+    "GAIN_LIFE/spell": {
+      "cards": 348,
+      "actions": 348,
+      "paths": 355
+    },
+    "GAIN_LIFE/triggered": {
+      "cards": 718,
+      "actions": 751,
+      "paths": 755
+    },
+    "LOSE_LIFE/activated": {
+      "cards": 120,
+      "actions": 127,
+      "paths": 129
+    },
+    "LOSE_LIFE/other": {
+      "cards": 28,
+      "actions": 38,
+      "paths": 38
+    },
+    "LOSE_LIFE/spell": {
+      "cards": 182,
+      "actions": 182,
+      "paths": 188
+    },
+    "LOSE_LIFE/triggered": {
+      "cards": 466,
+      "actions": 500,
+      "paths": 511
+    },
+    "PayLife/other": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "PayLife/spell": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "PayLife/triggered": {
+      "cards": 16,
+      "actions": 17,
+      "paths": 17
+    },
+    "SetLifeTotal/activated": {
+      "cards": 4,
+      "actions": 4,
+      "paths": 4
+    },
+    "SetLifeTotal/other": {
+      "cards": 3,
+      "actions": 3,
+      "paths": 4
+    },
+    "SetLifeTotal/spell": {
+      "cards": 10,
+      "actions": 10,
+      "paths": 10
+    },
+    "SetLifeTotal/triggered": {
+      "cards": 14,
+      "actions": 14,
+      "paths": 14
+    }
+  },
+  "existingTriggered": {
+    "DEAL_PLAYER_DAMAGE/ANY/MATCH/MATCH": {
+      "cards": 97,
+      "actions": 104,
+      "paths": 104
+    },
+    "DEAL_PLAYER_DAMAGE/ANY/MATCH/UNKNOWN": {
+      "cards": 39,
+      "actions": 40,
+      "paths": 40
+    },
+    "DEAL_PLAYER_DAMAGE/ANY/UNKNOWN/MATCH": {
+      "cards": 26,
+      "actions": 29,
+      "paths": 30
+    },
+    "DEAL_PLAYER_DAMAGE/ANY/UNKNOWN/UNKNOWN": {
+      "cards": 13,
+      "actions": 13,
+      "paths": 13
+    },
+    "DEAL_PLAYER_DAMAGE/OPPONENT/MATCH/MATCH": {
+      "cards": 118,
+      "actions": 121,
+      "paths": 121
+    },
+    "DEAL_PLAYER_DAMAGE/OPPONENT/MATCH/UNKNOWN": {
+      "cards": 21,
+      "actions": 21,
+      "paths": 21
+    },
+    "DEAL_PLAYER_DAMAGE/OPPONENT/UNKNOWN/MATCH": {
+      "cards": 27,
+      "actions": 27,
+      "paths": 28
+    },
+    "DEAL_PLAYER_DAMAGE/OPPONENT/UNKNOWN/UNKNOWN": {
+      "cards": 10,
+      "actions": 10,
+      "paths": 10
+    },
+    "DEAL_PLAYER_DAMAGE/TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION/MATCH/MATCH": {
+      "cards": 4,
+      "actions": 4,
+      "paths": 4
+    },
+    "DEAL_PLAYER_DAMAGE/TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION/UNKNOWN/MATCH": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "DEAL_PLAYER_DAMAGE/TRIGGERING_OBJECT_LAST_CONTROLLER/MATCH/MATCH": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "DEAL_PLAYER_DAMAGE/UNKNOWN/MATCH/MATCH": {
+      "cards": 51,
+      "actions": 53,
+      "paths": 53
+    },
+    "DEAL_PLAYER_DAMAGE/UNKNOWN/MATCH/UNKNOWN": {
+      "cards": 18,
+      "actions": 18,
+      "paths": 18
+    },
+    "DEAL_PLAYER_DAMAGE/UNKNOWN/UNKNOWN/MATCH": {
+      "cards": 42,
+      "actions": 44,
+      "paths": 44
+    },
+    "DEAL_PLAYER_DAMAGE/UNKNOWN/UNKNOWN/UNKNOWN": {
+      "cards": 11,
+      "actions": 11,
+      "paths": 11
+    },
+    "DEAL_PLAYER_DAMAGE/YOU/MATCH/MATCH": {
+      "cards": 18,
+      "actions": 18,
+      "paths": 18
+    },
+    "DEAL_PLAYER_DAMAGE/YOU/MATCH/UNKNOWN": {
+      "cards": 3,
+      "actions": 3,
+      "paths": 3
+    },
+    "DEAL_PLAYER_DAMAGE/YOU/UNKNOWN/MATCH": {
+      "cards": 18,
+      "actions": 19,
+      "paths": 19
+    },
+    "DEAL_PLAYER_DAMAGE/YOU/UNKNOWN/UNKNOWN": {
+      "cards": 5,
+      "actions": 5,
+      "paths": 5
+    },
+    "DRAW_CARDS/ANY/MATCH/MATCH": {
+      "cards": 11,
+      "actions": 12,
+      "paths": 12
+    },
+    "DRAW_CARDS/ANY/MATCH/UNKNOWN": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "DRAW_CARDS/ANY/UNKNOWN/MATCH": {
+      "cards": 10,
+      "actions": 10,
+      "paths": 10
+    },
+    "DRAW_CARDS/ANY/UNKNOWN/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "DRAW_CARDS/OPPONENT/MATCH/MATCH": {
+      "cards": 9,
+      "actions": 9,
+      "paths": 9
+    },
+    "DRAW_CARDS/OPPONENT/UNKNOWN/MATCH": {
+      "cards": 3,
+      "actions": 3,
+      "paths": 3
+    },
+    "DRAW_CARDS/UNKNOWN/MATCH/MATCH": {
+      "cards": 16,
+      "actions": 16,
+      "paths": 16
+    },
+    "DRAW_CARDS/UNKNOWN/MATCH/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "DRAW_CARDS/UNKNOWN/UNKNOWN/MATCH": {
+      "cards": 15,
+      "actions": 15,
+      "paths": 16
+    },
+    "DRAW_CARDS/UNKNOWN/UNKNOWN/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "DRAW_CARDS/YOU/MATCH/MATCH": {
+      "cards": 674,
+      "actions": 703,
+      "paths": 703
+    },
+    "DRAW_CARDS/YOU/MATCH/UNKNOWN": {
+      "cards": 79,
+      "actions": 81,
+      "paths": 81
+    },
+    "DRAW_CARDS/YOU/UNKNOWN/MATCH": {
+      "cards": 329,
+      "actions": 343,
+      "paths": 346
+    },
+    "DRAW_CARDS/YOU/UNKNOWN/UNKNOWN": {
+      "cards": 16,
+      "actions": 16,
+      "paths": 16
+    },
+    "GAIN_LIFE/ANY/MATCH/MATCH": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "GAIN_LIFE/ANY/UNKNOWN/MATCH": {
+      "cards": 3,
+      "actions": 3,
+      "paths": 3
+    },
+    "GAIN_LIFE/UNKNOWN/MATCH/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "GAIN_LIFE/UNKNOWN/UNKNOWN/MATCH": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "GAIN_LIFE/UNKNOWN/UNKNOWN/UNKNOWN": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "GAIN_LIFE/YOU/MATCH/MATCH": {
+      "cards": 463,
+      "actions": 484,
+      "paths": 484
+    },
+    "GAIN_LIFE/YOU/MATCH/UNKNOWN": {
+      "cards": 101,
+      "actions": 103,
+      "paths": 103
+    },
+    "GAIN_LIFE/YOU/UNKNOWN/MATCH": {
+      "cards": 123,
+      "actions": 129,
+      "paths": 131
+    },
+    "GAIN_LIFE/YOU/UNKNOWN/UNKNOWN": {
+      "cards": 18,
+      "actions": 18,
+      "paths": 19
+    },
+    "LOSE_LIFE/ANY/MATCH/MATCH": {
+      "cards": 20,
+      "actions": 20,
+      "paths": 20
+    },
+    "LOSE_LIFE/ANY/MATCH/UNKNOWN": {
+      "cards": 5,
+      "actions": 5,
+      "paths": 5
+    },
+    "LOSE_LIFE/ANY/UNKNOWN/MATCH": {
+      "cards": 9,
+      "actions": 9,
+      "paths": 9
+    },
+    "LOSE_LIFE/ANY/UNKNOWN/UNKNOWN": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "LOSE_LIFE/OPPONENT/MATCH/MATCH": {
+      "cards": 124,
+      "actions": 131,
+      "paths": 131
+    },
+    "LOSE_LIFE/OPPONENT/MATCH/UNKNOWN": {
+      "cards": 33,
+      "actions": 34,
+      "paths": 34
+    },
+    "LOSE_LIFE/OPPONENT/UNKNOWN/MATCH": {
+      "cards": 39,
+      "actions": 42,
+      "paths": 42
+    },
+    "LOSE_LIFE/OPPONENT/UNKNOWN/UNKNOWN": {
+      "cards": 8,
+      "actions": 8,
+      "paths": 8
+    },
+    "LOSE_LIFE/OWNER/MATCH/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "LOSE_LIFE/TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION/MATCH/MATCH": {
+      "cards": 3,
+      "actions": 3,
+      "paths": 3
+    },
+    "LOSE_LIFE/TRIGGERING_OBJECT_LAST_CONTROLLER/MATCH/MATCH": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "LOSE_LIFE/TRIGGERING_OBJECT_OWNER/UNKNOWN/MATCH": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "LOSE_LIFE/UNKNOWN/MATCH/MATCH": {
+      "cards": 39,
+      "actions": 40,
+      "paths": 40
+    },
+    "LOSE_LIFE/UNKNOWN/MATCH/UNKNOWN": {
+      "cards": 8,
+      "actions": 8,
+      "paths": 9
+    },
+    "LOSE_LIFE/UNKNOWN/UNKNOWN/MATCH": {
+      "cards": 27,
+      "actions": 28,
+      "paths": 28
+    },
+    "LOSE_LIFE/UNKNOWN/UNKNOWN/UNKNOWN": {
+      "cards": 6,
+      "actions": 6,
+      "paths": 6
+    },
+    "LOSE_LIFE/YOU/MATCH/MATCH": {
+      "cards": 75,
+      "actions": 80,
+      "paths": 80
+    },
+    "LOSE_LIFE/YOU/MATCH/UNKNOWN": {
+      "cards": 21,
+      "actions": 23,
+      "paths": 23
+    },
+    "LOSE_LIFE/YOU/UNKNOWN/MATCH": {
+      "cards": 46,
+      "actions": 48,
+      "paths": 53
+    },
+    "LOSE_LIFE/YOU/UNKNOWN/UNKNOWN": {
+      "cards": 6,
+      "actions": 6,
+      "paths": 6
+    }
+  },
+  "projected": {
+    "DAMAGE/activated/new/MATCH": {
+      "cards": 229,
+      "actions": 239,
+      "paths": 239
+    },
+    "DAMAGE/activated/new/NO_MATCH": {
+      "cards": 199,
+      "actions": 228,
+      "paths": 234
+    },
+    "DAMAGE/activated/new/UNKNOWN": {
+      "cards": 78,
+      "actions": 79,
+      "paths": 86
+    },
+    "DAMAGE/other/new/MATCH": {
+      "cards": 8,
+      "actions": 12,
+      "paths": 12
+    },
+    "DAMAGE/other/new/NO_MATCH": {
+      "cards": 15,
+      "actions": 16,
+      "paths": 16
+    },
+    "DAMAGE/other/new/UNKNOWN": {
+      "cards": 7,
+      "actions": 7,
+      "paths": 7
+    },
+    "DAMAGE/spell/new/MATCH": {
+      "cards": 184,
+      "actions": 184,
+      "paths": 184
+    },
+    "DAMAGE/spell/new/NO_MATCH": {
+      "cards": 482,
+      "actions": 483,
+      "paths": 528
+    },
+    "DAMAGE/spell/new/UNKNOWN": {
+      "cards": 265,
+      "actions": 265,
+      "paths": 303
+    },
+    "DAMAGE/triggered/new/NO_MATCH": {
+      "cards": 136,
+      "actions": 138,
+      "paths": 140
+    },
+    "DAMAGE/triggered/new/UNKNOWN": {
+      "cards": 49,
+      "actions": 52,
+      "paths": 57
+    },
+    "DAMAGE/triggered/reused/MATCH": {
+      "cards": 222,
+      "actions": 233,
+      "paths": 233
+    },
+    "DAMAGE/triggered/reused/NO_MATCH": {
+      "cards": 44,
+      "actions": 45,
+      "paths": 45
+    },
+    "DAMAGE/triggered/reused/UNKNOWN": {
+      "cards": 254,
+      "actions": 266,
+      "paths": 268
+    },
+    "DRAW/activated/new/MATCH": {
+      "cards": 529,
+      "actions": 546,
+      "paths": 546
+    },
+    "DRAW/activated/new/NO_MATCH": {
+      "cards": 3,
+      "actions": 3,
+      "paths": 3
+    },
+    "DRAW/activated/new/UNKNOWN": {
+      "cards": 95,
+      "actions": 96,
+      "paths": 103
+    },
+    "DRAW/other/new/MATCH": {
+      "cards": 22,
+      "actions": 35,
+      "paths": 35
+    },
+    "DRAW/other/new/NO_MATCH": {
+      "cards": 3,
+      "actions": 3,
+      "paths": 3
+    },
+    "DRAW/other/new/UNKNOWN": {
+      "cards": 25,
+      "actions": 27,
+      "paths": 28
+    },
+    "DRAW/spell/new/MATCH": {
+      "cards": 474,
+      "actions": 474,
+      "paths": 474
+    },
+    "DRAW/spell/new/NO_MATCH": {
+      "cards": 8,
+      "actions": 8,
+      "paths": 8
+    },
+    "DRAW/spell/new/UNKNOWN": {
+      "cards": 286,
+      "actions": 286,
+      "paths": 306
+    },
+    "DRAW/triggered/reused/MATCH": {
+      "cards": 672,
+      "actions": 701,
+      "paths": 701
+    },
+    "DRAW/triggered/reused/NO_MATCH": {
+      "cards": 10,
+      "actions": 10,
+      "paths": 10
+    },
+    "DRAW/triggered/reused/UNKNOWN": {
+      "cards": 481,
+      "actions": 499,
+      "paths": 506
+    },
+    "GAIN_LIFE/activated/new/MATCH": {
+      "cards": 158,
+      "actions": 160,
+      "paths": 160
+    },
+    "GAIN_LIFE/activated/new/UNKNOWN": {
+      "cards": 70,
+      "actions": 72,
+      "paths": 74
+    },
+    "GAIN_LIFE/other/new/MATCH": {
+      "cards": 14,
+      "actions": 19,
+      "paths": 19
+    },
+    "GAIN_LIFE/other/new/UNKNOWN": {
+      "cards": 10,
+      "actions": 14,
+      "paths": 14
+    },
+    "GAIN_LIFE/spell/new/MATCH": {
+      "cards": 169,
+      "actions": 169,
+      "paths": 169
+    },
+    "GAIN_LIFE/spell/new/UNKNOWN": {
+      "cards": 170,
+      "actions": 170,
+      "paths": 177
+    },
+    "GAIN_LIFE/triggered/new/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "GAIN_LIFE/triggered/reused/MATCH": {
+      "cards": 476,
+      "actions": 497,
+      "paths": 497
+    },
+    "GAIN_LIFE/triggered/reused/UNKNOWN": {
+      "cards": 236,
+      "actions": 245,
+      "paths": 249
+    },
+    "LOSE_LIFE/activated/new/MATCH": {
+      "cards": 63,
+      "actions": 63,
+      "paths": 63
+    },
+    "LOSE_LIFE/activated/new/NO_MATCH": {
+      "cards": 27,
+      "actions": 27,
+      "paths": 27
+    },
+    "LOSE_LIFE/activated/new/UNKNOWN": {
+      "cards": 26,
+      "actions": 27,
+      "paths": 29
+    },
+    "LOSE_LIFE/other/new/MATCH": {
+      "cards": 8,
+      "actions": 11,
+      "paths": 11
+    },
+    "LOSE_LIFE/other/new/NO_MATCH": {
+      "cards": 6,
+      "actions": 8,
+      "paths": 8
+    },
+    "LOSE_LIFE/other/new/UNKNOWN": {
+      "cards": 3,
+      "actions": 4,
+      "paths": 4
+    },
+    "LOSE_LIFE/spell/new/MATCH": {
+      "cards": 41,
+      "actions": 41,
+      "paths": 41
+    },
+    "LOSE_LIFE/spell/new/NO_MATCH": {
+      "cards": 74,
+      "actions": 74,
+      "paths": 76
+    },
+    "LOSE_LIFE/spell/new/UNKNOWN": {
+      "cards": 62,
+      "actions": 62,
+      "paths": 64
+    },
+    "LOSE_LIFE/triggered/new/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "LOSE_LIFE/triggered/reused/MATCH": {
+      "cards": 150,
+      "actions": 157,
+      "paths": 157
+    },
+    "LOSE_LIFE/triggered/reused/NO_MATCH": {
+      "cards": 146,
+      "actions": 157,
+      "paths": 162
+    },
+    "LOSE_LIFE/triggered/reused/UNKNOWN": {
+      "cards": 174,
+      "actions": 183,
+      "paths": 184
+    }
+  },
+  "unprojected": {
+    "DAMAGE/activated": {
+      "cards": 23,
+      "actions": 23,
+      "paths": 24
+    },
+    "DAMAGE/other": {
+      "cards": 41,
+      "actions": 43,
+      "paths": 46
+    },
+    "DAMAGE/spell": {
+      "cards": 30,
+      "actions": 30,
+      "paths": 31
+    },
+    "DAMAGE/triggered": {
+      "cards": 27,
+      "actions": 27,
+      "paths": 29
+    },
+    "DRAW/activated": {
+      "cards": 25,
+      "actions": 25,
+      "paths": 26
+    },
+    "DRAW/other": {
+      "cards": 59,
+      "actions": 62,
+      "paths": 62
+    },
+    "DRAW/spell": {
+      "cards": 39,
+      "actions": 39,
+      "paths": 40
+    },
+    "DRAW/triggered": {
+      "cards": 53,
+      "actions": 55,
+      "paths": 60
+    },
+    "GAIN_LIFE/activated": {
+      "cards": 4,
+      "actions": 4,
+      "paths": 4
+    },
+    "GAIN_LIFE/other": {
+      "cards": 24,
+      "actions": 24,
+      "paths": 24
+    },
+    "GAIN_LIFE/spell": {
+      "cards": 9,
+      "actions": 9,
+      "paths": 9
+    },
+    "GAIN_LIFE/triggered": {
+      "cards": 8,
+      "actions": 8,
+      "paths": 8
+    },
+    "LOSE_LIFE/activated": {
+      "cards": 10,
+      "actions": 10,
+      "paths": 10
+    },
+    "LOSE_LIFE/other": {
+      "cards": 13,
+      "actions": 15,
+      "paths": 15
+    },
+    "LOSE_LIFE/spell": {
+      "cards": 7,
+      "actions": 7,
+      "paths": 7
+    },
+    "LOSE_LIFE/triggered": {
+      "cards": 6,
+      "actions": 7,
+      "paths": 7
+    }
+  },
+  "quantityShapes": {
+    "DAMAGE/dynamic/CAPTURED_EVENT": 29,
+    "DAMAGE/dynamic/DEPARTING_BATTLEFIELD_OBJECT": 12,
+    "DAMAGE/dynamic/RESOLUTION": 550,
+    "DAMAGE/dynamic/RESOLUTION_OR_LAST_KNOWN": 13,
+    "DAMAGE/dynamic/STORE_NUMBER_EXECUTION": 2,
+    "DAMAGE/fixed/1": 584,
+    "DAMAGE/fixed/10": 14,
+    "DAMAGE/fixed/100": 1,
+    "DAMAGE/fixed/12": 1,
+    "DAMAGE/fixed/13": 4,
+    "DAMAGE/fixed/15": 1,
+    "DAMAGE/fixed/2": 443,
+    "DAMAGE/fixed/20": 3,
+    "DAMAGE/fixed/3": 312,
+    "DAMAGE/fixed/4": 188,
+    "DAMAGE/fixed/5": 123,
+    "DAMAGE/fixed/50": 1,
+    "DAMAGE/fixed/6": 48,
+    "DAMAGE/fixed/7": 19,
+    "DAMAGE/fixed/8": 3,
+    "DAMAGE/fixed/9": 1,
+    "DRAW/dynamic/CAPTURED_EVENT": 15,
+    "DRAW/dynamic/DEPARTING_BATTLEFIELD_OBJECT": 3,
+    "DRAW/dynamic/RESOLUTION": 284,
+    "DRAW/dynamic/RESOLUTION_OR_LAST_KNOWN": 2,
+    "DRAW/dynamic/STORE_NUMBER_EXECUTION": 1,
+    "DRAW/fixed/1": 1839,
+    "DRAW/fixed/2": 353,
+    "DRAW/fixed/20": 1,
+    "DRAW/fixed/3": 158,
+    "DRAW/fixed/4": 28,
+    "DRAW/fixed/5": 4,
+    "DRAW/fixed/7": 34,
+    "DRAW/fixed/9": 1,
+    "GAIN_LIFE/dynamic/CAPTURED_EVENT": 16,
+    "GAIN_LIFE/dynamic/DEPARTING_BATTLEFIELD_OBJECT": 8,
+    "GAIN_LIFE/dynamic/RESOLUTION": 253,
+    "GAIN_LIFE/dynamic/RESOLUTION_OR_LAST_KNOWN": 7,
+    "GAIN_LIFE/dynamic/STORE_NUMBER_EXECUTION": 3,
+    "GAIN_LIFE/fixed/1": 370,
+    "GAIN_LIFE/fixed/10": 9,
+    "GAIN_LIFE/fixed/100": 1,
+    "GAIN_LIFE/fixed/13": 1,
+    "GAIN_LIFE/fixed/15": 1,
+    "GAIN_LIFE/fixed/2": 314,
+    "GAIN_LIFE/fixed/20": 1,
+    "GAIN_LIFE/fixed/3": 215,
+    "GAIN_LIFE/fixed/4": 91,
+    "GAIN_LIFE/fixed/5": 41,
+    "GAIN_LIFE/fixed/6": 10,
+    "GAIN_LIFE/fixed/7": 10,
+    "GAIN_LIFE/fixed/8": 9,
+    "LOSE_LIFE/dynamic/CAPTURED_EVENT": 11,
+    "LOSE_LIFE/dynamic/DEPARTING_BATTLEFIELD_OBJECT": 2,
+    "LOSE_LIFE/dynamic/RESOLUTION": 142,
+    "LOSE_LIFE/dynamic/RESOLUTION_OR_LAST_KNOWN": 2,
+    "LOSE_LIFE/dynamic/STORE_NUMBER_EXECUTION": 2,
+    "LOSE_LIFE/fixed/1": 316,
+    "LOSE_LIFE/fixed/10": 4,
+    "LOSE_LIFE/fixed/1000": 1,
+    "LOSE_LIFE/fixed/2": 228,
+    "LOSE_LIFE/fixed/3": 86,
+    "LOSE_LIFE/fixed/4": 17,
+    "LOSE_LIFE/fixed/5": 12,
+    "LOSE_LIFE/fixed/6": 2,
+    "LOSE_LIFE/fixed/7": 2
+  },
+  "damageSources": {
+    "AmassedArmy/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "BoundVariable/MATCH": {
+      "cards": 16,
+      "actions": 16,
+      "paths": 17
+    },
+    "BoundVariable/UNKNOWN": {
+      "cards": 68,
+      "actions": 68,
+      "paths": 77
+    },
+    "DEFAULT/MATCH": {
+      "cards": 1793,
+      "actions": 1899,
+      "paths": 2113
+    },
+    "EnchantedCreature/UNKNOWN": {
+      "cards": 4,
+      "actions": 5,
+      "paths": 5
+    },
+    "EnchantedPermanent/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "EquippedCreature/UNKNOWN": {
+      "cards": 1,
+      "actions": 1,
+      "paths": 1
+    },
+    "IterationEntity/UNKNOWN": {
+      "cards": 21,
+      "actions": 21,
+      "paths": 21
+    },
+    "PipelineTarget/UNKNOWN": {
+      "cards": 2,
+      "actions": 2,
+      "paths": 2
+    },
+    "Self/MATCH": {
+      "cards": 81,
+      "actions": 89,
+      "paths": 95
+    },
+    "TriggeringEntity/UNKNOWN": {
+      "cards": 18,
+      "actions": 18,
+      "paths": 19
+    }
+  },
+  "existingDamageFacts": 2352
+}

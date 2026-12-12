@@ -1,0 +1,494 @@
+{
+  "baseApplication": "f1db00c56065cfa3ffcb636de52336e67436108d",
+  "measuredApplication": "896c7d0f44a873aee28ded6155a2f8d136f814ef",
+  "finalApplication": "874a6a115fb21c51db93607251b0762fcbb79cae",
+  "finalSpot": {
+    "health": {
+      "status": "ready",
+      "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+      "engineMode": "app-stable",
+      "applicationRevision": "874a6a115fb21c51db93607251b0762fcbb79cae"
+    },
+    "queries": {
+      "damage-or-loss": {
+        "request": {
+          "commander": null,
+          "terms": [
+            {
+              "role": "INCLUDE",
+              "component": {
+                "type": "configured",
+                "configuration": {
+                  "type": "player-event",
+                  "event": "DAMAGE",
+                  "minimum": 1
+                }
+              }
+            },
+            {
+              "role": "INCLUDE",
+              "component": {
+                "type": "configured",
+                "configuration": {
+                  "type": "player-event",
+                  "event": "LOSE_LIFE",
+                  "minimum": 1
+                }
+              }
+            }
+          ],
+          "schemaVersion": 1
+        },
+        "evaluated": 23419,
+        "counts": {
+          "CONFIRMED": 863,
+          "UNRESOLVED": 22556,
+          "EXCLUDED": 0,
+          "NOT_SELECTED": 0,
+          "OUTSIDE_SCOPE": 684
+        },
+        "componentDecisions": [
+          {
+            "verdicts": {
+              "UNEXAMINED": 21485,
+              "NO_MATCH": 711,
+              "MATCH": 612,
+              "UNKNOWN": 611
+            },
+            "visibleMatchingActions": 643,
+            "visibleMatchingPaths": 643
+          },
+          {
+            "verdicts": {
+              "UNEXAMINED": 22680,
+              "MATCH": 251,
+              "NO_MATCH": 228,
+              "UNKNOWN": 260
+            },
+            "visibleMatchingActions": 261,
+            "visibleMatchingPaths": 261
+          }
+        ],
+        "responseMs": 25167,
+        "extractionMs": 21762,
+        "heapKiB": 421823,
+        "exportBytes": 20009162,
+        "sha256": "ba88d04966aa461b6e14a86e21265e8cd311e4f08c1c24566261d6b5f60cff8b",
+        "controls": {
+          "Lightning Bolt": {
+            "status": "CONFIRMED",
+            "ms": 76,
+            "bytes": 15983,
+            "paths": [
+              {
+                "path": "script.spellEffect",
+                "verdict": "MATCH",
+                "bounds": {
+                  "lower": 3,
+                  "upper": 3
+                },
+                "recipient": "the targeted player",
+                "checkpoint": "RESOLUTION",
+                "source": {
+                  "target": null,
+                  "description": "the resolving spell",
+                  "compatibility": "MATCH"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "candidates": {},
+    "replayed": []
+  },
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "java": 25,
+  "frontendRevision": "423bb33b8b842ee3cf3bcb3c7112e4781102af97",
+  "exitCodes": {
+    "browser-driver": 1,
+    "browser-retry": 0,
+    "catalog": 0,
+    "census": 0,
+    "focused": 0,
+    "frontend-retry": 0,
+    "frontend": 0,
+    "historical": 1,
+    "install": 0,
+    "measure": 0,
+    "parity-final": 0,
+    "parity": 0,
+    "predefined": 0,
+    "replay": 0,
+    "source-final": 0,
+    "source": 0,
+    "spot": 0,
+    "suite-tests": 0,
+    "suite": 0
+  },
+  "kotlin": {
+    "tests": 1114,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "skippedKotlin": [
+    "compare independently constructed questions over exact production populations"
+  ],
+  "browser": {
+    "startTime": "2026-12-12T07:24:03.930Z",
+    "duration": 189186.903,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "initialBrowser": {
+    "startTime": "2026-12-09T16:26:44.522Z",
+    "duration": 206374.38999999998,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "browserRetryReason": "Native evidence overflowed the 390 px layout. The evidence now wraps.",
+  "predefinedByteIdentical": {
+    "judith-create-creature-tokens.json": "ea9e46753ee64a2ecad7fa7bf599c56d4435e96227b98bccd1adc86405d71e07",
+    "judith-creature-died-this-turn.json": "b53b3b9ac82a6de2d6ca7aa6a66d66e94891ff8e64555b69807e4320bfad700f",
+    "judith-own-nontoken-creature-deaths.json": "40c37d3919ddf415ee8ef6a688a6abfb7a7cc791452e6fd4947615c050d07911",
+    "judith-place-plus-one-counters.json": "26e2fcc834c8895ea878eab4cbde029aa875af93ad518b7bedad85585b83d469",
+    "judith-reanimate-own-creatures.json": "94a9dcdc95cefcfa384fde16bef530ddf2632fa5b39ad8465cb2fda202eeb5b1",
+    "judith-stock-own-graveyard.json": "b45948aca7c17cd1460cb5770c6d15ac152f5b1face454774d6cdcd7fd1af871",
+    "kenrith-create-creature-tokens.json": "516e2be5bd448b641385deb6c44ecec5cbb512953946e1675874c02edf129829",
+    "kenrith-creature-died-this-turn.json": "7126e09d02a93dfcb57a7ff3ace12c8a7830695b18798a664157ac99a5a301c6",
+    "kenrith-own-nontoken-creature-deaths.json": "6187d1ced67093c5069f058e1c35273c5876e6e2c609f6e30931cd8bd4ec4e6a",
+    "kenrith-place-plus-one-counters.json": "44a31837120786485771fd6cde436e8443c453efd5a5b7bd7afb7d8413b4b40f",
+    "kenrith-reanimate-own-creatures.json": "f7a0597fddad1e6e57956816f365a343b2ab9c409f7005a2d304ff6acfbd2f97",
+    "kenrith-stock-own-graveyard.json": "16884a728bb0a3df98befd52fabfc5b2d1ec721fbd7a85e011f3f793189ec557",
+    "krenko-create-creature-tokens.json": "8d9f4e39b595fd04beba0c06bce22e1d9332d126e452c4e6324139ad8dead361",
+    "krenko-creature-died-this-turn.json": "b4d6182265caaa8d039dafd416edf2dd34666454e763f3876c626d4fb2402a43",
+    "krenko-own-nontoken-creature-deaths.json": "fda34226918bc3be84937c6bef8a2b3d659ef47dd225660f4b1809dc7d0fcbb8",
+    "krenko-place-plus-one-counters.json": "c52dec79b05cb6bac8130b200503c1c66bb8988dab02106bbf09c1add4b14db5",
+    "krenko-reanimate-own-creatures.json": "0f37051558d3920dd29dbcac1703f02dac2fb08e60acc9c03eef2471fb0368e8",
+    "krenko-stock-own-graveyard.json": "b7492b9ad63df52d66dd898474d30feeb2b7d6b59b57f9ef53ef73593dbaf98e"
+  },
+  "existingComposeReplays": [
+    {
+      "baseline": "generated\\draw-life\\replay\\replay-1.json",
+      "request": {
+        "commander": "Judith, the Scourge Diva",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths",
+                "token": "ANY",
+                "modes": [
+                  "GENERATES",
+                  "RESPONDS",
+                  "SUPPLIES"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 12501,
+      "sha256": "422cc2cb8e78952a1c06a7c2b166334d2604b0f9ba335fe77475db5f0722264c"
+    },
+    {
+      "baseline": "generated\\draw-life\\replay\\replay-2.json",
+      "request": {
+        "commander": "Kozilek, the Great Distortion",
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "counters",
+                "counter": "PLUS_ONE_PLUS_ONE",
+                "recipient": "CREATURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 1709,
+      "sha256": "08290ea849277f5b97ff0fd5679efc301e3b7c00f04ac37231d1f57c0fbb7220"
+    },
+    {
+      "baseline": "generated\\draw-life\\replay\\replay-4.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "creature-state",
+                "characteristic": "POWER",
+                "threshold": 4,
+                "modes": [
+                  "CONTRIBUTES",
+                  "DEPENDS"
+                ]
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 22734,
+      "sha256": "0e9af8de2888e6318136c91b148ba2e1abbcfc3c2db4c438c36cbf67f6d76bce"
+    },
+    {
+      "baseline": "generated\\draw-life\\replay\\replay-5.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "focused",
+              "objective": "create-creature-tokens"
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "deaths",
+                "token": "ANY",
+                "modes": [
+                  "GENERATES",
+                  "RESPONDS",
+                  "SUPPLIES"
+                ]
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          },
+          {
+            "role": "EXCLUDE",
+            "component": {
+              "type": "attribute",
+              "selector": "POWER_4"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 20405,
+      "sha256": "220142f153c7756744d6bc78e3efc9bb82eb1fbcb885d61a0446548679659c4a"
+    },
+    {
+      "baseline": "generated\\draw-life\\replay\\replay-7.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 24372,
+      "sha256": "19bc3418b30cfc971511a1910d935755418c84134a5c6f401ebc674d99eed1de"
+    },
+    {
+      "baseline": "generated\\draw-life\\replay\\replay-8.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "COLORLESS",
+                "minimum": 2
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "ARTIFACT"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 17041,
+      "sha256": "7008a679110c076cdcd30c0708d304747f09534d2e8abcc54b05272ea1af9e65"
+    },
+    {
+      "baseline": "generated\\draw-life\\replay\\replay-9.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "mana",
+                "color": "ANY",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "tokens",
+                "tokenType": "ARTIFACT",
+                "subtype": "TREASURE"
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 18649,
+      "sha256": "ab0772389f588ee167fa70a6b1db1b164e994294c964d4a56561bdbe1b2860a4"
+    },
+    {
+      "baseline": "generated\\draw-life\\measure\\draw2-creature.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DRAW",
+                "minimum": 2
+              }
+            }
+          },
+          {
+            "role": "REQUIRE",
+            "component": {
+              "type": "attribute",
+              "selector": "CREATURE"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 19380,
+      "sha256": "6212986b0a63caab6f794707605baa390d08eaf392b37f8abb4511a0f44bb691"
+    },
+    {
+      "baseline": "generated\\draw-life\\measure\\gain3.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "GAIN_LIFE",
+                "minimum": 3
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 17762,
+      "sha256": "a5a3a180ef9c5cf00d9682296cdb92a6bd1188556c65eff864129fac642c3e87"
+    },
+    {
+      "baseline": "generated\\draw-life\\measure\\draw-or-gain.json",
+      "request": {
+        "commander": null,
+        "terms": [
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "DRAW",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "role": "INCLUDE",
+            "component": {
+              "type": "configured",
+              "configuration": {
+                "type": "player-event",
+                "event": "GAIN_LIFE",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "ms": 17346,
+      "sha256": "08b274c0daaebf0ad22cf286c771017677f57892888bec79e4aea9f726cd0b85"
+    }
+  ],
+  "historical": {
+    "reportChanges": 0,
+    "originalNativeReceiptSha256": "0787b26b90102330d5919039f6697b01dc866433683bb5d65d57890262eab682",
+    "guard": "different engine revision"
+  },
+  "parity": {
+    "exportSha256": "ba88d04966aa461b6e14a86e21265e8cd311e4f08c1c24566261d6b5f60cff8b",
+    "selected": "Lightning Bolt",
+    "parsedDetailEqual": true
+  },
+  "nativeTestSourceSha256": "7653fad25aba7c13b9235dc5ad2151302315ea6936fcb0e1dc5c256801f85e7c",
+  "screenshots": {
+    "opponent-events-desktop.jpg": "b4d3879e8947390a106333b3d8aae000b6f1f14105d92638d8a8ed653f054cf8",
+    "opponent-events-narrow.jpg": "405fcb86b8722013e2194889d415fcdfa760077f5ecd9b3b155e813b728a8e65"
+  },
+  "commands": [
+    ".\\dev.ps1 test --tests '*OpponentPlayerEventTest' --tests '*PlayerEventProductionTest' :assistant:installDist",
+    ".\\dev.ps1 test --rerun :assistant:installDist",
+    "research player-event-census --output <file>",
+    "pnpm build",
+    "pnpm exec playwright test tests/composition-live.spec.ts tests/interface.spec.ts",
+    "bash scripts/verify.sh catalog",
+    "discover --commander <commander> --objective <predefined> --json --output <file>",
+    "research compose --request <file> --output <file> [--card 'Lightning Bolt']",
+    "audit diff --before <historical-token-report> --after <historical-token-report> --json",
+    "research death-interaction --producer 'Viscera Seer' --responder 'Pitiless Plunderer' --observations <historical-native-receipt>"
+  ]
+}
