@@ -576,8 +576,8 @@ for (const width of [1440, 390]) test(`Primer distinguishes objective questions 
   await expect(primer).toContainText('A creature died this turn');
   await expect(primer).toContainText('not implemented');
   await map.getByRole('button', {name: /Experimental deck evaluation/}).click();
-  await expect(primer).toContainText('Future research hypothesis');
-  await expect(primer).toContainText('No deck evaluator, objective-aware pilot or deck simulation is implemented');
+  await expect(primer).toContainText('Bounded native gameplay research');
+  await expect(primer).toContainText('Outcome frequencies depend on the sampling policy and the turn limit.');
   await expect(primer).toContainText('not currently a prerequisite');
   const questions = primer.getByRole('region', {name: 'Build a precise objective', exact:true});
   await questions.getByText('Events, states, modifications and game elements', {exact:true}).click();

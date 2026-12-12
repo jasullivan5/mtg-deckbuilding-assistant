@@ -1,0 +1,37 @@
+{
+  "decks": [
+    [
+      "Lightning Bolt",
+      "Evolving Wilds",
+      "Mogg Fanatic",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+    ],
+    [
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain",
+      "Mountain"
+    ]
+  ],
+  "engineSeed": 617,
+  "policySeed": 809,
+  "samples": 64,
+  "turns": 1,
+  "prepared": true
+}

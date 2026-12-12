@@ -1,5 +1,7 @@
 # Current research boundaries
 
+The headless Model C baseline samples native two-player gameplay in a simplified environment with partial action and decision completion. Frequencies depend on the supplied populations, horizon and choice policy. General deck assessment and Commander performance remain unvalidated. [Native gameplay baseline](MODEL_C_NATIVE_GAMEPLAY.md)
+
 Configured opponent damage and life loss cover direct native instructions and bounded recipient alternatives. Combat, distributed damage, indirect drain, life payments, and life-total changes retain separate mechanics. Unbound damage sources and dynamic quantities can leave outcomes unresolved. [Opponent damage and life loss](OPPONENT_PLAYER_EVENTS.md)
 
 Configured draw and life gain apply a minimum to one direct instruction and the acting player as recipient. Special draw and life-change executors, implicit gains from lifelink, and unresolved targets, quantities and branch contexts remain outside confirmed coverage. Argentum evaluates actual amounts and replacements. [Card draw and life gain](PLAYER_EVENT_OBJECTIVES.md)
