@@ -2,6 +2,9 @@ package dev.mtg.assistant.scenarios
 
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
+import com.wingedsheep.engine.state.ZoneKey
+import com.wingedsheep.sdk.core.Step
+import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.research.*
 import kotlinx.serialization.json.Json
@@ -146,5 +149,90 @@ class NativeGameplayTest : FunSpec({
         (actual.steps[reference.steps.lastIndex].submission in branches) shouldBe true
         actual.stop shouldBe "TURN_LIMIT"
         coverage.trace(start, actual, 0, fixture.engineSeed, fixture.policySeed).replayed shouldBe true
+    }
+
+    test("ordinary two-blocker assignments preserve the two surviving-blocker alternatives") {
+        val fixture = deckFixture("shock").copy(variant = GameplayVariant.COMBINED)
+        val baseline = runner(fixture)
+        val start = baseline.start(10_061)
+        val reference = baseline.explore(start, 20_061, Long.MAX_VALUE, GameplayMetrics(), true)
+        reference.stop shouldBe "UNSUPPORTED_DECISION"
+        val root = reference.state
+        val decision = root.pendingDecision as CombatResolutionDecision
+        baseline.combatChoices(root, decision).isEmpty() shouldBe true
+        decision.context.sourceName shouldBe "Raging Goblin"
+        val native = runner(fixture.copy(variant = GameplayVariant.EXTENDED))
+        val branches = native.combatChoices(root, decision)
+        branches.size shouldBe 2
+        val blockers = decision.edges.map { it.targetId }.toSet()
+        blockers.size shouldBe 2
+        val original = stateDigest(root)
+        val surviving = branches.map { branch ->
+            val result = native.execute(root, branch)
+            result.error shouldBe null
+            val target = result.events.filterIsInstance<DamageDealtEvent>()
+                .single { it.sourceId == decision.context.sourceId }.targetId
+            val alive = blockers.intersect(result.state.getBattlefield().toSet()).single()
+            alive shouldBe (blockers - target).single()
+            stateDigest(root) shouldBe original
+            alive
+        }
+        surviving.toSet() shouldBe blockers
+        val actual = native.explore(start, 20_061, Long.MAX_VALUE, GameplayMetrics(), true)
+        actual.steps.take(reference.steps.size - 1) shouldBe reference.steps.dropLast(1)
+        (actual.steps[reference.steps.lastIndex].submission in branches) shouldBe true
+        native.trace(start, actual, 0, 10_061, 20_061).replayed shouldBe true
+    }
+
+    test("Impact Tremors observes the Instigator and its token as separate arrivals") {
+        for (enchantment in listOf("Goblin Oriflamme", "Impact Tremors")) {
+            for (creature in listOf("Goblin Piker", "Goblin Instigator")) {
+                val fixture = GameplayRequest(listOf(listOf(enchantment, creature) + List(8) { "Mountain" },
+                    List(10) { "Mountain" }))
+                val native = runner(fixture)
+                val start = native.start(617)
+                val (player, opponent) = start.players
+                var state = start.state.copy(activePlayerId = player, priorityPlayerId = player,
+                    phase = Step.PRECOMBAT_MAIN.phase, step = Step.PRECOMBAT_MAIN)
+                fun place(name: String, zone: Zone) = state.entities.keys.first {
+                    state.cardName(it) == name && state.logicalZone(it)?.let { location ->
+                        location in listOf(ZoneKey(player, Zone.HAND), ZoneKey(player, Zone.LIBRARY))
+                    } == true
+                }.also { id ->
+                    val from = checkNotNull(state.logicalZone(id))
+                    val to = ZoneKey(player, zone)
+                    if (from != to) state = state.moveToZone(id, from, to)
+                }
+                repeat(2) { place("Mountain", Zone.BATTLEFIELD) }
+                place(enchantment, Zone.BATTLEFIELD)
+                val spell = place(creature, Zone.HAND)
+                val events = mutableListOf<GameEvent>()
+                fun submit(action: GameAction) {
+                    val result = native.execute(state, action)
+                    result.error shouldBe null
+                    events.addAll(result.events)
+                    state = result.state
+                }
+                submit(CastSpell(player, spell))
+                repeat(24) {
+                    val pending = state.pendingDecision
+                    if (pending is OrderTriggersDecision) {
+                        submit(SubmitDecision(pending.playerId, TriggerOrderResponse(pending.id, pending.triggers.indices.toList())))
+                    } else if (state.stack.isNotEmpty() && pending == null) {
+                        submit(PassPriority(checkNotNull(state.priorityPlayerId)))
+                    }
+                }
+                state.pendingDecision shouldBe null
+                state.stack.isEmpty() shouldBe true
+                events.filterIsInstance<ZoneChangeEvent>().count {
+                    it.entityName == "Goblin Token" && it.toZone == Zone.BATTLEFIELD
+                } shouldBe if (creature == "Goblin Instigator") 1 else 0
+                val damage = events.filterIsInstance<DamageDealtEvent>()
+                    .filter { it.sourceName == "Impact Tremors" && it.targetId == opponent }
+                val expected = if (enchantment != "Impact Tremors") 0 else if (creature == "Goblin Instigator") 2 else 1
+                damage.map { it.amount } shouldBe List(expected) { 1 }
+                state.life(opponent) shouldBe 20 - expected
+            }
+        }
     }
 })

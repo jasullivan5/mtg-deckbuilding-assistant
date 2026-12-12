@@ -20,8 +20,9 @@ import kotlin.math.ln
 import kotlin.random.Random
 
 @Serializable
-internal enum class GameplayVariant(val fastOffers: Boolean, val combat: Boolean) {
-    REFERENCE(false, false), EFFICIENCY(true, false), COVERAGE(false, true), COMBINED(true, true)
+internal enum class GameplayVariant(val fastOffers: Boolean, val combat: Boolean, val extended: Boolean = false) {
+    REFERENCE(false, false), EFFICIENCY(true, false), COVERAGE(false, true), COMBINED(true, true),
+    EXTENDED(true, true, true)
 }
 
 @Serializable
@@ -184,7 +185,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
     fun execute(state: GameState, action: GameAction) = processor.process(state, action).result
 
     fun combatChoices(state: GameState, decision: CombatResolutionDecision): List<SubmitDecision> =
-        combatProposals(decision) { processor.validate(state, it) == null }
+        combatProposals(decision, request.variant.extended) { processor.validate(state, it) == null }
 
     private fun audit(state: GameState, player: EntityId, listed: List<LegalAction>, metrics: GameplayMetrics) {
         val otherMode = if (request.variant.fastOffers) EnumerationMode.FULL else EnumerationMode.ACTIONS_ONLY

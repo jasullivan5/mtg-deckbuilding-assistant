@@ -183,7 +183,11 @@ private fun runBatch(
         }
     }
     return GameplayReport(
-        if (request.variant.combat) "native-offer-then-completion/combat-split-v1" else "native-offer-then-completion/v1",
+        when {
+            request.variant.extended -> "native-offer-then-completion/extended-v1"
+            request.variant.combat -> "native-offer-then-completion/combat-split-v1"
+            else -> "native-offer-then-completion/v1"
+        },
         revision, EngineBuild.revision, request,
         definitions.map { PhysicalDefinition(it.name, it.oracleId, it.metadata.scryfallId, it.setCode, it.metadata.collectorNumber) },
         "${System.getProperty("java.runtime.version")}, ${System.getProperty("os.name")} ${System.getProperty("os.arch")}, " +
