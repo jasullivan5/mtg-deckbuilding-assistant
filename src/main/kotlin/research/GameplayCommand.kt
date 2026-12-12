@@ -314,8 +314,9 @@ private fun runBatch(
                         forkNs += System.nanoTime() - forkStarted
                         val submission = if (ordinal == 0) choice?.original else choice?.alternative
                         var transaction: BranchTransaction? = null
-                        val capture: ((BranchTransaction) -> Unit)? = if (choice != null || allocation.captureBranchTransactions)
-                            { transaction = it } else null
+                        val capture: ((BranchTransaction) -> Unit)? = if (choice != null || allocation.captureBranchTransactions) {
+                            { captured -> transaction = captured }
+                        } else null
                         val result = runner.advance(child, request.turns, deadline, metrics, submission, firstTransaction = capture)
                         if (capture != null) transactions += transaction
                         if (ordinal == 0) paused.trajectory = result
