@@ -89,6 +89,7 @@ internal class GameplayMetrics {
     var decisionNs = 0L
     var processNs = 0L
     var decisionSubmitNs = 0L
+    var probeNs = 0L
     var decisions = 0
     var submitted = 0
     var accepted = 0
@@ -181,7 +182,7 @@ internal class GameplayCheckpoint(
     var stop: String? = null
     var horizon = 0
     fun fork(suffixSeed: Long? = null): GameplayCheckpoint {
-        require(stop == "TURN_LIMIT" || stop == "UNSUPPORTED_DECISION")
+        require(stop == "TURN_LIMIT" || stop == "UNSUPPORTED_DECISION" || stop == "DECISION_CHECKPOINT")
         val policy = if (suffixSeed == null) (random as BranchPolicyRandom).fork() else BranchPolicyRandom(suffixSeed)
         return GameplayCheckpoint(start, policy, retain, observation?.fork()).also {
             it.state = state
@@ -268,9 +269,11 @@ internal class NativeGameplay(private val services: EngineServices, private val 
     /** The horizon is measured from the original start. A turn stop leaves the RNG untouched. */
     fun advance(
         game: GameplayCheckpoint, turns: Int, deadline: Long, metrics: GameplayMetrics,
-        firstSubmission: GameAction? = null
+        firstSubmission: GameAction? = null, probe: DecisionProbe? = null,
+        firstTransaction: ((BranchTransaction) -> Unit)? = null
     ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
+        val previousHorizon = game.horizon
         game.horizon = turns
         var state = game.state
         val stopAtTurn = game.start.state.turnNumber + turns
@@ -282,6 +285,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             return Trajectory(stop, state, game.records.toList(), game.first, reason, game.growth / ln(10.0), observation, null)
         }
         var explicit = firstSubmission
+        var capture = firstTransaction
         while (game.submissions < request.actions) {
             if (state.gameOver) return finish("TERMINAL")
             if (System.nanoTime() >= deadline) return finish("TIME_LIMIT")
@@ -291,6 +295,9 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             val proposal: Proposal
             var offers: Int? = null
             var affordable: Int? = null
+            var candidates = emptyList<LegalAction>()
+            var originalOffer: LegalAction? = null
+            var assignments = emptyList<SubmitDecision>()
             val intervention = explicit
             if (intervention != null) {
                 explicit = null
@@ -304,6 +311,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
                 val mark = System.nanoTime()
                 proposal = if (request.variant.combat && decision is CombatResolutionDecision) {
                     val choices = combatChoices(state, decision)
+                    assignments = choices
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
                 } else NativeSampling.decision(decision, random)
@@ -318,7 +326,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
                 val listed = enumerator.enumerate(state, player, mode)
                 metrics.enumerationNs += System.nanoTime() - mark
                 if (request.auditOffers) audit(state, player, listed, metrics)
-                val candidates = listed.filter { it.affordable }
+                candidates = listed.filter { it.affordable }
                 offers = listed.size
                 affordable = candidates.size
                 metrics.offerCounts.count(offers)
@@ -326,6 +334,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
                 if (candidates.isEmpty()) return finish("NO_AFFORDABLE_OFFER")
                 if (candidates.singleOrNull()?.action is PassPriority) metrics.passOnly++
                 val offer = candidates.pick(random)
+                originalOffer = offer
                 label = offer.description
                 proposal = NativeSampling.action(state, offer, random)
                 game.growth += ln(affordable.toDouble())
@@ -336,6 +345,17 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             if (action == null) {
                 if (game.retain) game.records += StepRecord(state.turnNumber, state.step, label, offers, affordable, 0.0, null, null, emptyList())
                 return finish(if (decision == null) "UNSUPPORTED_OFFER" else "UNSUPPORTED_DECISION", label)
+            }
+            if (probe != null && (candidates.isNotEmpty() || assignments.size >= 2)) {
+                val mark = System.nanoTime()
+                val matched = probe.consider(state, action, originalOffer, candidates, assignments) {
+                    processor.validate(state, it) == null
+                }
+                metrics.probeNs += System.nanoTime() - mark
+                if (matched) {
+                    game.horizon = previousHorizon
+                    return finish("DECISION_CHECKPOINT")
+                }
             }
             if (game.first == null) game.first = action
             metrics.actionKinds.count(action.kind())
@@ -349,8 +369,13 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             if (result.outcome !is Outcome.Rejected) metrics.accepted++
             observation?.let { it.submissions++ }
             metrics.record(result.events, observation)
-            if (game.retain) game.records += StepRecord(state.turnNumber, state.step, label, offers, affordable,
-                proposal.logChoices, action, result.outcome, result.events)
+            if (game.retain || capture != null) {
+                val row = StepRecord(state.turnNumber, state.step, label, offers, affordable,
+                    proposal.logChoices, action, result.outcome, result.events)
+                if (game.retain) game.records += row
+                capture?.invoke(BranchTransaction(row, game.start.players.map(state::life), game.start.players.map(result.state::life)))
+                capture = null
+            }
             state = result.state
             if (result.outcome is Outcome.Rejected) return finish("REJECTED", "${result.outcome.kind()}: ${result.error}")
         }

@@ -86,7 +86,7 @@ function observations(report) {
 
 // The allocation study reuses the same native witness rule.
 if (require.main !== module) {
-    module.exports = { interaction };
+    module.exports = { interaction, fodderInteraction };
     return;
 }
 

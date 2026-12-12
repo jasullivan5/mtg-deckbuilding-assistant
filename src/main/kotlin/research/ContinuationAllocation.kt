@@ -14,7 +14,9 @@ internal data class ContinuationAllocation(
     val groupSize: Int = 8,
     val continueCount: Int = 2,
     val branchesPerCheckpoint: Int = 1,
-    val suffixSeed: Long? = null
+    val suffixSeed: Long? = null,
+    val decisionSeed: Long? = null,
+    val captureBranchTransactions: Boolean = false
 ) {
     init {
         require(branchesPerCheckpoint in 1..3 && (branchesPerCheckpoint == 1) == (suffixSeed == null)) {
@@ -23,6 +25,7 @@ internal data class ContinuationAllocation(
         require(shortTurns in 1..39 && groupSize in 2..16 && continueCount in 2..groupSize) {
             "Continuation needs a bounded group and at least two slots, one available to any checkpoint."
         }
+        require((decisionSeed == null && !captureBranchTransactions) || branchesPerCheckpoint >= 2)
     }
 }
 
