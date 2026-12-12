@@ -124,6 +124,8 @@ All matrix runs used Windows 11 26H2 x64, an Intel Core i5-9500 at 3.00 GHz with
 
 ## Next experiments
 
+The follow-up compares both native enumeration modes and a bounded trample response against this reference. The original measurements remain as recorded above. [Exploration efficiency and combat coverage](MODEL_C_EXPLORATION_EFFICIENCY.md)
+
 | Measured limit | Test at comparable wall-clock budgets | Possible effect on coverage |
 | --- | --- | --- |
 | Roughly 74% of enumerations lead to pass only | Compare the native faster enumeration mode and a narrowly proven single-pass path. Check action and event parity before comparing throughput. | A shortcut could suppress reactions or collapse windows that expose different actions. |

@@ -1,0 +1,334 @@
+{
+  "application": "3c42643a4a58dbc1f2c7e4ea70789335b94234d4",
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "policy": "native-offer-then-completion/combat-split-v1",
+  "config": "shock",
+  "batch": "A",
+  "reference": {
+    "row": {
+      "sample": 0,
+      "engineSeed": 10000,
+      "policySeed": 20000,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "turn": 8,
+      "step": "COMBAT_DAMAGE",
+      "life": "14/18",
+      "battlefieldSizes": "5/5",
+      "winner": null,
+      "submissions": 188,
+      "nativeEvents": 433,
+      "spells": {
+        "Mogg Fanatic": 1,
+        "Raging Goblin": 1,
+        "Shock": 4,
+        "Spark Elemental": 2
+      },
+      "damageSources": {
+        "Shock": 4
+      }
+    },
+    "finalStateSha256": "49a569eb6b0f259628966d55cd0ef1c6b13e860337b9f587c17269af01673339"
+  },
+  "resumed": {
+    "row": {
+      "sample": 0,
+      "engineSeed": 10000,
+      "policySeed": 20000,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "turn": 9,
+      "step": "UPKEEP",
+      "life": "14/16",
+      "battlefieldSizes": "4/4",
+      "winner": null,
+      "submissions": 197,
+      "nativeEvents": 458,
+      "spells": {
+        "Mogg Fanatic": 1,
+        "Raging Goblin": 1,
+        "Shock": 4,
+        "Spark Elemental": 2
+      },
+      "damageSources": {
+        "Raging Goblin": 1,
+        "Shock": 4,
+        "Spark Elemental": 2
+      }
+    },
+    "finalStateSha256": "e499f508705fea67bc02b0892c6c139364e6f3bbf163336cadf87152486a55a0",
+    "prompt": {
+      "type": "CombatResolutionDecision",
+      "id": "r2",
+      "playerId": "e0",
+      "prompt": "Assign Spark Elemental's 3 combat damage",
+      "context": {
+        "sourceId": "e7",
+        "sourceName": "Spark Elemental",
+        "phase": "COMBAT",
+        "triggeringEntityId": null,
+        "inlineOnTrigger": false,
+        "effectHint": null,
+        "subjectEntityId": null,
+        "abilityIdentity": null
+      },
+      "firstStrike": false,
+      "attackers": [
+        {
+          "id": "e7",
+          "name": "Spark Elemental",
+          "power": 3,
+          "toughness": 1,
+          "hasTrample": true,
+          "hasDeathtouch": false,
+          "hasFirstStrike": false,
+          "hasDoubleStrike": false,
+          "dealsDamageThisStep": true,
+          "bandId": null,
+          "attackedDefenderId": "e1",
+          "blockedByIds": [
+            "e32"
+          ],
+          "markedDamage": 0
+        }
+      ],
+      "blockers": [
+        {
+          "id": "e32",
+          "name": "Raging Goblin",
+          "power": 1,
+          "toughness": 1,
+          "hasDeathtouch": false,
+          "hasFirstStrike": false,
+          "hasDoubleStrike": false,
+          "dealsDamageThisStep": true,
+          "blockedAttackerIds": [
+            "e7"
+          ],
+          "orderedAttackers": [
+            "e7"
+          ],
+          "markedDamage": 0
+        }
+      ],
+      "defenders": [
+        {
+          "id": "e1",
+          "kind": "PLAYER",
+          "name": "Player",
+          "lifeOrLoyaltyOrDefense": 18
+        }
+      ],
+      "edges": [
+        {
+          "id": "e7->e32",
+          "sourceId": "e7",
+          "targetId": "e32",
+          "direction": "ATTACKER_TO_BLOCKER",
+          "amount": 1,
+          "maximum": 3,
+          "lethal": 1,
+          "orderConstrained": true,
+          "isTrampleDrain": false,
+          "editableBy": "e0"
+        },
+        {
+          "id": "e7->e1",
+          "sourceId": "e7",
+          "targetId": "e1",
+          "direction": "ATTACKER_TO_PLAYER",
+          "amount": 2,
+          "maximum": 3,
+          "lethal": 0,
+          "orderConstrained": false,
+          "isTrampleDrain": true,
+          "editableBy": "e0"
+        }
+      ],
+      "coChooserId": null
+    },
+    "submission": {
+      "type": "SubmitDecision",
+      "playerId": "e0",
+      "response": {
+        "type": "CombatResolutionResponse",
+        "decisionId": "r2",
+        "edges": [
+          {
+            "edgeId": "e7->e32",
+            "amount": 1
+          },
+          {
+            "edgeId": "e7->e1",
+            "amount": 2
+          }
+        ],
+        "orderedBlockers": {},
+        "orderedAttackers": {}
+      }
+    },
+    "damage": [
+      {
+        "type": "DamageDealtEvent",
+        "sourceId": "e32",
+        "sourceName": "Raging Goblin",
+        "targetId": "e7",
+        "targetName": "Spark Elemental",
+        "amount": 1,
+        "isCombatDamage": true
+      },
+      {
+        "type": "DamageDealtEvent",
+        "sourceId": "e7",
+        "sourceName": "Spark Elemental",
+        "targetId": "e32",
+        "targetName": "Raging Goblin",
+        "amount": 1,
+        "isCombatDamage": true
+      },
+      {
+        "type": "DamageDealtEvent",
+        "sourceId": "e7",
+        "sourceName": "Spark Elemental",
+        "targetId": "e1",
+        "targetName": "Player",
+        "amount": 2,
+        "isCombatDamage": true
+      }
+    ]
+  },
+  "remainingUnsupported": {
+    "row": {
+      "sample": 61,
+      "engineSeed": 10061,
+      "policySeed": 20061,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "turn": 6,
+      "step": "COMBAT_DAMAGE",
+      "life": "20/14",
+      "battlefieldSizes": "4/5",
+      "winner": null,
+      "submissions": 128,
+      "nativeEvents": 297,
+      "spells": {
+        "Goblin Instigator": 1,
+        "Raging Goblin": 1,
+        "Shock": 3,
+        "Spark Elemental": 1
+      },
+      "damageSources": {
+        "Shock": 3
+      }
+    },
+    "finalStateSha256": "6d1565838f9eeef663f778867dc5448bc15609e9362ae1f01952f69de323f63c",
+    "prompt": {
+      "type": "CombatResolutionDecision",
+      "id": "r1",
+      "playerId": "e0",
+      "prompt": "Assign Raging Goblin's 1 combat damage",
+      "context": {
+        "sourceId": "e24",
+        "sourceName": "Raging Goblin",
+        "phase": "COMBAT",
+        "triggeringEntityId": null,
+        "inlineOnTrigger": false,
+        "effectHint": null,
+        "subjectEntityId": null,
+        "abilityIdentity": null
+      },
+      "firstStrike": false,
+      "attackers": [
+        {
+          "id": "e24",
+          "name": "Raging Goblin",
+          "power": 1,
+          "toughness": 1,
+          "hasTrample": false,
+          "hasDeathtouch": false,
+          "hasFirstStrike": false,
+          "hasDoubleStrike": false,
+          "dealsDamageThisStep": true,
+          "bandId": null,
+          "attackedDefenderId": "e1",
+          "blockedByIds": [
+            "e42",
+            "e52"
+          ],
+          "markedDamage": 0
+        }
+      ],
+      "blockers": [
+        {
+          "id": "e42",
+          "name": "Goblin Instigator",
+          "power": 1,
+          "toughness": 1,
+          "hasDeathtouch": false,
+          "hasFirstStrike": false,
+          "hasDoubleStrike": false,
+          "dealsDamageThisStep": true,
+          "blockedAttackerIds": [
+            "e24"
+          ],
+          "orderedAttackers": [
+            "e24"
+          ],
+          "markedDamage": 0
+        },
+        {
+          "id": "e52",
+          "name": "Goblin Token",
+          "power": 1,
+          "toughness": 1,
+          "hasDeathtouch": false,
+          "hasFirstStrike": false,
+          "hasDoubleStrike": false,
+          "dealsDamageThisStep": true,
+          "blockedAttackerIds": [
+            "e24"
+          ],
+          "orderedAttackers": [
+            "e24"
+          ],
+          "markedDamage": 0
+        }
+      ],
+      "defenders": [
+        {
+          "id": "e1",
+          "kind": "PLAYER",
+          "name": "Player",
+          "lifeOrLoyaltyOrDefense": 14
+        }
+      ],
+      "edges": [
+        {
+          "id": "e24->e42",
+          "sourceId": "e24",
+          "targetId": "e42",
+          "direction": "ATTACKER_TO_BLOCKER",
+          "amount": 1,
+          "maximum": 1,
+          "lethal": 1,
+          "orderConstrained": true,
+          "isTrampleDrain": false,
+          "editableBy": "e0"
+        },
+        {
+          "id": "e24->e52",
+          "sourceId": "e24",
+          "targetId": "e52",
+          "direction": "ATTACKER_TO_BLOCKER",
+          "amount": 0,
+          "maximum": 1,
+          "lethal": 1,
+          "orderConstrained": true,
+          "isTrampleDrain": false,
+          "editableBy": "e0"
+        }
+      ],
+      "coChooserId": null
+    }
+  }
+}
