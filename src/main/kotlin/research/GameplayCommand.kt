@@ -46,7 +46,13 @@ private data class AllocationReceipt(
     val bookkeepingNs: Long
 )
 
+@Serializable
+private data class BranchReceipt(val additionalFutures: Int, val sharedPrefixSubmissions: Int, val forkNs: Long)
+
+private data class SampledBranch(val trajectory: Trajectory, val lineage: BranchLineage)
+
 private class PausedSample(val game: GameplayCheckpoint, var trajectory: Trajectory) {
+    val additional = mutableListOf<SampledBranch>()
     var evidence: CheckpointRecord? = null
 }
 
@@ -66,7 +72,8 @@ private data class TrajectoryRecord(
     val nativeEvents: Int,
     val spells: Map<String, Int>,
     val damageSources: Map<String, Int>,
-    val checkpoint: CheckpointRecord?
+    val checkpoint: CheckpointRecord?,
+    val branch: BranchLineage?
 )
 
 @Serializable
@@ -114,7 +121,8 @@ private data class GameplayReport(
     val combatCandidateCounts: Map<Int, Int>,
     val offerAudit: OfferAudit?,
     val allocation: AllocationReceipt?,
-    val traceReplayNs: Long
+    val traceReplayNs: Long,
+    val branching: BranchReceipt?
 )
 
 @Serializable
@@ -174,15 +182,21 @@ private fun runBatch(
     var eligible = 0
     var selectedCount = 0
     var continuedCount = 0
+    var extraFutures = 0
+    var sharedPrefixSubmissions = 0
+    var forkNs = 0L
     val retain = request.traces > 0
     val allocation = request.allocation
     val allocationRandom = allocation?.let { Random(it.seed) }
 
-    fun record(index: Int, start: Start, trajectory: Trajectory, checkpoint: CheckpointRecord? = null) {
+    fun record(
+        index: Int, start: Start, trajectory: Trajectory, checkpoint: CheckpointRecord? = null,
+        branch: BranchLineage? = null
+    ) {
         val engineSeed = if (prepared == null) request.engineSeed + index else request.engineSeed
         val policySeed = request.policySeed + index
         val state = trajectory.state
-        samples++
+        if (branch == null || branch.ordinal == 0) samples++
         metrics.stops.count(trajectory.stop)
         trajectory.failure?.let { metrics.failureReasons.count(it) }
         if (prepared != null) trajectory.firstAction?.let(rootActions::add)
@@ -201,12 +215,13 @@ private fun runBatch(
         winner?.let(metrics.winners::count)
         trajectory.observation?.let {
             trajectories += TrajectoryRecord(index, engineSeed, policySeed, trajectory.stop, trajectory.failure,
-                state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources, checkpoint)
+                state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources, checkpoint, branch)
         }
         metrics.outcomeKeys += outcomeKey(start, state, life, trajectory.stop)
         val special = when {
             trajectory.stop !in setOf("TURN_LIMIT", "TERMINAL") -> "incomplete"
             trajectory.stop == "TERMINAL" -> "terminal"
+            branch?.suffixPolicySeed != null -> "reseeded-suffix"
             checkpoint?.continued == true -> "continuation"
             trajectory.steps.any { (it.submission as? SubmitDecision)?.response is CombatResolutionResponse } -> "combat-response"
             trajectory.steps.any { it.submission is SubmitDecision } -> "pending-response"
@@ -215,7 +230,7 @@ private fun runBatch(
         if (request.traces > 0 && (index < request.traces || (special != null && specialTraceStops.add(special)))) {
             special?.let(specialTraceStops::add)
             val mark = System.nanoTime()
-            traces += runner.trace(start, trajectory, index, engineSeed, policySeed, checkpoint?.prefixSubmissions)
+            traces += runner.trace(start, trajectory, index, engineSeed, policySeed, checkpoint?.prefixSubmissions, branch)
             replayNs += System.nanoTime() - mark
         }
     }
@@ -261,10 +276,31 @@ private fun runBatch(
             bookkeepingNs += System.nanoTime() - before
             if (canContinue) {
                 continuedCount++
-                paused.trajectory = runner.advance(paused.game, request.turns, deadline, metrics)
+                if (allocation.suffixSeed == null) {
+                    paused.trajectory = runner.advance(paused.game, request.turns, deadline, metrics)
+                } else {
+                    for (ordinal in 0 until allocation.branchesPerCheckpoint) {
+                        if (ordinal > 0 && System.nanoTime() >= deadline) break
+                        val suffixSeed = if (ordinal == 0) null else allocation.suffixSeed + index.toLong() * 3 + ordinal
+                        val forkStarted = System.nanoTime()
+                        val child = paused.game.fork(suffixSeed)
+                        forkNs += System.nanoTime() - forkStarted
+                        val result = runner.advance(child, request.turns, deadline, metrics)
+                        if (ordinal == 0) paused.trajectory = result
+                        else {
+                            paused.additional += SampledBranch(result, BranchLineage(ordinal, suffixSeed))
+                            extraFutures++
+                            sharedPrefixSubmissions += paused.game.submissions
+                        }
+                    }
+                }
             }
         }
-        group.forEach { (index, paused) -> record(index, paused.game.start, paused.trajectory, paused.evidence) }
+        group.forEach { (index, paused) ->
+            val primary = if (allocation.suffixSeed != null && paused.evidence?.continued == true) BranchLineage(0, null) else null
+            record(index, paused.game.start, paused.trajectory, paused.evidence, primary)
+            paused.additional.forEach { record(index, paused.game.start, it.trajectory, paused.evidence, it.lineage) }
+        }
     }
     return GameplayReport(
         when {
@@ -286,7 +322,8 @@ private fun runBatch(
             metrics.auditedWindows, metrics.auditedStackWindows, metrics.nativeAutoPassWindows,
             metrics.nativeAutoPassWithAlternatives, metrics.autoPassAlternatives
         ) else null,
-        allocation?.let { AllocationReceipt(peakRetained, eligible, selectedCount, continuedCount, bookkeepingNs) }, replayNs
+        allocation?.let { AllocationReceipt(peakRetained, eligible, selectedCount, continuedCount, bookkeepingNs) }, replayNs,
+        if (allocation?.suffixSeed == null) null else BranchReceipt(extraFutures, sharedPrefixSubmissions, forkNs)
     )
 }
 
