@@ -86,15 +86,11 @@ internal object NativeSampling {
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
             )
-        fun cards(options: List<EntityId>, min: Int, max: Int): Proposal {
-            if (min < 0 || max < min || max > 1) return Proposal(null)
-            val selections = if (max == 0) emptyList() else options.map(::listOf)
-            return choose(if (min == 0) selections + listOf(emptyList()) else selections) {
-                CardsSelectedResponse(decision.id, it)
-            }
-        }
         return when (decision) {
-            is SearchLibraryDecision -> cards(decision.options, decision.minSelections, decision.maxSelections)
+            is SearchLibraryDecision, is SelectCardsDecision -> {
+                val selections = cardSelections(decision) ?: return Proposal(null)
+                choose(selections) { CardsSelectedResponse(decision.id, it) }
+            }
             is YesNoDecision -> choose(listOf(false, true)) { YesNoResponse(decision.id, it) }
             is ChooseTargetsDecision -> {
                 val requirement = decision.targetRequirements.singleOrNull() ?: return Proposal(null)
@@ -107,6 +103,25 @@ internal object NativeSampling {
                 }
             }
             else -> Proposal(null)
+        }
+    }
+
+    fun cardSelections(decision: PendingDecision): List<List<EntityId>>? {
+        val (options, min, max) = when (decision) {
+            is SearchLibraryDecision -> Triple(decision.options, decision.minSelections, decision.maxSelections)
+            is SelectCardsDecision -> {
+                if (decision.ordered || decision.selectionLimits != null || decision.conditionalMinimums.isNotEmpty() ||
+                    decision.maxTotalManaValue != null || decision.minTotalManaValue != null ||
+                    decision.maxTotalPower != null
+                ) return null
+                Triple(decision.options, decision.minSelections, decision.maxSelections)
+            }
+            else -> return null
+        }
+        if (min < 0 || max < min || max > 1) return null
+        return buildList {
+            if (min == 0) add(emptyList())
+            if (max == 1) options.forEach { add(listOf(it)) }
         }
     }
 }

@@ -4,7 +4,6 @@ import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.sdk.model.CardDefinition
-import com.wingedsheep.sdk.model.EntityId
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
 import dev.mtg.assistant.explorer.labNativeJson
@@ -190,9 +189,9 @@ internal fun enumerateControl(runner: NativeGameplay, start: Start): List<Contro
                     events += transaction.events
                 }
             }
-            val paused = transaction.pendingDecision as? SearchLibraryDecision
+            val paused = transaction.pendingDecision
             val responses = if (paused == null) listOf(null) else
-                (listOf(emptyList<EntityId>()) + paused.options.map(::listOf)).map {
+                requireNotNull(NativeSampling.cardSelections(paused)) { "Unsupported prepared control: ${paused.kind()}" }.map {
                     SubmitDecision(paused.playerId, CardsSelectedResponse(paused.id, it))
                 }
             for (response in responses) {
