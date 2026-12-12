@@ -97,6 +97,10 @@ fun researchCommand(args: List<String>, catalog: () -> Catalog, out: (String)->U
     fun required(key: String)=requireNotNull(options[key]) { "$key required" }
     val output=Path.of(required("--output")); require(!Files.exists(output)) { "Research records are not silently replaced; choose a new output path" }
     val revision=Properties().run { GlobalBaseline::class.java.getResourceAsStream("/application-build.properties")!!.use(::load);getProperty("revision") }
+    if (command == "native-gameplay") {
+        dev.mtg.assistant.research.gameplayCommand(options, catalog, revision, output, out)
+        return
+    }
     if (command == "compose") {
         require(options.keys in listOf(setOf("--request", "--output"), setOf("--request", "--output", "--card"))) {
             "Use research compose --request <expression.json> --output <new report.json> [--card <exact physical name>]."

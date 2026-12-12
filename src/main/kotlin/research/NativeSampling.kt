@@ -1,0 +1,129 @@
+package dev.mtg.assistant.research
+
+import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.legalactions.LegalAction
+import com.wingedsheep.engine.state.GameState
+import com.wingedsheep.engine.state.components.identity.PlayerComponent
+import com.wingedsheep.sdk.core.Zone
+import com.wingedsheep.sdk.model.EntityId
+import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import kotlin.math.ln
+import kotlin.random.Random
+
+/** Counts describe this proposal space. Only ActionProcessor can accept a submission. */
+internal data class Proposal(val action: GameAction?, val logChoices: Double = 0.0)
+
+internal object NativeSampling {
+    fun action(state: GameState, offer: LegalAction, random: Random): Proposal {
+        val template = offer.action
+        if (offer.hasXCost || offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric ||
+            offer.hasHarmonize || offer.tapForPower || offer.requiresForage ||
+            offer.requiresDamageDistribution || offer.modalEnumeration != null ||
+            offer.maxAdditionalManaForCounters != null
+        ) return Proposal(null)
+        return when (template) {
+            is PassPriority, is PlayLand -> Proposal(template)
+            is CastSpell, is ActivateAbility -> {
+                if (offer.requiresManaColorChoice || offer.targetRequirements != null) return Proposal(null)
+                val choices = targets(state, offer) ?: return Proposal(null)
+                val target = choices.pick(random)
+                val action = when (template) {
+                    is CastSpell -> template.copy(targets = target)
+                    is ActivateAbility -> template.copy(targets = target)
+                    else -> error("Expected a cast or activation")
+                }
+                Proposal(action, ln(choices.size.toDouble()))
+            }
+            is DeclareAttackers -> {
+                if (!offer.loneAttackers.isNullOrEmpty()) return Proposal(null)
+                val attackers = linkedMapOf<EntityId, EntityId>()
+                var logChoices = 0.0
+                for (attacker in offer.validAttackers.orEmpty()) {
+                    val defenders = offer.attackTargetsFor(attacker)
+                    val choices = if (attacker in offer.mandatoryAttackers.orEmpty()) defenders else defenders + listOf(null)
+                    if (choices.isEmpty()) return Proposal(null)
+                    choices.pick(random)?.let { attackers[attacker] = it }
+                    logChoices += ln(choices.size.toDouble())
+                }
+                Proposal(template.copy(attackers = attackers), logChoices)
+            }
+            is DeclareBlockers -> {
+                if (offer.blockerMaxBlockCounts != null || offer.proposedBlockerAssignments != null)
+                    return Proposal(null)
+                val blockers = linkedMapOf<EntityId, List<EntityId>>()
+                val choices = offer.blockableAttackers.orEmpty() + listOf(null)
+                var logChoices = 0.0
+                for (blocker in offer.validBlockers.orEmpty()) {
+                    val required = offer.mandatoryBlockerAssignments?.get(blocker)
+                    if (required != null) blockers[blocker] = required
+                    else {
+                        choices.pick(random)?.let { blockers[blocker] = listOf(it) }
+                        logChoices += ln(choices.size.toDouble())
+                    }
+                }
+                Proposal(template.copy(blockers = blockers), logChoices)
+            }
+            else -> Proposal(null)
+        }
+    }
+
+    // Restricted to zero/one battlefield or player target. Use only the enumerated candidates.
+    fun targets(state: GameState, offer: LegalAction): List<List<ChosenTarget>>? {
+        if (!offer.requiresTargets) return listOf(emptyList())
+        if (offer.targetCount != 1 || offer.minTargets !in 0..1) return null
+        val options = offer.validTargets.orEmpty().map { id ->
+            listOf(when {
+                state.getEntity(id)?.get<PlayerComponent>() != null -> ChosenTarget.Player(id)
+                state.logicalZone(id)?.zoneType == Zone.BATTLEFIELD -> ChosenTarget.Permanent(id)
+                else -> return null
+            })
+        }
+        return (if (offer.minTargets == 0) options + listOf(emptyList()) else options).takeIf { it.isNotEmpty() }
+    }
+
+    fun decision(decision: PendingDecision, random: Random): Proposal {
+        fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
+            if (options.isEmpty()) Proposal(null) else Proposal(
+                SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
+            )
+        return when (decision) {
+            is SearchLibraryDecision, is SelectCardsDecision -> {
+                val selections = cardSelections(decision) ?: return Proposal(null)
+                choose(selections) { CardsSelectedResponse(decision.id, it) }
+            }
+            is YesNoDecision -> choose(listOf(false, true)) { YesNoResponse(decision.id, it) }
+            is ChooseTargetsDecision -> {
+                val requirement = decision.targetRequirements.singleOrNull() ?: return Proposal(null)
+                if (requirement.maxTargets != 1 || requirement.minTargets !in 0..1 ||
+                    requirement.totalCap != null || requirement.distinctCategories != null
+                ) return Proposal(null)
+                val targets = decision.legalTargets[requirement.index].orEmpty().map(::listOf)
+                choose(if (requirement.minTargets == 0) targets + listOf(emptyList()) else targets) {
+                    TargetsResponse(decision.id, mapOf(requirement.index to it))
+                }
+            }
+            else -> Proposal(null)
+        }
+    }
+
+    fun cardSelections(decision: PendingDecision): List<List<EntityId>>? {
+        val (options, min, max) = when (decision) {
+            is SearchLibraryDecision -> Triple(decision.options, decision.minSelections, decision.maxSelections)
+            is SelectCardsDecision -> {
+                if (decision.ordered || decision.selectionLimits != null || decision.conditionalMinimums.isNotEmpty() ||
+                    decision.maxTotalManaValue != null || decision.minTotalManaValue != null ||
+                    decision.maxTotalPower != null
+                ) return null
+                Triple(decision.options, decision.minSelections, decision.maxSelections)
+            }
+            else -> return null
+        }
+        if (min < 0 || max < min || max > 1) return null
+        return buildList {
+            if (min == 0) add(emptyList())
+            if (max == 1) options.forEach { add(listOf(it)) }
+        }
+    }
+}
+
+internal fun <T> List<T>.pick(random: Random): T = if (size == 1) single() else this[random.nextInt(size)]
