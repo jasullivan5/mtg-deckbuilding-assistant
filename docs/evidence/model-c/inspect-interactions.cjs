@@ -84,6 +84,12 @@ function observations(report) {
     };
 }
 
+// The allocation study reuses the same native witness rule.
+if (require.main !== module) {
+    module.exports = { interaction };
+    return;
+}
+
 const runs = {}, witnesses = {}, secondary = {}, blockers = {}, terminals = {}, definitions = new Map();
 for (const phase of ["pilot", "matrix", "replay"]) {
     const dir = path.join(root, phase);
