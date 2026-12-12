@@ -22,6 +22,13 @@ Live Git and the running application own continuity. Start at [README](README.md
 - Use source-first requirements and adversarial execution evidence at the appropriate scope. Never rewrite frozen expectations to pass tests. Author/agent tests are bounded evidence; independent qualification requires separate source- and revision-bound approval through the existing gate. Preserve source/test hashes, provisional status, historical failures and concern history. Merges and rereading do not refresh evidence or resolve concerns.
 - Run proportionate checks; report passed, failed and unexecuted results with exact revisions. Shared extraction, eligibility or objective-policy changes require full application tests and controlled unchanged-pool comparisons. Sample agreement is not whole-catalog recall. See [authoring](docs/COMMANDER_AUTHORING.md) and [assurance](docs/TRANSLATION_RELIABILITY.md).
 
+## Development efficiency
+
+- Limit investigation to relevant implementation, documentation and evidence. Reuse established code, tools, tests and fixtures for settled questions.
+- Avoid speculative abstractions, unrelated refactoring, redundant verification and repetitive reporting. Choose proportionate experimental and computational budgets. Use preliminary measurements when cost or coverage is uncertain, and expand runs when further evidence can affect a meaningful decision.
+- Stop investigating when the evidence supports a useful conclusion or identifies a concrete blocker. Keep delivery concise and link to retained evidence, exact conditions and reproduction steps.
+- Preserve mechanical correctness, reproducibility, and all mandatory verification and acceptance requirements when reducing effort.
+
 ## Visualization fidelity
 
 - Measurements identify population, units, commander/objective/filters, revisions, exclusions, unknowns and observation mode. Cards, faces, pathways, scenarios and tests are different units; overlapping categories cannot be summed. No emitted pathway is not proven NO_MATCH. No invented confidence percentages or universal strength scores.

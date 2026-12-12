@@ -12,7 +12,7 @@ Install Git, JDK 25, Node 22.12+ and pnpm 11.25.0. Set JAVA_HOME and PATH; the l
 
 Open **http://127.0.0.1:8787** after **Explorer ready** appears. The script builds both layers; catalog startup can take tens of seconds. Stop with **Ctrl+C**. See [guided exercises and API](docs/EXPLORER.md).
 
-**Discover** searches six predefined focused objectives and lets players configure token creation, counter placement, power and toughness modifications, keyword changes, creature-death contributions, and creature characteristic states. Combine these objectives with each other or printed selectors under one Commander. **Progress** measures native representation, interpretation and assurance. **Primer** explains the system and evidence limits. [Configured objectives](docs/CONFIGURED_OBJECTIVES.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) · [Progress](docs/RESEARCH_PROGRESS.md)
+**Discover** supports six predefined Commander-scoped searches and flat Include, Require and Exclude compositions. Begin composition with a Commander or explore the integrated Commander-format population first. Configured components cover token creation, counter placement, power and toughness changes or states, keyword changes, creature deaths, mana production, card draw, life gain, noncombat opponent damage, and explicit opponent life loss. [Configured objectives](docs/CONFIGURED_OBJECTIVES.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md)
 
 ## Current state and authority
 
@@ -21,6 +21,8 @@ The running application and live Git are the living sources of product direction
 | Available today | Detail and evidence |
 | --- | --- |
 | Discover: six focused queries, Commander-first and objective-first composition, readable findings and prerequisites | [Explorer](docs/EXPLORER.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) |
+| Commander candidate exploration after an unscoped composition | Inspect own card evidence, compatible card counts, and eligibility or blocking reasons. Apply an eligible candidate to the same expression. [Commander candidates](docs/COMMANDER_CANDIDATE_EXPLORATION.md) |
+| Headless Model C research | Sample and replay bounded native two-player trajectories from supplied populations. Selected traces retain native choices, events and replayable checkpoints. Evidence describes reachability and frequencies under the sampling policy. [Extended gameplay study](docs/MODEL_C_EXTENDED_GAMEPLAY.md) |
 | Progress: representation, bounded commander selection, objective reach, scoped trust and historical gains | [Progress](docs/RESEARCH_PROGRESS.md), [global coverage](docs/GLOBAL_COMMANDER_COVERAGE.md), [verification coverage](docs/VERIFICATION_COVERAGE.md) |
 | Complete printed-payment comparison and phased examination, including two recorded Explicit tap-payment failures | [Cost fidelity](docs/ACTIVATION_COST_FIDELITY.md), [latest examination](docs/PRODUCT_STUDIO_COST_EXAMINATION.md) |
 | Curated fresh native scenarios in **Developer research index** | [Mechanical Verification Lab](docs/MECHANICAL_VERIFICATION_LAB.md); specified positions, not deck simulation |
@@ -28,7 +30,7 @@ The running application and live Git are the living sources of product direction
 
 PRs #37–42 merged the Lab and later Progress/trust capabilities. M1/M2 have explicit bounded experience acceptance; later merges and demonstrations do not imply blanket acceptance or independent qualification. [Milestones](docs/EXPLORER_MILESTONES.md) retains the original plan and acceptance history. Current measurements live in Progress and their revision-bound receipts. Global external measurements require an explicit compatible snapshot; see the Progress guide.
 
-**Card Integration** establishes what cards do and the evidence for that understanding. **Composable Objective Discovery** uses those mechanics to find candidates relative to a player's goals. **Deck Construction and Contextual Evaluation** investigates how well a particular deck might achieve those goals. Discover currently uses one selected Commander and supports flat Include, Require and Exclude expressions over existing objectives and printed selectors. General objective construction, objective-first Commander exploration and deck evaluation remain research directions. [Three working models](docs/OBJECTIVE_MODEL.md)
+The [three working models](docs/OBJECTIVE_MODEL.md) cover Card Integration, Composable Objective Discovery, and Deck Construction and Contextual Evaluation. Headless gameplay research uses simplified two-player populations and partial native decision coverage. General deck evaluation and Commander performance remain research questions.
 
 | Authority | Home |
 | --- | --- |

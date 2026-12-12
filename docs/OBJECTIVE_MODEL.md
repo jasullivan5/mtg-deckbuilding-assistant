@@ -10,7 +10,7 @@ This document records adopted product direction, the working discovery model, an
 
 Card Integration supplies native definitions, interpreted relationships, and evidence. Discovery queries that understanding for objective relevance. Deck evaluation uses it to study a particular configuration under explicit assumptions. Each downstream model reuses the same mechanical interpretation and Argentum rules.
 
-**Near-term priority:** Expand trustworthy, reusable mechanical understanding and card integration. Substantial, measurable gains in what the application understands across the card pool are worthwhile before returning to major UI, composition, or deck-evaluation work. This priority sets no fixed sequence of milestones.
+Balance trustworthy foundational improvements with meaningful experiments in higher-level models. Exercise a higher-level question on a bounded, understood population whenever it can produce useful evidence. Comprehensive coverage of any model is unnecessary before exercising another. Let experiment results guide which foundational gaps to address.
 
 ## A. Card Integration
 
@@ -72,8 +72,10 @@ Today the six predefined single-objective queries use a selected commander. Comp
 
 ## C. Deck Construction and Contextual Evaluation
 
-Begin by sampling alternative legal native gameplay decisions from supplied configurations with minimal framing. Observe reachable events, states, and game outcomes. Measure branching, compute cost, repeat observations, and gaps in coverage before adding strategic or mechanical guidance. Treat each addition as a testable hypothesis and compare it against the baseline at comparable computational budgets.
+Explore two complementary spaces. Sample alternative legal gameplay decision trajectories from a fixed configuration, and compare alternative deck configurations under explicit gameplay assumptions. Vary one space at a time when it helps establish what caused an observed difference.
 
-Use observed outcomes as the primary evidence. Evaluate the frequency of an outcome under the stated policy separately from its reachability, and distinguish observations at a fixed horizon from terminal results. Objective achievement can be observed without establishing overall game effectiveness. Provisional builds and small substitutions give us inputs for controlled comparisons.
+Use native outcomes and retrospective evidence to discover contextual card relationships empirically. Begin with minimally framed exploration so findings can emerge without enumerating every relevant intermediate metric in advance or teaching a sophisticated strategic pilot. Observe events, states, outcomes, and gaps in coverage before adding guidance.
 
-Models A and B may help explain observations or guide future exploration. Test whether their guidance improves the experiment and which outcomes it may suppress. The [native gameplay baseline](MODEL_C_NATIVE_GAMEPLAY.md) establishes bounded research evidence with supplied configurations and a seeded choice policy. The [enumeration and combat study](MODEL_C_EXPLORATION_EFFICIENCY.md) compares efficiency and decision coverage against that reference. The approach to general contextual evaluation remains open.
+Treat strategic or mechanical framing as a testable hypothesis. Compare it with a minimally framed reference at comparable computational budgets and inspect which paths and outcomes it expands or suppresses. Models A and B may guide experiments and explain results when the evidence demonstrates their usefulness.
+
+Distinguish observed reachable outcomes, outcome frequencies under a stated policy, and demonstrated deck effectiveness. A horizon observation, terminal result, or objective achievement can inform the research without establishing performance under competent play. [Native gameplay baseline](MODEL_C_NATIVE_GAMEPLAY.md) · [Enumeration and combat study](MODEL_C_EXPLORATION_EFFICIENCY.md) · [Extended gameplay and card interactions](MODEL_C_EXTENDED_GAMEPLAY.md)
