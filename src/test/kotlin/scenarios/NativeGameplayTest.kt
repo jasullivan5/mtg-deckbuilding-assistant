@@ -316,6 +316,86 @@ class NativeGameplayTest : FunSpec({
         }
     }
 
+    test("substituted token sorceries transfer only when Tremors can observe entry") {
+        val quantities = mapOf("Dragon Fodder" to 2, "Krenko's Command" to 2, "Hordeling Outburst" to 3)
+        for ((producer, quantity) in quantities) {
+            val request = GameplayRequest(listOf(listOf(producer, "Impact Tremors") + List(10) { "Mountain" },
+                List(12) { "Mountain" }))
+            val native = runner(request)
+            val start = native.start(617)
+            val (player, opponent) = start.players
+            var root = start.state.copy(activePlayerId = player, priorityPlayerId = player,
+                phase = Step.PRECOMBAT_MAIN.phase, step = Step.PRECOMBAT_MAIN)
+            fun place(name: String, zone: Zone) {
+                val id = root.entities.keys.first { root.cardName(it) == name && root.logicalZone(it) in
+                    listOf(ZoneKey(player, Zone.HAND), ZoneKey(player, Zone.LIBRARY)) }
+                val from = checkNotNull(root.logicalZone(id))
+                val to = ZoneKey(player, zone)
+                if (from != to) root = root.moveToZone(id, from, to)
+            }
+            place(producer, Zone.HAND)
+            place("Impact Tremors", Zone.HAND)
+            repeat(2) { place("Mountain", Zone.BATTLEFIELD) }
+            val spell = root.getHand(player).single { root.cardName(it) == producer }
+            val offers = native.rootOffers(start.copy(state = root))
+            offers.any { (it.action as? CastSpell)?.cardId == spell && it.affordable } shouldBe (quantity == 2)
+            repeat(3) { place("Mountain", Zone.BATTLEFIELD) }
+            val digest = stateDigest(root)
+            val tremors = root.getHand(player).single { root.cardName(it) == "Impact Tremors" }
+            for (order in listOf(listOf(tremors, spell), listOf(spell, tremors))) {
+                var state = root
+                val extract = EntryEvidenceRequest(producer, "Impact Tremors", "Goblin Token")
+                val evidence = mutableListOf<GameEvent>()
+                var submissions = 0
+                fun submit(action: GameAction) {
+                    val result = native.execute(state, action)
+                    result.error shouldBe null
+                    extract.collect(state.turnNumber, ++submissions, result.events)?.events?.let(evidence::addAll)
+                    state = result.state
+                }
+                for (card in order) {
+                    submit(CastSpell(player, card))
+                    repeat(24) {
+                        val pending = state.pendingDecision
+                        if (pending is OrderTriggersDecision) {
+                            submit(SubmitDecision(pending.playerId, TriggerOrderResponse(pending.id, pending.triggers.indices.toList())))
+                        } else if (state.stack.isNotEmpty() && pending == null) {
+                            submit(PassPriority(checkNotNull(state.priorityPlayerId)))
+                        }
+                    }
+                    state.pendingDecision shouldBe null
+                    state.stack.isEmpty() shouldBe true
+                }
+                val tokens = evidence.filterIsInstance<ZoneChangeEvent>().filter { it.entityName == "Goblin Token" }
+                val triggers = evidence.filterIsInstance<AbilityTriggeredEvent>()
+                val resolved = evidence.filterIsInstance<AbilityResolvedEvent>()
+                val damage = evidence.filterIsInstance<DamageDealtEvent>().filter { it.targetId == opponent }
+                val expected = if (order.first() == tremors) quantity else 0
+                tokens.size shouldBe quantity
+                triggers.size shouldBe expected
+                triggers.map { it.abilityEntityId }.toSet().size shouldBe expected
+                resolved.map { it.abilityEntityId }.toSet() shouldBe triggers.map { it.abilityEntityId }.toSet()
+                damage.map { it.amount } shouldBe List(expected) { 1 }
+                state.life(opponent) shouldBe 20 - expected
+                stateDigest(root) shouldBe digest
+                println("transfer control producer=$producer first=${root.cardName(order.first())} " +
+                    "tokens=${tokens.map { it.entityId }} triggers=${triggers.map { it.abilityEntityId }} " +
+                    "damage=${damage.sumOf { it.amount }} digest=${stateDigest(state)}")
+            }
+        }
+    }
+
+    test("a named permanent continuation prefers a visible match and keeps an unrestricted slot") {
+        val allocation = ContinuationAllocation(ContinuationRule.VISIBLE_PERMANENT, 11, visiblePermanent = "Impact Tremors")
+        val public = (0..7).associateWith { if (it == 2) 1 else 0 }
+        val selected = (0..31).map { continuationChoices(allocation, public, 8, Random(it)) }
+        selected.all { it.size == 2 && 2 in it } shouldBe true
+        selected.flatten().toSet() shouldBe public.keys
+        val absent = public.mapValues { 0 }
+        val random = allocation.copy(rule = ContinuationRule.RANDOM, visiblePermanent = null)
+        continuationChoices(allocation, absent, 8, Random(11)) shouldBe continuationChoices(random, absent, 8, Random(11))
+    }
+
     test("a decision probe preserves original native play and isolates explicit siblings") {
         val fixture = deckFixture("shock").copy(turns = 12, actions = 300, recordTrajectories = true,
             variant = GameplayVariant.EXTENDED)

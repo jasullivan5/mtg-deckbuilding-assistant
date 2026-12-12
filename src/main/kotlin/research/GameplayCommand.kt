@@ -3,6 +3,7 @@ package dev.mtg.assistant.research
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.state.GameState
+import com.wingedsheep.engine.state.components.identity.FaceDownComponent
 import com.wingedsheep.sdk.model.CardDefinition
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
@@ -34,7 +35,8 @@ private data class CheckpointRecord(
     val prefixSpells: Map<String, Int>,
     val prefixDamageSources: Map<String, Int>,
     val selected: Boolean = false,
-    val continued: Boolean = false
+    val continued: Boolean = false,
+    val visiblePermanentCount: Int? = null
 )
 
 @Serializable
@@ -79,7 +81,8 @@ private data class TrajectoryRecord(
     val spells: Map<String, Int>,
     val damageSources: Map<String, Int>,
     val checkpoint: CheckpointRecord?,
-    val branch: BranchLineage?
+    val branch: BranchLineage?,
+    val entryEvidence: List<EntryEvidence>? = null
 )
 
 @Serializable
@@ -225,7 +228,8 @@ private fun runBatch(
         winner?.let(metrics.winners::count)
         trajectory.observation?.let {
             trajectories += TrajectoryRecord(index, engineSeed, policySeed, trajectory.stop, trajectory.failure,
-                state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources, checkpoint, branch)
+                state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources,
+                checkpoint, branch, it.entryEvidence)
         }
         metrics.outcomeKeys += outcomeKey(start, state, life, trajectory.stop)
         val special = when {
@@ -264,9 +268,14 @@ private fun runBatch(
             val paused = PausedSample(game, prefix)
             if (prefix.stop == "TURN_LIMIT" && game.submissions < request.actions) {
                 val state = prefix.state
-                val count = state.controlledBattlefield(start.players.first()).count(state.projectedState::isCreature)
+                val battlefield = state.controlledBattlefield(start.players.first())
+                val count = battlefield.count(state.projectedState::isCreature)
+                val named = allocation.visiblePermanent?.let { name ->
+                    battlefield.count { id -> state.getEntity(id)?.has<FaceDownComponent>() == false && state.cardName(id) == name }
+                }
                 paused.evidence = CheckpointRecord(count, game.submissions,
-                    game.observation?.spells?.toMap().orEmpty(), game.observation?.damageSources?.toMap().orEmpty())
+                    game.observation?.spells?.toMap().orEmpty(), game.observation?.damageSources?.toMap().orEmpty(),
+                    visiblePermanentCount = named)
                 eligible++
             }
             group[index] = paused
@@ -274,7 +283,9 @@ private fun runBatch(
             bookkeepingNs += System.nanoTime() - mark
         }
         val mark = System.nanoTime()
-        val publicCounts = group.mapNotNull { (index, paused) -> paused.evidence?.let { index to it.publicCreatures } }.toMap()
+        val publicCounts = group.mapNotNull { (index, paused) ->
+            paused.evidence?.let { index to (it.visiblePermanentCount ?: it.publicCreatures) }
+        }.toMap()
         val selected = if (System.nanoTime() < deadline)
             continuationChoices(allocation, publicCounts, group.size, checkNotNull(allocationRandom)) else emptySet()
         selectedCount += selected.size
