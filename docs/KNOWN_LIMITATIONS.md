@@ -1,6 +1,6 @@
 # Current research boundaries
 
-The headless Model C baseline samples native two-player gameplay in a simplified environment with partial action and decision completion. Frequencies depend on the supplied populations, horizon and choice policy. General deck assessment and Commander performance remain unvalidated. [Native gameplay baseline](MODEL_C_NATIVE_GAMEPLAY.md)
+The headless Model C baseline samples native two-player gameplay in a simplified environment with partial action and decision completion. Frequencies depend on the supplied populations, horizon and choice policy. The opt-in combat variant covers a single ordinary trample split with native validation. The native auto-pass helper can omit affordable actions, so the efficiency variant retains priority windows. General deck assessment and Commander performance remain unvalidated. [Native gameplay baseline](MODEL_C_NATIVE_GAMEPLAY.md) · [Exploration efficiency and combat coverage](MODEL_C_EXPLORATION_EFFICIENCY.md)
 
 Configured opponent damage and life loss cover direct native instructions and bounded recipient alternatives. Combat, distributed damage, indirect drain, life payments, and life-total changes retain separate mechanics. Unbound damage sources and dynamic quantities can leave outcomes unresolved. [Opponent damage and life loss](OPPONENT_PLAYER_EVENTS.md)
 
