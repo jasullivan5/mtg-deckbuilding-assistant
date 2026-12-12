@@ -28,6 +28,29 @@ internal data class ControlBranch(
 )
 
 @Serializable
+private data class CheckpointRecord(
+    val publicCreatures: Int,
+    val prefixSubmissions: Int,
+    val prefixSpells: Map<String, Int>,
+    val prefixDamageSources: Map<String, Int>,
+    val selected: Boolean = false,
+    val continued: Boolean = false
+)
+
+@Serializable
+private data class AllocationReceipt(
+    val peakRetained: Int,
+    val eligible: Int,
+    val selected: Int,
+    val continued: Int,
+    val bookkeepingNs: Long
+)
+
+private class PausedSample(val game: GameplayCheckpoint, var trajectory: Trajectory) {
+    var evidence: CheckpointRecord? = null
+}
+
+@Serializable
 private data class TrajectoryRecord(
     val sample: Int,
     val engineSeed: Long,
@@ -42,7 +65,8 @@ private data class TrajectoryRecord(
     val submissions: Int,
     val nativeEvents: Int,
     val spells: Map<String, Int>,
-    val damageSources: Map<String, Int>
+    val damageSources: Map<String, Int>,
+    val checkpoint: CheckpointRecord?
 )
 
 @Serializable
@@ -88,7 +112,9 @@ private data class GameplayReport(
     val traces: List<Trace>,
     val trajectories: List<TrajectoryRecord>,
     val combatCandidateCounts: Map<Int, Int>,
-    val offerAudit: OfferAudit?
+    val offerAudit: OfferAudit?,
+    val allocation: AllocationReceipt?,
+    val traceReplayNs: Long
 )
 
 @Serializable
@@ -142,13 +168,19 @@ private fun runBatch(
     val trajectories = mutableListOf<TrajectoryRecord>()
     val specialTraceStops = mutableSetOf<String>()
     var samples = 0
-    for (index in 0 until request.samples) {
-        if (System.nanoTime() >= deadline) break
+    var replayNs = 0L
+    var bookkeepingNs = 0L
+    var peakRetained = 0
+    var eligible = 0
+    var selectedCount = 0
+    var continuedCount = 0
+    val retain = request.traces > 0
+    val allocation = request.allocation
+    val allocationRandom = allocation?.let { Random(it.seed) }
+
+    fun record(index: Int, start: Start, trajectory: Trajectory, checkpoint: CheckpointRecord? = null) {
         val engineSeed = if (prepared == null) request.engineSeed + index else request.engineSeed
         val policySeed = request.policySeed + index
-        val start = prepared ?: runner.start(engineSeed)
-        // Keep one candidate trace at a time so first occurrences of exceptional categories are available.
-        val trajectory = runner.explore(start, policySeed, deadline, metrics, request.traces > 0)
         val state = trajectory.state
         samples++
         metrics.stops.count(trajectory.stop)
@@ -162,25 +194,77 @@ private fun runBatch(
         val battlefield = start.players.joinToString("/") { state.getBattlefield(it).size.toString() }
         metrics.lifePairs.count(life)
         metrics.boardPairs.count(battlefield)
-        if (trajectory.stop == "TURN_LIMIT") metrics.horizonLifePairs.count(life)
+        if (trajectory.stop == "TURN_LIMIT" && (allocation == null || checkpoint?.continued == true)) {
+            metrics.horizonLifePairs.count(life)
+        }
         val winner = if (state.gameOver) state.winnerId?.let { "seat${start.players.indexOf(it) + 1}" } ?: "draw" else null
         winner?.let(metrics.winners::count)
         trajectory.observation?.let {
             trajectories += TrajectoryRecord(index, engineSeed, policySeed, trajectory.stop, trajectory.failure,
-                state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources)
+                state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources, checkpoint)
         }
         metrics.outcomeKeys += outcomeKey(start, state, life, trajectory.stop)
         val special = when {
             trajectory.stop !in setOf("TURN_LIMIT", "TERMINAL") -> "incomplete"
             trajectory.stop == "TERMINAL" -> "terminal"
+            checkpoint?.continued == true -> "continuation"
             trajectory.steps.any { (it.submission as? SubmitDecision)?.response is CombatResolutionResponse } -> "combat-response"
             trajectory.steps.any { it.submission is SubmitDecision } -> "pending-response"
             else -> null
         }
         if (request.traces > 0 && (index < request.traces || (special != null && specialTraceStops.add(special)))) {
             special?.let(specialTraceStops::add)
-            traces += runner.trace(start, trajectory, index, engineSeed, policySeed)
+            val mark = System.nanoTime()
+            traces += runner.trace(start, trajectory, index, engineSeed, policySeed, checkpoint?.prefixSubmissions)
+            replayNs += System.nanoTime() - mark
         }
+    }
+
+    val groupSize = allocation?.groupSize ?: 1
+    for (groupStart in 0 until request.samples step groupSize) {
+        if (System.nanoTime() >= deadline) break
+        if (allocation == null) {
+            val start = prepared ?: runner.start(request.engineSeed + groupStart)
+            record(groupStart, start, runner.explore(start, request.policySeed + groupStart, deadline, metrics, retain))
+            continue
+        }
+        val group = linkedMapOf<Int, PausedSample>()
+        for (index in groupStart until minOf(request.samples, groupStart + groupSize)) {
+            if (System.nanoTime() >= deadline) break
+            val start = runner.start(request.engineSeed + index)
+            val game = runner.checkpoint(start, request.policySeed + index, metrics, retain)
+            val prefix = runner.advance(game, allocation.shortTurns, deadline, metrics)
+            val mark = System.nanoTime()
+            val paused = PausedSample(game, prefix)
+            if (prefix.stop == "TURN_LIMIT" && game.submissions < request.actions) {
+                val state = prefix.state
+                val count = state.controlledBattlefield(start.players.first()).count(state.projectedState::isCreature)
+                paused.evidence = CheckpointRecord(count, game.submissions,
+                    game.observation?.spells?.toMap().orEmpty(), game.observation?.damageSources?.toMap().orEmpty())
+                eligible++
+            }
+            group[index] = paused
+            peakRetained = maxOf(peakRetained, group.size)
+            bookkeepingNs += System.nanoTime() - mark
+        }
+        val mark = System.nanoTime()
+        val publicCounts = group.mapNotNull { (index, paused) -> paused.evidence?.let { index to it.publicCreatures } }.toMap()
+        val selected = if (System.nanoTime() < deadline)
+            continuationChoices(allocation, publicCounts, group.size, checkNotNull(allocationRandom)) else emptySet()
+        selectedCount += selected.size
+        bookkeepingNs += System.nanoTime() - mark
+        for (index in selected) {
+            val paused = group.getValue(index)
+            val canContinue = System.nanoTime() < deadline
+            val before = System.nanoTime()
+            paused.evidence = checkNotNull(paused.evidence).copy(selected = true, continued = canContinue)
+            bookkeepingNs += System.nanoTime() - before
+            if (canContinue) {
+                continuedCount++
+                paused.trajectory = runner.advance(paused.game, request.turns, deadline, metrics)
+            }
+        }
+        group.forEach { (index, paused) -> record(index, paused.game.start, paused.trajectory, paused.evidence) }
     }
     return GameplayReport(
         when {
@@ -201,7 +285,8 @@ private fun runBatch(
         traces, trajectories, metrics.combatCandidateCounts, if (request.auditOffers) OfferAudit(
             metrics.auditedWindows, metrics.auditedStackWindows, metrics.nativeAutoPassWindows,
             metrics.nativeAutoPassWithAlternatives, metrics.autoPassAlternatives
-        ) else null
+        ) else null,
+        allocation?.let { AllocationReceipt(peakRetained, eligible, selectedCount, continuedCount, bookkeepingNs) }, replayNs
     )
 }
 

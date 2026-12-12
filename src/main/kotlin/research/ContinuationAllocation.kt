@@ -1,0 +1,33 @@
+package dev.mtg.assistant.research
+
+import kotlinx.serialization.Serializable
+import kotlin.random.Random
+
+@Serializable
+internal enum class ContinuationRule { RANDOM, VISIBLE_CREATURES }
+
+@Serializable
+internal data class ContinuationAllocation(
+    val rule: ContinuationRule,
+    val seed: Long,
+    val shortTurns: Int = 8,
+    val groupSize: Int = 8,
+    val continueCount: Int = 2
+) {
+    init {
+        require(shortTurns in 1..39 && groupSize in 2..16 && continueCount in 2..groupSize) {
+            "Continuation needs a bounded group and at least two slots, one available to any checkpoint."
+        }
+    }
+}
+
+/** Selections use the allocator's stream and public checkpoint observations exclusively. */
+internal fun continuationChoices(
+    allocation: ContinuationAllocation, publicCreatureCounts: Map<Int, Int>, starts: Int, random: Random
+): Set<Int> {
+    val quota = minOf(publicCreatureCounts.size, starts * allocation.continueCount / allocation.groupSize)
+    val order = publicCreatureCounts.keys.shuffled(random)
+    if (allocation.rule == ContinuationRule.RANDOM) return order.take(quota).toSet()
+    val preferred = order.filter { publicCreatureCounts.getValue(it) >= 2 }.take((quota - 1).coerceAtLeast(0))
+    return (preferred + order.filterNot { it in preferred }.take(quota - preferred.size)).toSet()
+}

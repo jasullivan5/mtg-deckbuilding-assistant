@@ -8,6 +8,9 @@ import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.research.*
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.random.Random
@@ -233,6 +236,63 @@ class NativeGameplayTest : FunSpec({
                 damage.map { it.amount } shouldBe List(expected) { 1 }
                 state.life(opponent) shouldBe 20 - expected
             }
+        }
+    }
+
+    test("continuation reproduces uninterrupted play, including observations, RNG and spent actions") {
+        val path = Path.of(System.getProperty("assistant.projectRoot"), "docs/evidence/model-c/interaction-populations.json")
+        val populations = Json.parseToJsonElement(Files.readString(path)).jsonObject
+        val decks = listOf(populations.getValue("seat1").jsonObject.getValue("both"), populations.getValue("opponent"))
+            .map { cards -> cards.jsonArray.map { it.jsonPrimitive.content } }
+        for (actionLimit in listOf(230, 960)) {
+            val fixture = GameplayRequest(decks, turns = 20, actions = actionLimit, recordTrajectories = true,
+                variant = GameplayVariant.EXTENDED)
+            val native = runner(fixture)
+            val root = native.start(30_001)
+            val baselineMetrics = GameplayMetrics()
+            val expected = native.explore(root, 40_001, Long.MAX_VALUE, baselineMetrics, true)
+            val continuationMetrics = GameplayMetrics()
+            val cursor = native.checkpoint(root, 40_001, continuationMetrics, true)
+            val prefix = native.advance(cursor, 8, Long.MAX_VALUE, continuationMetrics)
+            prefix.stop shouldBe "TURN_LIMIT"
+            val prefixLength = cursor.submissions
+            val prefixDigest = stateDigest(prefix.state)
+            native.explore(native.start(31_011), 41_011, Long.MAX_VALUE, GameplayMetrics(), true)
+            val result = native.advance(cursor, 20, Long.MAX_VALUE, continuationMetrics)
+            result.stop shouldBe expected.stop
+            result.steps shouldBe expected.steps
+            result.state shouldBe expected.state
+            stateDigest(prefix.state) shouldBe prefixDigest
+            stateDigest(result.state) shouldBe stateDigest(expected.state)
+            result.state.rng shouldBe expected.state.rng
+            cursor.random.nextLong() shouldBe expected.policyMarker
+            result.pathCandidateLog10 shouldBe expected.pathCandidateLog10
+            result.observation?.spells shouldBe expected.observation?.spells
+            result.observation?.damageSources shouldBe expected.observation?.damageSources
+            result.observation?.events shouldBe expected.observation?.events
+            continuationMetrics.events shouldBe baselineMetrics.events
+            continuationMetrics.submitted shouldBe baselineMetrics.submitted
+            if (actionLimit == 230) {
+                result.stop shouldBe "ACTION_LIMIT"
+                cursor.submissions shouldBe 230
+            }
+            native.trace(root, result, 0, 30_001, 40_001, prefixLength).replayed shouldBe true
+        }
+    }
+
+    test("visible allocation preserves opportunities for checkpoints outside its criterion") {
+        val counts = linkedMapOf(0 to 2, 1 to 3, 2 to 1, 3 to 0)
+        val framed = ContinuationAllocation(ContinuationRule.VISIBLE_CREATURES, 7, groupSize = 4)
+        val random = framed.copy(rule = ContinuationRule.RANDOM)
+        for (rule in listOf(framed, random)) {
+            val choices = (0L..31L).map { seed ->
+                val picked = continuationChoices(rule, counts, 4, Random(seed))
+                picked shouldBe continuationChoices(rule, counts, 4, Random(seed))
+                picked.size shouldBe 2
+                if (rule == framed) picked.any { counts.getValue(it) >= 2 } shouldBe true
+                picked
+            }
+            choices.flatten().toSet() shouldBe counts.keys
         }
     }
 })
