@@ -252,20 +252,21 @@ class NativeGameplayTest : FunSpec({
             val baselineMetrics = GameplayMetrics()
             val expected = native.explore(root, 40_001, Long.MAX_VALUE, baselineMetrics, true)
             val continuationMetrics = GameplayMetrics()
-            val cursor = native.checkpoint(root, 40_001, continuationMetrics, true)
+            val cursor = native.checkpoint(root, 40_001, continuationMetrics, true, branchable = true)
             val prefix = native.advance(cursor, 8, Long.MAX_VALUE, continuationMetrics)
             prefix.stop shouldBe "TURN_LIMIT"
             val prefixLength = cursor.submissions
             val prefixDigest = stateDigest(prefix.state)
             native.explore(native.start(31_011), 41_011, Long.MAX_VALUE, GameplayMetrics(), true)
-            val result = native.advance(cursor, 20, Long.MAX_VALUE, continuationMetrics)
+            val child = cursor.fork()
+            val result = native.advance(child, 20, Long.MAX_VALUE, continuationMetrics)
             result.stop shouldBe expected.stop
             result.steps shouldBe expected.steps
             result.state shouldBe expected.state
             stateDigest(prefix.state) shouldBe prefixDigest
             stateDigest(result.state) shouldBe stateDigest(expected.state)
             result.state.rng shouldBe expected.state.rng
-            cursor.random.nextLong() shouldBe expected.policyMarker
+            child.random.nextLong() shouldBe expected.policyMarker
             result.pathCandidateLog10 shouldBe expected.pathCandidateLog10
             result.observation?.spells shouldBe expected.observation?.spells
             result.observation?.damageSources shouldBe expected.observation?.damageSources
@@ -274,9 +275,28 @@ class NativeGameplayTest : FunSpec({
             continuationMetrics.submitted shouldBe baselineMetrics.submitted
             if (actionLimit == 230) {
                 result.stop shouldBe "ACTION_LIMIT"
-                cursor.submissions shouldBe 230
+                child.submissions shouldBe 230
             }
             native.trace(root, result, 0, 30_001, 40_001, prefixLength).replayed shouldBe true
+            stateDigest(cursor.state) shouldBe prefixDigest
+            cursor.submissions shouldBe prefixLength
+            cursor.observation?.submissions shouldBe prefixLength
+            if (actionLimit == 960) {
+                fun reseeded(): Trajectory {
+                    val fork = cursor.fork(97_001)
+                    return native.advance(fork, 20, Long.MAX_VALUE, GameplayMetrics())
+                }
+                val alternative = reseeded()
+                val repeated = reseeded()
+                alternative.steps.take(prefixLength) shouldBe prefix.steps
+                alternative.steps shouldBe repeated.steps
+                (alternative.steps != expected.steps) shouldBe true
+                stateDigest(alternative.state) shouldBe stateDigest(repeated.state)
+                stateDigest(cursor.state) shouldBe prefixDigest
+                stateDigest(child.state) shouldBe stateDigest(expected.state)
+                native.trace(root, alternative, 0, 30_001, 40_001, prefixLength,
+                    BranchLineage(1, 97_001)).replayed shouldBe true
+            }
         }
     }
 
@@ -294,5 +314,41 @@ class NativeGameplayTest : FunSpec({
             }
             choices.flatten().toSet() shouldBe counts.keys
         }
+    }
+
+    test("different native submissions share an ordinary gameplay prefix and replay") {
+        val fixture = deckFixture("shock").copy(turns = 12, recordTrajectories = true)
+        val native = runner(fixture)
+        val start = native.start(10_000)
+        val prefix = native.checkpoint(start, 20_000, GameplayMetrics(), true, branchable = true)
+        val paused = native.advance(prefix, 8, Long.MAX_VALUE, GameplayMetrics())
+        paused.stop shouldBe "UNSUPPORTED_DECISION"
+        val root = prefix.state
+        val rootDigest = stateDigest(root)
+        val submissions = prefix.submissions
+        val pending = root.pendingDecision as CombatResolutionDecision
+        val target = pending.edges.single { it.isTrampleDrain }.targetId
+        val alternatives = native.combatChoices(root, pending)
+        alternatives.size shouldBe 3
+        val resultingLife = alternatives.map { action ->
+            val immediate = native.execute(root, action)
+            immediate.error shouldBe null
+            val branch = prefix.fork()
+            val result = native.advance(branch, 12, Long.MAX_VALUE, GameplayMetrics(), firstSubmission = action)
+            result.steps.take(submissions) shouldBe paused.steps.dropLast(1)
+            result.steps[submissions].submission shouldBe action
+            result.steps[submissions].events shouldBe immediate.events
+            stateDigest(prefix.state) shouldBe rootDigest
+            prefix.submissions shouldBe submissions
+            val trace = native.trace(start, result, 0, 10_000, 20_000, submissions)
+            trace.replayed shouldBe true
+            val assignment = (action.response as CombatResolutionResponse).edges.map { it.amount }
+            val immediateLife = immediate.state.life(target)
+            println("branch control root=$rootDigest turn=${root.turnNumber} submissions=$submissions " +
+                "assignment=$assignment defenderLife=$immediateLife suffixLife=${result.state.life(target)} " +
+                "stop=${result.stop} digest=${trace.finalStateSha256}")
+            immediateLife
+        }
+        resultingLife shouldBe listOf(18, 17, 16)
     }
 })

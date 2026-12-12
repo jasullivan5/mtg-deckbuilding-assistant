@@ -67,6 +67,9 @@ internal data class StepRecord(
 )
 
 @Serializable
+internal data class BranchLineage(val ordinal: Int, val suffixPolicySeed: Long?)
+
+@Serializable
 internal data class Trace(
     val sample: Int,
     val engineSeed: Long,
@@ -77,7 +80,8 @@ internal data class Trace(
     val finalStateSha256: String,
     val stop: String,
     val replayed: Boolean,
-    val checkpointSubmissions: Int? = null
+    val checkpointSubmissions: Int? = null,
+    val branch: BranchLineage? = null
 )
 
 internal class GameplayMetrics {
@@ -145,6 +149,13 @@ internal class TrajectoryObservation {
         private set
     var submissions = 0
 
+    fun fork(): TrajectoryObservation = TrajectoryObservation().also {
+        it.spells.putAll(spells)
+        it.damageSources.putAll(damageSources)
+        it.events = events
+        it.submissions = submissions
+    }
+
     fun record(event: GameEvent) {
         events++
         when (event) {
@@ -158,11 +169,10 @@ internal class TrajectoryObservation {
 /** A single-use continuation owns the live policy stream and all accumulated native evidence. */
 internal class GameplayCheckpoint(
     val start: Start,
-    policySeed: Long,
+    val random: Random,
     val retain: Boolean,
     val observation: TrajectoryObservation?
 ) {
-    val random = Random(policySeed)
     var state = start.state
     var submissions = 0
     var first: GameAction? = null
@@ -170,6 +180,18 @@ internal class GameplayCheckpoint(
     val records = mutableListOf<StepRecord>()
     var stop: String? = null
     var horizon = 0
+    fun fork(suffixSeed: Long? = null): GameplayCheckpoint {
+        require(stop == "TURN_LIMIT" || stop == "UNSUPPORTED_DECISION")
+        val policy = if (suffixSeed == null) (random as BranchPolicyRandom).fork() else BranchPolicyRandom(suffixSeed)
+        return GameplayCheckpoint(start, policy, retain, observation?.fork()).also {
+            it.state = state
+            it.submissions = submissions
+            it.first = first
+            it.growth = growth
+            it.horizon = horizon
+            it.records.addAll(records)
+        }
+    }
 }
 
 internal class NativeGameplay(private val services: EngineServices, private val request: GameplayRequest) {
@@ -226,10 +248,14 @@ internal class NativeGameplay(private val services: EngineServices, private val 
         }
     }
 
-    fun checkpoint(start: Start, policySeed: Long, metrics: GameplayMetrics, retain: Boolean): GameplayCheckpoint {
+    fun checkpoint(
+        start: Start, policySeed: Long, metrics: GameplayMetrics, retain: Boolean,
+        branchable: Boolean = request.allocation?.suffixSeed != null
+    ): GameplayCheckpoint {
         val observation = if (request.recordTrajectories) TrajectoryObservation() else null
         metrics.record(start.events, observation)
-        return GameplayCheckpoint(start, policySeed, retain, observation)
+        val random = if (branchable) BranchPolicyRandom(policySeed) else Random(policySeed)
+        return GameplayCheckpoint(start, random, retain, observation)
     }
 
     fun explore(start: Start, policySeed: Long, deadline: Long, metrics: GameplayMetrics, retain: Boolean): Trajectory {
@@ -239,7 +265,10 @@ internal class NativeGameplay(private val services: EngineServices, private val 
     }
 
     /** The horizon is measured from the original start. A turn stop leaves the RNG untouched. */
-    fun advance(game: GameplayCheckpoint, turns: Int, deadline: Long, metrics: GameplayMetrics): Trajectory {
+    fun advance(
+        game: GameplayCheckpoint, turns: Int, deadline: Long, metrics: GameplayMetrics,
+        firstSubmission: GameAction? = null
+    ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
         game.horizon = turns
         var state = game.state
@@ -251,6 +280,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             game.stop = stop
             return Trajectory(stop, state, game.records.toList(), game.first, reason, game.growth / ln(10.0), observation, null)
         }
+        var explicit = firstSubmission
         while (game.submissions < request.actions) {
             if (state.gameOver) return finish("TERMINAL")
             if (System.nanoTime() >= deadline) return finish("TIME_LIMIT")
@@ -260,7 +290,16 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             val proposal: Proposal
             var offers: Int? = null
             var affordable: Int? = null
-            if (decision != null) {
+            val intervention = explicit
+            if (intervention != null) {
+                explicit = null
+                label = "Explicit native submission"
+                proposal = Proposal(intervention)
+                if (decision != null) {
+                    metrics.decisions++
+                    metrics.decisionKinds.count(decision.kind())
+                }
+            } else if (decision != null) {
                 val mark = System.nanoTime()
                 proposal = if (request.variant.combat && decision is CombatResolutionDecision) {
                     val choices = combatChoices(state, decision)
@@ -341,7 +380,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
         val expected = stateDigest(trajectory.state)
         check(stateDigest(state) == expected) { "Native replay produced a different checkpoint for sample $sample" }
         return Trace(sample, engineSeed, policySeed, labNativeJson.encodeToJsonElement(GameState.serializer(), start.state),
-            start.events, trajectory.steps, expected, trajectory.stop, true, checkpointSubmissions)
+            start.events, trajectory.steps, expected, trajectory.stop, true, checkpointSubmissions, branch)
     }
 }
 
