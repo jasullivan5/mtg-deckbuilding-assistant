@@ -39,7 +39,8 @@ internal data class GameplayRequest(
     val variant: GameplayVariant = GameplayVariant.REFERENCE,
     val recordTrajectories: Boolean = false,
     val auditOffers: Boolean = false,
-    val allocation: ContinuationAllocation? = null
+    val allocation: ContinuationAllocation? = null,
+    val entryEvidence: EntryEvidenceRequest? = null
 ) {
     init {
         require(allocation == null || (!prepared && allocation.shortTurns < turns)) {
@@ -48,6 +49,7 @@ internal data class GameplayRequest(
         require(decks.size == 2 && decks.all { it.size in 7..100 }) { "Supply two ordered lists of 7–100 native card names." }
         require(samples in 1..10_000 && turns in 1..40 && actions in 1..3_000 &&
             seconds in 1..300 && traces in 0..16) { "A gameplay budget is outside its supported range." }
+        require(entryEvidence == null || recordTrajectories) { "Entry evidence requires compact trajectory records." }
     }
 }
 
@@ -143,18 +145,25 @@ internal data class Trajectory(
     val policyMarker: Long?
 )
 
-internal class TrajectoryObservation {
+internal class TrajectoryObservation(private val entryRequest: EntryEvidenceRequest? = null) {
     val spells = sortedMapOf<String, Int>()
     val damageSources = sortedMapOf<String, Int>()
     var events = 0
         private set
     var submissions = 0
+    val entryEvidence: List<EntryEvidence>? get() = entries
+    private val entries = entryRequest?.let { mutableListOf<EntryEvidence>() }
 
-    fun fork(): TrajectoryObservation = TrajectoryObservation().also {
+    fun fork(): TrajectoryObservation = TrajectoryObservation(entryRequest).also {
         it.spells.putAll(spells)
         it.damageSources.putAll(damageSources)
         it.events = events
         it.submissions = submissions
+        entries?.let { rows -> checkNotNull(it.entries).addAll(rows) }
+    }
+
+    fun recordTransaction(turn: Int, events: List<GameEvent>) {
+        entryRequest?.collect(turn, submissions, events)?.let { checkNotNull(entries).add(it) }
     }
 
     fun record(event: GameEvent) {
@@ -254,7 +263,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
         start: Start, policySeed: Long, metrics: GameplayMetrics, retain: Boolean,
         branchable: Boolean = request.allocation?.suffixSeed != null
     ): GameplayCheckpoint {
-        val observation = if (request.recordTrajectories) TrajectoryObservation() else null
+        val observation = if (request.recordTrajectories) TrajectoryObservation(request.entryEvidence) else null
         metrics.record(start.events, observation)
         val random = if (branchable) BranchPolicyRandom(policySeed) else Random(policySeed)
         return GameplayCheckpoint(start, random, retain, observation)
@@ -367,7 +376,10 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             game.submissions++
             metrics.submitted++
             if (result.outcome !is Outcome.Rejected) metrics.accepted++
-            observation?.let { it.submissions++ }
+            observation?.let {
+                it.submissions++
+                it.recordTransaction(state.turnNumber, result.events)
+            }
             metrics.record(result.events, observation)
             if (game.retain || capture != null) {
                 val row = StepRecord(state.turnNumber, state.step, label, offers, affordable,

@@ -1,0 +1,1658 @@
+{
+  "discovery": {
+    "commander": "Krenko, Mob Boss",
+    "objective": "create-creature-tokens",
+    "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+    "sha256": "8d9f4e39b595fd04beba0c06bce22e1d9332d126e452c4e6324139ad8dead361",
+    "facts": [
+      {
+        "id": "Dragon Fodder|front|script.spell|script.spellEffect|CREATE_TOKEN",
+        "card": "Dragon Fodder",
+        "path": "script.spellEffect",
+        "costOrEffect": "EFFECT",
+        "destinationController": "YOU",
+        "tokenCreation": {
+          "creature": "MATCH",
+          "quantity": {
+            "type": "Fixed",
+            "amount": 2,
+            "description": "2"
+          },
+          "positiveQuantity": "MATCH",
+          "templateReference": "Native creature template: Goblin",
+          "copySource": null,
+          "creationEvent": "script.spellEffect",
+          "characteristics": [
+            "Creature",
+            "colors=[RED]",
+            "subtypes=[Goblin]",
+            "P/T=1/1",
+            "entry/delayed riders and granted abilities retained in native node"
+          ]
+        }
+      },
+      {
+        "id": "Hordeling Outburst|front|script.spell|script.spellEffect|CREATE_TOKEN",
+        "card": "Hordeling Outburst",
+        "path": "script.spellEffect",
+        "costOrEffect": "EFFECT",
+        "destinationController": "YOU",
+        "tokenCreation": {
+          "creature": "MATCH",
+          "quantity": {
+            "type": "Fixed",
+            "amount": 3,
+            "description": "3"
+          },
+          "positiveQuantity": "MATCH",
+          "templateReference": "Native creature template: Goblin",
+          "copySource": null,
+          "creationEvent": "script.spellEffect",
+          "characteristics": [
+            "Creature",
+            "colors=[RED]",
+            "subtypes=[Goblin]",
+            "P/T=1/1",
+            "entry/delayed riders and granted abilities retained in native node"
+          ]
+        }
+      },
+      {
+        "id": "Krenko's Command|front|script.spell|script.spellEffect|CREATE_TOKEN",
+        "card": "Krenko's Command",
+        "path": "script.spellEffect",
+        "costOrEffect": "EFFECT",
+        "destinationController": "YOU",
+        "tokenCreation": {
+          "creature": "MATCH",
+          "quantity": {
+            "type": "Fixed",
+            "amount": 2,
+            "description": "2"
+          },
+          "positiveQuantity": "MATCH",
+          "templateReference": "Native creature template: Goblin",
+          "copySource": null,
+          "creationEvent": "script.spellEffect",
+          "characteristics": [
+            "Creature",
+            "colors=[RED]",
+            "subtypes=[Goblin]",
+            "P/T=1/1",
+            "entry/delayed riders and granted abilities retained in native node"
+          ]
+        }
+      }
+    ],
+    "results": [
+      {
+        "card": "Dragon Fodder",
+        "actionId": "Dragon Fodder|front|script.spell",
+        "abilityPath": "script.spellEffect",
+        "verdict": "MATCH",
+        "operation": "CREATE_TOKEN",
+        "deckEligibility": "MATCH"
+      },
+      {
+        "card": "Hordeling Outburst",
+        "actionId": "Hordeling Outburst|front|script.spell",
+        "abilityPath": "script.spellEffect",
+        "verdict": "MATCH",
+        "operation": "CREATE_TOKEN",
+        "deckEligibility": "MATCH"
+      },
+      {
+        "card": "Krenko's Command",
+        "actionId": "Krenko's Command|front|script.spell",
+        "abilityPath": "script.spellEffect",
+        "verdict": "MATCH",
+        "operation": "CREATE_TOKEN",
+        "deckEligibility": "MATCH"
+      }
+    ],
+    "consumer": [
+      {
+        "id": "Impact Tremors|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|DEAL_PLAYER_DAMAGE",
+        "actionId": "Impact Tremors|front|script.triggeredAbilities[0]",
+        "path": "script.triggeredAbilities[0].effect",
+        "kind": "DEAL_PLAYER_DAMAGE",
+        "quantity": {
+          "type": "Fixed",
+          "amount": 1,
+          "description": "1"
+        },
+        "recipient": "OPPONENT",
+        "confidence": "MATCH",
+        "event": {
+          "trigger": {
+            "type": "ZoneChangeEvent",
+            "filter": {
+              "cardPredicates": [
+                {
+                  "type": "IsCreature"
+                }
+              ],
+              "statePredicates": [],
+              "controllerPredicate": {
+                "type": "ControlledByYou"
+              },
+              "anyOf": []
+            },
+            "from": null,
+            "to": "Battlefield",
+            "excludeTo": null,
+            "excludeSacrifice": false,
+            "requireCraftMaterial": false,
+            "requireEmergeSacrifice": false,
+            "description": "a creature you control would enter the battlefield"
+          },
+          "binding": "ANY",
+          "activeZones": [
+            "Battlefield"
+          ],
+          "sourceIsCreature": false,
+          "nativeAbility": {
+            "id": "Impact Tremors:1",
+            "trigger": {
+              "type": "ZoneChangeEvent",
+              "filter": {
+                "cardPredicates": [
+                  {
+                    "type": "IsCreature"
+                  }
+                ],
+                "controllerPredicate": {
+                  "type": "ControlledByYou"
+                }
+              },
+              "to": "Battlefield"
+            },
+            "binding": "ANY",
+            "effect": {
+              "type": "DealDamage",
+              "amount": {
+                "type": "Fixed",
+                "amount": 1
+              },
+              "target": {
+                "type": "PlayerRef",
+                "player": {
+                  "type": "EachOpponent"
+                }
+              }
+            }
+          },
+          "confidence": "MATCH",
+          "requirements": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native active-zone rules and last-known information must permit triggering; trigger/turn limits must remain; actual resolution is not guaranteed"
+          ]
+        }
+      }
+    ]
+  },
+  "definitions": {
+    "Mountain": {
+      "name": "Mountain",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "324"
+    },
+    "Evolving Wilds": {
+      "name": "Evolving Wilds",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "228"
+    },
+    "Impact Tremors": {
+      "name": "Impact Tremors",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DTK",
+      "collector": "140"
+    },
+    "Krenko's Command": {
+      "name": "Krenko's Command",
+      "oracleId": "9cfe86ae-eebe-44aa-a956-4b3e9e621105",
+      "printingId": "84df41e9-e973-4441-b17f-434517134d46",
+      "set": "M13",
+      "collector": "139"
+    },
+    "Mogg Fanatic": {
+      "name": "Mogg Fanatic",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "190"
+    },
+    "Spark Elemental": {
+      "name": "Spark Elemental",
+      "oracleId": null,
+      "printingId": null,
+      "set": "5DN",
+      "collector": "79"
+    },
+    "Goblin Piker": {
+      "name": "Goblin Piker",
+      "oracleId": null,
+      "printingId": null,
+      "set": "P02",
+      "collector": "102"
+    },
+    "Goblin Arsonist": {
+      "name": "Goblin Arsonist",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "147"
+    },
+    "Raging Goblin": {
+      "name": "Raging Goblin",
+      "oracleId": null,
+      "printingId": null,
+      "set": "POR",
+      "collector": "145"
+    },
+    "Shock": {
+      "name": "Shock",
+      "oracleId": null,
+      "printingId": null,
+      "set": "STH",
+      "collector": "98"
+    },
+    "Hordeling Outburst": {
+      "name": "Hordeling Outburst",
+      "oracleId": null,
+      "printingId": null,
+      "set": "KTK",
+      "collector": "111"
+    },
+    "Dragon Fodder": {
+      "name": "Dragon Fodder",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ALA",
+      "collector": "97"
+    }
+  },
+  "producerControls": {
+    "pilot": {
+      "compared": 8,
+      "identicalProjection": 8
+    },
+    "A": {
+      "compared": 21,
+      "identicalProjection": 21
+    },
+    "B": {
+      "compared": 28,
+      "identicalProjection": 28
+    }
+  },
+  "audits": {
+    "command": {
+      "eligibleSkipped": 18,
+      "skippedVisible": 1,
+      "alignedPrefixes": 18,
+      "continued": 6,
+      "identicalContinuations": 6,
+      "missedCompleteParents": 9,
+      "missedWithoutVisible": 8,
+      "missedCombatParents": 11,
+      "missedTerminalParents": 0,
+      "examples": [
+        {
+          "sample": 0,
+          "engineSeed": 84000,
+          "policySeed": 94000,
+          "visible": false,
+          "fullStop": "TURN_LIMIT",
+          "fullLife": "12/14",
+          "chains": [
+            {
+              "turn": 11,
+              "submission": 238,
+              "spell": "e3",
+              "owner": "e0",
+              "tokens": [
+                "e60",
+                "e61"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e12",
+                  "id": "e62"
+                },
+                {
+                  "sourceId": "e12",
+                  "id": "e63"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e62",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 11,
+                  "submission": 243
+                },
+                {
+                  "id": "e63",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 11,
+                  "submission": 241
+                }
+              ],
+              "combat": [
+                {
+                  "sourceId": "e60",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 13,
+                  "submission": 319
+                },
+                {
+                  "sourceId": "e60",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 489
+                }
+              ]
+            }
+          ],
+          "lateCombat": [
+            {
+              "sourceId": "e60",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 13,
+              "submission": 319
+            },
+            {
+              "sourceId": "e60",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 19,
+              "submission": 489
+            }
+          ]
+        },
+        {
+          "sample": 4,
+          "engineSeed": 84004,
+          "policySeed": 94004,
+          "visible": true,
+          "fullStop": "TURN_LIMIT",
+          "fullLife": "18/13",
+          "chains": [
+            {
+              "turn": 11,
+              "submission": 239,
+              "spell": "e19",
+              "owner": "e0",
+              "tokens": [
+                "e61",
+                "e62"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e13",
+                  "id": "e63"
+                },
+                {
+                  "sourceId": "e13",
+                  "id": "e64"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e63",
+                  "sourceId": "e13",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 11,
+                  "submission": 244
+                },
+                {
+                  "id": "e64",
+                  "sourceId": "e13",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 11,
+                  "submission": 241
+                }
+              ],
+              "combat": []
+            }
+          ],
+          "lateCombat": [
+            {
+              "sourceId": "e59",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 9,
+              "submission": 193
+            }
+          ]
+        },
+        {
+          "sample": 5,
+          "engineSeed": 84005,
+          "policySeed": 94005,
+          "visible": false,
+          "fullStop": "TURN_LIMIT",
+          "fullLife": "10/10",
+          "chains": [
+            {
+              "turn": 15,
+              "submission": 377,
+              "spell": "e3",
+              "owner": "e0",
+              "tokens": [
+                "e64",
+                "e65"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e4",
+                  "id": "e66"
+                },
+                {
+                  "sourceId": "e4",
+                  "id": "e67"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e66",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 15,
+                  "submission": 381
+                },
+                {
+                  "id": "e67",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 15,
+                  "submission": 379
+                }
+              ],
+              "combat": [
+                {
+                  "sourceId": "e65",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 452
+                }
+              ]
+            }
+          ],
+          "lateCombat": [
+            {
+              "sourceId": "e65",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 17,
+              "submission": 452
+            }
+          ]
+        },
+        {
+          "sample": 6,
+          "engineSeed": 84006,
+          "policySeed": 94006,
+          "visible": false,
+          "fullStop": "TURN_LIMIT",
+          "fullLife": "5/15",
+          "chains": [
+            {
+              "turn": 17,
+              "submission": 414,
+              "spell": "e13",
+              "owner": "e0",
+              "tokens": [
+                "e61",
+                "e62"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e17",
+                  "id": "e63"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e64"
+                },
+                {
+                  "sourceId": "e17",
+                  "id": "e65"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e66"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e63",
+                  "sourceId": "e17",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 422
+                },
+                {
+                  "id": "e64",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 420
+                },
+                {
+                  "id": "e65",
+                  "sourceId": "e17",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 418
+                },
+                {
+                  "id": "e66",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 416
+                }
+              ],
+              "combat": []
+            }
+          ],
+          "lateCombat": []
+        }
+      ]
+    },
+    "outburst": {
+      "eligibleSkipped": 18,
+      "skippedVisible": 3,
+      "alignedPrefixes": 18,
+      "continued": 6,
+      "identicalContinuations": 6,
+      "missedCompleteParents": 8,
+      "missedWithoutVisible": 6,
+      "missedCombatParents": 6,
+      "missedTerminalParents": 1,
+      "examples": [
+        {
+          "sample": 0,
+          "engineSeed": 84000,
+          "policySeed": 94000,
+          "visible": false,
+          "fullStop": "TURN_LIMIT",
+          "fullLife": "15/5",
+          "chains": [
+            {
+              "turn": 11,
+              "submission": 238,
+              "spell": "e3",
+              "owner": "e0",
+              "tokens": [
+                "e60",
+                "e61",
+                "e62"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e12",
+                  "id": "e63"
+                },
+                {
+                  "sourceId": "e12",
+                  "id": "e64"
+                },
+                {
+                  "sourceId": "e12",
+                  "id": "e65"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e63",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 11,
+                  "submission": 244
+                },
+                {
+                  "id": "e64",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 11,
+                  "submission": 242
+                },
+                {
+                  "id": "e65",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 11,
+                  "submission": 240
+                }
+              ],
+              "combat": [
+                {
+                  "sourceId": "e60",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 15,
+                  "submission": 379
+                },
+                {
+                  "sourceId": "e60",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 433
+                },
+                {
+                  "sourceId": "e61",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 433
+                }
+              ]
+            },
+            {
+              "turn": 19,
+              "submission": 488,
+              "spell": "e17",
+              "owner": "e0",
+              "tokens": [
+                "e69",
+                "e70",
+                "e71"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e12",
+                  "id": "e72"
+                },
+                {
+                  "sourceId": "e14",
+                  "id": "e73"
+                },
+                {
+                  "sourceId": "e12",
+                  "id": "e74"
+                },
+                {
+                  "sourceId": "e14",
+                  "id": "e75"
+                },
+                {
+                  "sourceId": "e12",
+                  "id": "e76"
+                },
+                {
+                  "sourceId": "e14",
+                  "id": "e77"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e72",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 501
+                },
+                {
+                  "id": "e73",
+                  "sourceId": "e14",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 499
+                },
+                {
+                  "id": "e74",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 497
+                },
+                {
+                  "id": "e75",
+                  "sourceId": "e14",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 495
+                },
+                {
+                  "id": "e76",
+                  "sourceId": "e12",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 492
+                },
+                {
+                  "id": "e77",
+                  "sourceId": "e14",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 490
+                }
+              ],
+              "combat": []
+            }
+          ],
+          "lateCombat": [
+            {
+              "sourceId": "e60",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 15,
+              "submission": 379
+            },
+            {
+              "sourceId": "e60",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 17,
+              "submission": 433
+            },
+            {
+              "sourceId": "e61",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 17,
+              "submission": 433
+            }
+          ]
+        },
+        {
+          "sample": 4,
+          "engineSeed": 84004,
+          "policySeed": 94004,
+          "visible": true,
+          "fullStop": "UNSUPPORTED_DECISION",
+          "fullLife": "15/11",
+          "chains": [
+            {
+              "turn": 13,
+              "submission": 274,
+              "spell": "e3",
+              "owner": "e0",
+              "tokens": [
+                "e59",
+                "e60",
+                "e61"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e27",
+                  "id": "e62"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e63"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e64"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e62",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 13,
+                  "submission": 280
+                },
+                {
+                  "id": "e63",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 13,
+                  "submission": 278
+                },
+                {
+                  "id": "e64",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 13,
+                  "submission": 276
+                }
+              ],
+              "combat": [
+                {
+                  "sourceId": "e59",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 15,
+                  "submission": 348
+                }
+              ]
+            },
+            {
+              "turn": 17,
+              "submission": 400,
+              "spell": "e19",
+              "owner": "e0",
+              "tokens": [
+                "e67",
+                "e68",
+                "e69"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e27",
+                  "id": "e70"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e71"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e72"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e70",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 406
+                },
+                {
+                  "id": "e71",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 404
+                },
+                {
+                  "id": "e72",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 402
+                }
+              ],
+              "combat": []
+            }
+          ],
+          "lateCombat": [
+            {
+              "sourceId": "e59",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 15,
+              "submission": 348
+            }
+          ]
+        },
+        {
+          "sample": 5,
+          "engineSeed": 84005,
+          "policySeed": 94005,
+          "visible": false,
+          "fullStop": "TERMINAL",
+          "fullLife": "16/-3",
+          "chains": [
+            {
+              "turn": 13,
+              "submission": 311,
+              "spell": "e3",
+              "owner": "e0",
+              "tokens": [
+                "e62",
+                "e63",
+                "e64"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e4",
+                  "id": "e65"
+                },
+                {
+                  "sourceId": "e4",
+                  "id": "e66"
+                },
+                {
+                  "sourceId": "e4",
+                  "id": "e67"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e65",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 13,
+                  "submission": 317
+                },
+                {
+                  "id": "e66",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 13,
+                  "submission": 315
+                },
+                {
+                  "id": "e67",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 13,
+                  "submission": 313
+                }
+              ],
+              "combat": [
+                {
+                  "sourceId": "e63",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 15,
+                  "submission": 379
+                },
+                {
+                  "sourceId": "e64",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 15,
+                  "submission": 379
+                },
+                {
+                  "sourceId": "e64",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 443
+                },
+                {
+                  "sourceId": "e64",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 497
+                }
+              ]
+            },
+            {
+              "turn": 17,
+              "submission": 427,
+              "spell": "e26",
+              "owner": "e0",
+              "tokens": [
+                "e69",
+                "e70",
+                "e71"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e4",
+                  "id": "e72"
+                },
+                {
+                  "sourceId": "e4",
+                  "id": "e73"
+                },
+                {
+                  "sourceId": "e4",
+                  "id": "e74"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e72",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 433
+                },
+                {
+                  "id": "e73",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 431
+                },
+                {
+                  "id": "e74",
+                  "sourceId": "e4",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 429
+                }
+              ],
+              "combat": [
+                {
+                  "sourceId": "e69",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 497
+                },
+                {
+                  "sourceId": "e70",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 19,
+                  "submission": 497
+                }
+              ]
+            }
+          ],
+          "lateCombat": [
+            {
+              "sourceId": "e63",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 15,
+              "submission": 379
+            },
+            {
+              "sourceId": "e64",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 15,
+              "submission": 379
+            },
+            {
+              "sourceId": "e64",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 17,
+              "submission": 443
+            },
+            {
+              "sourceId": "e64",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 19,
+              "submission": 497
+            },
+            {
+              "sourceId": "e69",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 19,
+              "submission": 497
+            },
+            {
+              "sourceId": "e70",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 19,
+              "submission": 497
+            }
+          ]
+        },
+        {
+          "sample": 6,
+          "engineSeed": 84006,
+          "policySeed": 94006,
+          "visible": false,
+          "fullStop": "TURN_LIMIT",
+          "fullLife": "9/13",
+          "chains": [
+            {
+              "turn": 17,
+              "submission": 415,
+              "spell": "e8",
+              "owner": "e0",
+              "tokens": [
+                "e61",
+                "e62",
+                "e63"
+              ],
+              "triggers": [
+                {
+                  "sourceId": "e17",
+                  "id": "e64"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e65"
+                },
+                {
+                  "sourceId": "e17",
+                  "id": "e66"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e67"
+                },
+                {
+                  "sourceId": "e17",
+                  "id": "e68"
+                },
+                {
+                  "sourceId": "e27",
+                  "id": "e69"
+                }
+              ],
+              "isolated": true,
+              "status": "complete",
+              "linked": [
+                {
+                  "id": "e64",
+                  "sourceId": "e17",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 427
+                },
+                {
+                  "id": "e65",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 425
+                },
+                {
+                  "id": "e66",
+                  "sourceId": "e17",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 423
+                },
+                {
+                  "id": "e67",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 421
+                },
+                {
+                  "id": "e68",
+                  "sourceId": "e17",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 419
+                },
+                {
+                  "id": "e69",
+                  "sourceId": "e27",
+                  "targetId": "e1",
+                  "amount": 1,
+                  "turn": 17,
+                  "submission": 417
+                }
+              ],
+              "combat": []
+            }
+          ],
+          "lateCombat": []
+        }
+      ]
+    }
+  },
+  "witnesses": {
+    "Krenko's Command:complete": {
+      "label": "audit-command-fresh",
+      "sample": 0,
+      "engineSeed": 84000,
+      "policySeed": 94000,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "12/14",
+      "chain": {
+        "turn": 11,
+        "submission": 238,
+        "spell": "e3",
+        "owner": "e0",
+        "tokens": [
+          "e60",
+          "e61"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e12",
+            "id": "e62"
+          },
+          {
+            "sourceId": "e12",
+            "id": "e63"
+          }
+        ],
+        "isolated": true,
+        "status": "complete",
+        "linked": [
+          {
+            "id": "e62",
+            "sourceId": "e12",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 11,
+            "submission": 243
+          },
+          {
+            "id": "e63",
+            "sourceId": "e12",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 11,
+            "submission": 241
+          }
+        ],
+        "combat": [
+          {
+            "sourceId": "e60",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 13,
+            "submission": 319
+          },
+          {
+            "sourceId": "e60",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 489
+          }
+        ]
+      },
+      "trace": "c71ff911c45041738e51367d1fcabecf3a5641d157bec8b44353dc72c638eef9"
+    },
+    "Krenko's Command:noObservedTrigger": {
+      "label": "audit-command-fresh",
+      "sample": 1,
+      "engineSeed": 84001,
+      "policySeed": 94001,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "19/17",
+      "chain": {
+        "turn": 9,
+        "submission": 170,
+        "spell": "e9",
+        "owner": "e0",
+        "tokens": [
+          "e58",
+          "e59"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": [
+          {
+            "sourceId": "e58",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 11,
+            "submission": 233
+          }
+        ]
+      },
+      "trace": "f68d04e663fac2651ca191f43e4fdff194f8a7992120513a1a3c5a0338a1c6d1"
+    },
+    "Hordeling Outburst:noObservedTrigger": {
+      "label": "pilot-outburst-informed",
+      "sample": 1,
+      "engineSeed": 81001,
+      "policySeed": 91001,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "16/20",
+      "chain": {
+        "turn": 16,
+        "submission": 373,
+        "spell": "e26",
+        "owner": "e0",
+        "tokens": [
+          "e60",
+          "e61",
+          "e62"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": []
+      }
+    },
+    "Dragon Fodder:complete": {
+      "label": "pilot-warmup",
+      "sample": 0,
+      "engineSeed": 81000,
+      "policySeed": 91000,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "8/10",
+      "chain": {
+        "turn": 16,
+        "submission": 402,
+        "spell": "e22",
+        "owner": "e0",
+        "tokens": [
+          "e62",
+          "e63"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e16",
+            "id": "e64"
+          },
+          {
+            "sourceId": "e16",
+            "id": "e65"
+          }
+        ],
+        "isolated": true,
+        "status": "complete",
+        "linked": [
+          {
+            "id": "e64",
+            "sourceId": "e16",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 16,
+            "submission": 406
+          },
+          {
+            "id": "e65",
+            "sourceId": "e16",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 16,
+            "submission": 404
+          }
+        ],
+        "combat": [
+          {
+            "sourceId": "e63",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 20,
+            "submission": 548
+          }
+        ]
+      }
+    },
+    "Dragon Fodder:noObservedTrigger": {
+      "label": "pilot-warmup",
+      "sample": 1,
+      "engineSeed": 81001,
+      "policySeed": 91001,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "16/19",
+      "chain": {
+        "turn": 10,
+        "submission": 213,
+        "spell": "e7",
+        "owner": "e0",
+        "tokens": [
+          "e59",
+          "e60"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": []
+      }
+    },
+    "Hordeling Outburst:complete": {
+      "label": "audit-outburst-fresh",
+      "sample": 0,
+      "engineSeed": 84000,
+      "policySeed": 94000,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "15/5",
+      "chain": {
+        "turn": 11,
+        "submission": 238,
+        "spell": "e3",
+        "owner": "e0",
+        "tokens": [
+          "e60",
+          "e61",
+          "e62"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e12",
+            "id": "e63"
+          },
+          {
+            "sourceId": "e12",
+            "id": "e64"
+          },
+          {
+            "sourceId": "e12",
+            "id": "e65"
+          }
+        ],
+        "isolated": true,
+        "status": "complete",
+        "linked": [
+          {
+            "id": "e63",
+            "sourceId": "e12",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 11,
+            "submission": 244
+          },
+          {
+            "id": "e64",
+            "sourceId": "e12",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 11,
+            "submission": 242
+          },
+          {
+            "id": "e65",
+            "sourceId": "e12",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 11,
+            "submission": 240
+          }
+        ],
+        "combat": [
+          {
+            "sourceId": "e60",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 15,
+            "submission": 379
+          },
+          {
+            "sourceId": "e60",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 17,
+            "submission": 433
+          },
+          {
+            "sourceId": "e61",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 17,
+            "submission": 433
+          }
+        ]
+      },
+      "trace": "f730da57f554b7d6b5106892b3916f7d9b0d9a9eea9f4197642f064b3766a6d1"
+    },
+    "Hordeling Outburst:incomplete": {
+      "label": "time-A-outburst-informed",
+      "sample": 55,
+      "engineSeed": 82055,
+      "policySeed": 92055,
+      "stop": "TERMINAL",
+      "failure": null,
+      "life": "16/0",
+      "chain": {
+        "turn": 19,
+        "submission": 495,
+        "spell": "e9",
+        "owner": "e0",
+        "tokens": [
+          "e78",
+          "e79",
+          "e80"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e12",
+            "id": "e81"
+          },
+          {
+            "sourceId": "e28",
+            "id": "e82"
+          },
+          {
+            "sourceId": "e12",
+            "id": "e83"
+          },
+          {
+            "sourceId": "e28",
+            "id": "e84"
+          },
+          {
+            "sourceId": "e12",
+            "id": "e85"
+          },
+          {
+            "sourceId": "e28",
+            "id": "e86"
+          }
+        ],
+        "isolated": true,
+        "status": "incomplete",
+        "linked": [
+          {
+            "id": "e82",
+            "sourceId": "e28",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 505
+          },
+          {
+            "id": "e83",
+            "sourceId": "e12",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 503
+          },
+          {
+            "id": "e84",
+            "sourceId": "e28",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 501
+          },
+          {
+            "id": "e85",
+            "sourceId": "e12",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 499
+          },
+          {
+            "id": "e86",
+            "sourceId": "e28",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 497
+          }
+        ],
+        "combat": []
+      }
+    }
+  },
+  "runs": {
+    "pilot-command-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5075599000,"enumerationNs":2002898800,"processNs":2967476200,"traceReplayNs":0,"heapPeakBytes":512614824,"samplesStarted":12,"submitted":6283,"accepted":6283,"stops":{"TURN_LIMIT":12},"failureReasons":{},"allocation":null,"request":{"engineSeed":81000,"policySeed":91000,"allocation":null,"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":12,"seconds":30,"turns":20,"actions":960},"distinctHands":12,"distinctOutcomes":12,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":12,"longOpposingLifeMean":11.75,"producerCastParents":10,"resolvedParents":10,"meanResolutionTurn":12.285714285714286,"earliestResolutionTurn":3,"chainStatuses":{"complete":8,"incomplete":0,"ambiguous":0,"noObservedTrigger":6},"completeParents":6,"completeAfterCheckpoint":7,"linkedDamage":16,"observedTremorsDamage":26,"producerTokenCombatParents":7,"producerTokenCombatDamage":26,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":192796,"sha256":"e81b1dd72d0d9cb3f2a16e8893df225c3697a53439b62313eca9642926ac8f5a"},
+    "pilot-command-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":1788503100,"enumerationNs":707893900,"processNs":1041999100,"traceReplayNs":0,"heapPeakBytes":511922656,"samplesStarted":12,"submitted":3166,"accepted":3166,"stops":{"TURN_LIMIT":12},"failureReasons":{},"allocation":{"peakRetained":8,"eligible":12,"selected":3,"continued":3,"bookkeepingNs":2222800},"request":{"engineSeed":81000,"policySeed":91000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":101000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":12,"seconds":30,"turns":20,"actions":960},"distinctHands":12,"distinctOutcomes":12,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":3,"longOpposingLifeMean":13.666666666666666,"producerCastParents":5,"resolvedParents":5,"meanResolutionTurn":9,"earliestResolutionTurn":3,"chainStatuses":{"complete":2,"incomplete":0,"ambiguous":0,"noObservedTrigger":3},"completeParents":2,"completeAfterCheckpoint":1,"linkedDamage":4,"observedTremorsDamage":6,"producerTokenCombatParents":3,"producerTokenCombatDamage":4,"visibleCheckpoints":1,"visibleContinued":1,"replayExtractsMatch":0,"replay":[],"rawBytes":66166,"sha256":"1b9bea866aafd43ac04bc9ed3da35dd4e5ad7ead84e05c26b58c9f30b71a1d4d"},
+    "pilot-outburst-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":1670922600,"enumerationNs":650759300,"processNs":984054100,"traceReplayNs":0,"heapPeakBytes":510951232,"samplesStarted":12,"submitted":3108,"accepted":3108,"stops":{"TURN_LIMIT":12},"failureReasons":{},"allocation":{"peakRetained":8,"eligible":12,"selected":3,"continued":3,"bookkeepingNs":369000},"request":{"engineSeed":81000,"policySeed":91000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":101000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token"},"samples":12,"seconds":30,"turns":20,"actions":960},"distinctHands":12,"distinctOutcomes":12,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":3,"longOpposingLifeMean":17.333333333333332,"producerCastParents":1,"resolvedParents":1,"meanResolutionTurn":16,"earliestResolutionTurn":16,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":1},"completeParents":0,"completeAfterCheckpoint":0,"linkedDamage":0,"observedTremorsDamage":3,"producerTokenCombatParents":0,"producerTokenCombatDamage":0,"visibleCheckpoints":2,"visibleContinued":1,"replayExtractsMatch":0,"replay":[],"rawBytes":25477,"sha256":"8483fe2b1799a3e03b565d651ccd6c891425f9ba77ba29ab964d945e0d4cae8f"},
+    "pilot-warmup": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6333331100,"enumerationNs":2540605400,"processNs":3524019100,"traceReplayNs":0,"heapPeakBytes":534773760,"samplesStarted":8,"submitted":4235,"accepted":4235,"stops":{"TURN_LIMIT":8},"failureReasons":{},"allocation":null,"request":{"engineSeed":81000,"policySeed":91000,"allocation":null,"entryEvidence":{"producer":"Dragon Fodder","consumer":"Impact Tremors","token":"Goblin Token"},"samples":8,"seconds":30,"turns":20,"actions":960},"distinctHands":8,"distinctOutcomes":8,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":8,"longOpposingLifeMean":11.875,"producerCastParents":7,"resolvedParents":7,"meanResolutionTurn":13.11111111111111,"earliestResolutionTurn":7,"chainStatuses":{"complete":7,"incomplete":0,"ambiguous":0,"noObservedTrigger":2},"completeParents":5,"completeAfterCheckpoint":6,"linkedDamage":14,"observedTremorsDamage":20,"producerTokenCombatParents":5,"producerTokenCombatDamage":9,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":120318,"sha256":"955533eb32c3383e65ed1a6065e6e41a549ea92b8658127b0e783dd6262ad4fe"},
+    "audit-command-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7186614100,"enumerationNs":2657377700,"processNs":3865137100,"traceReplayNs":578736000,"heapPeakBytes":683094984,"samplesStarted":24,"submitted":12294,"accepted":12294,"stops":{"TURN_LIMIT":22,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"allocation":null,"request":{"engineSeed":84000,"policySeed":94000,"allocation":null,"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":24,"seconds":45,"turns":20,"actions":960},"distinctHands":24,"distinctOutcomes":24,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":22,"longOpposingLifeMean":12.727272727272727,"producerCastParents":18,"resolvedParents":18,"meanResolutionTurn":12.333333333333334,"earliestResolutionTurn":3,"chainStatuses":{"complete":12,"incomplete":0,"ambiguous":0,"noObservedTrigger":15},"completeParents":10,"completeAfterCheckpoint":12,"linkedDamage":30,"observedTremorsDamage":57,"producerTokenCombatParents":14,"producerTokenCombatDamage":41,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":3,"replay":[{"sample":0,"engineSeed":84000,"policySeed":94000,"checkpointSubmissions":null,"replayed":true,"finalStateSha256":"c71ff911c45041738e51367d1fcabecf3a5641d157bec8b44353dc72c638eef9"},{"sample":1,"engineSeed":84001,"policySeed":94001,"checkpointSubmissions":null,"replayed":true,"finalStateSha256":"f68d04e663fac2651ca191f43e4fdff194f8a7992120513a1a3c5a0338a1c6d1"},{"sample":2,"engineSeed":84002,"policySeed":94002,"checkpointSubmissions":null,"replayed":true,"finalStateSha256":"401018f1dc73e2f3a013ed3c16c7ed5af2aad3e8aca304dc2322b6a84d95515b"}],"rawBytes":1644083,"sha256":"7c6df6dab8c82ebd46af6e08c9ec8d85c1956855f48b14691c1da2be806cbe1e"},
+    "audit-command-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":2936610200,"enumerationNs":1100038000,"processNs":1550288200,"traceReplayNs":237496500,"heapPeakBytes":698599048,"samplesStarted":24,"submitted":6370,"accepted":6370,"stops":{"TURN_LIMIT":24},"failureReasons":{},"allocation":{"peakRetained":8,"eligible":24,"selected":6,"continued":6,"bookkeepingNs":599100},"request":{"engineSeed":84000,"policySeed":94000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":104000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":24,"seconds":45,"turns":20,"actions":960},"distinctHands":24,"distinctOutcomes":24,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":6,"longOpposingLifeMean":14.333333333333334,"producerCastParents":7,"resolvedParents":7,"meanResolutionTurn":8.714285714285714,"earliestResolutionTurn":3,"chainStatuses":{"complete":1,"incomplete":0,"ambiguous":0,"noObservedTrigger":6},"completeParents":1,"completeAfterCheckpoint":1,"linkedDamage":4,"observedTremorsDamage":15,"producerTokenCombatParents":4,"producerTokenCombatDamage":5,"visibleCheckpoints":3,"visibleContinued":2,"replayExtractsMatch":3,"replay":[{"sample":0,"engineSeed":84000,"policySeed":94000,"checkpointSubmissions":176,"replayed":true,"finalStateSha256":"450970c77747dcdd66a9ed400aa8bff7458e540d4368c830ebfb1198d39f7e34"},{"sample":1,"engineSeed":84001,"policySeed":94001,"checkpointSubmissions":162,"replayed":true,"finalStateSha256":"f68d04e663fac2651ca191f43e4fdff194f8a7992120513a1a3c5a0338a1c6d1"},{"sample":18,"engineSeed":84018,"policySeed":94018,"checkpointSubmissions":196,"replayed":true,"finalStateSha256":"e792267edb2d9cf9c71aace438a7b5ac31becb30e9d5ed05e066bc4bc16c363c"}],"rawBytes":978581,"sha256":"7718c410465d932109effbe0f9328c388238d7a91711eef7846ca26953e801a0"},
+    "audit-outburst-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7089134500,"enumerationNs":2565570700,"processNs":3680383500,"traceReplayNs":762562800,"heapPeakBytes":686749944,"samplesStarted":24,"submitted":11911,"accepted":11911,"stops":{"TERMINAL":1,"TURN_LIMIT":19,"UNSUPPORTED_DECISION":4},"failureReasons":{"CombatResolutionDecision":4},"allocation":null,"request":{"engineSeed":84000,"policySeed":94000,"allocation":null,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token"},"samples":24,"seconds":45,"turns":20,"actions":960},"distinctHands":24,"distinctOutcomes":24,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":19,"longOpposingLifeMean":13.842105263157896,"producerCastParents":13,"resolvedParents":13,"meanResolutionTurn":14.68421052631579,"earliestResolutionTurn":9,"chainStatuses":{"complete":14,"incomplete":0,"ambiguous":0,"noObservedTrigger":5},"completeParents":10,"completeAfterCheckpoint":14,"linkedDamage":48,"observedTremorsDamage":78,"producerTokenCombatParents":7,"producerTokenCombatDamage":22,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":4,"replay":[{"sample":0,"engineSeed":84000,"policySeed":94000,"checkpointSubmissions":null,"replayed":true,"finalStateSha256":"f730da57f554b7d6b5106892b3916f7d9b0d9a9eea9f4197642f064b3766a6d1"},{"sample":1,"engineSeed":84001,"policySeed":94001,"checkpointSubmissions":null,"replayed":true,"finalStateSha256":"d29e74db521319564b91ccb5cdfe859f19a88a68cee61f9fc559625a45d389fd"},{"sample":3,"engineSeed":84003,"policySeed":94003,"checkpointSubmissions":null,"replayed":true,"finalStateSha256":"c5cc7dcc78d51e1e3bf21cd1e61a60d2b3dba76b9596381f96ab180aecdf0492"},{"sample":5,"engineSeed":84005,"policySeed":94005,"checkpointSubmissions":null,"replayed":true,"finalStateSha256":"355d377bb09eee57fc08ec19ac305c10374b7a30d3e058baeadeea19af3c42cb"}],"rawBytes":2370438,"sha256":"ff1070a5d013af995294968537c3486e7e26947e282027103f03183e716848d5"},
+    "audit-outburst-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":3245745400,"enumerationNs":1141596600,"processNs":1584523600,"traceReplayNs":471085400,"heapPeakBytes":712545808,"samplesStarted":24,"submitted":6406,"accepted":6406,"stops":{"TURN_LIMIT":23,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":{"peakRetained":8,"eligible":24,"selected":6,"continued":6,"bookkeepingNs":591100},"request":{"engineSeed":84000,"policySeed":94000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":104000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token"},"samples":24,"seconds":45,"turns":20,"actions":960},"distinctHands":24,"distinctOutcomes":24,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":5,"longOpposingLifeMean":13.6,"producerCastParents":2,"resolvedParents":2,"meanResolutionTurn":13,"earliestResolutionTurn":9,"chainStatuses":{"complete":3,"incomplete":0,"ambiguous":0,"noObservedTrigger":0},"completeParents":2,"completeAfterCheckpoint":3,"linkedDamage":9,"observedTremorsDamage":22,"producerTokenCombatParents":1,"producerTokenCombatDamage":7,"visibleCheckpoints":6,"visibleContinued":3,"replayExtractsMatch":4,"replay":[{"sample":0,"engineSeed":84000,"policySeed":94000,"checkpointSubmissions":176,"replayed":true,"finalStateSha256":"4deaecebfc18c435ca73cf5f9ac9df1e3f1763c4cc6ee5d456e6b69dd89ca914"},{"sample":1,"engineSeed":84001,"policySeed":94001,"checkpointSubmissions":180,"replayed":true,"finalStateSha256":"d29e74db521319564b91ccb5cdfe859f19a88a68cee61f9fc559625a45d389fd"},{"sample":3,"engineSeed":84003,"policySeed":94003,"checkpointSubmissions":197,"replayed":true,"finalStateSha256":"c5cc7dcc78d51e1e3bf21cd1e61a60d2b3dba76b9596381f96ab180aecdf0492"},{"sample":23,"engineSeed":84023,"policySeed":94023,"checkpointSubmissions":180,"replayed":true,"finalStateSha256":"eb747de3a0ebffa8d9bc5532db0b52ad508cb5b8a6fcec6c3579964b06ea1fa1"}],"rawBytes":1496644,"sha256":"02b0ab1ce527805e4b4bbb56582bf56b56f78af52aa37a378d370cc9655151a6"},
+    "time-A-command-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000392900,"enumerationNs":3147064300,"processNs":4749586500,"traceReplayNs":0,"heapPeakBytes":682694608,"samplesStarted":30,"submitted":14928,"accepted":14928,"stops":{"TERMINAL":1,"TIME_LIMIT":1,"TURN_LIMIT":26,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"allocation":null,"request":{"engineSeed":82000,"policySeed":92000,"allocation":null,"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":30,"distinctOutcomes":30,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":26,"longOpposingLifeMean":14.153846153846153,"producerCastParents":27,"resolvedParents":27,"meanResolutionTurn":12.777777777777779,"earliestResolutionTurn":3,"chainStatuses":{"complete":16,"incomplete":0,"ambiguous":0,"noObservedTrigger":20},"completeParents":13,"completeAfterCheckpoint":15,"linkedDamage":38,"observedTremorsDamage":69,"producerTokenCombatParents":11,"producerTokenCombatDamage":29,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":486775,"sha256":"66b312fb4f485c1001f673e9cfc6d9f34cab313ef08ddd65c30086eeb6e94d0d"},
+    "time-A-command-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000339100,"enumerationNs":3121423700,"processNs":4713600600,"traceReplayNs":0,"heapPeakBytes":682505544,"samplesStarted":71,"submitted":17876,"accepted":17876,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":69,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":{"peakRetained":8,"eligible":70,"selected":16,"continued":16,"bookkeepingNs":1695300},"request":{"engineSeed":82000,"policySeed":92000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":102000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":71,"distinctOutcomes":71,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":15,"longOpposingLifeMean":13.2,"producerCastParents":24,"resolvedParents":24,"meanResolutionTurn":11.137931034482758,"earliestResolutionTurn":3,"chainStatuses":{"complete":12,"incomplete":0,"ambiguous":0,"noObservedTrigger":17},"completeParents":8,"completeAfterCheckpoint":11,"linkedDamage":26,"observedTremorsDamage":63,"producerTokenCombatParents":6,"producerTokenCombatDamage":13,"visibleCheckpoints":18,"visibleContinued":8,"replayExtractsMatch":0,"replay":[],"rawBytes":391930,"sha256":"a0b7cada6b386aa486d0b3db556447724bd177d6294db41a027cdc34eea0fa47"},
+    "time-A-fodder-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8001023800,"enumerationNs":3044777200,"processNs":4817942200,"traceReplayNs":0,"heapPeakBytes":508622880,"samplesStarted":22,"submitted":11179,"accepted":11179,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":20,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":null,"request":{"engineSeed":82000,"policySeed":92000,"allocation":null,"entryEvidence":{"producer":"Dragon Fodder","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":22,"distinctOutcomes":22,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":20,"longOpposingLifeMean":14.3,"producerCastParents":20,"resolvedParents":20,"meanResolutionTurn":12.32,"earliestResolutionTurn":3,"chainStatuses":{"complete":11,"incomplete":0,"ambiguous":0,"noObservedTrigger":14},"completeParents":9,"completeAfterCheckpoint":10,"linkedDamage":24,"observedTremorsDamage":47,"producerTokenCombatParents":9,"producerTokenCombatDamage":25,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":361967,"sha256":"805d6da76a4d771302532551f6171f83e5823a36c2435894326704e44c06e5c6"},
+    "time-A-fodder-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000646800,"enumerationNs":3077220500,"processNs":4742714300,"traceReplayNs":0,"heapPeakBytes":682261816,"samplesStarted":64,"submitted":16489,"accepted":16489,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":62,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":{"peakRetained":8,"eligible":64,"selected":16,"continued":16,"bookkeepingNs":3749700},"request":{"engineSeed":82000,"policySeed":92000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":102000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Dragon Fodder","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":64,"distinctOutcomes":64,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":14,"longOpposingLifeMean":13.071428571428571,"producerCastParents":22,"resolvedParents":22,"meanResolutionTurn":10.76923076923077,"earliestResolutionTurn":3,"chainStatuses":{"complete":10,"incomplete":0,"ambiguous":0,"noObservedTrigger":16},"completeParents":7,"completeAfterCheckpoint":9,"linkedDamage":22,"observedTremorsDamage":59,"producerTokenCombatParents":6,"producerTokenCombatDamage":13,"visibleCheckpoints":18,"visibleContinued":8,"replayExtractsMatch":0,"replay":[],"rawBytes":361394,"sha256":"c35bfaa2428419d70aa4cdbbb103c4b48e80115bcbd00683f286d2ffbbef2921"},
+    "time-A-outburst-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000718800,"enumerationNs":3190135300,"processNs":4702790900,"traceReplayNs":0,"heapPeakBytes":683210944,"samplesStarted":29,"submitted":14813,"accepted":14813,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":27,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":null,"request":{"engineSeed":82000,"policySeed":92000,"allocation":null,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":29,"distinctOutcomes":29,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":27,"longOpposingLifeMean":14.555555555555555,"producerCastParents":14,"resolvedParents":14,"meanResolutionTurn":16.066666666666666,"earliestResolutionTurn":11,"chainStatuses":{"complete":11,"incomplete":0,"ambiguous":0,"noObservedTrigger":4},"completeParents":10,"completeAfterCheckpoint":11,"linkedDamage":39,"observedTremorsDamage":62,"producerTokenCombatParents":5,"producerTokenCombatDamage":14,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":320044,"sha256":"251f60ea7fc8e8a97a202e286a7efe92b818002b9f83daf1c7b798462b7db5e9"},
+    "time-A-outburst-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000370000,"enumerationNs":3229509600,"processNs":4617187100,"traceReplayNs":0,"heapPeakBytes":681346168,"samplesStarted":72,"submitted":18438,"accepted":18438,"stops":{"TERMINAL":2,"TIME_LIMIT":1,"TURN_LIMIT":69},"failureReasons":{},"allocation":{"peakRetained":8,"eligible":72,"selected":18,"continued":17,"bookkeepingNs":1785200},"request":{"engineSeed":82000,"policySeed":92000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":102000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":72,"distinctOutcomes":72,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":14,"longOpposingLifeMean":13.928571428571429,"producerCastParents":9,"resolvedParents":9,"meanResolutionTurn":13.9,"earliestResolutionTurn":7,"chainStatuses":{"complete":8,"incomplete":1,"ambiguous":0,"noObservedTrigger":1},"completeParents":8,"completeAfterCheckpoint":7,"linkedDamage":32,"observedTremorsDamage":67,"producerTokenCombatParents":4,"producerTokenCombatDamage":7,"visibleCheckpoints":17,"visibleContinued":8,"replayExtractsMatch":0,"replay":[],"rawBytes":304756,"sha256":"fba6a981955e41fc93964df7051a015e62f8e91d1f4cf56f27173fba892bb439"},
+    "time-B-command-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000670900,"enumerationNs":3219846600,"processNs":4674481400,"traceReplayNs":0,"heapPeakBytes":681699864,"samplesStarted":29,"submitted":14888,"accepted":14888,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":28},"failureReasons":{},"allocation":null,"request":{"engineSeed":83000,"policySeed":93000,"allocation":null,"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":29,"distinctOutcomes":29,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","SpellFizzledEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":28,"longOpposingLifeMean":14.285714285714286,"producerCastParents":19,"resolvedParents":19,"meanResolutionTurn":13.444444444444445,"earliestResolutionTurn":4,"chainStatuses":{"complete":10,"incomplete":0,"ambiguous":0,"noObservedTrigger":17},"completeParents":8,"completeAfterCheckpoint":10,"linkedDamage":26,"observedTremorsDamage":47,"producerTokenCombatParents":9,"producerTokenCombatDamage":32,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":345653,"sha256":"35212370038cb1629de237264568dbeaaddcccc6e98d6bacb999a562cf2610bc"},
+    "time-B-command-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000821900,"enumerationNs":3260378800,"processNs":4587666900,"traceReplayNs":0,"heapPeakBytes":680852912,"samplesStarted":72,"submitted":18617,"accepted":18617,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":70,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":{"peakRetained":8,"eligible":71,"selected":18,"continued":17,"bookkeepingNs":1708500},"request":{"engineSeed":83000,"policySeed":93000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":103000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Krenko's Command","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":72,"distinctOutcomes":72,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","SpellFizzledEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":16,"longOpposingLifeMean":14.375,"producerCastParents":22,"resolvedParents":22,"meanResolutionTurn":9.26923076923077,"earliestResolutionTurn":3,"chainStatuses":{"complete":6,"incomplete":0,"ambiguous":0,"noObservedTrigger":20},"completeParents":5,"completeAfterCheckpoint":6,"linkedDamage":16,"observedTremorsDamage":34,"producerTokenCombatParents":8,"producerTokenCombatDamage":16,"visibleCheckpoints":9,"visibleContinued":6,"replayExtractsMatch":0,"replay":[],"rawBytes":287340,"sha256":"838bb3cd1f79f08411c5699dc8a1f91daea1a935c95408828514c6d62eae3b07"},
+    "time-B-fodder-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000304400,"enumerationNs":3242376300,"processNs":4671708100,"traceReplayNs":0,"heapPeakBytes":680866256,"samplesStarted":30,"submitted":15229,"accepted":15229,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":29},"failureReasons":{},"allocation":null,"request":{"engineSeed":83000,"policySeed":93000,"allocation":null,"entryEvidence":{"producer":"Dragon Fodder","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":30,"distinctOutcomes":30,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","SpellFizzledEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":29,"longOpposingLifeMean":14.379310344827585,"producerCastParents":20,"resolvedParents":20,"meanResolutionTurn":13.214285714285714,"earliestResolutionTurn":4,"chainStatuses":{"complete":10,"incomplete":0,"ambiguous":0,"noObservedTrigger":18},"completeParents":8,"completeAfterCheckpoint":10,"linkedDamage":26,"observedTremorsDamage":47,"producerTokenCombatParents":10,"producerTokenCombatDamage":33,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":353048,"sha256":"a1acf06745f92a8a97737c1a957435ff46d218d3970e95a960a552dec43712a4"},
+    "time-B-fodder-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000300100,"enumerationNs":3267062300,"processNs":4594792600,"traceReplayNs":0,"heapPeakBytes":680865296,"samplesStarted":72,"submitted":18944,"accepted":18944,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":70,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":{"peakRetained":8,"eligible":71,"selected":18,"continued":18,"bookkeepingNs":1677000},"request":{"engineSeed":83000,"policySeed":93000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":103000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Dragon Fodder","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":72,"distinctOutcomes":72,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","SpellFizzledEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":17,"longOpposingLifeMean":14.058823529411764,"producerCastParents":22,"resolvedParents":22,"meanResolutionTurn":9.26923076923077,"earliestResolutionTurn":3,"chainStatuses":{"complete":6,"incomplete":0,"ambiguous":0,"noObservedTrigger":20},"completeParents":5,"completeAfterCheckpoint":6,"linkedDamage":16,"observedTremorsDamage":36,"producerTokenCombatParents":8,"producerTokenCombatDamage":16,"visibleCheckpoints":9,"visibleContinued":6,"replayExtractsMatch":0,"replay":[],"rawBytes":291855,"sha256":"10b903de71cb04d18594c0b1d7640018172c28b8c156364093311ef21d6fe386"},
+    "time-B-outburst-fresh": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8000156500,"enumerationNs":3221141800,"processNs":4675056300,"traceReplayNs":0,"heapPeakBytes":680419792,"samplesStarted":30,"submitted":15335,"accepted":15335,"stops":{"TIME_LIMIT":1,"TURN_LIMIT":28,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":null,"request":{"engineSeed":83000,"policySeed":93000,"allocation":null,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":30,"distinctOutcomes":30,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","SpellFizzledEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":28,"longOpposingLifeMean":13.5,"producerCastParents":15,"resolvedParents":15,"meanResolutionTurn":14.055555555555555,"earliestResolutionTurn":6,"chainStatuses":{"complete":10,"incomplete":0,"ambiguous":0,"noObservedTrigger":8},"completeParents":9,"completeAfterCheckpoint":10,"linkedDamage":36,"observedTremorsDamage":62,"producerTokenCombatParents":7,"producerTokenCombatDamage":32,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":385728,"sha256":"4a04e4f6244114454953e1aa8fe52052a3b066a438de3897993d3eb8ad226ce2"},
+    "time-B-outburst-informed": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8001265000,"enumerationNs":3231336100,"processNs":4623763200,"traceReplayNs":0,"heapPeakBytes":680664232,"samplesStarted":72,"submitted":18760,"accepted":18760,"stops":{"TERMINAL":1,"TIME_LIMIT":1,"TURN_LIMIT":69,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"allocation":{"peakRetained":8,"eligible":72,"selected":18,"continued":18,"bookkeepingNs":1655800},"request":{"engineSeed":83000,"policySeed":93000,"allocation":{"rule":"VISIBLE_PERMANENT","seed":103000,"shortTurns":8,"groupSize":8,"continueCount":2,"branchesPerCheckpoint":1,"suffixSeed":null,"decisionSeed":null,"captureBranchTransactions":false,"visiblePermanent":"Impact Tremors"},"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token"},"samples":10000,"seconds":8,"turns":20,"actions":960},"distinctHands":72,"distinctOutcomes":72,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","SpellFizzledEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":15,"longOpposingLifeMean":14.066666666666666,"producerCastParents":12,"resolvedParents":12,"meanResolutionTurn":12.071428571428571,"earliestResolutionTurn":6,"chainStatuses":{"complete":8,"incomplete":0,"ambiguous":0,"noObservedTrigger":6},"completeParents":7,"completeAfterCheckpoint":8,"linkedDamage":27,"observedTremorsDamage":57,"producerTokenCombatParents":6,"producerTokenCombatDamage":24,"visibleCheckpoints":11,"visibleContinued":8,"replayExtractsMatch":0,"replay":[],"rawBytes":325337,"sha256":"0d919880aed44a67d239217433032f3cad07d61b5e51516b253e99a5421a9073"},
+    "matrix-warmup": {"application":"873c34c169dc6680092cc8a10eede674619f4651","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5599132500,"enumerationNs":2153937400,"processNs":3159978900,"traceReplayNs":0,"heapPeakBytes":529530880,"samplesStarted":8,"submitted":4235,"accepted":4235,"stops":{"TURN_LIMIT":8},"failureReasons":{},"allocation":null,"request":{"engineSeed":81000,"policySeed":91000,"allocation":null,"entryEvidence":{"producer":"Dragon Fodder","consumer":"Impact Tremors","token":"Goblin Token"},"samples":8,"seconds":30,"turns":20,"actions":960},"distinctHands":8,"distinctOutcomes":8,"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"long":8,"longOpposingLifeMean":11.875,"producerCastParents":7,"resolvedParents":7,"meanResolutionTurn":13.11111111111111,"earliestResolutionTurn":7,"chainStatuses":{"complete":7,"incomplete":0,"ambiguous":0,"noObservedTrigger":2},"completeParents":5,"completeAfterCheckpoint":6,"linkedDamage":14,"observedTremorsDamage":20,"producerTokenCombatParents":5,"producerTokenCombatDamage":9,"visibleCheckpoints":0,"visibleContinued":0,"replayExtractsMatch":0,"replay":[],"rawBytes":120318,"sha256":"762e028e1b96098055c193ee3211a420ce756bac44a110c51cabcd6424b7ef61"}
+  }
+}
