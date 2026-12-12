@@ -189,7 +189,8 @@ internal class GameplayCheckpoint(
             it.first = first
             it.growth = growth
             it.horizon = horizon
-            it.records.addAll(records)
+            // A pending-choice stop has one diagnostic record with no native submission.
+            it.records.addAll(if (stop == "UNSUPPORTED_DECISION") records.dropLast(1) else records)
         }
     }
 }
@@ -362,7 +363,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
 
     fun trace(
         start: Start, trajectory: Trajectory, sample: Int, engineSeed: Long, policySeed: Long,
-        checkpointSubmissions: Int? = null
+        checkpointSubmissions: Int? = null, branch: BranchLineage? = null
     ): Trace {
         val fresh = this.start(engineSeed)
         check(stateDigest(fresh.state) == stateDigest(start.state) && fresh.events == start.events) {
