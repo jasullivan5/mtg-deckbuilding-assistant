@@ -12,9 +12,32 @@ const mean = values => values.length ? sum(values, x => x) / values.length : nul
 const long = row => row.stop === "TURN_LIMIT" && row.turn === 21;
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-function chainEvidence(row, { producer, consumer, token }) {
+function producerOrigins(row, { producer, mechanism }) {
+    const origins = new Map();
+    if (!mechanism) return origins;
+    for (const transaction of row.entryEvidence) {
+        for (const event of transaction.events) {
+            let origin;
+            if (mechanism === "spell" && event.type === "SpellCastEvent" && event.cardName === producer) {
+                origin = { id: event.spellEntityId, sourceId: event.spellEntityId, player: event.casterId };
+            } else if (mechanism === "activation" && event.type === "AbilityActivatedEvent" && event.sourceName === producer) {
+                origin = { id: event.abilityEntityId, sourceId: event.sourceId, player: event.controllerId, costsTap: event.costsTap,
+                    tapped: transaction.events.some(e => e.type === "TappedEvent" && e.entityId === event.sourceId) };
+            } else if (mechanism === "combat" && event.type === "AbilityTriggeredEvent" && event.sourceName === producer &&
+                transaction.stepAfter === "BEGIN_COMBAT" && event.triggerCause !== "ATTACK") {
+                origin = { id: event.abilityEntityId, sourceId: event.sourceId, player: event.controllerId, description: event.description };
+            }
+            if (origin?.id) origins.set(origin.id, { ...origin, ...pick(transaction, ["turn", "submission", "stepAfter"]) });
+        }
+    }
+    return origins;
+}
+
+function chainEvidence(row, spec, origins = producerOrigins(row, spec)) {
+    const { producer, consumer, token, mechanism, quantity } = spec;
     const resolutions = new Map();
     const tokenHits = [];
+    const attacks = new Map();
     const chains = [];
     for (const transaction of row.entryEvidence) {
         const { events, turn, submission } = transaction;
@@ -31,32 +54,57 @@ function chainEvidence(row, { producer, consumer, token }) {
             if (event.type === "DamageDealtEvent" && event.sourceName === token && event.isCombatDamage && event.targetIsPlayer) {
                 tokenHits.push({ ...pick(event, ["sourceId", "targetId", "amount"]), turn, submission });
             }
+            if (mechanism && event.type === "AttackersDeclaredEvent") {
+                for (const id of event.attackers) {
+                    if (!attacks.has(id)) attacks.set(id, { turn, submission });
+                }
+            }
         }
-        const resolved = events.filter(e => e.type === "ResolvedEvent");
-        if (!resolved.some(e => e.name === producer)) continue;
-        const entries = events.filter(e => e.type === "ZoneChangeEvent");
+        const resolved = events.filter(e => e.type === "ResolvedEvent" || (mechanism && e.type === "AbilityResolvedEvent"));
+        const candidates = resolved.filter(e => (e.type === "ResolvedEvent" && e.name === producer) ||
+            (mechanism !== "spell" && e.type === "AbilityResolvedEvent" && e.sourceName === producer));
+        if (!candidates.length) continue;
+        const entries = events.filter(e => e.type === "ZoneChangeEvent" && e.toZone === "Battlefield");
         const tokens = entries.filter(e => e.entityName === token && e.fromZone === null);
+        const candidate = candidates[0];
+        const effectId = candidate.abilityEntityId ?? candidate.entityId;
+        const committed = origins.get(effectId);
+        const origin = committed && committed.submission <= submission &&
+            (candidate.sourceId == null || candidate.sourceId === committed.sourceId) ? committed : null;
+        // The same creature can have another ability that resolves without producing tokens, e.g. mentor.
+        if (mechanism && !origin && !tokens.length) continue;
         const owner = tokens[0]?.ownerId;
         const triggers = events.filter(e => e.type === "AbilityTriggeredEvent" && e.sourceName === consumer &&
             e.controllerId === owner && e.triggerCause === "PERMANENT_ENTERING");
         const sources = [...new Set(triggers.map(t => t.sourceId))];
         const distinct = new Set(triggers.map(t => t.abilityEntityId));
-        const isolated = resolved.length === 1 && entries.length === tokens.length && tokens.length === quantities[producer] &&
+        const expected = mechanism ? quantity : quantities[producer];
+        const isolated = resolved.length === 1 && entries.length === tokens.length &&
+            (expected == null || tokens.length === expected) && (!mechanism || origin?.player === owner) &&
             tokens.every(t => t.ownerId === owner) && distinct.size === triggers.length && !distinct.has(null) &&
             sources.every(id => count(triggers, t => t.sourceId === id) === tokens.length);
-        chains.push({ turn, submission, spell: resolved.find(e => e.name === producer).entityId, owner,
-            tokens: tokens.map(t => t.entityId), triggers: triggers.map(t => ({ sourceId: t.sourceId, id: t.abilityEntityId })), isolated });
+        chains.push({ turn, submission, spell: effectId, owner, tokens: tokens.map(t => t.entityId),
+            triggers: triggers.map(t => ({ sourceId: t.sourceId, id: t.abilityEntityId })), isolated,
+            ...(mechanism ? { origin, singleResolution: resolved.length === 1 } : {}) });
     }
     return chains.map(chain => {
         const linked = chain.isolated ? chain.triggers.flatMap(t => {
             const receipt = resolutions.get(t.id);
             return receipt?.sourceId === t.sourceId && receipt.submission >= chain.submission ? [{ id: t.id, ...receipt }] : [];
         }) : [];
-        const status = !chain.isolated ? "ambiguous" : !chain.triggers.length ? "noObservedTrigger" :
+        const status = mechanism && chain.origin && chain.singleResolution && !chain.tokens.length ? "noProduction" :
+            !chain.isolated ? "ambiguous" : !chain.triggers.length ? "noObservedTrigger" :
             linked.length === chain.triggers.length ? "complete" : "incomplete";
         return { ...chain, status, linked, combat: tokenHits.filter(hit => chain.tokens.includes(hit.sourceId) &&
-            hit.submission >= chain.submission && hit.targetId !== chain.owner) };
+            hit.submission >= chain.submission && hit.targetId !== chain.owner),
+            ...(mechanism ? { sameTurnAttackers: chain.tokens.filter(id => attacks.get(id)?.turn === chain.turn &&
+                attacks.get(id).submission > chain.submission) } : {}) };
     });
+}
+
+if (require.main !== module) {
+    module.exports = { chainEvidence, producerOrigins };
+    return;
 }
 
 function observations(report) {
