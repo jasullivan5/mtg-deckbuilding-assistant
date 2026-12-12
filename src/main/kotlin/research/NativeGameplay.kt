@@ -153,6 +153,8 @@ internal class TrajectoryObservation(private val entryRequest: EntryEvidenceRequ
     var submissions = 0
     val entryEvidence: List<EntryEvidence>? get() = entries
     private val entries = entryRequest?.let { mutableListOf<EntryEvidence>() }
+    var producerOffers = entryRequest?.takeIf { it.includeProducerLifecycle }?.let { ProducerOffers() }
+        private set
 
     fun fork(): TrajectoryObservation = TrajectoryObservation(entryRequest).also {
         it.spells.putAll(spells)
@@ -160,10 +162,15 @@ internal class TrajectoryObservation(private val entryRequest: EntryEvidenceRequ
         it.events = events
         it.submissions = submissions
         entries?.let { rows -> checkNotNull(it.entries).addAll(rows) }
+        it.producerOffers = producerOffers?.copy()
     }
 
-    fun recordTransaction(turn: Int, events: List<GameEvent>) {
-        entryRequest?.collect(turn, submissions, events)?.let { checkNotNull(entries).add(it) }
+    fun recordOffers(state: GameState, affordable: List<LegalAction>) {
+        producerOffers?.record(state, affordable, checkNotNull(entryRequest).producer)
+    }
+
+    fun recordTransaction(turn: Int, stepAfter: Step, events: List<GameEvent>) {
+        entryRequest?.collect(turn, submissions, events, stepAfter)?.let { checkNotNull(entries).add(it) }
     }
 
     fun record(event: GameEvent) {
@@ -336,6 +343,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
                 metrics.enumerationNs += System.nanoTime() - mark
                 if (request.auditOffers) audit(state, player, listed, metrics)
                 candidates = listed.filter { it.affordable }
+                observation?.recordOffers(state, candidates)
                 offers = listed.size
                 affordable = candidates.size
                 metrics.offerCounts.count(offers)
@@ -378,7 +386,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             if (result.outcome !is Outcome.Rejected) metrics.accepted++
             observation?.let {
                 it.submissions++
-                it.recordTransaction(state.turnNumber, result.events)
+                it.recordTransaction(state.turnNumber, result.state.step, result.events)
             }
             metrics.record(result.events, observation)
             if (game.retain || capture != null) {
