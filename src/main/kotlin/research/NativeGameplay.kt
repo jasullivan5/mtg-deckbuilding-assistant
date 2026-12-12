@@ -1,6 +1,9 @@
 package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.legalactions.EnumerationMode
+import com.wingedsheep.engine.legalactions.LegalAction
+import com.wingedsheep.engine.legalactions.MeaningfulActionFilter
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ZoneKey
 import com.wingedsheep.engine.state.components.identity.CardComponent
@@ -17,6 +20,11 @@ import kotlin.math.ln
 import kotlin.random.Random
 
 @Serializable
+internal enum class GameplayVariant(val fastOffers: Boolean, val combat: Boolean) {
+    REFERENCE(false, false), EFFICIENCY(true, false), COVERAGE(false, true), COMBINED(true, true)
+}
+
+@Serializable
 internal data class GameplayRequest(
     val decks: List<List<String>>,
     val engineSeed: Long = 1000,
@@ -26,7 +34,10 @@ internal data class GameplayRequest(
     val actions: Int = 360,
     val seconds: Int = 30,
     val traces: Int = 2,
-    val prepared: Boolean = false
+    val prepared: Boolean = false,
+    val variant: GameplayVariant = GameplayVariant.REFERENCE,
+    val recordTrajectories: Boolean = false,
+    val auditOffers: Boolean = false
 ) {
     init {
         require(decks.size == 2 && decks.all { it.size in 7..100 }) { "Supply two ordered lists of 7–100 native card names." }
@@ -72,6 +83,12 @@ internal class GameplayMetrics {
     var submitted = 0
     var accepted = 0
     var passOnly = 0
+    var auditedWindows = 0
+    var auditedStackWindows = 0
+    var nativeAutoPassWindows = 0
+    var nativeAutoPassWithAlternatives = 0
+    val autoPassAlternatives = sortedMapOf<String, Int>()
+    val combatCandidateCounts = sortedMapOf<Int, Int>()
     var maxCandidateLog10 = 0.0
     val offerCounts = sortedMapOf<Int, Int>()
     val affordableCounts = sortedMapOf<Int, Int>()
@@ -89,9 +106,10 @@ internal class GameplayMetrics {
     val openingKeys = mutableSetOf<String>()
     val outcomeKeys = mutableSetOf<String>()
 
-    fun record(events: List<GameEvent>) {
+    fun record(events: List<GameEvent>, observation: TrajectoryObservation?) {
         for (event in events) {
             this.events.count(event.kind())
+            observation?.record(event)
             when (event) {
                 is SpellCastEvent -> castCards.count(event.cardName)
                 is DamageDealtEvent -> damage.count(
@@ -109,8 +127,27 @@ internal data class Trajectory(
     val steps: List<StepRecord>,
     val firstAction: GameAction?,
     val failure: String?,
-    val pathCandidateLog10: Double
+    val pathCandidateLog10: Double,
+    val observation: TrajectoryObservation?,
+    val policyMarker: Long?
 )
+
+internal class TrajectoryObservation {
+    val spells = sortedMapOf<String, Int>()
+    val damageSources = sortedMapOf<String, Int>()
+    var events = 0
+        private set
+    var submissions = 0
+
+    fun record(event: GameEvent) {
+        events++
+        when (event) {
+            is SpellCastEvent -> spells.count(event.cardName)
+            is DamageDealtEvent -> event.sourceName?.let(damageSources::count)
+            else -> Unit
+        }
+    }
+}
 
 internal class NativeGameplay(private val services: EngineServices, private val request: GameplayRequest) {
     private val processor = ActionProcessor(services, computeUndo = false)
@@ -146,6 +183,26 @@ internal class NativeGameplay(private val services: EngineServices, private val 
 
     fun execute(state: GameState, action: GameAction) = processor.process(state, action).result
 
+    fun combatChoices(state: GameState, decision: CombatResolutionDecision): List<SubmitDecision> =
+        combatProposals(decision) { processor.validate(state, it) == null }
+
+    private fun audit(state: GameState, player: EntityId, listed: List<LegalAction>, metrics: GameplayMetrics) {
+        val otherMode = if (request.variant.fastOffers) EnumerationMode.FULL else EnumerationMode.ACTIONS_ONLY
+        val comparison = enumerator.enumerate(state, player, otherMode)
+        fun LegalAction.withoutPreviews() = copy(autoTapPreview = null, manaCostByTargetCount = null)
+        check(listed.map { it.withoutPreviews() } == comparison.map { it.withoutPreviews() }) {
+            "Enumeration parity failed on turn ${state.turnNumber} at ${state.step} for $player"
+        }
+        metrics.auditedWindows++
+        if (state.stack.isNotEmpty()) metrics.auditedStackWindows++
+        if (MeaningfulActionFilter.canAutoPassWithoutEnumerating(state, player)) {
+            metrics.nativeAutoPassWindows++
+            val alternatives = listed.filter { it.affordable && it.action !is PassPriority }
+            if (alternatives.isNotEmpty()) metrics.nativeAutoPassWithAlternatives++
+            alternatives.forEach { metrics.autoPassAlternatives.count(it.actionType) }
+        }
+    }
+
     fun explore(start: Start, policySeed: Long, deadline: Long, metrics: GameplayMetrics, retain: Boolean): Trajectory {
         val random = Random(policySeed)
         var state = start.state
@@ -153,8 +210,10 @@ internal class NativeGameplay(private val services: EngineServices, private val 
         var first: GameAction? = null
         var growth = 0.0
         val records = mutableListOf<StepRecord>()
-        fun finish(stop: String, reason: String? = null) = Trajectory(stop, state, records, first, reason, growth / ln(10.0))
-        metrics.record(start.events)
+        val observation = if (request.recordTrajectories) TrajectoryObservation() else null
+        fun finish(stop: String, reason: String? = null) =
+            Trajectory(stop, state, records, first, reason, growth / ln(10.0), observation, if (retain) random.nextLong() else null)
+        metrics.record(start.events, observation)
         repeat(request.actions) {
             if (state.gameOver) return finish("TERMINAL")
             if (System.nanoTime() >= deadline) return finish("TIME_LIMIT")
@@ -166,7 +225,11 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             var affordable: Int? = null
             if (decision != null) {
                 val mark = System.nanoTime()
-                proposal = NativeSampling.decision(decision, random)
+                proposal = if (request.variant.combat && decision is CombatResolutionDecision) {
+                    val choices = combatChoices(state, decision)
+                    metrics.combatCandidateCounts.count(choices.size)
+                    if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
+                } else NativeSampling.decision(decision, random)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()
@@ -174,8 +237,10 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             } else {
                 val player = state.priorityPlayerId ?: return finish("NO_PRIORITY")
                 val mark = System.nanoTime()
-                val listed = enumerator.enumerate(state, player)
+                val mode = if (request.variant.fastOffers) EnumerationMode.ACTIONS_ONLY else EnumerationMode.FULL
+                val listed = enumerator.enumerate(state, player, mode)
                 metrics.enumerationNs += System.nanoTime() - mark
+                if (request.auditOffers) audit(state, player, listed, metrics)
                 val candidates = listed.filter { it.affordable }
                 offers = listed.size
                 affordable = candidates.size
@@ -204,7 +269,8 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             if (decision != null) metrics.decisionSubmitNs += transactionNs
             metrics.submitted++
             if (result.outcome !is Outcome.Rejected) metrics.accepted++
-            metrics.record(result.events)
+            observation?.let { it.submissions++ }
+            metrics.record(result.events, observation)
             if (retain) records += StepRecord(state.turnNumber, state.step, label, offers, affordable,
                 proposal.logChoices, action, result.outcome, result.events)
             state = result.state

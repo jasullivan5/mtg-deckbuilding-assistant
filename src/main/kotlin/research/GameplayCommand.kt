@@ -28,6 +28,24 @@ internal data class ControlBranch(
 )
 
 @Serializable
+private data class TrajectoryRecord(
+    val sample: Int,
+    val engineSeed: Long,
+    val policySeed: Long,
+    val stop: String,
+    val failure: String?,
+    val turn: Int,
+    val step: String,
+    val life: String,
+    val battlefieldSizes: String,
+    val winner: String?,
+    val submissions: Int,
+    val nativeEvents: Int,
+    val spells: Map<String, Int>,
+    val damageSources: Map<String, Int>
+)
+
+@Serializable
 private data class GameplayReport(
     val policy: String,
     val application: String,
@@ -67,7 +85,19 @@ private data class GameplayReport(
     val controlOfferCount: Int?,
     val controlBranches: List<ControlBranch>,
     val controlSampledRootActions: Int,
-    val traces: List<Trace>
+    val traces: List<Trace>,
+    val trajectories: List<TrajectoryRecord>,
+    val combatCandidateCounts: Map<Int, Int>,
+    val offerAudit: OfferAudit?
+)
+
+@Serializable
+private data class OfferAudit(
+    val windows: Int,
+    val stackWindows: Int,
+    val nativeAutoPassWindows: Int,
+    val nativeAutoPassWithAlternatives: Int,
+    val autoPassAlternatives: Map<String, Int>
 )
 
 internal fun gameplayCommand(
@@ -109,6 +139,7 @@ private fun runBatch(
     val rootActions = mutableSetOf<GameAction>()
     val growth = sortedMapOf<Int, Int>()
     val traces = mutableListOf<Trace>()
+    val trajectories = mutableListOf<TrajectoryRecord>()
     val specialTraceStops = mutableSetOf<String>()
     var samples = 0
     for (index in 0 until request.samples) {
@@ -132,11 +163,17 @@ private fun runBatch(
         metrics.lifePairs.count(life)
         metrics.boardPairs.count(battlefield)
         if (trajectory.stop == "TURN_LIMIT") metrics.horizonLifePairs.count(life)
-        if (state.gameOver) metrics.winners.count(state.winnerId?.let { "seat${start.players.indexOf(it) + 1}" } ?: "draw")
+        val winner = if (state.gameOver) state.winnerId?.let { "seat${start.players.indexOf(it) + 1}" } ?: "draw" else null
+        winner?.let(metrics.winners::count)
+        trajectory.observation?.let {
+            trajectories += TrajectoryRecord(index, engineSeed, policySeed, trajectory.stop, trajectory.failure,
+                state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources)
+        }
         metrics.outcomeKeys += outcomeKey(start, state, life, trajectory.stop)
         val special = when {
             trajectory.stop !in setOf("TURN_LIMIT", "TERMINAL") -> "incomplete"
             trajectory.stop == "TERMINAL" -> "terminal"
+            trajectory.steps.any { (it.submission as? SubmitDecision)?.response is CombatResolutionResponse } -> "combat-response"
             trajectory.steps.any { it.submission is SubmitDecision } -> "pending-response"
             else -> null
         }
@@ -146,7 +183,8 @@ private fun runBatch(
         }
     }
     return GameplayReport(
-        "native-offer-then-completion/v1", revision, EngineBuild.revision, request,
+        if (request.variant.combat) "native-offer-then-completion/combat-split-v1" else "native-offer-then-completion/v1",
+        revision, EngineBuild.revision, request,
         definitions.map { PhysicalDefinition(it.name, it.oracleId, it.metadata.scryfallId, it.setCode, it.metadata.collectorNumber) },
         "${System.getProperty("java.runtime.version")}, ${System.getProperty("os.name")} ${System.getProperty("os.arch")}, " +
             "${Runtime.getRuntime().availableProcessors()} JVM processors",
@@ -155,7 +193,11 @@ private fun runBatch(
         metrics.decisions, metrics.submitted, metrics.accepted, metrics.passOnly, metrics.offerCounts, metrics.affordableCounts,
         metrics.maxCandidateLog10, growth, metrics.actionKinds, metrics.decisionKinds, metrics.events, metrics.castCards,
         metrics.damage, metrics.stops, metrics.failureReasons, metrics.lifePairs, metrics.horizonLifePairs, metrics.boardPairs,
-        metrics.winners, metrics.openingKeys.size, metrics.outcomeKeys.size, controlOffers?.size, controls, rootActions.size, traces
+        metrics.winners, metrics.openingKeys.size, metrics.outcomeKeys.size, controlOffers?.size, controls, rootActions.size,
+        traces, trajectories, metrics.combatCandidateCounts, if (request.auditOffers) OfferAudit(
+            metrics.auditedWindows, metrics.auditedStackWindows, metrics.nativeAutoPassWindows,
+            metrics.nativeAutoPassWithAlternatives, metrics.autoPassAlternatives
+        ) else null
     )
 }
 
