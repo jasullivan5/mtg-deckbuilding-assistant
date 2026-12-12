@@ -316,6 +316,39 @@ class NativeGameplayTest : FunSpec({
         }
     }
 
+    test("a decision probe preserves original native play and isolates explicit siblings") {
+        val fixture = deckFixture("shock").copy(turns = 12, actions = 300, recordTrajectories = true,
+            variant = GameplayVariant.EXTENDED)
+        val native = runner(fixture)
+        val start = native.start(10_000)
+        val full = native.explore(start, 20_000, Long.MAX_VALUE, GameplayMetrics(), true)
+        val root = native.checkpoint(start, 20_000, GameplayMetrics(), true, branchable = true)
+        val probe = DecisionProbe(Random(30_000), 12)
+        native.advance(root, 12, Long.MAX_VALUE, GameplayMetrics(), probe = probe).stop shouldBe "DECISION_CHECKPOINT"
+        val choice = checkNotNull(probe.choice)
+        val fingerprint = stateDigest(root.state)
+        val prefix = root.submissions
+        val original = root.fork()
+        val restored = native.advance(original, 12, Long.MAX_VALUE, GameplayMetrics(), choice.original)
+        restored.steps.map { Triple(it.submission, it.outcome, it.events) } shouldBe
+            full.steps.map { Triple(it.submission, it.outcome, it.events) }
+        stateDigest(restored.state) shouldBe stateDigest(full.state)
+        original.random.nextLong() shouldBe full.policyMarker
+        val alternatives = listOf(null, 40_000L).map { seed ->
+            val sibling = root.fork(seed)
+            val result = native.advance(sibling, 12, Long.MAX_VALUE, GameplayMetrics(), choice.alternative)
+            result.steps.take(prefix) shouldBe root.records
+            result.steps[prefix].submission shouldBe choice.alternative
+            (sibling.submissions <= fixture.actions) shouldBe true
+            native.trace(start, result, 0, 10_000, 20_000, prefix, BranchLineage(1, seed)).replayed shouldBe true
+            result.steps[prefix]
+        }
+        alternatives.first() shouldBe alternatives.last()
+        stateDigest(root.state) shouldBe fingerprint
+        root.submissions shouldBe prefix
+        root.observation?.submissions shouldBe prefix
+    }
+
     test("different native submissions share an ordinary gameplay prefix and replay") {
         val fixture = deckFixture("shock").copy(turns = 12, recordTrajectories = true)
         val native = runner(fixture)
