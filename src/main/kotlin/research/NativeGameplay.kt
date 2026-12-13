@@ -166,7 +166,7 @@ internal class TrajectoryObservation(private val entryRequest: EntryEvidenceRequ
     }
 
     fun recordOffers(state: GameState, affordable: List<LegalAction>) {
-        producerOffers?.record(state, affordable, checkNotNull(entryRequest).producer)
+        producerOffers?.record(state, affordable, checkNotNull(entryRequest), submissions)
     }
 
     fun recordTransaction(turn: Int, stepAfter: Step, events: List<GameEvent>) {

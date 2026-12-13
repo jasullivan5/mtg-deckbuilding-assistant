@@ -2,8 +2,10 @@ package dev.mtg.assistant.scenarios
 
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
+import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ZoneKey
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.core.Keyword
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
@@ -383,6 +385,79 @@ class NativeGameplayTest : FunSpec({
                     "tokens=${tokens.map { it.entityId }} triggers=${triggers.map { it.abilityEntityId }} " +
                     "damage=${damage.sumOf { it.amount }} digest=${stateDigest(state)}")
             }
+        }
+    }
+
+    test("an ongoing haste grant makes the newly cast producer's activation available this turn") {
+        val producer = "Krenko, Mob Boss"
+        val control = "Raid Bombardment"
+        val request = GameplayRequest(listOf(listOf(producer, "Fervor", control, "Goblin Piker", "Impact Tremors") +
+            List(9) { "Mountain" }, List(14) { "Mountain" }))
+        val native = runner(request)
+        val start = native.start(617)
+        val (player, opponent) = start.players
+        var root = start.state.copy(activePlayerId = player, priorityPlayerId = player,
+            phase = Step.PRECOMBAT_MAIN.phase, step = Step.PRECOMBAT_MAIN)
+        fun put(state: GameState, name: String, zone: Zone): GameState {
+            val id = state.entities.keys.first { state.cardName(it) == name && state.logicalZone(it) in
+                listOf(ZoneKey(player, Zone.HAND), ZoneKey(player, Zone.LIBRARY)) }
+            val from = checkNotNull(state.logicalZone(id))
+            val to = ZoneKey(player, zone)
+            return if (from == to) state else state.moveToZone(id, from, to)
+        }
+        repeat(7) { root = put(root, "Mountain", Zone.BATTLEFIELD) }
+        root = put(root, "Goblin Piker", Zone.BATTLEFIELD)
+        root = put(root, "Impact Tremors", Zone.BATTLEFIELD)
+        root = put(root, producer, Zone.HAND)
+        val source = root.getHand(player).single { root.cardName(it) == producer }
+        val shared = stateDigest(root)
+        for (enabler in listOf(control, "Fervor")) {
+            var state = put(root, enabler, Zone.HAND)
+            var submissions = 0
+            fun submit(action: GameAction) {
+                val next = native.execute(state, action)
+                next.error shouldBe null
+                submissions++
+                state = next.state
+            }
+            fun resolve() {
+                repeat(24) {
+                    val pending = state.pendingDecision
+                    if (pending is OrderTriggersDecision) {
+                        submit(SubmitDecision(pending.playerId, TriggerOrderResponse(pending.id, pending.triggers.indices.toList())))
+                    } else if (state.stack.isNotEmpty() && pending == null) {
+                        submit(PassPriority(checkNotNull(state.priorityPlayerId)))
+                    }
+                }
+                state.pendingDecision shouldBe null
+                state.stack.isEmpty() shouldBe true
+            }
+            submit(CastSpell(player, state.getHand(player).single { state.cardName(it) == enabler }))
+            resolve()
+            submit(CastSpell(player, source))
+            resolve()
+            state.turnNumber shouldBe root.turnNumber
+            state.projectedState.hasKeyword(source, Keyword.HASTE) shouldBe (enabler == "Fervor")
+            val lifeBefore = state.life(opponent)
+            val offers = native.rootOffers(start.copy(state = state)).filter { it.affordable }
+            val monitor = ProducerOffers()
+            monitor.record(state, offers, EntryEvidenceRequest(producer, "Impact Tremors", "Goblin Token",
+                includeProducerLifecycle = true, contextPermanent = "Fervor"), submissions)
+            val legal = offers.singleOrNull { (it.action as? ActivateAbility)?.sourceId == source }
+            (legal != null) shouldBe (enabler == "Fervor")
+            if (legal != null) {
+                val context = checkNotNull(monitor.activationContexts).single()
+                context.sourceId shouldBe source
+                context.haste shouldBe true
+                context.permanents.map(state::cardName) shouldBe listOf("Fervor")
+                submit(legal.action)
+                resolve()
+            } else monitor.activationContexts shouldBe null
+            val damage = lifeBefore - state.life(opponent)
+            damage shouldBe if (legal == null) 0 else 2
+            stateDigest(root) shouldBe shared
+            println("enabler control permanent=$enabler turn=${state.turnNumber} source=$source " +
+                "affordable=${legal != null} additionalDamage=$damage digest=${stateDigest(state)}")
         }
     }
 

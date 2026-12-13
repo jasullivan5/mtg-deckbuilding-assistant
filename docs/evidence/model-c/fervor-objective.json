@@ -1,0 +1,18 @@
+{
+  "commander": "Torbran, Thane of Red Fell",
+  "terms": [
+    {
+      "role": "INCLUDE",
+      "component": {
+        "type": "configured",
+        "configuration": {
+          "type": "keywords",
+          "capability": "HASTE",
+          "modification": "GRANT",
+          "recipient": "CONTROLLED",
+          "duration": "ONGOING"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,951 @@
+{
+  "discovery": {
+    "card": {
+      "index": 7031,
+      "card": "Fervor",
+      "identity": {
+        "key": "native:WTH:99:Fervor",
+        "nativeOracleId": null,
+        "setCode": "WTH",
+        "collectorNumber": "99",
+        "nativePrintingId": null,
+        "joinLimitation": "No unique native Oracle identity is available. This root remains separate."
+      },
+      "scope": "ELIGIBLE",
+      "status": "CONFIRMED",
+      "components": [
+        {
+          "termIndex": 0,
+          "verdict": "MATCH",
+          "reason": "An existing focused objective pathway qualifies.",
+          "paths": [
+            {
+              "face": "front",
+              "actionId": "Fervor|front|script.staticAbilities[0]",
+              "abilityPath": "script.staticAbilities[0]",
+              "branch": "KEYWORD_MODIFICATION",
+              "verdict": "MATCH",
+              "operation": "GRANT_KEYWORD",
+              "costOrEffect": "STATIC"
+            }
+          ],
+          "unsupportedRecords": 1,
+          "attribute": null,
+          "pathCount": 1
+        }
+      ],
+      "colorIdentity": [
+        "RED"
+      ],
+      "commanderLegality": "MATCH",
+      "deckEligibility": "MATCH",
+      "recordedQualification": null
+    },
+    "eligibility": {
+      "card": "Fervor",
+      "format": "MATCH",
+      "deck": "MATCH",
+      "identity": [
+        "RED"
+      ],
+      "reason": "format from verified source legalFormats; identity must be a full subset of [RED]",
+      "provenance": {
+        "origin": "UPSTREAM_ARGENTUM",
+        "source": "https://github.com/jasullivan5/argentum-engine/tree/67524460605edf4fc8113f1588b886f911480449",
+        "verifiedAt": null
+      },
+      "effectiveMetadata": null
+    },
+    "typeLine": "Enchantment",
+    "oracleText": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+    "source": "https://github.com/jasullivan5/argentum-engine/blob/67524460605edf4fc8113f1588b886f911480449/mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/wth/cards/Fervor.kt",
+    "translationAssurance": null,
+    "focused": [
+      {
+        "termIndex": 0,
+        "objective": "modify-creature-keyword",
+        "results": [
+          {
+            "card": "Fervor",
+            "identifier": "WTH:99:Fervor",
+            "face": "front",
+            "actionId": "Fervor|front|script.staticAbilities[0]",
+            "abilityPath": "script.staticAbilities[0]",
+            "branch": "KEYWORD_MODIFICATION",
+            "verdict": "MATCH",
+            "operation": "GRANT_KEYWORD",
+            "costOrEffect": "STATIC",
+            "affectedScope": "creature you control",
+            "prerequisites": [
+              "The static ability must be active and the recipient must qualify."
+            ],
+            "dependency": null,
+            "nativeOperation": {
+              "type": "GrantKeyword",
+              "keyword": "HASTE",
+              "filter": {
+                "baseFilter": {
+                  "cardPredicates": [
+                    {
+                      "type": "IsCreature"
+                    }
+                  ],
+                  "controllerPredicate": {
+                    "type": "ControlledByYou"
+                  }
+                }
+              }
+            },
+            "decisions": [
+              {
+                "stage": "keyword-identity",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "Haste"
+              },
+              {
+                "stage": "keyword-change",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "Native instruction grants the capability."
+              },
+              {
+                "stage": "keyword-recipient",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "creature you control"
+              },
+              {
+                "stage": "keyword-duration",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "Ongoing while the static ability remains active."
+              },
+              {
+                "stage": "keyword-activation",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "Native activation restrictions and any source-consuming cost must allow the contribution."
+              },
+              {
+                "stage": "keyword-branch",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "Native action and branch prerequisites apply."
+              },
+              {
+                "stage": "keyword-active-condition",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "The instruction has no separate ongoing condition."
+              },
+              {
+                "stage": "keyword-native-path",
+                "verdict": "MATCH",
+                "basis": "MECHANICAL",
+                "reason": "Native instruction at script.staticAbilities[0]."
+              }
+            ],
+            "sourceReferences": [
+              "https://github.com/jasullivan5/argentum-engine/blob/67524460605edf4fc8113f1588b886f911480449/mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/wth/cards/Fervor.kt",
+              "native:front.script.staticAbilities[0]"
+            ],
+            "commanderLegality": "MATCH",
+            "deckEligibility": "MATCH",
+            "interpretation": "STRUCTURAL_POTENTIAL_NOT_GAMEPLAY_VERIFIED",
+            "contributionClassification": "KEYWORD_MODIFICATION",
+            "controllerCompatibility": "UNKNOWN",
+            "nontokenCompatibility": "UNKNOWN",
+            "provenance": {
+              "origin": "UPSTREAM_ARGENTUM",
+              "source": "https://github.com/jasullivan5/argentum-engine/tree/67524460605edf4fc8113f1588b886f911480449",
+              "verifiedAt": null
+            },
+            "enablingRelationship": "UNRESOLVED",
+            "mechanicalCompatibility": "MATCH",
+            "policyAcceptance": "MATCH",
+            "mechanicalCapability": null,
+            "circumstances": null,
+            "strategicDesirability": "NOT_EVALUATED",
+            "localSupport": null,
+            "stateEntry": null,
+            "keywordOperation": {
+              "path": "script.staticAbilities[0]",
+              "change": "GRANT",
+              "nativeKeyword": "HASTE",
+              "capability": "Haste",
+              "recipient": "BATTLEFIELD_GROUP",
+              "targetRequirementId": null,
+              "groupRecipientId": null,
+              "expiry": null,
+              "ongoingConditionPath": null,
+              "branchSupport": "MATCH",
+              "applicationCheckpoint": "STATIC_WHILE_ACTIVE"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "id": "Fervor|front|script",
+            "card": "Fervor",
+            "face": "front",
+            "path": "script",
+            "prerequisites": [],
+            "native": {
+              "staticAbilities": [
+                {
+                  "type": "GrantKeyword",
+                  "keyword": "HASTE",
+                  "filter": {
+                    "baseFilter": {
+                      "cardPredicates": [
+                        {
+                          "type": "IsCreature"
+                        }
+                      ],
+                      "controllerPredicate": {
+                        "type": "ControlledByYou"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "associatedActionId": null
+          },
+          {
+            "id": "Fervor|front|script.staticAbilities[0]",
+            "card": "Fervor",
+            "face": "front",
+            "path": "script.staticAbilities[0]",
+            "prerequisites": [],
+            "native": {
+              "type": "GrantKeyword",
+              "keyword": "HASTE",
+              "filter": {
+                "baseFilter": {
+                  "cardPredicates": [
+                    {
+                      "type": "IsCreature"
+                    }
+                  ],
+                  "controllerPredicate": {
+                    "type": "ControlledByYou"
+                  }
+                }
+              }
+            },
+            "associatedActionId": null,
+            "keywordOperations": [
+              {
+                "path": "script.staticAbilities[0]",
+                "change": "GRANT",
+                "nativeKeyword": "HASTE",
+                "capability": "Haste",
+                "recipient": "BATTLEFIELD_GROUP",
+                "targetRequirementId": null,
+                "groupRecipientId": null,
+                "expiry": null,
+                "ongoingConditionPath": null,
+                "branchSupport": "MATCH",
+                "applicationCheckpoint": "STATIC_WHILE_ACTIVE"
+              }
+            ]
+          }
+        ],
+        "facts": [],
+        "structuralSupport": [
+          {
+            "card": "Fervor",
+            "face": "front",
+            "path": "script.staticAbilities[0]",
+            "nativeType": "GrantKeyword",
+            "status": "UNSUPPORTED",
+            "reason": "Static ability not interpreted for this objective",
+            "actionId": "Fervor|front|script.staticAbilities[0]"
+          }
+        ],
+        "unsupported": [
+          {
+            "card": "Fervor",
+            "face": "front",
+            "path": "script.staticAbilities[0]",
+            "nativeType": "com.wingedsheep.sdk.scripting.GrantKeyword",
+            "reason": "Static ability not interpreted for this objective",
+            "actionId": "Fervor|front|script.staticAbilities[0]"
+          }
+        ],
+        "eventOutcomes": [],
+        "selfReturns": [],
+        "conditionalArrivals": [],
+        "stateDependencies": [],
+        "limitations": [
+          "Format legality uses pinned native values plus explicitly reviewed source-bound corrections. Unresolved legality is UNKNOWN and excluded.",
+          "Single, fixed-identity commanders supported through native eligibility. Pairs, pre-game chosen colors, newer Vehicle/Spacecraft commander forms, and special construction exceptions are unsupported.",
+          "No whole-deck size, singleton, companion, or outside-game validation is performed by a candidate discovery query.",
+          "Full identity uses native identity plus alternative faces; conventional color search is not used for eligibility.",
+          "MATCH means structural potential given stated prerequisites, not a guaranteed legal action or a gameplay-verified death. Replacement, prevention, indestructibility, resource and timing state can change outcomes.",
+          "Unknown filters, conditions, targets, costs, effects and keyword-granted abilities remain in diagnostics; no claim of exhaustive catalog recall.",
+          "Death enhancement covers positive condition gates with identifiable removal improvement, death-triggered removal, native conditional magnitudes, activation discounts, and supported self-cast morbid discounts. Other relationships remain UNKNOWN.",
+          "Back/flip aliases are excluded from card counts; alternative face scripts remain attached to the physical card. Some native layouts expose overlapping scripts; paths identify the exact authored representations.",
+          "No card-name matching or Oracle-text matching is used by mechanical extraction. Native commander designation and the unsupported chosen-color selection guard are the only text-based eligibility checks.",
+          "Each contribution must qualify for the same exact keyword, change, recipient and duration.",
+          "Current battlefield membership, conditions and the projected outcome depend on native execution.",
+          "Keyword counters, attached-host eligibility and parameterized keyword families remain outside confirmed coverage."
+        ],
+        "configuration": {
+          "type": "keywords",
+          "capability": "HASTE",
+          "modification": "GRANT",
+          "recipient": "CONTROLLED",
+          "duration": "ONGOING"
+        },
+        "objectiveKey": "keywords:HASTE:GRANT:CONTROLLED:ONGOING"
+      }
+    ],
+    "sha256": "9c06bd158a7ea3ba657b6d391cf685288c00c473923098cac0df90c12343240b"
+  },
+  "definitions": {
+    "Mountain": {
+      "name": "Mountain",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "324"
+    },
+    "Evolving Wilds": {
+      "name": "Evolving Wilds",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "228"
+    },
+    "Impact Tremors": {
+      "name": "Impact Tremors",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DTK",
+      "collector": "140"
+    },
+    "Krenko, Mob Boss": {
+      "name": "Krenko, Mob Boss",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M13",
+      "collector": "138"
+    },
+    "Mogg Fanatic": {
+      "name": "Mogg Fanatic",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "190"
+    },
+    "Fervor": {
+      "name": "Fervor",
+      "oracleId": null,
+      "printingId": null,
+      "set": "WTH",
+      "collector": "99"
+    },
+    "Goblin Piker": {
+      "name": "Goblin Piker",
+      "oracleId": null,
+      "printingId": null,
+      "set": "P02",
+      "collector": "102"
+    },
+    "Raging Goblin": {
+      "name": "Raging Goblin",
+      "oracleId": null,
+      "printingId": null,
+      "set": "POR",
+      "collector": "145"
+    },
+    "Shock": {
+      "name": "Shock",
+      "oracleId": null,
+      "printingId": null,
+      "set": "STH",
+      "collector": "98"
+    },
+    "Hill Giant": {
+      "name": "Hill Giant",
+      "oracleId": null,
+      "printingId": null,
+      "set": "LEA",
+      "collector": "157"
+    },
+    "Raid Bombardment": {
+      "name": "Raid Bombardment",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "161"
+    }
+  },
+  "contrasts": {
+    "A": {
+      "arrivalsInBoth": 9,
+      "offerOnlyWithRaid": 0,
+      "offerOnlyWithFervor": 1,
+      "offerInBoth": 7,
+      "earlierOfferWithFervor": 0,
+      "earlierOfferWithRaid": 0,
+      "productionOnlyWithRaid": 0,
+      "productionOnlyWithFervor": 1
+    },
+    "B": {
+      "arrivalsInBoth": 12,
+      "offerOnlyWithRaid": 0,
+      "offerOnlyWithFervor": 1,
+      "offerInBoth": 9,
+      "earlierOfferWithFervor": 4,
+      "earlierOfferWithRaid": 0,
+      "productionOnlyWithRaid": 0,
+      "productionOnlyWithFervor": 0
+    }
+  },
+  "witnessComparisons": {
+    "witness-94003-producer": true,
+    "witness-94007-producer": true
+  },
+  "witnesses": {
+    "both:producedTokenAttackedOnEntryTurn": {
+      "label": "B-both",
+      "sample": 9,
+      "engineSeed": 94009,
+      "policySeed": 104009,
+      "stop": "TERMINAL",
+      "failure": null,
+      "life": "17/0",
+      "trace": "a99c1de61db4d19b8ff66b68b935d96d3649b9d844d74152ee50404d1a5501da",
+      "detail": {
+        "turn": 14,
+        "submission": 306,
+        "spell": "e62",
+        "owner": "e0",
+        "tokens": [
+          "e63",
+          "e64"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e3",
+            "id": "e65"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e66"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e62",
+          "sourceId": "e25",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 14,
+          "submission": 302,
+          "stepAfter": "PRECOMBAT_MAIN"
+        },
+        "singleResolution": true,
+        "status": "complete",
+        "linked": [
+          {
+            "id": "e65",
+            "sourceId": "e3",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 14,
+            "submission": 310
+          },
+          {
+            "id": "e66",
+            "sourceId": "e3",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 14,
+            "submission": 308
+          }
+        ],
+        "combat": [
+          {
+            "sourceId": "e64",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 16,
+            "submission": 383
+          }
+        ],
+        "sameTurnAttackers": [
+          "e63"
+        ]
+      }
+    },
+    "both:sameTurnActivation": {
+      "label": "pilot-both",
+      "sample": 14,
+      "engineSeed": 92014,
+      "policySeed": 102014,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "13/18",
+      "detail": {
+        "activation": {
+          "id": "e60",
+          "sourceId": "e13",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 18,
+          "submission": 412,
+          "stepAfter": "PRECOMBAT_MAIN"
+        },
+        "offer": {
+          "turn": 18,
+          "afterSubmissions": 411,
+          "sourceId": "e13",
+          "haste": true,
+          "permanents": [
+            "e19"
+          ],
+          "enteredAt": 411
+        },
+        "production": {
+          "turn": 18,
+          "submission": 414,
+          "spell": "e60",
+          "owner": "e0",
+          "tokens": [
+            "e61"
+          ],
+          "triggers": [],
+          "isolated": true,
+          "origin": {
+            "id": "e60",
+            "sourceId": "e13",
+            "player": "e0",
+            "costsTap": true,
+            "tapped": true,
+            "turn": 18,
+            "submission": 412,
+            "stepAfter": "PRECOMBAT_MAIN"
+          },
+          "singleResolution": true,
+          "status": "noObservedTrigger",
+          "linked": [],
+          "combat": [],
+          "sameTurnAttackers": []
+        }
+      }
+    },
+    "both:hasteAttack": {
+      "label": "A-both",
+      "sample": 7,
+      "engineSeed": 93007,
+      "policySeed": 103007,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "11/9",
+      "trace": "09410f1c970c20497148a7f381059f444df6311139804c694f39d6b1ed3ea486",
+      "detail": {
+        "turn": 10,
+        "attackSubmission": 228,
+        "fervor": {
+          "entityId": "e18",
+          "submission": 219
+        },
+        "attacker": {
+          "entityId": "e8",
+          "entityName": "Mogg Fanatic",
+          "submission": 223
+        }
+      }
+    },
+    "enabler:hasteAttack": {
+      "label": "A-enabler",
+      "sample": 7,
+      "engineSeed": 93007,
+      "policySeed": 103007,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "11/9",
+      "trace": "048e01093706f43c882d0180efd06f45cf4e1108ee098a7c79a060da66188bd6",
+      "detail": {
+        "turn": 10,
+        "attackSubmission": 228,
+        "fervor": {
+          "entityId": "e18",
+          "submission": 219
+        },
+        "attacker": {
+          "entityId": "e8",
+          "entityName": "Mogg Fanatic",
+          "submission": 223
+        }
+      }
+    },
+    "neither:raidWithOtherAttacker": {
+      "label": "A-neither",
+      "sample": 7,
+      "engineSeed": 93007,
+      "policySeed": 103007,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "11/6",
+      "trace": "9ca90a33a8207460204b9ec315cfdea582f34eab12f709a78b8aa8f557ba08b5",
+      "detail": {
+        "turn": 12,
+        "submission": 282,
+        "attacker": "e16",
+        "attackerName": "Goblin Piker",
+        "fromKrenko": false,
+        "trigger": {
+          "sourceId": "e18",
+          "abilityEntityId": "e59"
+        },
+        "damage": {
+          "sourceId": "e18",
+          "targetId": "e1",
+          "amount": 1
+        }
+      }
+    },
+    "producer:raidWithOtherAttacker": {
+      "label": "A-producer",
+      "sample": 7,
+      "engineSeed": 93007,
+      "policySeed": 103007,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "11/6",
+      "trace": "f434413001e0bdc4d0f8b504a5f4fa2d42cdcf18a63f8c9dd6b8fe9bd07f456e",
+      "detail": {
+        "turn": 12,
+        "submission": 282,
+        "attacker": "e16",
+        "attackerName": "Goblin Piker",
+        "fromKrenko": false,
+        "trigger": {
+          "sourceId": "e18",
+          "abilityEntityId": "e59"
+        },
+        "damage": {
+          "sourceId": "e18",
+          "targetId": "e1",
+          "amount": 1
+        }
+      }
+    },
+    "both:bodyAttackedOnEntryTurn": {
+      "label": "B-both",
+      "sample": 3,
+      "engineSeed": 94003,
+      "policySeed": 104003,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "19/11",
+      "detail": {
+        "body": {
+          "entityId": "e27",
+          "entityName": "Krenko, Mob Boss",
+          "submission": 354
+        },
+        "attack": {
+          "turn": 16,
+          "submission": 359,
+          "attackers": [
+            "e27"
+          ]
+        },
+        "tapOffer": {
+          "turn": 16,
+          "afterSubmissions": 354,
+          "sourceId": "e27",
+          "haste": true,
+          "permanents": [
+            "e16"
+          ],
+          "enteredAt": 354
+        }
+      }
+    },
+    "both:interruptedPayoff": {
+      "label": "B-both",
+      "sample": 9,
+      "engineSeed": 94009,
+      "policySeed": 104009,
+      "stop": "TERMINAL",
+      "failure": null,
+      "life": "17/0",
+      "trace": "a99c1de61db4d19b8ff66b68b935d96d3649b9d844d74152ee50404d1a5501da",
+      "detail": {
+        "turn": 20,
+        "submission": 491,
+        "spell": "e85",
+        "owner": "e0",
+        "tokens": [
+          "e86",
+          "e87",
+          "e88",
+          "e89",
+          "e90",
+          "e91",
+          "e92",
+          "e93",
+          "e94",
+          "e95"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e3",
+            "id": "e96"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e97"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e98"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e99"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e100"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e101"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e102"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e103"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e104"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e105"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e85",
+          "sourceId": "e25",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 20,
+          "submission": 488,
+          "stepAfter": "UPKEEP"
+        },
+        "singleResolution": true,
+        "status": "incomplete",
+        "linked": [
+          {
+            "id": "e104",
+            "sourceId": "e3",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 20,
+            "submission": 496
+          },
+          {
+            "id": "e105",
+            "sourceId": "e3",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 20,
+            "submission": 493
+          }
+        ],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    },
+    "enabler:bodyAttackedOnEntryTurn": {
+      "label": "B-enabler",
+      "sample": 3,
+      "engineSeed": 94003,
+      "policySeed": 104003,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "17/11",
+      "detail": {
+        "body": {
+          "entityId": "e27",
+          "entityName": "Hill Giant",
+          "submission": 354
+        },
+        "attack": {
+          "turn": 16,
+          "submission": 362,
+          "attackers": [
+            "e27"
+          ]
+        }
+      }
+    },
+    "producer:interruptedPayoff": {
+      "label": "B-producer",
+      "sample": 9,
+      "engineSeed": 94009,
+      "policySeed": 104009,
+      "stop": "TERMINAL",
+      "failure": null,
+      "life": "17/0",
+      "trace": "1450f89ffea26029b6c64a7e7e90cb0ec9872d1f14929cc518fa5de557a9c6b8",
+      "detail": {
+        "turn": 20,
+        "submission": 508,
+        "spell": "e91",
+        "owner": "e0",
+        "tokens": [
+          "e92",
+          "e93",
+          "e94",
+          "e95",
+          "e96",
+          "e97",
+          "e98",
+          "e99",
+          "e100",
+          "e101",
+          "e102",
+          "e103"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e3",
+            "id": "e104"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e105"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e106"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e107"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e108"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e109"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e110"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e111"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e112"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e113"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e114"
+          },
+          {
+            "sourceId": "e3",
+            "id": "e115"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e91",
+          "sourceId": "e25",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 20,
+          "submission": 502,
+          "stepAfter": "UPKEEP"
+        },
+        "singleResolution": true,
+        "status": "incomplete",
+        "linked": [
+          {
+            "id": "e115",
+            "sourceId": "e3",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 20,
+            "submission": 511
+          }
+        ],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    },
+    "producer:raidWithKrenkoToken": {
+      "label": "witness-94003-producer",
+      "sample": 0,
+      "engineSeed": 94003,
+      "policySeed": 104003,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "19/13",
+      "trace": "4b2441410564c576d224bfc3bf5bd7ad364ee02002dbdc32d774c0ef04bd7860",
+      "detail": {
+        "turn": 20,
+        "submission": 479,
+        "attacker": "e62",
+        "attackerName": "Goblin Token",
+        "fromKrenko": true,
+        "trigger": {
+          "sourceId": "e16",
+          "abilityEntityId": "e69"
+        },
+        "damage": {
+          "sourceId": "e16",
+          "targetId": "e1",
+          "amount": 1
+        }
+      }
+    }
+  },
+  "runs": {
+    "pilot-both": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":4804677300,"enumerationNs":1943482300,"processNs":2791562600,"traceReplayNs":0,"heapPeakBytes":540025880,"samplesStarted":16,"submitted":8087,"accepted":8087,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":92000,"policySeed":102000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":16,"seconds":75,"turns":20,"actions":960},"long":16,"horizonSeat1LifeMean":9.8125,"horizonSeat2LifeMean":15.625,"bodyCastOfferParents":9,"bodyArrivalParents":4,"fervorArrivalParents":9,"fervorCoPresenceParents":2,"activationOfferParents":4,"firstActivationOfferTurnMean":18,"sameTurnNativeOfferParents":1,"sameTurnFervorOfferParents":1,"sameTurnFervorActivationParents":1,"activationParents":4,"unresolvedActivations":0,"producingParents":4,"firstProductionTurnMean":18,"producedTokens":9,"chainStatuses":{"complete":6,"incomplete":0,"ambiguous":0,"noObservedTrigger":2,"noProduction":0},"linkedDamage":10,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":2,"tokenCombatParents":2,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":27,"replays":[],"rawBytes":208776,"sha256":"9d6882e354ae00bc43c0bdd22c509f8b4af66a620fbcc49b7ec9b8b5a09571c6"},
+    "pilot-enabler": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5284586100,"enumerationNs":2080450100,"processNs":3125341700,"traceReplayNs":0,"heapPeakBytes":507824008,"samplesStarted":16,"submitted":8033,"accepted":8033,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":92000,"policySeed":102000,"entryEvidence":{"producer":"Hill Giant","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":16,"seconds":75,"turns":20,"actions":960},"long":16,"horizonSeat1LifeMean":9.75,"horizonSeat2LifeMean":16.1875,"bodyCastOfferParents":9,"bodyArrivalParents":4,"fervorArrivalParents":8,"fervorCoPresenceParents":1,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":17,"replays":[],"rawBytes":151195,"sha256":"57795c8c1638b841659689eaffdbdfdd9e299fd314e2f0ba39b0fc447f80f9e6"},
+    "pilot-neither": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5959861300,"enumerationNs":2402167000,"processNs":3432172700,"traceReplayNs":0,"heapPeakBytes":508353952,"samplesStarted":16,"submitted":8044,"accepted":8044,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":92000,"policySeed":102000,"entryEvidence":{"producer":"Hill Giant","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":16,"seconds":75,"turns":20,"actions":960},"long":16,"horizonSeat1LifeMean":9.875,"horizonSeat2LifeMean":15.9375,"bodyCastOfferParents":9,"bodyArrivalParents":4,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":1,"raidDamage":1,"tremorsDamage":17,"replays":[],"rawBytes":134938,"sha256":"23125ed13bd31b6b4b202870c01cfbdadcaeacac99070ed5a5aa70901a1b4126"},
+    "pilot-producer": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5225104500,"enumerationNs":2152583000,"processNs":2991118500,"traceReplayNs":0,"heapPeakBytes":539543008,"samplesStarted":16,"submitted":8080,"accepted":8080,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":92000,"policySeed":102000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":16,"seconds":75,"turns":20,"actions":960},"long":16,"horizonSeat1LifeMean":9.8125,"horizonSeat2LifeMean":15.375,"bodyCastOfferParents":9,"bodyArrivalParents":4,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":4,"firstActivationOfferTurnMean":18.5,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":4,"unresolvedActivations":0,"producingParents":4,"firstProductionTurnMean":18.5,"producedTokens":9,"chainStatuses":{"complete":6,"incomplete":0,"ambiguous":0,"noObservedTrigger":1,"noProduction":0},"linkedDamage":12,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":1,"raidDamageParents":2,"raidDamage":3,"tremorsDamage":29,"replays":[],"rawBytes":182094,"sha256":"1671c62a4787e43ab8997f99cedb9a9af9a416116fa43d76e69d146a70281dbc"},
+    "pilot-warmup": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5927352900,"enumerationNs":2379905800,"processNs":3235855000,"traceReplayNs":0,"heapPeakBytes":528482304,"samplesStarted":8,"submitted":4041,"accepted":4041,"stops":{"TURN_LIMIT":8},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":92000,"policySeed":102000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":8,"seconds":75,"turns":20,"actions":960},"long":8,"horizonSeat1LifeMean":8.625,"horizonSeat2LifeMean":16.5,"bodyCastOfferParents":4,"bodyArrivalParents":0,"fervorArrivalParents":5,"fervorCoPresenceParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":7,"replays":[],"rawBytes":69267,"sha256":"41d91507be55727239b7ddf26cf8312588e62b00a77476184c27bd77c00e1f3c"},
+    "A-both": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":14918617500,"enumerationNs":5831336900,"processNs":7957847300,"traceReplayNs":920742800,"heapPeakBytes":550113824,"samplesStarted":48,"submitted":23979,"accepted":23979,"stops":{"TERMINAL":1,"TURN_LIMIT":46,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat2":1},"request":{"engineSeed":93000,"policySeed":103000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":46,"horizonSeat1LifeMean":10.543478260869565,"horizonSeat2LifeMean":16.934782608695652,"bodyCastOfferParents":20,"bodyArrivalParents":9,"fervorArrivalParents":18,"fervorCoPresenceParents":2,"activationOfferParents":8,"firstActivationOfferTurnMean":17.375,"sameTurnNativeOfferParents":1,"sameTurnFervorOfferParents":1,"sameTurnFervorActivationParents":1,"activationParents":8,"unresolvedActivations":0,"producingParents":8,"firstProductionTurnMean":17.375,"producedTokens":22,"chainStatuses":{"complete":12,"incomplete":0,"ambiguous":0,"noObservedTrigger":3,"noProduction":0},"linkedDamage":22,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":1,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":56,"replays":[{"sample":0,"engineSeed":93000,"policySeed":103000,"finalStateSha256":"b2e52d38322b33a951e026d68adf174af79b6283ca4d4c18e6a236dcf2e32b07","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":93001,"policySeed":103001,"finalStateSha256":"7eee20e5f8a8244cc99605031b5db0ce241d14b5913274ceeb9031d8a2936d3b","replayed":true,"extractMatched":true},{"sample":7,"engineSeed":93007,"policySeed":103007,"finalStateSha256":"09410f1c970c20497148a7f381059f444df6311139804c694f39d6b1ed3ea486","replayed":true,"extractMatched":true},{"sample":15,"engineSeed":93015,"policySeed":103015,"finalStateSha256":"48bfb4c911854d3f0c0962fb0350134400a66e2d543e5b14b50c60751dcc21bb","replayed":true,"extractMatched":true},{"sample":47,"engineSeed":93047,"policySeed":103047,"finalStateSha256":"59da5c78c7b61a279ce812f5c1b9d30cbc44c8eba1f3760dc4dae9b955fcaeb4","replayed":true,"extractMatched":true}],"rawBytes":2680532,"sha256":"e5c59334e2f729d59dd1ba451105902eb624c6a70c54ddc2f31b9301172ab806"},
+    "A-enabler": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":14980597800,"enumerationNs":5890796400,"processNs":8256081700,"traceReplayNs":607555900,"heapPeakBytes":534257344,"samplesStarted":48,"submitted":23991,"accepted":23991,"stops":{"TURN_LIMIT":48},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":93000,"policySeed":103000,"entryEvidence":{"producer":"Hill Giant","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":48,"horizonSeat1LifeMean":10.479166666666666,"horizonSeat2LifeMean":16.854166666666668,"bodyCastOfferParents":20,"bodyArrivalParents":9,"fervorArrivalParents":19,"fervorCoPresenceParents":3,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":35,"replays":[{"sample":0,"engineSeed":93000,"policySeed":103000,"finalStateSha256":"d5a2dbec57f505cedec3f5c85f4ee62eb861fd36b5e4600f5d863ec076184f7c","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":93001,"policySeed":103001,"finalStateSha256":"617b6518b14d401fb08e707c9d1510548eba7d57f94001afc9ffd6be97ceba1f","replayed":true,"extractMatched":true},{"sample":7,"engineSeed":93007,"policySeed":103007,"finalStateSha256":"048e01093706f43c882d0180efd06f45cf4e1108ee098a7c79a060da66188bd6","replayed":true,"extractMatched":true}],"rawBytes":1674740,"sha256":"ac3628e77d171968f0c298b142d560e13dd71a4ec3b34a2630e9d09d6c8377e7"},
+    "A-neither": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":17033227500,"enumerationNs":6498813300,"processNs":9387621500,"traceReplayNs":843681500,"heapPeakBytes":515828016,"samplesStarted":48,"submitted":24013,"accepted":24013,"stops":{"TURN_LIMIT":48},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":93000,"policySeed":103000,"entryEvidence":{"producer":"Hill Giant","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":48,"horizonSeat1LifeMean":10.4375,"horizonSeat2LifeMean":16.8125,"bodyCastOfferParents":19,"bodyArrivalParents":10,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":4,"raidDamage":6,"tremorsDamage":39,"replays":[{"sample":0,"engineSeed":93000,"policySeed":103000,"finalStateSha256":"adac37fbd8f6cad8e596811b93e1b0e3877c44ff448c312f702dbe443b37241c","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":93001,"policySeed":103001,"finalStateSha256":"dd6ad43c04101df387587678239adb4aa5b67bbd50d76a866bf57aa186b5bf89","replayed":true,"extractMatched":true},{"sample":7,"engineSeed":93007,"policySeed":103007,"finalStateSha256":"9ca90a33a8207460204b9ec315cfdea582f34eab12f709a78b8aa8f557ba08b5","replayed":true,"extractMatched":true}],"rawBytes":1647090,"sha256":"7d37b30953d8b96e25434f04cf5e442e6b6706b4bd0f51ce1fe49641b6680772"},
+    "A-producer": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":15713854200,"enumerationNs":6170708200,"processNs":8386356000,"traceReplayNs":919279200,"heapPeakBytes":526881616,"samplesStarted":48,"submitted":23995,"accepted":23995,"stops":{"TERMINAL":1,"TURN_LIMIT":46,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat2":1},"request":{"engineSeed":93000,"policySeed":103000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":46,"horizonSeat1LifeMean":10.5,"horizonSeat2LifeMean":16.91304347826087,"bodyCastOfferParents":19,"bodyArrivalParents":10,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":7,"firstActivationOfferTurnMean":17,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":7,"unresolvedActivations":0,"producingParents":7,"firstProductionTurnMean":17,"producedTokens":21,"chainStatuses":{"complete":11,"incomplete":0,"ambiguous":0,"noObservedTrigger":3,"noProduction":0},"linkedDamage":21,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":1,"raidDamageParents":4,"raidDamage":6,"tremorsDamage":59,"replays":[{"sample":0,"engineSeed":93000,"policySeed":103000,"finalStateSha256":"4a997d593bd16073377fad4163c0140edaf6decdade7573815487fcea7b6e378","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":93001,"policySeed":103001,"finalStateSha256":"ac75efdbd63e241d79317d2b0b6a0879377d5f17eda5721ec8ecad5b727019ae","replayed":true,"extractMatched":true},{"sample":7,"engineSeed":93007,"policySeed":103007,"finalStateSha256":"f434413001e0bdc4d0f8b504a5f4fa2d42cdcf18a63f8c9dd6b8fe9bd07f456e","replayed":true,"extractMatched":true},{"sample":15,"engineSeed":93015,"policySeed":103015,"finalStateSha256":"e493c8324a833ea1b28978297d249ec4bbeee3fdba821d7a8518e5d919105ea9","replayed":true,"extractMatched":true},{"sample":47,"engineSeed":93047,"policySeed":103047,"finalStateSha256":"4c71c351f5f1823ea940b0daa0ed36251d9563f8ec904a4840d28756cf656822","replayed":true,"extractMatched":true}],"rawBytes":2650645,"sha256":"2c3e4abb8c251adb90d07e41a28a58a4f01b6750d41c1d725df68c8ee8dfa058"},
+    "B-both": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":14685929700,"enumerationNs":5869162400,"processNs":7834182700,"traceReplayNs":779830200,"heapPeakBytes":552336824,"samplesStarted":48,"submitted":23753,"accepted":23753,"stops":{"TERMINAL":2,"TURN_LIMIT":46},"failureReasons":{},"terminalWinners":{"seat1":1,"seat2":1},"request":{"engineSeed":94000,"policySeed":104000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":46,"horizonSeat1LifeMean":11.434782608695652,"horizonSeat2LifeMean":17,"bodyCastOfferParents":26,"bodyArrivalParents":12,"fervorArrivalParents":23,"fervorCoPresenceParents":6,"activationOfferParents":10,"firstActivationOfferTurnMean":17,"sameTurnNativeOfferParents":5,"sameTurnFervorOfferParents":5,"sameTurnFervorActivationParents":3,"activationParents":9,"unresolvedActivations":0,"producingParents":9,"firstProductionTurnMean":16.88888888888889,"producedTokens":52,"chainStatuses":{"complete":14,"incomplete":1,"ambiguous":0,"noObservedTrigger":7,"noProduction":0},"linkedDamage":37,"sameTurnBodyAttackParents":2,"sameTurnBodyAttackAfterTapOffer":2,"sameTurnProducedTokenAttackParents":3,"tokenCombatParents":3,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":73,"replays":[{"sample":0,"engineSeed":94000,"policySeed":104000,"finalStateSha256":"f4e5ccfd987cfde98b2176db4d9a98f8f3ce4973a0a903b1772cdbd8db40a536","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":94001,"policySeed":104001,"finalStateSha256":"906903e54a94c0b3958903e3631548103ceea212b14dc8e5afe350e2231c583b","replayed":true,"extractMatched":true},{"sample":9,"engineSeed":94009,"policySeed":104009,"finalStateSha256":"a99c1de61db4d19b8ff66b68b935d96d3649b9d844d74152ee50404d1a5501da","replayed":true,"extractMatched":true},{"sample":23,"engineSeed":94023,"policySeed":104023,"finalStateSha256":"96d511926f145de59edaad74221435d44a3920417725ea926e2f680094da0765","replayed":true,"extractMatched":true}],"rawBytes":2419437,"sha256":"7768baf19a1db0715103a07c49f46f0fdca1bb5814c64a6958c875666448423d"},
+    "B-enabler": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":14074047300,"enumerationNs":5702664200,"processNs":7526661500,"traceReplayNs":648531800,"heapPeakBytes":552424896,"samplesStarted":48,"submitted":23644,"accepted":23644,"stops":{"TERMINAL":1,"TURN_LIMIT":47},"failureReasons":{},"terminalWinners":{"seat2":1},"request":{"engineSeed":94000,"policySeed":104000,"entryEvidence":{"producer":"Hill Giant","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":47,"horizonSeat1LifeMean":11.46808510638298,"horizonSeat2LifeMean":17.127659574468087,"bodyCastOfferParents":26,"bodyArrivalParents":12,"fervorArrivalParents":24,"fervorCoPresenceParents":7,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":5,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":38,"replays":[{"sample":0,"engineSeed":94000,"policySeed":104000,"finalStateSha256":"94bd4846897f8b1b4bb300ee9ac015b632663f20c26197397b6c74bd3f73c45b","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":94001,"policySeed":104001,"finalStateSha256":"d23f07716f9a8c86c84a0c44df2209810b1b2009c775aaa0cbabc326eabc339a","replayed":true,"extractMatched":true},{"sample":10,"engineSeed":94010,"policySeed":104010,"finalStateSha256":"084a0183600e8624b79e264b8d93ae27da7f028b86f14c7acd2bb2c9aed6fae7","replayed":true,"extractMatched":true},{"sample":46,"engineSeed":94046,"policySeed":104046,"finalStateSha256":"04bcef3f5955e74ac80b4efef3564be8e73b5c16c14b2c3c33afd29e2754c328","replayed":true,"extractMatched":true}],"rawBytes":2079960,"sha256":"b7ca4c0feb6fbdba866b91cb655ef4c55941ee8fa9d16428ddbcf4f5fa59f31f"},
+    "B-neither": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":14044255300,"enumerationNs":5716250100,"processNs":7480495300,"traceReplayNs":644505700,"heapPeakBytes":550743448,"samplesStarted":48,"submitted":23624,"accepted":23624,"stops":{"TERMINAL":1,"TURN_LIMIT":47},"failureReasons":{},"terminalWinners":{"seat2":1},"request":{"engineSeed":94000,"policySeed":104000,"entryEvidence":{"producer":"Hill Giant","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":47,"horizonSeat1LifeMean":11.574468085106384,"horizonSeat2LifeMean":17.21276595744681,"bodyCastOfferParents":26,"bodyArrivalParents":12,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":1,"raidDamage":1,"tremorsDamage":38,"replays":[{"sample":0,"engineSeed":94000,"policySeed":104000,"finalStateSha256":"02dfd689d0c3de0bcb03628d9e5bbb5b07196b22d5788b6008cf2e0d40036d40","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":94001,"policySeed":104001,"finalStateSha256":"d681b6049101a91dfc6b11c11372dd16be1decdf53e8fe8fadd6167c8968bb29","replayed":true,"extractMatched":true},{"sample":10,"engineSeed":94010,"policySeed":104010,"finalStateSha256":"c41a1b40106bcb883e1336e7678f2b25d7ce1a42b0b48516eebeb50b8e85a720","replayed":true,"extractMatched":true},{"sample":46,"engineSeed":94046,"policySeed":104046,"finalStateSha256":"01588a33e12e971ab03ce23bbda09029e4ff41d8c4f4c74bb1c5b5ce42301784","replayed":true,"extractMatched":true}],"rawBytes":2018360,"sha256":"833fab4d5ea9ac6f3a5019e2ce372c68c3e937ee268ba835ec794f0a539e52cd"},
+    "B-producer": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":14099312400,"enumerationNs":5711485000,"processNs":7452756500,"traceReplayNs":736197300,"heapPeakBytes":552283784,"samplesStarted":48,"submitted":23699,"accepted":23699,"stops":{"TERMINAL":2,"TURN_LIMIT":46},"failureReasons":{},"terminalWinners":{"seat1":1,"seat2":1},"request":{"engineSeed":94000,"policySeed":104000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":48,"seconds":75,"turns":20,"actions":960},"long":46,"horizonSeat1LifeMean":11.521739130434783,"horizonSeat2LifeMean":17.304347826086957,"bodyCastOfferParents":26,"bodyArrivalParents":12,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":9,"firstActivationOfferTurnMean":17.555555555555557,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":9,"unresolvedActivations":0,"producingParents":9,"firstProductionTurnMean":17.555555555555557,"producedTokens":45,"chainStatuses":{"complete":12,"incomplete":1,"ambiguous":0,"noObservedTrigger":6,"noProduction":0},"linkedDamage":26,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":3,"raidDamageParents":4,"raidDamage":9,"tremorsDamage":62,"replays":[{"sample":0,"engineSeed":94000,"policySeed":104000,"finalStateSha256":"ca6e8a7c09fe4ca40a0783f3e6f6d32a2726c6d3d06fb013f724755dc708623c","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":94001,"policySeed":104001,"finalStateSha256":"a3016be56c2b82a1c97fb9925f1b82e11da1879e3c8810c1e622730710207914","replayed":true,"extractMatched":true},{"sample":9,"engineSeed":94009,"policySeed":104009,"finalStateSha256":"1450f89ffea26029b6c64a7e7e90cb0ec9872d1f14929cc518fa5de557a9c6b8","replayed":true,"extractMatched":true},{"sample":23,"engineSeed":94023,"policySeed":104023,"finalStateSha256":"103b50f8595514075f35c3eaf601f115fb0c147e4ca953bf6f1bf82988f2b4e3","replayed":true,"extractMatched":true}],"rawBytes":2294103,"sha256":"f79187d332cefec21e5abb6ef179f1f4f93f8ff6bb0b96a4cf27d805af7d5adf"},
+    "matrix-warmup": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5886251800,"enumerationNs":2350977400,"processNs":3230596000,"traceReplayNs":0,"heapPeakBytes":535035920,"samplesStarted":8,"submitted":4041,"accepted":4041,"stops":{"TURN_LIMIT":8},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":92000,"policySeed":102000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":8,"seconds":75,"turns":20,"actions":960},"long":8,"horizonSeat1LifeMean":8.625,"horizonSeat2LifeMean":16.5,"bodyCastOfferParents":4,"bodyArrivalParents":0,"fervorArrivalParents":5,"fervorCoPresenceParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":0,"unresolvedActivations":0,"producingParents":0,"firstProductionTurnMean":null,"producedTokens":0,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":0,"raidDamageParents":0,"raidDamage":0,"tremorsDamage":7,"replays":[],"rawBytes":69267,"sha256":"1f8aa990567d15339ec5a50654814cc7cb017d4b56fb7b2484dd6a416060a021"},
+    "witness-94003-producer": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":2510308000,"enumerationNs":590247900,"processNs":852752900,"traceReplayNs":896194700,"heapPeakBytes":502267904,"samplesStarted":1,"submitted":499,"accepted":499,"stops":{"TURN_LIMIT":1},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":94003,"policySeed":104003,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":1,"seconds":75,"turns":20,"actions":960},"long":1,"horizonSeat1LifeMean":19,"horizonSeat2LifeMean":13,"bodyCastOfferParents":1,"bodyArrivalParents":1,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":1,"firstActivationOfferTurnMean":18,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":1,"unresolvedActivations":0,"producingParents":1,"firstProductionTurnMean":18,"producedTokens":3,"chainStatuses":{"complete":2,"incomplete":0,"ambiguous":0,"noObservedTrigger":0,"noProduction":0},"linkedDamage":3,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":1,"raidDamageParents":1,"raidDamage":1,"tremorsDamage":3,"replays":[{"sample":0,"engineSeed":94003,"policySeed":104003,"finalStateSha256":"4b2441410564c576d224bfc3bf5bd7ad364ee02002dbdc32d774c0ef04bd7860","replayed":true,"extractMatched":true}],"rawBytes":460405,"sha256":"393090322af354e21dfb09c9e1a9994d5b0d30f0e5922c84c4cfc2f35b5180fe"},
+    "witness-94007-producer": {"application":"1a2c47ffd537b0cb4cf0542030c8a9a44b5b4698+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":1174699000,"enumerationNs":361178100,"processNs":417903800,"traceReplayNs":371336100,"heapPeakBytes":486955200,"samplesStarted":1,"submitted":515,"accepted":515,"stops":{"TURN_LIMIT":1},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":94007,"policySeed":104007,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":"Fervor"},"samples":1,"seconds":75,"turns":20,"actions":960},"long":1,"horizonSeat1LifeMean":19,"horizonSeat2LifeMean":14,"bodyCastOfferParents":1,"bodyArrivalParents":1,"fervorArrivalParents":0,"fervorCoPresenceParents":0,"activationOfferParents":1,"firstActivationOfferTurnMean":16,"sameTurnNativeOfferParents":0,"sameTurnFervorOfferParents":0,"sameTurnFervorActivationParents":0,"activationParents":1,"unresolvedActivations":0,"producingParents":1,"firstProductionTurnMean":16,"producedTokens":7,"chainStatuses":{"complete":0,"incomplete":0,"ambiguous":0,"noObservedTrigger":3,"noProduction":0},"linkedDamage":0,"sameTurnBodyAttackParents":0,"sameTurnBodyAttackAfterTapOffer":0,"sameTurnProducedTokenAttackParents":0,"tokenCombatParents":1,"raidDamageParents":1,"raidDamage":3,"tremorsDamage":0,"replays":[{"sample":0,"engineSeed":94007,"policySeed":104007,"finalStateSha256":"4bb6281eb8276dd835a7dd8206f60c0f24b57124df2c2e2ba6c2fd8098b341d9","replayed":true,"extractMatched":true}],"rawBytes":486404,"sha256":"203264c0968c666089d29a629df75669de1ef9ea4df80afbfe2f7daf39c786dd"}
+  }
+}
