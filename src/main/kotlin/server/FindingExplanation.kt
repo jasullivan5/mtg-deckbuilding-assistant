@@ -278,6 +278,7 @@ private fun describePathway(result: ResultEvidence, action: ActionEvidence?, con
         val recipient = when (stat.recipient) {
             StatRecipient.SOURCE -> "The source"
             StatRecipient.ANNOUNCED_TARGET -> "A qualifying chosen creature"
+            StatRecipient.ATTACHED_HOST -> "The qualifying attached creature"
             StatRecipient.BATTLEFIELD_GROUP -> "Each qualifying permanent"
             StatRecipient.UNRESOLVED -> "The native recipient"
         }

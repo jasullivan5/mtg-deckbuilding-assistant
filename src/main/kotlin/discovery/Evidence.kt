@@ -24,7 +24,7 @@ val nativeJson = Json { encodeDefaults = false; prettyPrint = false }
     @EncodeDefault(EncodeDefault.Mode.NEVER) val classAvailability: ClassAvailability? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val conditionalCosts: List<ConditionalCost> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val targetSelection: TargetSelection? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val attachment: AuraAttachment? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val attachment: AttachmentRelationship? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val linkedMovements: List<LinkedMovement> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val unionTargets: List<UnionTarget> = emptyList(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val collectionStages: List<CollectionStage> = emptyList(),

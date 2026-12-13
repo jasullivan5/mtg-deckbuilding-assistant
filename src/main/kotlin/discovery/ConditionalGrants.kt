@@ -35,11 +35,11 @@ import kotlinx.serialization.Serializable
     val checkpoint: String = "CURRENT_PROJECTED_STATE"
 )
 
-private fun boundedConditionFilter(filter: GameObjectFilter): Boolean =
+internal fun boundedConditionFilter(filter: GameObjectFilter, legendary: Boolean = false): Boolean =
     filter.anyOf.isEmpty() && filter.statePredicates.isEmpty() && filter.controllerPredicate == null &&
         filter.cardPredicates.isNotEmpty() && filter.cardPredicates.all {
             it == CardPredicate.IsCreature || it == CardPredicate.IsPermanent ||
-                it is CardPredicate.HasColor || it is CardPredicate.HasSubtype
+                it is CardPredicate.HasColor || it is CardPredicate.HasSubtype || legendary && it == CardPredicate.IsLegendary
         }
 
 internal fun conditionalGrantEvidence(path: String, condition: Condition, grant: StaticAbility): ConditionalGrant {

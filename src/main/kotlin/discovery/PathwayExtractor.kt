@@ -13,6 +13,7 @@ import com.wingedsheep.sdk.scripting.conditions.*
 import com.wingedsheep.sdk.scripting.costs.*
 import com.wingedsheep.sdk.scripting.effects.*
 import com.wingedsheep.sdk.scripting.filters.unified.GroupFilter
+import com.wingedsheep.sdk.scripting.filters.unified.Scope
 import com.wingedsheep.sdk.scripting.predicates.CardPredicate
 import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
 import com.wingedsheep.sdk.scripting.references.Player
@@ -359,16 +360,18 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     }
     private fun inspectDefinition(def: CardDefinition, label: String) {
         if (inspectCounters || inspectKeywordRecipients) counterSourceTypes[card.name to label] = def.typeLine.cardTypes
-        inspectScript(def.script,label,def.isCreature,def.isClass,def.manaCost,def.keywordAbilities,def.isAura)
+        inspectScript(def.script,label,def.isCreature,def.isClass,def.manaCost,def.keywordAbilities,def.isAura,def.isEquipment)
         def.backFace?.let { inspectDefinition(it,"$label.backFace") }
         def.flipSide?.let { inspectDefinition(it,"$label.flipSide") }
         def.cardFaces.forEachIndexed { i,f ->
             val faceLabel = "$label.cardFaces[$i]:${f.name}"
             if (inspectCounters || inspectKeywordRecipients) counterSourceTypes[card.name to faceLabel] = f.typeLine.cardTypes
-            inspectScript(f.script,faceLabel,f.typeLine.isCreature,f.typeLine.isClass,f.manaCost,aura=f.typeLine.isAura)
+            inspectScript(f.script,faceLabel,f.typeLine.isCreature,f.typeLine.isClass,f.manaCost,
+                aura=f.typeLine.isAura, equipment=f.typeLine.isEquipment)
         }
     }
-    private fun inspectScript(script: CardScript, label: String, creature: Boolean, isClass: Boolean, manaCost: ManaCost, keywordAbilities: List<KeywordAbility> = emptyList(), aura: Boolean = false) {
+    private fun inspectScript(script: CardScript, label: String, creature: Boolean, isClass: Boolean, manaCost: ManaCost,
+                              keywordAbilities: List<KeywordAbility> = emptyList(), aura: Boolean = false, equipment: Boolean = false) {
         face=label; selfCreature=creature; baseCastingCosts=script.additionalCosts; linkedExileProducers=0
         if (inspectCounters) script.replacementEffects.forEachIndexed { i, effect -> recordCounterReplacement("script.replacementEffects[$i]", effect) }
         sourceReplacementLimits=script.replacementEffects.mapIndexed { i,r -> ReturnLimit("SOURCE_REPLACEMENT_UNRESOLVED","script.replacementEffects[$i]","An intrinsic source replacement effect may constrain entry or later reuse; it is not fully interpreted.",nativeJson.encodeToJsonElement(ReplacementEffect.serializer(),r)) }
@@ -376,6 +379,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val attachmentRootIndex = actions.size
         val attachmentOutcomeStart = eventOutcomes.size
         actions += ActionEvidence(actionId,card.name,label,"script",emptyList(),nativeJson.encodeToJsonElement(CardScript.serializer(),script))
+        val attachment = if (equipment || aura || script.auraTarget != null)
+            attachmentRelationship(actions.last(), script, equipment, creature, manaCost.toString()) else null
         fun action(path: String, value: JsonElement, effect: Effect?, targets: List<TargetRequirement>,
                    assumptions: List<String>, sourceZone: Zone? = Zone.BATTLEFIELD,
                    directBattlefieldStepTrigger: Boolean = false, event: EventContext? = null, returnSource: ReturnSourceContext? = null,
@@ -575,8 +580,11 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             val wrapper = a as? ConditionalStaticAbility
             val grant = wrapper?.ability ?: a
             val staticPath = "script.staticAbilities[$i]"
-            if (a is ModifyStats) recordStaticStatModification(a, staticPath)
-            if (inspectKeywordRecipients) recordStaticKeywordOperation(grant, staticPath, wrapper)
+            val attachmentDependency = attachment?.dependencies?.get(i)?.takeIf { it.recipientGroup != null }
+            if (attachment != null && attachmentDependency?.stats != null)
+                recordAttachedStatModification(attachment, attachmentDependency)
+            else if (a is ModifyStats) recordStaticStatModification(a, staticPath)
+            if (inspectKeywordRecipients) recordStaticKeywordOperation(grant, staticPath, wrapper, attachment, attachmentDependency)
             val conditional = wrapper?.takeIf { grant is GrantActivatedAbility || grant is GrantTriggeredAbility }
                 ?.let { conditionalGrantEvidence(staticPath, it.condition, grant) }
             val grantPath = conditional?.innerPath ?: staticPath
@@ -637,14 +645,14 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         }
         val deferred = deferredMovementLinks(card.name,label,script,facts,linkedExileProducers) + durationMovementLinks(card.name,label,script)
         if (deferred.isNotEmpty()) actions[attachmentRootIndex] = actions[attachmentRootIndex].copy(linkedMovements=deferred)
-        if (aura || script.auraTarget != null) {
+        if (attachment != null) {
             val root = actions[attachmentRootIndex]
             actions[attachmentRootIndex] = root.copy(
                 targetSelection = script.auraTarget?.let {
                     TargetSelection(root.id, listOf(it), origin = TargetRequirementOrigin.AURA_ENCHANT)
                 },
-                attachment = auraAttachment(root, script,
-                eventOutcomes.subList(attachmentOutcomeStart, eventOutcomes.size)))
+                attachment = if (equipment) attachment else attachment.withAttachedTriggers(script,
+                    eventOutcomes.subList(attachmentOutcomeStart, eventOutcomes.size)))
         }
     }
     /** Interpret one native granted declaration with a receiving source, using this same walker.
@@ -1658,16 +1666,24 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         keywordRecipients[action.id to path] = KeywordRecipientBinding(scope, requirements, group?.excludesSource == true, activationSupport)
     }
 
-    private fun recordStaticKeywordOperation(ability: StaticAbility, path: String, wrapper: ConditionalStaticAbility?) {
+    private fun recordStaticKeywordOperation(ability: StaticAbility, path: String, wrapper: ConditionalStaticAbility?,
+        attachment: AttachmentRelationship?, dependency: AttachmentDependency?) {
         val leaf = if (wrapper == null) path else "$path.ability"
         val (operation, filter) = ability.keywordProjection(leaf, "$path.condition".takeIf { wrapper != null }) ?: return
+        val action = actions.last()
+        if (attachment != null && dependency != null) {
+            actions[actions.lastIndex] = action.copy(keywordOperations = action.keywordOperations + operation.copy(
+                attachmentSourceId = attachment.actionId, attachmentSupport = dependency.verdict))
+            keywordRecipients[action.id to leaf] = KeywordRecipientBinding(attachment.recipientScope(dependency),
+                attachment.prerequisites(dependency), filter.excludeSelf, conditionSupport = dependency.conditionSupport)
+            return
+        }
         val scope = when (operation.recipient) {
             KeywordRecipient.SOURCE -> ObjectScope(filter.baseFilter, actor = "YOU", printedSelfCreature = selfCreature)
             KeywordRecipient.BATTLEFIELD_GROUP -> ObjectScope(filter.baseFilter)
             KeywordRecipient.ATTACHED_HOST -> ObjectScope(filter.baseFilter, unresolved = "The exact attached-host relationship is unresolved.")
             else -> ObjectScope(filter.baseFilter, unresolved = "The static recipient filter is outside the bounded subset.")
         }
-        val action = actions.last()
         actions[actions.lastIndex] = action.copy(keywordOperations = action.keywordOperations + operation)
         val requirements = listOf("The static ability must be active and the recipient must qualify.") +
             listOfNotNull(wrapper?.let { "Native condition must hold: ${it.condition.description}." })
@@ -1676,9 +1692,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
 
     private fun addStatModification(path: String, native: JsonElement, scope: ObjectScope, branch: Verdict,
         power: DynamicAmount, toughness: DynamicAmount, duration: StatDuration, recipient: StatRecipient,
-        prerequisites: List<String>, excludesSource: Boolean = false, groupId: String? = null, origin: String = "EFFECT") {
+        prerequisites: List<String>, excludesSource: Boolean = false, groupId: String? = null, origin: String = "EFFECT",
+        attachmentSourceId: String? = null) {
         val modification = StatModification(statDirection(power), statDirection(toughness), duration, recipient,
-            excludesSource, groupId)
+            excludesSource, groupId, attachmentSourceId)
         val unidentified = "Native stat recipient is unresolved".takeIf { recipient == StatRecipient.UNRESOLVED }
         facts += MechanicalFact("$actionId|$path|STAT_MODIFICATION", card.name, face, actionId, path,
             FactKind.STAT_MODIFICATION, "STAT_MODIFICATION", origin, scope.filter,
@@ -1686,6 +1703,19 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             confidence = branch, prerequisites = prerequisites, native = native, binding = recipient.name,
             unresolved = listOfNotNull(unidentified, scope.unresolved).distinct(), ownerScope = scope.ownerScope,
             statModification = modification)
+    }
+
+    private fun recordAttachedStatModification(attachment: AttachmentRelationship, dependency: AttachmentDependency) {
+        val ability = checkNotNull(dependency.stats)
+        val recipient = when (ability.filter.scope) {
+            Scope.AttachedTo -> StatRecipient.ATTACHED_HOST
+            Scope.Battlefield -> StatRecipient.BATTLEFIELD_GROUP
+            else -> StatRecipient.UNRESOLVED
+        }
+        addStatModification(dependency.path, nativeJson.encodeToJsonElement(StaticAbility.serializer(), ability),
+            attachment.recipientScope(dependency), dependency.verdict, DynamicAmount.Fixed(ability.powerBonus),
+            DynamicAmount.Fixed(ability.toughnessBonus), StatDuration.ONGOING, recipient,
+            attachment.prerequisites(dependency), ability.filter.excludeSelf, origin = "STATIC", attachmentSourceId = attachment.actionId)
     }
 
     private fun recordStaticStatModification(ability: ModifyStats, path: String) {

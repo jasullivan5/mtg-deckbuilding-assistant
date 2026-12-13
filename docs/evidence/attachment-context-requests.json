@@ -1,0 +1,104 @@
+{
+  "krenko-protection": {
+    "commander": "Krenko, Mob Boss",
+    "terms": [
+      {
+        "component": {
+          "configuration": {
+            "duration": "ONGOING",
+            "characteristic": "TOUGHNESS",
+            "type": "characteristics"
+          },
+          "type": "configured"
+        },
+        "role": "INCLUDE"
+      },
+      {
+        "component": {
+          "configuration": {
+            "capability": "HEXPROOF",
+            "type": "keywords",
+            "duration": "ONGOING"
+          },
+          "type": "configured"
+        },
+        "role": "INCLUDE"
+      }
+    ]
+  },
+  "kenrith-broad": {
+    "commander": "Kenrith, the Returned King",
+    "terms": [
+      {
+        "component": {
+          "configuration": {
+            "duration": "ONGOING",
+            "characteristic": "POWER",
+            "type": "characteristics"
+          },
+          "type": "configured"
+        },
+        "role": "INCLUDE"
+      },
+      {
+        "component": {
+          "configuration": {
+            "capability": "FLYING",
+            "type": "keywords",
+            "duration": "ONGOING"
+          },
+          "type": "configured"
+        },
+        "role": "INCLUDE"
+      }
+    ]
+  },
+  "krenko-opposing": {
+    "commander": "Krenko, Mob Boss",
+    "terms": [
+      {
+        "component": {
+          "configuration": {
+            "duration": "ONGOING",
+            "characteristic": "TOUGHNESS",
+            "type": "characteristics",
+            "recipient": "OPPOSING"
+          },
+          "type": "configured"
+        },
+        "role": "INCLUDE"
+      },
+      {
+        "component": {
+          "configuration": {
+            "capability": "HEXPROOF",
+            "duration": "ONGOING",
+            "type": "keywords",
+            "recipient": "OPPOSING"
+          },
+          "type": "configured"
+        },
+        "role": "INCLUDE"
+      }
+    ]
+  },
+  "krenko-controls": {
+    "commander": "Krenko, Mob Boss",
+    "terms": [
+      {
+        "component": {
+          "objective": "own-nontoken-creature-deaths",
+          "type": "focused"
+        },
+        "role": "INCLUDE"
+      },
+      {
+        "component": {
+          "objective": "create-creature-tokens",
+          "type": "focused"
+        },
+        "role": "INCLUDE"
+      }
+    ]
+  }
+}
