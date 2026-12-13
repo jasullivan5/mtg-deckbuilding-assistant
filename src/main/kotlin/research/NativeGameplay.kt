@@ -289,13 +289,15 @@ internal class NativeGameplay(private val services: EngineServices, private val 
         return result.copy(policyMarker = if (retain) game.random.nextLong() else null)
     }
 
-    /** The horizon is measured from the original start. A turn stop leaves the RNG untouched. */
+    /** Both boundaries are cumulative. A submission checkpoint pauses before the next policy draw. */
     fun advance(
         game: GameplayCheckpoint, turns: Int, deadline: Long, metrics: GameplayMetrics,
         firstSubmission: GameAction? = null, probe: DecisionProbe? = null,
-        firstTransaction: ((BranchTransaction) -> Unit)? = null
+        firstTransaction: ((BranchTransaction) -> Unit)? = null,
+        checkpointAfterSubmissions: Int? = null
     ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
+        require(checkpointAfterSubmissions == null || checkpointAfterSubmissions in (game.submissions + 1) until request.actions)
         val previousHorizon = game.horizon
         game.horizon = turns
         var state = game.state
@@ -313,6 +315,10 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             if (state.gameOver) return finish("TERMINAL")
             if (System.nanoTime() >= deadline) return finish("TIME_LIMIT")
             if (state.turnNumber >= stopAtTurn && state.pendingDecision == null) return finish("TURN_LIMIT")
+            if (game.submissions == checkpointAfterSubmissions) {
+                game.horizon = previousHorizon
+                return finish("DECISION_CHECKPOINT")
+            }
             val decision = state.pendingDecision
             val label: String
             val proposal: Proposal
