@@ -35,6 +35,7 @@ private data class FocalRun(
     val commandCastCosts: List<Int>, val commanderActivations: Int, val resolvedActivations: Int, val tokens: Int,
     val countered: Int, val killed: Int, val returnedToCommand: Int, val pressureCasts: Int,
     val finalLife: List<Int>, val events: Int, val earlyCastSequence: List<String>, val commanderEvents: List<String>,
+    val pressureDiscards: List<String>, val pending: String?, val firstSpellTokens: List<String>,
     val wallNs: Long, val enumerationNs: Long, val processNs: Long, val decisionNs: Long, val peakHeapBytes: Long
 )
 
@@ -106,6 +107,20 @@ private fun observe(
     val resolved = events.filterIsInstance<AbilityResolvedEvent>().filter { it.sourceId == commander }
     val tokenRows = rows.filter { step -> step.events.any { it is AbilityResolvedEvent && it.sourceId == commander } }
     val movement = events.filterIsInstance<ZoneChangeEvent>().filter { it.entityId == commander }
+    val discards = events.filterIsInstance<ZoneChangeEvent>().filter {
+        it.ownerId == shell && it.entityName in setOf(bolt, counter) && it.fromZone == Zone.HAND && it.toZone == Zone.GRAVEYARD
+    }.map { it.entityName }
+    val pending = result.state.pendingDecision?.let {
+        val range = if (it is SelectCardsDecision) " [${it.minSelections}..${it.maxSelections} from ${it.options.size}]" else ""
+        "${it.playerId.value}: ${it.prompt}$range"
+    }
+    val firstSpell = if (prefix > 0) rows.first().submission as? CastSpell else null
+    val firstSpellTokens = firstSpell?.let { spell ->
+        rows.firstOrNull { row -> row.events.any { it is ResolvedEvent && it.entityId == spell.cardId } }?.events
+            ?.filterIsInstance<ZoneChangeEvent>()
+            ?.filter { it.toZone == Zone.BATTLEFIELD && it.ownerId == focal && it.entityName == "Goblin Token" }
+            ?.map { it.entityId.value }
+    }.orEmpty()
     val details = rows.flatMapIndexed { index, row ->
         row.events.mapNotNull { event ->
             val detail = when (event) {
@@ -113,7 +128,9 @@ private fun observe(
                     (event.casterId == shell && event.cardName in setOf(bolt, counter))) {
                     "cast ${event.spellEntityId.value} ${event.cardName} from ${event.castFromZone} mana=${event.totalManaSpent} target=${event.targetNames}"
                 } else null
-                is ZoneChangeEvent -> if (event.entityId == commander) "zone ${event.entityId.value} ${event.fromZone}->${event.toZone}" else null
+                is ZoneChangeEvent -> if (event.entityId == commander) {
+                    "zone ${event.entityId.value} ${event.fromZone}->${event.toZone}" + if (event.wasSacrificed) " sacrificed" else ""
+                } else null
                 is SpellCounteredEvent -> if (event.spellEntityId == commander) "countered ${commander.value}" else null
                 is AbilityResolvedEvent -> if (event.sourceId == commander) "resolved ${event.abilityEntityId?.value}" else null
                 is DamageDealtEvent -> if (event.targetId == commander) "damage ${event.sourceName} ${event.amount} to ${commander.value}" else null
@@ -139,7 +156,7 @@ private fun observe(
         spells.count { it.casterId == shell && it.cardName in setOf(bolt, counter) },
         start.players.map(result.state::life), events.size,
         spells.filter { it.casterId == focal }.take(8).map { "${it.cardName} (${it.totalManaSpent})" }, details,
-        ns, metrics.enumerationNs, metrics.processNs, metrics.decisionNs, peak)
+        discards, pending, firstSpellTokens, ns, metrics.enumerationNs, metrics.processNs, metrics.decisionNs, peak)
 }
 
 class FocalPressureTest : FunSpec({
@@ -162,7 +179,7 @@ class FocalPressureTest : FunSpec({
         }
         val heap = ManagementFactory.getMemoryPoolMXBeans().filter { it.type == MemoryType.HEAP }
         val witnessed = mutableSetOf<Condition>()
-        var branchSeed: Long? = null
+        var branchReference: Pair<Long, Trajectory>? = null
 
         fun verifyTrace(condition: Condition, opening: Start, result: Trajectory, seed: Long, policy: Long,
             prefix: Int? = null, suffix: Long? = null, ordinal: Int = 0, first: GameAction? = null) {
@@ -209,8 +226,8 @@ class FocalPressureTest : FunSpec({
                             row.pressureCasts > 0) && witnessed.add(condition)) {
                         verifyTrace(condition, start, result, seed, policy)
                     }
-                    if (base > 210000 && condition == Condition.PASSIVE && row.commandCastCosts.isNotEmpty() && branchSeed == null) {
-                        branchSeed = seed
+                    if (base > 210000 && condition == Condition.PASSIVE && row.commandCastCosts.isNotEmpty() && branchReference == null) {
+                        branchReference = seed to result
                     }
                 }
                 val baseline = paths.getValue(Condition.PASSIVE)
@@ -229,13 +246,13 @@ class FocalPressureTest : FunSpec({
             }
         }
 
-        val seed = checkNotNull(branchSeed) { "Main sample never cast the focal commander" }
+        witnessed shouldBe Condition.entries.toSet()
+        val (seed, reference) = checkNotNull(branchReference) { "Main sample never cast the focal commander" }
         val policy = seed + 10000
         val condition = Condition.BOLT
         val runner = native.getValue(condition)
         val start = runner.start(seed)
         val commander = start.state.getZone(start.players.first(), Zone.COMMAND).single()
-        val reference = native.getValue(Condition.PASSIVE).explore(start, policy, Long.MAX_VALUE, GameplayMetrics(), true)
         val prefix = reference.steps.indexOfFirst { (it.submission as? CastSpell)?.cardId == commander }
         val root = runner.checkpoint(start, policy, GameplayMetrics(), true, branchable = true)
         val prefixNs = measureNanoTime {
