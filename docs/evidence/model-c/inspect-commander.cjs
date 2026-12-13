@@ -81,4 +81,6 @@ const results = Object.fromEntries(phases.map((phase) => {
   const rows = fs.readdirSync(dir).filter((name) => name.startsWith("run-") && name !== "run-warmup.json").sort();
   return [phase, rows.map((file) => summarize(path.join(dir, file)))];
 }));
-process.stdout.write(JSON.stringify(results, null, 2) + "\n");
+const sections = Object.entries(results).map(([phase, rows]) =>
+  "  " + JSON.stringify(phase) + ": [\n" + rows.map((row) => "    " + JSON.stringify(row)).join(",\n") + "\n  ]");
+process.stdout.write("{\n" + sections.join(",\n") + "\n}\n");
