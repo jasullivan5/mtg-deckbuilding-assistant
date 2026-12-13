@@ -103,6 +103,7 @@ internal class GameplayMetrics(private val commanders: Set<String> = emptySet())
     var processNs = 0L
     var decisionSubmitNs = 0L
     var probeNs = 0L
+    var experimentalBoundaryNs = 0L
     var preferenceNs = 0L
     var preferenceEligible = 0
     var preferenceChanges = 0
@@ -253,7 +254,10 @@ internal class NativeGameplay(
     private val request: GameplayRequest,
     // Applied on every start, including when replay reconstructs the initial position.
     private val experimentalStart: ((Start) -> Start)? = null,
-    private val externalPriority: ((Start, GameState, List<LegalAction>) -> GameAction?)? = null
+    private val externalPriority: ((Start, GameState, List<LegalAction>) -> GameAction?)? = null,
+    private val expandedCompletions: Boolean = false,
+    // Deterministic experimental state change after native acceptance. Reapplied during trace replay.
+    private val experimentalBoundary: ((Start, GameState) -> GameState)? = null
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -386,7 +390,7 @@ internal class NativeGameplay(
                     assignments = choices
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
-                } else NativeSampling.decision(decision, random)
+                } else NativeSampling.decision(decision, random, expandedCompletions)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()
@@ -420,7 +424,7 @@ internal class NativeGameplay(
                     candidates = emptyList() // Only focal choices contribute to branching.
                 } else {
                     val offer = candidates.pick(random)
-                    val sampled = NativeSampling.action(state, offer, random)
+                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions)
                     val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
                         val started = System.nanoTime()
                         request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
@@ -482,6 +486,11 @@ internal class NativeGameplay(
             }
             state = result.state
             if (result.outcome is Outcome.Rejected) return finish("REJECTED", "${result.outcome.kind()}: ${result.error}")
+            if (experimentalBoundary != null) {
+                val boundaryStarted = System.nanoTime()
+                state = experimentalBoundary.invoke(game.start, state)
+                metrics.experimentalBoundaryNs += System.nanoTime() - boundaryStarted
+            }
         }
         return finish(when {
             state.gameOver -> "TERMINAL"
@@ -505,7 +514,8 @@ internal class NativeGameplay(
             check(result.outcome == record.outcome && result.events == record.events) {
                 "Native submission replay diverged for sample $sample at ${record.turn}/${record.step}: $action"
             }
-            state = result.state
+            state = if (result.outcome is Outcome.Rejected) result.state else
+                experimentalBoundary?.invoke(fresh, result.state) ?: result.state
         }
         val expected = stateDigest(trajectory.state)
         check(stateDigest(state) == expected) { "Native replay produced a different checkpoint for sample $sample" }
