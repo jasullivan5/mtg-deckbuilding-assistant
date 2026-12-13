@@ -1,0 +1,557 @@
+{
+  "appBase": "a70cd2217cf26ea41b6d0a4c61714e7fbcfa9554",
+  "source": "93961c54350b0a0e87459ff6a8e5d136b1109f91",
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "workload": "Both and fixed opponent from interaction-populations.json",
+  "limits": {
+    "turns": 20,
+    "trajectorySubmissions": 960,
+    "pilotBudget": 3000,
+    "mainBudget": 15000
+  },
+  "tests": {
+    "SuccessiveBranchingTest": 1,
+    "ExplorationDecisionCoverageTest": 2,
+    "NativeGameplayTest": 17
+  },
+  "platform": "Temurin 25.0.4.1+1-LTS, Windows 11 amd64 build 26300, Intel i5-9500, 4 JVM processors, 2 GiB heap",
+  "cells": [
+    {
+      "batch": 240000,
+      "variant": "fresh",
+      "roots": 6,
+      "paths": 6,
+      "work": 3009,
+      "seconds": 2.1473679,
+      "enum": 0.8237412,
+      "process": 1.2675053,
+      "probe": 0,
+      "fork": 0,
+      "windows": 0,
+      "validations": 0,
+      "splitTally": {},
+      "secondSplits": 0,
+      "immediate": 0,
+      "uniquePairs": 0,
+      "reused": 0,
+      "ends": {
+        "TURN_LIMIT": 5,
+        "CombatResolutionDecision": 1
+      },
+      "endTurn": 20.5,
+      "chainPaths": 0,
+      "chainRoots": 0,
+      "chainByProducer": {},
+      "chainTypes": [],
+      "chainRescues": [],
+      "addedTypes": [],
+      "focalLoss": 0,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": [],
+      "sameElapsed": {
+        "cutoffNs": 2147367900,
+        "roots": 6,
+        "chainRoots": 0,
+        "winRoots": 0
+      }
+    },
+    {
+      "batch": 240000,
+      "variant": "successive",
+      "roots": 5,
+      "paths": 10,
+      "work": 4236,
+      "seconds": 3.2591238,
+      "enum": 1.2327749,
+      "process": 1.9632862,
+      "probe": 2.7747,
+      "fork": 0.4329,
+      "windows": 40,
+      "validations": 10,
+      "splitTally": {
+        "cast": 3,
+        "activation": 1,
+        "declare-attackers": 1
+      },
+      "secondSplits": 2,
+      "immediate": 4,
+      "uniquePairs": 5,
+      "reused": 968,
+      "ends": {
+        "TURN_LIMIT": 10
+      },
+      "endTurn": 21,
+      "chainPaths": 2,
+      "chainRoots": 1,
+      "chainByProducer": {
+        "Goblin Instigator": 2
+      },
+      "chainTypes": [
+        "Goblin Instigator"
+      ],
+      "chainRescues": [
+        240000
+      ],
+      "addedTypes": [
+        240000
+      ],
+      "focalLoss": 0,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": [],
+      "sameElapsed": {
+        "cutoffNs": 2147367900,
+        "roots": 3,
+        "chainRoots": 1,
+        "winRoots": 0
+      }
+    },
+    {
+      "batch": 241000,
+      "variant": "fresh",
+      "roots": 30,
+      "paths": 30,
+      "work": 15203,
+      "seconds": 9.595917,
+      "enum": 3.6781015,
+      "process": 5.7535408,
+      "probe": 0,
+      "fork": 0,
+      "windows": 0,
+      "validations": 0,
+      "splitTally": {},
+      "secondSplits": 0,
+      "immediate": 0,
+      "uniquePairs": 0,
+      "reused": 0,
+      "ends": {
+        "TURN_LIMIT": 29,
+        "CombatResolutionDecision": 1
+      },
+      "endTurn": 20.6,
+      "chainPaths": 7,
+      "chainRoots": 7,
+      "chainByProducer": {
+        "Goblin Instigator": 8,
+        "Dragon Fodder": 2
+      },
+      "chainTypes": [
+        "Dragon Fodder",
+        "Goblin Instigator"
+      ],
+      "chainRescues": [],
+      "addedTypes": [],
+      "focalLoss": 0,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": [],
+      "sameElapsed": {
+        "cutoffNs": 9595917000,
+        "roots": 30,
+        "chainRoots": 7,
+        "winRoots": 0
+      }
+    },
+    {
+      "batch": 241000,
+      "variant": "successive",
+      "roots": 18,
+      "paths": 36,
+      "work": 15409,
+      "seconds": 9.9711212,
+      "enum": 3.8843624,
+      "process": 5.9442577,
+      "probe": 3.7283,
+      "fork": 1.4099,
+      "windows": 65,
+      "validations": 36,
+      "splitTally": {
+        "declare-attackers": 6,
+        "cast": 10,
+        "activation": 2
+      },
+      "secondSplits": 9,
+      "immediate": 12,
+      "uniquePairs": 15,
+      "reused": 2936,
+      "ends": {
+        "TURN_LIMIT": 34,
+        "CombatResolutionDecision": 2
+      },
+      "endTurn": 20.61111111111111,
+      "chainPaths": 10,
+      "chainRoots": 8,
+      "chainByProducer": {
+        "Goblin Instigator": 10,
+        "Dragon Fodder": 5
+      },
+      "chainTypes": [
+        "Dragon Fodder",
+        "Goblin Instigator"
+      ],
+      "chainRescues": [
+        241000,
+        241006,
+        241008,
+        241012
+      ],
+      "addedTypes": [
+        241000,
+        241006,
+        241008,
+        241012
+      ],
+      "focalLoss": 0,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": [],
+      "sameElapsed": {
+        "cutoffNs": 9595917000,
+        "roots": 16,
+        "chainRoots": 8,
+        "winRoots": 0
+      }
+    },
+    {
+      "batch": 242000,
+      "variant": "fresh",
+      "roots": 30,
+      "paths": 30,
+      "work": 15335,
+      "seconds": 9.0773576,
+      "enum": 3.614126,
+      "process": 5.3274791,
+      "probe": 0,
+      "fork": 0,
+      "windows": 0,
+      "validations": 0,
+      "splitTally": {},
+      "secondSplits": 0,
+      "immediate": 0,
+      "uniquePairs": 0,
+      "reused": 0,
+      "ends": {
+        "TURN_LIMIT": 25,
+        "CombatResolutionDecision": 4,
+        "TERMINAL": 1
+      },
+      "endTurn": 20.533333333333335,
+      "chainPaths": 7,
+      "chainRoots": 7,
+      "chainByProducer": {
+        "Goblin Instigator": 8,
+        "Dragon Fodder": 2
+      },
+      "chainTypes": [
+        "Dragon Fodder",
+        "Goblin Instigator"
+      ],
+      "chainRescues": [],
+      "addedTypes": [],
+      "focalLoss": 1,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": [],
+      "sameElapsed": {
+        "cutoffNs": 9077357600,
+        "roots": 30,
+        "chainRoots": 7,
+        "winRoots": 0
+      }
+    },
+    {
+      "batch": 242000,
+      "variant": "successive",
+      "roots": 17,
+      "paths": 35,
+      "work": 15001,
+      "seconds": 9.4920246,
+      "enum": 3.7477729,
+      "process": 5.6064626,
+      "probe": 3.4231,
+      "fork": 1.2474,
+      "windows": 76,
+      "validations": 36,
+      "splitTally": {
+        "declare-blockers": 1,
+        "activation": 4,
+        "cast": 5,
+        "declare-attackers": 7,
+        "ability-target": 1
+      },
+      "secondSplits": 9,
+      "immediate": 9,
+      "uniquePairs": 12,
+      "reused": 3055,
+      "ends": {
+        "TURN_LIMIT": 30,
+        "CombatResolutionDecision": 4,
+        "TERMINAL": 1
+      },
+      "endTurn": 20.685714285714287,
+      "chainPaths": 6,
+      "chainRoots": 5,
+      "chainByProducer": {
+        "Goblin Instigator": 7,
+        "Dragon Fodder": 3
+      },
+      "chainTypes": [
+        "Dragon Fodder",
+        "Goblin Instigator"
+      ],
+      "chainRescues": [
+        242004,
+        242014
+      ],
+      "addedTypes": [
+        242004,
+        242014
+      ],
+      "focalLoss": 1,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": [],
+      "sameElapsed": {
+        "cutoffNs": 9077357600,
+        "roots": 16,
+        "chainRoots": 5,
+        "winRoots": 0
+      }
+    }
+  ],
+  "all": {
+    "fresh": {
+      "roots": 60,
+      "paths": 60,
+      "work": 30538,
+      "seconds": 18.6732746,
+      "enum": 7.2922275,
+      "process": 11.0810199,
+      "probe": 0,
+      "fork": 0,
+      "windows": 0,
+      "validations": 0,
+      "splitTally": {},
+      "secondSplits": 0,
+      "immediate": 0,
+      "uniquePairs": 0,
+      "reused": 0,
+      "ends": {
+        "TURN_LIMIT": 54,
+        "CombatResolutionDecision": 5,
+        "TERMINAL": 1
+      },
+      "endTurn": 20.566666666666666,
+      "chainPaths": 14,
+      "chainRoots": 14,
+      "chainByProducer": {
+        "Goblin Instigator": 16,
+        "Dragon Fodder": 4
+      },
+      "chainTypes": [
+        "Dragon Fodder",
+        "Goblin Instigator"
+      ],
+      "chainRescues": [],
+      "addedTypes": [],
+      "focalLoss": 1,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": []
+    },
+    "successive": {
+      "roots": 35,
+      "paths": 71,
+      "work": 30410,
+      "seconds": 19.4631458,
+      "enum": 7.6321353,
+      "process": 11.5507203,
+      "probe": 7.1514,
+      "fork": 2.6573,
+      "windows": 141,
+      "validations": 72,
+      "splitTally": {
+        "declare-attackers": 13,
+        "cast": 15,
+        "activation": 6,
+        "declare-blockers": 1,
+        "ability-target": 1
+      },
+      "secondSplits": 18,
+      "immediate": 21,
+      "uniquePairs": 23,
+      "reused": 5991,
+      "ends": {
+        "TURN_LIMIT": 64,
+        "CombatResolutionDecision": 6,
+        "TERMINAL": 1
+      },
+      "endTurn": 20.64788732394366,
+      "chainPaths": 16,
+      "chainRoots": 13,
+      "chainByProducer": {
+        "Goblin Instigator": 17,
+        "Dragon Fodder": 8
+      },
+      "chainTypes": [
+        "Dragon Fodder",
+        "Goblin Instigator"
+      ],
+      "chainRescues": [
+        241000,
+        241006,
+        241008,
+        241012,
+        242004,
+        242014
+      ],
+      "addedTypes": [
+        241000,
+        241006,
+        241008,
+        241012,
+        242004,
+        242014
+      ],
+      "focalLoss": 1,
+      "wins": 0,
+      "winRoots": 0,
+      "winRescues": [],
+      "closeTypes": []
+    }
+  },
+  "controls": [
+    "MODEL_C_COVERAGE_REORDER order=[Goblin Piker, Goblin Motivator] digest=7f03c78c3931fbebb2f4a18b9571cc9866864e1268c15df7bf76a3755d55db32",
+    "MODEL_C_COVERAGE_REORDER order=[Goblin Motivator, Goblin Piker] digest=a11f8ebffb8a1ae3f1e738d813022de82958a3571bc9420eb7848d608c28cd6a",
+    "MODEL_C_COVERAGE_PAYMENT affordable=true preview=null error=Not enough mana to auto-pay sacrificed=e11 paid=e13 digest=8a3b6afb79860948f1d8ad38de50a43b50a8db8d7ef6d834968a34c15edb527a"
+  ],
+  "roots": [
+    {"variant":"fresh","batch":240000,"seed":240000,"work":510,"cumulativeWork":510,"wallNs":392159000,"cumulativeNs":392159000,"enumerationNs":142219200,"processingNs":237405500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":510,"turn":21,"life":[17,16],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":240000,"seed":240001,"work":523,"cumulativeWork":1033,"wallNs":384318900,"cumulativeNs":776477900,"enumerationNs":141078000,"processingNs":234169700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":523,"turn":21,"life":[12,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":240000,"seed":240002,"work":502,"cumulativeWork":1535,"wallNs":330394300,"cumulativeNs":1106872200,"enumerationNs":131655900,"processingNs":190311000,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":502,"turn":21,"life":[10,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":240000,"seed":240003,"work":533,"cumulativeWork":2068,"wallNs":376660000,"cumulativeNs":1483532200,"enumerationNs":145372600,"processingNs":221517300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":533,"turn":21,"life":[7,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":240000,"seed":240004,"work":492,"cumulativeWork":2560,"wallNs":369885600,"cumulativeNs":1853417800,"enumerationNs":144438000,"processingNs":214912400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":492,"turn":21,"life":[19,8],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":240000,"seed":240005,"work":449,"cumulativeWork":3009,"wallNs":293950100,"cumulativeNs":2147367900,"enumerationNs":118977500,"processingNs":169189400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":449,"turn":18,"life":[1,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":240000,"seed":240000,"work":1243,"cumulativeWork":1243,"wallNs":1037110500,"cumulativeNs":1037110500,"enumerationNs":382409700,"processingNs":632544400,"probeNs":1060800,"forkNs":168400,"windows":13,"validations":4,"splits":[{"path":"","prefix":141,"turn":7,"family":"cast","original":"e0 cast Mogg Fanatic","alternative":"e0 PassPriority","spine":0,"immediate":[["spent 1 to cast Mogg Fanatic"],[]]},{"path":"0","prefix":238,"turn":10,"family":"activation","original":"e1 activate Mogg Fanatic","alternative":"e1 PassPriority","spine":null,"immediate":[["Mogg Fanatic BATTLEFIELD->GRAVEYARD"],[]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":510,"turn":21,"life":[17,16],"chains":[],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":547,"turn":21,"life":[11,14],"chains":[{"producer":"Goblin Instigator","turn":19,"at":501,"tokens":["e67"],"triggers":["e68"],"damage":1}],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":565,"turn":21,"life":[14,11],"chains":[{"producer":"Goblin Instigator","turn":19,"at":526,"tokens":["e72"],"triggers":["e73"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":240000,"seed":240001,"work":523,"cumulativeWork":1766,"wallNs":474996500,"cumulativeNs":1512107000,"enumerationNs":182368300,"processingNs":283556300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":523,"turn":21,"life":[12,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":240000,"seed":240002,"work":674,"cumulativeWork":2440,"wallNs":558748100,"cumulativeNs":2070855100,"enumerationNs":205954400,"processingNs":340774200,"probeNs":1131700,"forkNs":134200,"windows":17,"validations":2,"splits":[{"path":"","prefix":325,"turn":14,"family":"declare-attackers","original":"e1 attack [Goblin Piker]","alternative":"e1 attack []","spine":0,"immediate":[[],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":502,"turn":21,"life":[10,15],"chains":[],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":497,"turn":21,"life":[12,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":240000,"seed":240003,"work":533,"cumulativeWork":2973,"wallNs":324265100,"cumulativeNs":2395120200,"enumerationNs":122888900,"processingNs":195194100,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":533,"turn":21,"life":[7,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":240000,"seed":240004,"work":1263,"cumulativeWork":4236,"wallNs":864003600,"cumulativeNs":3259123800,"enumerationNs":339153600,"processingNs":511217200,"probeNs":582200,"forkNs":130300,"windows":10,"validations":4,"splits":[{"path":"","prefix":91,"turn":5,"family":"cast","original":"e0 cast Spark Elemental","alternative":"e0 PassPriority","spine":1,"immediate":[["spent 1 to cast Spark Elemental"],[]]},{"path":"1","prefix":173,"turn":8,"family":"cast","original":"e1 cast Mogg Fanatic","alternative":"e1 PassPriority","spine":null,"immediate":[["spent 1 to cast Mogg Fanatic"],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":492,"turn":21,"life":[19,8],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":523,"turn":21,"life":[15,7],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":512,"turn":21,"life":[17,10],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241000,"work":504,"cumulativeWork":504,"wallNs":349933000,"cumulativeNs":349933000,"enumerationNs":133798700,"processingNs":209307100,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":504,"turn":21,"life":[15,14],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241001,"work":192,"cumulativeWork":696,"wallNs":93893800,"cumulativeNs":443826800,"enumerationNs":36960700,"processingNs":53859500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":192,"turn":9,"life":[20,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241002,"work":530,"cumulativeWork":1226,"wallNs":344522400,"cumulativeNs":788349200,"enumerationNs":125844400,"processingNs":205651200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":530,"turn":21,"life":[8,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241003,"work":513,"cumulativeWork":1739,"wallNs":317880900,"cumulativeNs":1106230100,"enumerationNs":125294800,"processingNs":187292300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":513,"turn":21,"life":[14,13],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241004,"work":536,"cumulativeWork":2275,"wallNs":371791300,"cumulativeNs":1478021400,"enumerationNs":135363600,"processingNs":230489800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":536,"turn":21,"life":[11,12],"chains":[{"producer":"Goblin Instigator","turn":17,"at":413,"tokens":["e65"],"triggers":["e66","e67"],"damage":2},{"producer":"Goblin Instigator","turn":19,"at":483,"tokens":["e71"],"triggers":["e72","e73"],"damage":2}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241005,"work":553,"cumulativeWork":2828,"wallNs":381566200,"cumulativeNs":1859587600,"enumerationNs":145056100,"processingNs":229573500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":553,"turn":21,"life":[15,1],"chains":[{"producer":"Goblin Instigator","turn":18,"at":450,"tokens":["e68"],"triggers":["e69","e70"],"damage":2},{"producer":"Dragon Fodder","turn":18,"at":472,"tokens":["e74","e75"],"triggers":["e76","e78","e77","e79"],"damage":4}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241006,"work":474,"cumulativeWork":3302,"wallNs":301948800,"cumulativeNs":2161536400,"enumerationNs":112305300,"processingNs":183317300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":474,"turn":21,"life":[17,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241007,"work":493,"cumulativeWork":3795,"wallNs":334149300,"cumulativeNs":2495685700,"enumerationNs":125256600,"processingNs":203213000,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":493,"turn":21,"life":[18,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241008,"work":539,"cumulativeWork":4334,"wallNs":346180400,"cumulativeNs":2841866100,"enumerationNs":128296200,"processingNs":211099400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":539,"turn":21,"life":[13,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241009,"work":499,"cumulativeWork":4833,"wallNs":289934400,"cumulativeNs":3131800500,"enumerationNs":110120400,"processingNs":174327800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":499,"turn":21,"life":[16,11],"chains":[{"producer":"Goblin Instigator","turn":20,"at":483,"tokens":["e65"],"triggers":["e66"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241010,"work":542,"cumulativeWork":5375,"wallNs":354277700,"cumulativeNs":3486078200,"enumerationNs":142958800,"processingNs":206450800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":542,"turn":21,"life":[12,11],"chains":[{"producer":"Dragon Fodder","turn":13,"at":317,"tokens":["e62","e63"],"triggers":["e64","e66","e65","e67"],"damage":4}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241011,"work":528,"cumulativeWork":5903,"wallNs":385427300,"cumulativeNs":3871505500,"enumerationNs":141070600,"processingNs":238322800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":528,"turn":21,"life":[19,10],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241012,"work":501,"cumulativeWork":6404,"wallNs":311557600,"cumulativeNs":4183063100,"enumerationNs":120272600,"processingNs":186190800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":501,"turn":21,"life":[17,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241013,"work":514,"cumulativeWork":6918,"wallNs":294908800,"cumulativeNs":4477971900,"enumerationNs":117636000,"processingNs":172940300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":514,"turn":21,"life":[7,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241014,"work":502,"cumulativeWork":7420,"wallNs":299903900,"cumulativeNs":4777875800,"enumerationNs":115372800,"processingNs":179338200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":502,"turn":21,"life":[9,16],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241015,"work":505,"cumulativeWork":7925,"wallNs":289280100,"cumulativeNs":5067155900,"enumerationNs":108061800,"processingNs":177001000,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":505,"turn":21,"life":[18,14],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241016,"work":540,"cumulativeWork":8465,"wallNs":353706800,"cumulativeNs":5420862700,"enumerationNs":135520800,"processingNs":212751700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":540,"turn":21,"life":[14,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241017,"work":547,"cumulativeWork":9012,"wallNs":386581600,"cumulativeNs":5807444300,"enumerationNs":140987100,"processingNs":239888900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":547,"turn":21,"life":[9,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241018,"work":501,"cumulativeWork":9513,"wallNs":278985900,"cumulativeNs":6086430200,"enumerationNs":106832100,"processingNs":167565600,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":501,"turn":21,"life":[19,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241019,"work":501,"cumulativeWork":10014,"wallNs":297171100,"cumulativeNs":6383601300,"enumerationNs":117877100,"processingNs":174467900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":501,"turn":21,"life":[4,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241020,"work":492,"cumulativeWork":10506,"wallNs":267069000,"cumulativeNs":6650670300,"enumerationNs":103339900,"processingNs":159472600,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":492,"turn":21,"life":[17,7],"chains":[{"producer":"Goblin Instigator","turn":17,"at":371,"tokens":["e66"],"triggers":["e67"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241021,"work":525,"cumulativeWork":11031,"wallNs":344582000,"cumulativeNs":6995252300,"enumerationNs":129715800,"processingNs":209436700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":525,"turn":21,"life":[12,11],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241022,"work":537,"cumulativeWork":11568,"wallNs":362430000,"cumulativeNs":7357682300,"enumerationNs":145599700,"processingNs":211650200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":537,"turn":21,"life":[14,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241023,"work":519,"cumulativeWork":12087,"wallNs":346078200,"cumulativeNs":7703760500,"enumerationNs":140052600,"processingNs":200706800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":519,"turn":21,"life":[15,16],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241024,"work":531,"cumulativeWork":12618,"wallNs":342412400,"cumulativeNs":8046172900,"enumerationNs":129565500,"processingNs":207699200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":531,"turn":21,"life":[19,7],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241025,"work":484,"cumulativeWork":13102,"wallNs":274880000,"cumulativeNs":8321052900,"enumerationNs":109560100,"processingNs":161386900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":484,"turn":21,"life":[16,16],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241026,"work":538,"cumulativeWork":13640,"wallNs":319513000,"cumulativeNs":8640565900,"enumerationNs":123686900,"processingNs":190999700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":538,"turn":21,"life":[17,9],"chains":[{"producer":"Goblin Instigator","turn":20,"at":500,"tokens":["e69"],"triggers":["e70","e71"],"damage":2}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241027,"work":514,"cumulativeWork":14154,"wallNs":306002700,"cumulativeNs":8946568600,"enumerationNs":121104400,"processingNs":180422100,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":514,"turn":21,"life":[14,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241028,"work":512,"cumulativeWork":14666,"wallNs":316468800,"cumulativeNs":9263037400,"enumerationNs":119054200,"processingNs":192740400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":512,"turn":21,"life":[8,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":241000,"seed":241029,"work":537,"cumulativeWork":15203,"wallNs":332879600,"cumulativeNs":9595917000,"enumerationNs":131535900,"processingNs":195977300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":537,"turn":21,"life":[16,5],"chains":[{"producer":"Goblin Instigator","turn":9,"at":194,"tokens":["e62"],"triggers":["e63"],"damage":1},{"producer":"Goblin Instigator","turn":13,"at":301,"tokens":["e68"],"triggers":["e69","e70"],"damage":2}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241000,"work":1293,"cumulativeWork":1293,"wallNs":926665500,"cumulativeNs":926665500,"enumerationNs":362022700,"processingNs":551108200,"probeNs":320100,"forkNs":185500,"windows":4,"validations":4,"splits":[{"path":"","prefix":95,"turn":5,"family":"declare-attackers","original":"e0 attack [Spark Elemental]","alternative":"e0 attack []","spine":0,"immediate":[[],[]]},{"path":"0","prefix":141,"turn":7,"family":"cast","original":"e0 cast Goblin Instigator","alternative":"e0 PassPriority","spine":null,"immediate":[["spent 2 to cast Goblin Instigator"],[]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":504,"turn":21,"life":[15,14],"chains":[],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":526,"turn":21,"life":[7,9],"chains":[{"producer":"Goblin Instigator","turn":17,"at":403,"tokens":["e62"],"triggers":["e63"],"damage":1},{"producer":"Goblin Instigator","turn":17,"at":412,"tokens":["e66"],"triggers":["e67"],"damage":1}],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":499,"turn":21,"life":[15,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241001,"work":192,"cumulativeWork":1485,"wallNs":75005700,"cumulativeNs":1001671200,"enumerationNs":30044700,"processingNs":42482500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":192,"turn":9,"life":[20,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241002,"work":1332,"cumulativeWork":2817,"wallNs":872215500,"cumulativeNs":1873886700,"enumerationNs":334661700,"processingNs":525626800,"probeNs":208100,"forkNs":98500,"windows":3,"validations":4,"splits":[{"path":"","prefix":102,"turn":5,"family":"declare-attackers","original":"e1 attack [Raging Goblin]","alternative":"e1 attack []","spine":1,"immediate":[[],[]]},{"path":"1","prefix":127,"turn":6,"family":"activation","original":"e0 activate Mogg Fanatic","alternative":"e0 PassPriority","spine":null,"immediate":[["Mogg Fanatic BATTLEFIELD->GRAVEYARD"],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":530,"turn":21,"life":[8,19],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":525,"turn":21,"life":[9,19],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":506,"turn":21,"life":[14,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241003,"work":513,"cumulativeWork":3330,"wallNs":351449600,"cumulativeNs":2225336300,"enumerationNs":145104000,"processingNs":199166500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":513,"turn":21,"life":[14,13],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241004,"work":1228,"cumulativeWork":4558,"wallNs":814775200,"cumulativeNs":3040111500,"enumerationNs":315220800,"processingNs":488561600,"probeNs":580300,"forkNs":141500,"windows":8,"validations":4,"splits":[{"path":"","prefix":103,"turn":6,"family":"cast","original":"e1 PassPriority","alternative":"e1 cast Shock","spine":0,"immediate":[[],["spent 1 to cast Shock"]]},{"path":"0","prefix":214,"turn":10,"family":"cast","original":"e1 cast Goblin Piker","alternative":"e1 PassPriority","spine":null,"immediate":[["spent 2 to cast Goblin Piker"],[]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":536,"turn":21,"life":[11,12],"chains":[{"producer":"Goblin Instigator","turn":17,"at":413,"tokens":["e65"],"triggers":["e66","e67"],"damage":2},{"producer":"Goblin Instigator","turn":19,"at":483,"tokens":["e71"],"triggers":["e72","e73"],"damage":2}],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":509,"turn":21,"life":[13,19],"chains":[],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":500,"turn":21,"life":[12,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241005,"work":553,"cumulativeWork":5111,"wallNs":345302200,"cumulativeNs":3385413700,"enumerationNs":131253800,"processingNs":209361200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":553,"turn":21,"life":[15,1],"chains":[{"producer":"Goblin Instigator","turn":18,"at":450,"tokens":["e68"],"triggers":["e69","e70"],"damage":2},{"producer":"Dragon Fodder","turn":18,"at":472,"tokens":["e74","e75"],"triggers":["e76","e78","e77","e79"],"damage":4}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241006,"work":1288,"cumulativeWork":6399,"wallNs":858059500,"cumulativeNs":4243473200,"enumerationNs":331835000,"processingNs":515176700,"probeNs":309900,"forkNs":148300,"windows":5,"validations":4,"splits":[{"path":"","prefix":112,"turn":6,"family":"cast","original":"e0 cast Goblin Instigator","alternative":"e0 cast Impact Tremors","spine":0,"immediate":[["spent 2 to cast Goblin Instigator"],["spent 2 to cast Impact Tremors"]]},{"path":"0","prefix":142,"turn":7,"family":"declare-attackers","original":"e1 attack [Goblin Piker, Raging Goblin]","alternative":"e1 attack []","spine":null,"immediate":[[],[]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":474,"turn":21,"life":[17,19],"chains":[],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":540,"turn":21,"life":[15,10],"chains":[{"producer":"Goblin Instigator","turn":18,"at":446,"tokens":["e64"],"triggers":["e65"],"damage":1},{"producer":"Dragon Fodder","turn":20,"at":524,"tokens":["e68","e69"],"triggers":["e70","e71"],"damage":2}],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":528,"turn":21,"life":[7,12],"chains":[{"producer":"Goblin Instigator","turn":18,"at":441,"tokens":["e63"],"triggers":["e64"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241007,"work":493,"cumulativeWork":6892,"wallNs":274254600,"cumulativeNs":4517727800,"enumerationNs":110023800,"processingNs":159224200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":493,"turn":21,"life":[18,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241008,"work":1341,"cumulativeWork":8233,"wallNs":939024400,"cumulativeNs":5456752200,"enumerationNs":363320400,"processingNs":564269300,"probeNs":436700,"forkNs":140300,"windows":3,"validations":4,"splits":[{"path":"","prefix":102,"turn":6,"family":"cast","original":"e1 cast Raging Goblin","alternative":"e1 PassPriority","spine":1,"immediate":[["spent 1 to cast Raging Goblin"],[]]},{"path":"1","prefix":165,"turn":9,"family":"cast","original":"e0 PassPriority","alternative":"e0 cast Mogg Fanatic","spine":null,"immediate":[[],["spent 1 to cast Mogg Fanatic"]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":539,"turn":21,"life":[13,17],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":517,"turn":21,"life":[16,17],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":552,"turn":21,"life":[17,7],"chains":[{"producer":"Goblin Instigator","turn":13,"at":290,"tokens":["e63"],"triggers":["e64"],"damage":1},{"producer":"Dragon Fodder","turn":19,"at":507,"tokens":["e69","e70"],"triggers":["e71","e73","e72","e74"],"damage":4}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241009,"work":499,"cumulativeWork":8732,"wallNs":272176500,"cumulativeNs":5728928700,"enumerationNs":107788700,"processingNs":159603500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":499,"turn":21,"life":[16,11],"chains":[{"producer":"Goblin Instigator","turn":20,"at":483,"tokens":["e65"],"triggers":["e66"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241010,"work":1203,"cumulativeWork":9935,"wallNs":819876900,"cumulativeNs":6548805600,"enumerationNs":329267300,"processingNs":480626000,"probeNs":548000,"forkNs":180100,"windows":15,"validations":4,"splits":[{"path":"","prefix":113,"turn":6,"family":"cast","original":"e1 cast Mogg Fanatic","alternative":"e1 cast Raging Goblin","spine":0,"immediate":[["spent 1 to cast Mogg Fanatic"],["spent 1 to cast Raging Goblin"]]},{"path":"0","prefix":263,"turn":11,"family":"cast","original":"e0 PassPriority","alternative":"e0 cast Impact Tremors","spine":null,"immediate":[[],["spent 2 to cast Impact Tremors"]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":542,"turn":21,"life":[12,11],"chains":[{"producer":"Dragon Fodder","turn":13,"at":317,"tokens":["e62","e63"],"triggers":["e64","e66","e65","e67"],"damage":4}],"loss":null,"closingDamage":[]},{"path":"01","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":501,"turn":19,"life":[9,11],"chains":[{"producer":"Dragon Fodder","turn":17,"at":429,"tokens":["e62","e63"],"triggers":["e64","e67","e65","e68","e66","e69"],"damage":6}],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":536,"turn":21,"life":[9,16],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241011,"work":528,"cumulativeWork":10463,"wallNs":356879500,"cumulativeNs":6905685100,"enumerationNs":137280500,"processingNs":213750800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":528,"turn":21,"life":[19,10],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241012,"work":1141,"cumulativeWork":11604,"wallNs":710388700,"cumulativeNs":7616073800,"enumerationNs":281520800,"processingNs":419118000,"probeNs":454600,"forkNs":154400,"windows":6,"validations":4,"splits":[{"path":"","prefix":161,"turn":8,"family":"activation","original":"e1 activate Mogg Fanatic","alternative":"e1 PassPriority","spine":1,"immediate":[["Mogg Fanatic BATTLEFIELD->GRAVEYARD"],[]]},{"path":"1","prefix":208,"turn":10,"family":"cast","original":"e1 cast Raging Goblin","alternative":"e1 PassPriority","spine":null,"immediate":[["spent 1 to cast Raging Goblin"],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":501,"turn":21,"life":[17,19],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":501,"turn":21,"life":[8,20],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":508,"turn":21,"life":[16,17],"chains":[{"producer":"Goblin Instigator","turn":15,"at":333,"tokens":["e62"],"triggers":["e63"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241013,"work":514,"cumulativeWork":12118,"wallNs":288932200,"cumulativeNs":7905006000,"enumerationNs":111782800,"processingNs":172897000,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":514,"turn":21,"life":[7,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241014,"work":867,"cumulativeWork":12985,"wallNs":559818800,"cumulativeNs":8464824800,"enumerationNs":216913500,"processingNs":334477400,"probeNs":630300,"forkNs":251400,"windows":17,"validations":4,"splits":[{"path":"","prefix":269,"turn":12,"family":"cast","original":"e1 PassPriority","alternative":"e1 cast Raging Goblin","spine":1,"immediate":[[],["spent 1 to cast Raging Goblin"]]},{"path":"1","prefix":371,"turn":16,"family":"declare-attackers","original":"e1 attack [Raging Goblin]","alternative":"e1 attack []","spine":null,"immediate":[[],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":502,"turn":21,"life":[9,16],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":505,"turn":21,"life":[16,14],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":500,"turn":21,"life":[17,14],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241015,"work":505,"cumulativeWork":13490,"wallNs":300383400,"cumulativeNs":8765208200,"enumerationNs":111652200,"processingNs":183985700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":505,"turn":21,"life":[18,14],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241016,"work":1372,"cumulativeWork":14862,"wallNs":862157000,"cumulativeNs":9627365200,"enumerationNs":333353700,"processingNs":517746200,"probeNs":240300,"forkNs":109900,"windows":4,"validations":4,"splits":[{"path":"","prefix":99,"turn":5,"family":"declare-attackers","original":"e1 attack [Raging Goblin]","alternative":"e1 attack [Raging Goblin, Raging Goblin]","spine":0,"immediate":[[],[]]},{"path":"0","prefix":149,"turn":7,"family":"declare-attackers","original":"e1 attack [Raging Goblin]","alternative":"e1 attack [Raging Goblin]","spine":null,"immediate":[[],[]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":540,"turn":21,"life":[14,18],"chains":[],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":540,"turn":21,"life":[14,18],"chains":[],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":540,"turn":21,"life":[13,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":241000,"seed":241017,"work":547,"cumulativeWork":15409,"wallNs":343756000,"cumulativeNs":9971121200,"enumerationNs":131316000,"processingNs":207076100,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":547,"turn":21,"life":[9,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242000,"work":1340,"cumulativeWork":1340,"wallNs":785695900,"cumulativeNs":785695900,"enumerationNs":311364500,"processingNs":463342500,"probeNs":252600,"forkNs":109800,"windows":4,"validations":4,"splits":[{"path":"","prefix":120,"turn":5,"family":"declare-blockers","original":"e0 block []","alternative":"e0 block [Goblin Arsonist]","spine":0,"immediate":[[],[]]},{"path":"0","prefix":136,"turn":6,"family":"activation","original":"e1 PassPriority","alternative":"e1 activate Mogg Fanatic","spine":null,"immediate":[[],["Mogg Fanatic BATTLEFIELD->GRAVEYARD"]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":532,"turn":21,"life":[12,5],"chains":[],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":535,"turn":21,"life":[14,8],"chains":[],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":529,"turn":21,"life":[13,6],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242001,"work":494,"cumulativeWork":1834,"wallNs":322877400,"cumulativeNs":1108573300,"enumerationNs":128818200,"processingNs":189440900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":494,"turn":19,"life":[14,5],"chains":[{"producer":"Goblin Instigator","turn":18,"at":437,"tokens":["e64"],"triggers":["e65","e66"],"damage":2},{"producer":"Dragon Fodder","turn":18,"at":448,"tokens":["e67","e68"],"triggers":["e69","e71","e70","e72"],"damage":4}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242002,"work":1238,"cumulativeWork":3072,"wallNs":740659200,"cumulativeNs":1849232500,"enumerationNs":284238600,"processingNs":446479500,"probeNs":295900,"forkNs":129600,"windows":4,"validations":4,"splits":[{"path":"","prefix":99,"turn":5,"family":"cast","original":"e1 cast Mogg Fanatic","alternative":"e1 PassPriority","spine":0,"immediate":[["spent 1 to cast Mogg Fanatic"],[]]},{"path":"0","prefix":175,"turn":8,"family":"declare-attackers","original":"e0 attack [Goblin Token]","alternative":"e0 attack [Goblin Token]","spine":null,"immediate":[[],[]]}],"ends":[{"path":"00","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":492,"turn":19,"life":[20,6],"chains":[],"loss":null,"closingDamage":[]},{"path":"01","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":492,"turn":19,"life":[20,6],"chains":[],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":528,"turn":21,"life":[20,5],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242003,"work":500,"cumulativeWork":3572,"wallNs":286696100,"cumulativeNs":2135928600,"enumerationNs":120156800,"processingNs":161746100,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":500,"turn":21,"life":[8,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242004,"work":1186,"cumulativeWork":4758,"wallNs":772391100,"cumulativeNs":2908319700,"enumerationNs":303880700,"processingNs":457063300,"probeNs":540300,"forkNs":171300,"windows":7,"validations":4,"splits":[{"path":"","prefix":128,"turn":7,"family":"cast","original":"e1 cast Goblin Piker","alternative":"e1 PassPriority","spine":0,"immediate":[["spent 2 to cast Goblin Piker"],[]]},{"path":"0","prefix":187,"turn":9,"family":"activation","original":"e1 PassPriority","alternative":"e1 activate Mogg Fanatic","spine":null,"immediate":[[],["Mogg Fanatic BATTLEFIELD->GRAVEYARD"]]}],"ends":[{"path":"00","stop":"TERMINAL","failure":null,"submissions":468,"turn":19,"life":[0,17],"chains":[],"loss":"focal/LIFE_ZERO","closingDamage":["Goblin Piker/combat","Raging Goblin/combat"]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":521,"turn":21,"life":[5,12],"chains":[{"producer":"Goblin Instigator","turn":16,"at":385,"tokens":["e64"],"triggers":["e65"],"damage":1},{"producer":"Goblin Instigator","turn":20,"at":503,"tokens":["e70"],"triggers":["e71"],"damage":1}],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":512,"turn":21,"life":[12,16],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242005,"work":502,"cumulativeWork":5260,"wallNs":278810000,"cumulativeNs":3187129700,"enumerationNs":111086500,"processingNs":162853400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":502,"turn":21,"life":[12,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242006,"work":1115,"cumulativeWork":6375,"wallNs":690327900,"cumulativeNs":3877457600,"enumerationNs":274896700,"processingNs":404803800,"probeNs":470000,"forkNs":116400,"windows":13,"validations":4,"splits":[{"path":"","prefix":130,"turn":6,"family":"ability-target","original":"e0 activate Mogg Fanatic","alternative":"e0 activate Mogg Fanatic","spine":0,"immediate":[["Mogg Fanatic BATTLEFIELD->GRAVEYARD"],["Mogg Fanatic BATTLEFIELD->GRAVEYARD"]]},{"path":"0","prefix":310,"turn":13,"family":"declare-attackers","original":"e1 attack [Goblin Piker]","alternative":"e1 attack [Goblin Piker, Raging Goblin]","spine":null,"immediate":[[],[]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":519,"turn":21,"life":[8,18],"chains":[],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":519,"turn":21,"life":[7,18],"chains":[],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":517,"turn":21,"life":[12,19],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242007,"work":515,"cumulativeWork":6890,"wallNs":338681200,"cumulativeNs":4216138800,"enumerationNs":131379400,"processingNs":201412000,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":515,"turn":21,"life":[17,12],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242008,"work":1300,"cumulativeWork":8190,"wallNs":857065600,"cumulativeNs":5073204400,"enumerationNs":328621900,"processingNs":516607900,"probeNs":369200,"forkNs":156100,"windows":7,"validations":4,"splits":[{"path":"","prefix":98,"turn":5,"family":"declare-attackers","original":"e1 attack [Goblin Piker, Raging Goblin]","alternative":"e1 attack [Goblin Piker]","spine":1,"immediate":[[],[]]},{"path":"1","prefix":196,"turn":9,"family":"cast","original":"e1 PassPriority","alternative":"e1 cast Mogg Fanatic","spine":null,"immediate":[[],["spent 1 to cast Mogg Fanatic"]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":532,"turn":21,"life":[11,18],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":532,"turn":21,"life":[12,18],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":530,"turn":21,"life":[13,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242009,"work":446,"cumulativeWork":8636,"wallNs":261825500,"cumulativeNs":5335029900,"enumerationNs":104880100,"processingNs":151315500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":446,"turn":18,"life":[13,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242010,"work":1426,"cumulativeWork":10062,"wallNs":996231200,"cumulativeNs":6331261100,"enumerationNs":400573700,"processingNs":582893100,"probeNs":135200,"forkNs":163700,"windows":2,"validations":4,"splits":[{"path":"","prefix":105,"turn":5,"family":"declare-attackers","original":"e1 attack []","alternative":"e1 attack [Raging Goblin]","spine":0,"immediate":[[],[]]},{"path":"0","prefix":121,"turn":6,"family":"activation","original":"e0 activate Evolving Wilds","alternative":"e0 PassPriority","spine":null,"immediate":[["Evolving Wilds BATTLEFIELD->GRAVEYARD"],[]]}],"ends":[{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":552,"turn":21,"life":[14,4],"chains":[{"producer":"Dragon Fodder","turn":14,"at":353,"tokens":["e65","e66"],"triggers":["e67","e68"],"damage":2},{"producer":"Goblin Instigator","turn":18,"at":464,"tokens":["e71"],"triggers":["e72"],"damage":1}],"loss":null,"closingDamage":[]},{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":543,"turn":21,"life":[17,9],"chains":[],"loss":null,"closingDamage":[]},{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":557,"turn":21,"life":[13,4],"chains":[{"producer":"Dragon Fodder","turn":14,"at":358,"tokens":["e65","e66"],"triggers":["e67","e68"],"damage":2},{"producer":"Goblin Instigator","turn":18,"at":469,"tokens":["e71"],"triggers":["e72"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242011,"work":522,"cumulativeWork":10584,"wallNs":308884500,"cumulativeNs":6640145600,"enumerationNs":123042200,"processingNs":180706900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":522,"turn":21,"life":[18,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242012,"work":1161,"cumulativeWork":11745,"wallNs":721812800,"cumulativeNs":7361958400,"enumerationNs":292930900,"processingNs":419192300,"probeNs":346300,"forkNs":114700,"windows":6,"validations":4,"splits":[{"path":"","prefix":84,"turn":5,"family":"cast","original":"e0 cast Dragon Fodder","alternative":"e0 PassPriority","spine":1,"immediate":[["spent 2 to cast Dragon Fodder"],[]]},{"path":"1","prefix":240,"turn":12,"family":"declare-attackers","original":"e1 attack []","alternative":"e1 attack [Raging Goblin]","spine":null,"immediate":[[],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":508,"turn":21,"life":[17,13],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":486,"turn":21,"life":[19,18],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":491,"turn":21,"life":[18,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242013,"work":526,"cumulativeWork":12271,"wallNs":346222900,"cumulativeNs":7708181300,"enumerationNs":139839800,"processingNs":200710700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":526,"turn":21,"life":[20,4],"chains":[{"producer":"Goblin Instigator","turn":12,"at":277,"tokens":["e65"],"triggers":["e66"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242014,"work":1046,"cumulativeWork":13317,"wallNs":672117300,"cumulativeNs":8380298600,"enumerationNs":261038200,"processingNs":401786900,"probeNs":520600,"forkNs":145600,"windows":12,"validations":4,"splits":[{"path":"","prefix":226,"turn":11,"family":"cast","original":"e1 cast Goblin Piker","alternative":"e1 PassPriority","spine":1,"immediate":[["spent 2 to cast Goblin Piker"],[]]},{"path":"1","prefix":259,"turn":12,"family":"activation","original":"e0 activate Mogg Fanatic","alternative":"e0 PassPriority","spine":null,"immediate":[["Mogg Fanatic BATTLEFIELD->GRAVEYARD"],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":499,"turn":21,"life":[11,17],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":512,"turn":21,"life":[12,14],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":520,"turn":21,"life":[14,11],"chains":[{"producer":"Goblin Instigator","turn":16,"at":378,"tokens":["e67"],"triggers":["e68","e69"],"damage":2}],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242015,"work":554,"cumulativeWork":13871,"wallNs":332724300,"cumulativeNs":8713022900,"enumerationNs":126503000,"processingNs":201963900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":554,"turn":21,"life":[8,14],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"successive","batch":242000,"seed":242016,"work":1130,"cumulativeWork":15001,"wallNs":779001700,"cumulativeNs":9492024600,"enumerationNs":304521700,"processingNs":464143900,"probeNs":493000,"forkNs":140200,"windows":21,"validations":4,"splits":[{"path":"","prefix":135,"turn":7,"family":"declare-attackers","original":"e1 attack []","alternative":"e1 attack [Raging Goblin]","spine":1,"immediate":[[],[]]},{"path":"1","prefix":306,"turn":13,"family":"declare-attackers","original":"e1 attack [Raging Goblin, Raging Goblin]","alternative":"e1 attack []","spine":null,"immediate":[[],[]]}],"ends":[{"path":"0","stop":"TURN_LIMIT","failure":null,"submissions":522,"turn":21,"life":[11,17],"chains":[],"loss":null,"closingDamage":[]},{"path":"10","stop":"TURN_LIMIT","failure":null,"submissions":527,"turn":21,"life":[10,17],"chains":[],"loss":null,"closingDamage":[]},{"path":"11","stop":"TURN_LIMIT","failure":null,"submissions":522,"turn":21,"life":[12,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242000,"work":532,"cumulativeWork":532,"wallNs":338754400,"cumulativeNs":338754400,"enumerationNs":131508300,"processingNs":201016300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":532,"turn":21,"life":[12,5],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242001,"work":494,"cumulativeWork":1026,"wallNs":279141700,"cumulativeNs":617896100,"enumerationNs":113985500,"processingNs":161105300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":494,"turn":19,"life":[14,5],"chains":[{"producer":"Goblin Instigator","turn":18,"at":437,"tokens":["e64"],"triggers":["e65","e66"],"damage":2},{"producer":"Dragon Fodder","turn":18,"at":448,"tokens":["e67","e68"],"triggers":["e69","e71","e70","e72"],"damage":4}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242002,"work":492,"cumulativeWork":1518,"wallNs":277292600,"cumulativeNs":895188700,"enumerationNs":105692400,"processingNs":167304900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":492,"turn":19,"life":[20,6],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242003,"work":500,"cumulativeWork":2018,"wallNs":289744300,"cumulativeNs":1184933000,"enumerationNs":131259100,"processingNs":153914400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":500,"turn":21,"life":[8,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242004,"work":468,"cumulativeWork":2486,"wallNs":255960300,"cumulativeNs":1440893300,"enumerationNs":106383100,"processingNs":145578400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TERMINAL","failure":null,"submissions":468,"turn":19,"life":[0,17],"chains":[],"loss":"focal/LIFE_ZERO","closingDamage":["Goblin Piker/combat","Raging Goblin/combat"]}]},
+    {"variant":"fresh","batch":242000,"seed":242005,"work":502,"cumulativeWork":2988,"wallNs":298183400,"cumulativeNs":1739076700,"enumerationNs":117366700,"processingNs":176682600,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":502,"turn":21,"life":[12,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242006,"work":519,"cumulativeWork":3507,"wallNs":307303100,"cumulativeNs":2046379800,"enumerationNs":128531100,"processingNs":173391700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":519,"turn":21,"life":[8,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242007,"work":515,"cumulativeWork":4022,"wallNs":310227700,"cumulativeNs":2356607500,"enumerationNs":120796700,"processingNs":184811300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":515,"turn":21,"life":[17,12],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242008,"work":532,"cumulativeWork":4554,"wallNs":307815700,"cumulativeNs":2664423200,"enumerationNs":118786500,"processingNs":184825200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":532,"turn":21,"life":[11,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242009,"work":446,"cumulativeWork":5000,"wallNs":248778200,"cumulativeNs":2913201400,"enumerationNs":97513700,"processingNs":147491900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":446,"turn":18,"life":[13,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242010,"work":552,"cumulativeWork":5552,"wallNs":331373600,"cumulativeNs":3244575000,"enumerationNs":130308900,"processingNs":196970400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":552,"turn":21,"life":[14,4],"chains":[{"producer":"Dragon Fodder","turn":14,"at":353,"tokens":["e65","e66"],"triggers":["e67","e68"],"damage":2},{"producer":"Goblin Instigator","turn":18,"at":464,"tokens":["e71"],"triggers":["e72"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242011,"work":522,"cumulativeWork":6074,"wallNs":340170600,"cumulativeNs":3584745600,"enumerationNs":135212800,"processingNs":199242200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":522,"turn":21,"life":[18,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242012,"work":508,"cumulativeWork":6582,"wallNs":299180300,"cumulativeNs":3883925900,"enumerationNs":112024800,"processingNs":182742500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":508,"turn":21,"life":[17,13],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242013,"work":526,"cumulativeWork":7108,"wallNs":303520300,"cumulativeNs":4187446200,"enumerationNs":116346400,"processingNs":183117000,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":526,"turn":21,"life":[20,4],"chains":[{"producer":"Goblin Instigator","turn":12,"at":277,"tokens":["e65"],"triggers":["e66"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242014,"work":499,"cumulativeWork":7607,"wallNs":269306000,"cumulativeNs":4456752200,"enumerationNs":108155300,"processingNs":156148800,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":499,"turn":21,"life":[11,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242015,"work":554,"cumulativeWork":8161,"wallNs":324971700,"cumulativeNs":4781723900,"enumerationNs":132767800,"processingNs":187933300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":554,"turn":21,"life":[8,14],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242016,"work":522,"cumulativeWork":8683,"wallNs":326282600,"cumulativeNs":5108006500,"enumerationNs":125533900,"processingNs":196134200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":522,"turn":21,"life":[11,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242017,"work":532,"cumulativeWork":9215,"wallNs":396704100,"cumulativeNs":5504710600,"enumerationNs":152232500,"processingNs":238779100,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":532,"turn":21,"life":[15,9],"chains":[{"producer":"Goblin Instigator","turn":14,"at":328,"tokens":["e66"],"triggers":["e67"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242018,"work":518,"cumulativeWork":9733,"wallNs":313483100,"cumulativeNs":5818193700,"enumerationNs":124515500,"processingNs":183869200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":518,"turn":21,"life":[10,13],"chains":[{"producer":"Goblin Instigator","turn":19,"at":463,"tokens":["e64"],"triggers":["e65","e66"],"damage":2}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242019,"work":387,"cumulativeWork":10120,"wallNs":172225700,"cumulativeNs":5990419400,"enumerationNs":69382700,"processingNs":99116600,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":387,"turn":16,"life":[13,20],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242020,"work":534,"cumulativeWork":10654,"wallNs":321824500,"cumulativeNs":6312243900,"enumerationNs":122659900,"processingNs":195003900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":534,"turn":21,"life":[15,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242021,"work":498,"cumulativeWork":11152,"wallNs":243684700,"cumulativeNs":6555928600,"enumerationNs":101390000,"processingNs":138637600,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":498,"turn":21,"life":[14,18],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242022,"work":498,"cumulativeWork":11650,"wallNs":298722800,"cumulativeNs":6854651400,"enumerationNs":118728500,"processingNs":175082900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":498,"turn":21,"life":[8,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242023,"work":541,"cumulativeWork":12191,"wallNs":351786900,"cumulativeNs":7206438300,"enumerationNs":137654000,"processingNs":209355700,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":541,"turn":21,"life":[8,16],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242024,"work":523,"cumulativeWork":12714,"wallNs":295121500,"cumulativeNs":7501559800,"enumerationNs":114025300,"processingNs":177036300,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":523,"turn":21,"life":[20,11],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242025,"work":486,"cumulativeWork":13200,"wallNs":243492700,"cumulativeNs":7745052500,"enumerationNs":99321200,"processingNs":140129500,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":486,"turn":21,"life":[18,15],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242026,"work":517,"cumulativeWork":13717,"wallNs":274543900,"cumulativeNs":8019596400,"enumerationNs":115659600,"processingNs":155180200,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":517,"turn":21,"life":[16,17],"chains":[],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242027,"work":546,"cumulativeWork":14263,"wallNs":365043600,"cumulativeNs":8384640000,"enumerationNs":144134200,"processingNs":215943400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":546,"turn":21,"life":[16,3],"chains":[{"producer":"Goblin Instigator","turn":11,"at":242,"tokens":["e65"],"triggers":["e66"],"damage":1},{"producer":"Goblin Instigator","turn":13,"at":302,"tokens":["e70"],"triggers":["e71"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242028,"work":545,"cumulativeWork":14808,"wallNs":373345400,"cumulativeNs":8757985400,"enumerationNs":158005700,"processingNs":210369400,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":545,"turn":21,"life":[7,13],"chains":[{"producer":"Goblin Instigator","turn":11,"at":267,"tokens":["e60"],"triggers":["e61"],"damage":1}],"loss":null,"closingDamage":[]}]},
+    {"variant":"fresh","batch":242000,"seed":242029,"work":527,"cumulativeWork":15335,"wallNs":319372200,"cumulativeNs":9077357600,"enumerationNs":124243900,"processingNs":190564900,"probeNs":0,"forkNs":0,"windows":0,"validations":0,"splits":[],"ends":[{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":527,"turn":21,"life":[12,15],"chains":[],"loss":null,"closingDamage":[]}]}
+  ],
+  "replays": [
+    {"variant":"successive","batch":240000,"seed":240000,"path":"00","digest":"569670b65eabc6bdb9fe4e30b6411bfb0eb006d5860d3789d2ecd4f3c695e9a2","replayNs":254465600,"bytes":475786,"excerpt":["142 t7 CastSpell cast Mogg Fanatic e10 mana=1","206 t9 CastSpell cast Goblin Instigator e7 mana=2","239 t10 ActivateAbility "],"end":{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":510,"turn":21,"life":[17,16],"chains":[],"loss":null,"closingDamage":[]}},
+    {"variant":"successive","batch":240000,"seed":240000,"path":"01","digest":"c5f9320e82db442d548f196161e2c4ba8c661420d1ae21be8628424885372209","replayNs":245404100,"bytes":516796,"excerpt":["142 t7 CastSpell cast Mogg Fanatic e10 mana=1","206 t9 CastSpell cast Goblin Instigator e7 mana=2","239 t10 PassPriority ","271 t11 CastSpell cast Impact Tremors e22 mana=2","496 t19 CastSpell cast Goblin Instigator e23 mana=2","498 t19 PassPriority trigger e22 e65","501 t19 PassPriority trigger e22 e68","503 t19 PassPriority resolve e22 e68","506 t19 PassPriority resolve e22 e65"],"end":{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":547,"turn":21,"life":[11,14],"chains":[{"producer":"Goblin Instigator","turn":19,"at":501,"tokens":["e67"],"triggers":["e68"],"damage":1}],"loss":null,"closingDamage":[]}},
+    {"variant":"successive","batch":240000,"seed":240000,"path":"1","digest":"d0258bb4a2ac0d6d0e6ea06b5885a03a3868d168056ddc292a9cb4719ef66b6c","replayNs":284089500,"bytes":545278,"excerpt":["142 t7 PassPriority ","203 t9 CastSpell cast Goblin Instigator e19 mana=2","239 t10 PassPriority ","269 t11 CastSpell cast Goblin Instigator e7 mana=2","330 t13 CastSpell cast Impact Tremors e22 mana=2","336 t13 PassPriority trigger e22 e66","338 t13 PassPriority resolve e22 e66","464 t17 PassPriority trigger e22 e68","469 t17 PassPriority resolve e22 e68","520 t19 CastSpell cast Goblin Instigator e23 mana=2","523 t19 PassPriority trigger e22 e70","526 t19 PassPriority trigger e22 e73","528 t19 PassPriority resolve e22 e73","530 t19 PassPriority resolve e22 e70"],"end":{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":565,"turn":21,"life":[14,11],"chains":[{"producer":"Goblin Instigator","turn":19,"at":526,"tokens":["e72"],"triggers":["e73"],"damage":1}],"loss":null,"closingDamage":[]}},
+    {"variant":"fresh","batch":241000,"seed":241004,"path":"","digest":"a3406090efaaebc539c76ee27ce91ee6c49f57ae85cc3f8daa1bb9aebea881c6","replayNs":245543800,"bytes":508947,"excerpt":["238 t11 CastSpell cast Impact Tremors e23 mana=2","241 t11 CastSpell cast Impact Tremors e8 mana=2","409 t17 CastSpell cast Goblin Instigator e13 mana=2","411 t17 PassPriority trigger e23 e62; trigger e8 e63","413 t17 PassPriority trigger e23 e66; trigger e8 e67","415 t17 PassPriority resolve e8 e67","417 t17 PassPriority resolve e23 e66","419 t17 PassPriority resolve e8 e63","421 t17 PassPriority resolve e23 e62","479 t19 CastSpell cast Goblin Instigator e7 mana=2","481 t19 PassPriority trigger e23 e68; trigger e8 e69","483 t19 PassPriority trigger e23 e72; trigger e8 e73","485 t19 PassPriority resolve e8 e73","487 t19 PassPriority resolve e23 e72","489 t19 PassPriority resolve e8 e69","491 t19 PassPriority resolve e23 e68"],"end":{"path":"","stop":"TURN_LIMIT","failure":null,"submissions":536,"turn":21,"life":[11,12],"chains":[{"producer":"Goblin Instigator","turn":17,"at":413,"tokens":["e65"],"triggers":["e66","e67"],"damage":2},{"producer":"Goblin Instigator","turn":19,"at":483,"tokens":["e71"],"triggers":["e72","e73"],"damage":2}],"loss":null,"closingDamage":[]}},
+    {"variant":"successive","batch":241000,"seed":241000,"path":"00","digest":"7a7cc0471c52b366e75fa0db35e0c44e16e9ef683e8075254350977a9824c2de","replayNs":201336700,"bytes":439409,"excerpt":["96 t5 DeclareAttackers ","142 t7 CastSpell cast Goblin Instigator e15 mana=2","458 t19 CastSpell cast Impact Tremors e14 mana=2"],"end":{"path":"00","stop":"TURN_LIMIT","failure":null,"submissions":504,"turn":21,"life":[15,14],"chains":[],"loss":null,"closingDamage":[]}},
+    {"variant":"successive","batch":241000,"seed":241000,"path":"01","digest":"d4c7af0fcaefdd8781641358590b09311bf609e14f0c6004522496b7937fdacb","replayNs":221149900,"bytes":477926,"excerpt":["96 t5 DeclareAttackers ","142 t7 PassPriority ","243 t11 CastSpell cast Impact Tremors e24 mana=2","397 t17 CastSpell cast Goblin Instigator e21 mana=2","400 t17 PassPriority trigger e24 e60","403 t17 PassPriority trigger e24 e63","405 t17 PassPriority resolve e24 e63","407 t17 PassPriority resolve e24 e60","408 t17 CastSpell cast Goblin Instigator e13 mana=2","410 t17 PassPriority trigger e24 e64","412 t17 PassPriority trigger e24 e67","414 t17 PassPriority resolve e24 e67","416 t17 PassPriority resolve e24 e64"],"end":{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":526,"turn":21,"life":[7,9],"chains":[{"producer":"Goblin Instigator","turn":17,"at":403,"tokens":["e62"],"triggers":["e63"],"damage":1},{"producer":"Goblin Instigator","turn":17,"at":412,"tokens":["e66"],"triggers":["e67"],"damage":1}],"loss":null,"closingDamage":[]}},
+    {"variant":"successive","batch":241000,"seed":241000,"path":"1","digest":"494b828ef06a38cbb4dc1cd92871d500982f171c4196a876108544a92e4147f5","replayNs":190918900,"bytes":435398,"excerpt":["96 t5 DeclareAttackers ","137 t7 CastSpell cast Goblin Instigator e15 mana=2","142 t7 PassPriority ","453 t19 CastSpell cast Impact Tremors e14 mana=2"],"end":{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":499,"turn":21,"life":[15,17],"chains":[],"loss":null,"closingDamage":[]}},
+    {"variant":"successive","batch":242000,"seed":242004,"path":"00","digest":"9a33b50d64f329c9eda9832558686e154304d35abf5952cc444be61bc84286d0","replayNs":160920400,"bytes":419149,"excerpt":["129 t7 CastSpell cast Goblin Piker e51 mana=2","188 t9 PassPriority ","434 t18 CastSpell cast Impact Tremors e10 mana=2","468 t19 PassPriority loss e0 LIFE_ZERO"],"end":{"path":"00","stop":"TERMINAL","failure":null,"submissions":468,"turn":19,"life":[0,17],"chains":[],"loss":"focal/LIFE_ZERO","closingDamage":["Goblin Piker/combat","Raging Goblin/combat"]}},
+    {"variant":"successive","batch":242000,"seed":242004,"path":"01","digest":"d248d6086ab1cc71fed5265ec3dfbd5ca128aa2a4a99ab2642abf8b479e8ea6f","replayNs":218008000,"bytes":495352,"excerpt":["129 t7 CastSpell cast Goblin Piker e51 mana=2","188 t9 ActivateAbility ","376 t16 CastSpell cast Impact Tremors e24 mana=2","381 t16 CastSpell cast Goblin Instigator e2 mana=2","383 t16 PassPriority trigger e24 e62","385 t16 PassPriority trigger e24 e65","387 t16 PassPriority resolve e24 e65","389 t16 PassPriority resolve e24 e62","452 t18 PassPriority trigger e24 e66","454 t18 PassPriority resolve e24 e66","499 t20 CastSpell cast Goblin Instigator e6 mana=2","501 t20 PassPriority trigger e24 e68","503 t20 PassPriority trigger e24 e71","505 t20 PassPriority resolve e24 e71","507 t20 PassPriority resolve e24 e68"],"end":{"path":"01","stop":"TURN_LIMIT","failure":null,"submissions":521,"turn":21,"life":[5,12],"chains":[{"producer":"Goblin Instigator","turn":16,"at":385,"tokens":["e64"],"triggers":["e65"],"damage":1},{"producer":"Goblin Instigator","turn":20,"at":503,"tokens":["e70"],"triggers":["e71"],"damage":1}],"loss":null,"closingDamage":[]}},
+    {"variant":"successive","batch":242000,"seed":242004,"path":"1","digest":"d4d78f57689a6aac20a8f4bd12e5ce4e96732cb42e5645790267e9c565bb21af","replayNs":215330900,"bytes":471341,"excerpt":["129 t7 PassPriority ","160 t8 CastSpell cast Goblin Instigator e2 mana=2","188 t9 PlayLand ","330 t14 CastSpell cast Impact Tremors e26 mana=2","387 t16 PassPriority trigger e26 e64","389 t16 PassPriority resolve e26 e64"],"end":{"path":"1","stop":"TURN_LIMIT","failure":null,"submissions":512,"turn":21,"life":[12,16],"chains":[],"loss":null,"closingDamage":[]}},
+    {"variant":"fresh","batch":242000,"seed":242001,"path":"","digest":"c611dc8466604ef8c12e17037971e38a29054f67f81db7a8ad4b04db1d3907fc","replayNs":194912000,"bytes":441404,"excerpt":["113 t6 CastSpell cast Impact Tremors e11 mana=2","215 t10 CastSpell cast Impact Tremors e16 mana=2","431 t18 CastSpell cast Goblin Instigator e29 mana=2","435 t18 PassPriority trigger e11 e61; trigger e16 e62","437 t18 PassPriority trigger e11 e65; trigger e16 e66","439 t18 PassPriority resolve e16 e66","441 t18 PassPriority resolve e11 e65","443 t18 PassPriority resolve e16 e62","445 t18 PassPriority resolve e11 e61","446 t18 CastSpell cast Dragon Fodder e18 mana=2","448 t18 PassPriority trigger e11 e69; trigger e16 e70; trigger e11 e71; trigger e16 e72","450 t18 PassPriority resolve e16 e72","452 t18 PassPriority resolve e11 e71","454 t18 PassPriority resolve e16 e70","456 t18 PassPriority resolve e11 e69"],"end":{"path":"","stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","submissions":494,"turn":19,"life":[14,5],"chains":[{"producer":"Goblin Instigator","turn":18,"at":437,"tokens":["e64"],"triggers":["e65","e66"],"damage":2},{"producer":"Dragon Fodder","turn":18,"at":448,"tokens":["e67","e68"],"triggers":["e69","e71","e70","e72"],"damage":4}],"loss":null,"closingDamage":[]}}
+  ]
+}

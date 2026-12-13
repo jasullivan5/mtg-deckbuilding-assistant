@@ -112,6 +112,13 @@ internal object NativeSampling {
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
             )
         return when (decision) {
+            is ReorderLibraryDecision -> {
+                val cards = decision.cards
+                if (!expanded || cards.size > 12 || cards.distinct().size != cards.size) return Proposal(null)
+                val order = if (cards.size < 2) cards else cards.shuffled(random)
+                Proposal(SubmitDecision(decision.playerId, OrderedResponse(decision.id, order)),
+                    (2..cards.size).sumOf { ln(it.toDouble()) })
+            }
             is SearchLibraryDecision, is SelectCardsDecision -> {
                 if (expanded && decision is SelectCardsDecision && !decision.isPlainSelection()) return Proposal(null)
                 val selections = cardSelections(decision)
