@@ -12,6 +12,7 @@ import com.wingedsheep.sdk.scripting.effects.Effect
 import com.wingedsheep.sdk.scripting.effects.GrantKeywordEffect
 import com.wingedsheep.sdk.scripting.effects.RemoveKeywordEffect
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
 @Serializable enum class KeywordChange { GRANT, REMOVE }
@@ -31,12 +32,14 @@ import kotlinx.serialization.Serializable
     val expiry: KeywordExpiry?,
     val ongoingConditionPath: String?,
     val branchSupport: Verdict,
-    val applicationCheckpoint: KeywordCheckpoint = KeywordCheckpoint.RESOLVING_INSTRUCTION
+    val applicationCheckpoint: KeywordCheckpoint = KeywordCheckpoint.RESOLVING_INSTRUCTION,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val attachmentSourceId: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val attachmentSupport: Verdict? = null
 ) {
     fun completeStructure(): Boolean = capability != null && recipient != KeywordRecipient.UNRESOLVED &&
-        recipient != KeywordRecipient.ATTACHED_HOST &&
+        (recipient != KeywordRecipient.ATTACHED_HOST || attachmentSupport == Verdict.MATCH) &&
         (expiry != null || applicationCheckpoint == KeywordCheckpoint.STATIC_WHILE_ACTIVE) &&
-        ongoingConditionPath == null && branchSupport == Verdict.MATCH
+        (ongoingConditionPath == null || attachmentSupport == Verdict.MATCH) && branchSupport == Verdict.MATCH
 }
 
 internal data class NativeKeywordInstruction(
@@ -66,7 +69,8 @@ internal data class KeywordRecipientBinding(
     val scope: ObjectScope,
     val prerequisites: List<String>,
     val excludesSource: Boolean = false,
-    val activationSupport: Verdict = Verdict.MATCH
+    val activationSupport: Verdict = Verdict.MATCH,
+    val conditionSupport: Verdict? = null
 )
 
 internal fun StaticAbility.keywordProjection(path: String, conditionPath: String?):

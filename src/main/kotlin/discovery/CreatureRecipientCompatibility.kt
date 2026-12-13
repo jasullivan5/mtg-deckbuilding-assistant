@@ -20,7 +20,7 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
         val creature: Boolean?, val artifact: Boolean?, val token: Boolean?,
         val name: String? = null, val types: Set<CardType>? = null,
         val subtypes: Set<Subtype>? = null, val colors: Set<Color>? = null,
-        val base: CreatureCharacteristicBase? = null
+        val base: CreatureCharacteristicBase? = null, val legendary: Boolean? = null
     ) {
         fun fits(kind: RecipientKind, constraints: SubjectConstraints = SubjectConstraints()): Verdict = all(listOf(
             if (kind.creature) truth(creature) else Verdict.MATCH,
@@ -45,7 +45,7 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
     private fun subjects(definitions: List<CardDefinition>, token: Boolean) = definitions.asSequence()
         .filter { it.isCreature || CardType.ARTIFACT in it.typeLine.cardTypes }
         .map { Subject(it.isCreature, CardType.ARTIFACT in it.typeLine.cardTypes, token, it.name,
-            it.typeLine.cardTypes, it.typeLine.subtypes, it.colors, it.fixedCreatureBase()) }.toList()
+            it.typeLine.cardTypes, it.typeLine.subtypes, it.colors, it.fixedCreatureBase(), it.typeLine.isLegendary) }.toList()
 
     private val printed = subjects(cards, token = false)
     private val tokens by lazy { subjects(PredefinedTokens.allTokens, token = true) }
@@ -145,6 +145,7 @@ internal class CreatureRecipientCompatibility(cards: List<CardDefinition>) {
         CardPredicate.IsPlaneswalker -> truth(subject.types?.contains(CardType.PLANESWALKER))
         CardPredicate.IsBattle -> truth(subject.types?.contains(CardType.BATTLE))
         CardPredicate.IsColorless -> truth(subject.colors?.isEmpty())
+        CardPredicate.IsLegendary -> truth(subject.legendary)
         is CardPredicate.HasColor -> truth(subject.colors?.contains(predicate.color))
         is CardPredicate.HasSubtype -> truth(subject.subtypes?.contains(predicate.subtype))
         is CardPredicate.HasAnyOfSubtypes -> truth(subject.subtypes?.any { it in predicate.subtypes })

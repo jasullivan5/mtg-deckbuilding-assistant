@@ -4,10 +4,11 @@ import com.wingedsheep.sdk.scripting.GameObjectFilter
 import com.wingedsheep.sdk.scripting.references.Player
 import com.wingedsheep.sdk.scripting.values.Aggregation
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
 @Serializable enum class StatDuration { TURN_CLEANUP, ONGOING, OTHER }
-@Serializable enum class StatRecipient { SOURCE, ANNOUNCED_TARGET, BATTLEFIELD_GROUP, UNRESOLVED }
+@Serializable enum class StatRecipient { SOURCE, ANNOUNCED_TARGET, BATTLEFIELD_GROUP, UNRESOLVED, ATTACHED_HOST }
 
 @Serializable data class StatDirection(
     val bounds: AmountBounds,
@@ -22,7 +23,8 @@ import kotlinx.serialization.Serializable
     val duration: StatDuration,
     val recipient: StatRecipient,
     val excludesSource: Boolean = false,
-    val groupRecipientId: String? = null
+    val groupRecipientId: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val attachmentSourceId: String? = null
 )
 
 private val simpleCountPopulations = setOf(

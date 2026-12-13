@@ -1,0 +1,117 @@
+{
+  "applicationBase": "b2c537e5a847036e8efd4786d9369ef645669ba8",
+  "engine": "67524460605edf4fc8113f1588b886f911480449",
+  "snapshotManifest": {
+    "schemaVersion": 1,
+    "bulkType": "oracle_cards",
+    "bulkId": "27bf3214-1271-490b-bdfe-c0be6c23d02e",
+    "updatedAt": "2026-10-26T21:01:59.922+00:00",
+    "downloadedAt": "2026-11-08T02:40:04.607119+00:00",
+    "sourceUri": "https://api.scryfall.com/bulk-data/oracle_cards",
+    "downloadUri": "https://data.scryfall.io/oracle-cards/oracle-cards-20261026210159.jsonl.gz",
+    "format": "jsonl",
+    "compression": "gzip",
+    "sha256": "081a50ef82c767523f955e914153cf988ff045a72e3765b6aa2382567f9eb53a",
+    "bytes": 25135745
+  },
+  "cases": {
+    "Goblin Caves": {
+      "source": {
+        "name": "Goblin Caves",
+        "id": "bcba2255-b0ae-43b9-b9fd-62da04d5e397",
+        "oracle_id": "3ab5c3a7-12e7-4394-a495-0bc7c310bf9c",
+        "set": "me4",
+        "collector_number": "119",
+        "oracle_text": "Enchant land\nAs long as enchanted land is a basic Mountain, Goblin creatures get +0/+2.",
+        "scryfall_uri": "https://scryfall.com/card/me4/119/goblin-caves?utm_source=api"
+      },
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/drk/cards/GoblinCaves.kt",
+      "nativeLfSha256": "b0f2ea00f89eb83ac993a387d338845786b16507379e055ed9ae4a3afb8abd7b",
+      "expected": "Enchant land. A basic Mountain host enables +0/+2 for Goblin creatures on both sides."
+    },
+    "Goblin Shrine": {
+      "source": {
+        "name": "Goblin Shrine",
+        "id": "07cc3153-ca6a-4a64-9e0b-955417e2c328",
+        "oracle_id": "5e35df8a-2404-4b3b-888a-25d663bd4383",
+        "set": "me4",
+        "collector_number": "122",
+        "oracle_text": "Enchant land\nAs long as enchanted land is a basic Mountain, Goblin creatures get +1/+0.\nWhen this Aura leaves the battlefield, it deals 1 damage to each Goblin creature.",
+        "scryfall_uri": "https://scryfall.com/card/me4/122/goblin-shrine?utm_source=api"
+      },
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/drk/cards/GoblinShrine.kt",
+      "nativeLfSha256": "21868ce77e17af33be04d5d3df7bf43b93548d931e650ff03d54ad43ae7f4f41",
+      "expected": "A basic Mountain host enables +1/+0 for Goblin creatures. Its departure trigger is separate."
+    },
+    "Champion's Helm": {
+      "source": {
+        "name": "Champion's Helm",
+        "id": "c6548a30-577a-47e7-aa6e-8f6db1f7b78e",
+        "oracle_id": "c01aafb8-3da5-4eb1-8731-2a223e747d63",
+        "set": "cmm",
+        "collector_number": "375",
+        "oracle_text": "Equipped creature gets +2/+2.\nAs long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)\nEquip {1}",
+        "scryfall_uri": "https://scryfall.com/card/cmm/375/champions-helm?utm_source=api"
+      },
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/cmd/cards/ChampionsHelm.kt",
+      "nativeLfSha256": "b566ad628db11b63e7d673a05cc2668bcd47ca463e2d0beaa12b1e7b757559cb",
+      "expected": "Equip {1}, +2/+2 to the current creature host, and hexproof only on a legendary host."
+    },
+    "Sword of the Animist": {
+      "source": {
+        "name": "Sword of the Animist",
+        "id": "64401acc-d080-4763-b67a-95164c11c69e",
+        "oracle_id": "d79cbc61-6c15-48ea-bbba-3cffb819ccba",
+        "set": "cmm",
+        "collector_number": "413",
+        "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nEquip {2}",
+        "scryfall_uri": "https://scryfall.com/card/cmm/413/sword-of-the-animist?utm_source=api"
+      },
+      "nativePath": "mtg-sets/2008-2016/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/ori/cards/SwordOfTheAnimist.kt",
+      "nativeLfSha256": "58b020aae68be5068fd50726a77878576b19f82ea05c9ef5a3b95adc0d220111",
+      "expected": "Equip {2} and +1/+1 to the current creature host. Its attack trigger is separate."
+    },
+    "Holy Strength": {
+      "source": {
+        "name": "Holy Strength",
+        "id": "ac0987b8-755e-42f1-bd6d-1401fecd4171",
+        "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+        "set": "m11",
+        "collector_number": "16",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+        "scryfall_uri": "https://scryfall.com/card/m11/16/holy-strength?utm_source=api"
+      },
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/HolyStrength.kt",
+      "nativeLfSha256": "97ac7558fb9c42f7553738288db8ab26b88714c0e79ac103f47fb3d41ca78923",
+      "expected": "Enchant creature and grant +1/+2 to the host."
+    },
+    "Flight": {
+      "source": {
+        "name": "Flight",
+        "id": "15316953-dcb2-4428-b90a-c90d3d4c45f3",
+        "oracle_id": "6a4068b0-fb4f-429c-a94e-47849f3eb7ef",
+        "set": "m12",
+        "collector_number": "53",
+        "oracle_text": "Enchant creature\nEnchanted creature has flying.",
+        "scryfall_uri": "https://scryfall.com/card/m12/53/flight?utm_source=api"
+      },
+      "nativePath": "mtg-sets/1993-1999/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/lea/cards/Flight.kt",
+      "nativeLfSha256": "4f502033f8843ef9be3970f81969470e185151778c89ee04c09a06163af43b7e",
+      "expected": "Enchant creature and grant flying to the host."
+    },
+    "Blackblade Reforged": {
+      "source": {
+        "name": "Blackblade Reforged",
+        "id": "240448cd-c308-49ae-9e4b-0c35adc59fba",
+        "oracle_id": "dca51281-fb21-45b6-beb4-1f13397caee2",
+        "set": "dmc",
+        "collector_number": "178",
+        "oracle_text": "Equipped creature gets +1/+1 for each land you control.\nEquip legendary creature {3}\nEquip {7}",
+        "scryfall_uri": "https://scryfall.com/card/dmc/178/blackblade-reforged?utm_source=api"
+      },
+      "nativePath": "mtg-sets/2017-2022/src/main/kotlin/com/wingedsheep/mtg/sets/definitions/dom/cards/BlackbladeReforged.kt",
+      "nativeLfSha256": "dd4d4e49c8e9d649cdc2d72eb0a82a891668f01d8a15230d58d2bd4947312887",
+      "expected": "The equipped creature scales with the Equipment controller's lands. Dynamic deltas are outside this subset."
+    }
+  }
+}

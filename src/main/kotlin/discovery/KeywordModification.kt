@@ -58,7 +58,7 @@ private fun FocusedConfiguration.Keywords.decisions(operation: KeywordOperation,
         check("keyword-duration", durationDecision, durationReason),
         check("keyword-activation", scope.activationSupport, "Native activation restrictions and any source-consuming cost must allow the contribution."),
         check("keyword-branch", operation.branchSupport, "Native action and branch prerequisites apply."),
-        check("keyword-active-condition", if (operation.ongoingConditionPath == null) Verdict.MATCH else Verdict.UNKNOWN,
+        check("keyword-active-condition", scope.conditionSupport ?: if (operation.ongoingConditionPath == null) Verdict.MATCH else Verdict.UNKNOWN,
             operation.ongoingConditionPath?.let { "The native condition at $it must hold while the change applies." }
                 ?: "The instruction has no separate ongoing condition."),
         check("keyword-native-path", if (nativeFound) Verdict.MATCH else Verdict.UNKNOWN, "Native instruction at ${operation.path}.")
@@ -109,7 +109,7 @@ internal fun keywordModificationReport(catalog: Catalog, commander: String?, ide
         limitations = discoveryLimitations + listOf(
             "Each contribution must qualify for the same exact keyword, change, recipient and duration.",
             "Current battlefield membership, conditions and the projected outcome depend on native execution.",
-            "Keyword counters, attached-host eligibility and parameterized keyword families remain outside confirmed coverage."),
+            "Keyword counters, attachment restrictions outside bounded Aura and Equipment relationships, and parameterized keyword families remain unresolved."),
         structuralSupport = extracted.structuralSupport, facts = extracted.facts, mechanicalInputCards = inputCards,
         translationAssurance = eligibility.mapNotNull { catalog.translationAssurance(it.card) },
         eventOutcomes = extracted.eventOutcomes, selfReturns = extracted.selfReturns)
