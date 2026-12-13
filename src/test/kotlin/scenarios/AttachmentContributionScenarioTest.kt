@@ -4,6 +4,7 @@ import com.wingedsheep.engine.core.ActivateAbility
 import com.wingedsheep.engine.core.CastSpell
 import com.wingedsheep.engine.core.PaymentStrategy
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.engine.support.GameTestDriver
 import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.core.Keyword
 import com.wingedsheep.sdk.model.EntityId
@@ -18,10 +19,15 @@ class AttachmentContributionScenarioTest : FunSpec({
     val catalog by lazy { Catalog() }
     fun card(name: String) = checkNotNull(catalog.card(name))
     fun root(name: String): ActionEvidence = PathwayExtractor().extract(listOf(card(name))).actions.single { it.path == "script" }
+    fun GameTestDriver.priority(player: EntityId) {
+        if (priorityPlayer != player) passPriority(checkNotNull(priorityPlayer)).error shouldBe null
+        priorityPlayer shouldBe player
+    }
 
     for ((land, present) in listOf("Mountain" to true, "Forest" to false, "Blood Crypt" to false)) {
         test("Caves can enchant $land but its toughness contribution follows the host condition") {
-            val d = scenarioDriver(card("Goblin Caves"), card("Goblin Piker"), card("Hill Giant"), card(land), card("Stone Rain"))
+            val d = scenarioDriver(card("Goblin Caves"), card("Goblin Piker"), card("Hill Giant"),
+                card(land), card("Stone Rain"), card("Sea's Claim"))
             val me = d.player1
             val them = d.player2
             val host = d.putLandOnBattlefield(them, land)
@@ -55,6 +61,19 @@ class AttachmentContributionScenarioTest : FunSpec({
             d.state.projectedState.getToughness(theirs) shouldBe toughness
             d.state.projectedState.getToughness(other) shouldBe 3
 
+            if (present) {
+                d.priority(me)
+                d.giveMana(me, Color.BLUE, 1)
+                d.submit(CastSpell(me, d.putCardInHand(me, "Sea's Claim"), listOf(ChosenTarget.Permanent(host)),
+                    paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
+                d.resolvePendingActions()
+                val changed = relation.observePrerequisites(action, stat, d.state, d.services, attachment, myGoblin)
+                changed.attachment.host shouldBe current.attachment.host
+                changed.attachment.verdict shouldBe Verdict.MATCH
+                changed.hostCondition shouldBe Verdict.NO_MATCH
+                d.state.projectedState.getToughness(mine) shouldBe 1
+                println("ATTACHMENT_CONTEXT caves retainedHost=true changedToIsland=true gate=${changed.hostCondition} toughness=1")
+            }
             d.priority(me)
             d.giveMana(me, Color.RED, 3)
             d.submit(CastSpell(me, d.putCardInHand(me, "Stone Rain"), listOf(ChosenTarget.Permanent(host)),
@@ -132,7 +151,12 @@ class AttachmentContributionScenarioTest : FunSpec({
         observe(keyword, legendary).attachment.verdict shouldBe Verdict.NO_MATCH
         d.state.projectedState.hasKeyword(legendary, Keyword.HEXPROOF) shouldBe false
         d.state.projectedState.getToughness(legendary) shouldBe 3
-        println("ATTACHMENT_CONTEXT helm equip={1} plainToughness=3 legendaryToughness=5 bouncedTarget=false changedController=true after=3")
+        d.priority(me)
+        d.giveMana(me, Color.RED, 1)
+        d.submit(CastSpell(me, d.putCardInHand(me, "Shock"), listOf(ChosenTarget.Permanent(legendary)),
+            paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
+        println("ATTACHMENT_CONTEXT helm equip={1} plainToughness=3 legendaryToughness=5 opposingShockRejected=true " +
+            "changedController=true after=3 opposingShockAcceptedAfterRemoval=true")
     }
 
     test("configured queries keep recipient, gate and operation tied to the same declaration") {
