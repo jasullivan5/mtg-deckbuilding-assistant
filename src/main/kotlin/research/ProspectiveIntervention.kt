@@ -46,6 +46,10 @@ internal class ProspectiveInterventionProbe(
         private set
     var captureNs = 0L
         private set
+    var livePendingWindows = 0
+        private set
+    var livePendingWithAffordableDamage = 0
+        private set
 
     private val unavailableStages = mutableSetOf<CommitmentTiming>()
     private val committed = mutableSetOf<EntityId>()
@@ -62,6 +66,19 @@ internal class ProspectiveInterventionProbe(
             val damage = state.getEntity(action.cardId)?.get<CardComponent>()?.spellEffect as? DealDamageEffect
             damage?.amount is DynamicAmount.Fixed
         }
+        val stackSources = state.stack.mapNotNull { id ->
+            val entry = state.getEntity(id)
+            val source = entry?.get<ActivatedAbilityOnStackComponent>()?.sourceId
+                ?: entry?.get<TriggeredAbilityOnStackComponent>()?.sourceId
+            source?.let { it to id }
+        }.groupBy({ it.first }, { it.second })
+        if (stackSources.keys.any { id ->
+                state.logicalZone(id)?.zoneType == Zone.BATTLEFIELD &&
+                    state.projectedState.getController(id)?.let { it != player } == true
+            }) {
+            livePendingWindows++
+            if (damageOffers.isNotEmpty()) livePendingWithAffordableDamage++
+        }
         if (damageOffers.isEmpty()) return
         // Reset when a physical card starts a new battlefield visit. The workload has no blink or copied abilities.
         while (historyRead < history.size) {
@@ -75,15 +92,10 @@ internal class ProspectiveInterventionProbe(
                 }
             }
         }
-        val stackSources = state.stack.mapNotNull { id ->
-            val entry = state.getEntity(id)
-            val source = entry?.get<ActivatedAbilityOnStackComponent>()?.sourceId
-                ?: entry?.get<TriggeredAbilityOnStackComponent>()?.sourceId
-            source?.let { it to id }
-        }.groupBy({ it.first }, { it.second })
         val projection = state.projectedState
         val candidates = damageOffers.flatMap { offer ->
-            val targets = if (offer.requiresTargets && offer.minTargets == 1) NativeSampling.targets(state, offer) else null
+            val targets = if (offer.requiresTargets && offer.minTargets == 1 && offer.targetRequirements.orEmpty().size <= 1)
+                NativeSampling.targets(state, offer) else null
             if (targets == null) {
                 completionExclusions++
                 return@flatMap emptyList()

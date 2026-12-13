@@ -549,7 +549,18 @@ class NativeGameplayTest : FunSpec({
             }
             if (interrupt) {
                 if (state.priorityPlayerId == player) submit(PassPriority(player))
-                submit(CastSpell(opponent, bolt, targets = listOf(ChosenTarget.Permanent(krenko))))
+                val position = start.copy(state = state)
+                val probe = ProspectiveInterventionProbe(catalog.registry, opponent, Random(617),
+                    setOf(CommitmentTiming.PENDING))
+                probe.consider(state, opponent, native.rootOffers(position).filter { it.affordable }, emptyList(),
+                    submissions, validate = { native.execute(state, it).error == null },
+                    capture = { seed -> native.checkpoint(position, seed, GameplayMetrics(), true) })
+                val choice = probe.selected.single().offer
+                choice.timing shouldBe CommitmentTiming.PENDING
+                choice.pending shouldBe listOf(stackId)
+                choice.target shouldBe state.objectRef(krenko)
+                choice.cast.cardId shouldBe bolt
+                submit(choice.cast)
             }
             repeat(24) {
                 val pending = state.pendingDecision

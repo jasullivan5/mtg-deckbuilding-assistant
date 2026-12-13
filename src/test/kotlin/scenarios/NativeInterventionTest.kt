@@ -95,11 +95,14 @@ internal fun interventionEvents(events: List<GameEvent>, currentTargets: Set<Ent
     }
 }
 
-internal fun resolveIntervention(native: NativeGameplay, state: GameState, action: GameAction): List<ExecutionResult> {
+internal fun resolveIntervention(
+    native: NativeGameplay, state: GameState, action: GameAction, stopOnDecision: Boolean = false
+): List<ExecutionResult> {
     val results = mutableListOf(native.execute(state, action))
     check(results.last().error == null)
     while (results.last().state.stack.isNotEmpty()) {
         val next = results.last().state
+        if (stopOnDecision && next.pendingDecision != null) break
         check(results.size < 13 && next.pendingDecision == null)
         results += native.execute(next, PassPriority(requireNotNull(next.priorityPlayerId)))
         check(results.last().error == null)

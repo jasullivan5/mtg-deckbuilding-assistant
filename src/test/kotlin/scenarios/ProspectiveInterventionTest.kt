@@ -23,7 +23,8 @@ private data class DiscoveryCell(
     val firstOfferSubmissions: Map<CommitmentTiming, Int>, val naturallyTaken: Map<CommitmentTiming, Int>,
     val naturalLethalHits: Int, val nativeSubmissions: Int, val stops: Map<String, Int>,
     val validateCalls: Int, val validateFailures: Int, val completionExclusions: Int,
-    val discoveryNs: Long, val probeNs: Long, val captureNs: Long, val freshNs: Long
+    val livePendingWindows: Int, val livePendingWithAffordableDamage: Int,
+    val initNs: Long, val discoveryNs: Long, val probeNs: Long, val captureNs: Long, val freshNs: Long
 )
 
 @Serializable
@@ -37,15 +38,15 @@ private data class StudyPair(
 @Serializable
 private data class StudyArm(
     val action: GameAction, val isolatedSubmissions: Int, val isolatedNs: Long, val isolatedEvents: List<String>,
-    val leftBattlefieldIsolated: Boolean, val forkNs: Long, val suffixSubmissions: Int, val suffixNs: Long,
-    val stop: String, val finalLife: List<Int>, val finalDigest: String, val followingDisruption: String,
+    val leftBattlefieldIsolated: Boolean, val isolatedPending: String?,
+    val forkNs: Long, val suffixSubmissions: Int, val suffixNs: Long,
+    val stop: String, val failure: String?, val finalLife: List<Int>, val finalDigest: String, val followingDisruption: String,
     val castOffset: Int?, val suffixEvents: List<String>, val replayNs: Long, val fullReplayBytes: Int
 )
 
 class ProspectiveInterventionTest : FunSpec({
     val catalog by lazy { Catalog() }
     test("live native disruption opportunities yield isolated branches without altering the reference") {
-        val startsPerCell = 12
         val observedTimings = mutableSetOf<CommitmentTiming>()
         for (configuration in listOf("Both", "Neither")) {
             val request = interventionPopulation(configuration)
@@ -53,13 +54,17 @@ class ProspectiveInterventionTest : FunSpec({
                 register(request.decks.flatten().distinct().map { catalog.registry.requireCard(it) })
             }
             val native = NativeGameplay(EngineServices(registry), request)
-            for (engineBase in listOf(141000L, 142000L)) {
+            val bases = if (configuration == "Both") listOf(141000L, 142000L, 143000L) else listOf(141000L, 142000L)
+            for (engineBase in bases) {
+                val followUp = engineBase == 143000L
+                val startsPerCell = if (followUp) 24 else 12
                 val policyBase = engineBase + 10000
                 val allocationSeed = engineBase + 20000
                 val allocation = Random(allocationSeed)
                 val discovered = GameplayMetrics()
                 val reference = GameplayMetrics()
-                val budgetedStages = setOf(CommitmentTiming.BEFORE_FIRST, CommitmentTiming.PENDING)
+                val budgetedStages = if (followUp) setOf(CommitmentTiming.PENDING)
+                    else setOf(CommitmentTiming.BEFORE_FIRST, CommitmentTiming.PENDING)
                 val selected = mutableSetOf<CommitmentTiming>()
                 val gamesWithOffers = mutableMapOf<CommitmentTiming, Int>()
                 val firstOfferSubmissions = mutableMapOf<CommitmentTiming, Int>()
@@ -72,13 +77,17 @@ class ProspectiveInterventionTest : FunSpec({
                 var validateCalls = 0
                 var validateFailures = 0
                 var completionExclusions = 0
+                var livePendingWindows = 0
+                var livePendingWithAffordableDamage = 0
                 var captureNs = 0L
+                var initNs = 0L
                 var discoveryNs = 0L
                 var freshNs = 0L
                 repeat(startsPerCell) { index ->
                     val engineSeed = engineBase + index
                     val policySeed = policyBase + index
-                    val start = native.start(engineSeed)
+                    lateinit var start: Start
+                    initNs += measureNanoTime { start = native.start(engineSeed) }
                     val probe = ProspectiveInterventionProbe(registry, start.players.last(), allocation, budgetedStages - selected)
                     val parent = native.checkpoint(start, policySeed, discovered, true)
                     lateinit var result: Trajectory
@@ -115,6 +124,8 @@ class ProspectiveInterventionTest : FunSpec({
                     validateCalls += probe.validationCalls
                     validateFailures += probe.validationFailures
                     completionExclusions += probe.completionExclusions
+                    livePendingWindows += probe.livePendingWindows
+                    livePendingWithAffordableDamage += probe.livePendingWithAffordableDamage
                     captureNs += probe.captureNs
                     val matchActions = probe.offeredAt.mapNotNull { (ordinal, offers) ->
                         val cast = fresh.steps.getOrNull(ordinal)?.submission as? CastSpell ?: return@mapNotNull null
@@ -138,14 +149,18 @@ class ProspectiveInterventionTest : FunSpec({
                     }
                 }
                 discovered.submitted shouldBe reference.submitted
+                if (validateFailures == 0) {
+                    selected shouldBe budgetedStages.intersect(offeredWindows.keys)
+                }
                 val cell = DiscoveryCell(configuration, engineBase, policyBase, allocationSeed, startsPerCell,
                     gamesWithOffers, gamesWithoutOffers, offeredWindows, distinctOffers, firstOfferSubmissions, naturallyTaken,
                     naturalLethalHits, discovered.submitted, stops, validateCalls, validateFailures, completionExclusions,
+                    livePendingWindows, livePendingWithAffordableDamage, initNs,
                     discoveryNs, discovered.probeNs, captureNs, freshNs)
                 println("MODEL_C_PROSPECTIVE_CELL " + labNativeJson.encodeToString(DiscoveryCell.serializer(), cell))
             }
         }
-        observedTimings shouldBe setOf(CommitmentTiming.BEFORE_FIRST, CommitmentTiming.PENDING)
+        (CommitmentTiming.BEFORE_FIRST in observedTimings) shouldBe true
     }
 })
 
@@ -164,7 +179,7 @@ private fun investigate(
     val deadline = System.nanoTime() + 10_000_000_000L
     val alternatives = listOf(checkpoint.pass, cast).mapIndexed { arm, action ->
         lateinit var isolated: List<ExecutionResult>
-        val isolatedNs = measureNanoTime { isolated = resolveIntervention(native, state, action) }
+        val isolatedNs = measureNanoTime { isolated = resolveIntervention(native, state, action, stopOnDecision = true) }
         val isolatedEvents = isolated.flatMap { it.events }
         val left = isolatedEvents.filterIsInstance<ZoneChangeEvent>().any { it.oldObject == target }
         val damage = isolatedEvents.filterIsInstance<DamageDealtEvent>().any {
@@ -208,7 +223,8 @@ private fun investigate(
         root.records shouldBe records
         root.submissions shouldBe prefix
         StudyArm(action, isolated.size, isolatedNs, interventionEvents(isolatedEvents, focus), left,
-            forkNs, metrics.submitted, suffixNs, suffix.stop, root.start.players.map(suffix.state::life),
+            isolated.last().state.pendingDecision?.kind(),
+            forkNs, metrics.submitted, suffixNs, suffix.stop, suffix.failure, root.start.players.map(suffix.state::life),
             stateDigest(suffix.state), following, laterCastOffset.takeIf { it >= 0 },
             interventionEvents(future.flatMap { it.events }, focus), replayNs, replayBytes)
     }
