@@ -8,20 +8,38 @@ import com.wingedsheep.sdk.core.Keyword
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
 /** Optional native evidence of a token supplier and its downstream payoff. */
 @Serializable
 internal data class EntryEvidenceRequest(
     val producer: String, val consumer: String, val token: String, val includeProducerLifecycle: Boolean = false,
-    val contextPermanent: String? = null
+    val contextPermanent: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val includeDeathTransactions: Boolean = false
 ) {
     init {
         require(listOf(producer, consumer, token).all { it.isNotBlank() })
         require(contextPermanent == null || (includeProducerLifecycle && contextPermanent.isNotBlank()))
     }
 
-    fun collect(turn: Int, submission: Int, events: List<GameEvent>, step: Step? = null): EntryEvidence? {
+    fun collect(
+        turn: Int, submission: Int, events: List<GameEvent>, step: Step? = null,
+        stepBefore: Step? = null, action: GameAction? = null
+    ): EntryEvidence? {
+        if (includeDeathTransactions) {
+            val relevant = events.any { event ->
+                when (event) {
+                    is AbilityActivatedEvent -> event.sourceName == producer
+                    is AbilityResolvedEvent -> event.sourceName == producer || event.sourceName == consumer
+                    is AbilityTriggeredEvent -> event.sourceName == consumer
+                    is AbilityFizzledEvent -> true
+                    is ZoneChangeEvent -> event.entityName == producer || event.entityName == consumer
+                    else -> false
+                }
+            }
+            return if (relevant) EntryEvidence(turn, submission, events, step, stepBefore, action) else null
+        }
         val produced = events.any {
             (it is ResolvedEvent && it.name == producer) ||
                 (includeProducerLifecycle && it is AbilityResolvedEvent && it.sourceName == producer)
@@ -49,7 +67,11 @@ internal data class EntryEvidenceRequest(
 }
 
 @Serializable
-internal data class EntryEvidence(val turn: Int, val submission: Int, val events: List<GameEvent>, val stepAfter: Step? = null)
+internal data class EntryEvidence(
+    val turn: Int, val submission: Int, val events: List<GameEvent>, val stepAfter: Step? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val stepBefore: Step? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val action: GameAction? = null
+)
 
 @Serializable
 internal data class ActivationContext(
