@@ -9,7 +9,7 @@ import kotlin.random.Random
 internal data class DecisionChoice(val family: String, val original: GameAction, val alternative: GameAction)
 
 /** This stream only picks opportunities and proposals. It never supplies gameplay policy draws. */
-internal class DecisionProbe(private val random: Random, private val lastTurn: Int) {
+internal class DecisionProbe(private val random: Random, private val lastTurn: Int, private val firstTurn: Int = 0) {
     var choice: DecisionChoice? = null
         private set
     var windows = 0
@@ -21,7 +21,7 @@ internal class DecisionProbe(private val random: Random, private val lastTurn: I
         state: GameState, original: GameAction, originalOffer: LegalAction?, candidates: List<LegalAction>,
         combat: List<SubmitDecision>, validate: (GameAction) -> Boolean
     ): Boolean {
-        if (state.turnNumber > lastTurn) return false
+        if (state.turnNumber !in firstTurn..lastTurn) return false
         val focused = candidates.filter { offer ->
             when (offer.action) {
                 is CastSpell, is DeclareAttackers, is DeclareBlockers -> true
