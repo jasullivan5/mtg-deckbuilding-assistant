@@ -41,7 +41,7 @@ class NativeGameplayTest : FunSpec({
         val start = native.start(617)
         val root = start.state
         val offers = native.rootOffers(start).filter { it.affordable }
-        val sacrifice = offers.single { it.additionalCostType == "SacrificeSelf" }
+        val sacrifice = offers.single { it.additionalCostType == "SacrificeSelf" && it.requiresTargets }
         val template = sacrifice.action as ActivateAbility
         val self = template.copy(targets = listOf(ChosenTarget.Permanent(template.sourceId)))
         val pass = offers.single { it.action is PassPriority }
