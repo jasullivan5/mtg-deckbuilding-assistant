@@ -248,7 +248,13 @@ internal class GameplayCheckpoint(
     }
 }
 
-internal class NativeGameplay(private val services: EngineServices, private val request: GameplayRequest) {
+internal class NativeGameplay(
+    private val services: EngineServices,
+    private val request: GameplayRequest,
+    // Applied on every start, including when replay reconstructs the initial position.
+    private val experimentalStart: ((Start) -> Start)? = null,
+    private val externalPriority: ((Start, GameState, List<LegalAction>) -> GameAction?)? = null
+) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
     private val initializer = GameInitializer(services.cardRegistry)
@@ -265,7 +271,10 @@ internal class NativeGameplay(private val services: EngineServices, private val 
         ))
         val begun = processor.beginGame(init.state, init.events)
         check(begun.error == null) { begun.error.orEmpty() }
-        if (!request.prepared) return Start(begun.state, begun.events, init.playerIds)
+        if (!request.prepared) {
+            val start = Start(begun.state, begun.events, init.playerIds)
+            return experimentalStart?.invoke(start) ?: start
+        }
 
         // Seed real objects from deck slots. The control starts in a main phase with no prior play.
         val player = init.playerIds.first()
@@ -404,22 +413,29 @@ internal class NativeGameplay(private val services: EngineServices, private val 
                         capture = { seed -> game.capturePriority(state, seed, previousHorizon) })
                     metrics.probeNs += System.nanoTime() - started
                 }
-                val offer = candidates.pick(random)
-                val sampled = NativeSampling.action(state, offer, random)
-                val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
-                    val started = System.nanoTime()
-                    request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
-                        metrics.preferenceNs += System.nanoTime() - started
+                val external = externalPriority?.invoke(game.start, state, candidates)
+                if (external != null) {
+                    label = "Controlled external priority"
+                    proposal = Proposal(external)
+                    candidates = emptyList() // Only focal choices contribute to branching.
+                } else {
+                    val offer = candidates.pick(random)
+                    val sampled = NativeSampling.action(state, offer, random)
+                    val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
+                        val started = System.nanoTime()
+                        request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
+                            metrics.preferenceNs += System.nanoTime() - started
+                        }
                     }
+                    originalOffer = preferred?.offer ?: offer
+                    label = originalOffer.description
+                    proposal = preferred?.proposal ?: sampled
+                    if (preferred != null) {
+                        originalProposal = sampled.action
+                        metrics.preferenceChanges++
+                    }
+                    game.growth += ln(affordable.toDouble())
                 }
-                originalOffer = preferred?.offer ?: offer
-                label = originalOffer.description
-                proposal = preferred?.proposal ?: sampled
-                if (preferred != null) {
-                    originalProposal = sampled.action
-                    metrics.preferenceChanges++
-                }
-                game.growth += ln(affordable.toDouble())
             }
             game.growth += proposal.logChoices
             metrics.maxCandidateLog10 = maxOf(metrics.maxCandidateLog10, proposal.logChoices / ln(10.0))

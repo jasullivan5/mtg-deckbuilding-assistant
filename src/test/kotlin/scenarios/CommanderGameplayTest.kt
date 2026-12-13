@@ -22,7 +22,7 @@ import java.nio.file.Path
 import kotlin.random.Random
 
 @Serializable
-private data class CommanderPopulations(
+internal data class CommanderPopulations(
     val commanders: List<String>, val basicLands: List<Map<String, Int>>, val singletons: List<List<String>>
 ) {
     val decks get() = basicLands.zip(singletons).map { (basics, spells) ->
