@@ -56,7 +56,7 @@ private data class FreshReceipt(
     val relevantGames: Map<String, Int>
 )
 
-private fun population(configuration: String): GameplayRequest {
+internal fun interventionPopulation(configuration: String): GameplayRequest {
     val outlet = if (configuration == "Both") "Mogg Fanatic" else "Raging Goblin"
     val payoff = if (configuration == "Neither") "Child of Night" else "Zulaport Cutthroat"
     val seat1 = List(8) { "Mountain" } + List(8) { "Swamp" } + List(3) { outlet } + List(3) { payoff } +
@@ -70,7 +70,7 @@ private fun population(configuration: String): GameplayRequest {
 private fun tokenEntries(events: List<GameEvent>) = events.filterIsInstance<ZoneChangeEvent>()
     .filter { it.toZone == Zone.BATTLEFIELD && it.entityName == "Zombie Token" }
 
-private fun significant(events: List<GameEvent>, currentTargets: Set<EntityId>): List<String> {
+internal fun interventionEvents(events: List<GameEvent>, currentTargets: Set<EntityId>): List<String> {
     val ids = currentTargets + tokenEntries(events).map { it.entityId }
     return events.mapNotNull { event ->
         when (event) {
@@ -95,6 +95,18 @@ private fun significant(events: List<GameEvent>, currentTargets: Set<EntityId>):
     }
 }
 
+internal fun resolveIntervention(native: NativeGameplay, state: GameState, action: GameAction): List<ExecutionResult> {
+    val results = mutableListOf(native.execute(state, action))
+    check(results.last().error == null)
+    while (results.last().state.stack.isNotEmpty()) {
+        val next = results.last().state
+        check(results.size < 13 && next.pendingDecision == null)
+        results += native.execute(next, PassPriority(requireNotNull(next.priorityPlayerId)))
+        check(results.last().error == null)
+    }
+    return results
+}
+
 class NativeInterventionTest : FunSpec({
     val catalog by lazy { Catalog() }
     fun runner(request: GameplayRequest): NativeGameplay {
@@ -104,7 +116,7 @@ class NativeInterventionTest : FunSpec({
 
     test("natural checkpoint interventions isolate payment and committed outcomes and replay matched suffixes") {
         for (spec in interventionRoots) {
-            val request = population(spec.configuration)
+            val request = interventionPopulation(spec.configuration)
             val native = runner(request)
             val deadline = System.nanoTime() + 30_000_000_000L
             val start = native.start(spec.engineSeed)
@@ -150,18 +162,10 @@ class NativeInterventionTest : FunSpec({
             var replayNs = 0L
             var replayBytes = 0
             val arms = actions.mapIndexed { arm, action ->
-                val first = native.execute(root.state, action)
-                first.error shouldBe null
-                val after = mutableListOf<GameEvent>()
-                var isolated = first.state
-                var passes = 0
-                while (isolated.stack.isNotEmpty()) {
-                    check(passes++ < 12 && isolated.pendingDecision == null)
-                    val next = native.execute(isolated, PassPriority(requireNotNull(isolated.priorityPlayerId)))
-                    next.error shouldBe null
-                    after.addAll(next.events)
-                    isolated = next.state
-                }
+                val resolution = resolveIntervention(native, root.state, action)
+                val first = resolution.first()
+                val after = resolution.drop(1).flatMap { it.events }
+                val isolated = resolution.last().state
                 val events = first.events + after
                 val targetPresent = target in isolated.getBattlefield()
                 val triggers = events.filterIsInstance<AbilityTriggeredEvent>()
@@ -205,13 +209,13 @@ class NativeInterventionTest : FunSpec({
                     SuffixReceipt(seed, forkNs, wallNs, metrics.submitted, result.stop, result.state.turnNumber,
                         start.players.map(result.state::life), result.state.winnerId?.value,
                         target in result.state.getBattlefield(), metrics.events.size, stateDigest(result.state),
-                        significant(suffixEvents, setOf(source, target)))
+                        interventionEvents(suffixEvents, setOf(source, target)))
                 }
                 stateDigest(root.state) shouldBe rootDigest
                 root.records shouldBe rootRecords
                 root.submissions shouldBe spec.prefix
-                InterventionArm(action, passes + 1, significant(first.events, setOf(source, target)),
-                    significant(after, setOf(source, target)), start.players.map(isolated::life), targetPresent,
+                InterventionArm(action, resolution.size, interventionEvents(first.events, setOf(source, target)),
+                    interventionEvents(after, setOf(source, target)), start.players.map(isolated::life), targetPresent,
                     isolated.getBattlefield(start.players.first()).filter { isolated.cardName(it) == "Zulaport Cutthroat" }.map { it.value },
                     stateDigest(isolated), suffixes)
             }
@@ -225,7 +229,7 @@ class NativeInterventionTest : FunSpec({
     test("fresh seed batches provide a bounded recurrence reference") {
         val games = 4
         for (configuration in listOf("Both", "Payoff-only", "Neither")) {
-            val request = population(configuration)
+            val request = interventionPopulation(configuration)
             val native = runner(request)
             for (base in listOf(121000L, 122000L)) {
                 val metrics = GameplayMetrics()

@@ -206,13 +206,23 @@ internal class GameplayCheckpoint(
     var horizon = 0
     fun fork(suffixSeed: Long? = null): GameplayCheckpoint {
         require(stop == "TURN_LIMIT" || stop == "UNSUPPORTED_DECISION" || stop == "DECISION_CHECKPOINT")
+        return copyAt(state, suffixSeed, horizon)
+    }
+
+    /** Capture a live priority window before its policy draw and leave the running cursor alone. */
+    fun capturePriority(boundary: GameState, suffixSeed: Long, previousHorizon: Int): GameplayCheckpoint {
+        require(retain && stop == null)
+        return copyAt(boundary, suffixSeed, previousHorizon).also { it.stop = "DECISION_CHECKPOINT" }
+    }
+
+    private fun copyAt(boundary: GameState, suffixSeed: Long?, spentHorizon: Int): GameplayCheckpoint {
         val policy = if (suffixSeed == null) (random as BranchPolicyRandom).fork() else BranchPolicyRandom(suffixSeed)
         return GameplayCheckpoint(start, policy, retain, observation?.fork()).also {
-            it.state = state
+            it.state = boundary
             it.submissions = submissions
             it.first = first
             it.growth = growth
-            it.horizon = horizon
+            it.horizon = spentHorizon
             // A pending-choice stop has one diagnostic record with no native submission.
             it.records.addAll(if (stop == "UNSUPPORTED_DECISION") records.dropLast(1) else records)
         }
@@ -294,10 +304,12 @@ internal class NativeGameplay(private val services: EngineServices, private val 
         game: GameplayCheckpoint, turns: Int, deadline: Long, metrics: GameplayMetrics,
         firstSubmission: GameAction? = null, probe: DecisionProbe? = null,
         firstTransaction: ((BranchTransaction) -> Unit)? = null,
-        checkpointAfterSubmissions: Int? = null
+        checkpointAfterSubmissions: Int? = null,
+        interventionProbe: ProspectiveInterventionProbe? = null
     ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
         require(checkpointAfterSubmissions == null || checkpointAfterSubmissions in (game.submissions + 1) until request.actions)
+        require(interventionProbe == null || (game.retain && game.submissions == 0))
         val previousHorizon = game.horizon
         game.horizon = turns
         var state = game.state
@@ -364,6 +376,13 @@ internal class NativeGameplay(private val services: EngineServices, private val 
                 metrics.affordableCounts.count(affordable)
                 if (candidates.isEmpty()) return finish("NO_AFFORDABLE_OFFER")
                 if (candidates.singleOrNull()?.action is PassPriority) metrics.passOnly++
+                if (interventionProbe != null) {
+                    val started = System.nanoTime()
+                    interventionProbe.consider(state, player, candidates, game.records, game.submissions,
+                        validate = { processor.validate(state, it) == null },
+                        capture = { seed -> game.capturePriority(state, seed, previousHorizon) })
+                    metrics.probeNs += System.nanoTime() - started
+                }
                 val offer = candidates.pick(random)
                 val sampled = NativeSampling.action(state, offer, random)
                 val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
