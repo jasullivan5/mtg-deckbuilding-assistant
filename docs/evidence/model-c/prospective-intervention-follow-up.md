@@ -1,0 +1,5 @@
+# Bounded pending-commitment follow-up
+
+The initial registered study ran 48 starts with engine bases `141000` and `142000`. It found no eligible pending-commitment offers. The test initially required both timings to appear and therefore failed after emitting its measurements. This is a coverage result. The pass/fail criterion for further stochastic coverage is that the probe leaves the native reference unchanged, captures the reproducible first qualifying alternative where one exists, and produces before-first comparisons.
+
+Before starting the follow-up, allocate one additional independent 24-start batch to Both, with bases `143000` and `153000` and allocation seed `163000`. Only a pending-commitment checkpoint may be selected in this batch. Track opposing priority frames where a still-present opposing source has an ability on the stack, and how many of those frames offer an affordable fixed-damage cast. This can identify a restrictive coincidence even if the overlap remains empty. Keep the original cells and their branch selection unchanged. Stop after this batch even if the desired opportunity remains unobserved.

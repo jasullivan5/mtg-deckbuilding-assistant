@@ -1,0 +1,10 @@
+# Prospective intervention expectations
+
+Recorded before gameplay at application main `8daade6e6c45427836e5d629deaf248aa86f26f4` and Argentum `67524460605edf4fc8113f1588b886f911480449`. Reuse the 28-card Both and Neither sacrifice workloads from PRs #110 and #112, keeping their common opponent. Use fresh indexed engine and policy seed batches. No seed or position is chosen using later outcomes.
+
+- Native offers for a single-target direct damage spell should expose more pre-commitment than pending-commitment windows. In these decks a targeted source can stay on the battlefield while its trigger waits, but the opponent also needs priority and an affordable spell in that short interval. Count games without opportunities and windows with repeated offers.
+- Removing a capability source with a pending ability should leave the committed stack object. Resolution and effect magnitude remain separate questions. Killing a creature can create a new death trigger or a replacement body. Both can also retain a second copy of its payoff. Neither can still produce a replacement through Doomed Dissenter.
+- Passing will sometimes delay the same cast and sometimes leave the spell available for another target. Neither of these is equivalent to suppressing the disruption throughout the suffix.
+- The procedure should give some attributable comparisons without historical root selection. There is no predicted overall speedup or directional claim about life totals, terminal outcomes or deck value. Report the cost of scanning unsuccessful games, validation and replay separately.
+
+Consider the first eligible priority window in each timing class within a fixed configuration and seed batch. Break ties with a study-only RNG. Once the cap is filled, keep counting opportunities in unchanged parent gameplay. Branch on cast and pass from the selected live state, then use fresh but matched gameplay suffix seeds across those two alternatives. The short no-response resolution audit is separate from the stochastic suffix. A matching ordinary cast in the reference is a naturally taken opportunity, without a same-state counterfactual.
