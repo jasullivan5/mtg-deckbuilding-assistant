@@ -22,7 +22,7 @@ The running application and live Git are the living sources of product direction
 | --- | --- |
 | Discover: six focused queries, Commander-first and objective-first composition, readable findings and prerequisites | [Explorer](docs/EXPLORER.md) · [Composed Discover](docs/COMPOSED_DISCOVER.md) |
 | Commander candidate exploration after an unscoped composition | Inspect own card evidence, compatible card counts, and eligibility or blocking reasons. Apply an eligible candidate to the same expression. [Commander candidates](docs/COMMANDER_CANDIDATE_EXPLORATION.md) |
-| Headless Model C research | Sample and replay bounded native two-player trajectories from supplied populations. Selected traces retain native choices, events and replayable checkpoints. Evidence describes reachability and frequencies under the sampling policy. [Extended gameplay study](docs/MODEL_C_EXTENDED_GAMEPLAY.md) |
+| Headless Model C research | Sample and replay bounded native gameplay from supplied populations, including full-sized two- and four-seat Commander research workloads. Selected traces retain native choices, events and replayable checkpoints. [Commander feasibility study](docs/MODEL_C_COMMANDER_FEASIBILITY.md) |
 | Progress: representation, bounded commander selection, objective reach, scoped trust and historical gains | [Progress](docs/RESEARCH_PROGRESS.md), [global coverage](docs/GLOBAL_COMMANDER_COVERAGE.md), [verification coverage](docs/VERIFICATION_COVERAGE.md) |
 | Complete printed-payment comparison and phased examination, including two recorded Explicit tap-payment failures | [Cost fidelity](docs/ACTIVATION_COST_FIDELITY.md), [latest examination](docs/PRODUCT_STUDIO_COST_EXAMINATION.md) |
 | Curated fresh native scenarios in **Developer research index** | [Mechanical Verification Lab](docs/MECHANICAL_VERIFICATION_LAB.md); specified positions, not deck simulation |
@@ -30,7 +30,7 @@ The running application and live Git are the living sources of product direction
 
 PRs #37–42 merged the Lab and later Progress/trust capabilities. M1/M2 have explicit bounded experience acceptance; later merges and demonstrations do not imply blanket acceptance or independent qualification. [Milestones](docs/EXPLORER_MILESTONES.md) retains the original plan and acceptance history. Current measurements live in Progress and their revision-bound receipts. Global external measurements require an explicit compatible snapshot; see the Progress guide.
 
-The [three working models](docs/OBJECTIVE_MODEL.md) cover Card Integration, Composable Objective Discovery, and Deck Construction and Contextual Evaluation. Headless gameplay research uses simplified two-player populations and partial native decision coverage. General deck evaluation and Commander performance remain research questions.
+The [three working models](docs/OBJECTIVE_MODEL.md) cover Card Integration, Composable Objective Discovery, and Deck Construction and Contextual Evaluation. Headless gameplay research uses controlled two-player populations and bounded Commander games with partial decision coverage. General deck evaluation and Commander performance remain research questions.
 
 | Authority | Home |
 | --- | --- |

@@ -40,8 +40,11 @@ function summarize(file) {
         step: last.step, candidate: last.candidate, submission: last.submission, prompt: request?.decisionType,
         stateSha256: trace.finalStateSha256 };
     });
+  const label = path.basename(file, ".json").replace(/^run-/, "");
+  const targetWitness = label.startsWith("sledder-target-") ? traces[0].steps.find((step) =>
+    step.submission?.abilityId === "Goblin Sledder:1") : undefined;
   return {
-    label: path.basename(file, ".json").replace(/^run-/, ""), application: run.application, engine: run.engine,
+    label, application: run.application, engine: run.engine,
     runtime: run.runtime, policy: run.policy, seats: run.request.decks.length,
     engineSeed: run.request.engineSeed, policySeed: run.request.policySeed, requested: run.request.samples,
     samples: run.samplesStarted, limits: { turns: run.request.turns, actions: run.request.actions, seconds: run.request.seconds },
@@ -63,6 +66,8 @@ function summarize(file) {
     tremorsDamagePaths: entry.filter((rows) => rows.some((row) => row.events.some((event) =>
       event.type === "DamageDealtEvent" && event.sourceName === "Impact Tremors"))).length,
     examples: examples.slice(0, 3), blockers,
+    targetWitness: targetWitness && { turn: targetWitness.turn, step: targetWitness.step,
+      action: targetWitness.submission, outcome: targetWitness.outcome },
     nativeReplays: traces.map((trace) => ({ engineSeed: trace.engineSeed, policySeed: trace.policySeed,
       checkpointSubmissions: trace.checkpointSubmissions, branch: trace.branch, stop: trace.stop,
       digest: trace.finalStateSha256, replayed: trace.replayed }))
