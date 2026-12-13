@@ -7,6 +7,7 @@ import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ZoneKey
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.core.Keyword
+import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
 import dev.mtg.assistant.Catalog
@@ -169,7 +170,7 @@ class PressureResponseTest : FunSpec({
             }))
         }
         val cells = DeckConfiguration.entries.flatMap { configuration -> Dose.entries.map { Cell(configuration, it) } }
-        val runners = cells.associateWith { cell ->
+        fun buildRunner(cell: Cell, expanded: Boolean = true): NativeGameplay {
             val cards = populations.decks.first().map {
                 if (cell.configuration == DeckConfiguration.PROTECTION) substitutions[it] ?: it else it
             }
@@ -178,12 +179,16 @@ class PressureResponseTest : FunSpec({
                 turns = horizon, actions = 1800, variant = GameplayVariant.EXTENDED, recordTrajectories = true,
                 entryEvidence = EntryEvidenceRequest(commander, "Impact Tremors", "Goblin Token", includeProducerLifecycle = true))
             val registry = CardRegistry().apply { register(gameplayDefinitions(catalog, request)) }
-            NativeGameplay(EngineServices(registry), request, ::stage, cell.dose::choose, expandedCompletions = true,
+            return NativeGameplay(EngineServices(registry), request, ::stage, cell.dose::choose, expandedCompletions = expanded,
                 experimentalBoundary = cell.dose::release)
         }
+        val runners = cells.associateWith { buildRunner(it) }
         val witnessed = mutableSetOf<Cell>()
         var branch: Pair<Long, Trajectory>? = null
+        var rejected: Triple<Cell, Long, Trajectory>? = null
+        var legacyComparison: Pair<Long, Trajectory>? = null
         var rejectionRetained = false
+        var committedWitness = false
         fun replay(cell: Cell, start: Start, path: Trajectory, seed: Long, prefix: Int? = null, ordinal: Int = 0) {
             val suffix = prefix?.let { 249001L }
             lateinit var trace: Trace
@@ -200,7 +205,9 @@ class PressureResponseTest : FunSpec({
                         is SpellCastEvent -> if (it.spellEntityId == id || it.cardName in substitutions.values ||
                             it.casterId == start.players.last()) "cast ${it.cardName} mana=${it.totalManaSpent} targets=${it.targetNames}" else null
                         is DamageDealtEvent -> if (it.targetId == id) "hit ${it.sourceName} ${it.amount} vs ${it.targetToughnessAtDamage}" else null
-                        is ZoneChangeEvent -> if (it.entityId == id) "${it.fromZone}->${it.toZone}" else null
+                        is ZoneChangeEvent -> if (it.entityId == id) "${it.fromZone}->${it.toZone}" +
+                            if (it.wasSacrificed) " sacrificed" else "" else null
+                        is AbilityActivatedEvent -> if (it.sourceId == id) "activated ${it.abilityEntityId}" else null
                         is AbilityResolvedEvent -> if (it.sourceId == id) "resolved ${it.abilityEntityId}" else null
                         is PlayerLostEvent -> "lost ${it.playerId} ${it.reason}"
                         else -> null
@@ -235,6 +242,15 @@ class PressureResponseTest : FunSpec({
                     if (base > 230000 && path.stop == "REJECTED" && !rejectionRetained) {
                         replay(cell, start, path, seed)
                         rejectionRetained = true
+                        rejected = Triple(cell, seed, path)
+                    }
+                    if (base > 230000 && row.killed && row.laterProduction && !committedWitness) {
+                        replay(cell, start, path, seed)
+                        committedWitness = true
+                    }
+                    if (base > 230000 && cell == Cell(DeckConfiguration.ORIGINAL, Dose.PASSIVE) && row.cycles > 0 &&
+                        row.multiSelections > 0 && legacyComparison == null) {
+                        legacyComparison = seed to path
                     }
                     if (base > 230000 && cell == Cell(DeckConfiguration.PROTECTION, Dose.THREE) &&
                         row.commanderCosts.isNotEmpty() && branch == null) branch = seed to path
@@ -248,6 +264,94 @@ class PressureResponseTest : FunSpec({
                 fun hand(start: Start) = start.state.getHand(start.players.first()).map(start.state::cardName)
                 hand(original).map { substitutions[it] ?: it } shouldBe hand(updated)
             }
+        }
+        legacyComparison?.let { (sample, expandedPath) ->
+            val ordinary = buildRunner(Cell(DeckConfiguration.ORIGINAL, Dose.PASSIVE), expanded = false)
+            val metrics = GameplayMetrics()
+            val legacy = ordinary.explore(ordinary.start(sample), sample + 10000, System.nanoTime() + 10_000_000_000L, metrics, true)
+            val prefix = legacy.steps.takeWhile { it.submission != null }
+            expandedPath.steps.take(prefix.size) shouldBe prefix
+            println("MODEL_C_RESPONSE_COVERAGE " + labNativeJson.encodeToString(mapOf(
+                "seed" to sample.toString(), "legacyStop" to legacy.stop, "legacyReason" to legacy.failure.orEmpty(),
+                "legacyTurn" to legacy.state.turnNumber.toString(), "expandedStop" to expandedPath.stop,
+                "expandedTurn" to expandedPath.state.turnNumber.toString(), "equalNativeSubmissions" to prefix.size.toString()
+            )))
+        }
+        rejected?.let { (cell, sample, path) ->
+            val runner = runners.getValue(cell)
+            val start = runner.start(sample)
+            val action = checkNotNull(path.steps.last().submission)
+            val cursor = runner.checkpoint(start, sample + 10000, GameplayMetrics(), true, branchable = true)
+            lateinit var offered: List<LegalAction>
+            val diagnosticNs = measureNanoTime {
+                runner.advance(cursor, horizon, Long.MAX_VALUE, GameplayMetrics(),
+                    checkpointAfterSubmissions = path.steps.lastIndex).stop shouldBe "DECISION_CHECKPOINT"
+                cursor.records shouldBe path.steps.dropLast(1)
+                offered = runner.rootOffers(start.copy(state = cursor.state))
+                runner.execute(cursor.state, action).outcome shouldBe path.steps.last().outcome
+            }
+            val cast = action as? CastSpell
+            val matching = offered.filter { (it.action as? CastSpell)?.cardId == cast?.cardId && cast != null }
+            println("MODEL_C_RESPONSE_PAYMENT " + labNativeJson.encodeToString(mapOf(
+                "seed" to sample.toString(), "prefix" to cursor.submissions.toString(),
+                "turn" to cursor.state.turnNumber.toString(), "diagnosticNs" to diagnosticNs.toString(),
+                "card" to (cast?.let { cursor.state.cardName(it.cardId) } ?: action.kind()),
+                "offer" to matching.joinToString { "${it.affordable} cost=${it.manaCostString} preview=${it.autoTapPreview}" },
+                "manaOffers" to offered.filter { it.affordable && it.isManaAbility }.joinToString {
+                    val source = (it.action as? ActivateAbility)?.sourceId
+                    "${source?.let(cursor.state::cardName)} ${it.description}"
+                }
+            )))
+        }
+        // A prepared control isolates the native toughness contribution absent from the sampled hits.
+        val control = runners.getValue(Cell(DeckConfiguration.PROTECTION, Dose.THREE))
+        val controlStart = control.start(232001)
+        val (controller, shell) = controlStart.players
+        val commanderId = controlStart.commander()
+        var prepared = controlStart.state.copy(turnNumber = releaseTurn, activePlayerId = controller,
+            priorityPlayerId = controller, phase = Step.PRECOMBAT_MAIN.phase, step = Step.PRECOMBAT_MAIN)
+        val owned = prepared.getHand(controller) + prepared.getZone(controller, Zone.LIBRARY)
+        val caves = owned.single { prepared.cardName(it) == "Goblin Caves" }
+        val mountains = owned.filter { prepared.cardName(it) == "Mountain" }.take(3)
+        for ((id, zone) in mountains.map { it to Zone.BATTLEFIELD } +
+            listOf(caves to Zone.HAND, commanderId to Zone.BATTLEFIELD)) {
+            val from = checkNotNull(prepared.logicalZone(id))
+            val to = ZoneKey(controller, zone)
+            if (from != to) prepared = prepared.moveToZone(id, from, to)
+        }
+        for (protect in listOf(false, true)) {
+            var state = prepared
+            val events = mutableListOf<GameEvent>()
+            var work = 0
+            fun submit(action: GameAction) {
+                val execution = control.execute(state, action)
+                execution.error shouldBe null
+                events.addAll(execution.events)
+                state = execution.state
+                work++
+            }
+            fun pass() = submit(PassPriority(checkNotNull(state.priorityPlayerId)))
+            if (protect) {
+                val offer = control.rootOffers(controlStart.copy(state = state)).single {
+                    it.affordable && (it.action as? CastSpell)?.cardId == caves
+                }
+                submit((offer.action as CastSpell).copy(targets = listOf(ChosenTarget.Permanent(mountains.first()))))
+                repeat(2) { pass() }
+                state.logicalZone(caves)?.zoneType shouldBe Zone.BATTLEFIELD
+            }
+            state = Dose.THREE.release(controlStart, state)
+            if (state.priorityPlayerId != shell) pass()
+            val removal = Dose.THREE.choose(controlStart, state, control.rootOffers(controlStart.copy(state = state))
+                .filter { it.affordable }) as CastSpell
+            submit(removal)
+            repeat(2) { pass() }
+            val hit = events.filterIsInstance<DamageDealtEvent>().single { it.targetId == commanderId }
+            hit.targetToughnessAtDamage shouldBe if (protect) 5 else 3
+            (state.logicalZone(commanderId)?.zoneType == Zone.BATTLEFIELD) shouldBe protect
+            println("MODEL_C_RESPONSE_CONTROL " + labNativeJson.encodeToString(mapOf(
+                "caves" to protect.toString(), "damage" to hit.amount.toString(), "toughness" to hit.targetToughnessAtDamage.toString(),
+                "commanderZone" to state.logicalZone(commanderId)?.zoneType.toString(), "nativeSubmissions" to work.toString()
+            )))
         }
         val (seed, parent) = checkNotNull(branch)
         val cell = Cell(DeckConfiguration.PROTECTION, Dose.THREE)
