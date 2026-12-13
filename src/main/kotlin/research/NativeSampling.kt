@@ -15,7 +15,7 @@ import kotlin.random.Random
 internal data class Proposal(val action: GameAction?, val logChoices: Double = 0.0)
 
 internal object NativeSampling {
-    fun action(state: GameState, offer: LegalAction, random: Random): Proposal {
+    fun action(state: GameState, offer: LegalAction, random: Random, expanded: Boolean = false): Proposal {
         val template = offer.action
         if (offer.hasXCost || offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric ||
             offer.hasHarmonize || offer.tapForPower || offer.requiresForage ||
@@ -24,6 +24,7 @@ internal object NativeSampling {
         ) return Proposal(null)
         return when (template) {
             is PassPriority, is PlayLand -> Proposal(template)
+            is CycleCard -> Proposal(template.takeIf { expanded })
             is CastSpell, is ActivateAbility -> {
                 if (offer.targetRequirements != null) return Proposal(null)
                 val commander = state.format.usesCommanders
@@ -105,14 +106,16 @@ internal object NativeSampling {
         return (if (offer.minTargets == 0) options + listOf(emptyList()) else options).takeIf { it.isNotEmpty() }
     }
 
-    fun decision(decision: PendingDecision, random: Random): Proposal {
+    fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
             )
         return when (decision) {
             is SearchLibraryDecision, is SelectCardsDecision -> {
-                val selections = cardSelections(decision) ?: return Proposal(null)
+                if (expanded && decision is SelectCardsDecision && !decision.isPlainSelection()) return Proposal(null)
+                val selections = cardSelections(decision)
+                if (selections == null) return if (expanded) sampleCardSelection(decision, random) else Proposal(null)
                 choose(selections) { CardsSelectedResponse(decision.id, it) }
             }
             is YesNoDecision -> choose(listOf(false, true)) { YesNoResponse(decision.id, it) }
@@ -128,6 +131,35 @@ internal object NativeSampling {
             }
             else -> Proposal(null)
         }
+    }
+
+    private fun SelectCardsDecision.isPlainSelection(): Boolean =
+        !ordered && selectionLimits == null && conditionalMinimums.isEmpty() &&
+            !onePerCardType && !onePerColor && !onePerCardName && !onePerBasicLandType && !onePerPower &&
+            !onePerManaValue && maxTotalManaValue == null && minTotalManaValue == null && maxTotalPower == null
+
+    private fun sampleCardSelection(decision: PendingDecision, random: Random): Proposal {
+        val (options, minimum, maximum) = when (decision) {
+            is SearchLibraryDecision -> Triple(decision.options, decision.minSelections, decision.maxSelections)
+            is SelectCardsDecision -> Triple(decision.options, decision.minSelections, decision.maxSelections)
+            else -> return Proposal(null)
+        }
+        val cap = minOf(options.size, maximum)
+        if (options.size > 128 || options.distinct().size != options.size || minimum !in 0..cap) return Proposal(null)
+        val count = if (minimum == cap) minimum else random.nextInt(minimum, cap + 1)
+        val picks = when (count) {
+            0 -> emptyList()
+            options.size -> options
+            else -> options.shuffled(random).take(count)
+        }
+        // Log the supported subset space without materializing it.
+        var binomial = 1.0
+        var combinations = if (minimum == 0) 1.0 else 0.0
+        for (size in 1..cap) {
+            binomial *= (options.size - size + 1).toDouble() / size
+            if (size >= minimum) combinations += binomial
+        }
+        return Proposal(SubmitDecision(decision.playerId, CardsSelectedResponse(decision.id, picks)), ln(combinations))
     }
 
     fun cardSelections(decision: PendingDecision): List<List<EntityId>>? {
