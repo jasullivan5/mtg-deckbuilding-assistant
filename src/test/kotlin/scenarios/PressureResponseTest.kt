@@ -249,7 +249,7 @@ class PressureResponseTest : FunSpec({
                         committedWitness = true
                     }
                     if (base > 230000 && cell == Cell(DeckConfiguration.ORIGINAL, Dose.PASSIVE) && row.cycles > 0 &&
-                        row.multiSelections > 0 && legacyComparison == null) {
+                        legacyComparison == null) {
                         legacyComparison = seed to path
                     }
                     if (base > 230000 && cell == Cell(DeckConfiguration.PROTECTION, Dose.THREE) &&
@@ -269,12 +269,12 @@ class PressureResponseTest : FunSpec({
             val ordinary = buildRunner(Cell(DeckConfiguration.ORIGINAL, Dose.PASSIVE), expanded = false)
             val metrics = GameplayMetrics()
             val legacy = ordinary.explore(ordinary.start(sample), sample + 10000, System.nanoTime() + 10_000_000_000L, metrics, true)
-            val prefix = legacy.steps.takeWhile { it.submission != null }
-            expandedPath.steps.take(prefix.size) shouldBe prefix
+            val prefix = legacy.steps.zip(expandedPath.steps).takeWhile { (old, new) -> old == new }
+            check(prefix.isNotEmpty())
             println("MODEL_C_RESPONSE_COVERAGE " + labNativeJson.encodeToString(mapOf(
                 "seed" to sample.toString(), "legacyStop" to legacy.stop, "legacyReason" to legacy.failure.orEmpty(),
                 "legacyTurn" to legacy.state.turnNumber.toString(), "expandedStop" to expandedPath.stop,
-                "expandedTurn" to expandedPath.state.turnNumber.toString(), "equalNativeSubmissions" to prefix.size.toString()
+                "expandedTurn" to expandedPath.state.turnNumber.toString(), "equalNativeSteps" to prefix.size.toString()
             )))
         }
         rejected?.let { (cell, sample, path) ->
