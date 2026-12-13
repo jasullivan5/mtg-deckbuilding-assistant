@@ -119,11 +119,15 @@ class CommanderGameplayTest : FunSpec({
         fun until(condition: () -> Boolean) {
             repeat(240) {
                 if (condition()) return
-                val prompt = state.pendingDecision
-                if (prompt == null) execute(PassPriority(checkNotNull(state.priorityPlayerId)))
-                else {
-                    check(prompt is YesNoDecision && prompt.playerId == owner)
-                    execute(SubmitDecision(owner, YesNoResponse(prompt.id, true)))
+                when (val prompt = state.pendingDecision) {
+                    null -> execute(PassPriority(checkNotNull(state.priorityPlayerId)))
+                    is YesNoDecision -> {
+                        prompt.playerId shouldBe owner
+                        execute(SubmitDecision(owner, YesNoResponse(prompt.id, true)))
+                    }
+                    else -> execute(checkNotNull(NativeSampling.decision(prompt, Random(0)).action) {
+                        "Unsupported prompt in prepared tax control: $prompt"
+                    })
                 }
             }
             error("Native priority did not reach the control boundary")
