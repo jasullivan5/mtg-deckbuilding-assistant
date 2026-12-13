@@ -202,6 +202,11 @@ function summarize(report, label, witnesses) {
     };
 }
 
+if (require.main !== module) {
+    module.exports = { inspectTrace };
+    return;
+}
+
 const runs = {}, witnesses = {}, definitions = {};
 for (const phase of ["pilot", "matrix"]) {
     const folder = path.join(root, phase);

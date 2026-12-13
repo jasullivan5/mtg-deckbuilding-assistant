@@ -1,0 +1,1880 @@
+{
+  "definitions": {
+    "Mountain": {
+      "name": "Mountain",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "324"
+    },
+    "Swamp": {
+      "name": "Swamp",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "322"
+    },
+    "Mogg Fanatic": {
+      "name": "Mogg Fanatic",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "190"
+    },
+    "Zulaport Cutthroat": {
+      "name": "Zulaport Cutthroat",
+      "oracleId": null,
+      "printingId": null,
+      "set": "BFZ",
+      "collector": "126"
+    },
+    "Goblin Arsonist": {
+      "name": "Goblin Arsonist",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "147"
+    },
+    "Doomed Dissenter": {
+      "name": "Doomed Dissenter",
+      "oracleId": null,
+      "printingId": null,
+      "set": "AKH",
+      "collector": "87"
+    },
+    "Shock": {
+      "name": "Shock",
+      "oracleId": null,
+      "printingId": null,
+      "set": "STH",
+      "collector": "98"
+    },
+    "Goblin Piker": {
+      "name": "Goblin Piker",
+      "oracleId": null,
+      "printingId": null,
+      "set": "P02",
+      "collector": "102"
+    },
+    "Raging Goblin": {
+      "name": "Raging Goblin",
+      "oracleId": null,
+      "printingId": null,
+      "set": "POR",
+      "collector": "145"
+    },
+    "Evolving Wilds": {
+      "name": "Evolving Wilds",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "228"
+    },
+    "Impact Tremors": {
+      "name": "Impact Tremors",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DTK",
+      "collector": "140"
+    },
+    "Krenko, Mob Boss": {
+      "name": "Krenko, Mob Boss",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M13",
+      "collector": "138"
+    },
+    "Spark Elemental": {
+      "name": "Spark Elemental",
+      "oracleId": null,
+      "printingId": null,
+      "set": "5DN",
+      "collector": "79"
+    },
+    "Hordeling Outburst": {
+      "name": "Hordeling Outburst",
+      "oracleId": null,
+      "printingId": null,
+      "set": "KTK",
+      "collector": "111"
+    }
+  },
+  "witnesses": {
+    "PRIORITY_RETRY:replacement": {
+      "label": "A-both-priority",
+      "engineSeed": 99000,
+      "policySeed": 109000,
+      "sample": 0,
+      "life": "21/10",
+      "stop": "UNSUPPORTED_DECISION",
+      "trace": "667d0510606a127a56c04edfe58f2af427051b5b428b61786a0e74a9d604cc19",
+      "detail": {
+        "index": 82,
+        "turn": 5,
+        "step": "DRAW",
+        "originalProposal": {
+          "type": "PassPriority",
+          "playerId": "e1"
+        },
+        "submission": {
+          "type": "CastSpell",
+          "playerId": "e1",
+          "cardId": "e34",
+          "targets": [
+            {
+              "type": "Player",
+              "playerId": "e1"
+            }
+          ],
+          "xValue": null,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "additionalCostPayment": null,
+          "castFaceDown": false,
+          "castPrototyped": false,
+          "declaredCostSlot": null,
+          "declaredCostTimes": 1,
+          "declaredCostIndices": [],
+          "additionalCostChoices": {},
+          "wasWaterbendPaid": false,
+          "additionalManaForCounters": 0,
+          "optionalCostPayments": [],
+          "giftRecipient": null,
+          "splicedCardIds": [],
+          "damageDistribution": null,
+          "useAlternativeCost": false,
+          "chosenModes": [],
+          "modeTargetsOrdered": [],
+          "modeDamageDistribution": {},
+          "graveyardLifeCost": 0,
+          "graveyardCastRider": null,
+          "conspiredCreatures": [],
+          "casualtyCreature": null,
+          "faceIndex": null,
+          "castFused": false,
+          "useWithoutPayingManaCost": false,
+          "alternativeCostType": null,
+          "beamMeUpSource": null,
+          "escapeAbility": null,
+          "targetGroupCounts": null
+        },
+        "outcome": {
+          "type": "Done"
+        },
+        "castCard": "Shock",
+        "eventKinds": [
+          "ManaSpentEvent",
+          "ZoneChangeEvent",
+          "SpellCastEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ]
+      }
+    },
+    "PRIORITY_RETRY:linkedDeath": {
+      "label": "A-both-priority",
+      "engineSeed": 99000,
+      "policySeed": 109000,
+      "sample": 0,
+      "life": "21/10",
+      "stop": "UNSUPPORTED_DECISION",
+      "trace": "667d0510606a127a56c04edfe58f2af427051b5b428b61786a0e74a9d604cc19",
+      "detail": {
+        "origin": {
+          "id": "e58",
+          "sourceId": "e11",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 6,
+          "submission": 112
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e11",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Player",
+              "playerId": "e1"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e11",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e11",
+            "generation": 88
+          }
+        },
+        "standingPayoffs": [
+          "e16"
+        ],
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e16",
+            "controllerId": "e0",
+            "abilityEntityId": "e59",
+            "resolution": {
+              "turn": 6,
+              "step": "PRECOMBAT_MAIN",
+              "submission": 114
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 16,
+                "newLife": 15,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 20,
+                "newLife": 21,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directResolution": {
+          "turn": 6,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 116
+        },
+        "directDamage": [
+          {
+            "sourceId": "e11",
+            "targetId": "e1",
+            "targetName": null,
+            "targetIsPlayer": true,
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "PRIORITY_RETRY:fizzleWithPayoff": {
+      "label": "B-both-priority",
+      "engineSeed": 100011,
+      "policySeed": 110011,
+      "sample": 11,
+      "life": "15/18",
+      "stop": "UNSUPPORTED_DECISION",
+      "trace": "7c9dd5a26f35c08eb0c4cb88c9f18b0cd7d309764f040a373c5f526e82bb6c58",
+      "detail": {
+        "origin": {
+          "id": "e62",
+          "sourceId": "e2",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 18,
+          "submission": 467
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e2"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e2",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e2",
+            "generation": 139
+          }
+        },
+        "standingPayoffs": [
+          "e7"
+        ],
+        "fizzle": {
+          "turn": 18,
+          "step": "BEGIN_COMBAT",
+          "submission": 471,
+          "reason": "All targets are invalid"
+        },
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e7",
+            "controllerId": "e0",
+            "abilityEntityId": "e63",
+            "resolution": {
+              "turn": 18,
+              "step": "BEGIN_COMBAT",
+              "submission": 469
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 19,
+                "newLife": 18,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 14,
+                "newLife": 15,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directDamage": []
+      }
+    },
+    "UNFRAMED:linkedDeath": {
+      "label": "A-both-reference",
+      "engineSeed": 99000,
+      "policySeed": 109000,
+      "sample": 0,
+      "life": "18/14",
+      "stop": "TURN_LIMIT",
+      "trace": "320fa1e49615579fddc243c57c120d3e92caca9f831bd90a29014f36c544444f",
+      "detail": {
+        "origin": {
+          "id": "e58",
+          "sourceId": "e28",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 8,
+          "submission": 161
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e28",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e16"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e28",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e28",
+            "generation": 93
+          }
+        },
+        "standingPayoffs": [
+          "e16"
+        ],
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e16",
+            "controllerId": "e0",
+            "abilityEntityId": "e59",
+            "resolution": {
+              "turn": 8,
+              "step": "BEGIN_COMBAT",
+              "submission": 163
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 17,
+                "newLife": 16,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 18,
+                "newLife": 19,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directResolution": {
+          "turn": 8,
+          "step": "BEGIN_COMBAT",
+          "submission": 165
+        },
+        "directDamage": [
+          {
+            "sourceId": "e28",
+            "targetId": "e16",
+            "targetName": "Zulaport Cutthroat",
+            "targetIsPlayer": false,
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "UNFRAMED:fizzleWithPayoff": {
+      "label": "witness-self-reference",
+      "engineSeed": 96007,
+      "policySeed": 106007,
+      "sample": 0,
+      "life": "21/8",
+      "stop": "TURN_LIMIT",
+      "trace": "166ff52f55f91a3b9defde1f6c1a255922fa8d18b910a064eb59488773c97091",
+      "detail": {
+        "origin": {
+          "id": "e62",
+          "sourceId": "e2",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 16,
+          "submission": 393
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e2"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e2",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e2",
+            "generation": 132
+          }
+        },
+        "standingPayoffs": [
+          "e19"
+        ],
+        "fizzle": {
+          "turn": 16,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 397,
+          "reason": "All targets are invalid"
+        },
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e19",
+            "controllerId": "e0",
+            "abilityEntityId": "e63",
+            "resolution": {
+              "turn": 16,
+              "step": "PRECOMBAT_MAIN",
+              "submission": 395
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 13,
+                "newLife": 12,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 20,
+                "newLife": 21,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directDamage": []
+      }
+    },
+    "PAYMENT_AWARE_TARGET:linkedDeath": {
+      "label": "A-both-target",
+      "engineSeed": 99000,
+      "policySeed": 109000,
+      "sample": 0,
+      "life": "18/14",
+      "stop": "TURN_LIMIT",
+      "trace": "320fa1e49615579fddc243c57c120d3e92caca9f831bd90a29014f36c544444f",
+      "detail": {
+        "origin": {
+          "id": "e58",
+          "sourceId": "e28",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 8,
+          "submission": 161
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e28",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e16"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e28",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e28",
+            "generation": 93
+          }
+        },
+        "standingPayoffs": [
+          "e16"
+        ],
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e16",
+            "controllerId": "e0",
+            "abilityEntityId": "e59",
+            "resolution": {
+              "turn": 8,
+              "step": "BEGIN_COMBAT",
+              "submission": 163
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 17,
+                "newLife": 16,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 18,
+                "newLife": 19,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directResolution": {
+          "turn": 8,
+          "step": "BEGIN_COMBAT",
+          "submission": 165
+        },
+        "directDamage": [
+          {
+            "sourceId": "e28",
+            "targetId": "e16",
+            "targetName": "Zulaport Cutthroat",
+            "targetIsPlayer": false,
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "PAYMENT_AWARE_TARGET:fizzleWithPayoff": {
+      "label": "A-both-target",
+      "engineSeed": 99014,
+      "policySeed": 109014,
+      "sample": 14,
+      "life": "21/11",
+      "stop": "TURN_LIMIT",
+      "detail": {
+        "origin": {
+          "id": "e61",
+          "sourceId": "e25",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 17,
+          "submission": 400
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e25",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e40"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e25",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e25",
+            "generation": 123
+          }
+        },
+        "standingPayoffs": [
+          "e23"
+        ],
+        "fizzle": {
+          "turn": 17,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 410,
+          "reason": "All targets are invalid"
+        },
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e23",
+            "controllerId": "e0",
+            "abilityEntityId": "e62",
+            "resolution": {
+              "turn": 17,
+              "step": "PRECOMBAT_MAIN",
+              "submission": 408
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 14,
+                "newLife": 13,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 19,
+                "newLife": 20,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directDamage": []
+      }
+    },
+    "PAYMENT_AWARE_TARGET:replacement": {
+      "label": "A-krenko-target",
+      "engineSeed": 99000,
+      "policySeed": 109000,
+      "sample": 0,
+      "life": "17/13",
+      "stop": "TURN_LIMIT",
+      "trace": "751e10b2b5f5487e7aba92b14e6c929ac0954a646bbe93bfba5d4966e491e212",
+      "detail": {
+        "index": 310,
+        "turn": 14,
+        "step": "BEGIN_COMBAT",
+        "originalProposal": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e13",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e13"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "submission": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e13",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e35"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "outcome": {
+          "type": "Done"
+        },
+        "eventKinds": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "CommitCrimeEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ]
+      }
+    }
+  },
+  "replayComparisons": {
+    "A-both-priority": {
+      "compared": 3,
+      "attributableFirstDifference": {
+        "engineSeed": 99000,
+        "policySeed": 109000,
+        "commonSubmissions": 82,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e1"
+        },
+        "changed": {
+          "type": "CastSpell",
+          "playerId": "e1",
+          "cardId": "e34",
+          "targets": [
+            {
+              "type": "Player",
+              "playerId": "e1"
+            }
+          ],
+          "xValue": null,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "additionalCostPayment": null,
+          "castFaceDown": false,
+          "castPrototyped": false,
+          "declaredCostSlot": null,
+          "declaredCostTimes": 1,
+          "declaredCostIndices": [],
+          "additionalCostChoices": {},
+          "wasWaterbendPaid": false,
+          "additionalManaForCounters": 0,
+          "optionalCostPayments": [],
+          "giftRecipient": null,
+          "splicedCardIds": [],
+          "damageDistribution": null,
+          "useAlternativeCost": false,
+          "chosenModes": [],
+          "modeTargetsOrdered": [],
+          "modeDamageDistribution": {},
+          "graveyardLifeCost": 0,
+          "graveyardCastRider": null,
+          "conspiredCreatures": [],
+          "casualtyCreature": null,
+          "faceIndex": null,
+          "castFused": false,
+          "useWithoutPayingManaCost": false,
+          "alternativeCostType": null,
+          "beamMeUpSource": null,
+          "escapeAbility": null,
+          "targetGroupCounts": null
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "ManaSpentEvent",
+          "ZoneChangeEvent",
+          "SpellCastEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "castCard": "Shock",
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "UNSUPPORTED_DECISION"
+      }
+    },
+    "A-both-target": {
+      "compared": 2
+    },
+    "A-krenko-priority": {
+      "compared": 3,
+      "attributableFirstDifference": {
+        "engineSeed": 99006,
+        "policySeed": 109006,
+        "commonSubmissions": 53,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "changed": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e28",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Player",
+              "playerId": "e1"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "CommitCrimeEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "referenceStop": "TERMINAL",
+        "guidedStop": "TERMINAL"
+      }
+    },
+    "A-krenko-target": {
+      "compared": 5,
+      "attributableFirstDifference": {
+        "engineSeed": 99000,
+        "policySeed": 109000,
+        "commonSubmissions": 310,
+        "original": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e13",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e13"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "changed": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e13",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e35"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "originalEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "changedEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "CommitCrimeEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "TURN_LIMIT"
+      }
+    },
+    "A-outburst-priority": {
+      "compared": 3,
+      "attributableFirstDifference": {
+        "engineSeed": 99006,
+        "policySeed": 109006,
+        "commonSubmissions": 53,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "changed": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e28",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Player",
+              "playerId": "e1"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "CommitCrimeEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "referenceStop": "TERMINAL",
+        "guidedStop": "TURN_LIMIT"
+      }
+    },
+    "A-outburst-target": {
+      "compared": 4,
+      "attributableFirstDifference": {
+        "engineSeed": 99000,
+        "policySeed": 109000,
+        "commonSubmissions": 310,
+        "original": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e13",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e13"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "changed": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e13",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e35"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "originalEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "changedEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "CommitCrimeEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "TURN_LIMIT"
+      }
+    },
+    "A-payoff-priority": {
+      "compared": 2,
+      "attributableFirstDifference": {
+        "engineSeed": 99000,
+        "policySeed": 109000,
+        "commonSubmissions": 82,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e1"
+        },
+        "changed": {
+          "type": "CastSpell",
+          "playerId": "e1",
+          "cardId": "e34",
+          "targets": [
+            {
+              "type": "Player",
+              "playerId": "e1"
+            }
+          ],
+          "xValue": null,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "additionalCostPayment": null,
+          "castFaceDown": false,
+          "castPrototyped": false,
+          "declaredCostSlot": null,
+          "declaredCostTimes": 1,
+          "declaredCostIndices": [],
+          "additionalCostChoices": {},
+          "wasWaterbendPaid": false,
+          "additionalManaForCounters": 0,
+          "optionalCostPayments": [],
+          "giftRecipient": null,
+          "splicedCardIds": [],
+          "damageDistribution": null,
+          "useAlternativeCost": false,
+          "chosenModes": [],
+          "modeTargetsOrdered": [],
+          "modeDamageDistribution": {},
+          "graveyardLifeCost": 0,
+          "graveyardCastRider": null,
+          "conspiredCreatures": [],
+          "casualtyCreature": null,
+          "faceIndex": null,
+          "castFused": false,
+          "useWithoutPayingManaCost": false,
+          "alternativeCostType": null,
+          "beamMeUpSource": null,
+          "escapeAbility": null,
+          "targetGroupCounts": null
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "ManaSpentEvent",
+          "ZoneChangeEvent",
+          "SpellCastEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "castCard": "Shock",
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "TURN_LIMIT"
+      }
+    },
+    "A-payoff-target": {
+      "compared": 4
+    },
+    "B-both-priority": {
+      "compared": 2,
+      "attributableFirstDifference": {
+        "engineSeed": 100001,
+        "policySeed": 110001,
+        "commonSubmissions": 43,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "changed": {
+          "type": "PlayLand",
+          "playerId": "e0",
+          "cardId": "e26",
+          "asBackFace": false
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "ZoneChangeEvent",
+          "LandPlayedEvent"
+        ],
+        "referenceStop": "TERMINAL",
+        "guidedStop": "TERMINAL"
+      }
+    },
+    "B-both-target": {
+      "compared": 3
+    },
+    "B-krenko-priority": {
+      "compared": 2,
+      "attributableFirstDifference": {
+        "engineSeed": 100001,
+        "policySeed": 110001,
+        "commonSubmissions": 43,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "changed": {
+          "type": "PlayLand",
+          "playerId": "e0",
+          "cardId": "e26",
+          "asBackFace": false
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "ZoneChangeEvent",
+          "LandPlayedEvent"
+        ],
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "TERMINAL"
+      }
+    },
+    "B-krenko-target": {
+      "compared": 4,
+      "attributableFirstDifference": {
+        "engineSeed": 100004,
+        "policySeed": 110004,
+        "commonSubmissions": 31,
+        "original": {
+          "type": "ActivateAbility",
+          "playerId": "e1",
+          "sourceId": "e53",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e53"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "changed": {
+          "type": "ActivateAbility",
+          "playerId": "e1",
+          "sourceId": "e53",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Player",
+              "playerId": "e0"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "originalEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "changedEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "CommitCrimeEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent"
+        ],
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "TURN_LIMIT"
+      }
+    },
+    "B-outburst-priority": {
+      "compared": 2,
+      "attributableFirstDifference": {
+        "engineSeed": 100001,
+        "policySeed": 110001,
+        "commonSubmissions": 43,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "changed": {
+          "type": "PlayLand",
+          "playerId": "e0",
+          "cardId": "e26",
+          "asBackFace": false
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "ZoneChangeEvent",
+          "LandPlayedEvent"
+        ],
+        "referenceStop": "UNSUPPORTED_DECISION",
+        "guidedStop": "UNSUPPORTED_DECISION"
+      }
+    },
+    "B-outburst-target": {
+      "compared": 2
+    },
+    "B-payoff-priority": {
+      "compared": 2,
+      "attributableFirstDifference": {
+        "engineSeed": 100001,
+        "policySeed": 110001,
+        "commonSubmissions": 43,
+        "original": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "changed": {
+          "type": "PlayLand",
+          "playerId": "e0",
+          "cardId": "e26",
+          "asBackFace": false
+        },
+        "originalEvents": [
+          "PriorityChangedEvent"
+        ],
+        "changedEvents": [
+          "ZoneChangeEvent",
+          "LandPlayedEvent"
+        ],
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "TURN_LIMIT"
+      }
+    },
+    "B-payoff-target": {
+      "compared": 4
+    },
+    "witness-self-target": {
+      "compared": 1,
+      "attributableFirstDifference": {
+        "engineSeed": 96007,
+        "policySeed": 106007,
+        "commonSubmissions": 392,
+        "original": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e2"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "changed": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e19"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "originalEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent",
+          "AbilityTriggeredEvent"
+        ],
+        "changedEvents": [
+          "PermanentsSacrificedEvent",
+          "ZoneChangeEvent",
+          "AbilityActivatedEvent",
+          "TargetsChosenEvent",
+          "BecomesTargetEvent",
+          "AbilityTriggeredEvent"
+        ],
+        "referenceStop": "TURN_LIMIT",
+        "guidedStop": "TURN_LIMIT"
+      }
+    }
+  },
+  "samePayoffObservations": {
+    "A": true,
+    "B": true
+  },
+  "matchedFizzleOutcomes": {
+    "A": [
+      {
+        "reference": {
+          "engineSeed": 99014,
+          "policySeed": 109014,
+          "life": "21/11",
+          "stop": "TURN_LIMIT",
+          "paid": 2,
+          "fizzled": 1,
+          "linkedDespiteFizzle": 1
+        },
+        "paymentAware": {
+          "engineSeed": 99014,
+          "policySeed": 109014,
+          "life": "21/11",
+          "stop": "TURN_LIMIT",
+          "paid": 2,
+          "fizzled": 1,
+          "linkedDespiteFizzle": 1
+        }
+      }
+    ],
+    "B": [
+      {
+        "reference": {
+          "engineSeed": 100013,
+          "policySeed": 110013,
+          "life": "17/15",
+          "stop": "TURN_LIMIT",
+          "paid": 1,
+          "fizzled": 1,
+          "linkedDespiteFizzle": 1
+        },
+        "paymentAware": {
+          "engineSeed": 100013,
+          "policySeed": 110013,
+          "life": "20/14",
+          "stop": "TURN_LIMIT",
+          "paid": 1,
+          "fizzled": 0,
+          "linkedDespiteFizzle": 0
+        }
+      }
+    ]
+  },
+  "historicalFizzle": [
+    {
+      "label": "witness-self-reference",
+      "engineSeed": 96007,
+      "policySeed": 106007,
+      "life": "21/8",
+      "stop": "TURN_LIMIT",
+      "paid": 2,
+      "fizzled": 1,
+      "linkedDespiteFizzle": 1,
+      "receipt": {
+        "origin": {
+          "id": "e62",
+          "sourceId": "e2",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 16,
+          "submission": 393
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e2"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e2",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e2",
+            "generation": 132
+          }
+        },
+        "standingPayoffs": [
+          "e19"
+        ],
+        "fizzle": {
+          "turn": 16,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 397,
+          "reason": "All targets are invalid"
+        },
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e19",
+            "controllerId": "e0",
+            "abilityEntityId": "e63",
+            "resolution": {
+              "turn": 16,
+              "step": "PRECOMBAT_MAIN",
+              "submission": 395
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 13,
+                "newLife": 12,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 20,
+                "newLife": 21,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directDamage": []
+      }
+    },
+    {
+      "label": "witness-self-target",
+      "engineSeed": 96007,
+      "policySeed": 106007,
+      "life": "22/5",
+      "stop": "TURN_LIMIT",
+      "paid": 2,
+      "fizzled": 0,
+      "linkedDespiteFizzle": 0,
+      "receipt": {
+        "origin": {
+          "id": "e62",
+          "sourceId": "e2",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 16,
+          "submission": 393
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e19"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e2",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e2",
+            "generation": 132
+          }
+        },
+        "standingPayoffs": [
+          "e19"
+        ],
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e19",
+            "controllerId": "e0",
+            "abilityEntityId": "e63",
+            "resolution": {
+              "turn": 16,
+              "step": "PRECOMBAT_MAIN",
+              "submission": 395
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 13,
+                "newLife": 12,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 20,
+                "newLife": 21,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directResolution": {
+          "turn": 16,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 397
+        },
+        "directDamage": [
+          {
+            "sourceId": "e2",
+            "targetId": "e19",
+            "targetName": "Zulaport Cutthroat",
+            "targetIsPlayer": false,
+            "amount": 1
+          }
+        ]
+      },
+      "followUp": {
+        "contact": {
+          "turn": 16,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 397
+        },
+        "source": {
+          "sourceId": "e2",
+          "sourceName": "Mogg Fanatic",
+          "amount": 1,
+          "isCombatDamage": false
+        },
+        "victim": {
+          "entityId": "e19",
+          "entityName": "Zulaport Cutthroat",
+          "ownerId": "e0"
+        },
+        "sameController": true,
+        "upstream": {
+          "sourceId": "e2",
+          "controllerId": "e0",
+          "abilityEntityId": "e62"
+        },
+        "trigger": {
+          "sourceId": "e19",
+          "abilityEntityId": "e64",
+          "description": "a creature you control would die, each opponent loses 1 life. You gain 1 life."
+        },
+        "resolution": {
+          "turn": 16,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 399
+        },
+        "damage": [],
+        "entries": [],
+        "lifeChanges": {
+          "sourceId": "e19",
+          "controllerId": "e0",
+          "abilityEntityId": "e64",
+          "resolution": {
+            "turn": 16,
+            "step": "PRECOMBAT_MAIN",
+            "submission": 399
+          },
+          "status": "pairedLifeChange",
+          "changes": [
+            {
+              "playerId": "e1",
+              "oldLife": 12,
+              "newLife": 11,
+              "reason": "LIFE_LOSS"
+            },
+            {
+              "playerId": "e0",
+              "oldLife": 21,
+              "newLife": 22,
+              "reason": "LIFE_GAIN"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "referenceCheck": {
+    "actual": "97afa6c38fb840f5a67c86a7c1947aa6dc319dd05b1055e6aca12c038736bf15",
+    "expected": "97afa6c38fb840f5a67c86a7c1947aa6dc319dd05b1055e6aca12c038736bf15",
+    "match": true
+  },
+  "runs": {
+    "pilot-both-priority": {"application":"3e51af89e7a82b3bb6db9b52594715035cf77bd1","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":2790046000,"enumerationNs":1063915600,"processNs":1677671100,"traceReplayNs":0,"samplesStarted":8,"accepted":4179,"submitted":4179,"heapPeakBytes":510610464,"stops":{"TURN_LIMIT":8},"failureReasons":{},"terminalWinners":{},"preferenceEvidence":{"eligible":112,"changed":53,"unsupportedRetries":0,"wallNs":2267600},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PRIORITY_RETRY"},"horizons":8,"horizonSeat2Mean":15.875,"pass":3022,"lands":142,"casts":96,"activations":760,"fizzleEvents":7,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"deaths":{"offeredParents":8,"activatedParents":8,"paid":12,"fizzled":7,"fizzledSelfTarget":7,"directDamage":5,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":2,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":189428,"sha256":"3eddb184ed324049c0d0d44441720d6a1df7b0489f957dbc85767f0d17426dfc"},
+    "pilot-both-reference": {"application":"3e51af89e7a82b3bb6db9b52594715035cf77bd1","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":3409236600,"enumerationNs":1332537400,"processNs":1994117200,"traceReplayNs":0,"samplesStarted":8,"accepted":4080,"submitted":4080,"heapPeakBytes":509343432,"stops":{"TURN_LIMIT":7,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":7,"horizonSeat2Mean":14.714285714285714,"pass":2970,"lands":137,"casts":96,"activations":717,"fizzleEvents":5,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"deaths":{"offeredParents":8,"activatedParents":8,"paid":12,"fizzled":5,"fizzledSelfTarget":5,"directDamage":7,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":4,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":233438,"sha256":"f1b57affd1c08de03c7deab35e37b1114c9e5512fd848d61ca07b7432522b8e7"},
+    "pilot-both-target": {"application":"3e51af89e7a82b3bb6db9b52594715035cf77bd1","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":2930205600,"enumerationNs":1131403600,"processNs":1746210900,"traceReplayNs":0,"samplesStarted":8,"accepted":4066,"submitted":4066,"heapPeakBytes":509224368,"stops":{"TURN_LIMIT":7,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"preferenceEvidence":{"eligible":5,"changed":5,"unsupportedRetries":0,"wallNs":4999600},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PAYMENT_AWARE_TARGET"},"horizons":7,"horizonSeat2Mean":13.857142857142858,"pass":2960,"lands":137,"casts":95,"activations":723,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"deaths":{"offeredParents":8,"activatedParents":8,"paid":12,"fizzled":0,"fizzledSelfTarget":0,"directDamage":12,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":2,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":217456,"sha256":"f5954a3cebad3b1c181df8b71097f088e5f864ddde1ccd591ac2274b9fc9e9a8"},
+    "pilot-krenko-priority": {"application":"3e51af89e7a82b3bb6db9b52594715035cf77bd1","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":2789815500,"enumerationNs":1080463000,"processNs":1664761700,"traceReplayNs":0,"samplesStarted":8,"accepted":4258,"submitted":4258,"heapPeakBytes":507487680,"stops":{"TURN_LIMIT":7,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"preferenceEvidence":{"eligible":122,"changed":64,"unsupportedRetries":0,"wallNs":1533400},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PRIORITY_RETRY"},"horizons":7,"horizonSeat2Mean":12.428571428571429,"pass":3088,"lands":142,"casts":99,"activations":761,"fizzleEvents":7,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"production":{"activationOfferedParents":1,"activatedParents":1,"producingParents":1,"firstProductionTurn":16,"tokens":6,"completedPayoffParents":0,"tokenCombatParents":0},"rawBytes":88124,"sha256":"8466320e7d91544f21a0ce9a9f9bcaa5271c15995b20b43aeaea5b786f812c78"},
+    "pilot-krenko-reference": {"application":"3e51af89e7a82b3bb6db9b52594715035cf77bd1","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":2893740300,"enumerationNs":1106950800,"processNs":1735565700,"traceReplayNs":0,"samplesStarted":8,"accepted":4198,"submitted":4198,"heapPeakBytes":509886928,"stops":{"TURN_LIMIT":8},"failureReasons":{},"terminalWinners":{},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"UNFRAMED"},"horizons":8,"horizonSeat2Mean":13,"pass":3064,"lands":140,"casts":95,"activations":758,"fizzleEvents":1,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"production":{"activationOfferedParents":2,"activatedParents":2,"producingParents":2,"firstProductionTurn":16,"tokens":8,"completedPayoffParents":1,"tokenCombatParents":1},"rawBytes":118005,"sha256":"da67b260e616fa34aa4c0f1ab74c3d9253e5e75a964639086e9fda9c763ece10"},
+    "pilot-krenko-target": {"application":"3e51af89e7a82b3bb6db9b52594715035cf77bd1","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":2658958000,"enumerationNs":1038880200,"processNs":1574241500,"traceReplayNs":0,"samplesStarted":8,"accepted":4204,"submitted":4204,"heapPeakBytes":507595072,"stops":{"TURN_LIMIT":8},"failureReasons":{},"terminalWinners":{},"preferenceEvidence":{"eligible":1,"changed":1,"unsupportedRetries":0,"wallNs":1008700},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PAYMENT_AWARE_TARGET"},"horizons":8,"horizonSeat2Mean":12.625,"pass":3070,"lands":140,"casts":94,"activations":753,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"production":{"activationOfferedParents":1,"activatedParents":1,"producingParents":1,"firstProductionTurn":15,"tokens":6,"completedPayoffParents":1,"tokenCombatParents":1},"rawBytes":114898,"sha256":"478f99ca0dd685e1e38f3b55380797ae2da29eca2a8b5b390ffad75cbea88a11"},
+    "pilot-warmup": {"application":"3e51af89e7a82b3bb6db9b52594715035cf77bd1","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":5918101800,"enumerationNs":2341784700,"processNs":3257282300,"traceReplayNs":0,"samplesStarted":8,"accepted":4080,"submitted":4080,"heapPeakBytes":526909440,"stops":{"TURN_LIMIT":7,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":7,"horizonSeat2Mean":14.714285714285714,"pass":2970,"lands":137,"casts":96,"activations":717,"fizzleEvents":5,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"deaths":{"offeredParents":8,"activatedParents":8,"paid":12,"fizzled":5,"fizzledSelfTarget":5,"directDamage":7,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":4,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":233439,"sha256":"92eafad2e4b0d206862edc0184e17a59e245d2db7f8412bee511274d5af259d0"},
+    "A-both-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":8354090400,"enumerationNs":3035506900,"processNs":4497703600,"traceReplayNs":700628700,"samplesStarted":24,"accepted":12358,"submitted":12358,"heapPeakBytes":591670672,"stops":{"TERMINAL":1,"TURN_LIMIT":21,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"terminalWinners":{"seat2":1},"preferenceEvidence":{"eligible":341,"changed":180,"unsupportedRetries":0,"wallNs":6489500},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PRIORITY_RETRY"},"horizons":21,"horizonSeat2Mean":13.857142857142858,"pass":8966,"lands":430,"casts":288,"activations":2222,"fizzleEvents":7,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"667d0510606a127a56c04edfe58f2af427051b5b428b61786a0e74a9d604cc19","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"50bedee5b97e2f60406d073809f4350b52aa64d37c6e88fd8f68aa1d6f113948","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":8,"engineSeed":99008,"policySeed":109008,"finalStateSha256":"db5e3697154f87ae74d3f6ad952717c325545ecfd2f868a5f8bd42973cc33596","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":11,"engineSeed":99011,"policySeed":109011,"finalStateSha256":"e487d0cc320dc13b25df925439e110d2ec2d10ba180f184c832c54e6c4d966fd","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":23,"activatedParents":23,"paid":42,"fizzled":7,"fizzledSelfTarget":7,"directDamage":35,"linkedPairs":8,"linkedDespiteFizzle":2,"allPayoffPairs":43,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2777195,"sha256":"96c664ba22483645a906f4a79e264ffd9f62c14efe944ae6cdbe381cb4bdc686"},
+    "A-both-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":9384830700,"enumerationNs":3416046900,"processNs":5013939100,"traceReplayNs":785531000,"samplesStarted":24,"accepted":12214,"submitted":12214,"heapPeakBytes":511436704,"stops":{"TURN_LIMIT":24},"failureReasons":{},"terminalWinners":{},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":24,"horizonSeat2Mean":14.708333333333334,"pass":8923,"lands":416,"casts":248,"activations":2235,"fizzleEvents":11,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"320fa1e49615579fddc243c57c120d3e92caca9f831bd90a29014f36c544444f","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"9a0ed72336dc323095520f6ab712d2d5a03f95c2d42157ceec2362af0e150a87","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":8,"engineSeed":99008,"policySeed":109008,"finalStateSha256":"c4272c04a8da80f96e31ff98921bf7a60673d7c29109a0806f8d64329f1564f7","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":23,"activatedParents":23,"paid":42,"fizzled":11,"fizzledSelfTarget":10,"directDamage":31,"linkedPairs":9,"linkedDespiteFizzle":1,"allPayoffPairs":40,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2308282,"sha256":"b0d20164b99a1b83bb8517452150f32b89f2da93ebe087d5e97833c435cfe89a"},
+    "A-both-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":8042395700,"enumerationNs":2939905800,"processNs":4351686800,"traceReplayNs":626500000,"samplesStarted":24,"accepted":12250,"submitted":12250,"heapPeakBytes":553449304,"stops":{"TURN_LIMIT":24},"failureReasons":{},"terminalWinners":{},"preferenceEvidence":{"eligible":8,"changed":6,"unsupportedRetries":0,"wallNs":6705400},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PAYMENT_AWARE_TARGET"},"horizons":24,"horizonSeat2Mean":14.625,"pass":8953,"lands":418,"casts":250,"activations":2229,"fizzleEvents":3,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"320fa1e49615579fddc243c57c120d3e92caca9f831bd90a29014f36c544444f","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"9a0ed72336dc323095520f6ab712d2d5a03f95c2d42157ceec2362af0e150a87","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":11,"engineSeed":99011,"policySeed":109011,"finalStateSha256":"498f7871ce65768dd138cb7e70191de15bf86fab4d26945260a68429b32fc14d","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":23,"activatedParents":23,"paid":42,"fizzled":3,"fizzledSelfTarget":2,"directDamage":39,"linkedPairs":9,"linkedDespiteFizzle":1,"allPayoffPairs":40,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2407751,"sha256":"0843be475bb11fd7bc33dbc713589e7053190afcdc6631de7238e301dd6b3e62"},
+    "A-krenko-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":8464773000,"enumerationNs":3090819300,"processNs":4370744900,"traceReplayNs":883969700,"samplesStarted":24,"accepted":11832,"submitted":11832,"heapPeakBytes":604716312,"stops":{"TERMINAL":1,"TURN_LIMIT":19,"UNSUPPORTED_DECISION":4},"failureReasons":{"CombatResolutionDecision":4},"terminalWinners":{"seat1":1},"preferenceEvidence":{"eligible":321,"changed":163,"unsupportedRetries":0,"wallNs":3815700},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PRIORITY_RETRY"},"horizons":19,"horizonSeat2Mean":13.052631578947368,"pass":8695,"lands":411,"casts":270,"activations":2079,"fizzleEvents":19,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"88de378ac96f39161281d3484b164159749a7e7ce0e2d6f5a4259a893f7dfc11","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"947fdbb3fa041db676b1caa73fc5285902c59f429162b12f80b9e8b1dd6d9f66","replayed":true,"extractMatches":true},{"sample":2,"engineSeed":99002,"policySeed":109002,"finalStateSha256":"37574fea4bddff040f015cf9cc2c9311857eed52d8cb80552bfa9773ecb07f69","replayed":true,"extractMatches":true},{"sample":6,"engineSeed":99006,"policySeed":109006,"finalStateSha256":"5c274d2d7985af93ba0426bfb7ddc3e6c041b45be2075b32e65bd7a457f6e4ad","replayed":true,"extractMatches":true},{"sample":11,"engineSeed":99011,"policySeed":109011,"finalStateSha256":"5fd02c1817a130de2c359e31cde920db41b540d375eef8db10b3b87bfbdc6f0c","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":10,"activatedParents":10,"producingParents":10,"firstProductionTurn":15.1,"tokens":52,"completedPayoffParents":8,"tokenCombatParents":5},"rawBytes":2601284,"sha256":"6f24054ed041ae82b9ca7698250e9497bee15e14b9b3b83e032ffecf347d6da8"},
+    "A-krenko-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":8086457000,"enumerationNs":2983255400,"processNs":4057088800,"traceReplayNs":931455200,"samplesStarted":24,"accepted":12113,"submitted":12113,"heapPeakBytes":609390152,"stops":{"TERMINAL":3,"TURN_LIMIT":20,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat1":1,"seat2":2},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"UNFRAMED"},"horizons":20,"horizonSeat2Mean":14.65,"pass":8930,"lands":404,"casts":241,"activations":2163,"fizzleEvents":10,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"a1f9fbc09e666bcbeb250f767228079a51f5a971280cca3620dd8cc13b1abdf4","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"d9a3e1166dbf9e8168ab03b0fd11d28857565c3b5933e90849e27c2009e87aac","replayed":true,"extractMatches":true},{"sample":4,"engineSeed":99004,"policySeed":109004,"finalStateSha256":"c31fed27795edaa6252aa02953856b94d3bc14d02dcb7be96097e595fe39b033","replayed":true,"extractMatches":true},{"sample":5,"engineSeed":99005,"policySeed":109005,"finalStateSha256":"d7bb3e93f7498e380c5d443bb9b382e95abe498fc835089ac75bc6b3136df6fd","replayed":true,"extractMatches":true},{"sample":6,"engineSeed":99006,"policySeed":109006,"finalStateSha256":"a09e90cc658e85de9c22721345334c86882d9bb0a79932a5d5d34a17210aa783","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":8,"activatedParents":8,"producingParents":8,"firstProductionTurn":16.625,"tokens":51,"completedPayoffParents":6,"tokenCombatParents":4},"rawBytes":2552632,"sha256":"3e51b792c70b34bf5c45a4e7622f66eb2a35733bdaaaf327d8a2ab0910a69271"},
+    "A-krenko-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":8003151600,"enumerationNs":2978233800,"processNs":4006861100,"traceReplayNs":910830400,"samplesStarted":24,"accepted":12128,"submitted":12128,"heapPeakBytes":612604176,"stops":{"TERMINAL":3,"TURN_LIMIT":20,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat1":1,"seat2":2},"preferenceEvidence":{"eligible":10,"changed":6,"unsupportedRetries":0,"wallNs":3096400},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PAYMENT_AWARE_TARGET"},"horizons":20,"horizonSeat2Mean":14.1,"pass":8933,"lands":405,"casts":247,"activations":2176,"fizzleEvents":4,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"751e10b2b5f5487e7aba92b14e6c929ac0954a646bbe93bfba5d4966e491e212","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"d9a3e1166dbf9e8168ab03b0fd11d28857565c3b5933e90849e27c2009e87aac","replayed":true,"extractMatches":true},{"sample":4,"engineSeed":99004,"policySeed":109004,"finalStateSha256":"c31fed27795edaa6252aa02953856b94d3bc14d02dcb7be96097e595fe39b033","replayed":true,"extractMatches":true},{"sample":5,"engineSeed":99005,"policySeed":109005,"finalStateSha256":"5c36838052a7860d3a9c0bb681c75611dc79f52ae2c22f5927a0302cb959f35e","replayed":true,"extractMatches":true},{"sample":6,"engineSeed":99006,"policySeed":109006,"finalStateSha256":"a09e90cc658e85de9c22721345334c86882d9bb0a79932a5d5d34a17210aa783","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":8,"activatedParents":8,"producingParents":8,"firstProductionTurn":15.75,"tokens":61,"completedPayoffParents":6,"tokenCombatParents":5},"rawBytes":2602100,"sha256":"612006cc43f4353c98e64f0a0c381aa46ff9d72c619cb12bf46e2d78525a4956"},
+    "A-outburst-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":7726301500,"enumerationNs":2864091100,"processNs":4040344100,"traceReplayNs":719034500,"samplesStarted":24,"accepted":11810,"submitted":11810,"heapPeakBytes":624136512,"stops":{"TERMINAL":4,"TURN_LIMIT":17,"UNSUPPORTED_DECISION":3},"failureReasons":{"CombatResolutionDecision":3},"terminalWinners":{"seat1":4},"preferenceEvidence":{"eligible":316,"changed":161,"unsupportedRetries":0,"wallNs":3412500},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PRIORITY_RETRY"},"horizons":17,"horizonSeat2Mean":11.882352941176471,"pass":8687,"lands":411,"casts":274,"activations":2010,"fizzleEvents":15,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"a03ffa300e7d8410c26cf08b0c191e860a3cd08ff3f727fc07f8b66dca881b59","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"7297d2c7ce9ab2b6a5b80647fcb09c4b7f9c011d3df9185109a7589429c85228","replayed":true,"extractMatches":true},{"sample":2,"engineSeed":99002,"policySeed":109002,"finalStateSha256":"0e7491a472e7ce558d28914019b1010b625aeabf4f7aac93d728e6aace740315","replayed":true,"extractMatches":true},{"sample":6,"engineSeed":99006,"policySeed":109006,"finalStateSha256":"1ad1a99a24186ce28b9bbfde1bf18ee129251ca0879afe7bdadfe6a0e0c8b807","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":0,"activatedParents":0,"producingParents":18,"firstProductionTurn":12.222222222222221,"tokens":69,"completedPayoffParents":14,"tokenCombatParents":17},"rawBytes":2531905,"sha256":"9f23e4cc46b3618dae0fa9ec495dfe714b1c4b8197e2f9f634d46c2812816321"},
+    "A-outburst-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":7653056200,"enumerationNs":2898370900,"processNs":3934468200,"traceReplayNs":717702100,"samplesStarted":24,"accepted":12228,"submitted":12228,"heapPeakBytes":617331936,"stops":{"TERMINAL":1,"TURN_LIMIT":23},"failureReasons":{},"terminalWinners":{"seat2":1},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"UNFRAMED"},"horizons":23,"horizonSeat2Mean":12.521739130434783,"pass":9029,"lands":403,"casts":248,"activations":2161,"fizzleEvents":12,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"a4a101c053905ac195b0f37ddbc626dd4ee408d9b1285badeccd2d4a9552290f","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"1356779752e7ce4dc899e125580ba2e3e9ffc38b4ac541011de85181abdc4e3a","replayed":true,"extractMatches":true},{"sample":5,"engineSeed":99005,"policySeed":109005,"finalStateSha256":"ef957856dfe82648e56ce653c8aaa021b7e59a95f7c62a4eb35d77fa79e09999","replayed":true,"extractMatches":true},{"sample":6,"engineSeed":99006,"policySeed":109006,"finalStateSha256":"66fd081502135041c050619cc7e02ce8f96639afd74df2f731b018791e5d704b","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":0,"activatedParents":0,"producingParents":16,"firstProductionTurn":13.3125,"tokens":63,"completedPayoffParents":9,"tokenCombatParents":10},"rawBytes":2259885,"sha256":"461bc5f6506e4387d05676ae0cee91933b76627069954cd8c9d3f726bd72407f"},
+    "A-outburst-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":7720241200,"enumerationNs":2929300900,"processNs":3989524900,"traceReplayNs":696768000,"samplesStarted":24,"accepted":12308,"submitted":12308,"heapPeakBytes":619815400,"stops":{"TERMINAL":1,"TURN_LIMIT":23},"failureReasons":{},"terminalWinners":{"seat2":1},"preferenceEvidence":{"eligible":13,"changed":7,"unsupportedRetries":0,"wallNs":3040500},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PAYMENT_AWARE_TARGET"},"horizons":23,"horizonSeat2Mean":11.91304347826087,"pass":9060,"lands":411,"casts":253,"activations":2204,"fizzleEvents":6,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"7384ea1d204788c340bdd68503cddd977770ca68e0a244006aa686248fde94b0","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"1356779752e7ce4dc899e125580ba2e3e9ffc38b4ac541011de85181abdc4e3a","replayed":true,"extractMatches":true},{"sample":5,"engineSeed":99005,"policySeed":109005,"finalStateSha256":"dc5537ad23f03408465fdd253ff0a55a170a0ff566378b4720952c80809ece6a","replayed":true,"extractMatches":true},{"sample":6,"engineSeed":99006,"policySeed":109006,"finalStateSha256":"66fd081502135041c050619cc7e02ce8f96639afd74df2f731b018791e5d704b","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":0,"activatedParents":0,"producingParents":15,"firstProductionTurn":13.866666666666667,"tokens":54,"completedPayoffParents":8,"tokenCombatParents":10},"rawBytes":2253104,"sha256":"424d42c4512bec7a33f6d2f382fff24a718db083bbda1c7fe1fe322a916dff36"},
+    "A-payoff-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":8016508900,"enumerationNs":3004150300,"processNs":4327273300,"traceReplayNs":563351400,"samplesStarted":24,"accepted":12077,"submitted":12077,"heapPeakBytes":600520152,"stops":{"TURN_LIMIT":21,"UNSUPPORTED_DECISION":3},"failureReasons":{"CombatResolutionDecision":3},"terminalWinners":{},"preferenceEvidence":{"eligible":271,"changed":144,"unsupportedRetries":0,"wallNs":4050000},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PRIORITY_RETRY"},"horizons":21,"horizonSeat2Mean":12.047619047619047,"pass":8764,"lands":426,"casts":280,"activations":2121,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"6d19ef526b59e64442e77c2ab1e3209f858d67390afbe00a4eadeb5cbb7f16ed","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"9e6767604f06e7337fe38b8f188aa9537f16f775d75ab3fedc5ff72695733b5e","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":5,"engineSeed":99005,"policySeed":109005,"finalStateSha256":"fedb99f7f8ad34455a2391d36dfc7f6a2fdfcdea7f9d8c2d384673d46234f15f","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":0,"activatedParents":0,"paid":0,"fizzled":0,"fizzledSelfTarget":0,"directDamage":0,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":43,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2005100,"sha256":"19b2595c9b0b03e35bc553d9471640723682cd53b1689d2a8362865ca72cecf4"},
+    "A-payoff-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":7944844900,"enumerationNs":2992580600,"processNs":4144968400,"traceReplayNs":703492400,"samplesStarted":24,"accepted":12344,"submitted":12344,"heapPeakBytes":596701456,"stops":{"TERMINAL":1,"TURN_LIMIT":23},"failureReasons":{},"terminalWinners":{"seat1":1},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":23,"horizonSeat2Mean":11.782608695652174,"pass":9035,"lands":415,"casts":261,"activations":2123,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"83d5768e23629fc3fac1aa77bbc2e214f715e7542776721227e6e2d2cb44c2c0","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"f7679b6f03011d42dbff146b090ea5aa36f4654f6aaf432b608bb0185d7bae80","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":3,"engineSeed":99003,"policySeed":109003,"finalStateSha256":"c52a4000d3b10cddfae2ffc1f4072e093958a240c8a20c4949d81bc29b6595b9","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":9,"engineSeed":99009,"policySeed":109009,"finalStateSha256":"b2731c4dacfc2e7ab43e3ed49b371c159b2aba52e1b3e05cc9a8128850c377f9","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":0,"activatedParents":0,"paid":0,"fizzled":0,"fizzledSelfTarget":0,"directDamage":0,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":45,"unlinkedOrAmbiguousPayoffs":2},"rawBytes":2485974,"sha256":"b7690d55948644390241d59a9ca059782cc94935550e86eff0a13220f05e5304"},
+    "A-payoff-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":8042919800,"enumerationNs":2998801900,"processNs":4208777500,"traceReplayNs":720935900,"samplesStarted":24,"accepted":12344,"submitted":12344,"heapPeakBytes":611484896,"stops":{"TERMINAL":1,"TURN_LIMIT":23},"failureReasons":{},"terminalWinners":{"seat1":1},"preferenceEvidence":{"eligible":0,"changed":0,"unsupportedRetries":0,"wallNs":2990500},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":99000,"policySeed":109000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PAYMENT_AWARE_TARGET"},"horizons":23,"horizonSeat2Mean":11.782608695652174,"pass":9035,"lands":415,"casts":261,"activations":2123,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":99000,"policySeed":109000,"finalStateSha256":"83d5768e23629fc3fac1aa77bbc2e214f715e7542776721227e6e2d2cb44c2c0","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":99001,"policySeed":109001,"finalStateSha256":"f7679b6f03011d42dbff146b090ea5aa36f4654f6aaf432b608bb0185d7bae80","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":3,"engineSeed":99003,"policySeed":109003,"finalStateSha256":"c52a4000d3b10cddfae2ffc1f4072e093958a240c8a20c4949d81bc29b6595b9","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":9,"engineSeed":99009,"policySeed":109009,"finalStateSha256":"b2731c4dacfc2e7ab43e3ed49b371c159b2aba52e1b3e05cc9a8128850c377f9","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":0,"activatedParents":0,"paid":0,"fizzled":0,"fizzledSelfTarget":0,"directDamage":0,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":45,"unlinkedOrAmbiguousPayoffs":2},"rawBytes":2486119,"sha256":"a1e087ab354013567d16f8b084f683ad589d6d6241c67b7d40f57ecba351c203"},
+    "B-both-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":8182710900,"enumerationNs":3079877000,"processNs":4253146700,"traceReplayNs":745375000,"samplesStarted":24,"accepted":12679,"submitted":12679,"heapPeakBytes":641020760,"stops":{"TERMINAL":2,"TURN_LIMIT":21,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat2":2},"preferenceEvidence":{"eligible":287,"changed":146,"unsupportedRetries":0,"wallNs":3515300},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PRIORITY_RETRY"},"horizons":21,"horizonSeat2Mean":13.428571428571429,"pass":9157,"lands":438,"casts":291,"activations":2272,"fizzleEvents":12,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","GameEndedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"4f817ced3073545be391c56df74019d4160dbf8723beaeea050787c7479ce0da","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"99db138e76be5beb368dc832f9091259c630302ea687c8166351fe6e7cab925f","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":3,"engineSeed":100003,"policySeed":110003,"finalStateSha256":"bbad7cd030ad277ebada6ca5a6541efba9c2bbb7d72fc65a16437979681906e0","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":11,"engineSeed":100011,"policySeed":110011,"finalStateSha256":"7c9dd5a26f35c08eb0c4cb88c9f18b0cd7d309764f040a373c5f526e82bb6c58","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":23,"activatedParents":23,"paid":44,"fizzled":12,"fizzledSelfTarget":12,"directDamage":32,"linkedPairs":8,"linkedDespiteFizzle":3,"allPayoffPairs":46,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":3010018,"sha256":"a3163feb7e1a75af96af8a3a57e5a6007171e64baa4df727469550b0414d0035"},
+    "B-both-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":7428823400,"enumerationNs":2855110200,"processNs":3821566300,"traceReplayNs":646795000,"samplesStarted":24,"accepted":12216,"submitted":12216,"heapPeakBytes":666747456,"stops":{"TERMINAL":2,"TURN_LIMIT":21,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat2":2},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":21,"horizonSeat2Mean":15.476190476190476,"pass":8905,"lands":420,"casts":250,"activations":2192,"fizzleEvents":7,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"0039dc58b415f0f174ebd9cc2986dcd5e0ab354620d0e0aefa79a5030116d4a5","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"5796d8ba094cdcd98906bf0a9ab9af8f8808f746530b918b8fbde31f3e269875","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":5,"engineSeed":100005,"policySeed":110005,"finalStateSha256":"dbea336d6eca9bded0e484a0dc7a3442d0d9eaaf7fcd26ed5d41fc0771408fbf","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":14,"engineSeed":100014,"policySeed":110014,"finalStateSha256":"40de2d2c051ce9e7bd9597d413168a203367440743d9594a36d2b55fdd793aca","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":22,"activatedParents":21,"paid":37,"fizzled":7,"fizzledSelfTarget":7,"directDamage":30,"linkedPairs":4,"linkedDespiteFizzle":1,"allPayoffPairs":17,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2489436,"sha256":"7614a75652c86406de0c0f4cad2da45a65b64c537ee002b322134fc8992dbcd3"},
+    "B-both-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":7200683900,"enumerationNs":2851438700,"processNs":3801168300,"traceReplayNs":448831200,"samplesStarted":24,"accepted":12246,"submitted":12246,"heapPeakBytes":646528152,"stops":{"TERMINAL":1,"TURN_LIMIT":23},"failureReasons":{},"terminalWinners":{"seat2":1},"preferenceEvidence":{"eligible":7,"changed":5,"unsupportedRetries":0,"wallNs":2957300},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PAYMENT_AWARE_TARGET"},"horizons":23,"horizonSeat2Mean":15.652173913043478,"pass":8926,"lands":421,"casts":253,"activations":2203,"fizzleEvents":2,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"8b4bb0b2aa87a044bfe9ea5312fbbf7f774413a0135e22e86dee1f3828d3df7a","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"5796d8ba094cdcd98906bf0a9ab9af8f8808f746530b918b8fbde31f3e269875","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":5,"engineSeed":100005,"policySeed":110005,"finalStateSha256":"78cb25f1cb886e3da6f74ed85f69297e22c374bddec0d750c55fd885853f0a35","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":22,"activatedParents":21,"paid":36,"fizzled":2,"fizzledSelfTarget":2,"directDamage":34,"linkedPairs":5,"linkedDespiteFizzle":0,"allPayoffPairs":23,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2072396,"sha256":"0d375dc8331c3d5d18af8124bda94cad7fdb96211bb63b6075c0ad73a4f42532"},
+    "B-krenko-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":8135291600,"enumerationNs":3053514200,"processNs":4187393900,"traceReplayNs":786783200,"samplesStarted":24,"accepted":11830,"submitted":11830,"heapPeakBytes":638426760,"stops":{"TERMINAL":5,"TURN_LIMIT":15,"UNSUPPORTED_DECISION":4},"failureReasons":{"CombatResolutionDecision":4},"terminalWinners":{"seat1":1,"seat2":4},"preferenceEvidence":{"eligible":332,"changed":175,"unsupportedRetries":0,"wallNs":3676000},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PRIORITY_RETRY"},"horizons":15,"horizonSeat2Mean":14.4,"pass":8623,"lands":418,"casts":268,"activations":2108,"fizzleEvents":9,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"11c68b086788d7cb7dc57d65150a0d56f32b39d4fe22d2ccfb87b73f5b04ebed","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"42d2089fc9f9853d8dd4c2d37b8429edf6f33124e7f90a3b99aa6c1d0aea6274","replayed":true,"extractMatches":true},{"sample":7,"engineSeed":100007,"policySeed":110007,"finalStateSha256":"09b474f0cda0d733e8eed031a1bdd502901231cf35572017d85b47f20556db2e","replayed":true,"extractMatches":true},{"sample":9,"engineSeed":100009,"policySeed":110009,"finalStateSha256":"619d65e5fe409e784be226c19453ed2c78cb376f43c872fff62169bd87b0f8f7","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":9,"activatedParents":9,"producingParents":9,"firstProductionTurn":15.666666666666666,"tokens":90,"completedPayoffParents":6,"tokenCombatParents":3},"rawBytes":2240413,"sha256":"45ec66ee8c8fe895920eeed1bdbc72bd1230a2a5f803231c6547eca2ee2ff2de"},
+    "B-krenko-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":7733007700,"enumerationNs":2883695900,"processNs":3895169200,"traceReplayNs":854210700,"samplesStarted":24,"accepted":11949,"submitted":11949,"heapPeakBytes":640149368,"stops":{"TERMINAL":2,"TURN_LIMIT":20,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"terminalWinners":{"seat2":2},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"UNFRAMED"},"horizons":20,"horizonSeat2Mean":14.25,"pass":8819,"lands":401,"casts":254,"activations":2084,"fizzleEvents":12,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"c264edefadf170e8beff4783294f02c6540d58a27bbb4e02a1f40f9fd2e46891","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"b427b760cad725a75cd25641224b2f3f752beb339fc5c453cc10e680b037cc5a","replayed":true,"extractMatches":true},{"sample":4,"engineSeed":100004,"policySeed":110004,"finalStateSha256":"1885d5b9e7ec9dd4a1f86b3a87e88e769f86c35120eeadfa8ddc07efe8c38380","replayed":true,"extractMatches":true},{"sample":11,"engineSeed":100011,"policySeed":110011,"finalStateSha256":"437870bfcc9f799bf0816c6c4c67b8cb23ffc3c7926a0481bcb8ba2502d96e97","replayed":true,"extractMatches":true},{"sample":18,"engineSeed":100018,"policySeed":110018,"finalStateSha256":"0bf376365f1fee432f70871abf8d65968c34290c6aad61d0b9ecb93e78bc60d4","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":10,"activatedParents":10,"producingParents":10,"firstProductionTurn":16.4,"tokens":47,"completedPayoffParents":8,"tokenCombatParents":2},"rawBytes":2600738,"sha256":"f2e01bb45c81abe1538f4768f16c59f0b5e7d91da853965f715077be6dcd7827"},
+    "B-krenko-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":7843065700,"enumerationNs":2890241100,"processNs":3925615100,"traceReplayNs":921602900,"samplesStarted":24,"accepted":11997,"submitted":11997,"heapPeakBytes":642013664,"stops":{"TERMINAL":1,"TURN_LIMIT":21,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"terminalWinners":{"seat2":1},"preferenceEvidence":{"eligible":13,"changed":11,"unsupportedRetries":0,"wallNs":3135400},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PAYMENT_AWARE_TARGET"},"horizons":21,"horizonSeat2Mean":14.857142857142858,"pass":8853,"lands":401,"casts":259,"activations":2085,"fizzleEvents":2,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"c264edefadf170e8beff4783294f02c6540d58a27bbb4e02a1f40f9fd2e46891","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"b427b760cad725a75cd25641224b2f3f752beb339fc5c453cc10e680b037cc5a","replayed":true,"extractMatches":true},{"sample":4,"engineSeed":100004,"policySeed":110004,"finalStateSha256":"7b342799e5cd7620a3417dad9007ebbe6bc9bb993460e747439464b1751facc5","replayed":true,"extractMatches":true},{"sample":16,"engineSeed":100016,"policySeed":110016,"finalStateSha256":"b77372ffb9fd6c042cc446fd65dbc335bee61bbd2c64024278168c9e0c74bb41","replayed":true,"extractMatches":true},{"sample":18,"engineSeed":100018,"policySeed":110018,"finalStateSha256":"0bf376365f1fee432f70871abf8d65968c34290c6aad61d0b9ecb93e78bc60d4","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":8,"activatedParents":8,"producingParents":8,"firstProductionTurn":16.5,"tokens":41,"completedPayoffParents":7,"tokenCombatParents":1},"rawBytes":2569583,"sha256":"62323960bb6e35ebb2c6118cf839a74997031571cb5e3060bea3a484d15252c6"},
+    "B-outburst-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":7833059100,"enumerationNs":2843185000,"processNs":4045927500,"traceReplayNs":839109600,"samplesStarted":24,"accepted":11562,"submitted":11562,"heapPeakBytes":630255104,"stops":{"TERMINAL":3,"TURN_LIMIT":15,"UNSUPPORTED_DECISION":6},"failureReasons":{"CombatResolutionDecision":6},"terminalWinners":{"seat1":1,"seat2":2},"preferenceEvidence":{"eligible":293,"changed":153,"unsupportedRetries":0,"wallNs":3329700},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PRIORITY_RETRY"},"horizons":15,"horizonSeat2Mean":12.066666666666666,"pass":8479,"lands":405,"casts":282,"activations":1961,"fizzleEvents":8,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"14ac85b035c7f685355968dbe7185d8ffdd40b316d257c55f32991e98fc73b82","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"ee0cb6eb31a58e6905c7891685ce42faa3ab241fb72ad3275ce2769c6aac5bdf","replayed":true,"extractMatches":true},{"sample":2,"engineSeed":100002,"policySeed":110002,"finalStateSha256":"06f333f5589adf152856a17c25e92ddafa502718b02fce6a191a2cd57ebd95c3","replayed":true,"extractMatches":true},{"sample":3,"engineSeed":100003,"policySeed":110003,"finalStateSha256":"d2b9e500a93f641c6601d0f7b3e90fc9386086c3e9ae7ad6c7ec13a0e6fc21b3","replayed":true,"extractMatches":true},{"sample":14,"engineSeed":100014,"policySeed":110014,"finalStateSha256":"0ed1011555c04a609c28d62cc711e1b304776d2b9fd8fbd3c1b2a0e97ea1070a","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":0,"activatedParents":0,"producingParents":19,"firstProductionTurn":13.789473684210526,"tokens":78,"completedPayoffParents":14,"tokenCombatParents":7},"rawBytes":2885031,"sha256":"2ae2a74a08dd1d4ea130469fb83d58d41848dde1cfec4ba989bfa7dc59d1d9bb"},
+    "B-outburst-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":7369140600,"enumerationNs":2763241200,"processNs":3802090700,"traceReplayNs":705828300,"samplesStarted":24,"accepted":11826,"submitted":11826,"heapPeakBytes":651211280,"stops":{"TERMINAL":2,"TURN_LIMIT":19,"UNSUPPORTED_DECISION":3},"failureReasons":{"CombatResolutionDecision":3},"terminalWinners":{"seat2":2},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"UNFRAMED"},"horizons":19,"horizonSeat2Mean":13.157894736842104,"pass":8712,"lands":399,"casts":268,"activations":2028,"fizzleEvents":13,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"5ef3b2098828948b2ed48e5763c73c95bedb87e7f029cb6d1ca4ec0489ac1537","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"38a5fb13d1e57c7af5857e23accfcecb30ac4129808204d22fd2847b46fcf532","replayed":true,"extractMatches":true},{"sample":11,"engineSeed":100011,"policySeed":110011,"finalStateSha256":"552a144fd0f3fc48081f1597dcb4e45cb7b95a47c676b1a7e5022f609a9a1255","replayed":true,"extractMatches":true},{"sample":12,"engineSeed":100012,"policySeed":110012,"finalStateSha256":"0e8388a0ea3cc371e8a8e338fbe2dd2eea4144fa1d2d6569b84363c49cf1b416","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":0,"activatedParents":0,"producingParents":15,"firstProductionTurn":14.866666666666667,"tokens":45,"completedPayoffParents":7,"tokenCombatParents":8},"rawBytes":2160921,"sha256":"6fc5863570540d227dddf8263b16aeac565522eb7b9035e41dc4e9d7049d07da"},
+    "B-outburst-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":7696778800,"enumerationNs":2913982500,"processNs":3991993300,"traceReplayNs":686776000,"samplesStarted":24,"accepted":12230,"submitted":12230,"heapPeakBytes":626019000,"stops":{"TERMINAL":1,"TURN_LIMIT":22,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat2":1},"preferenceEvidence":{"eligible":13,"changed":10,"unsupportedRetries":0,"wallNs":3016700},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true,"contextPermanent":null},"preference":"PAYMENT_AWARE_TARGET"},"horizons":22,"horizonSeat2Mean":13.409090909090908,"pass":9014,"lands":406,"casts":268,"activations":2120,"fizzleEvents":3,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","GameEndedEvent","LandPlayedEvent","LibrarySearchedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PlayerLostEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"5ef3b2098828948b2ed48e5763c73c95bedb87e7f029cb6d1ca4ec0489ac1537","replayed":true,"extractMatches":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"38a5fb13d1e57c7af5857e23accfcecb30ac4129808204d22fd2847b46fcf532","replayed":true,"extractMatches":true},{"sample":3,"engineSeed":100003,"policySeed":110003,"finalStateSha256":"8159c28e5ab87e242ce707f4cc9b1966345b4754600edae3890ceef35cf44d42","replayed":true,"extractMatches":true},{"sample":16,"engineSeed":100016,"policySeed":110016,"finalStateSha256":"8215caefdc91c078c104ccfee5751386b9a12b69baa72679c5c0d0f59714efcf","replayed":true,"extractMatches":true}],"production":{"activationOfferedParents":0,"activatedParents":0,"producingParents":17,"firstProductionTurn":16.11764705882353,"tokens":54,"completedPayoffParents":9,"tokenCombatParents":7},"rawBytes":2214627,"sha256":"8853124cecc720c1f379d198d55d0f24982300763b6414e8395a3972b5a3c49d"},
+    "B-payoff-priority": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PRIORITY_RETRY","wallNs":8115718300,"enumerationNs":3035540100,"processNs":4248672700,"traceReplayNs":723698900,"samplesStarted":24,"accepted":12397,"submitted":12397,"heapPeakBytes":642719832,"stops":{"TURN_LIMIT":21,"UNSUPPORTED_DECISION":3},"failureReasons":{"CombatResolutionDecision":3},"terminalWinners":{},"preferenceEvidence":{"eligible":267,"changed":140,"unsupportedRetries":0,"wallNs":3480800},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PRIORITY_RETRY"},"horizons":21,"horizonSeat2Mean":12.857142857142858,"pass":8978,"lands":429,"casts":289,"activations":2126,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"c682450839cc961a4d08a21aa4f9e7848c9c34f84c2a510fe7a1e62f90572c1b","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"67fd9459578244f4ce5deca97317a697f7b601b252b67453d68ca2fb0ba68ba3","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":6,"engineSeed":100006,"policySeed":110006,"finalStateSha256":"e89f3afd0a7e66ec8b89d5d042104b11dc3e1adc9aad04d4a20ab65b26bbdbcf","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":9,"engineSeed":100009,"policySeed":110009,"finalStateSha256":"9cf9a17660f9ca6e1cffc3bfd1640c611040304e108d9614a0a4ebb2e2a6ce91","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":0,"activatedParents":0,"paid":0,"fizzled":0,"fizzledSelfTarget":0,"directDamage":0,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":41,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2467533,"sha256":"06197e1f7046b1c90870ab5156069e545d145aef64f6fcfb6d1c996c75b43ac0"},
+    "B-payoff-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":7627909800,"enumerationNs":2917039700,"processNs":3950133200,"traceReplayNs":658628600,"samplesStarted":24,"accepted":12253,"submitted":12253,"heapPeakBytes":642854968,"stops":{"TURN_LIMIT":23,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":23,"horizonSeat2Mean":14.217391304347826,"pass":8927,"lands":416,"casts":252,"activations":2126,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"1fe87e216ea19cb283657ad06066ed303fef7dd317532a65856a176b70e44bae","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"355b9488e579f1e9e3770a1662b21d22b61562b2af29235418ebfa415bbc045d","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":8,"engineSeed":100008,"policySeed":110008,"finalStateSha256":"ff31cc6d391cbf441dbded72e438ce1b913c8fa1c71523c60dcc4a758a93cdba","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":18,"engineSeed":100018,"policySeed":110018,"finalStateSha256":"950d7adeb46f182716d16794b7eee87952f9d9ba539447b3199193cf762362bf","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":0,"activatedParents":0,"paid":0,"fizzled":0,"fizzledSelfTarget":0,"directDamage":0,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":25,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2155756,"sha256":"22938ad9929b32c42a968ef753ae8716ba9cad9b5df42ab62eedd1d4118d719d"},
+    "B-payoff-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":7626233200,"enumerationNs":2926211200,"processNs":3956579500,"traceReplayNs":638057800,"samplesStarted":24,"accepted":12253,"submitted":12253,"heapPeakBytes":642717768,"stops":{"TURN_LIMIT":23,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"preferenceEvidence":{"eligible":0,"changed":0,"unsupportedRetries":0,"wallNs":3038200},"distinctProjectedOutcomes":24,"distinctOrderedOpeningHands":24,"request":{"engineSeed":100000,"policySeed":110000,"turns":20,"actions":960,"samples":24,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PAYMENT_AWARE_TARGET"},"horizons":23,"horizonSeat2Mean":14.217391304347826,"pass":8927,"lands":416,"casts":252,"activations":2126,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDiscardedEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","DiscardRequiredEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":100000,"policySeed":110000,"finalStateSha256":"1fe87e216ea19cb283657ad06066ed303fef7dd317532a65856a176b70e44bae","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":1,"engineSeed":100001,"policySeed":110001,"finalStateSha256":"355b9488e579f1e9e3770a1662b21d22b61562b2af29235418ebfa415bbc045d","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":8,"engineSeed":100008,"policySeed":110008,"finalStateSha256":"ff31cc6d391cbf441dbded72e438ce1b913c8fa1c71523c60dcc4a758a93cdba","replayed":true,"extractMatches":true,"deathLinksMatch":true},{"sample":18,"engineSeed":100018,"policySeed":110018,"finalStateSha256":"950d7adeb46f182716d16794b7eee87952f9d9ba539447b3199193cf762362bf","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":0,"activatedParents":0,"paid":0,"fizzled":0,"fizzledSelfTarget":0,"directDamage":0,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":25,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":2155901,"sha256":"7dafa9f99292b0423c1423ab70d43b8858e8c8b20eae98ab8fa5a9184315669a"},
+    "reference-check": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":509813100,"enumerationNs":133470600,"processNs":179961800,"traceReplayNs":190904300,"samplesStarted":1,"accepted":520,"submitted":520,"heapPeakBytes":615614424,"stops":{"TURN_LIMIT":1},"failureReasons":{},"terminalWinners":{},"distinctProjectedOutcomes":1,"distinctOrderedOpeningHands":1,"request":{"engineSeed":96002,"policySeed":106002,"turns":20,"actions":960,"samples":1,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":1,"horizonSeat2Mean":15,"pass":378,"lands":19,"casts":12,"activations":97,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":96002,"policySeed":106002,"finalStateSha256":"97afa6c38fb840f5a67c86a7c1947aa6dc319dd05b1055e6aca12c038736bf15","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":1,"activatedParents":1,"paid":3,"fizzled":0,"fizzledSelfTarget":0,"directDamage":3,"linkedPairs":1,"linkedDespiteFizzle":0,"allPayoffPairs":2,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":501587,"sha256":"211c334983be6e67f495c9069990e23ed59d4d1379e43de614647e3c8c6b7ab7"},
+    "matrix-warmup": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":5796949700,"enumerationNs":2304279200,"processNs":3216193000,"traceReplayNs":0,"samplesStarted":8,"accepted":4080,"submitted":4080,"heapPeakBytes":529006592,"stops":{"TURN_LIMIT":7,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"distinctProjectedOutcomes":8,"distinctOrderedOpeningHands":8,"request":{"engineSeed":98000,"policySeed":108000,"turns":20,"actions":960,"samples":8,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":7,"horizonSeat2Mean":14.714285714285714,"pass":2970,"lands":137,"casts":96,"activations":717,"fizzleEvents":5,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TriggersOrderedAutomaticallyEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[],"deaths":{"offeredParents":8,"activatedParents":8,"paid":12,"fizzled":5,"fizzledSelfTarget":5,"directDamage":7,"linkedPairs":0,"linkedDespiteFizzle":0,"allPayoffPairs":4,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":233445,"sha256":"81bc0bb8c6a0f5cd7a69a5f921e7e4630087db197457732be5f8bf352cebd077"},
+    "witness-self-reference": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1","wallNs":464699200,"enumerationNs":125540400,"processNs":165994700,"traceReplayNs":168317900,"samplesStarted":1,"accepted":523,"submitted":523,"heapPeakBytes":646023128,"stops":{"TURN_LIMIT":1},"failureReasons":{},"terminalWinners":{},"distinctProjectedOutcomes":1,"distinctOrderedOpeningHands":1,"request":{"engineSeed":96007,"policySeed":106007,"turns":20,"actions":960,"samples":1,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"UNFRAMED"},"horizons":1,"horizonSeat2Mean":8,"pass":384,"lands":16,"casts":11,"activations":90,"fizzleEvents":1,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityFizzledEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":96007,"policySeed":106007,"finalStateSha256":"166ff52f55f91a3b9defde1f6c1a255922fa8d18b910a064eb59488773c97091","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":1,"activatedParents":1,"paid":2,"fizzled":1,"fizzledSelfTarget":1,"directDamage":1,"linkedPairs":1,"linkedDespiteFizzle":1,"allPayoffPairs":2,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":519072,"sha256":"f9ce657738b4f523371479c63ca197da25c3405b9a7d9a544dbc12d71be7959e"},
+    "witness-self-target": {"application":"8450563a80aef9e12c119df1361a21991431eedb+dirty","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","policy":"native-offer-then-completion/extended-v1/PAYMENT_AWARE_TARGET","wallNs":533457000,"enumerationNs":138048000,"processNs":187938500,"traceReplayNs":201463100,"samplesStarted":1,"accepted":530,"submitted":530,"heapPeakBytes":590749304,"stops":{"TURN_LIMIT":1},"failureReasons":{},"terminalWinners":{},"preferenceEvidence":{"eligible":1,"changed":1,"unsupportedRetries":0,"wallNs":171000},"distinctProjectedOutcomes":1,"distinctOrderedOpeningHands":1,"request":{"engineSeed":96007,"policySeed":106007,"turns":20,"actions":960,"samples":1,"seconds":60,"entryEvidence":{"producer":"Mogg Fanatic","consumer":"Zulaport Cutthroat","token":"Zombie Token","includeProducerLifecycle":true,"contextPermanent":null,"includeDeathTransactions":true},"preference":"PAYMENT_AWARE_TARGET"},"horizons":1,"horizonSeat2Mean":5,"pass":388,"lands":17,"casts":12,"activations":91,"fizzleEvents":0,"actionKinds":["ActivateAbility","CastSpell","DeclareAttackers","DeclareBlockers","PassPriority","PlayLand","SubmitDecision"],"eventKinds":["AbilityActivatedEvent","AbilityResolvedEvent","AbilityTriggeredEvent","AttackersDeclaredEvent","BecomesTargetEvent","BlockersDeclaredEvent","CardsDrawnEvent","CommitCrimeEvent","CreatureDestroyedEvent","DamageDealtEvent","DecisionRequestedEvent","DecisionSubmittedEvent","LandPlayedEvent","LibraryShuffledEvent","LifeChangedEvent","ManaAbilityResolvedEvent","ManaAddedEvent","ManaSpentEvent","PermanentTappedForManaEvent","PermanentsSacrificedEvent","PhaseChangedEvent","PriorityChangedEvent","ResolvedEvent","SpellCastEvent","StepChangedEvent","TappedEvent","TargetsChosenEvent","TurnChangedEvent","UntappedEvent","ZoneChangeEvent"],"replays":[{"sample":0,"engineSeed":96007,"policySeed":106007,"finalStateSha256":"40b844741d77ae0649ff8d56df35138f59b0816549d1349e2f2e9357217e0e39","replayed":true,"extractMatches":true,"deathLinksMatch":true}],"deaths":{"offeredParents":1,"activatedParents":1,"paid":2,"fizzled":0,"fizzledSelfTarget":0,"directDamage":2,"linkedPairs":1,"linkedDespiteFizzle":0,"allPayoffPairs":3,"unlinkedOrAmbiguousPayoffs":0},"rawBytes":541172,"sha256":"2b95ca3c8ad30d588059168f567118506752825b035a885a49630dca80167d7a"}
+  }
+}
