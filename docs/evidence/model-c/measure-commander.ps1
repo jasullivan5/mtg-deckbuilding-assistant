@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('pilot','matrix')][string] $Phase = 'matrix',
+    [ValidateSet('pilot','matrix','witness','corrected')][string] $Phase = 'matrix',
     [ValidateRange(2,24)][int] $Samples = 8,
     [string] $OutputRoot = 'generated/model-c-commander'
 )
@@ -47,9 +47,16 @@ function Add-Run($label,$mode,$seed,$count,$traces=1) {
     $pairs.Add((Join-Path $folder "run-$label.json"))
 }
 
-Add-Run 'warmup' 'simple' 176000 4 0
+if ($Phase -ne 'witness') { Add-Run 'warmup' 'simple' 176000 4 0 }
 if ($Phase -eq 'pilot') {
     foreach ($mode in 'simple','duel','pod','long') { Add-Run "pilot-$mode" $mode 181000 4 }
+} elseif ($Phase -eq 'witness') {
+    Add-Run 'krenko-token' 'long' 182002 1
+    Add-Run 'sledder-target-rejection' 'long' 182001 1
+} elseif ($Phase -eq 'corrected') {
+    foreach ($mode in 'pod','long') { Add-Run "A-$mode" $mode 181000 $Samples }
+    foreach ($mode in 'long','pod') { Add-Run "B-$mode" $mode 182000 $Samples }
+    Add-Run 'sledder-target-preserved' 'long' 182001 1
 } else {
     foreach ($mode in 'simple','full','duel','pod','long','guided') { Add-Run "A-$mode" $mode 181000 $Samples }
     foreach ($mode in 'guided','long','pod','duel','full','simple') { Add-Run "B-$mode" $mode 182000 $Samples }

@@ -109,6 +109,14 @@ class CommanderGameplayTest : FunSpec({
         payment.additionalCostPayment?.sacrificedPermanents shouldBe listOf(creature)
         native.execute(state, payment).error shouldBe null
         state = base
+        val sledder = place(owner, "Goblin Sledder", Zone.BATTLEFIELD).single()
+        val preset = native.rootOffers(start.copy(state = state)).single { (it.action as? ActivateAbility)?.sourceId == sledder }
+        preset.requiresTargets shouldBe false
+        val pump = NativeSampling.action(state, preset, Random(3)).action as ActivateAbility
+        pump.targets shouldBe listOf(ChosenTarget.Permanent(sledder))
+        pump.costPayment?.sacrificedPermanents shouldBe listOf(sledder)
+        native.execute(state, pump).error shouldBe null
+        state = base
         val events = mutableListOf<GameEvent>()
         fun execute(action: GameAction) {
             val result = native.execute(state, action)

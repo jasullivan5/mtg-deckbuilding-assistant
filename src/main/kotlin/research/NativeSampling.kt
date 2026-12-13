@@ -89,7 +89,11 @@ internal object NativeSampling {
 
     // Restricted to zero/one battlefield or player target. Use only the enumerated candidates.
     fun targets(state: GameState, offer: LegalAction): List<List<ChosenTarget>>? {
-        if (!offer.requiresTargets) return listOf(emptyList())
+        if (!offer.requiresTargets) return listOf(when (val action = offer.action) {
+            is CastSpell -> action.targets
+            is ActivateAbility -> action.targets
+            else -> emptyList()
+        })
         if (offer.targetCount != 1 || offer.minTargets !in 0..1) return null
         val options = offer.validTargets.orEmpty().map { id ->
             listOf(when {

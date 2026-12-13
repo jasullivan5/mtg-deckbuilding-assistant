@@ -69,7 +69,9 @@ function summarize(file) {
   };
 }
 
-const results = Object.fromEntries(["pilot", "matrix"].map((phase) => {
+const phases = ["pilot", "matrix", "witness", "corrected"].filter((phase) => fs.existsSync(path.join(root, phase)));
+if (!phases.length) throw new Error("No Commander study phases found in " + root);
+const results = Object.fromEntries(phases.map((phase) => {
   const dir = path.join(root, phase);
   const rows = fs.readdirSync(dir).filter((name) => name.startsWith("run-") && name !== "run-warmup.json").sort();
   return [phase, rows.map((file) => summarize(path.join(dir, file)))];
