@@ -36,6 +36,51 @@ class NativeGameplayTest : FunSpec({
         return Json.decodeFromString(Files.readString(path))
     }
 
+    test("native preferences keep both original and replacement submissions in reach") {
+        val native = runner(request("Shock"))
+        val start = native.start(617)
+        val root = start.state
+        val offers = native.rootOffers(start).filter { it.affordable }
+        val sacrifice = offers.single { it.additionalCostType == "SacrificeSelf" }
+        val template = sacrifice.action as ActivateAbility
+        val self = template.copy(targets = listOf(ChosenTarget.Permanent(template.sourceId)))
+        val pass = offers.single { it.action is PassPriority }
+        for ((preference, offer, original) in listOf(
+            Triple(SamplingPreference.PAYMENT_AWARE_TARGET, sacrifice, self),
+            Triple(SamplingPreference.PRIORITY_RETRY, pass, pass.action)
+        )) {
+            val candidates = (0..31).map { seed -> preference.retry(root, offer, Proposal(original), offers,
+                Random(seed), GameplayMetrics())?.proposal?.action }
+            candidates.any { it == null } shouldBe true
+            candidates.any { it != null } shouldBe true
+            candidates.filterNotNull().forEach { action ->
+                (action != original) shouldBe true
+                native.execute(root, action).error shouldBe null
+                if (preference == SamplingPreference.PAYMENT_AWARE_TARGET) {
+                    val replacement = action as ActivateAbility
+                    replacement.sourceId shouldBe template.sourceId
+                    (replacement.targets.single() != ChosenTarget.Permanent(template.sourceId)) shouldBe true
+                }
+            }
+        }
+        native.execute(root, self).error shouldBe null
+    }
+
+    test("guided native sequences replay and retain the replaced proposal") {
+        val fixture = deckFixture("shock").copy(turns = 8, preference = SamplingPreference.PRIORITY_RETRY)
+        val native = runner(fixture)
+        val start = native.start(10_000)
+        val metrics = GameplayMetrics()
+        val trajectory = native.explore(start, 20_000, Long.MAX_VALUE, metrics, true)
+        val again = native.explore(start, 20_000, Long.MAX_VALUE, GameplayMetrics(), true)
+        trajectory.steps shouldBe again.steps
+        val replacements = trajectory.steps.filter { it.originalProposal != null }
+        (replacements.size > 0) shouldBe true
+        metrics.preferenceChanges shouldBe replacements.size
+        replacements.all { it.originalProposal is PassPriority && it.submission !is PassPriority } shouldBe true
+        native.trace(start, trajectory, 0, 10_000, 20_000).replayed shouldBe true
+    }
+
     test("native control branches isolate objects, emitted events and randomness") {
         for ((burn, expectedLife) in listOf("Shock" to 1, "Lightning Bolt" to 0)) {
             val runner = runner(request(burn))

@@ -8,6 +8,7 @@ import com.wingedsheep.sdk.model.CardDefinition
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
 import dev.mtg.assistant.explorer.labNativeJson
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.lang.management.ManagementFactory
@@ -55,6 +56,9 @@ private data class BranchReceipt(val additionalFutures: Int, val sharedPrefixSub
 private data class DecisionReceipt(
     val windows: Int, val validations: Int, val probeNs: Long, val comparisons: List<DecisionComparison>
 )
+
+@Serializable
+private data class PreferenceReceipt(val eligible: Int, val changed: Int, val unsupportedRetries: Int, val wallNs: Long)
 
 private data class SampledBranch(val trajectory: Trajectory, val lineage: BranchLineage)
 
@@ -133,7 +137,8 @@ private data class GameplayReport(
     val allocation: AllocationReceipt?,
     val traceReplayNs: Long,
     val branching: BranchReceipt?,
-    val decisionBranching: DecisionReceipt? = null
+    val decisionBranching: DecisionReceipt? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val preferenceEvidence: PreferenceReceipt? = null
 )
 
 @Serializable
@@ -353,11 +358,11 @@ private fun runBatch(
         }
     }
     return GameplayReport(
-        when {
+        (when {
             request.variant.extended -> "native-offer-then-completion/extended-v1"
             request.variant.combat -> "native-offer-then-completion/combat-split-v1"
             else -> "native-offer-then-completion/v1"
-        },
+        }) + if (request.preference == SamplingPreference.UNFRAMED) "" else "/${request.preference.name}",
         revision, EngineBuild.revision, request,
         definitions.map { PhysicalDefinition(it.name, it.oracleId, it.metadata.scryfallId, it.setCode, it.metadata.collectorNumber) },
         "${System.getProperty("java.runtime.version")}, ${System.getProperty("os.name")} ${System.getProperty("os.arch")}, " +
@@ -375,7 +380,9 @@ private fun runBatch(
         allocation?.let { AllocationReceipt(peakRetained, eligible, selectedCount, continuedCount, bookkeepingNs) }, replayNs,
         if (allocation?.suffixSeed == null) null else BranchReceipt(extraFutures, sharedPrefixSubmissions, forkNs),
         if (allocation?.decisionSeed == null && allocation?.captureBranchTransactions != true) null else
-            DecisionReceipt(probedWindows, validations, metrics.probeNs, comparisons)
+            DecisionReceipt(probedWindows, validations, metrics.probeNs, comparisons),
+        if (request.preference == SamplingPreference.UNFRAMED) null else PreferenceReceipt(metrics.preferenceEligible,
+            metrics.preferenceChanges, metrics.preferenceUnsupported, metrics.preferenceNs)
     )
 }
 

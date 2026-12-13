@@ -13,6 +13,7 @@ import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.Deck
 import com.wingedsheep.sdk.model.EntityId
 import dev.mtg.assistant.explorer.labNativeJson
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import java.security.MessageDigest
@@ -40,7 +41,8 @@ internal data class GameplayRequest(
     val recordTrajectories: Boolean = false,
     val auditOffers: Boolean = false,
     val allocation: ContinuationAllocation? = null,
-    val entryEvidence: EntryEvidenceRequest? = null
+    val entryEvidence: EntryEvidenceRequest? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val preference: SamplingPreference = SamplingPreference.UNFRAMED
 ) {
     init {
         require(allocation == null || (!prepared && allocation.shortTurns < turns)) {
@@ -65,7 +67,8 @@ internal data class StepRecord(
     val logCompletionCandidates: Double,
     val submission: GameAction?,
     val outcome: Outcome?,
-    val events: List<GameEvent>
+    val events: List<GameEvent>,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val originalProposal: GameAction? = null
 )
 
 @Serializable
@@ -92,6 +95,10 @@ internal class GameplayMetrics {
     var processNs = 0L
     var decisionSubmitNs = 0L
     var probeNs = 0L
+    var preferenceNs = 0L
+    var preferenceEligible = 0
+    var preferenceChanges = 0
+    var preferenceUnsupported = 0
     var decisions = 0
     var submitted = 0
     var accepted = 0
@@ -169,8 +176,8 @@ internal class TrajectoryObservation(private val entryRequest: EntryEvidenceRequ
         producerOffers?.record(state, affordable, checkNotNull(entryRequest), submissions)
     }
 
-    fun recordTransaction(turn: Int, stepAfter: Step, events: List<GameEvent>) {
-        entryRequest?.collect(turn, submissions, events, stepAfter)?.let { checkNotNull(entries).add(it) }
+    fun recordTransaction(turn: Int, step: Step, stepAfter: Step, action: GameAction, events: List<GameEvent>) {
+        entryRequest?.collect(turn, submissions, events, stepAfter, step, action)?.let { checkNotNull(entries).add(it) }
     }
 
     fun record(event: GameEvent) {
@@ -313,6 +320,7 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             var affordable: Int? = null
             var candidates = emptyList<LegalAction>()
             var originalOffer: LegalAction? = null
+            var originalProposal: GameAction? = null
             var assignments = emptyList<SubmitDecision>()
             val intervention = explicit
             if (intervention != null) {
@@ -351,9 +359,20 @@ internal class NativeGameplay(private val services: EngineServices, private val 
                 if (candidates.isEmpty()) return finish("NO_AFFORDABLE_OFFER")
                 if (candidates.singleOrNull()?.action is PassPriority) metrics.passOnly++
                 val offer = candidates.pick(random)
-                originalOffer = offer
-                label = offer.description
-                proposal = NativeSampling.action(state, offer, random)
+                val sampled = NativeSampling.action(state, offer, random)
+                val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
+                    val started = System.nanoTime()
+                    request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
+                        metrics.preferenceNs += System.nanoTime() - started
+                    }
+                }
+                originalOffer = preferred?.offer ?: offer
+                label = originalOffer.description
+                proposal = preferred?.proposal ?: sampled
+                if (preferred != null) {
+                    originalProposal = sampled.action
+                    metrics.preferenceChanges++
+                }
                 game.growth += ln(affordable.toDouble())
             }
             game.growth += proposal.logChoices
@@ -386,12 +405,12 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             if (result.outcome !is Outcome.Rejected) metrics.accepted++
             observation?.let {
                 it.submissions++
-                it.recordTransaction(state.turnNumber, result.state.step, result.events)
+                it.recordTransaction(state.turnNumber, state.step, result.state.step, action, result.events)
             }
             metrics.record(result.events, observation)
             if (game.retain || capture != null) {
                 val row = StepRecord(state.turnNumber, state.step, label, offers, affordable,
-                    proposal.logChoices, action, result.outcome, result.events)
+                    proposal.logChoices, action, result.outcome, result.events, originalProposal)
                 if (game.retain) game.records += row
                 capture?.invoke(BranchTransaction(row, game.start.players.map(state::life), game.start.players.map(result.state::life)))
                 capture = null
