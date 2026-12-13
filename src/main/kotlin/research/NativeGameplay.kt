@@ -9,6 +9,7 @@ import com.wingedsheep.engine.state.ZoneKey
 import com.wingedsheep.engine.state.components.identity.CardComponent
 import com.wingedsheep.engine.state.components.identity.LifeTotalComponent
 import com.wingedsheep.sdk.core.Step
+import com.wingedsheep.sdk.core.Format
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.Deck
 import com.wingedsheep.sdk.model.EntityId
@@ -42,13 +43,20 @@ internal data class GameplayRequest(
     val auditOffers: Boolean = false,
     val allocation: ContinuationAllocation? = null,
     val entryEvidence: EntryEvidenceRequest? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val preference: SamplingPreference = SamplingPreference.UNFRAMED
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val preference: SamplingPreference = SamplingPreference.UNFRAMED,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val commanders: List<String> = emptyList()
 ) {
     init {
         require(allocation == null || (!prepared && allocation.shortTurns < turns)) {
             "Continuation requires a deck-origin run and a shorter checkpoint horizon."
         }
-        require(decks.size == 2 && decks.all { it.size in 7..100 }) { "Supply two ordered lists of 7–100 native card names." }
+        if (commanders.isEmpty()) {
+            require(decks.size == 2 && decks.all { it.size in 7..100 }) { "Supply two ordered lists of 7–100 native card names." }
+        } else {
+            require(!prepared && decks.size in 2..4 && commanders.size == decks.size && decks.all { it.size == 99 }) {
+                "Commander research requires two to four seats, one commander per seat and 99 other cards per seat."
+            }
+        }
         require(samples in 1..10_000 && turns in 1..40 && actions in 1..3_000 &&
             seconds in 1..300 && traces in 0..16) { "A gameplay budget is outside its supported range." }
         require(entryEvidence == null || recordTrajectories) { "Entry evidence requires compact trajectory records." }
@@ -89,7 +97,7 @@ internal data class Trace(
     val branch: BranchLineage? = null
 )
 
-internal class GameplayMetrics {
+internal class GameplayMetrics(private val commanders: Set<String> = emptySet()) {
     var enumerationNs = 0L
     var decisionNs = 0L
     var processNs = 0L
@@ -125,13 +133,24 @@ internal class GameplayMetrics {
     val winners = sortedMapOf<String, Int>()
     val openingKeys = mutableSetOf<String>()
     val outcomeKeys = mutableSetOf<String>()
+    val commandCasts = sortedMapOf<String, Int>()
+    val commanderZoneChanges = sortedMapOf<String, Int>()
+    var splitAttacks = 0
 
     fun record(events: List<GameEvent>, observation: TrajectoryObservation?) {
         for (event in events) {
             this.events.count(event.kind())
             observation?.record(event)
             when (event) {
-                is SpellCastEvent -> castCards.count(event.cardName)
+                is SpellCastEvent -> {
+                    castCards.count(event.cardName)
+                    if (event.castFromZone == Zone.COMMAND && event.cardName in commanders) {
+                        commandCasts.count("${event.cardName}/${event.totalManaSpent}")
+                    }
+                }
+                is ZoneChangeEvent -> if (event.entityName in commanders) {
+                    commanderZoneChanges.count("${event.entityName}/${event.fromZone}->${event.toZone}")
+                }
                 is DamageDealtEvent -> damage.count(
                     "${event.sourceName}:${event.amount}:${if (event.targetIsPlayer) "player" else "permanent"}"
                 )
@@ -236,11 +255,13 @@ internal class NativeGameplay(private val services: EngineServices, private val 
 
     fun start(seed: Long): Start {
         val players = request.decks.mapIndexed { index, cards ->
-            PlayerConfig("Seat ${index + 1}", Deck(cards), if (request.prepared && index == 1) 3 else 20)
+            PlayerConfig("Seat ${index + 1}", Deck(cards), if (request.prepared && index == 1) 3 else 20,
+                commanderCardNames = listOfNotNull(request.commanders.getOrNull(index)))
         }
         val init = initializer.initializeGame(GameConfig(
             players, startingHandSize = if (request.prepared) 0 else 7, skipMulligans = true,
-            startingPlayerIndex = if (request.prepared) 0 else null, seed = seed
+            startingPlayerIndex = if (request.prepared) 0 else null, seed = seed,
+            format = if (request.commanders.isEmpty()) Format.Standard else Format.Commander()
         ))
         val begun = processor.beginGame(init.state, init.events)
         check(begun.error == null) { begun.error.orEmpty() }
@@ -420,6 +441,9 @@ internal class NativeGameplay(private val services: EngineServices, private val 
             }
             if (game.first == null) game.first = action
             metrics.actionKinds.count(action.kind())
+            if (request.commanders.isNotEmpty() && action is DeclareAttackers && action.attackers.values.toSet().size > 1) {
+                metrics.splitAttacks++
+            }
             val mark = System.nanoTime()
             val result = execute(state, action)
             val transactionNs = System.nanoTime() - mark

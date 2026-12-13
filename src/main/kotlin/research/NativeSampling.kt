@@ -7,6 +7,7 @@ import com.wingedsheep.engine.state.components.identity.PlayerComponent
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.scripting.AdditionalCostPayment
 import kotlin.math.ln
 import kotlin.random.Random
 
@@ -24,15 +25,34 @@ internal object NativeSampling {
         return when (template) {
             is PassPriority, is PlayLand -> Proposal(template)
             is CastSpell, is ActivateAbility -> {
-                if (offer.requiresManaColorChoice || offer.targetRequirements != null) return Proposal(null)
+                if (offer.targetRequirements != null) return Proposal(null)
+                val commander = state.format.usesCommanders
+                val colors = if (offer.requiresManaColorChoice) {
+                    if (!commander || template !is ActivateAbility) return Proposal(null)
+                    offer.availableManaColors.orEmpty().takeIf { it.isNotEmpty() } ?: return Proposal(null)
+                } else emptyList()
+                val cost = offer.additionalCostInfo
+                val sacrifices = if (commander && cost?.costType == "SacrificePermanent") {
+                    if (cost.sacrificeCount != 1 || cost.alsoRequired.isNotEmpty() || cost.countIsX ||
+                        cost.sacrificeMinPowerIsX || cost.costAfterSacrifice.isNotEmpty()) return Proposal(null)
+                    cost.validSacrificeTargets.takeIf { it.isNotEmpty() } ?: return Proposal(null)
+                } else emptyList()
                 val choices = targets(state, offer) ?: return Proposal(null)
                 val target = choices.pick(random)
+                val payer = sacrifices.takeIf { it.isNotEmpty() }?.pick(random)
+                val color = colors.takeIf { it.isNotEmpty() }?.pick(random)
                 val action = when (template) {
-                    is CastSpell -> template.copy(targets = target)
-                    is ActivateAbility -> template.copy(targets = target)
+                    is CastSpell -> template.copy(targets = target, additionalCostPayment = payer?.let {
+                        (template.additionalCostPayment ?: AdditionalCostPayment()).copy(sacrificedPermanents = listOf(it))
+                    } ?: template.additionalCostPayment)
+                    is ActivateAbility -> template.copy(targets = target, manaColorChoice = color ?: template.manaColorChoice,
+                        costPayment = payer?.let {
+                            (template.costPayment ?: AdditionalCostPayment()).copy(sacrificedPermanents = listOf(it))
+                        } ?: template.costPayment)
                     else -> error("Expected a cast or activation")
                 }
-                Proposal(action, ln(choices.size.toDouble()))
+                Proposal(action, ln(choices.size.toDouble()) + ln(sacrifices.size.coerceAtLeast(1).toDouble()) +
+                    ln(colors.size.coerceAtLeast(1).toDouble()))
             }
             is DeclareAttackers -> {
                 if (!offer.loneAttackers.isNullOrEmpty()) return Proposal(null)
@@ -69,7 +89,11 @@ internal object NativeSampling {
 
     // Restricted to zero/one battlefield or player target. Use only the enumerated candidates.
     fun targets(state: GameState, offer: LegalAction): List<List<ChosenTarget>>? {
-        if (!offer.requiresTargets) return listOf(emptyList())
+        if (!offer.requiresTargets) return listOf(when (val action = offer.action) {
+            is CastSpell -> action.targets
+            is ActivateAbility -> action.targets
+            else -> emptyList()
+        })
         if (offer.targetCount != 1 || offer.minTargets !in 0..1) return null
         val options = offer.validTargets.orEmpty().map { id ->
             listOf(when {
