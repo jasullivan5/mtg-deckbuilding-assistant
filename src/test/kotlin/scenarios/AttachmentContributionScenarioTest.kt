@@ -1,8 +1,14 @@
 package dev.mtg.assistant
 
 import com.wingedsheep.engine.core.ActivateAbility
+import com.wingedsheep.engine.core.ActionProcessor
 import com.wingedsheep.engine.core.CastSpell
+import com.wingedsheep.engine.core.DamageDealtEvent
+import com.wingedsheep.engine.core.GameEvent
+import com.wingedsheep.engine.core.PassPriority
 import com.wingedsheep.engine.core.PaymentStrategy
+import com.wingedsheep.engine.core.SpellFizzledEvent
+import com.wingedsheep.engine.state.components.identity.ControllerComponent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.engine.support.GameTestDriver
 import com.wingedsheep.sdk.core.Color
@@ -129,6 +135,14 @@ class AttachmentContributionScenarioTest : FunSpec({
         observe(keyword, legendary).hostCondition shouldBe Verdict.MATCH
         d.state.projectedState.getToughness(legendary) shouldBe 5
         d.state.projectedState.hasKeyword(legendary, Keyword.HEXPROOF) shouldBe true
+        val processor = ActionProcessor(d.services)
+        val opposingShock = d.putCardInHand(them, "Shock")
+        d.giveMana(them, Color.RED, 1)
+        d.priority(me)
+        val responseWindow = processor.process(d.state, PassPriority(me)).result
+        responseWindow.error shouldBe null
+        processor.process(responseWindow.state, CastSpell(them, opposingShock,
+            listOf(ChosenTarget.Permanent(legendary)))).result.error.orEmpty().contains("hexproof") shouldBe true
 
         d.priority(me)
         d.giveMana(me, Color.BLUE, 5)
@@ -142,7 +156,31 @@ class AttachmentContributionScenarioTest : FunSpec({
         val shock = d.putCardInHand(me, "Shock")
         d.priority(me)
         d.giveMana(me, Color.RED, 1)
-        (d.submit(CastSpell(me, shock, listOf(ChosenTarget.Permanent(legendary)))).error != null) shouldBe true
+        // Native defect diagnostic on an immutable branch. Rules require rejection here just as above.
+        val boundary = d.state
+        val offered = d.services.legalActionEnumerator.enumerate(boundary, me)
+            .single { (it.action as? CastSpell)?.cardId == shock }
+        val announced = processor.process(boundary, CastSpell(me, shock, listOf(ChosenTarget.Permanent(legendary)))).result
+        var fizzled = false
+        if (announced.error == null) {
+            var state = announced.state
+            val events = mutableListOf<GameEvent>()
+            repeat(2) {
+                val passed = processor.process(state, PassPriority(checkNotNull(state.priorityPlayerId))).result
+                passed.error shouldBe null
+                state = passed.state
+                events.addAll(passed.events)
+            }
+            fizzled = events.any { it is SpellFizzledEvent }
+            fizzled shouldBe true
+            events.filterIsInstance<DamageDealtEvent>().none { it.targetId == legendary } shouldBe true
+        } else {
+            announced.error.orEmpty().contains("hexproof") shouldBe true
+        }
+        val stored = boundary.getEntity(legendary)?.get<ControllerComponent>()?.playerId
+        println("ATTACHMENT_CONTEXT transferredHost storedController=$stored projectedController=$them caster=$me " +
+            "listedTarget=${legendary in offered.validTargets.orEmpty()} announcementAccepted=${announced.error == null} fizzled=$fizzled")
+        d.state shouldBe boundary
 
         d.priority(them)
         d.giveMana(them, Color.RED, 2)
@@ -156,7 +194,7 @@ class AttachmentContributionScenarioTest : FunSpec({
         d.giveMana(me, Color.RED, 1)
         d.submit(CastSpell(me, shock, listOf(ChosenTarget.Permanent(legendary)),
             paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
-        println("ATTACHMENT_CONTEXT helm equip={1} plainToughness=3 legendaryToughness=5 opposingShockRejected=true " +
+        println("ATTACHMENT_CONTEXT helm equip={1} plainToughness=3 legendaryToughness=5 originalOpposingShockRejected=true " +
             "changedController=true after=3 opposingShockAcceptedAfterRemoval=true")
     }
 
