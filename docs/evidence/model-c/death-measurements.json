@@ -1,0 +1,738 @@
+{
+  "discovery": {
+    "commander": "Judith, the Scourge Diva",
+    "objective": "own-nontoken-creature-deaths",
+    "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+    "sha256": "40c37d3919ddf415ee8ef6a688a6abfb7a7cc791452e6fd4947615c050d07911",
+    "facts": [
+      {
+        "id": "Doomed Dissenter|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|CREATE_TOKEN",
+        "card": "Doomed Dissenter",
+        "path": "script.triggeredAbilities[0].effect",
+        "kind": "CREATE_TOKEN",
+        "costOrEffect": "EFFECT",
+        "native": {
+          "type": "CreateToken",
+          "power": 2,
+          "toughness": 2,
+          "colors": [
+            "BLACK"
+          ],
+          "creatureTypes": [
+            "Zombie"
+          ],
+          "imageUri": "https://cards.scryfall.io/normal/front/b/5/b5bd6905-79be-4d2c-a343-f6e6a181b3e6.jpg?1783936411"
+        }
+      },
+      {
+        "id": "Goblin Arsonist|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect.then|DAMAGE_POTENTIALLY_LETHAL|0",
+        "card": "Goblin Arsonist",
+        "path": "script.triggeredAbilities[0].effect.then",
+        "kind": "DAMAGE",
+        "costOrEffect": "EFFECT",
+        "native": {
+          "type": "DealDamage",
+          "amount": {
+            "type": "Fixed",
+            "amount": 1
+          },
+          "target": {
+            "type": "BoundVariable",
+            "name": "t0"
+          }
+        }
+      },
+      {
+        "id": "Mogg Fanatic|front|script.activatedAbilities[0]|script.activatedAbilities[0].cost|SACRIFICE|0",
+        "card": "Mogg Fanatic",
+        "path": "script.activatedAbilities[0].cost",
+        "kind": "SACRIFICE",
+        "costOrEffect": "ACTIVATION_COST",
+        "native": {
+          "type": "CostSacrificeSelf"
+        }
+      },
+      {
+        "id": "Mogg Fanatic|front|script.activatedAbilities[0]|script.activatedAbilities[0].effect|DAMAGE_POTENTIALLY_LETHAL|0",
+        "card": "Mogg Fanatic",
+        "path": "script.activatedAbilities[0].effect",
+        "kind": "DAMAGE",
+        "costOrEffect": "EFFECT",
+        "native": {
+          "type": "DealDamage",
+          "amount": {
+            "type": "Fixed",
+            "amount": 1
+          },
+          "target": {
+            "type": "BoundVariable",
+            "name": "t0"
+          }
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "card": "Goblin Arsonist",
+        "verdict": "NO_MATCH",
+        "abilityPath": "script.triggeredAbilities[0].effect.then",
+        "operation": "DAMAGE_POTENTIALLY_LETHAL",
+        "costOrEffect": "EFFECT"
+      },
+      {
+        "card": "Mogg Fanatic",
+        "verdict": "MATCH",
+        "abilityPath": "script.activatedAbilities[0].cost",
+        "operation": "SACRIFICE",
+        "costOrEffect": "ACTIVATION_COST"
+      },
+      {
+        "card": "Mogg Fanatic",
+        "verdict": "NO_MATCH",
+        "abilityPath": "script.activatedAbilities[0].effect",
+        "operation": "DAMAGE_POTENTIALLY_LETHAL",
+        "costOrEffect": "EFFECT"
+      },
+      {
+        "card": "Goblin Arsonist",
+        "verdict": "MATCH",
+        "abilityPath": "script.triggeredAbilities[0].trigger",
+        "operation": "DAMAGE_POTENTIALLY_LETHAL",
+        "costOrEffect": "DEPENDENCY"
+      },
+      {
+        "card": "Doomed Dissenter",
+        "verdict": "MATCH",
+        "abilityPath": "script.triggeredAbilities[0].effect",
+        "operation": "CREATE_TOKEN",
+        "costOrEffect": "EFFECT"
+      },
+      {
+        "card": "Goblin Arsonist",
+        "verdict": "MATCH",
+        "abilityPath": "script.triggeredAbilities[0].effect.then",
+        "operation": "DEAL_PLAYER_DAMAGE",
+        "costOrEffect": "EFFECT"
+      },
+      {
+        "card": "Zulaport Cutthroat",
+        "verdict": "MATCH",
+        "abilityPath": "script.triggeredAbilities[0].effect.effects[0]",
+        "operation": "LOSE_LIFE",
+        "costOrEffect": "EFFECT"
+      },
+      {
+        "card": "Zulaport Cutthroat",
+        "verdict": "MATCH",
+        "abilityPath": "script.triggeredAbilities[0].effect.effects[1]",
+        "operation": "GAIN_LIFE",
+        "costOrEffect": "EFFECT"
+      }
+    ],
+    "eventOutcomes": [
+      {
+        "id": "Zulaport Cutthroat|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect.effects[0]|LOSE_LIFE",
+        "card": "Zulaport Cutthroat",
+        "path": "script.triggeredAbilities[0].effect.effects[0]",
+        "kind": "LOSE_LIFE",
+        "quantity": {
+          "type": "Fixed",
+          "amount": 1,
+          "description": "1"
+        },
+        "recipient": "OPPONENT"
+      },
+      {
+        "id": "Zulaport Cutthroat|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect.effects[1]|GAIN_LIFE",
+        "card": "Zulaport Cutthroat",
+        "path": "script.triggeredAbilities[0].effect.effects[1]",
+        "kind": "GAIN_LIFE",
+        "quantity": {
+          "type": "Fixed",
+          "amount": 1,
+          "description": "1"
+        },
+        "recipient": "YOU"
+      }
+    ]
+  },
+  "definitions": {
+    "Mountain": {
+      "name": "Mountain",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "324"
+    },
+    "Swamp": {
+      "name": "Swamp",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "322"
+    },
+    "Mogg Fanatic": {
+      "name": "Mogg Fanatic",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "190"
+    },
+    "Zulaport Cutthroat": {
+      "name": "Zulaport Cutthroat",
+      "oracleId": null,
+      "printingId": null,
+      "set": "BFZ",
+      "collector": "126"
+    },
+    "Goblin Arsonist": {
+      "name": "Goblin Arsonist",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "147"
+    },
+    "Doomed Dissenter": {
+      "name": "Doomed Dissenter",
+      "oracleId": null,
+      "printingId": null,
+      "set": "AKH",
+      "collector": "87"
+    },
+    "Shock": {
+      "name": "Shock",
+      "oracleId": null,
+      "printingId": null,
+      "set": "STH",
+      "collector": "98"
+    },
+    "Goblin Piker": {
+      "name": "Goblin Piker",
+      "oracleId": null,
+      "printingId": null,
+      "set": "P02",
+      "collector": "102"
+    },
+    "Raging Goblin": {
+      "name": "Raging Goblin",
+      "oracleId": null,
+      "printingId": null,
+      "set": "POR",
+      "collector": "145"
+    },
+    "Child of Night": {
+      "name": "Child of Night",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M10",
+      "collector": "88"
+    }
+  },
+  "witnesses": {
+    "paidWithNoObservedDamage": {
+      "label": "A-both-0",
+      "engineSeed": 96007,
+      "policySeed": 106007,
+      "finalStateSha256": "166ff52f55f91a3b9defde1f6c1a255922fa8d18b910a064eb59488773c97091",
+      "stop": "TURN_LIMIT",
+      "replayed": true,
+      "detail": {
+        "origin": {
+          "id": "e62",
+          "sourceId": "e2",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 16,
+          "submission": 393
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e2"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e2",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e2",
+            "generation": 132
+          }
+        },
+        "standingPayoffs": [
+          "e19"
+        ],
+        "fizzle": {
+          "turn": 16,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 397,
+          "reason": "All targets are invalid"
+        },
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e19",
+            "controllerId": "e0",
+            "abilityEntityId": "e63",
+            "resolution": {
+              "turn": 16,
+              "step": "PRECOMBAT_MAIN",
+              "submission": 395
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 13,
+                "newLife": 12,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 20,
+                "newLife": 21,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directDamage": []
+      }
+    },
+    "paidThenFizzled": {
+      "label": "A-both-0",
+      "engineSeed": 96007,
+      "policySeed": 106007,
+      "finalStateSha256": "166ff52f55f91a3b9defde1f6c1a255922fa8d18b910a064eb59488773c97091",
+      "stop": "TURN_LIMIT",
+      "replayed": true,
+      "detail": {
+        "origin": {
+          "id": "e62",
+          "sourceId": "e2",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 16,
+          "submission": 393
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e2",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e2"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e2",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e2",
+            "generation": 132
+          }
+        },
+        "standingPayoffs": [
+          "e19"
+        ],
+        "fizzle": {
+          "turn": 16,
+          "step": "PRECOMBAT_MAIN",
+          "submission": 397,
+          "reason": "All targets are invalid"
+        },
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e19",
+            "controllerId": "e0",
+            "abilityEntityId": "e63",
+            "resolution": {
+              "turn": 16,
+              "step": "PRECOMBAT_MAIN",
+              "submission": 395
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 13,
+                "newLife": 12,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 20,
+                "newLife": 21,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directDamage": []
+      }
+    },
+    "comparatorLifelink": {
+      "label": "A-neither-0",
+      "engineSeed": 96001,
+      "policySeed": 106001,
+      "finalStateSha256": "2aa508da14cf1877a00b3eaf13ec06827b1f4bdf0db0add7e21818d0f40082ef",
+      "stop": "TURN_LIMIT",
+      "replayed": true,
+      "detail": {
+        "turn": 9,
+        "step": "DECLARE_BLOCKERS",
+        "submission": 199,
+        "damage": {
+          "sourceId": "e17",
+          "targetId": "e1",
+          "amount": 2
+        },
+        "gain": {
+          "playerId": "e0",
+          "oldLife": 20,
+          "newLife": 22
+        }
+      }
+    },
+    "independentDeathPayoff": {
+      "label": "A-payoff-0",
+      "engineSeed": 96001,
+      "policySeed": 106001,
+      "finalStateSha256": "081e0f7381fdbcec737c387a89a892fbd80aa86f521e481ea80d18546d089562",
+      "stop": "TURN_LIMIT",
+      "replayed": true,
+      "detail": {
+        "sourceId": "e17",
+        "controllerId": "e0",
+        "abilityEntityId": "e58",
+        "resolution": {
+          "turn": 9,
+          "step": "COMBAT_DAMAGE",
+          "submission": 201
+        },
+        "status": "pairedLifeChange",
+        "changes": [
+          {
+            "playerId": "e1",
+            "oldLife": 15,
+            "newLife": 14,
+            "reason": "LIFE_LOSS"
+          },
+          {
+            "playerId": "e0",
+            "oldLife": 20,
+            "newLife": 21,
+            "reason": "LIFE_GAIN"
+          }
+        ],
+        "queued": {
+          "turn": 9,
+          "step": "DECLARE_BLOCKERS",
+          "submission": 199
+        }
+      }
+    },
+    "linkedCostAndPayoff": {
+      "label": "A-both-0",
+      "engineSeed": 96002,
+      "policySeed": 106002,
+      "finalStateSha256": "97afa6c38fb840f5a67c86a7c1947aa6dc319dd05b1055e6aca12c038736bf15",
+      "stop": "TURN_LIMIT",
+      "replayed": true,
+      "detail": {
+        "origin": {
+          "id": "e60",
+          "sourceId": "e28",
+          "player": "e0",
+          "costsTap": false,
+          "tapped": false,
+          "turn": 15,
+          "submission": 355
+        },
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e28",
+          "abilityId": "Mogg Fanatic:1",
+          "targets": [
+            {
+              "type": "Permanent",
+              "entityId": "e9"
+            }
+          ],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": []
+        },
+        "death": {
+          "entityId": "e28",
+          "entityName": "Mogg Fanatic",
+          "ownerId": "e0",
+          "wasSacrificed": true,
+          "oldObject": {
+            "entityId": "e28",
+            "generation": 120
+          }
+        },
+        "standingPayoffs": [
+          "e9"
+        ],
+        "attackedBeforePayment": false,
+        "paid": true,
+        "ambiguousLink": false,
+        "payoff": [
+          {
+            "sourceId": "e9",
+            "controllerId": "e0",
+            "abilityEntityId": "e61",
+            "resolution": {
+              "turn": 15,
+              "step": "POSTCOMBAT_MAIN",
+              "submission": 357
+            },
+            "status": "pairedLifeChange",
+            "changes": [
+              {
+                "playerId": "e1",
+                "oldLife": 17,
+                "newLife": 16,
+                "reason": "LIFE_LOSS"
+              },
+              {
+                "playerId": "e0",
+                "oldLife": 14,
+                "newLife": 15,
+                "reason": "LIFE_GAIN"
+              }
+            ]
+          }
+        ],
+        "directResolution": {
+          "turn": 15,
+          "step": "POSTCOMBAT_MAIN",
+          "submission": 359
+        },
+        "directDamage": [
+          {
+            "sourceId": "e28",
+            "targetId": "e9",
+            "targetName": "Zulaport Cutthroat",
+            "targetIsPlayer": false,
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "damageToOwnPayoff": {
+      "label": "A-both-0",
+      "engineSeed": 96002,
+      "policySeed": 106002,
+      "finalStateSha256": "97afa6c38fb840f5a67c86a7c1947aa6dc319dd05b1055e6aca12c038736bf15",
+      "stop": "TURN_LIMIT",
+      "replayed": true,
+      "detail": {
+        "contact": {
+          "turn": 15,
+          "step": "POSTCOMBAT_MAIN",
+          "submission": 359
+        },
+        "source": {
+          "sourceId": "e28",
+          "sourceName": "Mogg Fanatic",
+          "amount": 1,
+          "isCombatDamage": false
+        },
+        "victim": {
+          "entityId": "e9",
+          "entityName": "Zulaport Cutthroat",
+          "ownerId": "e0"
+        },
+        "sameController": true,
+        "upstream": {
+          "sourceId": "e28",
+          "controllerId": "e0",
+          "abilityEntityId": "e60"
+        },
+        "trigger": {
+          "sourceId": "e9",
+          "abilityEntityId": "e62",
+          "description": "a creature you control would die, each opponent loses 1 life. You gain 1 life."
+        },
+        "resolution": {
+          "turn": 15,
+          "step": "POSTCOMBAT_MAIN",
+          "submission": 361
+        },
+        "damage": [],
+        "entries": [],
+        "lifeChanges": {
+          "sourceId": "e9",
+          "controllerId": "e0",
+          "abilityEntityId": "e62",
+          "resolution": {
+            "turn": 15,
+            "step": "POSTCOMBAT_MAIN",
+            "submission": 361
+          },
+          "status": "pairedLifeChange",
+          "changes": [
+            {
+              "playerId": "e1",
+              "oldLife": 16,
+              "newLife": 15,
+              "reason": "LIFE_LOSS"
+            },
+            {
+              "playerId": "e0",
+              "oldLife": 15,
+              "newLife": 16,
+              "reason": "LIFE_GAIN"
+            }
+          ]
+        }
+      }
+    },
+    "deathCreatesLaterAttacker": {
+      "label": "A-both-0",
+      "engineSeed": 96007,
+      "policySeed": 106007,
+      "finalStateSha256": "166ff52f55f91a3b9defde1f6c1a255922fa8d18b910a064eb59488773c97091",
+      "stop": "TURN_LIMIT",
+      "replayed": true,
+      "detail": {
+        "contact": {
+          "turn": 10,
+          "step": "UPKEEP",
+          "submission": 215
+        },
+        "source": {
+          "sourceId": "e9",
+          "sourceName": "Shock",
+          "amount": 2,
+          "isCombatDamage": false
+        },
+        "victim": {
+          "entityId": "e21",
+          "entityName": "Doomed Dissenter",
+          "ownerId": "e0"
+        },
+        "sameController": false,
+        "trigger": {
+          "sourceId": "e21",
+          "abilityEntityId": "e59",
+          "description": "a card or permanent would die, create a 2/2 black Zombie creature token."
+        },
+        "resolution": {
+          "turn": 10,
+          "step": "UPKEEP",
+          "submission": 217
+        },
+        "damage": [],
+        "entries": [
+          {
+            "entityId": "e60",
+            "entityName": "Zombie Token",
+            "ownerId": "e0"
+          }
+        ],
+        "lifeChanges": null,
+        "followup": {
+          "turn": 12,
+          "step": "DECLARE_ATTACKERS",
+          "submission": 281
+        }
+      }
+    }
+  },
+  "runs": {
+    "pilot-both": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":3946294000,"enumerationNs":963191800,"processNs":1420622800,"traceReplayNs":1519826300,"heapPeakBytes":660827600,"samplesStarted":8,"accepted":4061,"submitted":4061,"stops":{"TERMINAL":1,"TURN_LIMIT":7},"failureReasons":{},"terminalWinners":{"seat2":1},"request":{"engineSeed":95000,"policySeed":105000,"samples":8,"turns":20,"actions":960,"seconds":75,"traces":8},"horizons":7,"horizonSeat2Mean":17.428571428571427,"fanaticsEntered":6,"cutthroatsEntered":5,"outletOffered":6,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":6,"outletActions":9,"paidDeaths":9,"paidWithStandingPayoff":0,"paidThenFizzled":2,"selfTargetedFizzles":2,"attackedBeforePayment":0,"paidWithoutDamage":2,"outletDamage":7,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":8,"payoffPairs":8,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":95000,"policySeed":105000,"finalStateSha256":"4338a22f4ff96f6f7b75f06907c22c81a7769e7920a4e10247c8c6d8fd5f89c5","replayed":true},{"sample":1,"engineSeed":95001,"policySeed":105001,"finalStateSha256":"56cbbd7c71f3cbbbb56a2566a1adc41884e0da260a4fc3c9736295a362a054d0","replayed":true},{"sample":2,"engineSeed":95002,"policySeed":105002,"finalStateSha256":"3637b7b76d23c0831439d34100351ad8dbcb9ab075d15839ab99015e92871ae7","replayed":true},{"sample":3,"engineSeed":95003,"policySeed":105003,"finalStateSha256":"f3e2d9f98fdeb0472afbcee416294ae0a80ab729df2862c453deb53e980f524f","replayed":true},{"sample":4,"engineSeed":95004,"policySeed":105004,"finalStateSha256":"c4b257125ef35a925c19919eb0115339e3b0c51b17ff4dfef14329e7a4b5268a","replayed":true},{"sample":5,"engineSeed":95005,"policySeed":105005,"finalStateSha256":"29199cf8f24eacbe64103b58c17315ae507e6b885c195e58b4d73872f80111ad","replayed":true},{"sample":6,"engineSeed":95006,"policySeed":105006,"finalStateSha256":"5460313163345f285c45b4f64acc8260d61bf87245fe0a384a615cee5e2c3b3f","replayed":true},{"sample":7,"engineSeed":95007,"policySeed":105007,"finalStateSha256":"806989458497ecface53540d623a21a65ec2af57dc1adf4c0652af9fd097f465","replayed":true}],"rawBytes":3785413,"sha256":"c1bb18862c0f4fab26814748ea0f7f1e98a082f387ca0a8f093e6843122457ca"},
+    "pilot-neither": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5749655800,"enumerationNs":1468635900,"processNs":2018298300,"traceReplayNs":2159378600,"heapPeakBytes":509442048,"samplesStarted":8,"accepted":4017,"submitted":4017,"stops":{"TERMINAL":1,"TURN_LIMIT":6,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat2":1},"request":{"engineSeed":95000,"policySeed":105000,"samples":8,"turns":20,"actions":960,"seconds":75,"traces":8},"horizons":6,"horizonSeat2Mean":18,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":5,"causeLinkedBeyondPrediction":0,"replays":[{"sample":0,"engineSeed":95000,"policySeed":105000,"finalStateSha256":"e1f60d429c4abe4a2087362b3abb129849913d9ab3ae908f7843f5d7d0803419","replayed":true},{"sample":1,"engineSeed":95001,"policySeed":105001,"finalStateSha256":"6f3002e3be715aaf6b8e33dfdb4196ad9f5ab283d755e76de48da9a99de6f2a4","replayed":true},{"sample":2,"engineSeed":95002,"policySeed":105002,"finalStateSha256":"00e98f2cc98a2527796cf44158e653117eb33c1c73f3873286320cf44bf1b27c","replayed":true},{"sample":3,"engineSeed":95003,"policySeed":105003,"finalStateSha256":"82ded50f466436d93b76ff1b46e375d20a379a48643645f101afd367e6847a50","replayed":true},{"sample":4,"engineSeed":95004,"policySeed":105004,"finalStateSha256":"3e05fd1b0e3a3bf2f6c36f5e290aa981d38da7a25160898ed035814515a9abcc","replayed":true},{"sample":5,"engineSeed":95005,"policySeed":105005,"finalStateSha256":"bfffedf525fa71090af05b2feb5d05b366fa6440cd1f40949de4ef8544592170","replayed":true},{"sample":6,"engineSeed":95006,"policySeed":105006,"finalStateSha256":"89a54bd9331d76c2d724f3509fd17f984970c2dd0724a9f65661687cc649d135","replayed":true},{"sample":7,"engineSeed":95007,"policySeed":105007,"finalStateSha256":"b6628421aa533349c87d7317e7d0832c5a9090bb9021ed27b1ef941a12abbe85","replayed":true}],"rawBytes":3750852,"sha256":"00252f08321504d7d6613baed5871d7961d1cdb1f5cccaaa0e9ac3d79d0e14d4"},
+    "pilot-outlet": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":4606709800,"enumerationNs":1179309100,"processNs":1673142000,"traceReplayNs":1686058400,"heapPeakBytes":600166560,"samplesStarted":8,"accepted":4052,"submitted":4052,"stops":{"TERMINAL":1,"TURN_LIMIT":7},"failureReasons":{},"terminalWinners":{"seat2":1},"request":{"engineSeed":95000,"policySeed":105000,"samples":8,"turns":20,"actions":960,"seconds":75,"traces":8},"horizons":7,"horizonSeat2Mean":18.285714285714285,"fanaticsEntered":6,"cutthroatsEntered":0,"outletOffered":6,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":6,"outletActions":9,"paidDeaths":9,"paidWithStandingPayoff":0,"paidThenFizzled":2,"selfTargetedFizzles":2,"attackedBeforePayment":0,"paidWithoutDamage":2,"outletDamage":7,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":4,"causeLinkedBeyondPrediction":0,"replays":[{"sample":0,"engineSeed":95000,"policySeed":105000,"finalStateSha256":"fb9c50f49d0fc5dacdc064daedb4418c3ab394e0c3eed008cfff8510a925c367","replayed":true},{"sample":1,"engineSeed":95001,"policySeed":105001,"finalStateSha256":"82dded1434235dd2068462383b28416f45d7086d3437843db68c6bef5117d359","replayed":true},{"sample":2,"engineSeed":95002,"policySeed":105002,"finalStateSha256":"c8c7f123964593d76ed5c7efb465f76cdf5da272b9936748c422e6515ab7a564","replayed":true},{"sample":3,"engineSeed":95003,"policySeed":105003,"finalStateSha256":"332040ea3ce624062bb09d3179ea8e7c1ff80c5ccb3ff146667e001f1cbb0ef7","replayed":true},{"sample":4,"engineSeed":95004,"policySeed":105004,"finalStateSha256":"4a5881beeeb12b0f9b2c390988c6f6f03fbb4055f181f6d880ab07bf05e35405","replayed":true},{"sample":5,"engineSeed":95005,"policySeed":105005,"finalStateSha256":"6ae04c414ce856c0611da6e5c540934f5c86446162726e6141da80f331330ac1","replayed":true},{"sample":6,"engineSeed":95006,"policySeed":105006,"finalStateSha256":"1ec2034c860e9e099d89c08ac0ce9a443cd0950cab0d67739a846ed635e6308e","replayed":true},{"sample":7,"engineSeed":95007,"policySeed":105007,"finalStateSha256":"ec037721834e5344ee1548eec8a72a6ddabc85a54a5cc61b8abaeaebd4e6b6c9","replayed":true}],"rawBytes":3762922,"sha256":"82ec86b5dcb47bf9f0b9f93e278fa98870bada45d014f7d3db32451741ff8a5b"},
+    "pilot-payoff": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":4078476000,"enumerationNs":1025907800,"processNs":1480075500,"traceReplayNs":1529640500,"heapPeakBytes":661164864,"samplesStarted":8,"accepted":4035,"submitted":4035,"stops":{"TERMINAL":1,"TURN_LIMIT":6,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{"seat2":1},"request":{"engineSeed":95000,"policySeed":105000,"samples":8,"turns":20,"actions":960,"seconds":75,"traces":8},"horizons":6,"horizonSeat2Mean":17,"fanaticsEntered":0,"cutthroatsEntered":5,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":9,"payoffPairs":9,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":0,"replays":[{"sample":0,"engineSeed":95000,"policySeed":105000,"finalStateSha256":"efd5784b64a589a9eed060020fd4233ebd67d0419e4ab5606bebb0a15880e8ab","replayed":true},{"sample":1,"engineSeed":95001,"policySeed":105001,"finalStateSha256":"be1dadc373ca098745b6d1e662b67e0b6809d6ced3c4b8dc0db2f23b20e114fe","replayed":true},{"sample":2,"engineSeed":95002,"policySeed":105002,"finalStateSha256":"0dda583389b7532fc3a60da99b80dac2041f7dbf2e7334eabf596d41812e4aca","replayed":true},{"sample":3,"engineSeed":95003,"policySeed":105003,"finalStateSha256":"ae4ff6d91b1ef80f05b988d3079b9ed0faca5421a9015d1e0544aa20d2b40968","replayed":true},{"sample":4,"engineSeed":95004,"policySeed":105004,"finalStateSha256":"018f648e7467cfe796d1bafd20e9ba64c94bccf2d29fabb67db3f234b9cf0198","replayed":true},{"sample":5,"engineSeed":95005,"policySeed":105005,"finalStateSha256":"e0d71cae39d45cf0493ce180d791faac2fbee98db886dfe19e945bb207cae4f4","replayed":true},{"sample":6,"engineSeed":95006,"policySeed":105006,"finalStateSha256":"ce0d7f92b141c352042737f6361b4dc10bd607fc3167fd5b5d19a6f640c979fb","replayed":true},{"sample":7,"engineSeed":95007,"policySeed":105007,"finalStateSha256":"c0c5d8ba5ad0d2aa0860337d2b09e3f0bfffddb7e5a0df93356c148f945af10c","replayed":true}],"rawBytes":3770505,"sha256":"df1624f2e605ca9f0f895025f6c1664dad9c7c7a86a6821d59cfcd69fc7c8813"},
+    "pilot-warmup": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":3689532000,"enumerationNs":1496879800,"processNs":1977221300,"traceReplayNs":0,"heapPeakBytes":519569440,"samplesStarted":4,"accepted":2022,"submitted":2022,"stops":{"TERMINAL":1,"TURN_LIMIT":3},"failureReasons":{},"terminalWinners":{"seat2":1},"request":{"engineSeed":95000,"policySeed":105000,"samples":4,"turns":20,"actions":960,"seconds":75,"traces":0},"horizons":3,"horizonSeat2Mean":17,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":0,"replays":[],"rawBytes":76287,"sha256":"29486ceaa6ef1e0cd75d7127b9870866365f27cecf76679679ebee92e371a8e0"},
+    "A-both-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8231122900,"enumerationNs":2145478500,"processNs":2918725800,"traceReplayNs":3081136700,"heapPeakBytes":815188912,"samplesStarted":16,"accepted":8185,"submitted":8185,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":96000,"policySeed":106000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":16,"horizonSeat2Mean":13.875,"fanaticsEntered":14,"cutthroatsEntered":15,"outletOffered":14,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":14,"outletActions":25,"paidDeaths":25,"paidWithStandingPayoff":4,"paidThenFizzled":4,"selfTargetedFizzles":4,"attackedBeforePayment":0,"paidWithoutDamage":4,"outletDamage":21,"linkedParentStarts":4,"completedLinkStarts":4,"linkedPayoffPairs":4,"linkedDespiteFizzle":1,"ambiguousOutletLinks":0,"payoffTriggered":34,"payoffPairs":34,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":96000,"policySeed":106000,"finalStateSha256":"e62dc5a16021f7fff6bc642e237d26220cfb30ec73509921926f38c9f2f230f8","replayed":true},{"sample":1,"engineSeed":96001,"policySeed":106001,"finalStateSha256":"20e0ecdcbc909c9164ce5a969dca0f1c55331aab0420a0590f70357e9e429808","replayed":true},{"sample":2,"engineSeed":96002,"policySeed":106002,"finalStateSha256":"97afa6c38fb840f5a67c86a7c1947aa6dc319dd05b1055e6aca12c038736bf15","replayed":true},{"sample":3,"engineSeed":96003,"policySeed":106003,"finalStateSha256":"bd423d60f372b3cd00c7ad18c9c2af7ff4d582f669d4660e472bfb12dc2932f7","replayed":true},{"sample":4,"engineSeed":96004,"policySeed":106004,"finalStateSha256":"754e8dc256dee63b76d21e330607429615d02290fd4ac362ad2a65a2ca58eb0f","replayed":true},{"sample":5,"engineSeed":96005,"policySeed":106005,"finalStateSha256":"a275485a5edfab0ff90909f8104c7bfe6cef3c4a22eeeeacb40d8c2ea8c7e2bd","replayed":true},{"sample":6,"engineSeed":96006,"policySeed":106006,"finalStateSha256":"260c41dd5c574794765fd67d80e0b76967fba977b9394ec53a9ec0a084b5ad65","replayed":true},{"sample":7,"engineSeed":96007,"policySeed":106007,"finalStateSha256":"166ff52f55f91a3b9defde1f6c1a255922fa8d18b910a064eb59488773c97091","replayed":true},{"sample":8,"engineSeed":96008,"policySeed":106008,"finalStateSha256":"26b0997fa212ae10fe5bb4f8dfe6fd52bad47f73f05db7a7bdb342b3a9bc6553","replayed":true},{"sample":9,"engineSeed":96009,"policySeed":106009,"finalStateSha256":"22ebd274617447bc1611a98c12b45aff07633b1cf3100e83f824029e3450d4a6","replayed":true},{"sample":10,"engineSeed":96010,"policySeed":106010,"finalStateSha256":"41c370b774775fc08835d12db72bcebf6abaee7022631307098d883a4885c73b","replayed":true},{"sample":11,"engineSeed":96011,"policySeed":106011,"finalStateSha256":"6639d9fa98e10c873dbda05fc31b41a0410a63826118d5a0cf27ff7c102bd704","replayed":true},{"sample":12,"engineSeed":96012,"policySeed":106012,"finalStateSha256":"b1b77a270935c9bec58e9b1efa0a7b1492bf72d6e3dba006f69d6d77137cc535","replayed":true},{"sample":13,"engineSeed":96013,"policySeed":106013,"finalStateSha256":"b827e02337ef1f4c4bd32c27d64a2b9a74d314ec8c7986a2cfe0c1f551b44a64","replayed":true},{"sample":14,"engineSeed":96014,"policySeed":106014,"finalStateSha256":"120b34cfc060bf30446cad8792c1f1826374f7a8f71165b9bbe7f44603cd2477","replayed":true},{"sample":15,"engineSeed":96015,"policySeed":106015,"finalStateSha256":"9c6c68dd80f2d2493cc8f4122375958897532dca94c827b0000a7529a74d543c","replayed":true}],"rawBytes":7639722,"sha256":"f48eb5d1de687d5a61cb1030a09a95cd61d47837b5e2b755f6f3bcfe2cfb9a27"},
+    "A-both-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6839671500,"enumerationNs":1804228700,"processNs":2401679700,"traceReplayNs":2568958000,"heapPeakBytes":838837512,"samplesStarted":16,"accepted":7962,"submitted":7962,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96016,"policySeed":106016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":14.266666666666667,"fanaticsEntered":15,"cutthroatsEntered":12,"outletOffered":15,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":15,"outletActions":26,"paidDeaths":26,"paidWithStandingPayoff":3,"paidThenFizzled":9,"selfTargetedFizzles":9,"attackedBeforePayment":0,"paidWithoutDamage":9,"outletDamage":17,"linkedParentStarts":3,"completedLinkStarts":3,"linkedPayoffPairs":3,"linkedDespiteFizzle":2,"ambiguousOutletLinks":0,"payoffTriggered":24,"payoffPairs":24,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":4,"replays":[{"sample":0,"engineSeed":96016,"policySeed":106016,"finalStateSha256":"8a528a0bbaf23b0b7d8b0c67d00ba0b4c79022d2ec2a47655945b57d7ecc6f39","replayed":true},{"sample":1,"engineSeed":96017,"policySeed":106017,"finalStateSha256":"b68b32fde01c8502de9a284e8f55b0743417816939a308a2fb04b7e483ae17a7","replayed":true},{"sample":2,"engineSeed":96018,"policySeed":106018,"finalStateSha256":"7ba2691957433e3d1751a7ec3642d2319bc6b0cff8b3cff3080af52418e0c3f2","replayed":true},{"sample":3,"engineSeed":96019,"policySeed":106019,"finalStateSha256":"f47b61089d314a6147b26898fba24d4cf1632efb66747f7f8deda15c84906b3a","replayed":true},{"sample":4,"engineSeed":96020,"policySeed":106020,"finalStateSha256":"33017181bde97f61cfdab737abd21a898536afd371fb01286dff41acbbadb148","replayed":true},{"sample":5,"engineSeed":96021,"policySeed":106021,"finalStateSha256":"8a9df44348af4c6e509b79cadbb7ae82b4d560acadc270cb2b520917a1a8063c","replayed":true},{"sample":6,"engineSeed":96022,"policySeed":106022,"finalStateSha256":"d436bf30b665cf9df2e9926ab541afcc03867ed353c8660e11771edc2cfa44a8","replayed":true},{"sample":7,"engineSeed":96023,"policySeed":106023,"finalStateSha256":"6e8f7c37b0684afcb5dc772bc40e1c8a3d36b95054cd15219665d27921afdda8","replayed":true},{"sample":8,"engineSeed":96024,"policySeed":106024,"finalStateSha256":"e470d6d695a06fd84c4abf0794e6250006473a42844557c2937a299ac4a59cf3","replayed":true},{"sample":9,"engineSeed":96025,"policySeed":106025,"finalStateSha256":"28eb9bd65b786d8434dde2d01425f0830ea47f88a0c7d15ab9e25b4e4cc94390","replayed":true},{"sample":10,"engineSeed":96026,"policySeed":106026,"finalStateSha256":"c2da0307e1aa06277cd6be953b101c5612e12f068843979cdadd6c14bfca7050","replayed":true},{"sample":11,"engineSeed":96027,"policySeed":106027,"finalStateSha256":"b3f6d5c67a905451218885cdca3401f265b68aad96cb53ecd59db09852c3113d","replayed":true},{"sample":12,"engineSeed":96028,"policySeed":106028,"finalStateSha256":"09b83c89bdaa3494fad08d6ae121eb15dbec111f1b890fdd0089f959ad603db9","replayed":true},{"sample":13,"engineSeed":96029,"policySeed":106029,"finalStateSha256":"2f3f46e230128d1b1ca781ff2f420704e47b0b323a2e0656cfa6823f1d48dbbc","replayed":true},{"sample":14,"engineSeed":96030,"policySeed":106030,"finalStateSha256":"267eae86f1826d1255b9c8085bb305b78a77b15de7c2a5970c9bca5a2ff0ce3e","replayed":true},{"sample":15,"engineSeed":96031,"policySeed":106031,"finalStateSha256":"6bb2826d29dad531fcd4e61b52e479b87c444a967992c336fbde28bcd5140ea3","replayed":true}],"rawBytes":7397938,"sha256":"66a03d703e9a0210ae7e7bdc547196a5db0908ab9d85da8d9e2254e3367e3006"},
+    "A-both-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7112621800,"enumerationNs":1850380700,"processNs":2522039900,"traceReplayNs":2673578900,"heapPeakBytes":855396664,"samplesStarted":16,"accepted":8222,"submitted":8222,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96032,"policySeed":106032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":14.666666666666666,"fanaticsEntered":13,"cutthroatsEntered":11,"outletOffered":13,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":13,"outletActions":22,"paidDeaths":22,"paidWithStandingPayoff":4,"paidThenFizzled":2,"selfTargetedFizzles":2,"attackedBeforePayment":0,"paidWithoutDamage":2,"outletDamage":20,"linkedParentStarts":4,"completedLinkStarts":4,"linkedPayoffPairs":4,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":29,"payoffPairs":29,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":96032,"policySeed":106032,"finalStateSha256":"592744da8a0b5d7afa78f7e25c909d39dd82cdf19eb49dcbcceaa157f6e5f020","replayed":true},{"sample":1,"engineSeed":96033,"policySeed":106033,"finalStateSha256":"5751a3abd2ddbdb3cd1982f2c00aa4802f78dfcdd6d094f4692df443fdc252e4","replayed":true},{"sample":2,"engineSeed":96034,"policySeed":106034,"finalStateSha256":"fd6391e4e217fa9eefa1da0795d5609a9847d8deff5a068709d38d647ae86217","replayed":true},{"sample":3,"engineSeed":96035,"policySeed":106035,"finalStateSha256":"3a005ed861fc95b571959ab61b0edde4d2f568d085961177c039125e3f1b1c58","replayed":true},{"sample":4,"engineSeed":96036,"policySeed":106036,"finalStateSha256":"1c4201723f82669f7d61bec1eaa7ed5f0b56dfa95cc40792ba0805f28898c901","replayed":true},{"sample":5,"engineSeed":96037,"policySeed":106037,"finalStateSha256":"87354852dc43345f4228cbdecdb3fea0a1c248c12b12fff5665605e6d1d45a93","replayed":true},{"sample":6,"engineSeed":96038,"policySeed":106038,"finalStateSha256":"24f0e20d91cc94b5001fea01445437e96e10f80e5843d1a53dbf4c5dbf2b165b","replayed":true},{"sample":7,"engineSeed":96039,"policySeed":106039,"finalStateSha256":"3cdd90f476e77357b5dd2cd8c4be5c7ed703b10580db384e2a36bf896b798410","replayed":true},{"sample":8,"engineSeed":96040,"policySeed":106040,"finalStateSha256":"9b9675a0423b8d53958de4ec5d1d73f9b718cc1dcbf82a5c17243b22365f0f2c","replayed":true},{"sample":9,"engineSeed":96041,"policySeed":106041,"finalStateSha256":"2bc67c3349ee801460bde149600fcbaf2385a1134feeb1db0309767d79469dfa","replayed":true},{"sample":10,"engineSeed":96042,"policySeed":106042,"finalStateSha256":"8c597819c4084687612785184415cfc5cb03bb58405d29ffced0cf740ecb95d3","replayed":true},{"sample":11,"engineSeed":96043,"policySeed":106043,"finalStateSha256":"f03f090fb7810bfc80e31aa68d713a5d941e0a6e4f78ca6b8ebfa18728548226","replayed":true},{"sample":12,"engineSeed":96044,"policySeed":106044,"finalStateSha256":"01433bd7378865457b78167b6d3c30b2dc8136bed73084a47c886350392929d8","replayed":true},{"sample":13,"engineSeed":96045,"policySeed":106045,"finalStateSha256":"39c2895902ba7a853cd671243f85fb47f32be301128a25be63e8783f266a7df0","replayed":true},{"sample":14,"engineSeed":96046,"policySeed":106046,"finalStateSha256":"fda9c8da0de6243d1a7ed76335f092666b6d9d3985e1868349e1c34af093b1fa","replayed":true},{"sample":15,"engineSeed":96047,"policySeed":106047,"finalStateSha256":"c18bc91730d77fc55067e253d5d8312e29b185b591696ebf45962ae841f9b3ef","replayed":true}],"rawBytes":7739935,"sha256":"0b85ec2e22d9800e15ab2fa0d093b1d5640fe43478c7052452308066d81b46a6"},
+    "A-neither-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":12518595400,"enumerationNs":3185210500,"processNs":4343435700,"traceReplayNs":4783461700,"heapPeakBytes":514276112,"samplesStarted":16,"accepted":8131,"submitted":8131,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96000,"policySeed":106000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":14.866666666666667,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":8,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":96000,"policySeed":106000,"finalStateSha256":"f7c3a379ea2df890d66a75df0a887745ab3ce2d906563cdb320d2c79fc1e80db","replayed":true},{"sample":1,"engineSeed":96001,"policySeed":106001,"finalStateSha256":"2aa508da14cf1877a00b3eaf13ec06827b1f4bdf0db0add7e21818d0f40082ef","replayed":true},{"sample":2,"engineSeed":96002,"policySeed":106002,"finalStateSha256":"14304085a553d08662bd98560ecb15e3b4a962ce4d578b05d61a525e9112e068","replayed":true},{"sample":3,"engineSeed":96003,"policySeed":106003,"finalStateSha256":"2f53b339d18339ec0c132e9e6f754ae387037fe3744d8cf80d40027cd2f715e5","replayed":true},{"sample":4,"engineSeed":96004,"policySeed":106004,"finalStateSha256":"7b811f4e9df2277956b8f3a9e4320bf122e4dd264fb2d121ced3219c30070224","replayed":true},{"sample":5,"engineSeed":96005,"policySeed":106005,"finalStateSha256":"1e8747141dbbc6bac81f33e01c93cbbde79ded97e709b8ee86757adf12930cc8","replayed":true},{"sample":6,"engineSeed":96006,"policySeed":106006,"finalStateSha256":"ac0beabc952c4326eb1f93b0a14f685d27da7cc9ba5d25f0423d8c9068ab64cc","replayed":true},{"sample":7,"engineSeed":96007,"policySeed":106007,"finalStateSha256":"d4578ad58432cc63f58ab773e194b10cb8cdf72096bf365e59cee9500482d1c1","replayed":true},{"sample":8,"engineSeed":96008,"policySeed":106008,"finalStateSha256":"f1c6237be3f0e6d557744c1a7c413b1035e0063e71fed04f5dde90432ae47095","replayed":true},{"sample":9,"engineSeed":96009,"policySeed":106009,"finalStateSha256":"fe70e498f506222329d69ccea1c11120504385d10bbc76965135f253dcc328cc","replayed":true},{"sample":10,"engineSeed":96010,"policySeed":106010,"finalStateSha256":"6d90592cab24464a5d2f40299f2b9cf14c58bab172b62c4c2a29423e68a49362","replayed":true},{"sample":11,"engineSeed":96011,"policySeed":106011,"finalStateSha256":"32cd124afafc60c9fcdf94561c194450279530dd248a3711a74e0e0198dce897","replayed":true},{"sample":12,"engineSeed":96012,"policySeed":106012,"finalStateSha256":"7ab5cfeda76af9a0ced18861b6317cd9c319559adc3d10a56067fad248c808ac","replayed":true},{"sample":13,"engineSeed":96013,"policySeed":106013,"finalStateSha256":"21748975a83c8825517d2bbedfd318048065c5eb9b2d3bf678747a5b52d26ff9","replayed":true},{"sample":14,"engineSeed":96014,"policySeed":106014,"finalStateSha256":"3ce99c2f5ec21bb9d1f4931908c53a278a5079b9e9a2fe30b5297e59c2969299","replayed":true},{"sample":15,"engineSeed":96015,"policySeed":106015,"finalStateSha256":"c37784efebe85ba75cb5be3052a5bef881d79f33bcd7cefaee571468515a0d70","replayed":true}],"rawBytes":7598385,"sha256":"af1734657cac534d93ded972177f1c1051383cf82b618baafbd6931e6c15dd95"},
+    "A-neither-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6836993400,"enumerationNs":1784125200,"processNs":2384366200,"traceReplayNs":2601705400,"heapPeakBytes":829241704,"samplesStarted":16,"accepted":7953,"submitted":7953,"stops":{"TURN_LIMIT":14,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"terminalWinners":{},"request":{"engineSeed":96016,"policySeed":106016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":14,"horizonSeat2Mean":15.714285714285714,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":7,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":96016,"policySeed":106016,"finalStateSha256":"a7f49f40587572d691338a92d3d3a604b34e01b44352cd986b4ce665dd65de6c","replayed":true},{"sample":1,"engineSeed":96017,"policySeed":106017,"finalStateSha256":"a8d7202ac36ee5e64b38e31fc380a71092a88c77276614bcca0c5313ac4a87db","replayed":true},{"sample":2,"engineSeed":96018,"policySeed":106018,"finalStateSha256":"9de87de490006de9c32b3f36a9e61494eccf9a33a0069afa9b14b9eef18bbe6e","replayed":true},{"sample":3,"engineSeed":96019,"policySeed":106019,"finalStateSha256":"cee2ecc5ec37c405d185afdc79cdc2ffaebfced1bfd5435ade9d5fae84e95986","replayed":true},{"sample":4,"engineSeed":96020,"policySeed":106020,"finalStateSha256":"3b1b9b5c0479d7533d0bd8422b38da1daa8e5aeb1b5f6edfe3d36b377de39193","replayed":true},{"sample":5,"engineSeed":96021,"policySeed":106021,"finalStateSha256":"5f14840d95b8701d1fa632c8861ff55e61756dbbeab70e39809d00ce4a181bf6","replayed":true},{"sample":6,"engineSeed":96022,"policySeed":106022,"finalStateSha256":"8aced8941a427687a56e6a5a23694fdc12081a36b5bf391efa3729248c3083e6","replayed":true},{"sample":7,"engineSeed":96023,"policySeed":106023,"finalStateSha256":"80adc9a2e36768eda6988da14ebfab9e0e928cfd75ddebbbc5313056d54aadfe","replayed":true},{"sample":8,"engineSeed":96024,"policySeed":106024,"finalStateSha256":"5dee75c093e2a9f71de780baba59a53dcb41fadc650a40b65e3eac4125714467","replayed":true},{"sample":9,"engineSeed":96025,"policySeed":106025,"finalStateSha256":"bf6fd9f905f5f0945ed3bddff24ffed4e37d759d5cc7d6bd101fb45225912e2c","replayed":true},{"sample":10,"engineSeed":96026,"policySeed":106026,"finalStateSha256":"00214455844963b92ec9dd2a4b5f5ed852e5b0046cc3f05377d94f4e9f0f72db","replayed":true},{"sample":11,"engineSeed":96027,"policySeed":106027,"finalStateSha256":"505550bb18c1a8edcbcac098a5bf727833ebad9469ecf6fbd93e186d0ee63f9f","replayed":true},{"sample":12,"engineSeed":96028,"policySeed":106028,"finalStateSha256":"efe07d8a887d73d02d8c902afee573fb66695d8681dce8b2371463c42b03329e","replayed":true},{"sample":13,"engineSeed":96029,"policySeed":106029,"finalStateSha256":"7ac913cf1c5fe8ecc42cd88416ec26bd410123f1d9416b595a64122d34b36bf8","replayed":true},{"sample":14,"engineSeed":96030,"policySeed":106030,"finalStateSha256":"3803db44dc358a7245fc5772f795cbe2e0ac76c0212ee33c2c8b10f6321f5e5a","replayed":true},{"sample":15,"engineSeed":96031,"policySeed":106031,"finalStateSha256":"ecacc114e13e29e848a0362615afb8f4d458d1ecfe86d8230ea00fde6893748c","replayed":true}],"rawBytes":7370586,"sha256":"14d16c1f2b9a69c5c31254fa68c32302de57259bf76a871f49d72a37c70b9129"},
+    "A-neither-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7108117300,"enumerationNs":1855332800,"processNs":2500157700,"traceReplayNs":2686422600,"heapPeakBytes":851413912,"samplesStarted":16,"accepted":8227,"submitted":8227,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96032,"policySeed":106032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":15.466666666666667,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":6,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":96032,"policySeed":106032,"finalStateSha256":"7d27909e21158587b13cdd7f20dcfaabec8a9bcf11655765e291beac3fa7eada","replayed":true},{"sample":1,"engineSeed":96033,"policySeed":106033,"finalStateSha256":"0e6b8cd668e6b00bd3cb050878b7f6beaac8ed6b69bf67183855fba79c8da82d","replayed":true},{"sample":2,"engineSeed":96034,"policySeed":106034,"finalStateSha256":"18685dcdbb5c2d312810010db9eeb88dce53057b94b8aec6ebfdfe8189fc8cc2","replayed":true},{"sample":3,"engineSeed":96035,"policySeed":106035,"finalStateSha256":"5615e9b2f224f6396582e199e0fb3e4f989c78020771b31966f7efc4cc88b8c2","replayed":true},{"sample":4,"engineSeed":96036,"policySeed":106036,"finalStateSha256":"5d9ac2a22971aa5345a5c6791bce7b43957224c1bd94e3224ee99b5da0adc127","replayed":true},{"sample":5,"engineSeed":96037,"policySeed":106037,"finalStateSha256":"a22704a92a739457b36508362113c43a425006604f6df92aee52ddf32762037f","replayed":true},{"sample":6,"engineSeed":96038,"policySeed":106038,"finalStateSha256":"361c0b856685717d491f869e75ff23451e2c3bbf702a0c94607d6282d9d24ad0","replayed":true},{"sample":7,"engineSeed":96039,"policySeed":106039,"finalStateSha256":"97102069f3032cd8717aa6ae70b68ceae18fe8ec5437aabc48b2a85835613321","replayed":true},{"sample":8,"engineSeed":96040,"policySeed":106040,"finalStateSha256":"8017af33c9eccc9a6ace6428223c66c248634f05831894e7abb3771583ece4a4","replayed":true},{"sample":9,"engineSeed":96041,"policySeed":106041,"finalStateSha256":"3d366efee88f07d6c40607352c7b959adc7e36859ebdc129b44528d9aa34ef45","replayed":true},{"sample":10,"engineSeed":96042,"policySeed":106042,"finalStateSha256":"f7773bc1ad4ac66b51814f2ddc181b7ea58b3967314706a54ea369bb39b3880a","replayed":true},{"sample":11,"engineSeed":96043,"policySeed":106043,"finalStateSha256":"978c32c192a3e90153cf0091d6b9017d74adfaf5e192282ce0988908f637d0a6","replayed":true},{"sample":12,"engineSeed":96044,"policySeed":106044,"finalStateSha256":"922dc2d5ea03fcffaa13575bf4c80bec17d3a57291b9ba7ecbc01a41d8f557ba","replayed":true},{"sample":13,"engineSeed":96045,"policySeed":106045,"finalStateSha256":"41e1e654be44defe472867ff8ae10cef1c20e281b6e497494b1781b6c6b11a2c","replayed":true},{"sample":14,"engineSeed":96046,"policySeed":106046,"finalStateSha256":"453e13ab738e585badafd684a33f50147d298eaedd8734c562630fcf7f7c5dc9","replayed":true},{"sample":15,"engineSeed":96047,"policySeed":106047,"finalStateSha256":"46051558e1e2e14bfa861350e88c4835943aa1d5c457dcfbbc7f788dca901a87","replayed":true}],"rawBytes":7679410,"sha256":"34e09b528b752ef4ed63d02a825a63afb433fe566ce56717924e78a783d03dce"},
+    "A-outlet-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8951128600,"enumerationNs":2257445000,"processNs":3169495900,"traceReplayNs":3433004100,"heapPeakBytes":682306960,"samplesStarted":16,"accepted":8075,"submitted":8075,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96000,"policySeed":106000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":14.866666666666667,"fanaticsEntered":14,"cutthroatsEntered":0,"outletOffered":14,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":14,"outletActions":25,"paidDeaths":25,"paidWithStandingPayoff":0,"paidThenFizzled":4,"selfTargetedFizzles":4,"attackedBeforePayment":0,"paidWithoutDamage":4,"outletDamage":21,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":14,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":96000,"policySeed":106000,"finalStateSha256":"b41a180598cb71a8b7510b477e720b96b11de025f8a1af00ba05e546b4ab013c","replayed":true},{"sample":1,"engineSeed":96001,"policySeed":106001,"finalStateSha256":"caf2598a49473653f9a0d171677c693758325f8dd23ff7d33b53fd05ba9afe2f","replayed":true},{"sample":2,"engineSeed":96002,"policySeed":106002,"finalStateSha256":"57df04ec7e01dc8a5d907389155bd11ee14b541daa7dc7abb5d5ab54cfc4a88a","replayed":true},{"sample":3,"engineSeed":96003,"policySeed":106003,"finalStateSha256":"0b8446ceda90f28a38fe009ec0e364998531e708841db9ca1e62f12417bc2e39","replayed":true},{"sample":4,"engineSeed":96004,"policySeed":106004,"finalStateSha256":"55c4aa0ae573fd9562976eb2070a80f25b7e031cda7e033b13ffde510bef0699","replayed":true},{"sample":5,"engineSeed":96005,"policySeed":106005,"finalStateSha256":"208e248dc643edab22b73effef30d6665376f7c379b27148fded04dac60720c7","replayed":true},{"sample":6,"engineSeed":96006,"policySeed":106006,"finalStateSha256":"89381b8695d3f647734d9535d09f9ea6444bbc0ceae4d0661224ea7083572972","replayed":true},{"sample":7,"engineSeed":96007,"policySeed":106007,"finalStateSha256":"a08f429a5c8eb0c9471f7d1c8e1b7b8cf707874f272f1bac16bc67edc10690b2","replayed":true},{"sample":8,"engineSeed":96008,"policySeed":106008,"finalStateSha256":"bfe34bd7aacb61f6d52ab5f0ab893a7b33038a99b1d6c097098132e937178f35","replayed":true},{"sample":9,"engineSeed":96009,"policySeed":106009,"finalStateSha256":"421fcda153061cb9e04a432f04d85e35cd5546fea503003d04a27ab66d305f2d","replayed":true},{"sample":10,"engineSeed":96010,"policySeed":106010,"finalStateSha256":"58d5ac46f4adbaa3e4657a448e5e782b9b7789a4e5a06ae123e5436da648f844","replayed":true},{"sample":11,"engineSeed":96011,"policySeed":106011,"finalStateSha256":"c8afb0b32a1f2948d761d7bc3ad955149f2c1134c3dbfa0691a4a1f1cbd6c650","replayed":true},{"sample":12,"engineSeed":96012,"policySeed":106012,"finalStateSha256":"7e2290722e57c233bb971977bdd3d31368759cca2ae720f79ebf081ca7deb36d","replayed":true},{"sample":13,"engineSeed":96013,"policySeed":106013,"finalStateSha256":"cd4ae77ddc791da194f068267146d4eca7c689ccc8ba9a924f71e9c96502df98","replayed":true},{"sample":14,"engineSeed":96014,"policySeed":106014,"finalStateSha256":"98d01d6c6363995ef99443d2af02f603fb01129f84b19a791fc3b495ba451223","replayed":true},{"sample":15,"engineSeed":96015,"policySeed":106015,"finalStateSha256":"a8ac2f4c9304947884e14bbcc5d39305adbbb199ee588835cb5b305515c34ff8","replayed":true}],"rawBytes":7518801,"sha256":"3702e9f09e22b950b6d450920242675e6c38f5869367bdca16737afaa37db175"},
+    "A-outlet-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6726810400,"enumerationNs":1765289100,"processNs":2361515500,"traceReplayNs":2533632700,"heapPeakBytes":830925192,"samplesStarted":16,"accepted":7911,"submitted":7911,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96016,"policySeed":106016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":15.533333333333333,"fanaticsEntered":15,"cutthroatsEntered":0,"outletOffered":15,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":15,"outletActions":26,"paidDeaths":26,"paidWithStandingPayoff":0,"paidThenFizzled":9,"selfTargetedFizzles":9,"attackedBeforePayment":0,"paidWithoutDamage":9,"outletDamage":17,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":9,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":96016,"policySeed":106016,"finalStateSha256":"d3981aeb6dcb123d4392c5e98bdacce4a8b69d700ab0f6a0ab80b92464512b20","replayed":true},{"sample":1,"engineSeed":96017,"policySeed":106017,"finalStateSha256":"9c653eb54223b30613aa689f70d407861c864aad506bbf6f81e20824929c1b7e","replayed":true},{"sample":2,"engineSeed":96018,"policySeed":106018,"finalStateSha256":"7ab74570aad4215baaad475591094f20b2d2636a8d31dd5f58b0647e828f46cb","replayed":true},{"sample":3,"engineSeed":96019,"policySeed":106019,"finalStateSha256":"216b57078ec35ae6bac27e37ec817490d48995f29bd09cc946b2739c9af22d6a","replayed":true},{"sample":4,"engineSeed":96020,"policySeed":106020,"finalStateSha256":"17fdd175088e73eb2117f5255a1162806f31fbc36bd827c13eae4f38282b4575","replayed":true},{"sample":5,"engineSeed":96021,"policySeed":106021,"finalStateSha256":"237a0b66c5f26934fcd7ee70308658000d5d4ec551618d66b3ca6652ab0f6da1","replayed":true},{"sample":6,"engineSeed":96022,"policySeed":106022,"finalStateSha256":"68905a6ed90251388f3b4ec5021840a3e72f1fbcce926b75747195678bafc05b","replayed":true},{"sample":7,"engineSeed":96023,"policySeed":106023,"finalStateSha256":"4c84adc6977579d784ae365f323b4f13e4a06d30b94df86bcdbc5d1418a80290","replayed":true},{"sample":8,"engineSeed":96024,"policySeed":106024,"finalStateSha256":"34e69572e7b6262401667fc1eb773f322bfadbc396891764f715b32c45189956","replayed":true},{"sample":9,"engineSeed":96025,"policySeed":106025,"finalStateSha256":"c6bbcf090095765fc934fea40eedbd45032220eacd322fe7d93964fd143f066d","replayed":true},{"sample":10,"engineSeed":96026,"policySeed":106026,"finalStateSha256":"fe9409f880f5ff30e617b1b89304d2eb6b067bf234c8e2a11b136974c02dd800","replayed":true},{"sample":11,"engineSeed":96027,"policySeed":106027,"finalStateSha256":"0a31bb394ca6ef0e87790b6ab19d16e771520026c1e6c46b8e8248fbc8ccfea5","replayed":true},{"sample":12,"engineSeed":96028,"policySeed":106028,"finalStateSha256":"a0dbb24fca1926795a324533e53fcb9b7f4bba027acf6b2d58528ba3fe110a47","replayed":true},{"sample":13,"engineSeed":96029,"policySeed":106029,"finalStateSha256":"ca417ddb3380d8534d1f2d1712fce663cce5d499f206a7f105df3ed7a792c5f3","replayed":true},{"sample":14,"engineSeed":96030,"policySeed":106030,"finalStateSha256":"c87a41d50b029ed76a5e09dad8188cc3d8a78116046f30b4b64ed7369a44638e","replayed":true},{"sample":15,"engineSeed":96031,"policySeed":106031,"finalStateSha256":"66356b7ca2f224cffede30e1a58c482f9f11069e54ab8aefc65c3563886452c7","replayed":true}],"rawBytes":7345754,"sha256":"af0011f6a81c383658c303b5a2fcbe1ca81995e32140d1af5cfa03bf8633f5a6"},
+    "A-outlet-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7043690900,"enumerationNs":1835374200,"processNs":2489410200,"traceReplayNs":2651445900,"heapPeakBytes":851181720,"samplesStarted":16,"accepted":8164,"submitted":8164,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96032,"policySeed":106032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":16.333333333333332,"fanaticsEntered":13,"cutthroatsEntered":0,"outletOffered":13,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":13,"outletActions":22,"paidDeaths":22,"paidWithStandingPayoff":0,"paidThenFizzled":2,"selfTargetedFizzles":2,"attackedBeforePayment":0,"paidWithoutDamage":2,"outletDamage":20,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":8,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":96032,"policySeed":106032,"finalStateSha256":"ce61594a379a4079ccf5505105dd23cd4b30f7f49bf7a313c659fa8d70754e52","replayed":true},{"sample":1,"engineSeed":96033,"policySeed":106033,"finalStateSha256":"f55447816b0c525a24716e56dbe31902e82d6f3d09364f197d194e26d2c64324","replayed":true},{"sample":2,"engineSeed":96034,"policySeed":106034,"finalStateSha256":"85ad20ab177258422f7d8c454a89f4532d2fbb1b011f27fd7e4a9adb11de6425","replayed":true},{"sample":3,"engineSeed":96035,"policySeed":106035,"finalStateSha256":"0fec2a684f0c6d7f3087abc0009319f0a59ecae75a8c4a5997d85a402af50cf4","replayed":true},{"sample":4,"engineSeed":96036,"policySeed":106036,"finalStateSha256":"957bab398700d40cef58a65185e9b90c6f8027b6292d22920e2a672f1122df42","replayed":true},{"sample":5,"engineSeed":96037,"policySeed":106037,"finalStateSha256":"20c25847b2cf28f5d4fdad2ba88070ab4d3fcca0b8ec5c7a0c7a6aff941639ac","replayed":true},{"sample":6,"engineSeed":96038,"policySeed":106038,"finalStateSha256":"f1e570381ae464ba0f2d6fe32760c62a56439a6238ba4fad63d9391efde23398","replayed":true},{"sample":7,"engineSeed":96039,"policySeed":106039,"finalStateSha256":"930998b7a3828348f58588a961c64bf84743c7d70ce2badbb33932df2d13180a","replayed":true},{"sample":8,"engineSeed":96040,"policySeed":106040,"finalStateSha256":"57f01a070c1424ba134956482b6e13a2bd76464ec70ae870d73fc57db0bd1f13","replayed":true},{"sample":9,"engineSeed":96041,"policySeed":106041,"finalStateSha256":"9a0766a9f26cdbcc859f9401ac2c2b9c6e1e5d9da378cb11f768dbd295df4f05","replayed":true},{"sample":10,"engineSeed":96042,"policySeed":106042,"finalStateSha256":"e6b1c4ea27005812e2813be0de28f8f10c72c3fa05e1bc745b9267b0a7020712","replayed":true},{"sample":11,"engineSeed":96043,"policySeed":106043,"finalStateSha256":"c222bfd3da013bb65847c5083af702571b19012b635c801e4231d3a66e34ba5c","replayed":true},{"sample":12,"engineSeed":96044,"policySeed":106044,"finalStateSha256":"e4a008243afa8ef2bcb80f66fff5bb507f2309952dbb95663d13c27cd5e1ef0e","replayed":true},{"sample":13,"engineSeed":96045,"policySeed":106045,"finalStateSha256":"26a3a3f79f5075f8ed79ec744c1ef3b264fe65ca8f7024c70d7c3be5c1bc0184","replayed":true},{"sample":14,"engineSeed":96046,"policySeed":106046,"finalStateSha256":"bf7cbae3ceac4a9bf7460b511b5fe544445bc8ba39aca774a3d54e6d15a10639","replayed":true},{"sample":15,"engineSeed":96047,"policySeed":106047,"finalStateSha256":"0ff0ac303857a3dbe8a45aa23648ebaee3d004ffe952b2b6ac50fe6cc160d343","replayed":true}],"rawBytes":7683396,"sha256":"2a20f38b2a6c43d7af6e13a3ccc2a5565f0fad31be2dbbbc66bd2d0cb2d12db6"},
+    "A-payoff-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":8863119700,"enumerationNs":2260722300,"processNs":3129349300,"traceReplayNs":3374348100,"heapPeakBytes":813909664,"samplesStarted":16,"accepted":8169,"submitted":8169,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96000,"policySeed":106000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":14.333333333333334,"fanaticsEntered":0,"cutthroatsEntered":10,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":19,"payoffPairs":19,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":3,"replays":[{"sample":0,"engineSeed":96000,"policySeed":106000,"finalStateSha256":"23e6051a6598cba39bfd8547d2ea92edbd406f1f3e4241ee871a21683833fe6e","replayed":true},{"sample":1,"engineSeed":96001,"policySeed":106001,"finalStateSha256":"081e0f7381fdbcec737c387a89a892fbd80aa86f521e481ea80d18546d089562","replayed":true},{"sample":2,"engineSeed":96002,"policySeed":106002,"finalStateSha256":"a69af5b8ca3050d59cec8dcde684451837bc6082bacef20c9668418174a58056","replayed":true},{"sample":3,"engineSeed":96003,"policySeed":106003,"finalStateSha256":"b639e47c8828724e76171695887cc64990b8fcea64631d6809d9150c2fdd58d5","replayed":true},{"sample":4,"engineSeed":96004,"policySeed":106004,"finalStateSha256":"6a0ed0718958fda43dfd93154a4118fd273894f393ff54872517db21e0bcd397","replayed":true},{"sample":5,"engineSeed":96005,"policySeed":106005,"finalStateSha256":"ef930d28cca87137ed2d2a98e9efca884f8b17f0dece5a17a4fe91b1479add0e","replayed":true},{"sample":6,"engineSeed":96006,"policySeed":106006,"finalStateSha256":"40ad3a553bc1f63979fd7658dc671be65a192a8e9c5e7223a6ea2cce31e59614","replayed":true},{"sample":7,"engineSeed":96007,"policySeed":106007,"finalStateSha256":"e84ce8722127d2a4d0dfe695e88bec5a9e1beb133a83df6bfc7b2d3394e12320","replayed":true},{"sample":8,"engineSeed":96008,"policySeed":106008,"finalStateSha256":"ade9f9f92cfdfd0354a834c6d6ff0fb4b758394e4b435a3a0bd2d00b60b5a62b","replayed":true},{"sample":9,"engineSeed":96009,"policySeed":106009,"finalStateSha256":"2e61d141793544c0da5886ca366954aebabd723cf16990ed3cfdc91fb899d67c","replayed":true},{"sample":10,"engineSeed":96010,"policySeed":106010,"finalStateSha256":"8b66543a2f9e523f72208b664b2a55f34e4fae454036c1f6843a07b2f2eb7046","replayed":true},{"sample":11,"engineSeed":96011,"policySeed":106011,"finalStateSha256":"e2787cf6641f3c3b47028f1f91b1aaff73bc8bf3df4a34f736662e93633000cc","replayed":true},{"sample":12,"engineSeed":96012,"policySeed":106012,"finalStateSha256":"02728c8b019007c18f5410b842ac57de8126d4c929f6b4963df160cf77e3da44","replayed":true},{"sample":13,"engineSeed":96013,"policySeed":106013,"finalStateSha256":"3152f0df4e397e69847a9d097f392c8684b927e91c0a55c26e1915c68ab3ee27","replayed":true},{"sample":14,"engineSeed":96014,"policySeed":106014,"finalStateSha256":"2e1ef94c1d1ba7f12824bc1e08e97c18ac6912202e7d2d10ed5b2712d4affa47","replayed":true},{"sample":15,"engineSeed":96015,"policySeed":106015,"finalStateSha256":"f65c2bd620ccf33dae5226a5abd97c73ae31185eb344be6717a5db00404a621a","replayed":true}],"rawBytes":7638976,"sha256":"158ee6a4deb5783d58fbb620ae10b9ccff583c2881c52e9ff18081784e83be1e"},
+    "A-payoff-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6905512500,"enumerationNs":1788030500,"processNs":2393831400,"traceReplayNs":2658368000,"heapPeakBytes":834094344,"samplesStarted":16,"accepted":7989,"submitted":7989,"stops":{"TURN_LIMIT":14,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"terminalWinners":{},"request":{"engineSeed":96016,"policySeed":106016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":14,"horizonSeat2Mean":14.642857142857142,"fanaticsEntered":0,"cutthroatsEntered":11,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":18,"payoffPairs":18,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":96016,"policySeed":106016,"finalStateSha256":"9365b46704477ce4ed6f1ae37fef993651ca30b909b94c76c88a09b0049f54a0","replayed":true},{"sample":1,"engineSeed":96017,"policySeed":106017,"finalStateSha256":"90a2a0f04f6fbe9ab1b37777414b63e91ac0072cf34d62955240e97dce5a5013","replayed":true},{"sample":2,"engineSeed":96018,"policySeed":106018,"finalStateSha256":"dd349aad9061b2eb8408b2a98d1aa3e30b1e057046d91ce8fd4e941d712e4569","replayed":true},{"sample":3,"engineSeed":96019,"policySeed":106019,"finalStateSha256":"d99aa88dce05e001ddec4735050e7a8e3ab12b02f13f2f40e27099db903a5710","replayed":true},{"sample":4,"engineSeed":96020,"policySeed":106020,"finalStateSha256":"523431f40ee6c18295497467cc8a850eb7eb595243db281a5ad431769618823c","replayed":true},{"sample":5,"engineSeed":96021,"policySeed":106021,"finalStateSha256":"2646bb3f606176bfb7c6d756ec00b2ff011507e62b55edce95c57617c6da2b28","replayed":true},{"sample":6,"engineSeed":96022,"policySeed":106022,"finalStateSha256":"dec92a26d887a912fa36276bdf9a51eb3f7c93d0ab8cdf65e6c38a04f1ca20cb","replayed":true},{"sample":7,"engineSeed":96023,"policySeed":106023,"finalStateSha256":"7c91b8d414536097c0aea105aec31b1fb59c7d1a4539e8a9e6a8b66ee75b6b62","replayed":true},{"sample":8,"engineSeed":96024,"policySeed":106024,"finalStateSha256":"ce022ac73833824b35e5a8d6fdf7f96198ad55705c2cb6a2bc516ca3933e2a02","replayed":true},{"sample":9,"engineSeed":96025,"policySeed":106025,"finalStateSha256":"2949ab5ea01cbb5bf01219cf095d3a742496e72d9019b35ff406937fa789129f","replayed":true},{"sample":10,"engineSeed":96026,"policySeed":106026,"finalStateSha256":"9098b14326a13c0d922590d58e8d9f73bdd251a161501cb27998bc7561285d21","replayed":true},{"sample":11,"engineSeed":96027,"policySeed":106027,"finalStateSha256":"8b63043f2414875ee8594a4ce513d472f219de01479f73db4f92a4fd1e347b82","replayed":true},{"sample":12,"engineSeed":96028,"policySeed":106028,"finalStateSha256":"52621df388bf000a74e5853645b9c40402ab151d1da4f8cb1bd0002342f8d03a","replayed":true},{"sample":13,"engineSeed":96029,"policySeed":106029,"finalStateSha256":"e46daaf20ff96fcfb34429b84acfc30a9926bcbc0fa7bb7edf58b483f1de4ab3","replayed":true},{"sample":14,"engineSeed":96030,"policySeed":106030,"finalStateSha256":"ef213d6674d308f56342cd98c3807da62f6510c862866d2271990652627203a2","replayed":true},{"sample":15,"engineSeed":96031,"policySeed":106031,"finalStateSha256":"f1cab5ba4de21e6f7d91829560ee1311b775fb4ed6db8adeaedb6b7c93965913","replayed":true}],"rawBytes":7408170,"sha256":"06be434075f28803cc5bcef7ee3ec15bd90f2888400691479eb38e4d920da91f"},
+    "A-payoff-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7141485600,"enumerationNs":1855636700,"processNs":2493645100,"traceReplayNs":2726352200,"heapPeakBytes":851041392,"samplesStarted":16,"accepted":8259,"submitted":8259,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":96032,"policySeed":106032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":14.666666666666666,"fanaticsEntered":0,"cutthroatsEntered":12,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":16,"payoffPairs":16,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":96032,"policySeed":106032,"finalStateSha256":"30b4fe7d94beddb5002edaf7a20f1990faec2eadb307cea46cf28418879bc5ab","replayed":true},{"sample":1,"engineSeed":96033,"policySeed":106033,"finalStateSha256":"e30e42007ba34cb730bf3c130c5250c6687aabb91989f2df5a68eedcc442928d","replayed":true},{"sample":2,"engineSeed":96034,"policySeed":106034,"finalStateSha256":"e4d9dd903ea395c966279528bfa086362d77ec94eafaf495d233ebc4e58e8cc2","replayed":true},{"sample":3,"engineSeed":96035,"policySeed":106035,"finalStateSha256":"cf5647497244046cf861872dcbd70c06fe6134d4496eb3aa017952b1e6526f8a","replayed":true},{"sample":4,"engineSeed":96036,"policySeed":106036,"finalStateSha256":"8e384195e41e518b90bcbcb43937f4a1533e83d636eb92f0e9e11c6f69d8e03d","replayed":true},{"sample":5,"engineSeed":96037,"policySeed":106037,"finalStateSha256":"03b0c9c871e4611daaafecae660c6f7256e8d9144961ea47133b3df711452c88","replayed":true},{"sample":6,"engineSeed":96038,"policySeed":106038,"finalStateSha256":"206c57b0a3007bf45731db852a2d3f919ea7e720d4739fde35f72efaade68b9d","replayed":true},{"sample":7,"engineSeed":96039,"policySeed":106039,"finalStateSha256":"72bbc62f772c2fe0fd239ef1e31cb36b74333db62030a5c5cedb740b35bd078e","replayed":true},{"sample":8,"engineSeed":96040,"policySeed":106040,"finalStateSha256":"e93992b11a4e87106144f74e7710efd1d346844d8637ca8aaa36a93e4dda3f6b","replayed":true},{"sample":9,"engineSeed":96041,"policySeed":106041,"finalStateSha256":"4ab149dd42aa6a433cac4615c9c4c655bb2abf1fa765c78149e244ed4b500aed","replayed":true},{"sample":10,"engineSeed":96042,"policySeed":106042,"finalStateSha256":"e27a4ae71a3ee6fb15182d448d82a3b2283260fad02e02a3422503c033f22dda","replayed":true},{"sample":11,"engineSeed":96043,"policySeed":106043,"finalStateSha256":"87e2cfd554f252595f8aac623d575cbcf9330c00b197a421df61f383ec5d242b","replayed":true},{"sample":12,"engineSeed":96044,"policySeed":106044,"finalStateSha256":"af46b05d7c24b01db3cb0b1fd2757148f0cf4b01e25290447656555522353f25","replayed":true},{"sample":13,"engineSeed":96045,"policySeed":106045,"finalStateSha256":"1b5ba65616ed8a14f2c18e67d203a5fd228f35b118307b12ec201fb8ea25357d","replayed":true},{"sample":14,"engineSeed":96046,"policySeed":106046,"finalStateSha256":"826c8bc13c8569c638a029c2617d89d5c9ea43a2766311dd49b7e85bb2042bea","replayed":true},{"sample":15,"engineSeed":96047,"policySeed":106047,"finalStateSha256":"c341d95a2d172b4842c0c79a5fce8a02474e58820a18931197c20329149fb371","replayed":true}],"rawBytes":7715381,"sha256":"5928046927e5c91cb65b9bc2f3c4a5a090354b9ed52d46027a090c4cfd3dbb65"},
+    "B-both-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7646948800,"enumerationNs":2000440200,"processNs":2682863800,"traceReplayNs":2883812400,"heapPeakBytes":819984000,"samplesStarted":16,"accepted":7965,"submitted":7965,"stops":{"TURN_LIMIT":14,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"terminalWinners":{},"request":{"engineSeed":97000,"policySeed":107000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":14,"horizonSeat2Mean":15.357142857142858,"fanaticsEntered":16,"cutthroatsEntered":13,"outletOffered":16,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":16,"outletActions":29,"paidDeaths":29,"paidWithStandingPayoff":5,"paidThenFizzled":7,"selfTargetedFizzles":7,"attackedBeforePayment":0,"paidWithoutDamage":7,"outletDamage":22,"linkedParentStarts":3,"completedLinkStarts":3,"linkedPayoffPairs":5,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":24,"payoffPairs":24,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":3,"replays":[{"sample":0,"engineSeed":97000,"policySeed":107000,"finalStateSha256":"571e206da4bdc0a34a3740bfbd7de5009e4eb485500fd39725eb34e1aa11872e","replayed":true},{"sample":1,"engineSeed":97001,"policySeed":107001,"finalStateSha256":"a19266d0bba25cc03b9ab1cfa4b1f1a56292400d7e6bb210fc1b13c3d6426112","replayed":true},{"sample":2,"engineSeed":97002,"policySeed":107002,"finalStateSha256":"a2011f10ca1dc9976f5a7e4b0d5bbeb0e3fb056cfd7ba68651e6a7d2b403af63","replayed":true},{"sample":3,"engineSeed":97003,"policySeed":107003,"finalStateSha256":"711217e8f2e31228d3da40b5a100082629444bc47ba3f776dff31c756e3b7ff8","replayed":true},{"sample":4,"engineSeed":97004,"policySeed":107004,"finalStateSha256":"0221192ee5404d12157d7eff29f03766ff77c8b537849a4d8f1c331e1681ba60","replayed":true},{"sample":5,"engineSeed":97005,"policySeed":107005,"finalStateSha256":"f8ba3e6095b7fcbe094cccd1d6ea5207029f8774d3de2a1a6bfc7433f70370d7","replayed":true},{"sample":6,"engineSeed":97006,"policySeed":107006,"finalStateSha256":"b5b2b3a40fa9dd792f652849fe69dc7e54185562992a627f1dd4fec3fbdeffe0","replayed":true},{"sample":7,"engineSeed":97007,"policySeed":107007,"finalStateSha256":"f8b763439af2b805c5b33ab44c667e3045f1414607511d3c5440e7c44d776050","replayed":true},{"sample":8,"engineSeed":97008,"policySeed":107008,"finalStateSha256":"1e68735f391751103ecaebc0e211c83a4045a15fefe9aaceff5892dddfdcd256","replayed":true},{"sample":9,"engineSeed":97009,"policySeed":107009,"finalStateSha256":"e54deb1e7910acd379b2ada5fdc2186cad811fa1978f39454872d80f4ccbb756","replayed":true},{"sample":10,"engineSeed":97010,"policySeed":107010,"finalStateSha256":"494085c09bcdb4004dba9c857bff26c36407a5d4766db006a811144028d20416","replayed":true},{"sample":11,"engineSeed":97011,"policySeed":107011,"finalStateSha256":"a5f1d3dbd61b7f16b94e7630a1d57defca1f03b8df3329cb4f62a55b30ca0194","replayed":true},{"sample":12,"engineSeed":97012,"policySeed":107012,"finalStateSha256":"d11a7b91a58b5fc92aaf01a606a41936d9ba3dd85db32b2c6771d7fbe37eef82","replayed":true},{"sample":13,"engineSeed":97013,"policySeed":107013,"finalStateSha256":"00d0a67fa25fd24ff101f821072d575ef3f586d7e3b260673693640153a80f25","replayed":true},{"sample":14,"engineSeed":97014,"policySeed":107014,"finalStateSha256":"cf77f469ece773ba9d41d324f74a570b0eda7698c0821a2f3b41816c45bdd62f","replayed":true},{"sample":15,"engineSeed":97015,"policySeed":107015,"finalStateSha256":"0823841b77acb759601d965ed64d2103200c2b7250f52e2750b25ea9e874075f","replayed":true}],"rawBytes":7447800,"sha256":"ff7d3021fa39d51c31f2d931f153e63a2e141b11984b39a1ef472c4d1b569ab0"},
+    "B-both-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6820427300,"enumerationNs":1786438400,"processNs":2400968700,"traceReplayNs":2569431700,"heapPeakBytes":840638168,"samplesStarted":16,"accepted":8046,"submitted":8046,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":97016,"policySeed":107016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":14.266666666666667,"fanaticsEntered":14,"cutthroatsEntered":14,"outletOffered":14,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":14,"outletActions":19,"paidDeaths":19,"paidWithStandingPayoff":3,"paidThenFizzled":4,"selfTargetedFizzles":4,"attackedBeforePayment":0,"paidWithoutDamage":4,"outletDamage":15,"linkedParentStarts":3,"completedLinkStarts":3,"linkedPayoffPairs":5,"linkedDespiteFizzle":1,"ambiguousOutletLinks":0,"payoffTriggered":25,"payoffPairs":25,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":3,"replays":[{"sample":0,"engineSeed":97016,"policySeed":107016,"finalStateSha256":"59f83667f66c30690df7ed9269d990fc4ba0efec2e2278c395c3f4002d75d393","replayed":true},{"sample":1,"engineSeed":97017,"policySeed":107017,"finalStateSha256":"2ea827e285d12875ee867a6e03f0f9262c5dfd1150edde3becc4e4267d3be123","replayed":true},{"sample":2,"engineSeed":97018,"policySeed":107018,"finalStateSha256":"dab924b7f37b40e724b7a7c863b6194ef7f7a9e8753dd14a9dd56510c98f3a76","replayed":true},{"sample":3,"engineSeed":97019,"policySeed":107019,"finalStateSha256":"fb8e68144838fbf9b2022b5e99222358e21f32b9d220b818438d3ae339114627","replayed":true},{"sample":4,"engineSeed":97020,"policySeed":107020,"finalStateSha256":"6b4c33709b442825539275e256bfdb3e6a1447d5afb44ee761647cbbc1893793","replayed":true},{"sample":5,"engineSeed":97021,"policySeed":107021,"finalStateSha256":"0fc686de74fb2feeada206848b89514d86a3045024b5242001b93d4f1c3c1b2f","replayed":true},{"sample":6,"engineSeed":97022,"policySeed":107022,"finalStateSha256":"f3008fd7b2b0de9ab453c78a6e762d5973bdf27f23caa1ca5a41c3536004a97d","replayed":true},{"sample":7,"engineSeed":97023,"policySeed":107023,"finalStateSha256":"6e5703fb3444c2fb6367ee9f3f47200a68943cb6cd12167955a4ec01e6fc1872","replayed":true},{"sample":8,"engineSeed":97024,"policySeed":107024,"finalStateSha256":"636b269c4b5e59d70d5d99d64c7fe2f65c26bbdefc8f722a5aa1e2325a49f363","replayed":true},{"sample":9,"engineSeed":97025,"policySeed":107025,"finalStateSha256":"8d572e74f660fe6a67976ca3460df3f36f221887bcf2b6fb35c528888523d989","replayed":true},{"sample":10,"engineSeed":97026,"policySeed":107026,"finalStateSha256":"71b23b4c9fd99f3d6886dcfaac0486a1a023a640c2d2db56aa6dde4282e39615","replayed":true},{"sample":11,"engineSeed":97027,"policySeed":107027,"finalStateSha256":"d59f8a15e5c4f0751d78c28c3794b2d1c596b54713e20bee492458cd0ef2598e","replayed":true},{"sample":12,"engineSeed":97028,"policySeed":107028,"finalStateSha256":"cb30843604dd8105e86e48c15a890fd9300a3385913eeec21211d83388c2f62c","replayed":true},{"sample":13,"engineSeed":97029,"policySeed":107029,"finalStateSha256":"78273df912ce091009ab8527e0a4f2efb41d198fc314dcd9fedfc8faa34c4b60","replayed":true},{"sample":14,"engineSeed":97030,"policySeed":107030,"finalStateSha256":"b031310f44ef46e09737fdbfcb03428899ce6ffa89d50c87a340e921b1e70122","replayed":true},{"sample":15,"engineSeed":97031,"policySeed":107031,"finalStateSha256":"c9dca88cce11fa7e3a65bc9b04febd2824d8568d2e236c16e9ce641df20cb4a3","replayed":true}],"rawBytes":7525388,"sha256":"acd7d0b0e63f41859b16b8690ddea72b362c5496a9e3767376defc531538b952"},
+    "B-both-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7017500500,"enumerationNs":1849598600,"processNs":2466705300,"traceReplayNs":2635692400,"heapPeakBytes":857347736,"samplesStarted":16,"accepted":8169,"submitted":8169,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":97032,"policySeed":107032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":16,"horizonSeat2Mean":16.0625,"fanaticsEntered":15,"cutthroatsEntered":11,"outletOffered":15,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":15,"outletActions":29,"paidDeaths":29,"paidWithStandingPayoff":5,"paidThenFizzled":10,"selfTargetedFizzles":10,"attackedBeforePayment":0,"paidWithoutDamage":10,"outletDamage":19,"linkedParentStarts":5,"completedLinkStarts":5,"linkedPayoffPairs":6,"linkedDespiteFizzle":1,"ambiguousOutletLinks":0,"payoffTriggered":22,"payoffPairs":22,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":97032,"policySeed":107032,"finalStateSha256":"d43a695e6e3c776e3d0cb1d2268821ea854ccd48b0c257b150ede27ea4339adb","replayed":true},{"sample":1,"engineSeed":97033,"policySeed":107033,"finalStateSha256":"f5d5a3b7d585338551d0ebeecd12031320c9a222c4a3e27156a32793450d3840","replayed":true},{"sample":2,"engineSeed":97034,"policySeed":107034,"finalStateSha256":"79da1144313d52ac90b5832f6d2dcdb9dc6d5cfb378b98f7401c65f2308fdc8d","replayed":true},{"sample":3,"engineSeed":97035,"policySeed":107035,"finalStateSha256":"31cb2d78cd6b941e3bb910bab14829f443d41d09576ba35837399e61d98385d4","replayed":true},{"sample":4,"engineSeed":97036,"policySeed":107036,"finalStateSha256":"9ecf68187c1fcf16a01ac497696e9f5ebe3a5b296240fa2099ecaea72b216383","replayed":true},{"sample":5,"engineSeed":97037,"policySeed":107037,"finalStateSha256":"7f7fe7dadacdf12424eb6fe0984a4ab0edc5c81f0a3aa685126e41729633fc4c","replayed":true},{"sample":6,"engineSeed":97038,"policySeed":107038,"finalStateSha256":"8eb6b9f7a8f75bc170a79bedb98e318c62d5316001c9f9a59c2b9fd079f729cd","replayed":true},{"sample":7,"engineSeed":97039,"policySeed":107039,"finalStateSha256":"e83b773ae28c72d94a8d85707a1cf0fc4e69947e691874a23f61d0d147d84efb","replayed":true},{"sample":8,"engineSeed":97040,"policySeed":107040,"finalStateSha256":"fcaa2cddac794eac2e9b0349e62c55e0049df1d5488b1a524187b0bcb342f6e5","replayed":true},{"sample":9,"engineSeed":97041,"policySeed":107041,"finalStateSha256":"a9d8678f3a335b78a2458bb195887a678a64815d235433364a8ca038b4032529","replayed":true},{"sample":10,"engineSeed":97042,"policySeed":107042,"finalStateSha256":"708d5a1324fc3fa910a971adc65e24acea24c1ed51c06ebc66675297b539301c","replayed":true},{"sample":11,"engineSeed":97043,"policySeed":107043,"finalStateSha256":"b60fe4dd87e15c7f3b4ce5ac01bf61499cee2660716433353507c70f97396180","replayed":true},{"sample":12,"engineSeed":97044,"policySeed":107044,"finalStateSha256":"ce7c88a039bc536a1840144ab3a197f58d9a6c645e2ed6e0019f34c56d5e03c4","replayed":true},{"sample":13,"engineSeed":97045,"policySeed":107045,"finalStateSha256":"eecab809b53baab97262a44a84e1ec92c419d7b79501b764753fef540c09937f","replayed":true},{"sample":14,"engineSeed":97046,"policySeed":107046,"finalStateSha256":"64c5c417edf805b75caeb3feb32c2746f5978dfcdc2838b3b028d5f5b20279c7","replayed":true},{"sample":15,"engineSeed":97047,"policySeed":107047,"finalStateSha256":"7847199e1aa529af8838c58dc8b0a44ece44bc1d79aa0977e9907211c57dc798","replayed":true}],"rawBytes":7594883,"sha256":"804c6ef5d6e152e202461d190458c57d09a0661c16024a8ffc2b28f80e0c72e5"},
+    "B-neither-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7151083700,"enumerationNs":1845941500,"processNs":2539930400,"traceReplayNs":2699203700,"heapPeakBytes":827224032,"samplesStarted":16,"accepted":8118,"submitted":8118,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":97000,"policySeed":107000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":13,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":12,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":97000,"policySeed":107000,"finalStateSha256":"a02d263309c9aa8064a667ef7ea67157af0b01b52ec9905dddd324700d9cad4b","replayed":true},{"sample":1,"engineSeed":97001,"policySeed":107001,"finalStateSha256":"d6b8a78134fe4f09ea0531a0b563315f99085c2106deced38caecf57b9980a04","replayed":true},{"sample":2,"engineSeed":97002,"policySeed":107002,"finalStateSha256":"321b6d02a8822e1d60cc5cdc0d8f60dba6be9ccf5423793a2d3572050bd73627","replayed":true},{"sample":3,"engineSeed":97003,"policySeed":107003,"finalStateSha256":"92ad0b1a0d015362ded94c70d16e1020691d84838e09107842e8948e6482932b","replayed":true},{"sample":4,"engineSeed":97004,"policySeed":107004,"finalStateSha256":"d7126bf4c24303a4ee963f76e29dd092e8cee37c812ed93ca4968e1667f62e9d","replayed":true},{"sample":5,"engineSeed":97005,"policySeed":107005,"finalStateSha256":"ea8447c4ebf0f73032cef0d1b73d78e7da920ae4dd94071dd0a709df1dc0afd6","replayed":true},{"sample":6,"engineSeed":97006,"policySeed":107006,"finalStateSha256":"6423cf8a3c1df5456ffcddda86fd4992c74c3e6b84610351d5d0309c2d03e0da","replayed":true},{"sample":7,"engineSeed":97007,"policySeed":107007,"finalStateSha256":"0eca54f388d5370c39fc485a3f27dea9ffd0a228f4ee0a10f219d128d7b4cd27","replayed":true},{"sample":8,"engineSeed":97008,"policySeed":107008,"finalStateSha256":"f940fbf46288609fe387e67e864b1d5901aaebdb3191b346f2624b6b2b360f8c","replayed":true},{"sample":9,"engineSeed":97009,"policySeed":107009,"finalStateSha256":"445d42e171b14e6fb52f6590a6a2b31318e4131f266d1f4908549377c58cf37d","replayed":true},{"sample":10,"engineSeed":97010,"policySeed":107010,"finalStateSha256":"59d36f5e413e5debca9aab7e523ba90cb20ca62c2440cd5d264adf11e47a2d5a","replayed":true},{"sample":11,"engineSeed":97011,"policySeed":107011,"finalStateSha256":"7b766954eaa666d6f4dae9de87b1159bd0a904ead95c674bd0f630f719e046ba","replayed":true},{"sample":12,"engineSeed":97012,"policySeed":107012,"finalStateSha256":"b33156f802a859558a090dd19c990d3d86c79f1aac83f3ac3062acebb82886a3","replayed":true},{"sample":13,"engineSeed":97013,"policySeed":107013,"finalStateSha256":"2842987e7545e62f5b17082cce62ecf51809e73d961c2e3de8781f1496ab9cb7","replayed":true},{"sample":14,"engineSeed":97014,"policySeed":107014,"finalStateSha256":"25c2d84aaa9b89ff3322dca26f5ed671435c514b1eccbf104288fa8c8a9f9aee","replayed":true},{"sample":15,"engineSeed":97015,"policySeed":107015,"finalStateSha256":"6b28abbe17039abdd8455a11e8dc398b6513b5d6e07d181fc02c6599b0c65710","replayed":true}],"rawBytes":7664169,"sha256":"5105403048982302c5291f1770970126ee0f2e7998ec47d1e03754a4e4400b95"},
+    "B-neither-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7392178000,"enumerationNs":1902167500,"processNs":2598126200,"traceReplayNs":2824896500,"heapPeakBytes":847296536,"samplesStarted":16,"accepted":8329,"submitted":8329,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":97016,"policySeed":107016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":16,"horizonSeat2Mean":14.375,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":9,"causeLinkedBeyondPrediction":0,"replays":[{"sample":0,"engineSeed":97016,"policySeed":107016,"finalStateSha256":"58edc4244fdf6ca90082c9b68ebed1a963a7194908160fb8af858bd58698d682","replayed":true},{"sample":1,"engineSeed":97017,"policySeed":107017,"finalStateSha256":"3707133e329604b5066d80a5fe02e6058063c2b8c2163bc53cfd4dcb695ff74b","replayed":true},{"sample":2,"engineSeed":97018,"policySeed":107018,"finalStateSha256":"c112ead0d3d1e770206fffd3efaa758d26a2ea1fca3873da7004a3794b7faa3b","replayed":true},{"sample":3,"engineSeed":97019,"policySeed":107019,"finalStateSha256":"cfd3d2ac7e5e250ad802ecb8ff54d327aed1d54db5b4c7ef422f5cb400a9e577","replayed":true},{"sample":4,"engineSeed":97020,"policySeed":107020,"finalStateSha256":"f9e5cdc66de3f3a4e0c9c86780d922a192492ee06a1d45a5ffd7c8c8af15772c","replayed":true},{"sample":5,"engineSeed":97021,"policySeed":107021,"finalStateSha256":"18a3ef3b2c4a565963434e941cd5e138f73de06caf0d8e0832f60b07126b785b","replayed":true},{"sample":6,"engineSeed":97022,"policySeed":107022,"finalStateSha256":"9684c43b7892e09dd39722e32dab8d57da605bc6ee1000fb33c587fe8ebd2031","replayed":true},{"sample":7,"engineSeed":97023,"policySeed":107023,"finalStateSha256":"030bdb33078be36d0d7d4d25eca79c93490ff7e2ff1e8697d991b6f5f1cab2f1","replayed":true},{"sample":8,"engineSeed":97024,"policySeed":107024,"finalStateSha256":"778c119cb9f423710bf4dd9b75cd0086f53b475aa7438852e01ac22ad37bcf98","replayed":true},{"sample":9,"engineSeed":97025,"policySeed":107025,"finalStateSha256":"b1e17d06a9aa6d2291a57cafa07c9aa6361099a574397e1b07951319ea448c22","replayed":true},{"sample":10,"engineSeed":97026,"policySeed":107026,"finalStateSha256":"73875d091d4333f63ef812d98de99173524d25e35249230fdf434dc8a33588b1","replayed":true},{"sample":11,"engineSeed":97027,"policySeed":107027,"finalStateSha256":"d039e9334f1138a611a082d5f5926f2ce08a30c25fe7abc4378a4a24d22c546c","replayed":true},{"sample":12,"engineSeed":97028,"policySeed":107028,"finalStateSha256":"a33c30da931e875fc8f255e3e785dd0d1602f93ea8800e29ded7cd92e4196f89","replayed":true},{"sample":13,"engineSeed":97029,"policySeed":107029,"finalStateSha256":"d985150d57ae298158e08ee3d355432c6354c7e7354f09eb31b05a16656188bd","replayed":true},{"sample":14,"engineSeed":97030,"policySeed":107030,"finalStateSha256":"086e1896bf991137f9947b089940ef2850bcef14df23d9d03b807f0cf2818cdf","replayed":true},{"sample":15,"engineSeed":97031,"policySeed":107031,"finalStateSha256":"c978f448990f634428661ff3e5712606157038c5e3a80f6168d121a2077db278","replayed":true}],"rawBytes":7998148,"sha256":"54277d66d42aea1cd27e26cbe9643a9badf49af4c96b451c2d794ee9b432b473"},
+    "B-neither-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6842928600,"enumerationNs":1792531000,"processNs":2389437900,"traceReplayNs":2597213500,"heapPeakBytes":862899448,"samplesStarted":16,"accepted":7960,"submitted":7960,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":97032,"policySeed":107032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":13.866666666666667,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":9,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":97032,"policySeed":107032,"finalStateSha256":"3bea2dfb3ef8d8f433acd0655a0ac084f698f3f39810a66eb6961e27df584505","replayed":true},{"sample":1,"engineSeed":97033,"policySeed":107033,"finalStateSha256":"6c07bb94cff80bec298a9009a93c2eac4941dc3b60b32e9490c078ace1e9ff71","replayed":true},{"sample":2,"engineSeed":97034,"policySeed":107034,"finalStateSha256":"bc3a5d9d23c5480dfc8330983fd28f0cd6e42a38c61f06be30240742a38c3ac4","replayed":true},{"sample":3,"engineSeed":97035,"policySeed":107035,"finalStateSha256":"89438f9c7a1180f5eb6913944b8913472d28a59cd8db7fc88dee0289fbd3b7e1","replayed":true},{"sample":4,"engineSeed":97036,"policySeed":107036,"finalStateSha256":"6ae88a18520d430ff45bb2a76d18405468bc42cf9130e7668026d9146443bebd","replayed":true},{"sample":5,"engineSeed":97037,"policySeed":107037,"finalStateSha256":"7494f1134faf3e7f3c829f8b6a63db025ecb0c8bd94f905db1057bbd856b8ac4","replayed":true},{"sample":6,"engineSeed":97038,"policySeed":107038,"finalStateSha256":"2b4582893b63dba3e88d9a70e20ed56021911fa622df74be40716fbeff69fdca","replayed":true},{"sample":7,"engineSeed":97039,"policySeed":107039,"finalStateSha256":"60f6b24f2bff5cb604c41593d566f2b5c2ee9558321c654ea6fdfadd37fa9dea","replayed":true},{"sample":8,"engineSeed":97040,"policySeed":107040,"finalStateSha256":"2c42289a879e9351da9eae5bf3eba02d822a6326dda5367eef367cca8df73cb0","replayed":true},{"sample":9,"engineSeed":97041,"policySeed":107041,"finalStateSha256":"8105052247b0b1afe10cf6a58ebc628cdfd88d9e55589833978fde926cb5f503","replayed":true},{"sample":10,"engineSeed":97042,"policySeed":107042,"finalStateSha256":"1c8e4e6aa42a7873ab52c7bcbaf7d603bc5b7cda1e993937f1a619ccd61125a2","replayed":true},{"sample":11,"engineSeed":97043,"policySeed":107043,"finalStateSha256":"aedc0a03c7a38e797db5576d86474014fcb150fb9e823adc6da9666accda7b3c","replayed":true},{"sample":12,"engineSeed":97044,"policySeed":107044,"finalStateSha256":"24e9e5fb549c9cc629e84c05581c169b9c505a41b09b73128d3b70da8a875497","replayed":true},{"sample":13,"engineSeed":97045,"policySeed":107045,"finalStateSha256":"7b6c876a13e3973183aab6e7ab9a4114118ab1fa233838a11eead48376f3ab07","replayed":true},{"sample":14,"engineSeed":97046,"policySeed":107046,"finalStateSha256":"17d490dd7636ca17b2f2d367bce4755570f2a84aefc7d7d42694e76766d0011a","replayed":true},{"sample":15,"engineSeed":97047,"policySeed":107047,"finalStateSha256":"cc017609be57f10dd64c05423745ba2fa0964a058c0f74d4a51b387b52803e41","replayed":true}],"rawBytes":7489007,"sha256":"c60cfcac07d64b81a5bee8c7c30ee1a0de846e3d7764bfe220786df3013a17a1"},
+    "B-outlet-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7077714500,"enumerationNs":1823982700,"processNs":2496424700,"traceReplayNs":2688147300,"heapPeakBytes":826331560,"samplesStarted":16,"accepted":7907,"submitted":7907,"stops":{"TURN_LIMIT":14,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"terminalWinners":{},"request":{"engineSeed":97000,"policySeed":107000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":14,"horizonSeat2Mean":16.285714285714285,"fanaticsEntered":16,"cutthroatsEntered":0,"outletOffered":16,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":16,"outletActions":29,"paidDeaths":29,"paidWithStandingPayoff":0,"paidThenFizzled":7,"selfTargetedFizzles":7,"attackedBeforePayment":0,"paidWithoutDamage":7,"outletDamage":22,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":9,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":97000,"policySeed":107000,"finalStateSha256":"6d126c944ae3eb7f01497b1415e88df22cac276752116c5eca14fcf46387a097","replayed":true},{"sample":1,"engineSeed":97001,"policySeed":107001,"finalStateSha256":"4000c5cc7d311237cc46597242fd9fad932164ce06748a7a133b68c949963388","replayed":true},{"sample":2,"engineSeed":97002,"policySeed":107002,"finalStateSha256":"7191e75feadb1fbd47e32bab6ce992c957291ccc8779455dbc4b5ea396e12117","replayed":true},{"sample":3,"engineSeed":97003,"policySeed":107003,"finalStateSha256":"a73438d445bf6536cb29be945506d02727bfd1cd458d80e4429fb0edbc8a726b","replayed":true},{"sample":4,"engineSeed":97004,"policySeed":107004,"finalStateSha256":"9b6ae02365e456ef86d2ac22054ddf64068fe3aa7142a400cba8d818971f98a5","replayed":true},{"sample":5,"engineSeed":97005,"policySeed":107005,"finalStateSha256":"43de0541c02ce9bc2a83e86b15268de57e4913a4c4515db2e2303a56206a28af","replayed":true},{"sample":6,"engineSeed":97006,"policySeed":107006,"finalStateSha256":"a637651f8c3c469742f42376452f2b2aa512ef5bbffd37728e88deccad6af117","replayed":true},{"sample":7,"engineSeed":97007,"policySeed":107007,"finalStateSha256":"295b967e80d4b52e1dcead9bf1059ce09a5334b611cefc0c306586f0102a4b87","replayed":true},{"sample":8,"engineSeed":97008,"policySeed":107008,"finalStateSha256":"81d188047102b1e502c2bbbaddfd3c31e248ae11970666ad16babc1918b998b9","replayed":true},{"sample":9,"engineSeed":97009,"policySeed":107009,"finalStateSha256":"efae80dfed238eb9f666fc09f32e94454a5eb006fc475ee9b32d076c49c88dba","replayed":true},{"sample":10,"engineSeed":97010,"policySeed":107010,"finalStateSha256":"10be0bb223c431f758917b746723c190e6e4f81dc6c7eeee684569f97aeaee40","replayed":true},{"sample":11,"engineSeed":97011,"policySeed":107011,"finalStateSha256":"9e9db6d7a6990be161db785f6ba94e5ac0b0b66f733b35fe88fc17e5add8e1a6","replayed":true},{"sample":12,"engineSeed":97012,"policySeed":107012,"finalStateSha256":"f076933bac15b3d57ee4c6b234f45e215a0313f69af635c73b1703d5c7ea1ea4","replayed":true},{"sample":13,"engineSeed":97013,"policySeed":107013,"finalStateSha256":"7a9d3597a57caf9cc52baa600e16ddfea9139879e43c4617a844e6d26072dbab","replayed":true},{"sample":14,"engineSeed":97014,"policySeed":107014,"finalStateSha256":"d84b3e9ab36419f4a44ddfcfdf3ed1a23d3250f73b168679f307cc839bfc6af0","replayed":true},{"sample":15,"engineSeed":97015,"policySeed":107015,"finalStateSha256":"89bc4be0b990bffe37f5a26472ae4686df12cf231dc160720eed7d96ded1d680","replayed":true}],"rawBytes":7391571,"sha256":"1b60f3eef2af357929bf6fbaeb26a806993ea8e47c43bcb23cdc31afe8ced2ae"},
+    "B-outlet-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6778602100,"enumerationNs":1766133700,"processNs":2384704600,"traceReplayNs":2564603700,"heapPeakBytes":849269848,"samplesStarted":16,"accepted":7996,"submitted":7996,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":97016,"policySeed":107016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":15.4,"fanaticsEntered":14,"cutthroatsEntered":0,"outletOffered":14,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":14,"outletActions":19,"paidDeaths":19,"paidWithStandingPayoff":0,"paidThenFizzled":4,"selfTargetedFizzles":4,"attackedBeforePayment":0,"paidWithoutDamage":4,"outletDamage":15,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":8,"causeLinkedBeyondPrediction":3,"replays":[{"sample":0,"engineSeed":97016,"policySeed":107016,"finalStateSha256":"02759a941bbe0bb3cf2b49e4264e0d3d9b4149b3eca849caa53cafd88d4a1cd4","replayed":true},{"sample":1,"engineSeed":97017,"policySeed":107017,"finalStateSha256":"52c9316e7daae19c1c30458dea24eb642ae0a02e5580c6ad4e1e1941c858c4fd","replayed":true},{"sample":2,"engineSeed":97018,"policySeed":107018,"finalStateSha256":"fa2c6f951fa5cb579aeceb75cbd55df1205aaef9d8525641659f338db5fc2d24","replayed":true},{"sample":3,"engineSeed":97019,"policySeed":107019,"finalStateSha256":"6141e1f497c27d5374c9bd42cd7763cdf4fe377a39e3b8461ba830a673018a3f","replayed":true},{"sample":4,"engineSeed":97020,"policySeed":107020,"finalStateSha256":"559ef611852bfdacd766075496da3ae13afadc5be1fd568fa4ba1a5ff8466fe3","replayed":true},{"sample":5,"engineSeed":97021,"policySeed":107021,"finalStateSha256":"1a2d51231b2a082c9b29c4d30455a56c310e20ed6908e7bda8e730e0710efaea","replayed":true},{"sample":6,"engineSeed":97022,"policySeed":107022,"finalStateSha256":"9e414cbe8ea35bc922c3883eb144828f9611aad7fab31c15c0d19431dc3b5d55","replayed":true},{"sample":7,"engineSeed":97023,"policySeed":107023,"finalStateSha256":"5ddbbb5e0fd9867e097fc741576fc15fcc62e4e66a9a83b2cb5a5659e4997da6","replayed":true},{"sample":8,"engineSeed":97024,"policySeed":107024,"finalStateSha256":"c583f7fa402af7d8b10456e64ffbc486c3439458ef80509cec91e9a5510ec509","replayed":true},{"sample":9,"engineSeed":97025,"policySeed":107025,"finalStateSha256":"ec05fef7c3ca5d946218082b20acd4b015551c4988888a78d2cc75e7c6ef1f4a","replayed":true},{"sample":10,"engineSeed":97026,"policySeed":107026,"finalStateSha256":"b8be142a0c96b99f80feb1cdd38dff79211e9c289eda16f84e2a7074d82727b4","replayed":true},{"sample":11,"engineSeed":97027,"policySeed":107027,"finalStateSha256":"02f36de5df3604d5721dcdbdd73f11331304f3b75d9d91247ad66b78ea4a0d05","replayed":true},{"sample":12,"engineSeed":97028,"policySeed":107028,"finalStateSha256":"0e65f50d6dfa5419e4acaa5c96684c7ede63125115ae8033f0f396b36e47cec3","replayed":true},{"sample":13,"engineSeed":97029,"policySeed":107029,"finalStateSha256":"7ee305575cf5719c0c84a1bfc43591dc6b7cfc8fd3c6d0c5e14e13a852fde076","replayed":true},{"sample":14,"engineSeed":97030,"policySeed":107030,"finalStateSha256":"bf45b3addefcc353ba2e34c8b1b7dd7725333a0fe0c46219885da2e999cf8516","replayed":true},{"sample":15,"engineSeed":97031,"policySeed":107031,"finalStateSha256":"cf3f95934e893176b630ddbcecb310f427770ec35055cc68c554c3bfca4ea8d2","replayed":true}],"rawBytes":7474247,"sha256":"ba6062073863a26dd2085444cbebe8a245495a24d8f0593dca68f9d1c48a54f5"},
+    "B-outlet-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6913402400,"enumerationNs":1842123900,"processNs":2429857700,"traceReplayNs":2578729100,"heapPeakBytes":860984680,"samplesStarted":16,"accepted":8125,"submitted":8125,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":97032,"policySeed":107032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":16,"horizonSeat2Mean":17.25,"fanaticsEntered":15,"cutthroatsEntered":0,"outletOffered":15,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":15,"outletActions":29,"paidDeaths":29,"paidWithStandingPayoff":0,"paidThenFizzled":10,"selfTargetedFizzles":10,"attackedBeforePayment":0,"paidWithoutDamage":10,"outletDamage":19,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":8,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":97032,"policySeed":107032,"finalStateSha256":"2d8c86ddd9deb3f5c2b9ac7d623127ae06b8a6cbf69e6d1dc53a06eeede2b2ce","replayed":true},{"sample":1,"engineSeed":97033,"policySeed":107033,"finalStateSha256":"d1bb26abb2471a47f2afa39a22d33ca7d9aa764af88ecf1a257e72ff8ef2d159","replayed":true},{"sample":2,"engineSeed":97034,"policySeed":107034,"finalStateSha256":"4592e895844fe625858775bf02d2f3b70d2b77a500e1ccddd437dbc7af754845","replayed":true},{"sample":3,"engineSeed":97035,"policySeed":107035,"finalStateSha256":"80bd2bc07dcb83d6d65a1232cd6c54ee8dad1f44f13f26be0a7ace071c50ab0f","replayed":true},{"sample":4,"engineSeed":97036,"policySeed":107036,"finalStateSha256":"c75654987ee5168758d82f961e4f8efc5e07a38f96d0ba4f9aa18c22e353f9a1","replayed":true},{"sample":5,"engineSeed":97037,"policySeed":107037,"finalStateSha256":"cf908f736769e3249d761e3c3b2dbd9b3ac04de984cc35413ae9107ca763fce9","replayed":true},{"sample":6,"engineSeed":97038,"policySeed":107038,"finalStateSha256":"5db791a089a984e7f3ca86d46614f8250bbe77dc357908c4b40cf9f8edd72a9f","replayed":true},{"sample":7,"engineSeed":97039,"policySeed":107039,"finalStateSha256":"f8821deac3fd3ab44bc9e6dd366d11fbb8050eef6d94f9074488308cdbf1723b","replayed":true},{"sample":8,"engineSeed":97040,"policySeed":107040,"finalStateSha256":"785be6bafc01148c5e95255299a659d0456f6b7ac109a2f30c6461227e61b259","replayed":true},{"sample":9,"engineSeed":97041,"policySeed":107041,"finalStateSha256":"e4e6b9dcd51ad99a341691094e66d9d75af36b902c448330bbd3088f1fddb9ac","replayed":true},{"sample":10,"engineSeed":97042,"policySeed":107042,"finalStateSha256":"0e2958de067c908ac18ca9d862899c4a073b36b642eaaaaf19cac33a334659a6","replayed":true},{"sample":11,"engineSeed":97043,"policySeed":107043,"finalStateSha256":"765c12ef091fc61a45964ac1c0312c913ac59062450e2073a1dec1d10cf85c89","replayed":true},{"sample":12,"engineSeed":97044,"policySeed":107044,"finalStateSha256":"f789a36dc86e77217349899491410e097228faa38123ebbfd64916013c358e41","replayed":true},{"sample":13,"engineSeed":97045,"policySeed":107045,"finalStateSha256":"98127dffd7cecb7a8816d4f410d984d7c2104c0ab880465568c7fcace6c84f50","replayed":true},{"sample":14,"engineSeed":97046,"policySeed":107046,"finalStateSha256":"37e4ea595cbe493badaf710e26f0f02a638fcfb4895d476d7aee03d6f303b3af","replayed":true},{"sample":15,"engineSeed":97047,"policySeed":107047,"finalStateSha256":"14f6608f55191a6396781cf9a6350d2e124102ae4e572e56c5bf033236184660","replayed":true}],"rawBytes":7550502,"sha256":"a6029783a6bfe1c84b264b477de274e5367c069a6060f2b3aa1dc177a9598f40"},
+    "B-payoff-0": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7335241300,"enumerationNs":1901111700,"processNs":2586087700,"traceReplayNs":2775747700,"heapPeakBytes":821658848,"samplesStarted":16,"accepted":8174,"submitted":8174,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":97000,"policySeed":107000,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":11.933333333333334,"fanaticsEntered":0,"cutthroatsEntered":15,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":28,"payoffPairs":28,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":1,"replays":[{"sample":0,"engineSeed":97000,"policySeed":107000,"finalStateSha256":"d28bd2f2f269fdd7ef1e69d6550f31df5922cd0a8386320c8f5f3894e67e42fd","replayed":true},{"sample":1,"engineSeed":97001,"policySeed":107001,"finalStateSha256":"71f98a2c4e544baee97625acbb01ede7ba5d82f6d494b72cab97cb85c10353ad","replayed":true},{"sample":2,"engineSeed":97002,"policySeed":107002,"finalStateSha256":"b0c867a6c7efab81af475a31b945b0136b7aac8c9468449c122f196e2f75f6be","replayed":true},{"sample":3,"engineSeed":97003,"policySeed":107003,"finalStateSha256":"5a71e58b9659f0dd6bdff8899151b0a3c0e505a0552c81075b3b6c3ca7eba37f","replayed":true},{"sample":4,"engineSeed":97004,"policySeed":107004,"finalStateSha256":"d9feb0e64440de6cb22669178ef55e755d744a411cf15db98e329d0a63cb38a6","replayed":true},{"sample":5,"engineSeed":97005,"policySeed":107005,"finalStateSha256":"ba60bc5fb4ff3e8c119338bc569ce7d09d8cc84a9f2f844b13c5b51088b58d33","replayed":true},{"sample":6,"engineSeed":97006,"policySeed":107006,"finalStateSha256":"fb924df39ae6b1b9aae19247a588e499ad2af7a1618ad1aaba6330bf6a42210b","replayed":true},{"sample":7,"engineSeed":97007,"policySeed":107007,"finalStateSha256":"c54c28a371989c5240dc5a014148d2c0f4f2eb3aa96ae746ec303d5ffa39a91c","replayed":true},{"sample":8,"engineSeed":97008,"policySeed":107008,"finalStateSha256":"50df40aab589c5a6983242b099a10bdbd645ae5cab36cc9071a9b2fd85086f42","replayed":true},{"sample":9,"engineSeed":97009,"policySeed":107009,"finalStateSha256":"42511e062337bbd2e8af0a116668f65e9e9a3ecd8e505f2b924ce340135b2fad","replayed":true},{"sample":10,"engineSeed":97010,"policySeed":107010,"finalStateSha256":"8b9e3b36541b71a4f19399836aca8c45218ff732cedb1985f510f6cf35a9a084","replayed":true},{"sample":11,"engineSeed":97011,"policySeed":107011,"finalStateSha256":"6ea9176100595eb750b4366a37d47962c6c46d8bec1648edd2dcb3dc48afa1dc","replayed":true},{"sample":12,"engineSeed":97012,"policySeed":107012,"finalStateSha256":"1eadb35a271b5556d2e50ea0f4679b178844c207275a764d1b53b2f68453eb1d","replayed":true},{"sample":13,"engineSeed":97013,"policySeed":107013,"finalStateSha256":"0270ad354b11975625a07cf3674a7ee3783515a00fd14f1e525dd23b6634a2c0","replayed":true},{"sample":14,"engineSeed":97014,"policySeed":107014,"finalStateSha256":"ab8837fc14a1cfb19edb5a4fd26e9a7b0681300c0f2497ab0e86a2ef7ab83d1b","replayed":true},{"sample":15,"engineSeed":97015,"policySeed":107015,"finalStateSha256":"4b606bd62d8d11b8a01a4dd712b87799eda6e119bbfcc6cef2669a3cd7e34c86","replayed":true}],"rawBytes":7720211,"sha256":"62cc9a90bb915a79c63965759355cc2be4fe725e8430d19517fe92b4efedf3ee"},
+    "B-payoff-16": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":7439294600,"enumerationNs":1920908000,"processNs":2614009400,"traceReplayNs":2836329200,"heapPeakBytes":843071712,"samplesStarted":16,"accepted":8386,"submitted":8386,"stops":{"TURN_LIMIT":16},"failureReasons":{},"terminalWinners":{},"request":{"engineSeed":97016,"policySeed":107016,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":16,"horizonSeat2Mean":13.25,"fanaticsEntered":0,"cutthroatsEntered":13,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":26,"payoffPairs":26,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":97016,"policySeed":107016,"finalStateSha256":"58be543d32777922cf7392b96bf9a3f87c24764fd146a7dfdda14e126ec958a9","replayed":true},{"sample":1,"engineSeed":97017,"policySeed":107017,"finalStateSha256":"bb0cd732d2604f7723c93fde80824e8b96167944154ad52a52b1f600309da48a","replayed":true},{"sample":2,"engineSeed":97018,"policySeed":107018,"finalStateSha256":"e7dedc22dae200ff79fed5cd763d8813cb09307b47b3e7edd545dda4e109f055","replayed":true},{"sample":3,"engineSeed":97019,"policySeed":107019,"finalStateSha256":"c853f1365f31887f5744b2996e7724c169c88b132c94309ea465dbe16fa62946","replayed":true},{"sample":4,"engineSeed":97020,"policySeed":107020,"finalStateSha256":"5deaa3e570c47f35a6576c4ec9c69186c58599dd0518fd6addbe98ff42aeca08","replayed":true},{"sample":5,"engineSeed":97021,"policySeed":107021,"finalStateSha256":"8d6187f78a2ad5ced30f22dc6605b07cded6e14900c68d694292347755df47cc","replayed":true},{"sample":6,"engineSeed":97022,"policySeed":107022,"finalStateSha256":"bfe013e5b703ade7f1d92c6f6b6844f47ffd8d477774ff6e8df120b587637c35","replayed":true},{"sample":7,"engineSeed":97023,"policySeed":107023,"finalStateSha256":"f41077eba23b5b1de9df3b7fa04be19259429353a11db69332e5a6f788f02944","replayed":true},{"sample":8,"engineSeed":97024,"policySeed":107024,"finalStateSha256":"0c4182e5c4c29583fb78f8adb05997164fb23a5cf8095615073edbfa993030b8","replayed":true},{"sample":9,"engineSeed":97025,"policySeed":107025,"finalStateSha256":"717088f6fe6ca53010e6c9afae547660e6738f02ac2d623f99e59ab86f7d6cd3","replayed":true},{"sample":10,"engineSeed":97026,"policySeed":107026,"finalStateSha256":"fe1e2031095d543992983334fdba4b9865abffb8b166ee6dc95d5fc408ea07d0","replayed":true},{"sample":11,"engineSeed":97027,"policySeed":107027,"finalStateSha256":"cb501b6ee0f15133a904619e42f57049d0c323d2a9e1d32c4ce8d4a9336a39f7","replayed":true},{"sample":12,"engineSeed":97028,"policySeed":107028,"finalStateSha256":"8c75320d661a5885d2072e704bc68f866049e243d0cae23375271f9b7319fbe7","replayed":true},{"sample":13,"engineSeed":97029,"policySeed":107029,"finalStateSha256":"77c6c75dec2024fa4f5ed5310c2e11693a46dd5c4507492a1aa85583251f3cc0","replayed":true},{"sample":14,"engineSeed":97030,"policySeed":107030,"finalStateSha256":"110e317c67981b822ffe6506edcf64c7a770260971aa2c67968bb6f6d7b042fa","replayed":true},{"sample":15,"engineSeed":97031,"policySeed":107031,"finalStateSha256":"94cc6f3bc1e399bb11c22c9813caf3f7673d96b0656573957191b3a5bdc86cb1","replayed":true}],"rawBytes":8051578,"sha256":"4c07e2f18d002635c2f0b44c6da9e23ffd49c2b512e8de15602b25ae55853cc8"},
+    "B-payoff-32": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":6819038300,"enumerationNs":1792618600,"processNs":2390068900,"traceReplayNs":2573744400,"heapPeakBytes":859925216,"samplesStarted":16,"accepted":7995,"submitted":7995,"stops":{"TURN_LIMIT":15,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"terminalWinners":{},"request":{"engineSeed":97032,"policySeed":107032,"samples":16,"turns":20,"actions":960,"seconds":75,"traces":16},"horizons":15,"horizonSeat2Mean":13.266666666666667,"fanaticsEntered":0,"cutthroatsEntered":12,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":19,"payoffPairs":19,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":2,"replays":[{"sample":0,"engineSeed":97032,"policySeed":107032,"finalStateSha256":"6f966a0bfee6da6f7112e6eb3adadf48133c6b3aa42e67657a3eb96b112bd10c","replayed":true},{"sample":1,"engineSeed":97033,"policySeed":107033,"finalStateSha256":"5c406c59663ebc854c8f77e4597361546ccca4c5e4128ae8076cc3b0a85bd9af","replayed":true},{"sample":2,"engineSeed":97034,"policySeed":107034,"finalStateSha256":"0f6cec982a094b57f936ddfc1760986a5f8e52f7db191e5e6f7671eff8b764a9","replayed":true},{"sample":3,"engineSeed":97035,"policySeed":107035,"finalStateSha256":"607ff1abbec1f65fde27e509f429c6cb50614716fd01d27f74bbe004191f1987","replayed":true},{"sample":4,"engineSeed":97036,"policySeed":107036,"finalStateSha256":"d1943ee1e2912b8e0a870121b7859f026e3c48ea83509aaed9ef2b5fe731eb2a","replayed":true},{"sample":5,"engineSeed":97037,"policySeed":107037,"finalStateSha256":"2927c031832bc0ebc05849527639f9f00e1bedb9e4d29a13384d32b5b803ce3d","replayed":true},{"sample":6,"engineSeed":97038,"policySeed":107038,"finalStateSha256":"4eb0b8fe94d45bfd99625aad1940ae5f12c50cb65789d30a58d92ac01cf57d52","replayed":true},{"sample":7,"engineSeed":97039,"policySeed":107039,"finalStateSha256":"5d40205fb83aa204b4f99e00d37d566979522ba6939e9eab0ec9eccf0e0a63ab","replayed":true},{"sample":8,"engineSeed":97040,"policySeed":107040,"finalStateSha256":"65096e9ee746c802b5890a87a006978a9a8ae7a7fce812ec947124f587f9944f","replayed":true},{"sample":9,"engineSeed":97041,"policySeed":107041,"finalStateSha256":"ffbcab31715e3c3330a18a820e03ffd18f6eb9bd74a6e0447de201ee95586e6e","replayed":true},{"sample":10,"engineSeed":97042,"policySeed":107042,"finalStateSha256":"853a0a74190d2afe6957f8da4c3a1b661dc01b19994d86fe64c06be920e6cbd0","replayed":true},{"sample":11,"engineSeed":97043,"policySeed":107043,"finalStateSha256":"7d4f2a753638432a4cf0460a1c35749e6fef5f2ce3aa5fca954954c7496b20f1","replayed":true},{"sample":12,"engineSeed":97044,"policySeed":107044,"finalStateSha256":"cda449697d18e8d3999d1f9b9e40384880ac00761d9ef8085cdc2bdce94c1d8d","replayed":true},{"sample":13,"engineSeed":97045,"policySeed":107045,"finalStateSha256":"6129046e6100873873cf27442f9fcf137e2c928763ed97915fb657252772bec5","replayed":true},{"sample":14,"engineSeed":97046,"policySeed":107046,"finalStateSha256":"e97f39d49e5983b70a07b4d7daec6d4edd63b4217964b9cf27948307dd015202","replayed":true},{"sample":15,"engineSeed":97047,"policySeed":107047,"finalStateSha256":"e4fc15c08a3e863b678c6c6426c0ca3120acec090bfc88ac9f9d7519b5709a81","replayed":true}],"rawBytes":7511396,"sha256":"a464d8be0ad93e1d2af4b79db1f283f91c9cd5a3d8069232d3f6fa39b8a03538"},
+    "matrix-warmup": {"application":"1de1bfede4b7cffd62afdca955dd11394436113c","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":3934450600,"enumerationNs":1573492300,"processNs":2108989900,"traceReplayNs":0,"heapPeakBytes":506986496,"samplesStarted":4,"accepted":2022,"submitted":2022,"stops":{"TERMINAL":1,"TURN_LIMIT":3},"failureReasons":{},"terminalWinners":{"seat2":1},"request":{"engineSeed":95000,"policySeed":105000,"samples":4,"turns":20,"actions":960,"seconds":75,"traces":0},"horizons":3,"horizonSeat2Mean":17,"fanaticsEntered":0,"cutthroatsEntered":0,"outletOffered":0,"outletOfferedUnused":0,"unusedButAttacked":0,"outletActivated":0,"outletActions":0,"paidDeaths":0,"paidWithStandingPayoff":0,"paidThenFizzled":0,"selfTargetedFizzles":0,"attackedBeforePayment":0,"paidWithoutDamage":0,"outletDamage":0,"linkedParentStarts":0,"completedLinkStarts":0,"linkedPayoffPairs":0,"linkedDespiteFizzle":0,"ambiguousOutletLinks":0,"payoffTriggered":0,"payoffPairs":0,"payoffUnresolved":0,"payoffAmbiguous":0,"lifelinkWitnessStarts":0,"causeLinkedBeyondPrediction":0,"replays":[],"rawBytes":76287,"sha256":"c122b3962fb8f3bb13ad99a4da5805496a51ec43784e4306744c58f5caf5d69f"}
+  }
+}
