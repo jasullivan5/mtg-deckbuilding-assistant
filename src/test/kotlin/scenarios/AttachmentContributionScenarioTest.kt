@@ -128,10 +128,7 @@ class AttachmentContributionScenarioTest : FunSpec({
         observe(stats, ordinary).recipientMembership shouldBe Verdict.NO_MATCH
         observe(keyword, legendary).hostCondition shouldBe Verdict.MATCH
         d.state.projectedState.getToughness(legendary) shouldBe 5
-        val shock = d.putCardInHand(them, "Shock")
-        d.priority(them)
-        d.giveMana(them, Color.RED, 1)
-        (d.submit(CastSpell(them, shock, listOf(ChosenTarget.Permanent(legendary)))).error != null) shouldBe true
+        d.state.projectedState.hasKeyword(legendary, Keyword.HEXPROOF) shouldBe true
 
         d.priority(me)
         d.giveMana(me, Color.BLUE, 5)
@@ -142,6 +139,10 @@ class AttachmentContributionScenarioTest : FunSpec({
         observe(stats, legendary).attachment.hostController shouldBe them
         observe(keyword, legendary).hostCondition shouldBe Verdict.MATCH
         d.state.projectedState.hasKeyword(legendary, Keyword.HEXPROOF) shouldBe true
+        val shock = d.putCardInHand(me, "Shock")
+        d.priority(me)
+        d.giveMana(me, Color.RED, 1)
+        (d.submit(CastSpell(me, shock, listOf(ChosenTarget.Permanent(legendary)))).error != null) shouldBe true
 
         d.priority(them)
         d.giveMana(them, Color.RED, 2)
@@ -153,7 +154,7 @@ class AttachmentContributionScenarioTest : FunSpec({
         d.state.projectedState.getToughness(legendary) shouldBe 3
         d.priority(me)
         d.giveMana(me, Color.RED, 1)
-        d.submit(CastSpell(me, d.putCardInHand(me, "Shock"), listOf(ChosenTarget.Permanent(legendary)),
+        d.submit(CastSpell(me, shock, listOf(ChosenTarget.Permanent(legendary)),
             paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
         println("ATTACHMENT_CONTEXT helm equip={1} plainToughness=3 legendaryToughness=5 opposingShockRejected=true " +
             "changedController=true after=3 opposingShockAcceptedAfterRemoval=true")
