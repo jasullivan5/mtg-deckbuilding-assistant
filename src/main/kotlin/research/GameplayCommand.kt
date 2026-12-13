@@ -82,7 +82,8 @@ private data class TrajectoryRecord(
     val damageSources: Map<String, Int>,
     val checkpoint: CheckpointRecord?,
     val branch: BranchLineage?,
-    val entryEvidence: List<EntryEvidence>? = null
+    val entryEvidence: List<EntryEvidence>? = null,
+    val producerOffers: ProducerOffers? = null
 )
 
 @Serializable
@@ -229,7 +230,7 @@ private fun runBatch(
         trajectory.observation?.let {
             trajectories += TrajectoryRecord(index, engineSeed, policySeed, trajectory.stop, trajectory.failure,
                 state.turnNumber, state.step.name, life, battlefield, winner, it.submissions, it.events, it.spells, it.damageSources,
-                checkpoint, branch, it.entryEvidence)
+                checkpoint, branch, it.entryEvidence, it.producerOffers)
         }
         metrics.outcomeKeys += outcomeKey(start, state, life, trajectory.stop)
         val special = when {

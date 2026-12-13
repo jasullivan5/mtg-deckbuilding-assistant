@@ -1,0 +1,1304 @@
+{
+  "discovery": {
+    "commander": "Torbran, Thane of Red Fell",
+    "objective": "create-creature-tokens",
+    "argentumCommit": "67524460605edf4fc8113f1588b886f911480449",
+    "sha256": "68f2c2ce86c82d542954db7f1808c9b1c005ddd5e7b25847c86fbcd6e886edcf",
+    "facts": [
+      {
+        "id": "Hordeling Outburst|front|script.spell|script.spellEffect|CREATE_TOKEN",
+        "card": "Hordeling Outburst",
+        "path": "script.spellEffect",
+        "prerequisites": [
+          "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+          "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+          "Quantity must evaluate strictly positive at resolution: Fixed(amount=3); a conditional capability is not a guaranteed outcome",
+          "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed"
+        ],
+        "tokenCreation": {
+          "creature": "MATCH",
+          "quantity": {
+            "type": "Fixed",
+            "amount": 3,
+            "description": "3"
+          },
+          "positiveQuantity": "MATCH",
+          "templateReference": "Native creature template: Goblin",
+          "copySource": null,
+          "creationEvent": "script.spellEffect",
+          "characteristics": [
+            "Creature",
+            "colors=[RED]",
+            "subtypes=[Goblin]",
+            "P/T=1/1",
+            "entry/delayed riders and granted abilities retained in native node"
+          ]
+        }
+      },
+      {
+        "id": "Krenko, Mob Boss|front|script.activatedAbilities[0]|script.activatedAbilities[0].effect|CREATE_TOKEN",
+        "card": "Krenko, Mob Boss",
+        "path": "script.activatedAbilities[0].effect",
+        "prerequisites": [
+          "Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD",
+          "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+          "Quantity must evaluate strictly positive at resolution: AggregateBattlefield(player=You, filter=GameObjectFilter(cardPredicates=[IsCreature, HasSubtype(subtype=Goblin)], statePredicates=[], controllerPredicate=null, anyOf=[]), aggregation=COUNT, property=null, excludeSelf=false, counterType=null, excludeTriggeringEntity=false); a conditional capability is not a guaranteed outcome",
+          "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed"
+        ],
+        "tokenCreation": {
+          "creature": "MATCH",
+          "quantity": {
+            "type": "AggregateBattlefield",
+            "player": {
+              "type": "You"
+            },
+            "filter": {
+              "cardPredicates": [
+                {
+                  "type": "IsCreature"
+                },
+                {
+                  "type": "HasSubtype",
+                  "subtype": "Goblin",
+                  "description": "Goblin"
+                }
+              ],
+              "statePredicates": [],
+              "controllerPredicate": null,
+              "anyOf": []
+            },
+            "aggregation": "COUNT",
+            "property": null,
+            "excludeSelf": false,
+            "counterType": null,
+            "excludeTriggeringEntity": false,
+            "description": "the number of Goblin creatures you control"
+          },
+          "positiveQuantity": "MATCH",
+          "templateReference": "Native creature template: Goblin",
+          "copySource": null,
+          "creationEvent": "script.activatedAbilities[0].effect",
+          "characteristics": [
+            "Creature",
+            "colors=[RED]",
+            "subtypes=[Goblin]",
+            "P/T=1/1",
+            "entry/delayed riders and granted abilities retained in native node"
+          ]
+        }
+      },
+      {
+        "id": "Legion Warboss|front|script.triggeredAbilities[1]|script.triggeredAbilities[1].effect.effects[0]|CREATE_TOKEN",
+        "card": "Legion Warboss",
+        "path": "script.triggeredAbilities[1].effect.effects[0]",
+        "prerequisites": [
+          "Trigger=StepEvent(step=BEGIN_COMBAT, player=You); binding=ANY; activeZones=[BATTLEFIELD]",
+          "InterveningIf=null; restriction=null; cap=null",
+          "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+          "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+          "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed"
+        ],
+        "tokenCreation": {
+          "creature": "MATCH",
+          "quantity": {
+            "type": "Fixed",
+            "amount": 1,
+            "description": "1"
+          },
+          "positiveQuantity": "MATCH",
+          "templateReference": "Native creature template: Goblin",
+          "copySource": null,
+          "creationEvent": "script.triggeredAbilities[1].effect.effects[0]",
+          "characteristics": [
+            "Creature",
+            "colors=[RED]",
+            "subtypes=[Goblin]",
+            "P/T=1/1",
+            "entry/delayed riders and granted abilities retained in native node"
+          ]
+        }
+      }
+    ],
+    "results": [
+      {
+        "card": "Hordeling Outburst",
+        "verdict": "MATCH",
+        "abilityPath": "script.spellEffect"
+      },
+      {
+        "card": "Krenko, Mob Boss",
+        "verdict": "MATCH",
+        "abilityPath": "script.activatedAbilities[0].effect"
+      },
+      {
+        "card": "Legion Warboss",
+        "verdict": "MATCH",
+        "abilityPath": "script.triggeredAbilities[1].effect.effects[0]"
+      }
+    ]
+  },
+  "definitions": {
+    "Mountain": {
+      "name": "Mountain",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "324"
+    },
+    "Evolving Wilds": {
+      "name": "Evolving Wilds",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "228"
+    },
+    "Impact Tremors": {
+      "name": "Impact Tremors",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DTK",
+      "collector": "140"
+    },
+    "Krenko, Mob Boss": {
+      "name": "Krenko, Mob Boss",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M13",
+      "collector": "138"
+    },
+    "Mogg Fanatic": {
+      "name": "Mogg Fanatic",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "190"
+    },
+    "Spark Elemental": {
+      "name": "Spark Elemental",
+      "oracleId": null,
+      "printingId": null,
+      "set": "5DN",
+      "collector": "79"
+    },
+    "Goblin Piker": {
+      "name": "Goblin Piker",
+      "oracleId": null,
+      "printingId": null,
+      "set": "P02",
+      "collector": "102"
+    },
+    "Goblin Arsonist": {
+      "name": "Goblin Arsonist",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "147"
+    },
+    "Raging Goblin": {
+      "name": "Raging Goblin",
+      "oracleId": null,
+      "printingId": null,
+      "set": "POR",
+      "collector": "145"
+    },
+    "Shock": {
+      "name": "Shock",
+      "oracleId": null,
+      "printingId": null,
+      "set": "STH",
+      "collector": "98"
+    },
+    "Hordeling Outburst": {
+      "name": "Hordeling Outburst",
+      "oracleId": null,
+      "printingId": null,
+      "set": "KTK",
+      "collector": "111"
+    },
+    "Legion Warboss": {
+      "name": "Legion Warboss",
+      "oracleId": null,
+      "printingId": null,
+      "set": "GRN",
+      "collector": "109"
+    }
+  },
+  "witnesses": {
+    "Krenko, Mob Boss:complete": {
+      "label": "A-krenko",
+      "sample": 3,
+      "engineSeed": 89003,
+      "policySeed": 99003,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "9/8",
+      "producerOffers": {
+        "firstCastTurn": 13,
+        "firstActivationTurn": 15,
+        "castWindows": 4,
+        "activationWindows": 27
+      },
+      "trace": "6776c3274337cdb9f65cdf69db07d840c3de5c6269916892976658221a06fce0",
+      "arrivals": [
+        {
+          "entityId": "e28",
+          "atTurn": 13,
+          "atSubmission": 297
+        }
+      ],
+      "detail": {
+        "turn": 15,
+        "submission": 347,
+        "spell": "e61",
+        "owner": "e0",
+        "tokens": [
+          "e62"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e9",
+            "id": "e63"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e61",
+          "sourceId": "e28",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 15,
+          "submission": 345,
+          "stepAfter": "DRAW"
+        },
+        "singleResolution": true,
+        "status": "complete",
+        "linked": [
+          {
+            "id": "e63",
+            "sourceId": "e9",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 15,
+            "submission": 351
+          }
+        ],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    },
+    "Krenko, Mob Boss:overThree": {
+      "label": "A-krenko",
+      "sample": 30,
+      "engineSeed": 89030,
+      "policySeed": 99030,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "life": "14/16",
+      "producerOffers": {
+        "firstCastTurn": 11,
+        "firstActivationTurn": 13,
+        "castWindows": 6,
+        "activationWindows": 16
+      },
+      "trace": "4b0b10eafcce5dbd38cbb788b38b59ca5396a6484e1a5223bf05bcb8d36e83f4",
+      "arrivals": [
+        {
+          "entityId": "e4",
+          "atTurn": 11,
+          "atSubmission": 249
+        }
+      ],
+      "detail": {
+        "turn": 17,
+        "submission": 437,
+        "spell": "e71",
+        "owner": "e0",
+        "tokens": [
+          "e72",
+          "e73",
+          "e74",
+          "e75",
+          "e76",
+          "e77"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "origin": {
+          "id": "e71",
+          "sourceId": "e4",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 17,
+          "submission": 431,
+          "stepAfter": "BEGIN_COMBAT"
+        },
+        "singleResolution": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    },
+    "Krenko, Mob Boss:repeat": {
+      "label": "A-krenko",
+      "sample": 3,
+      "engineSeed": 89003,
+      "policySeed": 99003,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "9/8",
+      "producerOffers": {
+        "firstCastTurn": 13,
+        "firstActivationTurn": 15,
+        "castWindows": 4,
+        "activationWindows": 27
+      },
+      "trace": "6776c3274337cdb9f65cdf69db07d840c3de5c6269916892976658221a06fce0",
+      "arrivals": [
+        {
+          "entityId": "e28",
+          "atTurn": 13,
+          "atSubmission": 297
+        }
+      ],
+      "detail": [
+        {
+          "turn": 15,
+          "submission": 347,
+          "spell": "e61",
+          "owner": "e0",
+          "tokens": [
+            "e62"
+          ],
+          "triggers": [
+            {
+              "sourceId": "e9",
+              "id": "e63"
+            }
+          ],
+          "isolated": true,
+          "origin": {
+            "id": "e61",
+            "sourceId": "e28",
+            "player": "e0",
+            "costsTap": true,
+            "tapped": true,
+            "turn": 15,
+            "submission": 345,
+            "stepAfter": "DRAW"
+          },
+          "singleResolution": true,
+          "status": "complete",
+          "linked": [
+            {
+              "id": "e63",
+              "sourceId": "e9",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 15,
+              "submission": 351
+            }
+          ],
+          "combat": [],
+          "sameTurnAttackers": []
+        },
+        {
+          "turn": 17,
+          "submission": 414,
+          "spell": "e65",
+          "owner": "e0",
+          "tokens": [
+            "e66",
+            "e67"
+          ],
+          "triggers": [
+            {
+              "sourceId": "e9",
+              "id": "e68"
+            },
+            {
+              "sourceId": "e9",
+              "id": "e69"
+            }
+          ],
+          "isolated": true,
+          "origin": {
+            "id": "e65",
+            "sourceId": "e28",
+            "player": "e0",
+            "costsTap": true,
+            "tapped": true,
+            "turn": 17,
+            "submission": 409,
+            "stepAfter": "PRECOMBAT_MAIN"
+          },
+          "singleResolution": true,
+          "status": "complete",
+          "linked": [
+            {
+              "id": "e68",
+              "sourceId": "e9",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 17,
+              "submission": 418
+            },
+            {
+              "id": "e69",
+              "sourceId": "e9",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 17,
+              "submission": 416
+            }
+          ],
+          "combat": [
+            {
+              "sourceId": "e66",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 19,
+              "submission": 494
+            }
+          ],
+          "sameTurnAttackers": []
+        }
+      ]
+    },
+    "Krenko, Mob Boss:noObservedTrigger": {
+      "label": "A-krenko",
+      "sample": 30,
+      "engineSeed": 89030,
+      "policySeed": 99030,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "life": "14/16",
+      "producerOffers": {
+        "firstCastTurn": 11,
+        "firstActivationTurn": 13,
+        "castWindows": 6,
+        "activationWindows": 16
+      },
+      "trace": "4b0b10eafcce5dbd38cbb788b38b59ca5396a6484e1a5223bf05bcb8d36e83f4",
+      "arrivals": [
+        {
+          "entityId": "e4",
+          "atTurn": 11,
+          "atSubmission": 249
+        }
+      ],
+      "detail": {
+        "turn": 13,
+        "submission": 300,
+        "spell": "e62",
+        "owner": "e0",
+        "tokens": [
+          "e63",
+          "e64"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "origin": {
+          "id": "e62",
+          "sourceId": "e4",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 13,
+          "submission": 295,
+          "stepAfter": "DRAW"
+        },
+        "singleResolution": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": [
+          {
+            "sourceId": "e63",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 15,
+            "submission": 381
+          }
+        ],
+        "sameTurnAttackers": []
+      }
+    },
+    "Hordeling Outburst:noObservedTrigger": {
+      "label": "B-outburst",
+      "sample": 0,
+      "engineSeed": 90000,
+      "policySeed": 100000,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "20/14",
+      "producerOffers": {
+        "firstCastTurn": 9,
+        "firstActivationTurn": null,
+        "castWindows": 3,
+        "activationWindows": 0
+      },
+      "trace": "35ffce0392776ce43f342d422815a2fc397b9fef6af0987cc45b564b9f09e017",
+      "arrivals": [],
+      "detail": {
+        "turn": 13,
+        "submission": 293,
+        "spell": "e2",
+        "owner": "e0",
+        "tokens": [
+          "e63",
+          "e64",
+          "e65"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "origin": {
+          "id": "e2",
+          "sourceId": "e2",
+          "player": "e0",
+          "turn": 13,
+          "submission": 289,
+          "stepAfter": "PRECOMBAT_MAIN"
+        },
+        "singleResolution": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": [
+          {
+            "sourceId": "e65",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 15,
+            "submission": 351
+          },
+          {
+            "sourceId": "e64",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 17,
+            "submission": 408
+          },
+          {
+            "sourceId": "e65",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 17,
+            "submission": 408
+          },
+          {
+            "sourceId": "e64",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 466
+          }
+        ],
+        "sameTurnAttackers": []
+      }
+    },
+    "Hordeling Outburst:complete": {
+      "label": "A-outburst",
+      "sample": 3,
+      "engineSeed": 89003,
+      "policySeed": 99003,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "10/13",
+      "producerOffers": {
+        "firstCastTurn": 13,
+        "firstActivationTurn": null,
+        "castWindows": 1,
+        "activationWindows": 0
+      },
+      "trace": "7bb909d19c73590250ea5a56e66bf1eecbd55576c788a4d6c11b3c0f1dbbb3d5",
+      "arrivals": [],
+      "detail": {
+        "turn": 13,
+        "submission": 292,
+        "spell": "e28",
+        "owner": "e0",
+        "tokens": [
+          "e60",
+          "e61",
+          "e62"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e9",
+            "id": "e63"
+          },
+          {
+            "sourceId": "e9",
+            "id": "e64"
+          },
+          {
+            "sourceId": "e9",
+            "id": "e65"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e28",
+          "sourceId": "e28",
+          "player": "e0",
+          "turn": 13,
+          "submission": 290,
+          "stepAfter": "PRECOMBAT_MAIN"
+        },
+        "singleResolution": true,
+        "status": "complete",
+        "linked": [
+          {
+            "id": "e63",
+            "sourceId": "e9",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 13,
+            "submission": 298
+          },
+          {
+            "id": "e64",
+            "sourceId": "e9",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 13,
+            "submission": 296
+          },
+          {
+            "id": "e65",
+            "sourceId": "e9",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 13,
+            "submission": 294
+          }
+        ],
+        "combat": [
+          {
+            "sourceId": "e61",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 15,
+            "submission": 363
+          },
+          {
+            "sourceId": "e61",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 19,
+            "submission": 485
+          }
+        ],
+        "sameTurnAttackers": []
+      }
+    },
+    "Legion Warboss:noObservedTrigger": {
+      "label": "A-warboss",
+      "sample": 6,
+      "engineSeed": 89006,
+      "policySeed": 99006,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "life": "18/18",
+      "producerOffers": {
+        "firstCastTurn": 11,
+        "firstActivationTurn": null,
+        "castWindows": 4,
+        "activationWindows": 0
+      },
+      "trace": "7ec0ee469a6b098698ccafb9f0de10a9eb051c01a36747f8d2d0908dcb8656ba",
+      "arrivals": [
+        {
+          "entityId": "e17",
+          "atTurn": 11,
+          "atSubmission": 234
+        }
+      ],
+      "detail": {
+        "turn": 11,
+        "submission": 238,
+        "spell": "e60",
+        "owner": "e0",
+        "tokens": [
+          "e61"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "origin": {
+          "id": "e60",
+          "sourceId": "e17",
+          "player": "e0",
+          "description": "at the beginning of your Beginning of Combat Step, create a 1/1 red Goblin creature token. the chosen target gains haste until end of turn. the chosen target attacks during its controller's next combat phase if able.",
+          "turn": 11,
+          "submission": 236,
+          "stepAfter": "BEGIN_COMBAT"
+        },
+        "singleResolution": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": [],
+        "sameTurnAttackers": [
+          "e61"
+        ]
+      }
+    },
+    "Legion Warboss:sameTurnAttack": {
+      "label": "A-warboss",
+      "sample": 6,
+      "engineSeed": 89006,
+      "policySeed": 99006,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "life": "18/18",
+      "producerOffers": {
+        "firstCastTurn": 11,
+        "firstActivationTurn": null,
+        "castWindows": 4,
+        "activationWindows": 0
+      },
+      "trace": "7ec0ee469a6b098698ccafb9f0de10a9eb051c01a36747f8d2d0908dcb8656ba",
+      "arrivals": [
+        {
+          "entityId": "e17",
+          "atTurn": 11,
+          "atSubmission": 234
+        }
+      ],
+      "detail": {
+        "turn": 11,
+        "submission": 238,
+        "spell": "e60",
+        "owner": "e0",
+        "tokens": [
+          "e61"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "origin": {
+          "id": "e60",
+          "sourceId": "e17",
+          "player": "e0",
+          "description": "at the beginning of your Beginning of Combat Step, create a 1/1 red Goblin creature token. the chosen target gains haste until end of turn. the chosen target attacks during its controller's next combat phase if able.",
+          "turn": 11,
+          "submission": 236,
+          "stepAfter": "BEGIN_COMBAT"
+        },
+        "singleResolution": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": [],
+        "sameTurnAttackers": [
+          "e61"
+        ]
+      }
+    },
+    "Legion Warboss:complete": {
+      "label": "A-warboss",
+      "sample": 6,
+      "engineSeed": 89006,
+      "policySeed": 99006,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "life": "18/18",
+      "producerOffers": {
+        "firstCastTurn": 11,
+        "firstActivationTurn": null,
+        "castWindows": 4,
+        "activationWindows": 0
+      },
+      "trace": "7ec0ee469a6b098698ccafb9f0de10a9eb051c01a36747f8d2d0908dcb8656ba",
+      "arrivals": [
+        {
+          "entityId": "e17",
+          "atTurn": 11,
+          "atSubmission": 234
+        }
+      ],
+      "detail": {
+        "turn": 13,
+        "submission": 306,
+        "spell": "e64",
+        "owner": "e0",
+        "tokens": [
+          "e65"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e20",
+            "id": "e67"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e64",
+          "sourceId": "e17",
+          "player": "e0",
+          "description": "at the beginning of your Beginning of Combat Step, create a 1/1 red Goblin creature token. the chosen target gains haste until end of turn. the chosen target attacks during its controller's next combat phase if able.",
+          "turn": 13,
+          "submission": 303,
+          "stepAfter": "BEGIN_COMBAT"
+        },
+        "singleResolution": true,
+        "status": "complete",
+        "linked": [
+          {
+            "id": "e67",
+            "sourceId": "e20",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 13,
+            "submission": 308
+          }
+        ],
+        "combat": [],
+        "sameTurnAttackers": [
+          "e65"
+        ]
+      }
+    },
+    "Legion Warboss:repeat": {
+      "label": "A-warboss",
+      "sample": 6,
+      "engineSeed": 89006,
+      "policySeed": 99006,
+      "stop": "UNSUPPORTED_DECISION",
+      "failure": "CombatResolutionDecision",
+      "life": "18/18",
+      "producerOffers": {
+        "firstCastTurn": 11,
+        "firstActivationTurn": null,
+        "castWindows": 4,
+        "activationWindows": 0
+      },
+      "trace": "7ec0ee469a6b098698ccafb9f0de10a9eb051c01a36747f8d2d0908dcb8656ba",
+      "arrivals": [
+        {
+          "entityId": "e17",
+          "atTurn": 11,
+          "atSubmission": 234
+        }
+      ],
+      "detail": [
+        {
+          "turn": 11,
+          "submission": 238,
+          "spell": "e60",
+          "owner": "e0",
+          "tokens": [
+            "e61"
+          ],
+          "triggers": [],
+          "isolated": true,
+          "origin": {
+            "id": "e60",
+            "sourceId": "e17",
+            "player": "e0",
+            "description": "at the beginning of your Beginning of Combat Step, create a 1/1 red Goblin creature token. the chosen target gains haste until end of turn. the chosen target attacks during its controller's next combat phase if able.",
+            "turn": 11,
+            "submission": 236,
+            "stepAfter": "BEGIN_COMBAT"
+          },
+          "singleResolution": true,
+          "status": "noObservedTrigger",
+          "linked": [],
+          "combat": [],
+          "sameTurnAttackers": [
+            "e61"
+          ]
+        },
+        {
+          "turn": 13,
+          "submission": 306,
+          "spell": "e64",
+          "owner": "e0",
+          "tokens": [
+            "e65"
+          ],
+          "triggers": [
+            {
+              "sourceId": "e20",
+              "id": "e67"
+            }
+          ],
+          "isolated": true,
+          "origin": {
+            "id": "e64",
+            "sourceId": "e17",
+            "player": "e0",
+            "description": "at the beginning of your Beginning of Combat Step, create a 1/1 red Goblin creature token. the chosen target gains haste until end of turn. the chosen target attacks during its controller's next combat phase if able.",
+            "turn": 13,
+            "submission": 303,
+            "stepAfter": "BEGIN_COMBAT"
+          },
+          "singleResolution": true,
+          "status": "complete",
+          "linked": [
+            {
+              "id": "e67",
+              "sourceId": "e20",
+              "targetId": "e1",
+              "amount": 1,
+              "turn": 13,
+              "submission": 308
+            }
+          ],
+          "combat": [],
+          "sameTurnAttackers": [
+            "e65"
+          ]
+        }
+      ]
+    },
+    "Krenko, Mob Boss:largestBatch": {
+      "label": "A-krenko",
+      "sample": 15,
+      "engineSeed": 89015,
+      "policySeed": 99015,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "17/7",
+      "producerOffers": {
+        "firstCastTurn": 9,
+        "firstActivationTurn": 11,
+        "castWindows": 2,
+        "activationWindows": 27
+      },
+      "arrivals": [
+        {
+          "entityId": "e17",
+          "atTurn": 9,
+          "atSubmission": 200
+        }
+      ],
+      "detail": {
+        "turn": 19,
+        "submission": 493,
+        "spell": "e78",
+        "owner": "e0",
+        "tokens": [
+          "e79",
+          "e80",
+          "e81",
+          "e82",
+          "e83",
+          "e84",
+          "e85",
+          "e86",
+          "e87",
+          "e88",
+          "e89",
+          "e90"
+        ],
+        "triggers": [],
+        "isolated": true,
+        "origin": {
+          "id": "e78",
+          "sourceId": "e17",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 19,
+          "submission": 491,
+          "stepAfter": "DRAW"
+        },
+        "singleResolution": true,
+        "status": "noObservedTrigger",
+        "linked": [],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    },
+    "Krenko, Mob Boss:incomplete": {
+      "label": "B-krenko",
+      "sample": 3,
+      "engineSeed": 90003,
+      "policySeed": 100003,
+      "stop": "TERMINAL",
+      "failure": null,
+      "life": "17/0",
+      "producerOffers": {
+        "firstCastTurn": 13,
+        "firstActivationTurn": 15,
+        "castWindows": 1,
+        "activationWindows": 18
+      },
+      "trace": "b0aec3d25bc69dd88da78614428a2b0fb2fc24068eb94e82b8114561ee7ea2c7",
+      "arrivals": [
+        {
+          "entityId": "e19",
+          "atTurn": 13,
+          "atSubmission": 317
+        }
+      ],
+      "detail": {
+        "turn": 17,
+        "submission": 452,
+        "spell": "e75",
+        "owner": "e0",
+        "tokens": [
+          "e76",
+          "e77"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e9",
+            "id": "e78"
+          },
+          {
+            "sourceId": "e16",
+            "id": "e79"
+          },
+          {
+            "sourceId": "e9",
+            "id": "e80"
+          },
+          {
+            "sourceId": "e16",
+            "id": "e81"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e75",
+          "sourceId": "e19",
+          "player": "e0",
+          "costsTap": true,
+          "tapped": true,
+          "turn": 17,
+          "submission": 450,
+          "stepAfter": "DECLARE_ATTACKERS"
+        },
+        "singleResolution": true,
+        "status": "incomplete",
+        "linked": [
+          {
+            "id": "e80",
+            "sourceId": "e9",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 17,
+            "submission": 456
+          },
+          {
+            "id": "e81",
+            "sourceId": "e16",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 17,
+            "submission": 454
+          }
+        ],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    },
+    "Krenko, Mob Boss:leftWithoutOffer": {
+      "label": "B-krenko",
+      "sample": 25,
+      "engineSeed": 90025,
+      "policySeed": 100025,
+      "stop": "TURN_LIMIT",
+      "failure": null,
+      "life": "16/11",
+      "producerOffers": {
+        "firstCastTurn": 19,
+        "firstActivationTurn": null,
+        "castWindows": 3,
+        "activationWindows": 0
+      },
+      "arrivals": [
+        {
+          "entityId": "e23",
+          "atTurn": 19,
+          "atSubmission": 459
+        },
+        {
+          "entityId": "e15",
+          "atTurn": 19,
+          "atSubmission": 466
+        }
+      ],
+      "detail": [
+        {
+          "entityId": "e15",
+          "toZone": "Graveyard",
+          "atTurn": 19,
+          "atSubmission": 467
+        }
+      ]
+    },
+    "Hordeling Outburst:incomplete": {
+      "label": "B-outburst",
+      "sample": 1,
+      "engineSeed": 90001,
+      "policySeed": 100001,
+      "stop": "TERMINAL",
+      "failure": null,
+      "life": "14/0",
+      "producerOffers": {
+        "firstCastTurn": 12,
+        "firstActivationTurn": null,
+        "castWindows": 12,
+        "activationWindows": 0
+      },
+      "trace": "ee56018f7f9e283c2784a14a98ec986dd87f98aed473172f92dfca26eb7180aa",
+      "arrivals": [],
+      "detail": {
+        "turn": 20,
+        "submission": 532,
+        "spell": "e2",
+        "owner": "e0",
+        "tokens": [
+          "e83",
+          "e84",
+          "e85"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e8",
+            "id": "e86"
+          },
+          {
+            "sourceId": "e6",
+            "id": "e87"
+          },
+          {
+            "sourceId": "e8",
+            "id": "e88"
+          },
+          {
+            "sourceId": "e6",
+            "id": "e89"
+          },
+          {
+            "sourceId": "e8",
+            "id": "e90"
+          },
+          {
+            "sourceId": "e6",
+            "id": "e91"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e2",
+          "sourceId": "e2",
+          "player": "e0",
+          "turn": 20,
+          "submission": 530,
+          "stepAfter": "PRECOMBAT_MAIN"
+        },
+        "singleResolution": true,
+        "status": "incomplete",
+        "linked": [
+          {
+            "id": "e89",
+            "sourceId": "e6",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 20,
+            "submission": 538
+          },
+          {
+            "id": "e90",
+            "sourceId": "e8",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 20,
+            "submission": 536
+          },
+          {
+            "id": "e91",
+            "sourceId": "e6",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 20,
+            "submission": 534
+          }
+        ],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    },
+    "Legion Warboss:incomplete": {
+      "label": "B-warboss",
+      "sample": 3,
+      "engineSeed": 90003,
+      "policySeed": 100003,
+      "stop": "TERMINAL",
+      "failure": null,
+      "life": "18/0",
+      "producerOffers": {
+        "firstCastTurn": 11,
+        "firstActivationTurn": null,
+        "castWindows": 1,
+        "activationWindows": 0
+      },
+      "trace": "7be2f25ea4341c4b10c770677037aa943bb0c74de56cb338682e7c27d3bacc65",
+      "arrivals": [
+        {
+          "entityId": "e19",
+          "atTurn": 11,
+          "atSubmission": 258
+        }
+      ],
+      "detail": {
+        "turn": 15,
+        "submission": 390,
+        "spell": "e79",
+        "owner": "e0",
+        "tokens": [
+          "e80"
+        ],
+        "triggers": [
+          {
+            "sourceId": "e9",
+            "id": "e82"
+          },
+          {
+            "sourceId": "e16",
+            "id": "e83"
+          }
+        ],
+        "isolated": true,
+        "origin": {
+          "id": "e79",
+          "sourceId": "e19",
+          "player": "e0",
+          "description": "at the beginning of your Beginning of Combat Step, create a 1/1 red Goblin creature token. the chosen target gains haste until end of turn. the chosen target attacks during its controller's next combat phase if able.",
+          "turn": 15,
+          "submission": 388,
+          "stepAfter": "BEGIN_COMBAT"
+        },
+        "singleResolution": true,
+        "status": "incomplete",
+        "linked": [
+          {
+            "id": "e83",
+            "sourceId": "e16",
+            "targetId": "e1",
+            "amount": 1,
+            "turn": 15,
+            "submission": 392
+          }
+        ],
+        "combat": [],
+        "sameTurnAttackers": []
+      }
+    }
+  },
+  "runs": {
+    "pilot-krenko": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":3880548800,"enumerationNs":1545171600,"processNs":2273154600,"traceReplayNs":0,"heapPeakBytes":509366736,"samplesStarted":12,"submitted":6057,"accepted":6057,"stops":{"TERMINAL":2,"TURN_LIMIT":10},"failureReasons":{},"request":{"engineSeed":88000,"policySeed":98000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":12,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"activation","quantity":null},"long":10,"horizonOpponentLifeMean":14.1,"castOfferParents":7,"firstCastOfferTurnMean":13,"castParents":5,"arrivalParents":5,"activationOfferParents":4,"firstActivationOfferTurnMean":14.75,"arrivalWithoutActivationOffer":1,"arrivalDepartedWithoutActivationOffer":0,"offerWithoutActivation":0,"tremorsParents":9,"committedParents":4,"commitments":12,"tapCosts":12,"unresolved":0,"producingParents":4,"firstProductionTurnMean":14.75,"producingResolutions":12,"tokens":35,"maxBatch":12,"overThree":3,"repeatParents":3,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":0,"tokenCombatParents":1,"tokenCombatWithoutCompleteParents":0,"tokenCombatDamage":9,"chainStatuses":{"complete":8,"incomplete":0,"ambiguous":0,"noObservedTrigger":4,"noProduction":0},"completeParents":4,"linkedDamage":23,"replays":[],"rawBytes":232012,"sha256":"e739f193696d4543a7783fc4cb1ec0494a6c6d34c3419e566969eef3fb2bee2e"},
+    "pilot-outburst": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":4686928400,"enumerationNs":1875197800,"processNs":2710626600,"traceReplayNs":0,"heapPeakBytes":509806512,"samplesStarted":12,"submitted":6081,"accepted":6081,"stops":{"TERMINAL":2,"TURN_LIMIT":10},"failureReasons":{},"request":{"engineSeed":88000,"policySeed":98000,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":12,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"spell","quantity":3},"long":10,"horizonOpponentLifeMean":13.2,"castOfferParents":11,"firstCastOfferTurnMean":11.363636363636363,"castParents":6,"arrivalParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":6,"committedParents":6,"commitments":9,"tapCosts":0,"unresolved":0,"producingParents":6,"firstProductionTurnMean":13.333333333333334,"producingResolutions":9,"tokens":27,"maxBatch":3,"overThree":0,"repeatParents":0,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":0,"tokenCombatParents":5,"tokenCombatWithoutCompleteParents":4,"tokenCombatDamage":12,"chainStatuses":{"complete":2,"incomplete":0,"ambiguous":0,"noObservedTrigger":7,"noProduction":0},"completeParents":2,"linkedDamage":9,"replays":[],"rawBytes":205378,"sha256":"365e64226ce0f049e222342822caf036f7f1a3111b8617ae99bd16446dfad0c6"},
+    "pilot-warboss": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":4285897900,"enumerationNs":1631064800,"processNs":2581855500,"traceReplayNs":0,"heapPeakBytes":508564608,"samplesStarted":12,"submitted":6175,"accepted":6175,"stops":{"TERMINAL":2,"TURN_LIMIT":10},"failureReasons":{},"request":{"engineSeed":88000,"policySeed":98000,"entryEvidence":{"producer":"Legion Warboss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":12,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"combat","quantity":1},"long":10,"horizonOpponentLifeMean":10.9,"castOfferParents":11,"firstCastOfferTurnMean":11.363636363636363,"castParents":6,"arrivalParents":6,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":8,"committedParents":6,"commitments":22,"tapCosts":0,"unresolved":0,"producingParents":6,"firstProductionTurnMean":13.333333333333334,"producingResolutions":22,"tokens":22,"maxBatch":1,"overThree":0,"repeatParents":6,"sameTurnSourceProduction":6,"sameTurnAttackParents":6,"sameTurnAttackers":22,"producerAttackParents":4,"tokenCombatParents":6,"tokenCombatWithoutCompleteParents":2,"tokenCombatDamage":34,"chainStatuses":{"complete":8,"incomplete":0,"ambiguous":0,"noObservedTrigger":14,"noProduction":0},"completeParents":4,"linkedDamage":8,"replays":[],"rawBytes":251744,"sha256":"9754f6c978a2d0078a21862d64088021567f69dfa02f00b355ed0888e14af1d7"},
+    "pilot-warmup": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5621775700,"enumerationNs":2260704600,"processNs":3090080000,"traceReplayNs":0,"heapPeakBytes":532152320,"samplesStarted":8,"submitted":4027,"accepted":4027,"stops":{"TERMINAL":2,"TURN_LIMIT":6},"failureReasons":{},"request":{"engineSeed":88000,"policySeed":98000,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":8,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"spell","quantity":3},"long":6,"horizonOpponentLifeMean":13.333333333333334,"castOfferParents":7,"firstCastOfferTurnMean":11.285714285714286,"castParents":3,"arrivalParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":5,"committedParents":3,"commitments":4,"tapCosts":0,"unresolved":0,"producingParents":3,"firstProductionTurnMean":13,"producingResolutions":4,"tokens":12,"maxBatch":3,"overThree":0,"repeatParents":0,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":0,"tokenCombatParents":3,"tokenCombatWithoutCompleteParents":2,"tokenCombatDamage":7,"chainStatuses":{"complete":1,"incomplete":0,"ambiguous":0,"noObservedTrigger":3,"noProduction":0},"completeParents":1,"linkedDamage":6,"replays":[],"rawBytes":116973,"sha256":"070b58ca1d6bc87609c9521a4bb88462128c51cecdc588d617ed0db52ee30cbb"},
+    "A-krenko": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":10333641100,"enumerationNs":3771267200,"processNs":5508763100,"traceReplayNs":906330700,"heapPeakBytes":666028840,"samplesStarted":32,"submitted":16368,"accepted":16368,"stops":{"TERMINAL":2,"TURN_LIMIT":29,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"request":{"engineSeed":89000,"policySeed":99000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":32,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"activation","quantity":null},"long":29,"horizonOpponentLifeMean":13.862068965517242,"castOfferParents":20,"firstCastOfferTurnMean":14.9,"castParents":14,"arrivalParents":14,"activationOfferParents":10,"firstActivationOfferTurnMean":16,"arrivalWithoutActivationOffer":4,"arrivalDepartedWithoutActivationOffer":0,"offerWithoutActivation":0,"tremorsParents":27,"committedParents":10,"commitments":24,"tapCosts":24,"unresolved":0,"producingParents":10,"firstProductionTurnMean":16,"producingResolutions":24,"tokens":57,"maxBatch":12,"overThree":3,"repeatParents":6,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":1,"tokenCombatParents":5,"tokenCombatWithoutCompleteParents":2,"tokenCombatDamage":12,"chainStatuses":{"complete":11,"incomplete":0,"ambiguous":0,"noObservedTrigger":13,"noProduction":0},"completeParents":6,"linkedDamage":19,"replays":[{"sample":0,"engineSeed":89000,"policySeed":99000,"finalStateSha256":"748effe8db4226876aa8143ede9699e50a30d20e854d2ae8c47f771a3fa96b34","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":89001,"policySeed":99001,"finalStateSha256":"2961e314c96ce698d5e85b9492902b6a6bdc7a9088f1d42b0f55855a589c924f","replayed":true,"extractMatched":true},{"sample":3,"engineSeed":89003,"policySeed":99003,"finalStateSha256":"6776c3274337cdb9f65cdf69db07d840c3de5c6269916892976658221a06fce0","replayed":true,"extractMatched":true},{"sample":7,"engineSeed":89007,"policySeed":99007,"finalStateSha256":"41a6823b87c8ceb1314723f608a3993d3d075acd452e879d66ea600a37c99aca","replayed":true,"extractMatched":true},{"sample":30,"engineSeed":89030,"policySeed":99030,"finalStateSha256":"4b0b10eafcce5dbd38cbb788b38b59ca5396a6484e1a5223bf05bcb8d36e83f4","replayed":true,"extractMatched":true}],"rawBytes":2732076,"sha256":"710275c4dba9c4a82eb047223d6c0e087795e842d586c061034d00750eefafbd"},
+    "A-outburst": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":12257671500,"enumerationNs":4420074800,"processNs":6728595300,"traceReplayNs":894683300,"heapPeakBytes":612279968,"samplesStarted":32,"submitted":16617,"accepted":16617,"stops":{"TURN_LIMIT":32},"failureReasons":{},"request":{"engineSeed":89000,"policySeed":99000,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":32,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"spell","quantity":3},"long":32,"horizonOpponentLifeMean":14.46875,"castOfferParents":25,"firstCastOfferTurnMean":12,"castParents":15,"arrivalParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":25,"committedParents":15,"commitments":17,"tapCosts":0,"unresolved":0,"producingParents":15,"firstProductionTurnMean":14.133333333333333,"producingResolutions":17,"tokens":51,"maxBatch":3,"overThree":0,"repeatParents":0,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":0,"tokenCombatParents":10,"tokenCombatWithoutCompleteParents":5,"tokenCombatDamage":17,"chainStatuses":{"complete":8,"incomplete":0,"ambiguous":0,"noObservedTrigger":9,"noProduction":0},"completeParents":8,"linkedDamage":27,"replays":[{"sample":0,"engineSeed":89000,"policySeed":99000,"finalStateSha256":"af0162ebc5e9b57309c8fe773ca11cf395c512ba2bc47e688b03250f5c8ccf70","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":89001,"policySeed":99001,"finalStateSha256":"f66ced10feb0eac3a4e88bf6e10b2dcb7f77497ae61acd3e42f345d3e7d82135","replayed":true,"extractMatched":true},{"sample":3,"engineSeed":89003,"policySeed":99003,"finalStateSha256":"7bb909d19c73590250ea5a56e66bf1eecbd55576c788a4d6c11b3c0f1dbbb3d5","replayed":true,"extractMatched":true}],"rawBytes":1940951,"sha256":"b229d47a568178ea74da8d68bbdd1fe292b86e3eefd6058efc9fa38c9570dd09"},
+    "A-warboss": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":11073464800,"enumerationNs":3867655100,"processNs":6038754200,"traceReplayNs":983500200,"heapPeakBytes":647456696,"samplesStarted":32,"submitted":16222,"accepted":16222,"stops":{"TERMINAL":4,"TURN_LIMIT":26,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"request":{"engineSeed":89000,"policySeed":99000,"entryEvidence":{"producer":"Legion Warboss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":32,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"combat","quantity":1},"long":26,"horizonOpponentLifeMean":12.884615384615385,"castOfferParents":25,"firstCastOfferTurnMean":12,"castParents":15,"arrivalParents":15,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":24,"committedParents":15,"commitments":41,"tapCosts":0,"unresolved":0,"producingParents":15,"firstProductionTurnMean":14.133333333333333,"producingResolutions":41,"tokens":41,"maxBatch":1,"overThree":0,"repeatParents":11,"sameTurnSourceProduction":15,"sameTurnAttackParents":15,"sameTurnAttackers":40,"producerAttackParents":9,"tokenCombatParents":11,"tokenCombatWithoutCompleteParents":4,"tokenCombatDamage":49,"chainStatuses":{"complete":22,"incomplete":0,"ambiguous":0,"noObservedTrigger":19,"noProduction":0},"completeParents":10,"linkedDamage":30,"replays":[{"sample":0,"engineSeed":89000,"policySeed":99000,"finalStateSha256":"34f06ce30822b7eb8c796f8516edfe07ead9e5dc3f17060bdafba73e69c58852","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":89001,"policySeed":99001,"finalStateSha256":"947c388399eec6be70027cdb8589c82c9c681cfc989b81ef744655368d8b2add","replayed":true,"extractMatched":true},{"sample":6,"engineSeed":89006,"policySeed":99006,"finalStateSha256":"7ec0ee469a6b098698ccafb9f0de10a9eb051c01a36747f8d2d0908dcb8656ba","replayed":true,"extractMatched":true},{"sample":7,"engineSeed":89007,"policySeed":99007,"finalStateSha256":"956684d066240de2b701b601038f7eb2b023d9d2dc15e4cd0d5db84ba49d9356","replayed":true,"extractMatched":true},{"sample":14,"engineSeed":89014,"policySeed":99014,"finalStateSha256":"b24e8eb1bdb5e2ae4d4832dc6ba9bfe64dbfe8ea59fd5aca3254db6b9fc9d726","replayed":true,"extractMatched":true}],"rawBytes":2808707,"sha256":"b596f679e93273b3c7de822feba1349f3fea5284ecd480ff3d1810f03d596ae2"},
+    "B-krenko": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":9475838000,"enumerationNs":3581902500,"processNs":5066451700,"traceReplayNs":698207200,"heapPeakBytes":666320392,"samplesStarted":32,"submitted":16117,"accepted":16117,"stops":{"TERMINAL":2,"TURN_LIMIT":29,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"request":{"engineSeed":90000,"policySeed":100000,"entryEvidence":{"producer":"Krenko, Mob Boss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":32,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"activation","quantity":null},"long":29,"horizonOpponentLifeMean":15.482758620689655,"castOfferParents":22,"firstCastOfferTurnMean":14.409090909090908,"castParents":11,"arrivalParents":11,"activationOfferParents":7,"firstActivationOfferTurnMean":15.714285714285714,"arrivalWithoutActivationOffer":4,"arrivalDepartedWithoutActivationOffer":1,"offerWithoutActivation":0,"tremorsParents":23,"committedParents":7,"commitments":18,"tapCosts":18,"unresolved":0,"producingParents":7,"firstProductionTurnMean":15.714285714285714,"producingResolutions":18,"tokens":40,"maxBatch":5,"overThree":4,"repeatParents":6,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":0,"tokenCombatParents":5,"tokenCombatWithoutCompleteParents":3,"tokenCombatDamage":7,"chainStatuses":{"complete":6,"incomplete":1,"ambiguous":0,"noObservedTrigger":11,"noProduction":0},"completeParents":3,"linkedDamage":31,"replays":[{"sample":0,"engineSeed":90000,"policySeed":100000,"finalStateSha256":"0b3b67d8601502df2737694b1be3aee3a1a5f8609f60640bf014045107b4cda5","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":90001,"policySeed":100001,"finalStateSha256":"5090f8d501756cdf1fa5b3e2b942b7a9e4157cf648db632da2720d626ab42484","replayed":true,"extractMatched":true},{"sample":3,"engineSeed":90003,"policySeed":100003,"finalStateSha256":"b0aec3d25bc69dd88da78614428a2b0fb2fc24068eb94e82b8114561ee7ea2c7","replayed":true,"extractMatched":true},{"sample":24,"engineSeed":90024,"policySeed":100024,"finalStateSha256":"e93c96c1239a176cf3fbb441747554f8ad9940a34dc3797b832ca2666597b779","replayed":true,"extractMatched":true}],"rawBytes":2276525,"sha256":"2ac6cdb043a25740f335f33c1a44f498559e557b6bb8729f60d6d361b888b0b2"},
+    "B-outburst": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":9549397200,"enumerationNs":3626010500,"processNs":5056573000,"traceReplayNs":738229200,"heapPeakBytes":656967312,"samplesStarted":32,"submitted":16139,"accepted":16139,"stops":{"TERMINAL":1,"TURN_LIMIT":29,"UNSUPPORTED_DECISION":2},"failureReasons":{"CombatResolutionDecision":2},"request":{"engineSeed":90000,"policySeed":100000,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":32,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"spell","quantity":3},"long":29,"horizonOpponentLifeMean":14,"castOfferParents":28,"firstCastOfferTurnMean":12.928571428571429,"castParents":20,"arrivalParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":25,"committedParents":20,"commitments":25,"tapCosts":0,"unresolved":0,"producingParents":20,"firstProductionTurnMean":15.05,"producingResolutions":25,"tokens":75,"maxBatch":3,"overThree":0,"repeatParents":0,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":0,"tokenCombatParents":12,"tokenCombatWithoutCompleteParents":8,"tokenCombatDamage":38,"chainStatuses":{"complete":12,"incomplete":1,"ambiguous":0,"noObservedTrigger":12,"noProduction":0},"completeParents":9,"linkedDamage":51,"replays":[{"sample":0,"engineSeed":90000,"policySeed":100000,"finalStateSha256":"35ffce0392776ce43f342d422815a2fc397b9fef6af0987cc45b564b9f09e017","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":90001,"policySeed":100001,"finalStateSha256":"ee56018f7f9e283c2784a14a98ec986dd87f98aed473172f92dfca26eb7180aa","replayed":true,"extractMatched":true},{"sample":6,"engineSeed":90006,"policySeed":100006,"finalStateSha256":"9f30ba76e91220d198d623429b79c93a456749368309114480d71e6d60ec4818","replayed":true,"extractMatched":true},{"sample":24,"engineSeed":90024,"policySeed":100024,"finalStateSha256":"8a24fe565f6c9ca3eb408470d01abef48fd38851f91641b2c271e59433e6f7dc","replayed":true,"extractMatched":true}],"rawBytes":2467774,"sha256":"9da69ba384fe012f363f52cfa3671853205dd186d62ecf39b3caebcbd05de9c8"},
+    "B-warboss": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":9453188600,"enumerationNs":3519286100,"processNs":5093923200,"traceReplayNs":712692100,"heapPeakBytes":654238240,"samplesStarted":32,"submitted":15963,"accepted":15963,"stops":{"TERMINAL":5,"TURN_LIMIT":26,"UNSUPPORTED_DECISION":1},"failureReasons":{"CombatResolutionDecision":1},"request":{"engineSeed":90000,"policySeed":100000,"entryEvidence":{"producer":"Legion Warboss","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":32,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"combat","quantity":1},"long":26,"horizonOpponentLifeMean":13.423076923076923,"castOfferParents":28,"firstCastOfferTurnMean":12.928571428571429,"castParents":20,"arrivalParents":20,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":22,"committedParents":20,"commitments":55,"tapCosts":0,"unresolved":0,"producingParents":20,"firstProductionTurnMean":15.05,"producingResolutions":55,"tokens":55,"maxBatch":1,"overThree":0,"repeatParents":13,"sameTurnSourceProduction":20,"sameTurnAttackParents":20,"sameTurnAttackers":54,"producerAttackParents":10,"tokenCombatParents":16,"tokenCombatWithoutCompleteParents":7,"tokenCombatDamage":83,"chainStatuses":{"complete":23,"incomplete":1,"ambiguous":0,"noObservedTrigger":31,"noProduction":0},"completeParents":11,"linkedDamage":38,"replays":[{"sample":0,"engineSeed":90000,"policySeed":100000,"finalStateSha256":"dac80757c07edb06a6ec4e2c9ffb4c22813edb686f4e3db61d90dce2ebce8880","replayed":true,"extractMatched":true},{"sample":1,"engineSeed":90001,"policySeed":100001,"finalStateSha256":"3351f8bb0bb45eaaeb499ce234000140b01ffab148ed05cb20586124e1504b0c","replayed":true,"extractMatched":true},{"sample":3,"engineSeed":90003,"policySeed":100003,"finalStateSha256":"7be2f25ea4341c4b10c770677037aa943bb0c74de56cb338682e7c27d3bacc65","replayed":true,"extractMatched":true},{"sample":24,"engineSeed":90024,"policySeed":100024,"finalStateSha256":"80bef1fb1bc4770dcce2e4590e7ebc32d1811d34efee908621cc83b90370cb79","replayed":true,"extractMatched":true}],"rawBytes":2550300,"sha256":"29c0ef6048fbaba6a0f098ffd7c9c7e457272e0ccab21573928798a11c664d2a"},
+    "matrix-warmup": {"application":"a654b9da8814aab41f8a44621037ef290e5b1478","engine":"67524460605edf4fc8113f1588b886f911480449","runtime":"25.0.4.1+1-LTS, Windows 11 amd64, 4 JVM processors","wallNs":5637644400,"enumerationNs":2226493400,"processNs":3122263900,"traceReplayNs":0,"heapPeakBytes":521666560,"samplesStarted":8,"submitted":4027,"accepted":4027,"stops":{"TERMINAL":2,"TURN_LIMIT":6},"failureReasons":{},"request":{"engineSeed":88000,"policySeed":98000,"entryEvidence":{"producer":"Hordeling Outburst","consumer":"Impact Tremors","token":"Goblin Token","includeProducerLifecycle":true},"samples":8,"seconds":60,"turns":20,"actions":960},"profile":{"mechanism":"spell","quantity":3},"long":6,"horizonOpponentLifeMean":13.333333333333334,"castOfferParents":7,"firstCastOfferTurnMean":11.285714285714286,"castParents":3,"arrivalParents":0,"activationOfferParents":0,"firstActivationOfferTurnMean":null,"arrivalWithoutActivationOffer":null,"arrivalDepartedWithoutActivationOffer":null,"offerWithoutActivation":null,"tremorsParents":5,"committedParents":3,"commitments":4,"tapCosts":0,"unresolved":0,"producingParents":3,"firstProductionTurnMean":13,"producingResolutions":4,"tokens":12,"maxBatch":3,"overThree":0,"repeatParents":0,"sameTurnSourceProduction":0,"sameTurnAttackParents":0,"sameTurnAttackers":0,"producerAttackParents":0,"tokenCombatParents":3,"tokenCombatWithoutCompleteParents":2,"tokenCombatDamage":7,"chainStatuses":{"complete":1,"incomplete":0,"ambiguous":0,"noObservedTrigger":3,"noProduction":0},"completeParents":1,"linkedDamage":6,"replays":[],"rawBytes":116973,"sha256":"6e7fb1b2996edd0b0e010ed6960835445f033ac94cb7ce4f6857361a3e12997e"}
+  }
+}

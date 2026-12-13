@@ -3,6 +3,7 @@ package dev.mtg.assistant.scenarios
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.state.ZoneKey
+import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
@@ -382,6 +383,76 @@ class NativeGameplayTest : FunSpec({
                     "tokens=${tokens.map { it.entityId }} triggers=${triggers.map { it.abilityEntityId }} " +
                     "damage=${damage.sumOf { it.amount }} digest=${stateDigest(state)}")
             }
+        }
+    }
+
+    test("removing a tapped token producer changes its counted input without deleting the ability") {
+        val producer = "Krenko, Mob Boss"
+        val request = GameplayRequest(listOf(listOf(producer, "Goblin Piker", "Impact Tremors") + List(9) { "Mountain" },
+            listOf("Lightning Bolt") + List(11) { "Mountain" }))
+        val native = runner(request)
+        val start = native.start(617)
+        val (player, opponent) = start.players
+        var root = start.state.copy(activePlayerId = player, priorityPlayerId = player,
+            phase = Step.PRECOMBAT_MAIN.phase, step = Step.PRECOMBAT_MAIN)
+        fun place(name: String, owner: com.wingedsheep.sdk.model.EntityId, zone: Zone) =
+            root.entities.keys.first { root.cardName(it) == name && root.logicalZone(it) in
+                listOf(ZoneKey(owner, Zone.HAND), ZoneKey(owner, Zone.LIBRARY)) }.also { id ->
+                val from = checkNotNull(root.logicalZone(id))
+                val to = ZoneKey(owner, zone)
+                if (from != to) root = root.moveToZone(id, from, to)
+            }
+        val krenko = place(producer, player, Zone.BATTLEFIELD)
+        place("Goblin Piker", player, Zone.BATTLEFIELD)
+        place("Impact Tremors", player, Zone.BATTLEFIELD)
+        place("Mountain", opponent, Zone.BATTLEFIELD)
+        val bolt = place("Lightning Bolt", opponent, Zone.HAND)
+        val activation = native.rootOffers(start.copy(state = root)).single {
+            it.affordable && (it.action as? ActivateAbility)?.sourceId == krenko
+        }.action
+        val activated = native.execute(root, activation)
+        activated.error shouldBe null
+        val committed = activated.events.filterIsInstance<AbilityActivatedEvent>().single { it.sourceId == krenko }
+        committed.costsTap shouldBe true
+        val stackId = checkNotNull(committed.abilityEntityId)
+        val parent = stateDigest(activated.state)
+        val extract = EntryEvidenceRequest(producer, "Impact Tremors", "Goblin Token", includeProducerLifecycle = true)
+        for (interrupt in listOf(false, true)) {
+            var state = activated.state
+            var submissions = 1
+            val evidence = checkNotNull(extract.collect(state.turnNumber, submissions, activated.events, state.step)).events.toMutableList()
+            fun submit(action: GameAction) {
+                val result = native.execute(state, action)
+                result.error shouldBe null
+                extract.collect(state.turnNumber, ++submissions, result.events, result.state.step)?.events?.let(evidence::addAll)
+                state = result.state
+            }
+            if (interrupt) {
+                if (state.priorityPlayerId == player) submit(PassPriority(player))
+                submit(CastSpell(opponent, bolt, targets = listOf(ChosenTarget.Permanent(krenko))))
+            }
+            repeat(24) {
+                val pending = state.pendingDecision
+                if (pending is OrderTriggersDecision) {
+                    submit(SubmitDecision(pending.playerId, TriggerOrderResponse(pending.id, pending.triggers.indices.toList())))
+                } else if (state.stack.isNotEmpty() && pending == null) {
+                    submit(PassPriority(checkNotNull(state.priorityPlayerId)))
+                }
+            }
+            state.pendingDecision shouldBe null
+            state.stack.isEmpty() shouldBe true
+            val expected = if (interrupt) 1 else 2
+            val entries = evidence.filterIsInstance<ZoneChangeEvent>().filter { it.entityName == "Goblin Token" }
+            val resolution = evidence.filterIsInstance<AbilityResolvedEvent>().single { it.sourceName == producer }
+            val triggers = evidence.filterIsInstance<AbilityTriggeredEvent>().filter { it.sourceName == "Impact Tremors" }
+            resolution.abilityEntityId shouldBe stackId
+            entries.size shouldBe expected
+            triggers.mapNotNull { it.abilityEntityId }.toSet().size shouldBe expected
+            state.life(opponent) shouldBe 20 - expected
+            (krenko in state.controlledBattlefield(player)) shouldBe !interrupt
+            stateDigest(activated.state) shouldBe parent
+            println("diverse control removed=$interrupt stack=$stackId tokens=${entries.map { it.entityId }} " +
+                "triggers=${triggers.map { it.abilityEntityId }} damage=${20 - state.life(opponent)} digest=${stateDigest(state)}")
         }
     }
 
