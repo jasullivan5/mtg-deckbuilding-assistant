@@ -7,6 +7,10 @@ import com.wingedsheep.engine.state.components.identity.FaceDownComponent
 import com.wingedsheep.sdk.model.CardDefinition
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
+import dev.mtg.assistant.discovery.Verdict
+import dev.mtg.assistant.discovery.identityRestrictions
+import dev.mtg.assistant.discovery.resolveCommander
+import dev.mtg.assistant.discovery.selectedCommanderEligibility
 import dev.mtg.assistant.explorer.labNativeJson
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
@@ -138,7 +142,14 @@ private data class GameplayReport(
     val traceReplayNs: Long,
     val branching: BranchReceipt?,
     val decisionBranching: DecisionReceipt? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val preferenceEvidence: PreferenceReceipt? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val preferenceEvidence: PreferenceReceipt? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val commanderEvidence: CommanderReceipt? = null
+)
+
+@Serializable
+private data class CommanderReceipt(
+    val commandCastsByManaSpent: Map<String, Int>, val namedCardZoneChanges: Map<String, Int>,
+    val multiDefenderAttackSubmissions: Int
 )
 
 @Serializable
@@ -160,11 +171,7 @@ internal fun gameplayCommand(
     require(bytes.size <= 65_536) { "Gameplay request exceeds 64 KiB." }
     val request = Json.decodeFromString<GameplayRequest>(bytes.toString(Charsets.UTF_8))
     val lookup = catalog()
-    val definitions = request.decks.flatten().distinct().map { name ->
-        requireNotNull(lookup.card(name)) { "Unknown native card: $name" }.also {
-            require(it.name == name) { "Use the exact native card name: ${it.name}" }
-        }
-    }
+    val definitions = gameplayDefinitions(lookup, request)
     val registry = CardRegistry().apply { register(definitions) }
     val runner = NativeGameplay(EngineServices(registry), request)
     val report = runBatch(runner, request, definitions, revision)
@@ -172,6 +179,40 @@ internal fun gameplayCommand(
     output.toAbsolutePath().parent?.let(Files::createDirectories)
     Files.writeString(output, saved + "\n", CREATE_NEW)
     out("Wrote $output (${Files.size(output)} bytes, ${report.samplesStarted} samples, ${report.stops})")
+}
+
+internal fun gameplayDefinitions(lookup: Catalog, request: GameplayRequest): List<CardDefinition> {
+    val definitions = (request.decks.flatten() + request.commanders).distinct().map { name ->
+        requireNotNull(lookup.card(name)) { "Unknown native card: $name" }.also {
+            require(it.name == name) { "Use the exact native card name: ${it.name}" }
+        }
+    }
+    val byName = definitions.associateBy { it.name }
+    request.commanders.forEachIndexed { index, name ->
+        val commander = resolveCommander(lookup, name)
+        val allowed = lookup.eligibility.resolve(commander).colors + identityRestrictions(commander)
+        val copies = request.decks[index].groupingBy { it }.eachCount()
+        require(name !in copies) { "Commander $name must be supplied separately from its 99." }
+        val ineligible = copies.keys.mapNotNull { cardName ->
+            val card = byName.getValue(cardName)
+            val effective = lookup.eligibility.resolve(card)
+            val identity = selectedCommanderEligibility(card, allowed, effective)
+            // Argentum's ordinary basic-land builder leaves the explicit identity unset.
+            val intrinsic = identityRestrictions(card).singleOrNull()
+            val basicIdentity = identity == Verdict.UNKNOWN && card.typeLine.isFreelyAddedBasicLand &&
+                card.name == card.typeLine.subtypes.singleOrNull()?.value && intrinsic != null && intrinsic in allowed &&
+                (card.oracleText.isBlank() || card.oracleText == "({T}: Add {${intrinsic.symbol}}.)")
+            if (effective.commanderLegality == Verdict.MATCH && (identity == Verdict.MATCH || basicIdentity)) null
+            else "$cardName (format=${effective.commanderLegality}, identity=$identity)"
+        }
+        require(ineligible.isEmpty()) { "Seat ${index + 1} has ineligible cards for $name: ${ineligible.joinToString()}." }
+        for ((cardName, count) in copies) {
+            require(count == 1 || byName.getValue(cardName).typeLine.isBasicLand) {
+                "Seat ${index + 1} repeats nonbasic $cardName."
+            }
+        }
+    }
+    return definitions
 }
 
 private fun runBatch(
@@ -185,7 +226,7 @@ private fun runBatch(
     val deadline = measuredAt + request.seconds * 1_000_000_000L
     val heap = ManagementFactory.getMemoryPoolMXBeans().filter { it.type == java.lang.management.MemoryType.HEAP }
     heap.forEach { it.resetPeakUsage() }
-    val metrics = GameplayMetrics()
+    val metrics = GameplayMetrics(request.commanders.toSet())
     val rootActions = mutableSetOf<GameAction>()
     val growth = sortedMapOf<Int, Int>()
     val traces = mutableListOf<Trace>()
@@ -382,7 +423,9 @@ private fun runBatch(
         if (allocation?.decisionSeed == null && allocation?.captureBranchTransactions != true) null else
             DecisionReceipt(probedWindows, validations, metrics.probeNs, comparisons),
         if (request.preference == SamplingPreference.UNFRAMED) null else PreferenceReceipt(metrics.preferenceEligible,
-            metrics.preferenceChanges, metrics.preferenceUnsupported, metrics.preferenceNs)
+            metrics.preferenceChanges, metrics.preferenceUnsupported, metrics.preferenceNs),
+        if (request.commanders.isEmpty()) null else CommanderReceipt(metrics.commandCasts, metrics.commanderZoneChanges,
+            metrics.splitAttacks)
     )
 }
 
