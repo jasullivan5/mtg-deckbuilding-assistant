@@ -193,6 +193,7 @@ private fun AttachmentRelationship.staticDependency(index: Int, ability: StaticA
     val stats = operation as? ModifyStats
     val leaf = if (wrapper == null) path else "$path.ability"
     val keyword = operation.keywordProjection(leaf, "$path.condition".takeIf { wrapper != null })
+        ?.takeIf { (instruction, _) -> instruction.change == KeywordChange.GRANT }
     val group = stats?.filter ?: keyword?.second
     val condition = wrapper?.condition as? EntityMatches
     val attached = group?.scope == Scope.AttachedTo
