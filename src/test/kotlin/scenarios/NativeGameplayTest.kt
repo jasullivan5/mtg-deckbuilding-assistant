@@ -5,6 +5,7 @@ import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ZoneKey
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.core.Keyword
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
@@ -404,14 +405,14 @@ class NativeGameplayTest : FunSpec({
             val to = ZoneKey(player, zone)
             return if (from == to) state else state.moveToZone(id, from, to)
         }
-        repeat(4) { root = put(root, "Mountain", Zone.BATTLEFIELD) }
+        repeat(7) { root = put(root, "Mountain", Zone.BATTLEFIELD) }
         root = put(root, "Goblin Piker", Zone.BATTLEFIELD)
         root = put(root, "Impact Tremors", Zone.BATTLEFIELD)
         root = put(root, producer, Zone.HAND)
         val source = root.getHand(player).single { root.cardName(it) == producer }
         val shared = stateDigest(root)
         for (enabler in listOf(control, "Fervor")) {
-            var state = put(root, enabler, Zone.BATTLEFIELD)
+            var state = put(root, enabler, Zone.HAND)
             var submissions = 0
             fun submit(action: GameAction) {
                 val next = native.execute(state, action)
@@ -431,9 +432,12 @@ class NativeGameplayTest : FunSpec({
                 state.pendingDecision shouldBe null
                 state.stack.isEmpty() shouldBe true
             }
+            submit(CastSpell(player, state.getHand(player).single { state.cardName(it) == enabler }))
+            resolve()
             submit(CastSpell(player, source))
             resolve()
             state.turnNumber shouldBe root.turnNumber
+            state.projectedState.hasKeyword(source, Keyword.HASTE) shouldBe (enabler == "Fervor")
             val lifeBefore = state.life(opponent)
             val offers = native.rootOffers(start.copy(state = state)).filter { it.affordable }
             val monitor = ProducerOffers()
