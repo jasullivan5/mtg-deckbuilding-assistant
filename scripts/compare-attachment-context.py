@@ -29,7 +29,7 @@ def compare(before, after, controls):
     terms = []
     for i, term in enumerate(new["request"]["terms"]):
         counts, pathway_counts = [Counter(), Counter()], [Counter(), Counter()]
-        changes = []
+        changes = {}
         for left, right in zip(before["cards"], after["cards"], strict=True):
             if left["scope"] != "ELIGIBLE":
                 continue
@@ -42,7 +42,7 @@ def compare(before, after, controls):
             new_matches = {path["actionId"] + "|" + path["abilityPath"] for path in b["paths"] if path["verdict"] == "MATCH"}
             assert old_matches <= new_matches, (term, left["card"], sorted(old_matches - new_matches))
             if a["verdict"] != b["verdict"]:
-                changes.append([left["card"], a["verdict"], b["verdict"]])
+                changes[left["card"]] = f'{a["verdict"]} -> {b["verdict"]}'
             if controls:
                 assert left == right, left["card"]
         terms.append({"term": term["component"], "cardsBefore": counts[0], "cardsAfter": counts[1],
