@@ -3,11 +3,8 @@ package dev.mtg.assistant
 import com.wingedsheep.engine.core.ActivateAbility
 import com.wingedsheep.engine.core.ActionProcessor
 import com.wingedsheep.engine.core.CastSpell
-import com.wingedsheep.engine.core.DamageDealtEvent
-import com.wingedsheep.engine.core.GameEvent
 import com.wingedsheep.engine.core.PassPriority
 import com.wingedsheep.engine.core.PaymentStrategy
-import com.wingedsheep.engine.core.SpellFizzledEvent
 import com.wingedsheep.engine.state.components.identity.ControllerComponent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.engine.support.GameTestDriver
@@ -156,30 +153,24 @@ class AttachmentContributionScenarioTest : FunSpec({
         val shock = d.putCardInHand(me, "Shock")
         d.priority(me)
         d.giveMana(me, Color.RED, 1)
-        // Native defect diagnostic on an immutable branch. Rules require rejection here just as above.
         val boundary = d.state
         val offered = d.services.legalActionEnumerator.enumerate(boundary, me)
             .single { (it.action as? CastSpell)?.cardId == shock }
+        boundary.getEntity(legendary)?.get<ControllerComponent>()?.playerId shouldBe me
+        (legendary in offered.validTargets.orEmpty()) shouldBe false
         val announced = processor.process(boundary, CastSpell(me, shock, listOf(ChosenTarget.Permanent(legendary)))).result
-        var fizzled = false
-        if (announced.error == null) {
-            var state = announced.state
-            val events = mutableListOf<GameEvent>()
-            repeat(2) {
-                val passed = processor.process(state, PassPriority(checkNotNull(state.priorityPlayerId))).result
-                passed.error shouldBe null
-                state = passed.state
-                events.addAll(passed.events)
-            }
-            fizzled = events.any { it is SpellFizzledEvent }
-            fizzled shouldBe true
-            events.filterIsInstance<DamageDealtEvent>().none { it.targetId == legendary } shouldBe true
-        } else {
-            announced.error.orEmpty().contains("hexproof") shouldBe true
-        }
-        val stored = boundary.getEntity(legendary)?.get<ControllerComponent>()?.playerId
-        println("ATTACHMENT_CONTEXT transferredHost storedController=$stored projectedController=$them caster=$me " +
-            "listedTarget=${legendary in offered.validTargets.orEmpty()} announcementAccepted=${announced.error == null} fizzled=$fizzled")
+        announced.error.orEmpty().contains("hexproof") shouldBe true
+        announced.state shouldBe boundary
+        announced.events shouldBe emptyList()
+
+        val newControllerWindow = processor.process(boundary, PassPriority(me)).result
+        newControllerWindow.error shouldBe null
+        val newOffer = d.services.legalActionEnumerator.enumerate(newControllerWindow.state, them)
+            .single { (it.action as? CastSpell)?.cardId == opposingShock }
+        newOffer.affordable shouldBe true
+        (legendary in newOffer.validTargets.orEmpty()) shouldBe true
+        processor.process(newControllerWindow.state, CastSpell(them, opposingShock,
+            listOf(ChosenTarget.Permanent(legendary)))).result.error shouldBe null
         d.state shouldBe boundary
 
         d.priority(them)
