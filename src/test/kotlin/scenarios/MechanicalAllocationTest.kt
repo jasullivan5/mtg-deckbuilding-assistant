@@ -318,13 +318,18 @@ class MechanicalAllocationTest : FunSpec({
             "initial-pilot" -> listOf(260_000L to 3_500)
             "pilot" -> listOf(260_100L to 7_000)
             "main" -> listOf(261_000L to 16_000, 262_000L to 16_000)
+            "guided-witness" -> listOf(262_000L to 1)
             else -> error("Unknown mechanical allocation run: $mode")
         }
         for ((batch, budget) in batches) {
-            val order = if (batch == 262_000L) Allocation.entries.reversed() else Allocation.entries
+            val order = when {
+                mode == "guided-witness" -> listOf(Allocation.MECHANICAL)
+                batch == 262_000L -> Allocation.entries.reversed()
+                else -> Allocation.entries
+            }
             for (allocation in order) {
                 var work = 0
-                var sample = 0
+                var sample = if (mode == "guided-witness") 8 else 0
                 var priority = 0
                 var witness: AllocationRun? = null
                 while (work < budget) {
@@ -362,8 +367,11 @@ class MechanicalAllocationTest : FunSpec({
                     }
                     val splitIndices = representative.row.splits.filter { end.path.startsWith(it.path) }.map { it.prefix }.toSet()
                     val excerpt = trajectory.steps.mapIndexedNotNull { index, step ->
+                        val response = mode == "guided-witness" && splitIndices.any { index in it..(it + 12) }
                         val events = step.events.filter { it is PermanentAttachedEvent || it is PlayerLostEvent ||
-                            index in splitIndices && (it is ManaSpentEvent || it is AbilityActivatedEvent || it is SpellCastEvent) }
+                            index in splitIndices && (it is ManaSpentEvent || it is AbilityActivatedEvent || it is SpellCastEvent) ||
+                            response && (it is SpellCastEvent || it is AbilityFizzledEvent ||
+                                it is AbilityResolvedEvent || it is ZoneChangeEvent) }
                         if (events.isEmpty() && index !in splitIndices) null else
                             "${index + 1} t${step.turn} ${step.submission}: ${events.joinToString()}"
                     }
