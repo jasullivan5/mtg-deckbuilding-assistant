@@ -6,9 +6,9 @@ const { chainEvidence, producerOrigins } = require("./inspect-transfer.cjs");
 
 const root = process.argv[2] ?? "generated/model-c-contextual";
 const stage = process.argv[3] ?? "matrix";
-const output = process.argv[4] ?? path.join(root, stage, "interpretation.json");
+assert(["pilot", "matrix", "all"].includes(stage));
+const output = process.argv[4] ?? path.join(root, stage === "all" ? "" : stage, "interpretation.json");
 const profiles = JSON.parse(fs.readFileSync(path.join(root, "profile.json")));
-const directory = path.join(root, stage);
 const seat = "e0", opponent = "e1";
 const count = (items, predicate) => items.filter(predicate).length;
 const sum = (items, field) => items.reduce((n, item) => n + item[field], 0);
@@ -38,8 +38,10 @@ function inspect(trace, observation, profile) {
         assert(cast, "Producer commitment must bind a physical spell and actual expenditure");
         const chain = produced.find(candidate => candidate.origin?.id === origin.id);
         if (!chain) {
-            const fizzled = timeline.some(row => eventsOf(row, "SpellFizzledEvent").some(event => event.spellEntityId === origin.id));
-            return { origin, mana: cast.totalManaSpent, status: fizzled ? "fizzled" : "commitmentUnresolved" };
+            const interruption = timeline.find(row => row.events.some(event => event.spellEntityId === origin.id &&
+                (event.type === "SpellFizzledEvent" || event.type === "SpellCounteredEvent")));
+            return { origin, mana: cast.totalManaSpent, status: interruption ? "interrupted" : "commitmentUnresolved",
+                interruptedAt: interruption?.submission };
         }
         const linked = chain.linked.filter(payoff => {
             const resolutions = timeline[payoff.submission - 1].events.filter(event =>
@@ -65,7 +67,9 @@ function inspect(trace, observation, profile) {
     return {
         seed: trace.engineSeed, policySeed: trace.policySeed, digest: trace.finalStateSha256, stop: trace.stop,
         failure: observation.failure ?? null, life: observation.life, offer, chains,
-        allDamageToOpponent: sum(rawDamage, "amount"), closing: closing?.submission ?? null,
+        allDamageToOpponent: sum(rawDamage, "amount"),
+        allPayoffDamageToOpponent: sum(rawDamage.filter(event => event.sourceName === profile.consumer), "amount"),
+        closing: closing?.submission ?? null,
     };
 }
 
@@ -76,16 +80,18 @@ function summary(paths) {
     const hits = chains.flatMap(chain => chain.combat ?? []);
     const linked = chains.flatMap(chain => chain.linked ?? []);
     const horizons = paths.filter(row => row.stop === "TURN_LIMIT");
-    const firstWrite = paths.map(row => row.chains.find(chain => chain.produced?.length)?.turn).filter(Number.isInteger);
+    const firstProduction = paths.map(row => row.chains.find(chain => chain.produced?.length)?.turn).filter(Number.isInteger);
     return {
         starts: paths.length, offered: count(paths, row => row.offer !== null),
+        availableUnused: count(paths, row => row.offer !== null && row.chains.length === 0),
         committed: count(paths, row => row.chains.length), casts: chains.length, mana: sum(chains, "mana"),
         producedStarts: count(paths, row => row.chains.some(chain => chain.produced?.length)),
         producedCasts: produced.length, tokens: produced.reduce((n, row) => n + row.produced.length, 0),
-        meanFirstProductionTurn: firstWrite.length ? firstWrite.reduce((n, turn) => n + turn, 0) / firstWrite.length : null,
+        meanFirstProductionTurn: firstProduction.length ? firstProduction.reduce((n, turn) => n + turn, 0) / firstProduction.length : null,
         completeChains: complete.length, payoffDamage: sum(linked, "amount"), tokenCombatDamage: sum(hits, "amount"),
         tokenCombatStarts: count(paths, row => row.chains.some(chain => chain.combat?.length)),
         allDamageToOpponent: sum(paths, "allDamageToOpponent"),
+        allPayoffDamageToOpponent: sum(paths, "allPayoffDamageToOpponent"),
         opponentLosses: count(paths, row => row.closing !== null),
         linkedClosingStarts: count(paths, row => row.chains.some(chain => chain.participatedInClosing)),
         horizons: horizons.length,
@@ -98,9 +104,14 @@ function summary(paths) {
     };
 }
 
-const runs = fs.readdirSync(directory).filter(name => name.startsWith("run-") && name.endsWith(".json")).sort();
-assert.equal(runs.length, stage === "pilot" ? 3 : 6);
-const reports = runs.map(file => {
+function readStage(label) {
+    const directory = path.join(root, label);
+    const runs = fs.readdirSync(directory).filter(name => name.startsWith("run-") && name.endsWith(".json")).sort();
+    assert.equal(runs.length, label === "pilot" ? 3 : 6);
+    return runs.map(file => readRun(directory, file));
+}
+
+function readRun(directory, file) {
     const bytes = fs.readFileSync(path.join(directory, file));
     const report = JSON.parse(bytes);
     const request = report.request;
@@ -118,6 +129,10 @@ const reports = runs.map(file => {
         runtime: { wallNs: report.wallNs, traceReplayNs: report.traceReplayNs, nativeSubmissions: report.submitted,
             rawBytes: bytes.length },
         measurements: summary(paths), paths };
-});
-fs.writeFileSync(output, JSON.stringify({ profiles, reports }, null, 2) + "\n");
+}
+
+const reports = (stage === "all" ? ["pilot", "matrix"] : [stage]).flatMap(readStage);
+const rows = reports.map(({ paths, ...report }) =>
+    `    ${JSON.stringify(report).slice(0, -1)},"paths":[\n${paths.map(row => `      ${JSON.stringify(row)}`).join(",\n")}\n    ]}`);
+fs.writeFileSync(output, `{"profiles":${JSON.stringify(profiles, null, 2)},"reports":[\n${rows.join(",\n")}\n]}\n`);
 for (const report of reports) console.log(report.label, JSON.stringify(report.measurements), JSON.stringify(report.runtime));

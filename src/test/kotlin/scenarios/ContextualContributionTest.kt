@@ -2,6 +2,9 @@ package dev.mtg.assistant.scenarios
 
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
+import com.wingedsheep.engine.state.GameState
+import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.scripting.EventPattern
@@ -98,6 +101,37 @@ class ContextualContributionTest : FunSpec({
         rejected.state shouldBe boundary
         rejected.events shouldBe emptyList()
         println("ZURGO_CONTROL available=${offer.blockableAttackers.orEmpty().map(boundary::cardName)} rejected=${rejected.error}")
+    }
+
+    test("a native response can interrupt a paid producer without realizing its conditional chain") {
+        val driver = scenarioDriver(card("Dragon Fodder"), card("Impact Tremors"), card("Counterspell"))
+        val actor = checkNotNull(driver.activePlayer)
+        val defender = driver.state.turnOrder.single { it != actor }
+        val producer = driver.putCardInHand(actor, "Dragon Fodder")
+        val counter = driver.putCardInHand(defender, "Counterspell")
+        val payoff = driver.putPermanentOnBattlefield(actor, "Impact Tremors")
+        driver.giveMana(actor, Color.RED, 2)
+        driver.giveMana(defender, Color.BLUE, 2)
+        val processor = ActionProcessor(driver.services, computeUndo = false)
+        fun submit(state: GameState, action: GameAction) = processor.process(state, action).result.also {
+            it.error shouldBe null
+        }
+        fun pass(state: GameState) = submit(state, PassPriority(checkNotNull(state.priorityPlayerId)))
+        val paid = submit(driver.state, CastSpell(actor, producer))
+        paid.events.filterIsInstance<SpellCastEvent>().single().totalManaSpent shouldBe 2
+        val response = pass(paid.state).state
+        val ordinary = pass(response)
+        ordinary.events.filterIsInstance<ZoneChangeEvent>().count {
+            it.fromZone == null && it.toZone == Zone.BATTLEFIELD && it.entityName == "Goblin Token"
+        } shouldBe 2
+        ordinary.events.filterIsInstance<AbilityTriggeredEvent>().count { it.sourceId == payoff } shouldBe 2
+
+        val answered = submit(response, CastSpell(defender, counter, listOf(ChosenTarget.Spell(producer))))
+        val interrupted = pass(pass(answered.state).state)
+        interrupted.events.filterIsInstance<SpellCounteredEvent>().single().spellEntityId shouldBe producer
+        interrupted.events.none { it is AbilityTriggeredEvent && it.sourceId == payoff } shouldBe true
+        interrupted.events.none { it is ZoneChangeEvent && it.fromZone == null && it.toZone == Zone.BATTLEFIELD } shouldBe true
+        println("CONTEXTUAL_INTERRUPTION producer=Dragon Fodder mana=2 ordinaryTokens=2 ordinaryTriggers=2 counteredTokens=0")
     }
 
     test("replay the archival sampled blocking rejection") {
