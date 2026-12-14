@@ -339,7 +339,8 @@ internal class NativeGameplay(
         firstSubmission: GameAction? = null, probe: DecisionProbe? = null,
         firstTransaction: ((BranchTransaction) -> Unit)? = null,
         checkpointAfterSubmissions: Int? = null,
-        interventionProbe: ProspectiveInterventionProbe? = null
+        interventionProbe: ProspectiveInterventionProbe? = null,
+        observeTransaction: ((StepRecord, GameState) -> Unit)? = null
     ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
         require(checkpointAfterSubmissions == null || checkpointAfterSubmissions in (game.submissions + 1) until request.actions)
@@ -477,11 +478,12 @@ internal class NativeGameplay(
                 it.recordTransaction(state.turnNumber, state.step, result.state.step, action, result.events)
             }
             metrics.record(result.events, observation)
-            if (game.retain || capture != null) {
+            if (game.retain || capture != null || observeTransaction != null) {
                 val row = StepRecord(state.turnNumber, state.step, label, offers, affordable,
                     proposal.logChoices, action, result.outcome, result.events, originalProposal)
                 if (game.retain) game.records += row
                 capture?.invoke(BranchTransaction(row, game.start.players.map(state::life), game.start.players.map(result.state::life)))
+                observeTransaction?.invoke(row, result.state)
                 capture = null
             }
             state = result.state

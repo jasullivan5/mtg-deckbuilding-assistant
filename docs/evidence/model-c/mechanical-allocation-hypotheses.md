@@ -7,3 +7,7 @@ Set before the pilot. The independent and successive references use the establis
 - Increased targeted discovery may displace useful non-attachment choices. Report other decision and outcome coverage and inspect missed opportunities at shared starts without using them to guide allocation.
 
 The conditions and ordinary equip relationships come from the existing shared attachment facts. The archival attachment study establishes the Helm case, and the maintained native definition provides the Censer transfer case. Earlier successive branching found new outcomes within existing roots and a slight disadvantage in contributing starts per submission. The study tests whether the new information changes that result. Outcome frequencies from branch families are correlated.
+
+## Population change after the feasibility pilot
+
+Seed batch 260000 produced zero qualifying decision windows and zero tracked attachments across 25 paths and 11,888 submissions. It used two copies of each Equipment, Krenko and Prodigal Pyromancer as the qualifying hosts, and five Shock plus two Shatter in the opponent. Prepared controls passed. Before the second pilot, replace the expensive hosts with Zurgo Bellstriker and Monastery Swiftspear, increase each Equipment from two copies to three by replacing two Mountains, and exchange two Shock plus one Shatter for three Raging Goblins. This tests a more opportunity-dense ordinary deck-origin workload. Keep the allocator and hypotheses fixed, and use seed batch 260100 for the new pilot. Main batches 261000 and 262000 remain separate.
