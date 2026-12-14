@@ -9,7 +9,11 @@ import kotlin.random.Random
 internal data class DecisionChoice(val family: String, val original: GameAction, val alternative: GameAction)
 
 /** This stream only picks opportunities and proposals. It never supplies gameplay policy draws. */
-internal class DecisionProbe(private val random: Random, private val lastTurn: Int, private val firstTurn: Int = 0) {
+internal class DecisionProbe(
+    private val random: Random, private val lastTurn: Int, private val firstTurn: Int = 0,
+    // Null keeps the ordinary proposal pool. An empty pool leaves this window unbranched.
+    private val select: ((GameState, GameAction, List<LegalAction>) -> List<GameAction>?)? = null
+) {
     var choice: DecisionChoice? = null
         private set
     var windows = 0
@@ -32,10 +36,12 @@ internal class DecisionProbe(private val random: Random, private val lastTurn: I
         if (combat.size < 2 && focused.isEmpty()) return false
         if (originalOffer?.isManaAbility == true || original is PlayLand) return false
         windows++
+        val selected = select?.invoke(state, original, focused)
+        if (selected?.isEmpty() == true) return false
         if (random.nextInt(4) != 0) return false
         val offers = if (originalOffer in focused) focused + candidates.filter { it.action is PassPriority } else focused
         repeat(6) {
-            val candidate = if (combat.size >= 2) combat.pick(random) else
+            val candidate = if (selected != null) selected.pick(random) else if (combat.size >= 2) combat.pick(random) else
                 NativeSampling.action(state, offers.pick(random), random).action ?: return@repeat
             if (candidate == original) return@repeat
             // A different physical copy of the same card, with the same targets, is outside this probe.
