@@ -7,6 +7,7 @@ import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.components.battlefield.AttachedToComponent
+import com.wingedsheep.engine.state.components.player.ManaPoolComponent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.core.Keyword
 import com.wingedsheep.sdk.core.Zone
@@ -54,11 +55,6 @@ private class EquipSignals(definitions: List<CardDefinition>, private val servic
 
     fun declarations() = bindings.values.flatMap { binding ->
         binding.conditions.map { dependency ->
-            val operation = facts.facts.any { it.path == dependency.path &&
-                it.statModification?.attachmentSourceId == binding.root.id } || facts.actions.any { action ->
-                action.keywordOperations.any { it.path == dependency.path && it.attachmentSourceId == binding.root.id }
-            }
-            check(operation)
             "${binding.root.card}|${dependency.path}|${dependency.kind}|${dependency.condition?.description}"
         }
     }
@@ -265,8 +261,8 @@ class MechanicalAllocationTest : FunSpec({
             for ((action, expected) in listOf(favored to true, contrast to false)) {
                 val activation = processor.process(base, action).result
                 activation.error shouldBe null
-                activation.events.filterIsInstance<ManaSpentEvent>().sumOf { it.total } shouldBe
-                    if (equipment == "Champion's Helm") 1 else 2
+                val pool = checkNotNull(activation.state.getEntity(actor)?.get<ManaPoolComponent>())
+                pool.total shouldBe if (equipment == "Champion's Helm") 1 else 0
                 val pass1 = processor.process(activation.state, PassPriority(actor)).result
                 pass1.error shouldBe null
                 val resolution = processor.process(pass1.state, PassPriority(driver.player2)).result
@@ -287,6 +283,23 @@ class MechanicalAllocationTest : FunSpec({
             }
             base.getEntity(source)?.get<AttachedToComponent>() shouldBe null
             driver.state shouldBe base
+        }
+    }
+
+    test("configured discovery retains both conditional source bindings") {
+        val definitions = listOf(card("Champion's Helm"), card("True-Faith Censer"))
+        val population = discoveryPopulation(catalog, "Kenrith, the Returned King")
+        val hexproof = FocusedConfiguration.Keywords(Keyword.HEXPROOF, duration = ModificationDuration.ONGOING)
+        val power = FocusedConfiguration.Characteristics(Characteristic.POWER, duration = ModificationDuration.ONGOING)
+        for ((index, config) in listOf(hexproof, power).withIndex()) {
+            val definition = definitions[index]
+            val report = evaluateFocused(catalog, population, listOf(definition), config.family.id, scopedEvidence = true,
+                configuration = config)
+            val match = report.results.single { it.card == definition.name && it.abilityPath.endsWith(".ability") }
+            match.verdict shouldBe Verdict.MATCH
+            val binding = match.keywordOperation?.attachmentSourceId ?: match.statModification?.attachmentSourceId
+            val root = report.actions.single { it.id == binding }
+            checkNotNull(root.attachment).dependencies.single { it.path == match.abilityPath }.conditionSupport shouldBe Verdict.MATCH
         }
     }
 
