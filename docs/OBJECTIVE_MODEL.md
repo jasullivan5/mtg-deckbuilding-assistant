@@ -26,6 +26,8 @@ Improvements to shared interpretation should add understanding across previously
 
 Develop mechanical understanding to the degree that it meaningfully supports one or more working models. Objective relevance is one use of that understanding. Prioritize reusable relationships that aid verification, discovery, recognition of complementary capabilities, contextual evaluation and explanation of outcomes. Richer mechanics may also help exploration spend less computation finding consequential decisions. Measure that benefit against an appropriate reference before relying on it. Bound interpretation by demonstrated needs, reuse native declarations across cards, and leave concrete rules execution to Argentum.
 
+Support each working model where more interpretation provides meaningful value. Reuse a fact across purposes when its binding and evidence fit. Individual facts can serve a single purpose.
+
 ## B. Composable Objective Discovery
 
 Let players define what they want to accomplish and discover cards and commanders with relevant mechanical relationships. The working model has two component types:
@@ -71,6 +73,8 @@ Selecting a commander applies the commander-selection gate and deck color-identi
 Today the six predefined single-objective queries use a selected commander. Compose objectives can begin with the integrated Commander-format-legal population and apply a commander later without changing the expression. After an unscoped run, candidate browsing shows a commander’s own component evidence and the confirmed integrated card population permitted by its full color identity. [Commander candidate exploration](COMMANDER_CANDIDATE_EXPLORATION.md)
 
 ## C. Deck Construction and Contextual Evaluation
+
+Use Models A and B to measure objective realization, attribute contributions, explain outcomes, recognize complementary capabilities, compare configurations, and transfer findings to related mechanics. Mechanically informed search is an optional research direction. Existing sampling and checkpoint branching can support evaluation until a concrete evaluation problem shows that exploration efficiency materially limits the evidence.
 
 Investigate three complementary dimensions: alternative deck configurations, alternative legal gameplay trajectories, and controlled external conditions. Concentrate gameplay decision exploration on the deck being evaluated. Test whether mechanically valid external conditions and pressure can provide useful contextual evidence at lower cost than simulating complete opposing decks. Full multiplayer simulation remains a supplementary instrument and a possible validation reference. The usefulness and representativeness of simplified conditions are open questions. Vary one dimension at a time when it helps attribute an observed difference.
 

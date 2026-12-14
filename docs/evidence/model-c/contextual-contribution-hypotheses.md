@@ -1,0 +1,9 @@
+# Contextual contribution comparison
+
+Set before opening the pilot results. Reuse deck-origin EXTENDED gameplay and the previous red opponent. Each focal configuration shares 22 slots. Vary three creature-token producer slots and three payoff slots. Dragon Fodder with Impact Tremors is the reference. Hordeling Outburst changes quantity and mana requirements while retaining the entry payoff. Goblin Oriflamme replaces Impact Tremors in the third cell and supplies a separate attack-related contribution.
+
+- If a fixed producer resolves in isolation, expect two versus three token objects. Under a standing Impact Tremors, expect one separately resolved damage trigger per token per available consumer. Without that consumer, token creation can still produce independently observable combat damage.
+- Compare affordable offers, expenditure, realization and downstream effects by source and physical identity. Outburst requires more mana and two red. Expect it to appear later or in fewer histories, while fully realized production supplies more tokens per cast. Realized damage can vary with battlefield overlap, turn horizon and later choices.
+- Counts from native loss transactions will describe closing participation. A higher nominal token count or traced damage total has no predefined overall effectiveness interpretation. Simultaneous entry triggers support a batch link, with individual trigger-to-token pairing left unresolved.
+
+Pilot seed 270000, eight independent starts per cell. If it reveals both chains with modest runtime, use 16 per cell in each of seed batches 271000 and 272000 and reverse the cell order in the second batch. Policy seeds add 10,000. Use 26 player turns and 1,250 submissions throughout. Preserve native stops, including failures. Counterfactual gameplay branching is outside the main measurement.

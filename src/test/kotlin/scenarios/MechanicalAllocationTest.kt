@@ -225,7 +225,7 @@ private fun family(native: NativeGameplay, signals: EquipSignals, allocation: Al
         opportunityWindows, opportunities.toList(), splits, results), leaves.map { it.second })
 }
 
-private fun allocationDecks(initialPilot: Boolean): List<List<String>> {
+internal fun allocationDecks(initialPilot: Boolean): List<List<String>> {
     val focal = if (initialPilot) mapOf("Mountain" to 14, "Champion's Helm" to 2, "True-Faith Censer" to 2,
         "Goblin Piker" to 3, "Krenko, Mob Boss" to 2, "Prodigal Pyromancer" to 3, "Mogg Fanatic" to 2)
     else mapOf("Mountain" to 12, "Champion's Helm" to 3, "True-Faith Censer" to 3,
