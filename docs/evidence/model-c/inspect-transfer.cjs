@@ -34,7 +34,7 @@ function producerOrigins(row, { producer, mechanism }) {
 }
 
 function chainEvidence(row, spec, origins = producerOrigins(row, spec)) {
-    const { producer, consumer, token, mechanism, quantity } = spec;
+    const { producer, consumer, token, mechanism, quantity, damageAmount = 1 } = spec;
     const resolutions = new Map();
     const tokenHits = [];
     const attacks = new Map();
@@ -46,7 +46,7 @@ function chainEvidence(row, spec, origins = producerOrigins(row, spec)) {
                 const single = count(events, e => e.type === "AbilityResolvedEvent" && e.sourceId === event.sourceId) === 1;
                 const damage = events.filter(e => e.type === "DamageDealtEvent" && e.sourceId === event.sourceId &&
                     e.targetIsPlayer && e.targetId !== event.controllerId);
-                if (single && damage.length === 1 && damage[0].amount === 1 && !resolutions.has(event.abilityEntityId)) {
+                if (single && damage.length === 1 && damage[0].amount === damageAmount && !resolutions.has(event.abilityEntityId)) {
                     resolutions.set(event.abilityEntityId, { sourceId: event.sourceId, targetId: damage[0].targetId,
                         amount: damage[0].amount, turn, submission });
                 }
