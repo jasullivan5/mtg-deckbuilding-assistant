@@ -3,7 +3,12 @@ package dev.mtg.assistant.scenarios
 import com.wingedsheep.engine.core.OrderedResponse
 import com.wingedsheep.engine.core.ReorderLibraryDecision
 import com.wingedsheep.engine.core.DecisionContext
+import com.wingedsheep.engine.core.CastSpell
+import com.wingedsheep.engine.core.SpellCastEvent
 import com.wingedsheep.engine.core.SubmitDecision
+import com.wingedsheep.engine.core.ZoneChangeEvent
+import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.explorer.labNativeJson
@@ -88,5 +93,23 @@ class CommanderEvaluationTest : FunSpec({
         check(order(1) != order(2))
         NativeSampling.decision(pending.copy(cards = cards + cards.first()), Random(1),
             expanded = true, libraryReorderLimit = 100).action shouldBe null
+    }
+
+    test("the sampled long Recruiter reordering and Unearth target execute and replay natively") {
+        val request = demo.copy(decks = demo.decks.drop(1), conditions = demo.conditions.take(1), samples = 1,
+            engineSeed = 312002, policySeed = 322002)
+        val result = evaluateCommanderDecks(catalog, request, "coverage-test")
+        val protection = result.cells.first().games.single()
+        protection.libraryReorders.first() shouldBe 22
+        protection.replay?.replayed shouldBe true
+        val sacrifice = result.cells.last().games.single()
+        val trace = checkNotNull(sacrifice.replay)
+        val cast = trace.steps.first { row -> row.events.any { it is SpellCastEvent && it.cardName == "Unearth" } }
+        val target = (cast.submission as CastSpell).targets.single() as ChosenTarget.Card
+        target.zone shouldBe Zone.GRAVEYARD
+        check(trace.steps.flatMap { it.events }.any {
+            it is ZoneChangeEvent && it.entityId == target.cardId &&
+                it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.BATTLEFIELD
+        })
     }
 })

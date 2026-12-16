@@ -139,7 +139,7 @@ internal fun evaluateCommanderDecks(
             val pressure = CommanderPressure(condition)
             val runner = NativeGameplay(EngineServices(registry), gameplay.getValue(deck), pressure::stage,
                 pressure::choose, expandedCompletions = true, experimentalBoundary = pressure::release,
-                deferFailedAutoPay = true, libraryReorderLimit = 100)
+                deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true)
             val deadline = System.nanoTime() + request.secondsPerCell * 1_000_000_000L
             val games = mutableListOf<EvaluatedGame>()
             // Defer replay until this cell's sampling is done. Trace work is bounded by the selected
@@ -216,7 +216,7 @@ internal fun evaluateCommanderDecks(
         }
     }
     return CommanderEvaluationReport("commander-evaluation-v1", revision, EngineBuild.revision, EngineBuild.implementationSha256,
-        "extended-unframed/expanded/reorder-100/defer-atomic-auto-pay", request, discovery,
+        "extended-unframed/expanded/reorder-100/graveyard-target/defer-atomic-auto-pay", request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells)
 }
 

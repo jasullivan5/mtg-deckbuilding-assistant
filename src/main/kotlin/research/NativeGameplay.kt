@@ -262,7 +262,8 @@ internal class NativeGameplay(
     // Deterministic experimental state change after native acceptance. Reapplied during trace replay.
     private val experimentalBoundary: ((Start, GameState) -> GameState)? = null,
     private val deferFailedAutoPay: Boolean = false,
-    private val libraryReorderLimit: Int = 12
+    private val libraryReorderLimit: Int = 12,
+    private val graveyardTargets: Boolean = false
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -437,7 +438,7 @@ internal class NativeGameplay(
                     candidates = emptyList() // Only focal choices contribute to branching.
                 } else {
                     val offer = candidates.pick(random)
-                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions)
+                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets)
                     val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
                         val started = System.nanoTime()
                         request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
