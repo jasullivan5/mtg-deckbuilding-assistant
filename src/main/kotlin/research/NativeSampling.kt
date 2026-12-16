@@ -33,7 +33,8 @@ internal object NativeSampling {
                     offer.availableManaColors.orEmpty().takeIf { it.isNotEmpty() } ?: return Proposal(null)
                 } else emptyList()
                 val cost = offer.additionalCostInfo
-                val sacrifices = if (commander && cost?.costType == "SacrificePermanent") {
+                val explicitSacrifice = commander || (expanded && template is ActivateAbility)
+                val sacrifices = if (explicitSacrifice && cost?.costType == "SacrificePermanent") {
                     if (cost.sacrificeCount != 1 || cost.alsoRequired.isNotEmpty() || cost.countIsX ||
                         cost.sacrificeMinPowerIsX || cost.costAfterSacrifice.isNotEmpty()) return Proposal(null)
                     cost.validSacrificeTargets.takeIf { it.isNotEmpty() } ?: return Proposal(null)
