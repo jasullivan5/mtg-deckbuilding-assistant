@@ -1,0 +1,7 @@
+# Replacement pressure design
+
+Retain the three focal populations from PR #123. Use the same 28-card opposing shell in every cell, with one real Mountain staged on its battlefield and Geistflame and Shock parked in exile. The passive shell declares empty combat and passes. A pressure condition releases its one spell at the first native transaction ending with a corresponding replacement creature under focal control. At the first legal affordable window, the shell aims it at the first eligible replacement. Only the physical original spell in hand can be cast. Use native payment, timing, responses, state-based actions and resolution.
+
+The one- and two-damage doses cost the same red mana. A fresh Zombie should survive an isolated one-point hit. An unmodified Scion or Squirrel should die if the hit lands. Two damage should threaten every fresh replacement. Focal play can consume a target before resolution, so an assigned dose, release, cast, hit and kill are separate outcomes. A prepared one-power attacker tests immediate blocking while the replacement retains its native tapped state. The pressure experiment leaves focal policy unframed.
+
+Use two pilot starts per cell at seed 300000 and four per cell at each of 301000 and 302000. The policy seed adds 10,000. Each path stops at 24 player turns or 1,100 submissions. Retain a naturally sampled Scion pressure window for a same-checkpoint cast/pass comparison. Use the same suffix seed in both forks.
