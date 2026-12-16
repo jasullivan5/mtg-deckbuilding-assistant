@@ -15,7 +15,8 @@ import kotlin.random.Random
 internal data class Proposal(val action: GameAction?, val logChoices: Double = 0.0)
 
 internal object NativeSampling {
-    fun action(state: GameState, offer: LegalAction, random: Random, expanded: Boolean = false): Proposal {
+    fun action(state: GameState, offer: LegalAction, random: Random, expanded: Boolean = false,
+        graveyardTargets: Boolean = false): Proposal {
         val template = offer.action
         if (offer.hasXCost || offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric ||
             offer.hasHarmonize || offer.tapForPower || offer.requiresForage ||
@@ -39,7 +40,7 @@ internal object NativeSampling {
                         cost.sacrificeMinPowerIsX || cost.costAfterSacrifice.isNotEmpty()) return Proposal(null)
                     cost.validSacrificeTargets.takeIf { it.isNotEmpty() } ?: return Proposal(null)
                 } else emptyList()
-                val choices = targets(state, offer) ?: return Proposal(null)
+                val choices = targets(state, offer, graveyardTargets) ?: return Proposal(null)
                 val target = choices.pick(random)
                 val payer = sacrifices.takeIf { it.isNotEmpty() }?.pick(random)
                 val color = colors.takeIf { it.isNotEmpty() }?.pick(random)
@@ -89,8 +90,8 @@ internal object NativeSampling {
         }
     }
 
-    // Restricted to zero/one battlefield or player target. Use only the enumerated candidates.
-    fun targets(state: GameState, offer: LegalAction): List<List<ChosenTarget>>? {
+    // Use only enumerated zero/one targets with a supported native target representation.
+    fun targets(state: GameState, offer: LegalAction, graveyardTargets: Boolean = false): List<List<ChosenTarget>>? {
         if (!offer.requiresTargets) return listOf(when (val action = offer.action) {
             is CastSpell -> action.targets
             is ActivateAbility -> action.targets
@@ -98,16 +99,18 @@ internal object NativeSampling {
         })
         if (offer.targetCount != 1 || offer.minTargets !in 0..1) return null
         val options = offer.validTargets.orEmpty().map { id ->
+            val zone = state.logicalZone(id)
             listOf(when {
                 state.getEntity(id)?.get<PlayerComponent>() != null -> ChosenTarget.Player(id)
-                state.logicalZone(id)?.zoneType == Zone.BATTLEFIELD -> ChosenTarget.Permanent(id)
+                zone?.zoneType == Zone.BATTLEFIELD -> ChosenTarget.Permanent(id)
+                graveyardTargets && zone?.zoneType == Zone.GRAVEYARD -> ChosenTarget.Card(id, zone.ownerId, zone.zoneType)
                 else -> return null
             })
         }
         return (if (offer.minTargets == 0) options + listOf(emptyList()) else options).takeIf { it.isNotEmpty() }
     }
 
-    fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false): Proposal {
+    fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
@@ -115,7 +118,7 @@ internal object NativeSampling {
         return when (decision) {
             is ReorderLibraryDecision -> {
                 val cards = decision.cards
-                if (!expanded || cards.size > 12 || cards.distinct().size != cards.size) return Proposal(null)
+                if (!expanded || cards.size > libraryReorderLimit || cards.distinct().size != cards.size) return Proposal(null)
                 val order = if (cards.size < 2) cards else cards.shuffled(random)
                 Proposal(SubmitDecision(decision.playerId, OrderedResponse(decision.id, order)),
                     (2..cards.size).sumOf { ln(it.toDouble()) })

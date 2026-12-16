@@ -1,0 +1,246 @@
+package dev.mtg.assistant.research
+
+import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.registry.CardRegistry
+import com.wingedsheep.sdk.core.Zone
+import dev.mtg.assistant.Catalog
+import dev.mtg.assistant.EngineBuild
+import dev.mtg.assistant.discovery.*
+import dev.mtg.assistant.explorer.labNativeJson
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.StandardOpenOption.CREATE_NEW
+
+@Serializable
+internal data class EvaluationDeck(val id: String, val commander: String, val library: List<String>) {
+    init {
+        require(id.isNotBlank() && id.length <= 80 && library.size == 99) {
+            "Each deck needs a short nonblank id, one commander, and an ordered 99-card library."
+        }
+    }
+}
+
+@Serializable
+internal data class CommanderEvaluationRequest(
+    val decks: List<EvaluationDeck>,
+    val objectives: List<EvaluationObjective>,
+    val conditions: List<EvaluationCondition>,
+    val engineSeed: Long,
+    val policySeed: Long,
+    val samples: Int = 4,
+    val turns: Int = 32,
+    val actions: Int = 1400,
+    val secondsPerCell: Int = 15,
+    val replaysPerCell: Int = 1
+) {
+    init {
+        require(decks.size in 1..4 && decks.map { it.id }.distinct().size == decks.size) { "Supply 1–4 distinct deck ids." }
+        require(objectives.isNotEmpty() && objectives.distinct().size == objectives.size) { "Supply distinct supported objectives." }
+        require(conditions.size in 1..3 && conditions.distinct().size == conditions.size) { "Supply 1–3 distinct conditions." }
+        require(samples in 1..24 && turns in 1..40 && actions in 1..1800 && secondsPerCell in 1..60 &&
+            replaysPerCell in 0..minOf(2, samples) && engineSeed <= Long.MAX_VALUE - samples &&
+            policySeed <= Long.MAX_VALUE - samples) { "An evaluation budget or seed range is outside its supported bounds." }
+    }
+}
+
+@Serializable
+internal data class ScopedFinding(
+    val card: String, val identifier: String, val action: String, val path: String,
+    val verdict: Verdict, val prerequisites: List<String>
+)
+
+@Serializable
+internal data class EvaluationDiscovery(
+    val deck: String, val objective: EvaluationObjective, val findings: List<ScopedFinding>,
+    val unsupported: Map<String, Int>
+)
+
+@Serializable
+internal data class PressureObservation(
+    val releasedAt: Int?, val castAt: Int?, val hitAt: Int?, val damage: Int?, val toughness: Int?,
+    val fizzled: Boolean, val commanderDiedOnHit: Boolean, val returnedToCommand: Boolean,
+    val commandCastsAfterHit: List<Int>, val earlierActivationResolvedAfterHit: Boolean
+)
+
+@Serializable
+internal data class EvaluatedGame(
+    val sample: Int, val engineSeed: Long, val policySeed: Long, val openingHand: List<String>,
+    val stop: String, val failure: String?, val pendingLibraryCards: Int?, val turn: Int,
+    val attempts: Int, val rejected: Int, val autoPayDeferrals: Int, val libraryReorders: List<Int>,
+    val life: List<Int>, val lossReasons: Map<String, String>,
+    val landsPlayed: Int, val manaSpent: Int, val sacrificeMana: Int, val controlledCreatureDeaths: Int,
+    val controlledSacrifices: Int, val createdTokenCombatDamage: Int,
+    val firstAffordableCommander: Int?, val affordableObjectiveSpells: Map<String, Int>,
+    val commandCosts: List<Int>, val pressure: PressureObservation,
+    val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?
+)
+
+@Serializable
+internal data class ObjectiveTotals(val observed: Int, val attributed: Int, val linkedFromTokenProduction: Int)
+
+@Serializable
+internal data class EvaluationCell(
+    val deck: String, val condition: EvaluationCondition, val requested: Int, val notStarted: Int,
+    val stops: Map<String, Int>, val opponentLosses: Int, val focalLosses: Int,
+    val objectiveTotals: Map<EvaluationObjective, ObjectiveTotals>, val games: List<EvaluatedGame>
+)
+
+@Serializable
+internal data class CommanderEvaluationReport(
+    val schema: String, val applicationRevision: String, val engineRevision: String, val engineImplementationSha256: String,
+    val policy: String, val request: CommanderEvaluationRequest,
+    val discovery: List<EvaluationDiscovery>, val definitions: List<PhysicalDefinition>, val cells: List<EvaluationCell>
+)
+
+internal fun commanderEvaluationCommand(
+    options: Map<String, String>, catalog: () -> Catalog, revision: String, output: Path, out: (String) -> Unit
+) {
+    require(options.keys == setOf("--request", "--output")) {
+        "Use research commander-evaluate --request <evaluation.json> --output <new-report.json>."
+    }
+    val bytes = Files.newInputStream(Path.of(options.getValue("--request"))).use { it.readNBytes(65_537) }
+    require(bytes.size <= 65_536) { "Commander evaluation request exceeds 64 KiB." }
+    val request = Json.decodeFromString<CommanderEvaluationRequest>(bytes.toString(Charsets.UTF_8))
+    val report = evaluateCommanderDecks(catalog(), request, revision)
+    output.toAbsolutePath().parent?.let(Files::createDirectories)
+    Files.writeString(output, labNativeJson.encodeToString(report) + "\n", CREATE_NEW)
+    out("Wrote $output (${report.cells.size} cells, ${report.cells.sumOf { it.games.size }} starts)")
+}
+
+internal fun evaluateCommanderDecks(
+    catalog: Catalog, request: CommanderEvaluationRequest, revision: String
+): CommanderEvaluationReport {
+    val gameplay = request.decks.associateWith { deck ->
+        GameplayRequest(listOf(deck.library, CommanderPressure.shellLibrary), turns = request.turns, actions = request.actions,
+            variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
+    }
+    // Validate all configurations before spending any simulation budget.
+    val definitions = gameplay.mapValues { (_, game) -> gameplayDefinitions(catalog, game) }
+    val discovery = request.decks.flatMap { deck ->
+        val population = discoveryPopulation(catalog, deck.commander)
+        val cards = (listOf(deck.commander) + deck.library).distinct().map(catalog.registry::requireCard)
+        request.objectives.map { objective ->
+            val configured = objective.configuration()
+            val evaluated = evaluateFocused(catalog, population, cards, configured.family.id,
+                scopedEvidence = true, configuration = configured)
+            EvaluationDiscovery(deck.id, objective, evaluated.results.map {
+                ScopedFinding(it.card, it.identifier, it.actionId, it.abilityPath, it.verdict, it.prerequisites)
+            }, evaluated.unsupported.groupingBy { it.card }.eachCount().toSortedMap())
+        }
+    }
+    val cells = request.decks.flatMap { deck ->
+        val matches = discovery.filter { it.deck == deck.id }.associate { data ->
+            data.objective to data.findings.filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
+        }
+        val registry = CardRegistry().apply { register(definitions.getValue(deck)) }
+        request.conditions.map { condition ->
+            val pressure = CommanderPressure(condition)
+            val runner = NativeGameplay(EngineServices(registry), gameplay.getValue(deck), pressure::stage,
+                pressure::choose, expandedCompletions = true, experimentalBoundary = pressure::release,
+                deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true)
+            val deadline = System.nanoTime() + request.secondsPerCell * 1_000_000_000L
+            val games = mutableListOf<EvaluatedGame>()
+            // Defer replay until this cell's sampling is done. Trace work is bounded by the selected
+            // sample count and by the same submission limit, outside the sampling deadline.
+            val witnesses = mutableListOf<Pair<Start, Trajectory>>()
+            for (sample in 0 until request.samples) {
+                if (System.nanoTime() >= deadline) break
+                val opening = runner.start(request.engineSeed + sample)
+                val metrics = GameplayMetrics()
+                val checkpoint = runner.checkpoint(opening, request.policySeed + sample, metrics, retain = true)
+                val (focal, opponent) = opening.players
+                val attribution = EvaluationAttribution(focal, opponent, matches)
+                val available = sortedMapOf<String, Int>()
+                val matchedCards = matches.values.flatten().toSet()
+                val libraryReorders = mutableListOf<Int>()
+                var release: Int? = null
+                var commanderOffer: Int? = null
+                val commander = pressure.commander(opening)
+                val path = runner.advance(checkpoint, request.turns, deadline, metrics, observeOffers = { state, offers ->
+                    if (state.priorityPlayerId == focal) for (offer in offers) {
+                        val cast = offer.action as? CastSpell ?: continue
+                        if (cast.cardId == commander && commanderOffer == null) commanderOffer = state.turnNumber
+                        val name = state.cardName(cast.cardId)
+                        if (name in matchedCards) available.putIfAbsent(name, state.turnNumber)
+                    }
+                }, observeTransaction = { row, state ->
+                    if (row.outcome !is Outcome.Rejected) {
+                        val ordered = (row.submission as? SubmitDecision)?.response as? OrderedResponse
+                        if (row.candidate == "ReorderLibraryDecision" && ordered != null) {
+                            libraryReorders.add(ordered.orderedObjects.size)
+                        }
+                        if (release == null && pressure.canRelease(opening, state)) release = checkpoint.submissions
+                    }
+                    attribution.observe(checkpoint.submissions, row, state)
+                })
+                if (sample < request.replaysPerCell) witnesses.add(opening to path)
+                val events = path.steps.flatMap(StepRecord::events)
+                val commandCosts = events.filterIsInstance<SpellCastEvent>()
+                    .filter { it.spellEntityId == commander && it.castFromZone == Zone.COMMAND }.map { it.totalManaSpent }
+                val deaths = events.filterIsInstance<PlayerLostEvent>().associate { entry ->
+                    val seat = if (entry.playerId == focal) "focal" else "opponent"
+                    seat to entry.reason.name
+                }
+                val sacrificeMana = path.steps.sumOf { row ->
+                    val source = (row.submission as? ActivateAbility)?.sourceId
+                    if (source == null || row.events.none {
+                        it is ZoneChangeEvent && it.wasSacrificed && it.lastKnown?.controllerId == focal
+                    }) 0 else row.events.filterIsInstance<ManaAddedEvent>()
+                        .filter { it.playerId == focal && it.sourceId == source }.sumOf { it.total }
+                }
+                games += EvaluatedGame(sample, request.engineSeed + sample, request.policySeed + sample,
+                    opening.state.getHand(focal).map(opening.state::cardName), path.stop, path.failure,
+                    (path.state.pendingDecision as? ReorderLibraryDecision)?.cards?.size,
+                    path.state.turnNumber, metrics.submitted, metrics.submitted - metrics.accepted, metrics.deferredAutoPay,
+                    libraryReorders, opening.players.map(path.state::life), deaths,
+                    events.filterIsInstance<LandPlayedEvent>().count { it.controllerId == focal },
+                    events.filterIsInstance<ManaSpentEvent>().filter { it.playerId == focal }.sumOf { it.total }, sacrificeMana,
+                    attribution.confirmedCreatureDeaths, attribution.ownSacrifices, attribution.tokenCombatDamage,
+                    commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
+                    attribution.result(), null)
+            }
+            for ((index, witness) in witnesses.withIndex()) {
+                val game = games[index]
+                games[index] = game.copy(replay = runner.trace(witness.first, witness.second, game.sample, game.engineSeed, game.policySeed))
+            }
+            EvaluationCell(deck.id, condition, request.samples, request.samples - games.size,
+                games.groupingBy { it.stop }.eachCount().toSortedMap(),
+                games.count { "opponent" in it.lossReasons }, games.count { "focal" in it.lossReasons },
+                request.objectives.associateWith { objective ->
+                    val values = games.map { it.objectives.getValue(objective) }
+                    ObjectiveTotals(values.sumOf { it.observed }, values.sumOf { it.attributed },
+                        values.sumOf { it.linkedFromTokenProduction })
+                }, games)
+        }
+    }
+    return CommanderEvaluationReport("commander-evaluation-v1", revision, EngineBuild.revision, EngineBuild.implementationSha256,
+        "extended-unframed/expanded/reorder-100/graveyard-target/defer-atomic-auto-pay", request, discovery,
+        definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells)
+}
+
+private fun observePressure(
+    pressure: CommanderPressure, opening: Start, rows: List<StepRecord>, release: Int?
+): PressureObservation {
+    val commander = pressure.commander(opening)
+    val bolt = pressure.bolt(opening)
+    val cast = rows.indexOfFirst { row -> row.events.any { it is SpellCastEvent && it.spellEntityId == bolt } }
+    val damage = rows.indexOfFirst { row -> row.events.any { it is DamageDealtEvent && it.sourceId == bolt && it.targetId == commander } }
+    val hitRow = rows.getOrNull(damage)
+    val hit = hitRow?.events?.filterIsInstance<DamageDealtEvent>()?.first { it.sourceId == bolt && it.targetId == commander }
+    val killed = hitRow?.events?.any { it is ZoneChangeEvent && it.entityId == commander && it.toZone == Zone.GRAVEYARD } == true
+    val afterHit = if (killed) rows.drop(damage + 1).flatMap(StepRecord::events) else emptyList()
+    val earlier = if (killed) rows.take(damage).flatMap(StepRecord::events).filterIsInstance<AbilityActivatedEvent>()
+        .filter { it.sourceId == commander }.mapNotNull { it.abilityEntityId }.toSet() else emptySet()
+    return PressureObservation(release, cast.takeIf { it >= 0 }?.plus(1), damage.takeIf { it >= 0 }?.plus(1),
+        hit?.amount, hit?.targetToughnessAtDamage, rows.any { row ->
+            row.events.any { it is SpellFizzledEvent && it.spellEntityId == bolt }
+        }, killed,
+        killed && (hitRow?.events.orEmpty() + afterHit).any {
+            it is ZoneChangeEvent && it.entityId == commander && it.toZone == Zone.COMMAND
+        },
+        afterHit.filterIsInstance<SpellCastEvent>().filter { it.spellEntityId == commander && it.castFromZone == Zone.COMMAND }
+            .map { it.totalManaSpent },
+        afterHit.filterIsInstance<AbilityResolvedEvent>().any { it.sourceId == commander && it.abilityEntityId in earlier })
+}

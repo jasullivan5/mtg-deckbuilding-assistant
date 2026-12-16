@@ -101,6 +101,10 @@ fun researchCommand(args: List<String>, catalog: () -> Catalog, out: (String)->U
         dev.mtg.assistant.research.gameplayCommand(options, catalog, revision, output, out)
         return
     }
+    if (command == "commander-evaluate") {
+        dev.mtg.assistant.research.commanderEvaluationCommand(options, catalog, revision, output, out)
+        return
+    }
     if (command == "compose") {
         require(options.keys in listOf(setOf("--request", "--output"), setOf("--request", "--output", "--card"))) {
             "Use research compose --request <expression.json> --output <new report.json> [--card <exact physical name>]."
