@@ -101,6 +101,30 @@ class SacrificeSlotPressureTest : FunSpec({
         paid.error shouldBe null
         paid.events.filterIsInstance<ManaSpentEvent>().sumOf { it.colorless } shouldBe 1
         stateDigest(state) shouldBe digest
+        val recovery = NativeGameplay(services, request, expandedCompletions = true, deferFailedAutoPay = true)
+        val resumedStart = recovery.start(292001)
+        val resumedMetrics = GameplayMetrics()
+        val resumed = recovery.explore(resumedStart, 302001, Long.MAX_VALUE, resumedMetrics, retain = true)
+        resumed.steps.take(path.steps.size) shouldBe path.steps
+        resumedMetrics.deferredAutoPay shouldBe
+            resumed.steps.count { it.outcome is Outcome.Rejected && it !== resumed.steps.last() }
+        check(resumedMetrics.deferredAutoPay > 0)
+        val next = resumed.steps[path.steps.size]
+        next.submission?.playerId shouldBe last.playerId
+        check(next.submission != last && next.outcome !is Outcome.Rejected)
+        recovery.trace(resumedStart, resumed, 1, 292001, 302001).replayed shouldBe true
+        val paused = recovery.checkpoint(resumedStart, 302001, GameplayMetrics(), retain = true)
+        recovery.advance(paused, request.turns, Long.MAX_VALUE, GameplayMetrics(), checkpointAfterSubmissions = path.steps.size)
+            .stop shouldBe "DECISION_CHECKPOINT"
+        stateDigest(paused.state) shouldBe digest
+        val fork = paused.fork(329001)
+        fork.deferredOffers.single().action shouldBe cast.action
+        val child = recovery.advance(fork, request.turns, Long.MAX_VALUE, GameplayMetrics())
+        check(child.steps[path.steps.size].submission != last)
+        paused.deferredOffers.single().action shouldBe cast.action
+        stateDigest(paused.state) shouldBe digest
+        println("TOKEN_PAYMENT_RESUMED prefix=$prefix next=${next.submission} " +
+            "deferred=${resumedMetrics.deferredAutoPay} stop=${resumed.stop}")
         println("TOKEN_PAYMENT seed=292001 prefix=$prefix cast=${state.cardName(last.cardId)} affordable=${cast.affordable} " +
             "preview=${cast.autoTapPreview} scion=${scion.sourceId} explicitMana=$mana retry=accepted original=${last.paymentStrategy}")
     }

@@ -1,0 +1,10 @@
+# Commander package comparison plan
+
+Start from the established legal Krenko list. Replace Goblin Piker, Goblin Fireslinger, Goblin Balloon Brigade and Goblin Tunneler in place with Goblin Caves, Champion's Helm, Swiftfoot Boots and Arcane Signet, respectively. Keep the commander, land count and other slots fixed. Check effective eligibility and scope the existing toughness, hexproof, haste and red mana queries to the incoming cards and Krenko.
+
+- Caves on a basic Mountain can let an otherwise 3/3 Krenko survive Bolt. Equipped Helm or Boots can prevent the opposing cast while hexproof applies. Boots can also change the first activation window. These expectations require assembling and spending mana on the protection before exposure.
+- Signet may advance access to four mana or compete with another spell in its own cast window. The package removes four Goblin bodies, an alternate damage source, and other combat utility. Development and closure can change in either direction. Expect lifecycles and replay to explain more than counts of wins or tokens alone.
+- Use the existing two-seat passive shell and one staged Bolt released after a native transaction leaves Krenko in play on or after player turn 10. In the first legal opposing window the shell casts Bolt at Krenko and otherwise passes or declares empty combat. Compare to the same staged start with no release. Keep artificial moves visible. Observe offers, cast and resolution, protected waits, preserved commitments, death, recast and production.
+- Pilot four starts per cell at engine base 311000, policy offset +10000. Use up to 40 player turns and 1,800 native submissions. Let observed progression determine whether those bounds are useful for two fresh batches. Replay selected histories and a common-seed continuation from the first ordinary main Bolt offer, comparing cast with pass.
+
+Opt in to a bounded recovery from a native, atomic automatic-payment refusal. Preserve the refused submission in the trace and resample among remaining offers at the same boundary. Standalone mana abilities remain ordinary choices. Keep the old behavior available for exact historical reproduction.
