@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const path = require("node:path");
 const input = process.argv[2] ?? "build/test-results/test/TEST-dev.mtg.assistant.scenarios.SacrificeSlotPressureTest.xml";
 const output = process.argv[3] ?? "generated/sacrifice-slot-pressure.json";
 const xml = fs.readFileSync(input, "utf8");
@@ -31,7 +32,9 @@ const summaries = candidates.flatMap(candidate => ["PASSIVE", "ONE", "TWO"].map(
         sacrificedBeforeHit: count(candidates, row => row.sacrificedBeforeHit),
         tappedAtCast: count(candidates, row => row.target?.tapped),
         replacements: sum(candidates, row => sum(row.replay.deaths, death => death.tokens.length)),
+        laterSlotCasts: sum(candidates, row => row.laterSlotCasts),
         laterReplacements: sum(candidates, row => row.laterReplacements),
+        recoveredReplacement: count(candidates, row => row.laterReplacements > 0),
         tokenPayments: sum(candidates, row => row.replay.tokenBombardmentPayments),
         tokenMana: sum(candidates, row => row.replay.scionMana),
         tokenCombat: sum(candidates, row => row.replay.tokenCombat),
@@ -46,5 +49,6 @@ const summaries = candidates.flatMap(candidate => ["PASSIVE", "ONE", "TWO"].map(
 }));
 const received = JSON.stringify({ payment, combat, branches, summaries }, null, 2).slice(0, -2) +
     ',\n  "games": [\n' + rows.map(row => '    ' + JSON.stringify(row)).join(',\n') + '\n  ]\n}\n';
+fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, received);
 for (const summary of summaries) console.log(JSON.stringify(summary));
