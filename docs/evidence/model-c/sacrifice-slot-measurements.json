@@ -1,0 +1,714 @@
+{
+  "verdicts": [
+    "Doomed Dissenter MATCH []",
+    "Carrier Thrall MATCH []",
+    "Nested Shambler UNKNOWN [Decision(stage=positive-outcome-quantity, verdict=UNKNOWN, basis=MECHANICAL, reason=Positive native quantity required: EntityProperty(entity=Self, numericProperty=Power))]"
+  ],
+  "bindings": [
+    {
+      "id": "Doomed Dissenter|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|TOKEN",
+      "card": "Doomed Dissenter",
+      "face": "front",
+      "actionId": "Doomed Dissenter|front|script.triggeredAbilities[0]",
+      "path": "script.triggeredAbilities[0].effect",
+      "event": {
+        "trigger": {
+          "type": "ZoneChangeEvent",
+          "from": "Battlefield",
+          "to": "Graveyard"
+        },
+        "binding": "SELF",
+        "activeZones": [
+          "Battlefield"
+        ],
+        "sourceIsCreature": true,
+        "nativeAbility": {
+          "id": "Doomed Dissenter:1",
+          "trigger": {
+            "type": "ZoneChangeEvent",
+            "from": "Battlefield",
+            "to": "Graveyard"
+          },
+          "effect": {
+            "type": "CreateToken",
+            "power": 2,
+            "toughness": 2,
+            "colors": [
+              "BLACK"
+            ],
+            "creatureTypes": [
+              "Zombie"
+            ],
+            "imageUri": "https://cards.scryfall.io/normal/front/b/5/b5bd6905-79be-4d2c-a343-f6e6a181b3e6.jpg?1783936411"
+          }
+        },
+        "confidence": "MATCH",
+        "requirements": [
+          "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+          "InterveningIf=null; restriction=null; cap=null",
+          "Native active-zone rules and last-known information must permit triggering; trigger/turn limits must remain; actual resolution is not guaranteed"
+        ]
+      },
+      "kind": "CREATE_TOKEN",
+      "quantity": {
+        "type": "Fixed",
+        "amount": 1
+      },
+      "recipient": "YOU",
+      "confidence": "MATCH",
+      "positiveQuantity": "MATCH",
+      "optional": false,
+      "prerequisites": [
+        "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+        "InterveningIf=null; restriction=null; cap=null",
+        "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+        "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+        "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed"
+      ],
+      "native": {
+        "type": "CreateToken",
+        "power": 2,
+        "toughness": 2,
+        "colors": [
+          "BLACK"
+        ],
+        "creatureTypes": [
+          "Zombie"
+        ],
+        "imageUri": "https://cards.scryfall.io/normal/front/b/5/b5bd6905-79be-4d2c-a343-f6e6a181b3e6.jpg?1783936411"
+      },
+      "token": {
+        "creature": "MATCH",
+        "quantity": {
+          "type": "Fixed",
+          "amount": 1
+        },
+        "positiveQuantity": "MATCH",
+        "templateReference": "Native creature template: Zombie",
+        "creationEvent": "script.triggeredAbilities[0].effect",
+        "characteristics": [
+          "Creature",
+          "colors=[BLACK]",
+          "subtypes=[Zombie]",
+          "P/T=2/2",
+          "entry/delayed riders and granted abilities retained in native node"
+        ]
+      },
+      "factId": "Doomed Dissenter|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|CREATE_TOKEN"
+    },
+    {
+      "id": "Carrier Thrall|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|TOKEN",
+      "card": "Carrier Thrall",
+      "face": "front",
+      "actionId": "Carrier Thrall|front|script.triggeredAbilities[0]",
+      "path": "script.triggeredAbilities[0].effect",
+      "event": {
+        "trigger": {
+          "type": "ZoneChangeEvent",
+          "from": "Battlefield",
+          "to": "Graveyard"
+        },
+        "binding": "SELF",
+        "activeZones": [
+          "Battlefield"
+        ],
+        "sourceIsCreature": true,
+        "nativeAbility": {
+          "id": "Carrier Thrall:2",
+          "trigger": {
+            "type": "ZoneChangeEvent",
+            "from": "Battlefield",
+            "to": "Graveyard"
+          },
+          "effect": {
+            "type": "CreateToken",
+            "power": 1,
+            "toughness": 1,
+            "colors": [],
+            "creatureTypes": [
+              "Eldrazi",
+              "Scion"
+            ],
+            "imageUri": "https://cards.scryfall.io/normal/front/b/9/b999a0fe-d2d0-4367-9abb-6ce5f3764f19.jpg?1783938121",
+            "activatedAbilities": [
+              {
+                "id": "Carrier Thrall:1",
+                "cost": {
+                  "type": "CostSacrificeSelf"
+                },
+                "effect": {
+                  "type": "AddColorlessMana",
+                  "amount": {
+                    "type": "Fixed",
+                    "amount": 1
+                  }
+                },
+                "timing": {
+                  "type": "ManaAbility"
+                },
+                "isManaAbility": true,
+                "descriptionOverride": "Sacrifice this token: Add {C}."
+              }
+            ]
+          }
+        },
+        "confidence": "MATCH",
+        "requirements": [
+          "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+          "InterveningIf=null; restriction=null; cap=null",
+          "Native active-zone rules and last-known information must permit triggering; trigger/turn limits must remain; actual resolution is not guaranteed"
+        ]
+      },
+      "kind": "CREATE_TOKEN",
+      "quantity": {
+        "type": "Fixed",
+        "amount": 1
+      },
+      "recipient": "YOU",
+      "confidence": "MATCH",
+      "positiveQuantity": "MATCH",
+      "optional": false,
+      "prerequisites": [
+        "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+        "InterveningIf=null; restriction=null; cap=null",
+        "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+        "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+        "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed"
+      ],
+      "native": {
+        "type": "CreateToken",
+        "power": 1,
+        "toughness": 1,
+        "colors": [],
+        "creatureTypes": [
+          "Eldrazi",
+          "Scion"
+        ],
+        "imageUri": "https://cards.scryfall.io/normal/front/b/9/b999a0fe-d2d0-4367-9abb-6ce5f3764f19.jpg?1783938121",
+        "activatedAbilities": [
+          {
+            "id": "Carrier Thrall:1",
+            "cost": {
+              "type": "CostSacrificeSelf"
+            },
+            "effect": {
+              "type": "AddColorlessMana",
+              "amount": {
+                "type": "Fixed",
+                "amount": 1
+              }
+            },
+            "timing": {
+              "type": "ManaAbility"
+            },
+            "isManaAbility": true,
+            "descriptionOverride": "Sacrifice this token: Add {C}."
+          }
+        ]
+      },
+      "token": {
+        "creature": "MATCH",
+        "quantity": {
+          "type": "Fixed",
+          "amount": 1
+        },
+        "positiveQuantity": "MATCH",
+        "templateReference": "Native creature template: Eldrazi, Scion",
+        "creationEvent": "script.triggeredAbilities[0].effect",
+        "characteristics": [
+          "Creature",
+          "colors=[]",
+          "subtypes=[Eldrazi, Scion]",
+          "P/T=1/1",
+          "entry/delayed riders and granted abilities retained in native node"
+        ]
+      },
+      "factId": "Carrier Thrall|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|CREATE_TOKEN"
+    },
+    {
+      "id": "Nested Shambler|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|TOKEN",
+      "card": "Nested Shambler",
+      "face": "front",
+      "actionId": "Nested Shambler|front|script.triggeredAbilities[0]",
+      "path": "script.triggeredAbilities[0].effect",
+      "event": {
+        "trigger": {
+          "type": "ZoneChangeEvent",
+          "from": "Battlefield",
+          "to": "Graveyard"
+        },
+        "binding": "SELF",
+        "activeZones": [
+          "Battlefield"
+        ],
+        "sourceIsCreature": true,
+        "nativeAbility": {
+          "id": "Nested Shambler:1",
+          "trigger": {
+            "type": "ZoneChangeEvent",
+            "from": "Battlefield",
+            "to": "Graveyard"
+          },
+          "effect": {
+            "type": "CreateToken",
+            "count": {
+              "type": "EntityProperty",
+              "entity": {
+                "type": "Self"
+              },
+              "numericProperty": {
+                "type": "Power"
+              }
+            },
+            "power": 1,
+            "toughness": 1,
+            "colors": [
+              "GREEN"
+            ],
+            "creatureTypes": [
+              "Squirrel"
+            ],
+            "imageUri": "https://cards.scryfall.io/normal/front/9/7/977ddd05-1aae-46fc-95ce-866710d1c5c6.jpg?1783926589",
+            "tapped": true
+          }
+        },
+        "confidence": "MATCH",
+        "requirements": [
+          "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+          "InterveningIf=null; restriction=null; cap=null",
+          "Native active-zone rules and last-known information must permit triggering; trigger/turn limits must remain; actual resolution is not guaranteed"
+        ]
+      },
+      "kind": "CREATE_TOKEN",
+      "quantity": {
+        "type": "EntityProperty",
+        "entity": {
+          "type": "Self"
+        },
+        "numericProperty": {
+          "type": "Power"
+        }
+      },
+      "recipient": "YOU",
+      "confidence": "MATCH",
+      "positiveQuantity": "UNKNOWN",
+      "optional": false,
+      "prerequisites": [
+        "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+        "InterveningIf=null; restriction=null; cap=null",
+        "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+        "Quantity must evaluate strictly positive at resolution: EntityProperty(entity=Self, numericProperty=Power); a conditional capability is not a guaranteed outcome",
+        "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed"
+      ],
+      "native": {
+        "type": "CreateToken",
+        "count": {
+          "type": "EntityProperty",
+          "entity": {
+            "type": "Self"
+          },
+          "numericProperty": {
+            "type": "Power"
+          }
+        },
+        "power": 1,
+        "toughness": 1,
+        "colors": [
+          "GREEN"
+        ],
+        "creatureTypes": [
+          "Squirrel"
+        ],
+        "imageUri": "https://cards.scryfall.io/normal/front/9/7/977ddd05-1aae-46fc-95ce-866710d1c5c6.jpg?1783926589",
+        "tapped": true
+      },
+      "token": {
+        "creature": "MATCH",
+        "quantity": {
+          "type": "EntityProperty",
+          "entity": {
+            "type": "Self"
+          },
+          "numericProperty": {
+            "type": "Power"
+          }
+        },
+        "positiveQuantity": "UNKNOWN",
+        "templateReference": "Native creature template: Squirrel",
+        "creationEvent": "script.triggeredAbilities[0].effect",
+        "characteristics": [
+          "Creature",
+          "colors=[GREEN]",
+          "subtypes=[Squirrel]",
+          "P/T=1/1",
+          "entry/delayed riders and granted abilities retained in native node"
+        ]
+      },
+      "factId": "Nested Shambler|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect|CREATE_TOKEN",
+      "quantityEvidence": {
+        "subject": "SOURCE",
+        "measure": "POWER",
+        "checkpoint": "DEPARTING_BATTLEFIELD_OBJECT",
+        "bounds": {
+          "lower": null,
+          "upper": null
+        }
+      }
+    }
+  ],
+  "controls": [
+    "Doomed Dissenter token=Zombie Token tapped=false damageRoute=true manaRoute=false",
+    "Carrier Thrall token=Eldrazi Scion Token tapped=false damageRoute=true manaRoute=true",
+    "Nested Shambler token=Squirrel Token tapped=true damageRoute=true manaRoute=false"
+  ],
+  "summaries": [
+    {
+      "batch": 290000,
+      "candidate": "Carrier Thrall",
+      "starts": 4,
+      "firstHand": 4,
+      "offered": 4,
+      "meanFirstOfferTurn": 12.25,
+      "meanFirstCastTurn": 13,
+      "castStarts": 2,
+      "casts": 4,
+      "manaSpent": 8,
+      "deaths": 4,
+      "sacrificedBodies": 2,
+      "tokens": 4,
+      "tappedEntries": 0,
+      "linkedDrains": 0,
+      "linkedTokenDeathDrains": 0,
+      "bodyCombat": 0,
+      "tokenCombat": 0,
+      "slotPayments": 2,
+      "tokenPayments": 0,
+      "slotOutletDamage": 0,
+      "tokenMana": 4,
+      "focalLosses": 1,
+      "opponentLosses": 0,
+      "failures": [],
+      "submissions": 2366
+    },
+    {
+      "batch": 290000,
+      "candidate": "Doomed Dissenter",
+      "starts": 4,
+      "firstHand": 4,
+      "offered": 4,
+      "meanFirstOfferTurn": 12.25,
+      "meanFirstCastTurn": 13,
+      "castStarts": 2,
+      "casts": 3,
+      "manaSpent": 6,
+      "deaths": 3,
+      "sacrificedBodies": 0,
+      "tokens": 3,
+      "tappedEntries": 0,
+      "linkedDrains": 0,
+      "linkedTokenDeathDrains": 0,
+      "bodyCombat": 0,
+      "tokenCombat": 0,
+      "slotPayments": 1,
+      "tokenPayments": 1,
+      "slotOutletDamage": 0,
+      "tokenMana": 0,
+      "focalLosses": 1,
+      "opponentLosses": 0,
+      "failures": [],
+      "submissions": 2364
+    },
+    {
+      "batch": 290000,
+      "candidate": "Nested Shambler",
+      "starts": 4,
+      "firstHand": 4,
+      "offered": 4,
+      "meanFirstOfferTurn": 3.75,
+      "meanFirstCastTurn": 6.75,
+      "castStarts": 4,
+      "casts": 5,
+      "manaSpent": 5,
+      "deaths": 4,
+      "sacrificedBodies": 1,
+      "tokens": 4,
+      "tappedEntries": 4,
+      "linkedDrains": 0,
+      "linkedTokenDeathDrains": 1,
+      "bodyCombat": 4,
+      "tokenCombat": 2,
+      "slotPayments": 4,
+      "tokenPayments": 3,
+      "slotOutletDamage": 1,
+      "tokenMana": 0,
+      "focalLosses": 1,
+      "opponentLosses": 0,
+      "failures": [],
+      "submissions": 2415
+    },
+    {
+      "batch": 291000,
+      "candidate": "Carrier Thrall",
+      "starts": 12,
+      "firstHand": 12,
+      "offered": 12,
+      "meanFirstOfferTurn": 9.916666666666666,
+      "meanFirstCastTurn": 13.3,
+      "castStarts": 10,
+      "casts": 17,
+      "manaSpent": 34,
+      "deaths": 17,
+      "sacrificedBodies": 11,
+      "tokens": 17,
+      "tappedEntries": 0,
+      "linkedDrains": 0,
+      "linkedTokenDeathDrains": 1,
+      "bodyCombat": 0,
+      "tokenCombat": 0,
+      "slotPayments": 14,
+      "tokenPayments": 3,
+      "slotOutletDamage": 1,
+      "tokenMana": 14,
+      "focalLosses": 0,
+      "opponentLosses": 0,
+      "failures": [],
+      "submissions": 7445
+    },
+    {
+      "batch": 291000,
+      "candidate": "Doomed Dissenter",
+      "starts": 12,
+      "firstHand": 12,
+      "offered": 12,
+      "meanFirstOfferTurn": 9.916666666666666,
+      "meanFirstCastTurn": 13.3,
+      "castStarts": 10,
+      "casts": 17,
+      "manaSpent": 34,
+      "deaths": 17,
+      "sacrificedBodies": 11,
+      "tokens": 17,
+      "tappedEntries": 0,
+      "linkedDrains": 0,
+      "linkedTokenDeathDrains": 0,
+      "bodyCombat": 0,
+      "tokenCombat": 0,
+      "slotPayments": 26,
+      "tokenPayments": 15,
+      "slotOutletDamage": 8,
+      "tokenMana": 0,
+      "focalLosses": 1,
+      "opponentLosses": 0,
+      "failures": [],
+      "submissions": 7381
+    },
+    {
+      "batch": 291000,
+      "candidate": "Nested Shambler",
+      "starts": 12,
+      "firstHand": 12,
+      "offered": 12,
+      "meanFirstOfferTurn": 5.083333333333333,
+      "meanFirstCastTurn": 7.75,
+      "castStarts": 12,
+      "casts": 27,
+      "manaSpent": 27,
+      "deaths": 27,
+      "sacrificedBodies": 14,
+      "tokens": 27,
+      "tappedEntries": 27,
+      "linkedDrains": 2,
+      "linkedTokenDeathDrains": 5,
+      "bodyCombat": 8,
+      "tokenCombat": 5,
+      "slotPayments": 37,
+      "tokenPayments": 23,
+      "slotOutletDamage": 9,
+      "tokenMana": 0,
+      "focalLosses": 0,
+      "opponentLosses": 0,
+      "failures": [],
+      "submissions": 7653
+    },
+    {
+      "batch": 292000,
+      "candidate": "Carrier Thrall",
+      "starts": 12,
+      "firstHand": 12,
+      "offered": 12,
+      "meanFirstOfferTurn": 11.416666666666666,
+      "meanFirstCastTurn": 15,
+      "castStarts": 9,
+      "casts": 15,
+      "manaSpent": 30,
+      "deaths": 14,
+      "sacrificedBodies": 12,
+      "tokens": 14,
+      "tappedEntries": 0,
+      "linkedDrains": 0,
+      "linkedTokenDeathDrains": 0,
+      "bodyCombat": 0,
+      "tokenCombat": 0,
+      "slotPayments": 18,
+      "tokenPayments": 6,
+      "slotOutletDamage": 6,
+      "tokenMana": 7,
+      "focalLosses": 1,
+      "opponentLosses": 0,
+      "failures": [
+        {
+          "seed": 292001,
+          "reason": "Rejected: Not enough mana to auto-pay"
+        }
+      ],
+      "submissions": 7220
+    },
+    {
+      "batch": 292000,
+      "candidate": "Doomed Dissenter",
+      "starts": 12,
+      "firstHand": 12,
+      "offered": 12,
+      "meanFirstOfferTurn": 11.416666666666666,
+      "meanFirstCastTurn": 15,
+      "castStarts": 9,
+      "casts": 16,
+      "manaSpent": 32,
+      "deaths": 14,
+      "sacrificedBodies": 12,
+      "tokens": 14,
+      "tappedEntries": 0,
+      "linkedDrains": 0,
+      "linkedTokenDeathDrains": 0,
+      "bodyCombat": 0,
+      "tokenCombat": 0,
+      "slotPayments": 25,
+      "tokenPayments": 13,
+      "slotOutletDamage": 8,
+      "tokenMana": 0,
+      "focalLosses": 3,
+      "opponentLosses": 0,
+      "failures": [
+        {
+          "seed": 292004,
+          "reason": "CombatResolutionDecision"
+        }
+      ],
+      "submissions": 7288
+    },
+    {
+      "batch": 292000,
+      "candidate": "Nested Shambler",
+      "starts": 12,
+      "firstHand": 12,
+      "offered": 12,
+      "meanFirstOfferTurn": 5.25,
+      "meanFirstCastTurn": 6.25,
+      "castStarts": 12,
+      "casts": 25,
+      "manaSpent": 25,
+      "deaths": 21,
+      "sacrificedBodies": 12,
+      "tokens": 21,
+      "tappedEntries": 21,
+      "linkedDrains": 2,
+      "linkedTokenDeathDrains": 1,
+      "bodyCombat": 21,
+      "tokenCombat": 9,
+      "slotPayments": 27,
+      "tokenPayments": 15,
+      "slotOutletDamage": 1,
+      "tokenMana": 0,
+      "focalLosses": 1,
+      "opponentLosses": 0,
+      "failures": [],
+      "submissions": 7555
+    }
+  ],
+  "games": [
+    {"candidate":"Carrier Thrall","seed":290000,"policySeed":300000,"firstHand":1,"firstOffer":13,"casts":["e5/13/2","e22/19/2"],"paidMana":4,"deaths":[{"submission":319,"body":"e5","sacrifice":false,"trigger":"e58","resolution":321,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":505,"body":"e22","sacrifice":true,"trigger":"e63","resolution":507,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":2,"resourceEvents":["323 mana e59 1","505 paid e62 using e22","508 mana e64 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[7,18],"losses":[],"submissions":619,"digest":"6874b8815db104a2eafe8d3aeed702b96b6821fae22a0511c525266b9b1bf42b"},
+    {"candidate":"Doomed Dissenter","seed":290000,"policySeed":300000,"firstHand":1,"firstOffer":13,"casts":["e5/13/2"],"paidMana":2,"deaths":[{"submission":319,"body":"e5","sacrifice":false,"trigger":"e58","resolution":321,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["451 paid e61 using e59"],"stop":"TURN_LIMIT","failure":null,"finalLife":[7,19],"losses":[],"submissions":611,"digest":"40c89fad561728c8c29f57ab62eb3d955213874a768fefd083a1b2291ecca02c"},
+    {"candidate":"Nested Shambler","seed":290000,"policySeed":300000,"firstHand":1,"firstOffer":3,"casts":["e5/13/1"],"paidMana":1,"deaths":[{"submission":426,"body":"e5","sacrifice":false,"trigger":"e58","resolution":428,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":1,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":1,"outletDamage":0,"scionMana":0,"resourceEvents":["455 paid e60 using e59","455 token death e59 linked drains [e61]"],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,18],"losses":[],"submissions":629,"digest":"a00f0e94eeff985f4b7b1d22f3ee4e448f005830fdd5af00c14b2f5ed7b8a226"},
+    {"candidate":"Carrier Thrall","seed":290001,"policySeed":300001,"firstHand":5,"firstOffer":13,"casts":["e9/13/2","e6/19/2"],"paidMana":4,"deaths":[{"submission":311,"body":"e9","sacrifice":false,"trigger":"e58","resolution":313,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":453,"body":"e6","sacrifice":true,"trigger":"e61","resolution":455,"tokens":["e62"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":2,"resourceEvents":["315 mana e59 1","453 paid e60 using e6","456 mana e62 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[14,18],"losses":[],"submissions":623,"digest":"72523d13361d610d5647f3648848411949362203a177e4342cb7ee0f5504c682"},
+    {"candidate":"Doomed Dissenter","seed":290001,"policySeed":300001,"firstHand":5,"firstOffer":13,"casts":["e9/13/2","e6/17/2"],"paidMana":4,"deaths":[{"submission":311,"body":"e9","sacrifice":false,"trigger":"e58","resolution":313,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":526,"body":"e6","sacrifice":false,"trigger":"e60","resolution":528,"tokens":["e61"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[12,18],"losses":[],"submissions":629,"digest":"497ea0ddab187d44cfb34618f0ab8023e47973c36ff845e214d432a0a0c8c274"},
+    {"candidate":"Nested Shambler","seed":290001,"policySeed":300001,"firstHand":5,"firstOffer":5,"casts":["e9/5/1","e6/19/1"],"paidMana":2,"deaths":[{"submission":277,"body":"e9","sacrifice":false,"trigger":"e58","resolution":279,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":2,"tokenCombat":2,"tappedEntries":1,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["141 combat e9 1","196 combat e9 1","309 combat e59 1","363 combat e59 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[16,14],"losses":[],"submissions":624,"digest":"353d724fbe8995d1a4e5c93b17dbfb0f5de95bcc43bcb5e0c9e795196e9fa947"},
+    {"candidate":"Carrier Thrall","seed":290002,"policySeed":300002,"firstHand":1,"firstOffer":5,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[3,18],"losses":[],"submissions":605,"digest":"2ca2cf34f6ca17292c1548660bdd9fa887617833fc6181b0f046a6c80b8d2f55"},
+    {"candidate":"Doomed Dissenter","seed":290002,"policySeed":300002,"firstHand":1,"firstOffer":5,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[3,18],"losses":[],"submissions":605,"digest":"76a431883b491e7406003c1c2297fa6d85593583c4c7dc55c7a1ffd4d4b9188f"},
+    {"candidate":"Nested Shambler","seed":290002,"policySeed":300002,"firstHand":1,"firstOffer":5,"casts":["e17/7/1"],"paidMana":1,"deaths":[{"submission":146,"body":"e17","sacrifice":true,"trigger":"e59","resolution":148,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":1,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["146 paid e58 using e17","149 paid e61 using e60"],"stop":"TURN_LIMIT","failure":null,"finalLife":[12,20],"losses":[],"submissions":574,"digest":"62c199379c5b55940691c32ea45bdf10d92a49f57102c1b2bc2d30d4ebfde20c"},
+    {"candidate":"Carrier Thrall","seed":290003,"policySeed":300003,"firstHand":1,"firstOffer":18,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TERMINAL","failure":null,"finalLife":[0,20],"losses":["e0/LIFE_ZERO"],"submissions":519,"digest":"e43350f7c777fba3b86a70b5deee674d40c023a62fbc8d453320a0dcf2132ccb"},
+    {"candidate":"Doomed Dissenter","seed":290003,"policySeed":300003,"firstHand":1,"firstOffer":18,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TERMINAL","failure":null,"finalLife":[0,20],"losses":["e0/LIFE_ZERO"],"submissions":519,"digest":"d78be582251d0a2743349caf317a2fbbe8cf5b2a3de668ee080ee1de1b2dbe1a"},
+    {"candidate":"Nested Shambler","seed":290003,"policySeed":300003,"firstHand":1,"firstOffer":2,"casts":["e6/2/1"],"paidMana":1,"deaths":[{"submission":377,"body":"e6","sacrifice":false,"trigger":"e58","resolution":379,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":2,"tokenCombat":0,"tappedEntries":1,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["158 combat e6 1","271 combat e6 1","436 paid e60 using e59","438 outlet e60 1 paid=e59"],"stop":"TERMINAL","failure":null,"finalLife":[0,17],"losses":["e0/LIFE_ZERO"],"submissions":588,"digest":"1b323577e1b5c08239896127b8074cf5e999f17f384e8aab488c1262b12fb851"},
+    {"candidate":"Carrier Thrall","seed":291000,"policySeed":301000,"firstHand":1,"firstOffer":8,"casts":["e13/20/2","e28/24/2"],"paidMana":4,"deaths":[{"submission":495,"body":"e13","sacrifice":true,"trigger":"e62","resolution":497,"tokens":["e63"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":629,"body":"e28","sacrifice":true,"trigger":"e65","resolution":631,"tokens":["e66"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":2,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":1,"scionMana":2,"resourceEvents":["495 paid e61 using e13","498 mana e63 1","500 outlet e61 1 paid=e13","629 paid e64 using e28","634 mana e66 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[7,17],"losses":[],"submissions":636,"digest":"c6ae2e33c2771b0721c9d43aca45fd386552603f296297cdf90d5aac8ddeca50"},
+    {"candidate":"Doomed Dissenter","seed":291000,"policySeed":301000,"firstHand":1,"firstOffer":8,"casts":["e13/20/2","e28/22/2","e14/24/2"],"paidMana":6,"deaths":[{"submission":495,"body":"e13","sacrifice":true,"trigger":"e62","resolution":497,"tokens":["e63"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":569,"body":"e28","sacrifice":true,"trigger":"e66","resolution":571,"tokens":["e67"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":629,"body":"e14","sacrifice":true,"trigger":"e70","resolution":631,"tokens":["e71"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":6,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":4,"scionMana":0,"resourceEvents":["495 paid e61 using e13","498 paid e64 using e63","500 outlet e64 1 paid=e63","502 outlet e61 1 paid=e13","569 paid e65 using e28","574 paid e68 using e67","576 outlet e68 1 paid=e67","629 paid e69 using e14","633 outlet e69 1 paid=e14","636 paid e72 using e71"],"stop":"TURN_LIMIT","failure":null,"finalLife":[9,14],"losses":[],"submissions":646,"digest":"f66c850fcf4dd78f434090fbc873db46831dbd5899e3a6fde66de2220a685fdf"},
+    {"candidate":"Nested Shambler","seed":291000,"policySeed":301000,"firstHand":1,"firstOffer":4,"casts":["e28/4/1","e13/20/1","e14/22/1"],"paidMana":3,"deaths":[{"submission":98,"body":"e28","sacrifice":false,"trigger":"e58","resolution":100,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":480,"body":"e13","sacrifice":true,"trigger":"e62","resolution":483,"tokens":["e63"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":547,"body":"e14","sacrifice":true,"trigger":"e66","resolution":549,"tokens":["e67"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":3,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["480 paid e61 using e13","484 paid e64 using e63","486 outlet e64 1 paid=e63","488 outlet e61 1 paid=e13","547 paid e65 using e14","550 paid e68 using e67"],"stop":"TURN_LIMIT","failure":null,"finalLife":[18,15],"losses":[],"submissions":631,"digest":"5eb2b7a6027f3b1572c47315ecde342c74c0388f56aa19151f86b17d9ba3bc83"},
+    {"candidate":"Carrier Thrall","seed":291001,"policySeed":301001,"firstHand":7,"firstOffer":7,"casts":["e10/7/2","e7/9/2","e9/21/2"],"paidMana":6,"deaths":[{"submission":150,"body":"e10","sacrifice":true,"trigger":"e59","resolution":152,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":197,"body":"e7","sacrifice":true,"trigger":"e62","resolution":199,"tokens":["e63"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":520,"body":"e9","sacrifice":true,"trigger":"e66","resolution":522,"tokens":["e67"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":4,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":2,"resourceEvents":["150 paid e58 using e10","153 mana e60 1","197 paid e61 using e7","200 paid e64 using e63","520 paid e65 using e9","523 mana e67 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,18],"losses":[],"submissions":630,"digest":"47b066820b03386117da2901c8584f52d16b01dc727e43c951bd9eeaaccc4036"},
+    {"candidate":"Doomed Dissenter","seed":291001,"policySeed":301001,"firstHand":7,"firstOffer":7,"casts":["e10/7/2","e7/9/2","e9/23/2"],"paidMana":6,"deaths":[{"submission":150,"body":"e10","sacrifice":true,"trigger":"e59","resolution":152,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":199,"body":"e7","sacrifice":true,"trigger":"e63","resolution":201,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":592,"body":"e9","sacrifice":true,"trigger":"e69","resolution":594,"tokens":["e70"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":6,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["150 paid e58 using e10","155 paid e61 using e60","199 paid e62 using e7","202 paid e65 using e64","204 outlet e65 1 paid=e64","592 paid e68 using e9","595 paid e71 using e70"],"stop":"TURN_LIMIT","failure":null,"finalLife":[10,17],"losses":[],"submissions":643,"digest":"d14a7501e04b11e47e747d70046a710b1ea3eb10b404db366ef154f0ecd46699"},
+    {"candidate":"Nested Shambler","seed":291001,"policySeed":301001,"firstHand":7,"firstOffer":7,"casts":["e10/7/1","e7/9/1","e19/21/1","e9/23/1"],"paidMana":4,"deaths":[{"submission":149,"body":"e10","sacrifice":true,"trigger":"e59","resolution":151,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":200,"body":"e7","sacrifice":true,"trigger":"e63","resolution":202,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":531,"body":"e19","sacrifice":true,"trigger":"e69","resolution":533,"tokens":["e70"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":603,"body":"e9","sacrifice":true,"trigger":"e73","resolution":605,"tokens":["e74"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":4,"bombardmentPayments":8,"tokenBombardmentPayments":4,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["149 paid e58 using e10","154 paid e61 using e60","200 paid e62 using e7","203 paid e65 using e64","205 outlet e65 1 paid=e64","531 paid e68 using e19","534 paid e71 using e70","603 paid e72 using e9","606 paid e75 using e74","608 outlet e75 1 paid=e74"],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,16],"losses":[],"submissions":642,"digest":"288c917be03cbf11f0e53a403820b07c283487259bbb749384f4ec3d53e765e9"},
+    {"candidate":"Carrier Thrall","seed":291002,"policySeed":301002,"firstHand":9,"firstOffer":13,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[2,18],"losses":[],"submissions":611,"digest":"1a187df32b34d1a08e5024b62fd9c5beea6fe7829bfbccd58ef18f699490554f"},
+    {"candidate":"Doomed Dissenter","seed":291002,"policySeed":301002,"firstHand":9,"firstOffer":13,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[2,18],"losses":[],"submissions":611,"digest":"c60dad11c5c8c682465e24e11b9d029ec1bd8dcf9bef0a93d3a071a832abec65"},
+    {"candidate":"Nested Shambler","seed":291002,"policySeed":301002,"firstHand":9,"firstOffer":9,"casts":["e15/23/1"],"paidMana":1,"deaths":[{"submission":549,"body":"e15","sacrifice":true,"trigger":"e61","resolution":554,"tokens":["e62"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":1,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["549 paid e60 using e15","558 paid e63 using e62","560 outlet e63 1 paid=e62"],"stop":"TURN_LIMIT","failure":null,"finalLife":[13,15],"losses":[],"submissions":622,"digest":"be814c3170dae4fed8e8116289265235a60471b804d0210a3876aeed29ed62ce"},
+    {"candidate":"Carrier Thrall","seed":291003,"policySeed":301003,"firstHand":3,"firstOffer":13,"casts":["e24/23/2"],"paidMana":2,"deaths":[{"submission":602,"body":"e24","sacrifice":false,"trigger":"e58","resolution":604,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":1,"resourceEvents":["610 mana e59 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,20],"losses":[],"submissions":613,"digest":"1afb6e2b1dcdae1ceceff8be8965c05f7d4a275c29512588b5b27c03c7ffecc6"},
+    {"candidate":"Doomed Dissenter","seed":291003,"policySeed":301003,"firstHand":3,"firstOffer":13,"casts":["e24/23/2"],"paidMana":2,"deaths":[{"submission":602,"body":"e24","sacrifice":false,"trigger":"e58","resolution":604,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,20],"losses":[],"submissions":612,"digest":"4ce3d1f29fe630cfe622ee6ca3a2d50d0584e8aa04ee77b0fbaafb1b2b10cb88"},
+    {"candidate":"Nested Shambler","seed":291003,"policySeed":301003,"firstHand":3,"firstOffer":5,"casts":["e8/5/1","e24/5/1"],"paidMana":2,"deaths":[{"submission":177,"body":"e8","sacrifice":false,"trigger":"e58","resolution":179,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":440,"body":"e24","sacrifice":false,"trigger":"e62","resolution":442,"tokens":["e63"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":2,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["262 combat e24 1","374 combat e24 1","498 paid e64 using e63"],"stop":"TURN_LIMIT","failure":null,"finalLife":[10,10],"losses":[],"submissions":665,"digest":"48336abfa84eaca77f4cacfa56fc6d041a564dfd8f39b226a1664fb14ba3e30a"},
+    {"candidate":"Carrier Thrall","seed":291004,"policySeed":301004,"firstHand":1,"firstOffer":8,"casts":["e13/14/2"],"paidMana":2,"deaths":[{"submission":337,"body":"e13","sacrifice":false,"trigger":"e59","resolution":339,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":1,"resourceEvents":["343 mana e60 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,17],"losses":[],"submissions":609,"digest":"b7d432618c5aa078a81b76798207ea3e48a83552c8dca216c14db4ca4db673d2"},
+    {"candidate":"Doomed Dissenter","seed":291004,"policySeed":301004,"firstHand":1,"firstOffer":8,"casts":["e13/14/2"],"paidMana":2,"deaths":[{"submission":337,"body":"e13","sacrifice":false,"trigger":"e59","resolution":339,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[3,19],"losses":[],"submissions":607,"digest":"db5e0a00cb1d704d70fa4f32e616a59ada1904eefc4e88a80ead945615c171cf"},
+    {"candidate":"Nested Shambler","seed":291004,"policySeed":301004,"firstHand":1,"firstOffer":8,"casts":["e13/14/1","e8/18/1"],"paidMana":2,"deaths":[{"submission":337,"body":"e13","sacrifice":false,"trigger":"e59","resolution":339,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":458,"body":"e8","sacrifice":false,"trigger":"e61","resolution":460,"tokens":["e62"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["484 paid e63 using e62"],"stop":"TURN_LIMIT","failure":null,"finalLife":[6,19],"losses":[],"submissions":613,"digest":"f98b5305b22454ee378d119a9f34cd03278c5fb1f3cf7bec5a51694410fad2fb"},
+    {"candidate":"Carrier Thrall","seed":291005,"policySeed":301005,"firstHand":1,"firstOffer":13,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[14,16],"losses":[],"submissions":583,"digest":"d20815e7f8c4383873cb3e6cf0f55595dd7f5ee2b59184171f22a6dffad494a0"},
+    {"candidate":"Doomed Dissenter","seed":291005,"policySeed":301005,"firstHand":1,"firstOffer":13,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[14,16],"losses":[],"submissions":583,"digest":"b92d9bad292e83a12d7905008c6ba186d545056e62dcf66adfa48d0a634d1e43"},
+    {"candidate":"Nested Shambler","seed":291005,"policySeed":301005,"firstHand":1,"firstOffer":1,"casts":["e10/3/1","e2/9/1","e29/17/1"],"paidMana":3,"deaths":[{"submission":143,"body":"e10","sacrifice":false,"trigger":"e59","resolution":145,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":401,"body":"e2","sacrifice":false,"trigger":"e63","resolution":411,"tokens":["e68"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":402,"body":"e29","sacrifice":true,"trigger":"e65","resolution":404,"tokens":["e66"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":2,"tokenCombat":2,"tappedEntries":3,"bombardmentPayments":4,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["243 combat e2 1","243 combat e60 1","348 combat e2 1","348 combat e60 1","399 paid e62 using e60","402 paid e64 using e29","405 paid e67 using e66","412 paid e69 using e68"],"stop":"TURN_LIMIT","failure":null,"finalLife":[13,11],"losses":[],"submissions":629,"digest":"4cf88a74643570e6f7fb2350d192e80118f76c492b49835b60d2199364df39fc"},
+    {"candidate":"Carrier Thrall","seed":291006,"policySeed":301006,"firstHand":1,"firstOffer":15,"casts":["e27/15/2"],"paidMana":2,"deaths":[{"submission":355,"body":"e27","sacrifice":true,"trigger":"e59","resolution":357,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":1,"resourceEvents":["355 paid e58 using e27","358 mana e60 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[1,18],"losses":[],"submissions":650,"digest":"2cee01a74b287973acc68e23302bb4f239c2d601fbc9a5ed1a74b9248f37ef12"},
+    {"candidate":"Doomed Dissenter","seed":291006,"policySeed":301006,"firstHand":1,"firstOffer":15,"casts":["e27/15/2"],"paidMana":2,"deaths":[{"submission":355,"body":"e27","sacrifice":true,"trigger":"e59","resolution":357,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["355 paid e58 using e27","358 paid e61 using e60"],"stop":"TERMINAL","failure":null,"finalLife":[-2,20],"losses":["e0/LIFE_ZERO"],"submissions":564,"digest":"61c8c28a9b3dc57a8d138836d076312356e978001f17eb89807ac42424d55bdc"},
+    {"candidate":"Nested Shambler","seed":291006,"policySeed":301006,"firstHand":1,"firstOffer":1,"casts":["e27/5/1","e18/9/1"],"paidMana":2,"deaths":[{"submission":226,"body":"e27","sacrifice":false,"trigger":"e58","resolution":228,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":311,"body":"e18","sacrifice":false,"trigger":"e61","resolution":313,"tokens":["e62"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":1,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["144 combat e27 1","367 paid e63 using e62","369 outlet e63 1 paid=e62"],"stop":"TURN_LIMIT","failure":null,"finalLife":[6,15],"losses":[],"submissions":633,"digest":"27ea46920e27dd16f8b3124b48e36205074b33e2d1857bc8b740fe3dbe119e0e"},
+    {"candidate":"Carrier Thrall","seed":291007,"policySeed":301007,"firstHand":7,"firstOffer":9,"casts":["e20/9/2"],"paidMana":2,"deaths":[{"submission":250,"body":"e20","sacrifice":false,"trigger":"e59","resolution":252,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":1,"resourceEvents":["257 mana e60 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,19],"losses":[],"submissions":616,"digest":"45e299c9a6db61e44fbb55c91151b97530422820abc73d86b0e3e89ba0629166"},
+    {"candidate":"Doomed Dissenter","seed":291007,"policySeed":301007,"firstHand":7,"firstOffer":9,"casts":["e20/9/2"],"paidMana":2,"deaths":[{"submission":250,"body":"e20","sacrifice":false,"trigger":"e59","resolution":252,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["298 paid e61 using e60"],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,17],"losses":[],"submissions":632,"digest":"fb18a31cdeb3a60aae0edda70a862f3808bc579fcda92308d2506f8cc310c1c8"},
+    {"candidate":"Nested Shambler","seed":291007,"policySeed":301007,"firstHand":7,"firstOffer":7,"casts":["e20/7/1"],"paidMana":1,"deaths":[{"submission":179,"body":"e20","sacrifice":false,"trigger":"e59","resolution":181,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":2,"tappedEntries":1,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["254 combat e60 1","314 combat e60 1","374 paid e65 using e60"],"stop":"TURN_LIMIT","failure":null,"finalLife":[18,14],"losses":[],"submissions":643,"digest":"89b11210a0d873e6362b6e2c81b8792a5d55d59228a48c6b1d0af23e2a50151a"},
+    {"candidate":"Carrier Thrall","seed":291008,"policySeed":301008,"firstHand":13,"firstOffer":13,"casts":["e3/13/2"],"paidMana":2,"deaths":[{"submission":290,"body":"e3","sacrifice":true,"trigger":"e59","resolution":292,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["290 paid e58 using e3","293 paid e61 using e60"],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,18],"losses":[],"submissions":634,"digest":"57f52386abc3a0044a1bfdfde04d8f44ec56fa251f638b0ea4e5bb5e9ca9e38c"},
+    {"candidate":"Doomed Dissenter","seed":291008,"policySeed":301008,"firstHand":13,"firstOffer":13,"casts":["e3/13/2"],"paidMana":2,"deaths":[{"submission":290,"body":"e3","sacrifice":true,"trigger":"e59","resolution":292,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["290 paid e58 using e3","293 paid e61 using e60"],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,18],"losses":[],"submissions":634,"digest":"36c2cec1661133ef430f05756e675e62c5f6d23d302f117552bc83e5465f01bc"},
+    {"candidate":"Nested Shambler","seed":291008,"policySeed":301008,"firstHand":13,"firstOffer":13,"casts":["e3/13/1","e22/21/1"],"paidMana":2,"deaths":[{"submission":286,"body":"e3","sacrifice":true,"trigger":"e59","resolution":289,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":529,"body":"e22","sacrifice":true,"trigger":"e63","resolution":531,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["286 paid e58 using e3","290 paid e61 using e60","529 paid e62 using e22","532 paid e65 using e64"],"stop":"TURN_LIMIT","failure":null,"finalLife":[9,19],"losses":[],"submissions":648,"digest":"560710eb5b0825c83eb0ad520124cfc2025c49459e355fbe2f5acad216e0dd92"},
+    {"candidate":"Carrier Thrall","seed":291009,"policySeed":301009,"firstHand":1,"firstOffer":3,"casts":["e20/3/2"],"paidMana":2,"deaths":[{"submission":78,"body":"e20","sacrifice":false,"trigger":"e58","resolution":80,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":1,"resourceEvents":["82 mana e59 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[6,17],"losses":[],"submissions":618,"digest":"46e8e36d07a2225a6a7b5f6a781b3ceee117d6d22968a5c16d97915ad2ff97de"},
+    {"candidate":"Doomed Dissenter","seed":291009,"policySeed":301009,"firstHand":1,"firstOffer":3,"casts":["e20/3/2"],"paidMana":2,"deaths":[{"submission":78,"body":"e20","sacrifice":false,"trigger":"e58","resolution":80,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["140 paid e60 using e59"],"stop":"TURN_LIMIT","failure":null,"finalLife":[16,16],"losses":[],"submissions":609,"digest":"e205f7b8ddff3072e09fcce342a2e9604999562c68685540744a6103ed01b055"},
+    {"candidate":"Nested Shambler","seed":291009,"policySeed":301009,"firstHand":1,"firstOffer":1,"casts":["e20/1/1","e5/21/1"],"paidMana":2,"deaths":[{"submission":83,"body":"e20","sacrifice":false,"trigger":"e59","resolution":85,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":551,"body":"e5","sacrifice":true,"trigger":"e70","resolution":553,"tokens":["e71"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":1,"tappedEntries":2,"bombardmentPayments":3,"tokenBombardmentPayments":2,"tokenDeathDrains":2,"outletDamage":0,"scionMana":0,"resourceEvents":["198 combat e60 1","247 paid e61 using e60","247 token death e60 linked drains [e62, e63]","551 paid e69 using e5","554 paid e72 using e71"],"stop":"TURN_LIMIT","failure":null,"finalLife":[6,13],"losses":[],"submissions":651,"digest":"c3d92af34e79e67d4b7bc0625a7b8a26ea0bb087337a3f4543ce03d746adad51"},
+    {"candidate":"Carrier Thrall","seed":291010,"policySeed":301010,"firstHand":3,"firstOffer":11,"casts":["e10/15/2","e5/19/2"],"paidMana":4,"deaths":[{"submission":400,"body":"e10","sacrifice":false,"trigger":"e59","resolution":402,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":442,"body":"e5","sacrifice":true,"trigger":"e65","resolution":444,"tokens":["e66"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":0,"tokenDeathDrains":1,"outletDamage":0,"scionMana":2,"resourceEvents":["404 token death e60 linked drains [e61]","404 mana e60 1","442 paid e64 using e5","447 mana e66 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[15,12],"losses":[],"submissions":611,"digest":"f10cee61352d839b139e56e6290feabfd050cad9e788e5199b8636701723edac"},
+    {"candidate":"Doomed Dissenter","seed":291010,"policySeed":301010,"firstHand":3,"firstOffer":11,"casts":["e10/15/2","e5/19/2"],"paidMana":4,"deaths":[{"submission":400,"body":"e10","sacrifice":false,"trigger":"e59","resolution":402,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":436,"body":"e5","sacrifice":true,"trigger":"e64","resolution":441,"tokens":["e66"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":3,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["436 paid e63 using e5","437 paid e65 using e60","439 outlet e65 1 paid=e60","442 paid e67 using e66"],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,12],"losses":[],"submissions":611,"digest":"b4a883111048219db95caee612d67f2eb637835cf4ba56349083afd77800dece"},
+    {"candidate":"Nested Shambler","seed":291010,"policySeed":301010,"firstHand":3,"firstOffer":3,"casts":["e10/5/1","e5/13/1"],"paidMana":2,"deaths":[{"submission":302,"body":"e10","sacrifice":false,"trigger":"e59","resolution":304,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":361,"body":"e5","sacrifice":true,"trigger":"e65","resolution":363,"tokens":["e66"],"cutthroatTriggers":["e64"],"cutthroatResolutions":["e64"],"status":"PRODUCED"}],"bodyCombat":2,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":3,"tokenBombardmentPayments":2,"tokenDeathDrains":2,"outletDamage":1,"scionMana":0,"resourceEvents":["137 combat e10 1","186 combat e10 1","358 paid e61 using e60","358 token death e60 linked drains [e62]","361 paid e63 using e5","364 paid e67 using e66","364 token death e66 linked drains [e68]","373 outlet e67 1 paid=e66"],"stop":"TURN_LIMIT","failure":null,"finalLife":[10,8],"losses":[],"submissions":651,"digest":"0869881508d5b1aaae51ebf9475aac63ca9fb12259df17a4449521f2a4bfba91"},
+    {"candidate":"Carrier Thrall","seed":291011,"policySeed":301011,"firstHand":1,"firstOffer":6,"casts":["e20/14/2","e24/16/2","e9/16/2","e10/24/2"],"paidMana":8,"deaths":[{"submission":349,"body":"e20","sacrifice":false,"trigger":"e59","resolution":351,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":378,"body":"e24","sacrifice":true,"trigger":"e62","resolution":380,"tokens":["e63"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":391,"body":"e9","sacrifice":true,"trigger":"e65","resolution":393,"tokens":["e66"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":619,"body":"e10","sacrifice":true,"trigger":"e68","resolution":621,"tokens":["e69"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":4,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":3,"resourceEvents":["353 mana e60 1","378 paid e61 using e24","381 mana e63 1","391 paid e64 using e9","394 mana e66 1","619 paid e67 using e10","624 paid e70 using e69"],"stop":"TURN_LIMIT","failure":null,"finalLife":[10,17],"losses":[],"submissions":634,"digest":"d2763fa6dbe6b9cd896f3b7153b1de6c9ce44cddcb35bab3c0e7eb50233ca43d"},
+    {"candidate":"Doomed Dissenter","seed":291011,"policySeed":301011,"firstHand":1,"firstOffer":6,"casts":["e20/14/2","e24/16/2","e9/24/2"],"paidMana":6,"deaths":[{"submission":349,"body":"e20","sacrifice":false,"trigger":"e59","resolution":351,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":378,"body":"e24","sacrifice":true,"trigger":"e63","resolution":380,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":610,"body":"e9","sacrifice":true,"trigger":"e67","resolution":612,"tokens":["e68"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":5,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["377 paid e61 using e60","378 paid e62 using e24","383 paid e65 using e64","385 outlet e65 1 paid=e64","610 paid e66 using e9","614 outlet e66 1 paid=e9","615 paid e69 using e68"],"stop":"TURN_LIMIT","failure":null,"finalLife":[8,15],"losses":[],"submissions":629,"digest":"c5570c4d53577088366744a4ce056f99dbf697d5b62c5f0226054db213310dd5"},
+    {"candidate":"Nested Shambler","seed":291011,"policySeed":301011,"firstHand":1,"firstOffer":2,"casts":["e9/6/1","e24/8/1","e20/14/1"],"paidMana":3,"deaths":[{"submission":138,"body":"e9","sacrifice":false,"trigger":"e58","resolution":140,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":262,"body":"e24","sacrifice":true,"trigger":"e64","resolution":269,"tokens":["e67"],"cutthroatTriggers":["e63"],"cutthroatResolutions":["e63"],"status":"PRODUCED"},{"submission":330,"body":"e20","sacrifice":true,"trigger":"e70","resolution":332,"tokens":["e71"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":1,"tokenCombat":0,"tappedEntries":3,"bombardmentPayments":5,"tokenBombardmentPayments":3,"tokenDeathDrains":1,"outletDamage":2,"scionMana":0,"resourceEvents":["215 combat e24 1","261 paid e60 using e59","261 token death e59 linked drains [e61]","262 paid e62 using e24","270 paid e68 using e67","272 outlet e68 1 paid=e67","330 paid e69 using e20","334 outlet e69 1 paid=e20","337 paid e72 using e71"],"stop":"TURN_LIMIT","failure":null,"finalLife":[13,13],"losses":[],"submissions":625,"digest":"47f7970c078aa8fe6ac5865088f358c93d592f9db54a24a1ef69775927787805"},
+    {"candidate":"Carrier Thrall","seed":292000,"policySeed":302000,"firstHand":1,"firstOffer":17,"casts":["e22/17/2"],"paidMana":2,"deaths":[{"submission":432,"body":"e22","sacrifice":false,"trigger":"e58","resolution":434,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":1,"resourceEvents":["436 mana e59 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[9,19],"losses":[],"submissions":640,"digest":"e19965677b912ca70a5b7ed4cf7e3ad10722c3352cf668459a1fae74520b66aa"},
+    {"candidate":"Doomed Dissenter","seed":292000,"policySeed":302000,"firstHand":1,"firstOffer":17,"casts":["e22/17/2"],"paidMana":2,"deaths":[{"submission":432,"body":"e22","sacrifice":false,"trigger":"e58","resolution":434,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["460 paid e60 using e59","462 outlet e60 1 paid=e59"],"stop":"TURN_LIMIT","failure":null,"finalLife":[12,18],"losses":[],"submissions":616,"digest":"f1ee5db9d26321e3b38272ca941708e3cd9e4cd0ad4676f2a9101279369ae278"},
+    {"candidate":"Nested Shambler","seed":292000,"policySeed":302000,"firstHand":1,"firstOffer":3,"casts":["e22/3/1","e14/11/1"],"paidMana":2,"deaths":[{"submission":163,"body":"e22","sacrifice":true,"trigger":"e59","resolution":165,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":273,"body":"e14","sacrifice":true,"trigger":"e65","resolution":277,"tokens":["e66"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":1,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["103 combat e22 1","163 paid e58 using e22","166 paid e61 using e60","273 paid e64 using e14","282 paid e67 using e66"],"stop":"TURN_LIMIT","failure":null,"finalLife":[15,16],"losses":[],"submissions":630,"digest":"d1840f2467baaf977be0d033c1eba816b99ff976434ae78b98028e48ff22522f"},
+    {"candidate":"Carrier Thrall","seed":292001,"policySeed":302001,"firstHand":1,"firstOffer":17,"casts":["e29/17/2","e6/21/2"],"paidMana":4,"deaths":[{"submission":393,"body":"e29","sacrifice":true,"trigger":"e59","resolution":395,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":500,"body":"e6","sacrifice":true,"trigger":"e63","resolution":502,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":3,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["393 paid e58 using e29","396 paid e61 using e60","398 outlet e61 1 paid=e60","500 paid e62 using e6"],"stop":"REJECTED","failure":"Rejected: Not enough mana to auto-pay","finalLife":[8,19],"losses":[],"submissions":505,"digest":"b6a4890b23b01442324d8ae0dca4311f35be9de339b025805f8f4984e8b9bc14"},
+    {"candidate":"Doomed Dissenter","seed":292001,"policySeed":302001,"firstHand":1,"firstOffer":17,"casts":["e29/17/2","e6/19/2"],"paidMana":4,"deaths":[{"submission":393,"body":"e29","sacrifice":true,"trigger":"e59","resolution":395,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":456,"body":"e6","sacrifice":true,"trigger":"e63","resolution":458,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["393 paid e58 using e29","398 paid e61 using e60","456 paid e62 using e6","461 paid e65 using e64"],"stop":"TERMINAL","failure":null,"finalLife":[0,19],"losses":["e0/LIFE_ZERO"],"submissions":619,"digest":"20bdec0f9555eca74d86754ccc37f58ada8ef33649bb9d9427d658c694bc39ec"},
+    {"candidate":"Nested Shambler","seed":292001,"policySeed":302001,"firstHand":1,"firstOffer":7,"casts":["e26/7/1","e29/9/1","e6/13/1"],"paidMana":3,"deaths":[{"submission":173,"body":"e26","sacrifice":false,"trigger":"e58","resolution":175,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":259,"body":"e29","sacrifice":false,"trigger":"e60","resolution":261,"tokens":["e61"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":360,"body":"e6","sacrifice":true,"trigger":"e64","resolution":370,"tokens":["e68"],"cutthroatTriggers":["e63"],"cutthroatResolutions":["e63"],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":1,"tappedEntries":3,"bombardmentPayments":3,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["314 combat e61 1","360 paid e62 using e6","364 paid e67 using e61","379 paid e69 using e68"],"stop":"TURN_LIMIT","failure":null,"finalLife":[14,16],"losses":[],"submissions":630,"digest":"dabbc3959e9b469dcbf6425441f6f2eda18df45b44db8c7e73fdc2200d04dd6f"},
+    {"candidate":"Carrier Thrall","seed":292002,"policySeed":302002,"firstHand":1,"firstOffer":8,"casts":["e11/8/2","e3/18/2"],"paidMana":4,"deaths":[{"submission":193,"body":"e11","sacrifice":true,"trigger":"e59","resolution":195,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":410,"body":"e3","sacrifice":true,"trigger":"e63","resolution":412,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["193 paid e58 using e11","196 paid e61 using e60","198 outlet e61 1 paid=e60","200 outlet e58 1 paid=e11","410 paid e62 using e3","413 paid e65 using e64"],"stop":"TURN_LIMIT","failure":null,"finalLife":[18,14],"losses":[],"submissions":601,"digest":"ef3b16a57da5e60f8ff6e4c1ae4815e58947a79fa57e17a68dcd2fef7e62fa9f"},
+    {"candidate":"Doomed Dissenter","seed":292002,"policySeed":302002,"firstHand":1,"firstOffer":8,"casts":["e11/8/2","e3/14/2"],"paidMana":4,"deaths":[{"submission":193,"body":"e11","sacrifice":true,"trigger":"e59","resolution":195,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":302,"body":"e3","sacrifice":true,"trigger":"e63","resolution":304,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["193 paid e58 using e11","197 outlet e58 1 paid=e11","200 paid e61 using e60","202 outlet e61 1 paid=e60","302 paid e62 using e3","305 paid e65 using e64"],"stop":"TURN_LIMIT","failure":null,"finalLife":[15,16],"losses":[],"submissions":626,"digest":"fa834d531e4c47d8c1c0265648d9a0c1e37d6b14911f722f27bcc02d6c47825e"},
+    {"candidate":"Nested Shambler","seed":292002,"policySeed":302002,"firstHand":1,"firstOffer":2,"casts":["e11/2/1"],"paidMana":1,"deaths":[{"submission":156,"body":"e11","sacrifice":true,"trigger":"e59","resolution":158,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":1,"tokenCombat":0,"tappedEntries":1,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["74 combat e11 1","156 paid e58 using e11","159 paid e61 using e60"],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,13],"losses":[],"submissions":645,"digest":"153b02bf3e9d680bc7804a43958a42bb4be8cf4af4e9ac0317ffe1fadce2ef8f"},
+    {"candidate":"Carrier Thrall","seed":292003,"policySeed":302003,"firstHand":16,"firstOffer":22,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,17],"losses":[],"submissions":608,"digest":"f420d933849e6d6db6ccf1294116d8478856bf666d4311e56e241a432e5ef270"},
+    {"candidate":"Doomed Dissenter","seed":292003,"policySeed":302003,"firstHand":16,"firstOffer":22,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[5,17],"losses":[],"submissions":608,"digest":"baa85c504e9568fd69498b5a877efaf023b675e69d008a928084d385035bfd95"},
+    {"candidate":"Nested Shambler","seed":292003,"policySeed":302003,"firstHand":16,"firstOffer":16,"casts":["e15/16/1","e11/24/1"],"paidMana":2,"deaths":[{"submission":393,"body":"e15","sacrifice":false,"trigger":"e59","resolution":395,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":613,"body":"e11","sacrifice":true,"trigger":"e66","resolution":615,"tokens":["e67"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":3,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["487 paid e64 using e60","613 paid e65 using e11","616 paid e68 using e67"],"stop":"TURN_LIMIT","failure":null,"finalLife":[12,15],"losses":[],"submissions":627,"digest":"b79373b8930036aaaa4d160651c1c12627d2515d128c534fb65440198bd33545"},
+    {"candidate":"Carrier Thrall","seed":292004,"policySeed":302004,"firstHand":1,"firstOffer":14,"casts":["e17/20/2","e27/20/2"],"paidMana":4,"deaths":[{"submission":525,"body":"e17","sacrifice":false,"trigger":"e58","resolution":527,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":554,"body":"e27","sacrifice":true,"trigger":"e61","resolution":556,"tokens":["e62"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":1,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":2,"resourceEvents":["529 mana e59 1","554 paid e60 using e27","557 mana e62 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[2,18],"losses":[],"submissions":633,"digest":"b75bf6000c0722e98bfa831fd4644c47a4081b4e200e43f3f1a77099a47be118"},
+    {"candidate":"Doomed Dissenter","seed":292004,"policySeed":302004,"firstHand":1,"firstOffer":14,"casts":["e17/20/2","e27/20/2"],"paidMana":4,"deaths":[{"submission":525,"body":"e17","sacrifice":false,"trigger":"e58","resolution":527,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"UNSUPPORTED_DECISION","failure":"CombatResolutionDecision","finalLife":[4,18],"losses":[],"submissions":561,"digest":"ab2875f4e5e4611ad2fefd3b9850b1d5af23e36f5fcec8d4e692aa9a55dbad7d"},
+    {"candidate":"Nested Shambler","seed":292004,"policySeed":302004,"firstHand":1,"firstOffer":2,"casts":["e17/6/1","e27/22/1"],"paidMana":2,"deaths":[{"submission":155,"body":"e17","sacrifice":false,"trigger":"e58","resolution":157,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":1,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,18],"losses":[],"submissions":632,"digest":"3cee09cfeb98791466856ec1e7807e33c79d3c139b3adb6736d6b620e27fcdeb"},
+    {"candidate":"Carrier Thrall","seed":292005,"policySeed":302005,"firstHand":1,"firstOffer":9,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[7,16],"losses":[],"submissions":628,"digest":"8a600937f2c99e7f2f7eb638ffc0199cd62791faa8880451e851c5806ff45a14"},
+    {"candidate":"Doomed Dissenter","seed":292005,"policySeed":302005,"firstHand":1,"firstOffer":9,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[7,16],"losses":[],"submissions":628,"digest":"0a9286a80aec76e5a4a8c1e00077d985f33a20c0bdd56f65ffe44ea9c76d30d0"},
+    {"candidate":"Nested Shambler","seed":292005,"policySeed":302005,"firstHand":1,"firstOffer":7,"casts":["e17/7/1","e7/19/1"],"paidMana":2,"deaths":[{"submission":176,"body":"e17","sacrifice":false,"trigger":"e58","resolution":178,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":477,"body":"e7","sacrifice":true,"trigger":"e63","resolution":479,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":1,"tappedEntries":2,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["251 combat e59 1","477 paid e62 using e7","480 paid e65 using e64"],"stop":"TURN_LIMIT","failure":null,"finalLife":[15,15],"losses":[],"submissions":636,"digest":"8994010e819da97174962e57e45cc045b70bc836818ef2a6759f719cae6c3207"},
+    {"candidate":"Carrier Thrall","seed":292006,"policySeed":302006,"firstHand":1,"firstOffer":5,"casts":["e26/21/2","e15/21/2"],"paidMana":4,"deaths":[{"submission":518,"body":"e26","sacrifice":true,"trigger":"e61","resolution":520,"tokens":["e62"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":537,"body":"e15","sacrifice":true,"trigger":"e64","resolution":543,"tokens":["e65"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":3,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":1,"resourceEvents":["518 paid e60 using e26","522 mana e62 1","537 paid e63 using e15","545 paid e66 using e65"],"stop":"TURN_LIMIT","failure":null,"finalLife":[4,19],"losses":[],"submissions":628,"digest":"e7e21766ba1c20b44453492ec57248b5f4d1c443c8489682b0f0fbafefe3f9ec"},
+    {"candidate":"Doomed Dissenter","seed":292006,"policySeed":302006,"firstHand":1,"firstOffer":5,"casts":["e26/21/2"],"paidMana":2,"deaths":[{"submission":518,"body":"e26","sacrifice":true,"trigger":"e61","resolution":520,"tokens":["e62"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["518 paid e60 using e26","521 paid e63 using e62"],"stop":"TERMINAL","failure":null,"finalLife":[0,19],"losses":["e0/LIFE_ZERO"],"submissions":627,"digest":"35624c3600e36be8f128841e0dbcc184136e4ef4c0eaacf99dbd5ea6bc8e92d0"},
+    {"candidate":"Nested Shambler","seed":292006,"policySeed":302006,"firstHand":1,"firstOffer":1,"casts":["e26/7/1"],"paidMana":1,"deaths":[{"submission":163,"body":"e26","sacrifice":false,"trigger":"e58","resolution":165,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":1,"tappedEntries":1,"bombardmentPayments":1,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["197 combat e59 1","301 paid e61 using e59"],"stop":"TURN_LIMIT","failure":null,"finalLife":[3,18],"losses":[],"submissions":629,"digest":"e014357f3d5ad73ffed8a0a36fe6479fe5ff6970967564ccbb6a5612a051a485"},
+    {"candidate":"Carrier Thrall","seed":292007,"policySeed":302007,"firstHand":1,"firstOffer":6,"casts":["e18/6/2","e12/16/2"],"paidMana":4,"deaths":[{"submission":161,"body":"e18","sacrifice":true,"trigger":"e59","resolution":163,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":365,"body":"e12","sacrifice":true,"trigger":"e62","resolution":367,"tokens":["e63"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":2,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":1,"scionMana":2,"resourceEvents":["161 paid e58 using e18","164 mana e60 1","166 outlet e58 1 paid=e18","365 paid e61 using e12","368 mana e63 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[9,15],"losses":[],"submissions":629,"digest":"6a1e5b73997e864423ee0d600a3632e873efb631c96aa89bfc4eefda99d15d2d"},
+    {"candidate":"Doomed Dissenter","seed":292007,"policySeed":302007,"firstHand":1,"firstOffer":6,"casts":["e18/6/2","e12/16/2"],"paidMana":4,"deaths":[{"submission":161,"body":"e18","sacrifice":true,"trigger":"e59","resolution":163,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":367,"body":"e12","sacrifice":true,"trigger":"e63","resolution":369,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["161 paid e58 using e18","165 outlet e58 1 paid=e18","166 paid e61 using e60","168 outlet e61 1 paid=e60","367 paid e62 using e12","370 paid e65 using e64"],"stop":"TURN_LIMIT","failure":null,"finalLife":[9,14],"losses":[],"submissions":617,"digest":"3ccc698276bc0e511a8a3276c1cc58d6e8d8fc6192d91b016e25f77418eeb57c"},
+    {"candidate":"Nested Shambler","seed":292007,"policySeed":302007,"firstHand":1,"firstOffer":2,"casts":["e18/2/1","e12/12/1"],"paidMana":2,"deaths":[{"submission":166,"body":"e18","sacrifice":false,"trigger":"e58","resolution":168,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":600,"body":"e12","sacrifice":true,"trigger":"e62","resolution":602,"tokens":["e63"],"cutthroatTriggers":["e61"],"cutthroatResolutions":["e61"],"status":"PRODUCED"}],"bodyCombat":3,"tokenCombat":2,"tappedEntries":2,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":1,"outletDamage":0,"scionMana":0,"resourceEvents":["218 combat e59 1","317 combat e12 1","317 combat e59 1","431 combat e12 1","543 combat e12 1","600 paid e60 using e12","603 paid e64 using e63","603 token death e63 linked drains [e65]"],"stop":"TURN_LIMIT","failure":null,"finalLife":[22,9],"losses":[],"submissions":628,"digest":"4785c2bfafec070c92f6fcade117dc25bdd82334f77952225b5c2ca567c5f194"},
+    {"candidate":"Carrier Thrall","seed":292008,"policySeed":302008,"firstHand":1,"firstOffer":6,"casts":["e9/6/2","e21/24/2"],"paidMana":4,"deaths":[{"submission":147,"body":"e9","sacrifice":true,"trigger":"e59","resolution":149,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":590,"body":"e21","sacrifice":true,"trigger":"e67","resolution":592,"tokens":["e68"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":3,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":1,"scionMana":1,"resourceEvents":["147 paid e58 using e9","151 paid e61 using e60","155 outlet e58 1 paid=e9","590 paid e66 using e21","600 mana e68 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[11,17],"losses":[],"submissions":610,"digest":"7cd04f8b5fb0979c72dce17f5255538242b996838cc2db73b5b8be7ee79504c3"},
+    {"candidate":"Doomed Dissenter","seed":292008,"policySeed":302008,"firstHand":1,"firstOffer":6,"casts":["e9/6/2","e21/24/2","e12/24/2"],"paidMana":6,"deaths":[{"submission":147,"body":"e9","sacrifice":true,"trigger":"e59","resolution":149,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":591,"body":"e21","sacrifice":true,"trigger":"e67","resolution":593,"tokens":["e68"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":605,"body":"e12","sacrifice":true,"trigger":"e71","resolution":607,"tokens":["e72"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":6,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["147 paid e58 using e9","152 outlet e58 1 paid=e9","155 paid e61 using e60","591 paid e66 using e21","600 paid e69 using e68","602 outlet e69 1 paid=e68","605 paid e70 using e12","608 paid e73 using e72"],"stop":"TURN_LIMIT","failure":null,"finalLife":[12,14],"losses":[],"submissions":624,"digest":"4c8576e78a204eb53be18b45cd2c7b1f0bdf33ce0064c6116e9ec0eb7b565a7c"},
+    {"candidate":"Nested Shambler","seed":292008,"policySeed":302008,"firstHand":1,"firstOffer":2,"casts":["e9/2/1","e12/4/1"],"paidMana":2,"deaths":[{"submission":140,"body":"e9","sacrifice":false,"trigger":"e58","resolution":142,"tokens":["e59"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":496,"body":"e12","sacrifice":true,"trigger":"e64","resolution":498,"tokens":["e65"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":6,"tokenCombat":3,"tappedEntries":2,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["118 combat e12 1","171 combat e59 1","218 combat e12 1","272 combat e12 1","272 combat e59 1","329 combat e12 1","329 combat e59 1","385 combat e12 1","445 combat e12 1","496 paid e63 using e12","499 paid e66 using e65"],"stop":"TURN_LIMIT","failure":null,"finalLife":[19,3],"losses":[],"submissions":647,"digest":"571825c6d6939834a5c512413b3cb35e1ee8a832349a393e5015f4de8832dc08"},
+    {"candidate":"Carrier Thrall","seed":292009,"policySeed":302009,"firstHand":9,"firstOffer":9,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TERMINAL","failure":null,"finalLife":[-2,17],"losses":["e0/LIFE_ZERO"],"submissions":530,"digest":"85ef75211bcf34458d593637366cc1d1f3bef8390353a24e332096356468dfc8"},
+    {"candidate":"Doomed Dissenter","seed":292009,"policySeed":302009,"firstHand":9,"firstOffer":9,"casts":[],"paidMana":0,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TERMINAL","failure":null,"finalLife":[-2,17],"losses":["e0/LIFE_ZERO"],"submissions":530,"digest":"fc8b9e7b262572bff3ea56952da0010ab89ac2c2433b578f4d239bba2aec57af"},
+    {"candidate":"Nested Shambler","seed":292009,"policySeed":302009,"firstHand":9,"firstOffer":9,"casts":["e16/9/1","e22/23/1"],"paidMana":2,"deaths":[{"submission":167,"body":"e16","sacrifice":true,"trigger":"e59","resolution":169,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":567,"body":"e22","sacrifice":true,"trigger":"e67","resolution":569,"tokens":["e68"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["167 paid e58 using e16","170 paid e61 using e60","567 paid e66 using e22","570 paid e69 using e68","572 outlet e69 1 paid=e68"],"stop":"TURN_LIMIT","failure":null,"finalLife":[10,15],"losses":[],"submissions":612,"digest":"dd361b5f93ad7be0a0a21269ec3c3ee515bd8ec9aa2cb15195a8c855c914b397"},
+    {"candidate":"Carrier Thrall","seed":292010,"policySeed":302010,"firstHand":1,"firstOffer":8,"casts":["e16/24/2"],"paidMana":2,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[6,16],"losses":[],"submissions":602,"digest":"5e2dd3971354dfc44aefc84d6e42c0a27ad24e1c91a369f2a6278f96861bbf1f"},
+    {"candidate":"Doomed Dissenter","seed":292010,"policySeed":302010,"firstHand":1,"firstOffer":8,"casts":["e16/24/2"],"paidMana":2,"deaths":[],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":[],"stop":"TURN_LIMIT","failure":null,"finalLife":[6,16],"losses":[],"submissions":602,"digest":"568f329c356d9cff324c42cacf66606a4630d32ca519bdfbc37c188ce1e8db0d"},
+    {"candidate":"Nested Shambler","seed":292010,"policySeed":302010,"firstHand":1,"firstOffer":2,"casts":["e16/2/1","e28/4/1","e29/4/1","e15/22/1"],"paidMana":4,"deaths":[{"submission":376,"body":"e29","sacrifice":false,"trigger":"e59","resolution":378,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":10,"tokenCombat":1,"tappedEntries":1,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["121 combat e29 1","168 combat e16 1","168 combat e28 1","219 combat e16 1","271 combat e29 1","322 combat e16 1","322 combat e29 1","376 combat e16 1","489 combat e16 1","554 combat e16 1","554 combat e60 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[18,1],"losses":[],"submissions":647,"digest":"d55cdb8fc74b146b4b1d86981b8be1dc1160d15ad7c95ba8390a241afd98e247"},
+    {"candidate":"Carrier Thrall","seed":292011,"policySeed":302011,"firstHand":1,"firstOffer":16,"casts":["e10/16/2"],"paidMana":2,"deaths":[{"submission":364,"body":"e10","sacrifice":true,"trigger":"e59","resolution":366,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":2,"tokenBombardmentPayments":1,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["364 paid e58 using e10","367 paid e61 using e60","371 outlet e58 1 paid=e10"],"stop":"TURN_LIMIT","failure":null,"finalLife":[7,17],"losses":[],"submissions":606,"digest":"c05535a5c285f3b685d3cf6fe858400f4729e6078b51974173c686954ea6ba94"},
+    {"candidate":"Doomed Dissenter","seed":292011,"policySeed":302011,"firstHand":1,"firstOffer":16,"casts":["e10/16/2","e24/20/2"],"paidMana":4,"deaths":[{"submission":364,"body":"e10","sacrifice":true,"trigger":"e59","resolution":366,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":478,"body":"e24","sacrifice":true,"trigger":"e63","resolution":480,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":1,"scionMana":0,"resourceEvents":["364 paid e58 using e10","368 outlet e58 1 paid=e10","369 paid e61 using e60","478 paid e62 using e24","481 paid e65 using e64"],"stop":"TURN_LIMIT","failure":null,"finalLife":[3,18],"losses":[],"submissions":630,"digest":"544175fa48f8bb0da339dd8893f2fa9af0bc32478e76d78dc7ca76e5f44399b5"},
+    {"candidate":"Nested Shambler","seed":292011,"policySeed":302011,"firstHand":1,"firstOffer":10,"casts":["e10/12/1","e19/22/1"],"paidMana":2,"deaths":[{"submission":254,"body":"e10","sacrifice":true,"trigger":"e59","resolution":256,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":547,"body":"e19","sacrifice":true,"trigger":"e63","resolution":549,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":2,"bombardmentPayments":4,"tokenBombardmentPayments":2,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["254 paid e58 using e10","259 paid e61 using e60","547 paid e62 using e19","552 paid e65 using e64"],"stop":"TERMINAL","failure":null,"finalLife":[-1,20],"losses":["e0/LIFE_ZERO"],"submissions":592,"digest":"b044a26714c1e528a0f61b5b1234bbcc7f0dfc7794da7f53ef8cf6907b09cc29"}
+  ]
+}

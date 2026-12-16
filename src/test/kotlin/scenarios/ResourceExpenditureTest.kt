@@ -67,6 +67,12 @@ private data class ResourceStudy(
     val outlet: String, val dissenter: String, val cutthroat: String, val arms: List<BranchEvidence>
 )
 
+internal fun isolatedAbilityResolution(events: List<GameEvent>): AbilityResolvedEvent? {
+    val resolution = events.filterIsInstance<AbilityResolvedEvent>().singleOrNull() ?: return null
+    val id = resolution.abilityEntityId ?: return null
+    return resolution.takeIf { events.filterIsInstance<ResolvedEvent>().all { it.entityId == id } }
+}
+
 /** Link isolated stack resolutions and follow physical resources until their first battlefield departure. */
 private fun linkedResourceEvents(transactions: List<List<GameEvent>>, prefix: Int, actor: EntityId, opponent: EntityId,
     choice: ResourceChoice): List<String> {
@@ -86,9 +92,9 @@ private fun linkedResourceEvents(transactions: List<List<GameEvent>>, prefix: In
                 paidActivations[it] = activation.sourceId to payment
                 add("$at paid $it using $payment")
             }
-            val resolution = events.filterIsInstance<AbilityResolvedEvent>().singleOrNull()
+            val resolution = isolatedAbilityResolution(events)
             val id = resolution?.abilityEntityId
-            if (resolution != null && id != null && events.filterIsInstance<ResolvedEvent>().all { it.entityId == id }) {
+            if (resolution != null && id != null) {
                 val trigger = committed[id]
                 val paid = paidActivations[id]
                 if (paid != null && resolution.sourceId == paid.first) {
