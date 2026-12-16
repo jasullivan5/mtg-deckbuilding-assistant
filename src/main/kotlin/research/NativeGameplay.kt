@@ -111,6 +111,7 @@ internal class GameplayMetrics(private val commanders: Set<String> = emptySet())
     var decisions = 0
     var submitted = 0
     var accepted = 0
+    var deferredAutoPay = 0
     var passOnly = 0
     var auditedWindows = 0
     var auditedStackWindows = 0
@@ -222,6 +223,7 @@ internal class GameplayCheckpoint(
     var first: GameAction? = null
     var growth = 0.0
     val records = mutableListOf<StepRecord>()
+    val deferredOffers = mutableSetOf<LegalAction>()
     var stop: String? = null
     var horizon = 0
     fun fork(suffixSeed: Long? = null): GameplayCheckpoint {
@@ -243,6 +245,7 @@ internal class GameplayCheckpoint(
             it.first = first
             it.growth = growth
             it.horizon = spentHorizon
+            it.deferredOffers.addAll(deferredOffers)
             // A pending-choice stop has one diagnostic record with no native submission.
             it.records.addAll(if (stop == "UNSUPPORTED_DECISION") records.dropLast(1) else records)
         }
@@ -257,7 +260,8 @@ internal class NativeGameplay(
     private val externalPriority: ((Start, GameState, List<LegalAction>) -> GameAction?)? = null,
     private val expandedCompletions: Boolean = false,
     // Deterministic experimental state change after native acceptance. Reapplied during trace replay.
-    private val experimentalBoundary: ((Start, GameState) -> GameState)? = null
+    private val experimentalBoundary: ((Start, GameState) -> GameState)? = null,
+    private val deferFailedAutoPay: Boolean = false
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -403,14 +407,19 @@ internal class NativeGameplay(
                 val listed = enumerator.enumerate(state, player, mode)
                 metrics.enumerationNs += System.nanoTime() - mark
                 if (request.auditOffers) audit(state, player, listed, metrics)
-                candidates = listed.filter { it.affordable }
-                observation?.recordOffers(state, candidates)
+                val nativeAffordable = listed.filter { it.affordable }
+                if (game.deferredOffers.isEmpty()) {
+                    observation?.recordOffers(state, nativeAffordable)
+                    metrics.offerCounts.count(listed.size)
+                    metrics.affordableCounts.count(nativeAffordable.size)
+                    if (nativeAffordable.singleOrNull()?.action is PassPriority) metrics.passOnly++
+                    candidates = nativeAffordable
+                } else {
+                    candidates = nativeAffordable.filterNot { it in game.deferredOffers }
+                }
                 offers = listed.size
                 affordable = candidates.size
-                metrics.offerCounts.count(offers)
-                metrics.affordableCounts.count(affordable)
                 if (candidates.isEmpty()) return finish("NO_AFFORDABLE_OFFER")
-                if (candidates.singleOrNull()?.action is PassPriority) metrics.passOnly++
                 if (interventionProbe != null) {
                     val started = System.nanoTime()
                     interventionProbe.consider(state, player, candidates, game.records, game.submissions,
@@ -486,8 +495,24 @@ internal class NativeGameplay(
                 observeTransaction?.invoke(row, result.state)
                 capture = null
             }
+            val outcome = result.outcome
+            if (outcome is Outcome.Rejected) {
+                // Native process is atomic on rejection. Sample the remaining offers at this exact
+                // boundary, including standalone mana abilities. Never insert a payment action.
+                if (deferFailedAutoPay && result.state === state && result.events.isEmpty() && action is CastSpell &&
+                    action.paymentStrategy == PaymentStrategy.AutoPay &&
+                    outcome.reason is Rejection.ExecutionFailed && result.error == "Not enough mana to auto-pay" &&
+                    originalOffer != null && candidates.any { it != originalOffer }
+                ) {
+                    game.deferredOffers.add(originalOffer)
+                    metrics.deferredAutoPay++
+                    continue
+                }
+                state = result.state
+                return finish("REJECTED", "${outcome.kind()}: ${result.error}")
+            }
             state = result.state
-            if (result.outcome is Outcome.Rejected) return finish("REJECTED", "${result.outcome.kind()}: ${result.error}")
+            game.deferredOffers.clear()
             if (experimentalBoundary != null) {
                 val boundaryStarted = System.nanoTime()
                 state = experimentalBoundary.invoke(game.start, state)
