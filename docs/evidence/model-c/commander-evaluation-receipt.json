@@ -1,0 +1,4477 @@
+{
+  "schema": "commander-evaluation-v1",
+  "applicationRevision": "f8584e45c13b8b9db8a2d603b967c83cc7f5ab2b",
+  "engineRevision": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "engineImplementationSha256": "7f8bdcc7f994015af87a09e98a1d3ac533bebc8a93094638d0226eacbe68ffb0",
+  "policy": "extended-unframed/expanded/reorder-100/graveyard-target/defer-atomic-auto-pay",
+  "cells": [
+    {
+      "deck": "krenko-reference",
+      "condition": {
+        "pressure": "UNOPPOSED",
+        "earliestTurn": null
+      },
+      "requested": 8,
+      "notStarted": 0,
+      "stops": {
+        "TERMINAL": 6,
+        "TURN_LIMIT": 2
+      },
+      "opponentLosses": 5,
+      "focalLosses": 1,
+      "objectiveTotals": {
+        "CREATURE_TOKENS": {
+          "observed": 172,
+          "attributed": 172,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 27,
+          "attributed": 16,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 0,
+          "attributed": 0,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "games": [
+        {
+          "sample": 0,
+          "engineSeed": 312000,
+          "policySeed": 322000,
+          "openingHand": [
+            "Goblin Rabblemaster",
+            "Frenzied Goblin",
+            "Goblin Matron",
+            "Goblin Arsonist",
+            "Hordeling Outburst",
+            "Krenko's Command",
+            "Raging Goblin"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 31,
+          "attempts": 693,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -5
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 8,
+          "manaSpent": 17,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 0,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 24,
+          "firstAffordableCommander": 27,
+          "affordableObjectiveSpells": {
+            "Dragon Fodder": 11,
+            "Goblin Arsonist": 3,
+            "Goblin Rabblemaster": 23,
+            "Goblin Sharpshooter": 27,
+            "Hordeling Outburst": 23,
+            "Krenko's Command": 9,
+            "Krenko, Mob Boss": 27,
+            "Lightning Bolt": 23,
+            "Mogg Fanatic": 29
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": "8540b429125c0a4d367eea1c0d2b990bd4aa3fa596227c50cc8cfcf1f11dc356",
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 35,
+              "attributed": 35,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Krenko's Command": 2,
+                "Dragon Fodder": 2,
+                "Krenko, Mob Boss": 31
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 3,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 1,
+          "engineSeed": 312001,
+          "policySeed": 322001,
+          "openingHand": [
+            "Goblin Smuggler",
+            "Goblin Taskmaster",
+            "Mountain",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Piker",
+            "Goblin Tunneler"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 984,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            12
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 18,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 14,
+          "controlledSacrifices": 13,
+          "createdTokenCombatDamage": 7,
+          "firstAffordableCommander": 25,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 39,
+            "Goblin Sharpshooter": 25,
+            "Hordeling Outburst": 39,
+            "Krenko's Command": 39,
+            "Krenko, Mob Boss": 25,
+            "Lightning Bolt": 35,
+            "Mogg War Marshal": 25
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 12,
+              "attributed": 12,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Krenko, Mob Boss": 12
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 2,
+          "engineSeed": 312002,
+          "policySeed": 322002,
+          "openingHand": [
+            "Mountain",
+            "Goblin Wardriver",
+            "Frenzied Goblin",
+            "Mountain",
+            "Shock",
+            "Goblin Arsonist",
+            "Goblin Artillery"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 740,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            4
+          ],
+          "life": [
+            0,
+            17
+          ],
+          "lossReasons": {
+            "focal": "LIFE_ZERO"
+          },
+          "landsPlayed": 8,
+          "manaSpent": 14,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 1,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 30,
+          "affordableObjectiveSpells": {
+            "Goblin Arsonist": 2,
+            "Goblin Artillery": 12,
+            "Krenko, Mob Boss": 30,
+            "Shock": 2
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 6,
+              "attributed": 6,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Artillery": 6
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 3,
+          "engineSeed": 312003,
+          "policySeed": 322003,
+          "openingHand": [
+            "Wily Goblin",
+            "Mogg War Marshal",
+            "Skirk Prospector",
+            "Mountain",
+            "Mountain",
+            "Goblin Matron",
+            "Goblin Motivator"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 35,
+          "attempts": 824,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            36,
+            -67
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 9,
+          "manaSpent": 19,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 4,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 41,
+          "firstAffordableCommander": 21,
+          "affordableObjectiveSpells": {
+            "Goblin Fireslinger": 21,
+            "Goblin Rally": 27,
+            "Krenko, Mob Boss": 21,
+            "Mogg War Marshal": 5
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 117,
+              "attributed": 117,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Mogg War Marshal": 2,
+                "Krenko, Mob Boss": 115
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Fireslinger": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 4,
+          "engineSeed": 312004,
+          "policySeed": 322004,
+          "openingHand": [
+            "Wily Goblin",
+            "Mountain",
+            "Goblin Shortcutter",
+            "Goblin Ringleader",
+            "Goblin Instigator",
+            "Raging Goblin",
+            "Hordeling Outburst"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 945,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            3
+          ],
+          "life": [
+            37,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 24,
+          "sacrificeMana": 5,
+          "controlledCreatureDeaths": 6,
+          "controlledSacrifices": 5,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 36,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 36,
+            "Goblin Instigator": 8,
+            "Hordeling Outburst": 26,
+            "Impact Tremors": 26,
+            "Krenko, Mob Boss": 36,
+            "Lightning Bolt": 2,
+            "Shock": 10
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Instigator": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Impact Tremors": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 5,
+          "engineSeed": 312005,
+          "policySeed": 322005,
+          "openingHand": [
+            "Fire Diamond",
+            "Mountain",
+            "Hordeling Outburst",
+            "Raid Bombardment",
+            "Goblin Chieftain",
+            "Goblin Taskmaster",
+            "Shock"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 678,
+          "rejected": 2,
+          "autoPayDeferrals": 2,
+          "libraryReorders": [],
+          "life": [
+            37,
+            -26
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 22,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 24,
+          "firstAffordableCommander": 20,
+          "affordableObjectiveSpells": {
+            "Battle Cry Goblin": 20,
+            "Dragon Fodder": 16,
+            "Goblin Arsonist": 30,
+            "Goblin Fireslinger": 32,
+            "Hordeling Outburst": 20,
+            "Krenko, Mob Boss": 20,
+            "Lightning Bolt": 28,
+            "Shock": 4
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 5,
+              "attributed": 5,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Dragon Fodder": 2,
+                "Hordeling Outburst": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Shock": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 6,
+          "engineSeed": 312006,
+          "policySeed": 322006,
+          "openingHand": [
+            "Mountain",
+            "Goblin Shortcutter",
+            "Mountain",
+            "Raid Bombardment",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Warchief"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 21,
+          "attempts": 468,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -6
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 11,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 0,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 17,
+          "affordableObjectiveSpells": {
+            "Goblin Fireslinger": 19,
+            "Goblin Rally": 17,
+            "Goblin Sharpshooter": 15,
+            "Impact Tremors": 21,
+            "Krenko, Mob Boss": 17
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 7,
+          "engineSeed": 312007,
+          "policySeed": 322007,
+          "openingHand": [
+            "Mountain",
+            "Mountain",
+            "Lightning Bolt",
+            "Mountain",
+            "Goblin Firestarter",
+            "Mountain",
+            "Goblin Chieftain"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 36,
+          "attempts": 890,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            38,
+            -2
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 13,
+          "manaSpent": 17,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 2,
+          "controlledSacrifices": 3,
+          "createdTokenCombatDamage": 12,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Beetleback Chief": 28,
+            "Goblin Firestarter": 2,
+            "Krenko, Mob Boss": 16,
+            "Lightning Bolt": 2,
+            "Shock": 16
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Beetleback Chief": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 14,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "deck": "krenko-reference",
+      "condition": {
+        "pressure": "COMMANDER_BOLT",
+        "earliestTurn": 10
+      },
+      "requested": 8,
+      "notStarted": 0,
+      "stops": {
+        "TERMINAL": 6,
+        "TURN_LIMIT": 2
+      },
+      "opponentLosses": 5,
+      "focalLosses": 1,
+      "objectiveTotals": {
+        "CREATURE_TOKENS": {
+          "observed": 37,
+          "attributed": 37,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 28,
+          "attributed": 17,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 0,
+          "attributed": 0,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "games": [
+        {
+          "sample": 0,
+          "engineSeed": 312000,
+          "policySeed": 322000,
+          "openingHand": [
+            "Goblin Rabblemaster",
+            "Frenzied Goblin",
+            "Goblin Matron",
+            "Goblin Arsonist",
+            "Hordeling Outburst",
+            "Krenko's Command",
+            "Raging Goblin"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 35,
+          "attempts": 780,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -3
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 16,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 21,
+          "firstAffordableCommander": 27,
+          "affordableObjectiveSpells": {
+            "Dragon Fodder": 11,
+            "Goblin Arsonist": 3,
+            "Goblin Rabblemaster": 23,
+            "Goblin Sharpshooter": 27,
+            "Hordeling Outburst": 23,
+            "Krenko's Command": 9,
+            "Krenko, Mob Boss": 27,
+            "Lightning Bolt": 23,
+            "Mogg Fanatic": 29
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": 573,
+            "castAt": 575,
+            "hitAt": 577,
+            "damage": 3,
+            "toughness": 3,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": true,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": "ebcb63369d9f031d08622688becbf2dd4983b7747d8288e24b22aec665908eee",
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 4,
+              "attributed": 4,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Krenko's Command": 2,
+                "Dragon Fodder": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 3,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 1,
+          "engineSeed": 312001,
+          "policySeed": 322001,
+          "openingHand": [
+            "Goblin Smuggler",
+            "Goblin Taskmaster",
+            "Mountain",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Piker",
+            "Goblin Tunneler"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 981,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 11,
+          "manaSpent": 15,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 2,
+          "firstAffordableCommander": 25,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 35,
+            "Goblin Sharpshooter": 25,
+            "Hordeling Outburst": 39,
+            "Krenko, Mob Boss": 25,
+            "Lightning Bolt": 39,
+            "Mogg War Marshal": 25
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": 528,
+            "castAt": 531,
+            "hitAt": 533,
+            "damage": 3,
+            "toughness": 3,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": true,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Mogg War Marshal": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 2,
+          "engineSeed": 312002,
+          "policySeed": 322002,
+          "openingHand": [
+            "Mountain",
+            "Goblin Wardriver",
+            "Frenzied Goblin",
+            "Mountain",
+            "Shock",
+            "Goblin Arsonist",
+            "Goblin Artillery"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 740,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            4
+          ],
+          "life": [
+            0,
+            17
+          ],
+          "lossReasons": {
+            "focal": "LIFE_ZERO"
+          },
+          "landsPlayed": 8,
+          "manaSpent": 14,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 1,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 30,
+          "affordableObjectiveSpells": {
+            "Goblin Arsonist": 2,
+            "Goblin Artillery": 12,
+            "Krenko, Mob Boss": 30,
+            "Shock": 2
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 6,
+              "attributed": 6,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Artillery": 6
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 3,
+          "engineSeed": 312003,
+          "policySeed": 322003,
+          "openingHand": [
+            "Wily Goblin",
+            "Mogg War Marshal",
+            "Skirk Prospector",
+            "Mountain",
+            "Mountain",
+            "Goblin Matron",
+            "Goblin Motivator"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 33,
+          "attempts": 758,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            39,
+            -8
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 10,
+          "manaSpent": 21,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 5,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 11,
+          "firstAffordableCommander": 21,
+          "affordableObjectiveSpells": {
+            "Goblin Fireslinger": 21,
+            "Goblin Rally": 27,
+            "Krenko, Mob Boss": 21,
+            "Mogg War Marshal": 5
+          },
+          "commandCosts": [
+            4,
+            6
+          ],
+          "pressure": {
+            "releasedAt": 575,
+            "castAt": 578,
+            "hitAt": 580,
+            "damage": 3,
+            "toughness": 3,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": true,
+            "commandCastsAfterHit": [
+              6
+            ],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 23,
+              "attributed": 23,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Mogg War Marshal": 2,
+                "Krenko, Mob Boss": 21
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Fireslinger": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 4,
+          "engineSeed": 312004,
+          "policySeed": 322004,
+          "openingHand": [
+            "Wily Goblin",
+            "Mountain",
+            "Goblin Shortcutter",
+            "Goblin Ringleader",
+            "Goblin Instigator",
+            "Raging Goblin",
+            "Hordeling Outburst"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 945,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            3
+          ],
+          "life": [
+            37,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 24,
+          "sacrificeMana": 5,
+          "controlledCreatureDeaths": 6,
+          "controlledSacrifices": 5,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 36,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 36,
+            "Goblin Instigator": 8,
+            "Hordeling Outburst": 26,
+            "Impact Tremors": 26,
+            "Krenko, Mob Boss": 36,
+            "Lightning Bolt": 2,
+            "Shock": 10
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Instigator": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Impact Tremors": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 5,
+          "engineSeed": 312005,
+          "policySeed": 322005,
+          "openingHand": [
+            "Fire Diamond",
+            "Mountain",
+            "Hordeling Outburst",
+            "Raid Bombardment",
+            "Goblin Chieftain",
+            "Goblin Taskmaster",
+            "Shock"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 678,
+          "rejected": 2,
+          "autoPayDeferrals": 2,
+          "libraryReorders": [],
+          "life": [
+            37,
+            -26
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 22,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 24,
+          "firstAffordableCommander": 20,
+          "affordableObjectiveSpells": {
+            "Battle Cry Goblin": 20,
+            "Dragon Fodder": 16,
+            "Goblin Arsonist": 30,
+            "Goblin Fireslinger": 32,
+            "Hordeling Outburst": 20,
+            "Krenko, Mob Boss": 20,
+            "Lightning Bolt": 28,
+            "Shock": 4
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 5,
+              "attributed": 5,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Dragon Fodder": 2,
+                "Hordeling Outburst": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Shock": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 6,
+          "engineSeed": 312006,
+          "policySeed": 322006,
+          "openingHand": [
+            "Mountain",
+            "Goblin Shortcutter",
+            "Mountain",
+            "Raid Bombardment",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Warchief"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 21,
+          "attempts": 468,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -6
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 11,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 0,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 17,
+          "affordableObjectiveSpells": {
+            "Goblin Fireslinger": 19,
+            "Goblin Rally": 17,
+            "Goblin Sharpshooter": 15,
+            "Impact Tremors": 21,
+            "Krenko, Mob Boss": 17
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 7,
+          "engineSeed": 312007,
+          "policySeed": 322007,
+          "openingHand": [
+            "Mountain",
+            "Mountain",
+            "Lightning Bolt",
+            "Mountain",
+            "Goblin Firestarter",
+            "Mountain",
+            "Goblin Chieftain"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 36,
+          "attempts": 890,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            38,
+            -2
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 13,
+          "manaSpent": 17,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 2,
+          "controlledSacrifices": 3,
+          "createdTokenCombatDamage": 12,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Beetleback Chief": 28,
+            "Goblin Firestarter": 2,
+            "Krenko, Mob Boss": 16,
+            "Lightning Bolt": 2,
+            "Shock": 16
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Beetleback Chief": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 14,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "deck": "krenko-protection",
+      "condition": {
+        "pressure": "UNOPPOSED",
+        "earliestTurn": null
+      },
+      "requested": 8,
+      "notStarted": 0,
+      "stops": {
+        "TERMINAL": 6,
+        "TURN_LIMIT": 2
+      },
+      "opponentLosses": 5,
+      "focalLosses": 1,
+      "objectiveTotals": {
+        "CREATURE_TOKENS": {
+          "observed": 123,
+          "attributed": 123,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 26,
+          "attributed": 15,
+          "linkedFromTokenProduction": 1
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 0,
+          "attributed": 0,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "games": [
+        {
+          "sample": 0,
+          "engineSeed": 312000,
+          "policySeed": 322000,
+          "openingHand": [
+            "Goblin Rabblemaster",
+            "Frenzied Goblin",
+            "Goblin Matron",
+            "Goblin Arsonist",
+            "Hordeling Outburst",
+            "Krenko's Command",
+            "Raging Goblin"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 31,
+          "attempts": 693,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -5
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 8,
+          "manaSpent": 17,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 0,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 24,
+          "firstAffordableCommander": 27,
+          "affordableObjectiveSpells": {
+            "Dragon Fodder": 11,
+            "Goblin Arsonist": 3,
+            "Goblin Rabblemaster": 23,
+            "Goblin Sharpshooter": 27,
+            "Hordeling Outburst": 23,
+            "Krenko's Command": 9,
+            "Krenko, Mob Boss": 27,
+            "Lightning Bolt": 23,
+            "Mogg Fanatic": 29
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": "3c84b25fa497cf508458e78a77937e1233c5e96feaa88f5020e1b4f8c27b97d5",
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 35,
+              "attributed": 35,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Krenko's Command": 2,
+                "Dragon Fodder": 2,
+                "Krenko, Mob Boss": 31
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 3,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 1,
+          "engineSeed": 312001,
+          "policySeed": 322001,
+          "openingHand": [
+            "Goblin Smuggler",
+            "Goblin Taskmaster",
+            "Mountain",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Caves",
+            "Arcane Signet"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 990,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            12
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 19,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 14,
+          "controlledSacrifices": 13,
+          "createdTokenCombatDamage": 8,
+          "firstAffordableCommander": 25,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 39,
+            "Goblin Sharpshooter": 25,
+            "Hordeling Outburst": 39,
+            "Krenko's Command": 39,
+            "Krenko, Mob Boss": 25,
+            "Lightning Bolt": 35,
+            "Mogg War Marshal": 25
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 15,
+              "attributed": 15,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Krenko, Mob Boss": 12,
+                "Mogg War Marshal": 1,
+                "Krenko's Command": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 2,
+          "engineSeed": 312002,
+          "policySeed": 322002,
+          "openingHand": [
+            "Mountain",
+            "Goblin Wardriver",
+            "Frenzied Goblin",
+            "Mountain",
+            "Shock",
+            "Goblin Arsonist",
+            "Goblin Artillery"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 734,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            22
+          ],
+          "life": [
+            -2,
+            25
+          ],
+          "lossReasons": {
+            "focal": "LIFE_ZERO"
+          },
+          "landsPlayed": 8,
+          "manaSpent": 14,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 1,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 30,
+          "affordableObjectiveSpells": {
+            "Goblin Arsonist": 2,
+            "Goblin Artillery": 12,
+            "Krenko, Mob Boss": 30,
+            "Shock": 2
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 4,
+              "attributed": 4,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Artillery": 4
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 3,
+          "engineSeed": 312003,
+          "policySeed": 322003,
+          "openingHand": [
+            "Wily Goblin",
+            "Mogg War Marshal",
+            "Skirk Prospector",
+            "Mountain",
+            "Mountain",
+            "Goblin Matron",
+            "Goblin Motivator"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 37,
+          "attempts": 852,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -1
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 12,
+          "manaSpent": 16,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 5,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 21,
+          "affordableObjectiveSpells": {
+            "Krenko, Mob Boss": 21,
+            "Mogg War Marshal": 5
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Mogg War Marshal": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 4,
+          "engineSeed": 312004,
+          "policySeed": 322004,
+          "openingHand": [
+            "Wily Goblin",
+            "Mountain",
+            "Goblin Shortcutter",
+            "Goblin Ringleader",
+            "Goblin Instigator",
+            "Raging Goblin",
+            "Hordeling Outburst"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 945,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            3
+          ],
+          "life": [
+            37,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 24,
+          "sacrificeMana": 5,
+          "controlledCreatureDeaths": 6,
+          "controlledSacrifices": 5,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 36,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 36,
+            "Goblin Instigator": 8,
+            "Hordeling Outburst": 26,
+            "Impact Tremors": 26,
+            "Krenko, Mob Boss": 36,
+            "Lightning Bolt": 2,
+            "Shock": 10
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Instigator": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Impact Tremors": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 5,
+          "engineSeed": 312005,
+          "policySeed": 322005,
+          "openingHand": [
+            "Fire Diamond",
+            "Mountain",
+            "Hordeling Outburst",
+            "Raid Bombardment",
+            "Goblin Chieftain",
+            "Goblin Taskmaster",
+            "Shock"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 675,
+          "rejected": 2,
+          "autoPayDeferrals": 2,
+          "libraryReorders": [],
+          "life": [
+            37,
+            -24
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 21,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 24,
+          "firstAffordableCommander": 20,
+          "affordableObjectiveSpells": {
+            "Battle Cry Goblin": 20,
+            "Dragon Fodder": 16,
+            "Goblin Arsonist": 30,
+            "Hordeling Outburst": 20,
+            "Krenko, Mob Boss": 20,
+            "Lightning Bolt": 28,
+            "Shock": 4
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 5,
+              "attributed": 5,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Dragon Fodder": 2,
+                "Hordeling Outburst": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Shock": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 6,
+          "engineSeed": 312006,
+          "policySeed": 322006,
+          "openingHand": [
+            "Mountain",
+            "Goblin Shortcutter",
+            "Mountain",
+            "Raid Bombardment",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Warchief"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 39,
+          "attempts": 865,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            0
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 10,
+          "manaSpent": 12,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 0,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 16,
+          "firstAffordableCommander": 17,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 29,
+            "Goblin Sharpshooter": 17,
+            "Impact Tremors": 27,
+            "Krenko, Mob Boss": 17
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 63,
+              "attributed": 63,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Krenko, Mob Boss": 63
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 1,
+              "sources": {
+                "Impact Tremors": 2
+              },
+              "omittedExamples": 0,
+              "witness": {
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "submission": 865,
+                "turn": 39,
+                "amount": 1,
+                "source": "Impact Tremors",
+                "sourceId": "e93",
+                "resolutionId": "e306",
+                "tokens": [],
+                "linkedProductionAt": 861,
+                "onOpponentLossTransaction": true
+              }
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 7,
+          "engineSeed": 312007,
+          "policySeed": 322007,
+          "openingHand": [
+            "Mountain",
+            "Mountain",
+            "Lightning Bolt",
+            "Mountain",
+            "Goblin Firestarter",
+            "Mountain",
+            "Goblin Chieftain"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 40,
+          "attempts": 952,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            38,
+            0
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 14,
+          "manaSpent": 25,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 14,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Beetleback Chief": 28,
+            "Goblin Firestarter": 2,
+            "Krenko, Mob Boss": 16,
+            "Lightning Bolt": 2,
+            "Shock": 16
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Beetleback Chief": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 14,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": {
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "submission": 952,
+                "turn": 40,
+                "amount": 1,
+                "source": null,
+                "sourceId": null,
+                "resolutionId": null,
+                "tokens": [],
+                "linkedProductionAt": null,
+                "onOpponentLossTransaction": true
+              }
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "deck": "krenko-protection",
+      "condition": {
+        "pressure": "COMMANDER_BOLT",
+        "earliestTurn": 10
+      },
+      "requested": 8,
+      "notStarted": 0,
+      "stops": {
+        "TERMINAL": 5,
+        "TURN_LIMIT": 3
+      },
+      "opponentLosses": 4,
+      "focalLosses": 1,
+      "objectiveTotals": {
+        "CREATURE_TOKENS": {
+          "observed": 16,
+          "attributed": 16,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 25,
+          "attributed": 14,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 0,
+          "attributed": 0,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "games": [
+        {
+          "sample": 0,
+          "engineSeed": 312000,
+          "policySeed": 322000,
+          "openingHand": [
+            "Goblin Rabblemaster",
+            "Frenzied Goblin",
+            "Goblin Matron",
+            "Goblin Arsonist",
+            "Hordeling Outburst",
+            "Krenko's Command",
+            "Raging Goblin"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 35,
+          "attempts": 780,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -3
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 16,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 21,
+          "firstAffordableCommander": 27,
+          "affordableObjectiveSpells": {
+            "Dragon Fodder": 11,
+            "Goblin Arsonist": 3,
+            "Goblin Rabblemaster": 23,
+            "Goblin Sharpshooter": 27,
+            "Hordeling Outburst": 23,
+            "Krenko's Command": 9,
+            "Krenko, Mob Boss": 27,
+            "Lightning Bolt": 23,
+            "Mogg Fanatic": 29
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": 573,
+            "castAt": 575,
+            "hitAt": 577,
+            "damage": 3,
+            "toughness": 3,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": true,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": "b69d39a21254915ef4acc86f3f907f2aaa865ee5d1d2fd3ff18f4a89d5d48cd1",
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 4,
+              "attributed": 4,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Krenko's Command": 2,
+                "Dragon Fodder": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 3,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 1,
+          "engineSeed": 312001,
+          "policySeed": 322001,
+          "openingHand": [
+            "Goblin Smuggler",
+            "Goblin Taskmaster",
+            "Mountain",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Caves",
+            "Arcane Signet"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 981,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 11,
+          "manaSpent": 15,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 2,
+          "firstAffordableCommander": 25,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 35,
+            "Goblin Sharpshooter": 25,
+            "Hordeling Outburst": 39,
+            "Krenko, Mob Boss": 25,
+            "Lightning Bolt": 39,
+            "Mogg War Marshal": 25
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": 528,
+            "castAt": 531,
+            "hitAt": 533,
+            "damage": 3,
+            "toughness": 3,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": true,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Mogg War Marshal": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 2,
+          "engineSeed": 312002,
+          "policySeed": 322002,
+          "openingHand": [
+            "Mountain",
+            "Goblin Wardriver",
+            "Frenzied Goblin",
+            "Mountain",
+            "Shock",
+            "Goblin Arsonist",
+            "Goblin Artillery"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 734,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            22
+          ],
+          "life": [
+            -2,
+            25
+          ],
+          "lossReasons": {
+            "focal": "LIFE_ZERO"
+          },
+          "landsPlayed": 8,
+          "manaSpent": 14,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 1,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 30,
+          "affordableObjectiveSpells": {
+            "Goblin Arsonist": 2,
+            "Goblin Artillery": 12,
+            "Krenko, Mob Boss": 30,
+            "Shock": 2
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 4,
+              "attributed": 4,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Artillery": 4
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 3,
+          "engineSeed": 312003,
+          "policySeed": 322003,
+          "openingHand": [
+            "Wily Goblin",
+            "Mogg War Marshal",
+            "Skirk Prospector",
+            "Mountain",
+            "Mountain",
+            "Goblin Matron",
+            "Goblin Motivator"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 37,
+          "attempts": 852,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            -1
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 12,
+          "manaSpent": 16,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 5,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 21,
+          "affordableObjectiveSpells": {
+            "Krenko, Mob Boss": 21,
+            "Mogg War Marshal": 5
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Mogg War Marshal": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 4,
+          "engineSeed": 312004,
+          "policySeed": 322004,
+          "openingHand": [
+            "Wily Goblin",
+            "Mountain",
+            "Goblin Shortcutter",
+            "Goblin Ringleader",
+            "Goblin Instigator",
+            "Raging Goblin",
+            "Hordeling Outburst"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 945,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [
+            3
+          ],
+          "life": [
+            37,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 24,
+          "sacrificeMana": 5,
+          "controlledCreatureDeaths": 6,
+          "controlledSacrifices": 5,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 36,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 36,
+            "Goblin Instigator": 8,
+            "Hordeling Outburst": 26,
+            "Impact Tremors": 26,
+            "Krenko, Mob Boss": 36,
+            "Lightning Bolt": 2,
+            "Shock": 10
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Instigator": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Impact Tremors": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 5,
+          "engineSeed": 312005,
+          "policySeed": 322005,
+          "openingHand": [
+            "Fire Diamond",
+            "Mountain",
+            "Hordeling Outburst",
+            "Raid Bombardment",
+            "Goblin Chieftain",
+            "Goblin Taskmaster",
+            "Shock"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 32,
+          "attempts": 675,
+          "rejected": 2,
+          "autoPayDeferrals": 2,
+          "libraryReorders": [],
+          "life": [
+            37,
+            -24
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 7,
+          "manaSpent": 21,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 24,
+          "firstAffordableCommander": 20,
+          "affordableObjectiveSpells": {
+            "Battle Cry Goblin": 20,
+            "Dragon Fodder": 16,
+            "Goblin Arsonist": 30,
+            "Hordeling Outburst": 20,
+            "Krenko, Mob Boss": 20,
+            "Lightning Bolt": 28,
+            "Shock": 4
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 5,
+              "attributed": 5,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Dragon Fodder": 2,
+                "Hordeling Outburst": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Shock": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 6,
+          "engineSeed": 312006,
+          "policySeed": 322006,
+          "openingHand": [
+            "Mountain",
+            "Goblin Shortcutter",
+            "Mountain",
+            "Raid Bombardment",
+            "Goblin Sharpshooter",
+            "Mountain",
+            "Goblin Warchief"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 892,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            17
+          ],
+          "lossReasons": {},
+          "landsPlayed": 11,
+          "manaSpent": 14,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 0,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 17,
+          "affordableObjectiveSpells": {
+            "Goblin Artillery": 29,
+            "Goblin Sharpshooter": 17,
+            "Impact Tremors": 27,
+            "Krenko, Mob Boss": 17
+          },
+          "commandCosts": [
+            4
+          ],
+          "pressure": {
+            "releasedAt": 604,
+            "castAt": 606,
+            "hitAt": 608,
+            "damage": 3,
+            "toughness": 3,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Sharpshooter": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 7,
+          "engineSeed": 312007,
+          "policySeed": 322007,
+          "openingHand": [
+            "Mountain",
+            "Mountain",
+            "Lightning Bolt",
+            "Mountain",
+            "Goblin Firestarter",
+            "Mountain",
+            "Goblin Chieftain"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 40,
+          "attempts": 952,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            38,
+            0
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 14,
+          "manaSpent": 25,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 14,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Beetleback Chief": 28,
+            "Goblin Firestarter": 2,
+            "Krenko, Mob Boss": 16,
+            "Lightning Bolt": 2,
+            "Shock": 16
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Beetleback Chief": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 14,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Lightning Bolt": 3
+              },
+              "omittedExamples": 0,
+              "witness": {
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "submission": 952,
+                "turn": 40,
+                "amount": 1,
+                "source": null,
+                "sourceId": null,
+                "resolutionId": null,
+                "tokens": [],
+                "linkedProductionAt": null,
+                "onOpponentLossTransaction": true
+              }
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "deck": "judith-sacrifice",
+      "condition": {
+        "pressure": "UNOPPOSED",
+        "earliestTurn": null
+      },
+      "requested": 8,
+      "notStarted": 0,
+      "stops": {
+        "REJECTED": 1,
+        "TERMINAL": 1,
+        "TURN_LIMIT": 3,
+        "UNSUPPORTED_DECISION": 3
+      },
+      "opponentLosses": 1,
+      "focalLosses": 0,
+      "objectiveTotals": {
+        "CREATURE_TOKENS": {
+          "observed": 12,
+          "attributed": 12,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 25,
+          "attributed": 25,
+          "linkedFromTokenProduction": 5
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 2,
+          "attributed": 2,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "games": [
+        {
+          "sample": 0,
+          "engineSeed": 312000,
+          "policySeed": 322000,
+          "openingHand": [
+            "Cast Down",
+            "Zulaport Cutthroat",
+            "Beetleback Chief",
+            "Gutterbones",
+            "Mogg Raider",
+            "Skirk Prospector",
+            "Falkenrath Noble"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 832,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            39,
+            35
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 16,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 9,
+          "controlledSacrifices": 7,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 23,
+          "affordableObjectiveSpells": {
+            "Beetleback Chief": 29,
+            "Falkenrath Noble": 29,
+            "Goblin Arsonist": 9,
+            "Goblin Bombardment": 23,
+            "Judith, the Scourge Diva": 23,
+            "Zulaport Cutthroat": 23
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": "7fa5520a0ac2bdd76d24de6848ad4b1550e7297100f74ae3710192230f9e9294",
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Beetleback Chief": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Bombardment": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 1,
+          "engineSeed": 312001,
+          "policySeed": 322001,
+          "openingHand": [
+            "Diregraf Ghoul",
+            "Bone Splinters",
+            "Swamp",
+            "Foulmire Knight",
+            "Swamp",
+            "Midnight Reaper",
+            "Nested Shambler"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 895,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            24
+          ],
+          "lossReasons": {},
+          "landsPlayed": 12,
+          "manaSpent": 7,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 2,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 15,
+          "affordableObjectiveSpells": {
+            "Judith, the Scourge Diva": 15
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 2,
+          "engineSeed": 312002,
+          "policySeed": 322002,
+          "openingHand": [
+            "Swamp",
+            "Village Rites",
+            "Zulaport Cutthroat",
+            "Swamp",
+            "Raise Dead",
+            "Gutterbones",
+            "Terramorphic Expanse"
+          ],
+          "stop": "UNSUPPORTED_DECISION",
+          "failure": "ChooseOptionDecision",
+          "pendingLibraryCards": null,
+          "turn": 20,
+          "attempts": 402,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            41,
+            38
+          ],
+          "lossReasons": {},
+          "landsPlayed": 8,
+          "manaSpent": 10,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Carrier Thrall": 16,
+            "Judith, the Scourge Diva": 16,
+            "Woe Strider": 16,
+            "Zulaport Cutthroat": 16
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 3,
+          "engineSeed": 312003,
+          "policySeed": 322003,
+          "openingHand": [
+            "Morbid Opportunist",
+            "Goblin Instigator",
+            "Bloodghast",
+            "Mountain",
+            "Goblin Arsonist",
+            "Beetleback Chief",
+            "Reassembling Skeleton"
+          ],
+          "stop": "TERMINAL",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 33,
+          "attempts": 766,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            38,
+            -4
+          ],
+          "lossReasons": {
+            "opponent": "LIFE_ZERO"
+          },
+          "landsPlayed": 9,
+          "manaSpent": 20,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 6,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 2,
+          "firstAffordableCommander": 15,
+          "affordableObjectiveSpells": {
+            "Blood Artist": 15,
+            "Goblin Arsonist": 1,
+            "Goblin Instigator": 15,
+            "Impact Tremors": 19,
+            "Judith, the Scourge Diva": 15
+          },
+          "commandCosts": [
+            3
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Instigator": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Blood Artist": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 4,
+          "engineSeed": 312004,
+          "policySeed": 322004,
+          "openingHand": [
+            "Morbid Opportunist",
+            "Swamp",
+            "Carrier Thrall",
+            "Impact Tremors",
+            "Mogg War Marshal",
+            "Falkenrath Noble",
+            "Mogg Raider"
+          ],
+          "stop": "UNSUPPORTED_DECISION",
+          "failure": "ChooseOptionDecision",
+          "pendingLibraryCards": null,
+          "turn": 38,
+          "attempts": 897,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 24,
+          "sacrificeMana": 2,
+          "controlledCreatureDeaths": 15,
+          "controlledSacrifices": 15,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 14,
+          "affordableObjectiveSpells": {
+            "Carrier Thrall": 10,
+            "Falkenrath Noble": 14,
+            "Impact Tremors": 14,
+            "Judith, the Scourge Diva": 14,
+            "Mogg Fanatic": 22,
+            "Mogg War Marshal": 14,
+            "Woe Strider": 22
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 5,
+              "attributed": 5,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Carrier Thrall": 2,
+                "Mogg War Marshal": 2,
+                "Woe Strider": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 10,
+              "attributed": 10,
+              "linkedFromTokenProduction": 2,
+              "sources": {
+                "Impact Tremors": 10
+              },
+              "omittedExamples": 0,
+              "witness": {
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "submission": 499,
+                "turn": 24,
+                "amount": 1,
+                "source": "Impact Tremors",
+                "sourceId": "e7",
+                "resolutionId": "e219",
+                "tokens": [],
+                "linkedProductionAt": 497,
+                "onOpponentLossTransaction": false
+              }
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 5,
+          "engineSeed": 312005,
+          "policySeed": 322005,
+          "openingHand": [
+            "Command Tower",
+            "Mogg Fanatic",
+            "Mogg Raider",
+            "Vampiric Rites",
+            "Shock",
+            "Bone Splinters",
+            "Raise Dead"
+          ],
+          "stop": "REJECTED",
+          "failure": "Rejected: You must choose 4 card(s) to exile four other cards from your graveyard",
+          "pendingLibraryCards": null,
+          "turn": 38,
+          "attempts": 824,
+          "rejected": 1,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            45,
+            34
+          ],
+          "lossReasons": {},
+          "landsPlayed": 11,
+          "manaSpent": 20,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 11,
+          "controlledSacrifices": 11,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Blood Artist": 22,
+            "Doomed Dissenter": 32,
+            "Dragon Fodder": 32,
+            "Goblin Bombardment": 16,
+            "Judith, the Scourge Diva": 16,
+            "Mogg Fanatic": 4,
+            "Shock": 4,
+            "Woe Strider": 32
+          },
+          "commandCosts": [
+            3
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 4,
+              "attributed": 4,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Shock": 2,
+                "Mogg Fanatic": 1,
+                "Judith, the Scourge Diva": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 6,
+          "engineSeed": 312006,
+          "policySeed": 322006,
+          "openingHand": [
+            "Mountain",
+            "Carrier Thrall",
+            "Swamp",
+            "Vampiric Rites",
+            "Foulmire Knight",
+            "Mountain",
+            "Terminate"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 974,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            48,
+            29
+          ],
+          "lossReasons": {},
+          "landsPlayed": 15,
+          "manaSpent": 34,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 15,
+          "controlledSacrifices": 16,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 7,
+          "affordableObjectiveSpells": {
+            "Carrier Thrall": 7,
+            "Dragon Fodder": 29,
+            "Goblin Instigator": 33,
+            "Impact Tremors": 21,
+            "Judith, the Scourge Diva": 7,
+            "Mogg War Marshal": 29,
+            "Woe Strider": 15,
+            "Zulaport Cutthroat": 29
+          },
+          "commandCosts": [
+            3
+          ],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 4,
+              "attributed": 4,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Woe Strider": 1,
+                "Carrier Thrall": 1,
+                "Mogg War Marshal": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 9,
+              "attributed": 9,
+              "linkedFromTokenProduction": 3,
+              "sources": {
+                "Judith, the Scourge Diva": 1,
+                "Impact Tremors": 8
+              },
+              "omittedExamples": 0,
+              "witness": {
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "submission": 596,
+                "turn": 27,
+                "amount": 1,
+                "source": "Impact Tremors",
+                "sourceId": "e37",
+                "resolutionId": "e219",
+                "tokens": [],
+                "linkedProductionAt": 581,
+                "onOpponentLossTransaction": false
+              }
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Zulaport Cutthroat": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 7,
+          "engineSeed": 312007,
+          "policySeed": 322007,
+          "openingHand": [
+            "Swamp",
+            "Mountain",
+            "Unearth",
+            "Swamp",
+            "Shambling Ghast",
+            "Swamp",
+            "Shock"
+          ],
+          "stop": "UNSUPPORTED_DECISION",
+          "failure": "ChooseOptionDecision",
+          "pendingLibraryCards": null,
+          "turn": 12,
+          "attempts": 216,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            40
+          ],
+          "lossReasons": {},
+          "landsPlayed": 5,
+          "manaSpent": 6,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 1,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": null,
+          "affordableObjectiveSpells": {
+            "Goblin Arsonist": 10,
+            "Shock": 10
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "deck": "judith-sacrifice",
+      "condition": {
+        "pressure": "COMMANDER_BOLT",
+        "earliestTurn": 10
+      },
+      "requested": 8,
+      "notStarted": 0,
+      "stops": {
+        "TURN_LIMIT": 5,
+        "UNSUPPORTED_DECISION": 3
+      },
+      "opponentLosses": 0,
+      "focalLosses": 0,
+      "objectiveTotals": {
+        "CREATURE_TOKENS": {
+          "observed": 12,
+          "attributed": 12,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 28,
+          "attributed": 28,
+          "linkedFromTokenProduction": 6
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 1,
+          "attributed": 1,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "games": [
+        {
+          "sample": 0,
+          "engineSeed": 312000,
+          "policySeed": 322000,
+          "openingHand": [
+            "Cast Down",
+            "Zulaport Cutthroat",
+            "Beetleback Chief",
+            "Gutterbones",
+            "Mogg Raider",
+            "Skirk Prospector",
+            "Falkenrath Noble"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 832,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            39,
+            35
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 16,
+          "sacrificeMana": 1,
+          "controlledCreatureDeaths": 9,
+          "controlledSacrifices": 7,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 23,
+          "affordableObjectiveSpells": {
+            "Beetleback Chief": 29,
+            "Falkenrath Noble": 29,
+            "Goblin Arsonist": 9,
+            "Goblin Bombardment": 23,
+            "Judith, the Scourge Diva": 23,
+            "Zulaport Cutthroat": 23
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": "7fa5520a0ac2bdd76d24de6848ad4b1550e7297100f74ae3710192230f9e9294",
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Beetleback Chief": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Goblin Bombardment": 2
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 1,
+          "engineSeed": 312001,
+          "policySeed": 322001,
+          "openingHand": [
+            "Diregraf Ghoul",
+            "Bone Splinters",
+            "Swamp",
+            "Foulmire Knight",
+            "Swamp",
+            "Midnight Reaper",
+            "Nested Shambler"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 895,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            24
+          ],
+          "lossReasons": {},
+          "landsPlayed": 12,
+          "manaSpent": 7,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 2,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 15,
+          "affordableObjectiveSpells": {
+            "Judith, the Scourge Diva": 15
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 2,
+          "engineSeed": 312002,
+          "policySeed": 322002,
+          "openingHand": [
+            "Swamp",
+            "Village Rites",
+            "Zulaport Cutthroat",
+            "Swamp",
+            "Raise Dead",
+            "Gutterbones",
+            "Terramorphic Expanse"
+          ],
+          "stop": "UNSUPPORTED_DECISION",
+          "failure": "ChooseOptionDecision",
+          "pendingLibraryCards": null,
+          "turn": 20,
+          "attempts": 402,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            41,
+            38
+          ],
+          "lossReasons": {},
+          "landsPlayed": 8,
+          "manaSpent": 10,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 3,
+          "controlledSacrifices": 4,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Carrier Thrall": 16,
+            "Judith, the Scourge Diva": 16,
+            "Woe Strider": 16,
+            "Zulaport Cutthroat": 16
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 3,
+          "engineSeed": 312003,
+          "policySeed": 322003,
+          "openingHand": [
+            "Morbid Opportunist",
+            "Goblin Instigator",
+            "Bloodghast",
+            "Mountain",
+            "Goblin Arsonist",
+            "Beetleback Chief",
+            "Reassembling Skeleton"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 910,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            12
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 18,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 4,
+          "controlledSacrifices": 2,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 15,
+          "affordableObjectiveSpells": {
+            "Beetleback Chief": 37,
+            "Blood Artist": 15,
+            "Goblin Arsonist": 1,
+            "Goblin Instigator": 15,
+            "Impact Tremors": 23,
+            "Judith, the Scourge Diva": 15
+          },
+          "commandCosts": [
+            3
+          ],
+          "pressure": {
+            "releasedAt": 292,
+            "castAt": 294,
+            "hitAt": 297,
+            "damage": 3,
+            "toughness": 2,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 3,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Impact Tremors": 3
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 4,
+          "engineSeed": 312004,
+          "policySeed": 322004,
+          "openingHand": [
+            "Morbid Opportunist",
+            "Swamp",
+            "Carrier Thrall",
+            "Impact Tremors",
+            "Mogg War Marshal",
+            "Falkenrath Noble",
+            "Mogg Raider"
+          ],
+          "stop": "UNSUPPORTED_DECISION",
+          "failure": "ChooseOptionDecision",
+          "pendingLibraryCards": null,
+          "turn": 38,
+          "attempts": 897,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            11
+          ],
+          "lossReasons": {},
+          "landsPlayed": 10,
+          "manaSpent": 24,
+          "sacrificeMana": 2,
+          "controlledCreatureDeaths": 15,
+          "controlledSacrifices": 15,
+          "createdTokenCombatDamage": 4,
+          "firstAffordableCommander": 14,
+          "affordableObjectiveSpells": {
+            "Carrier Thrall": 10,
+            "Falkenrath Noble": 14,
+            "Impact Tremors": 14,
+            "Judith, the Scourge Diva": 14,
+            "Mogg Fanatic": 22,
+            "Mogg War Marshal": 14,
+            "Woe Strider": 22
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 5,
+              "attributed": 5,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Carrier Thrall": 2,
+                "Mogg War Marshal": 2,
+                "Woe Strider": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 10,
+              "attributed": 10,
+              "linkedFromTokenProduction": 2,
+              "sources": {
+                "Impact Tremors": 10
+              },
+              "omittedExamples": 0,
+              "witness": {
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "submission": 499,
+                "turn": 24,
+                "amount": 1,
+                "source": "Impact Tremors",
+                "sourceId": "e7",
+                "resolutionId": "e219",
+                "tokens": [],
+                "linkedProductionAt": 497,
+                "onOpponentLossTransaction": false
+              }
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 5,
+          "engineSeed": 312005,
+          "policySeed": 322005,
+          "openingHand": [
+            "Command Tower",
+            "Mogg Fanatic",
+            "Mogg Raider",
+            "Vampiric Rites",
+            "Shock",
+            "Bone Splinters",
+            "Raise Dead"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 863,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            43,
+            37
+          ],
+          "lossReasons": {},
+          "landsPlayed": 11,
+          "manaSpent": 22,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 9,
+          "controlledSacrifices": 7,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 16,
+          "affordableObjectiveSpells": {
+            "Blood Artist": 22,
+            "Doomed Dissenter": 34,
+            "Dragon Fodder": 34,
+            "Goblin Bombardment": 16,
+            "Judith, the Scourge Diva": 16,
+            "Mogg Fanatic": 4,
+            "Shock": 4,
+            "Woe Strider": 34
+          },
+          "commandCosts": [
+            3
+          ],
+          "pressure": {
+            "releasedAt": 288,
+            "castAt": 290,
+            "hitAt": 292,
+            "damage": 3,
+            "toughness": 2,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 3,
+              "attributed": 3,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Shock": 2,
+                "Mogg Fanatic": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 6,
+          "engineSeed": 312006,
+          "policySeed": 322006,
+          "openingHand": [
+            "Mountain",
+            "Carrier Thrall",
+            "Swamp",
+            "Vampiric Rites",
+            "Foulmire Knight",
+            "Mountain",
+            "Terminate"
+          ],
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "pendingLibraryCards": null,
+          "turn": 41,
+          "attempts": 997,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            44,
+            25
+          ],
+          "lossReasons": {},
+          "landsPlayed": 16,
+          "manaSpent": 40,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 15,
+          "controlledSacrifices": 16,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": 7,
+          "affordableObjectiveSpells": {
+            "Carrier Thrall": 7,
+            "Dragon Fodder": 33,
+            "Goblin Bombardment": 39,
+            "Impact Tremors": 23,
+            "Judith, the Scourge Diva": 7,
+            "Lightning Bolt": 35,
+            "Mogg War Marshal": 33,
+            "Serrated Scorpion": 39,
+            "Woe Strider": 15,
+            "Zulaport Cutthroat": 33
+          },
+          "commandCosts": [
+            3
+          ],
+          "pressure": {
+            "releasedAt": 294,
+            "castAt": 300,
+            "hitAt": 302,
+            "damage": 3,
+            "toughness": 2,
+            "fizzled": false,
+            "commanderDiedOnHit": true,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 5,
+              "attributed": 5,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Carrier Thrall": 1,
+                "Woe Strider": 1,
+                "Dragon Fodder": 2,
+                "Mogg War Marshal": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 10,
+              "attributed": 10,
+              "linkedFromTokenProduction": 4,
+              "sources": {
+                "Impact Tremors": 10
+              },
+              "omittedExamples": 0,
+              "witness": {
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "submission": 557,
+                "turn": 25,
+                "amount": 1,
+                "source": "Impact Tremors",
+                "sourceId": "e37",
+                "resolutionId": "e216",
+                "tokens": [],
+                "linkedProductionAt": 550,
+                "onOpponentLossTransaction": false
+              }
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 1,
+              "attributed": 1,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Zulaport Cutthroat": 1
+              },
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        },
+        {
+          "sample": 7,
+          "engineSeed": 312007,
+          "policySeed": 322007,
+          "openingHand": [
+            "Swamp",
+            "Mountain",
+            "Unearth",
+            "Swamp",
+            "Shambling Ghast",
+            "Swamp",
+            "Shock"
+          ],
+          "stop": "UNSUPPORTED_DECISION",
+          "failure": "ChooseOptionDecision",
+          "pendingLibraryCards": null,
+          "turn": 12,
+          "attempts": 216,
+          "rejected": 0,
+          "autoPayDeferrals": 0,
+          "libraryReorders": [],
+          "life": [
+            40,
+            40
+          ],
+          "lossReasons": {},
+          "landsPlayed": 5,
+          "manaSpent": 6,
+          "sacrificeMana": 0,
+          "controlledCreatureDeaths": 1,
+          "controlledSacrifices": 1,
+          "createdTokenCombatDamage": 0,
+          "firstAffordableCommander": null,
+          "affordableObjectiveSpells": {
+            "Goblin Arsonist": 10,
+            "Shock": 10
+          },
+          "commandCosts": [],
+          "pressure": {
+            "releasedAt": null,
+            "castAt": null,
+            "hitAt": null,
+            "damage": null,
+            "toughness": null,
+            "fizzled": false,
+            "commanderDiedOnHit": false,
+            "returnedToCommand": false,
+            "commandCastsAfterHit": [],
+            "earlierActivationResolvedAfterHit": false
+          },
+          "replayDigest": null,
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "witness": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
