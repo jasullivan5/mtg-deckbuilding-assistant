@@ -30,4 +30,9 @@ const receipt = {
         };
     }),
 };
-fs.writeFileSync(output, JSON.stringify(receipt, null, 2) + "\n");
+const { cells, ...provenance } = receipt;
+const blocks = cells.map(({ games, ...cell }) =>
+    "    " + JSON.stringify(cell).slice(0, -1) + ',\n      "games": [\n' +
+    games.map(game => "        " + JSON.stringify(game)).join(",\n") + "\n      ]\n    }");
+fs.writeFileSync(output, JSON.stringify(provenance, null, 2).slice(0, -2) +
+    ',\n  "cells": [\n' + blocks.join(",\n") + "\n  ]\n}\n");
