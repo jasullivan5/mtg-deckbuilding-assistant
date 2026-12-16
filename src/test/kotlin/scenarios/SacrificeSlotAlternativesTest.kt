@@ -22,7 +22,7 @@ private const val bombardment = "Goblin Bombardment"
 private const val cutthroat = "Zulaport Cutthroat"
 private val alternatives = listOf("Doomed Dissenter", "Carrier Thrall", "Nested Shambler")
 
-private fun slotPopulation(candidate: String) = GameplayRequest(
+internal fun slotPopulation(candidate: String) = GameplayRequest(
     listOf(List(8) { "Mountain" } + List(8) { "Swamp" } +
         listOf(bombardment, candidate, cutthroat).flatMap { name -> List(4) { name } },
         interventionPopulation("Both").decks.last()),
@@ -30,12 +30,12 @@ private fun slotPopulation(candidate: String) = GameplayRequest(
 )
 
 @Serializable
-private data class SlotDeath(val submission: Int, val body: String, val sacrifice: Boolean,
+internal data class SlotDeath(val submission: Int, val body: String, val sacrifice: Boolean,
     val trigger: String?, val resolution: Int?, val tokens: List<String>, val cutthroatTriggers: List<String>,
     val cutthroatResolutions: List<String>, val status: String)
 
 @Serializable
-private data class SlotRun(val candidate: String, val seed: Long, val policySeed: Long, val firstHand: Int?,
+internal data class SlotRun(val candidate: String, val seed: Long, val policySeed: Long, val firstHand: Int?,
     val firstOffer: Int?, val casts: List<String>, val paidMana: Int, val deaths: List<SlotDeath>,
     val bodyCombat: Int, val tokenCombat: Int, val tappedEntries: Int, val bombardmentPayments: Int,
     val tokenBombardmentPayments: Int, val tokenDeathDrains: Int, val outletDamage: Int, val scionMana: Int,
@@ -46,7 +46,7 @@ private fun List<GameEvent>.createdFor(player: EntityId) = filterIsInstance<Zone
     it.fromZone == null && it.toZone == Zone.BATTLEFIELD && it.ownerId == player
 }
 
-private fun slotEvidence(candidate: String, seed: Long, start: Start, path: Trajectory,
+internal fun slotEvidence(candidate: String, seed: Long, start: Start, path: Trajectory,
     firstHand: Int?, firstOffer: Int?, tappedOnEntry: Set<EntityId>): SlotRun {
     val (actor, opponent) = start.players
     val events = path.steps.map { it.events }
