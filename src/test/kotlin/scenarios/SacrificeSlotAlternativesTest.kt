@@ -238,7 +238,7 @@ class SacrificeSlotAlternativesTest : FunSpec({
                     viewHand(start.state)
                     val metrics = GameplayMetrics()
                     val path = native.advance(native.checkpoint(start, seed + 10000, metrics, retain = true),
-                        request.turns, Long.MAX_VALUE, metrics, observeTransaction = { step, state ->
+                        request.turns, Long.MAX_VALUE, metrics, observeTransaction = { step, _, state ->
                             viewHand(state)
                             for (created in step.events.createdFor(actor)) {
                                 if (state.getEntity(created.entityId)?.has<TappedComponent>() == true) tapped += created.entityId

@@ -179,7 +179,7 @@ class ResourceExpenditureTest : FunSpec({
                 }, expandedCompletions = true)
                 val start = screening.start(seed)
                 val scan = screening.advance(screening.checkpoint(start, policy, GameplayMetrics(), retain = true),
-                    request.turns, Long.MAX_VALUE, GameplayMetrics(), observeTransaction = { _, _ -> prefix++ })
+                    request.turns, Long.MAX_VALUE, GameplayMetrics(), observeTransaction = { _, _, _ -> prefix++ })
                 scanned++
                 scannedSubmissions += prefix
                 baselineStops.count(scan.stop)

@@ -52,7 +52,10 @@ class CommanderEvaluationTest : FunSpec({
                 game.policySeed shouldBe request.policySeed
                 game.replay?.replayed shouldBe true
                 game.objectives.keys shouldBe request.objectives.toSet()
-                game.objectives.values.all { it.linkedFromTokenProduction <= it.attributed && it.attributed <= it.observed } shouldBe true
+                game.objectives.values.all {
+                    it.linkedFromTokenProduction <= it.attributed + it.inferred &&
+                        it.attributed + it.inferred + it.sourceOnly <= it.observed
+                } shouldBe true
                 if (cell.condition.pressure == EvaluationPressure.UNOPPOSED) game.pressure.releasedAt shouldBe null
             }
             for ((_, cells) in report.cells.groupBy { it.deck }) {
@@ -62,7 +65,7 @@ class CommanderEvaluationTest : FunSpec({
             check(reference[1].pressure.commanderDiedOnHit)
             val release = checkNotNull(reference[1].pressure.releasedAt)
             reference[0].replay!!.steps.take(release) shouldBe reference[1].replay!!.steps.take(release)
-            check(reference[0].objectives.getValue(EvaluationObjective.CREATURE_TOKENS).attributed > 0)
+            check(reference[0].objectives.getValue(EvaluationObjective.CREATURE_TOKENS).inferred > 0)
             runCli(args, { error("Existing output must be refused before loading the catalog") }, {}, errors::add) shouldBe 2
 
             val invalidOutput = root.resolve("invalid.json")
@@ -111,5 +114,22 @@ class CommanderEvaluationTest : FunSpec({
             it is ZoneChangeEvent && it.entityId == target.cardId &&
                 it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.BATTLEFIELD
         })
+        check(sacrifice.optionCompletions.isNotEmpty())
+    }
+
+    test("Judith's historical rejected escape submits an explicit native four-card payment and replays") {
+        val request = demo.copy(decks = demo.decks.takeLast(1), conditions = demo.conditions.take(1), samples = 1,
+            engineSeed = 312005, policySeed = 322005)
+        val game = evaluateCommanderDecks(catalog, request, "escape-test").cells.single().games.single()
+        val selected = game.escapeCompletions.first { it.exiledCards.size == 4 }
+        val trace = checkNotNull(game.replay)
+        trace.replayed shouldBe true
+        val transaction = trace.steps[selected.attempt - 1]
+        val cast = transaction.submission as CastSpell
+        val ids = checkNotNull(cast.additionalCostPayment).exiledCards
+        ids.distinct().size shouldBe 4
+        check(cast.cardId !in ids)
+        transaction.events.filterIsInstance<ZoneChangeEvent>()
+            .filter { it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.EXILE }.map { it.entityId }.toSet() shouldBe ids.toSet()
     }
 })

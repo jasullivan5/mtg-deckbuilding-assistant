@@ -21,19 +21,25 @@ Budget fields are `samples` (1–24 per cell), `turns` (1–40 player turns afte
 
 | Objective | Scoped structural query | Realized observation |
 | --- | --- | --- |
-| `CREATURE_TOKENS` | Create creature tokens of any subtype | Native first entries of focal-owned creature tokens with confirmed creature and token status |
+| `CREATURE_TOKENS` | Create creature tokens of any subtype under your control | Newly created creature tokens with focal control supported by the native entry transaction |
 | `OPPONENT_NONCOMBAT_DAMAGE` | Noncombat damage to an opponent | Native noncombat damage recorded on the shell player |
 | `OPPONENT_EXPLICIT_LIFE_LOSS` | Opponent life loss | Native explicit life-loss events on the shell player, excluding damage and payments |
 
 Structural results retain discovery verdicts, exact native paths and prerequisites. Unsupported extraction counts and absent findings can limit attribution. The sampler never consults these findings when choosing focal actions. Per-game availability describes the first native affordable commander offer and first affordable spell offers for structurally matched cards. Native affordability can require an explicit resource activation. The opt-in research sampler records an atomic auto-payment refusal and resamples the other offers at the same priority state. It leaves standalone mana and sacrifice decisions to ordinary sampling.
 
-Objective totals report observed amounts, the subset attributed to a focal-controlled isolated native resolution with a matching source card, and the amount additionally linked to a token entry. Damage attribution also requires the native source ID to match. A matching source and native resolution do not certify which structural path executed when a card has multiple paths. An isolated all-token entry plus distinct native entry-trigger IDs can link a production batch to a payoff at resolution. The report leaves unmatched events unattributed and samples up to twelve examples per game and objective. Observed deaths and sacrifices use battlefield-departure snapshots. Token combat is measured separately. Participation in a native loss transaction does not establish counterfactual necessity.
+Version 2 separates the whole observed amount from three disjoint grades of source evidence:
+
+- `attributed` requires an event-time focal damage source and a corroborating direct damage instruction on the resolved native stack object.
+- `inferred` requires a bounded resolving instruction with matching observations. Token creation and explicit life loss lack event-side source identities. The evaluator uses an isolated direct token effect or a bounded loss instruction with a confirmed opponent binding. A direct damage instruction can also support inference if the source snapshot is absent.
+- `sourceOnly` records a focal damage source when the evaluator cannot corroborate the resolving damage instruction. The remainder stays observation-only.
+
+A structural card match is a separate annotation. It does not certify the executing Model A or B path. Token control comes from the matching battlefield visit or its departure snapshot. Same-transaction control changes are counted as uncertain instead of substituting ownership. The evaluator uses native creature token templates rather than treating any token that became a creature as creature-token creation. Token payoff links require a native enter-trigger ID and the precise triggering object from the resolving stack object. Shared transaction membership and equal trigger and token counts are insufficient. The report keeps up to twelve examples per objective and game. Observed deaths and sacrifices use battlefield-departure snapshots. A native loss in the same transaction supplies timing evidence.
 
 Pressure fields distinguish release, cast, hit, fizzle, death and recast. Resource and objective observations include any work completed before an unsupported decision or rejection. Interpret `stops`, `notStarted` and the native loss reasons alongside results. An unobserved contribution is inconclusive under a finite sampling budget. The first selected histories per cell retain ordered native submissions and verification digests, including native rejections. Full traces include hands and library state for replay, and should be handled as local research evidence.
 
-The evaluator samples complete permutations for native library reorder prompts up to 100 distinct objects. It also completes an enumerated single graveyard target using the native card ID, owner and zone. The historical sampler keeps its original boundaries. Other unsupported offers and unresolved completions remain visible with their stop reason. Interpret win counts as native outcomes under the stated shell and sampling policy.
+The evaluator supports library reorders up to 100 distinct objects, single enumerated graveyard targets, and fixed option prompts including native cancellation when offered. A counted escape payment samples distinct cards from the native candidate list and explicitly submits the chosen exile IDs. Weighted, variable and compound escape payments remain unresolved. Historical sampler defaults retain their original boundaries. Interpret win counts in the context of the stated shell, coverage and sampling policy.
 
-## Demonstration
+## PR #126 baseline demonstration
 
 One [request](evidence/model-c/commander-evaluation-request.json) runs the reference and four-slot protection configurations from the [Krenko comparison](MODEL_C_COMMANDER_DECK_COMPARISON.md), plus the established Judith sacrifice deck. The three objectives and both conditions are shared. Each cell starts eight games with engine seeds `312000–312007` and policy seeds `322000–322007`. The packaged command took 81.9 seconds including discovery, sampling, replay and writing the full result. It recorded 37,797 attempted native submissions, eight atomic payment deferrals and six verified native replays. All 48 requested starts ran. [Compact receipt](evidence/model-c/commander-evaluation-receipt.json)
 
@@ -51,7 +57,7 @@ One [request](evidence/model-c/commander-evaluation-request.json) runs the refer
 - At seed `312002`, the protection deck completed a 22-card native reorder in both conditions. Judith's pilot stopped on Unearth at turn 8. The focused replay verified that the completed graveyard target reached the battlefield. The final histories then progressed to turn 20 and stopped on a different pending choice. To reproduce one of these histories with a full trace, set the relevant deck and condition, set `samples` and `replaysPerCell` to one, and use engine seed `312002` and policy seed `322002`.
 - The full run still had six unsupported `ChooseOptionDecision` stops across three matched Judith starts and one rejected escape payment requiring selection of four graveyard cards. These seven curtailed starts sit alongside 17 horizon stops, 20 native opponent losses and four native focal losses. No start was dropped from the denominator.
 
-## Integration readiness
+### Baseline integration assessment
 
 The validated request, matched condition matrix, separate structural and realized evidence, stop accounting and replay receipts can support a future application entry point. The single-Bolt shell and sparse source attribution remain provisional. The main comparison measures these sampled conditions, and Judith's decision coverage leaves its outcomes especially sensitive to truncation. The next useful increment is to cover the observed native option prompts with exact replay controls, then compare a repeatable resisting condition and measure how much incomplete coverage still differs by archetype.
 

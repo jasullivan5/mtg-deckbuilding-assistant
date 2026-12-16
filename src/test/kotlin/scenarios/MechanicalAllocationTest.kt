@@ -179,7 +179,7 @@ private fun family(native: NativeGameplay, signals: EquipSignals, allocation: Al
                 }
             }
             val result = native.advance(cursor, studyTurns, Long.MAX_VALUE, metrics, firstSubmission = first, probe = probe,
-                observeTransaction = { step, state ->
+                observeTransaction = { step, _, state ->
                     for (event in step.events) {
                         if (event !is PermanentAttachedEvent || event.controllerId != focal) continue
                         observeNs += measureNanoTime {

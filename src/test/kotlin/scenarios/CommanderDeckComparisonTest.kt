@@ -190,7 +190,7 @@ class CommanderDeckComparisonTest : FunSpec({
                 lateinit var path: Trajectory
                 fun deadline() = System.nanoTime() + 15_000_000_000L
                 val ns = measureNanoTime {
-                    path = native.advance(root, horizon, deadline(), metrics, observeTransaction = { row, state ->
+                    path = native.advance(root, horizon, deadline(), metrics, observeTransaction = { row, _, state ->
                         if (cell.pressure && row.outcome !is Outcome.Rejected && releaseAfter == null &&
                             opening.release(state) !== state) releaseAfter = root.submissions
                         if (state.priorityPlayerId == opening.players.last() && opening.bolt() in state.getHand(opening.players.last()) &&
