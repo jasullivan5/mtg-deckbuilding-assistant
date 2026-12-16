@@ -261,7 +261,8 @@ internal class NativeGameplay(
     private val expandedCompletions: Boolean = false,
     // Deterministic experimental state change after native acceptance. Reapplied during trace replay.
     private val experimentalBoundary: ((Start, GameState) -> GameState)? = null,
-    private val deferFailedAutoPay: Boolean = false
+    private val deferFailedAutoPay: Boolean = false,
+    private val libraryReorderLimit: Int = 12
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -344,7 +345,8 @@ internal class NativeGameplay(
         firstTransaction: ((BranchTransaction) -> Unit)? = null,
         checkpointAfterSubmissions: Int? = null,
         interventionProbe: ProspectiveInterventionProbe? = null,
-        observeTransaction: ((StepRecord, GameState) -> Unit)? = null
+        observeTransaction: ((StepRecord, GameState) -> Unit)? = null,
+        observeOffers: ((GameState, List<LegalAction>) -> Unit)? = null
     ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
         require(checkpointAfterSubmissions == null || checkpointAfterSubmissions in (game.submissions + 1) until request.actions)
@@ -395,7 +397,7 @@ internal class NativeGameplay(
                     assignments = choices
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
-                } else NativeSampling.decision(decision, random, expandedCompletions)
+                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()
@@ -409,6 +411,7 @@ internal class NativeGameplay(
                 if (request.auditOffers) audit(state, player, listed, metrics)
                 val nativeAffordable = listed.filter { it.affordable }
                 if (game.deferredOffers.isEmpty()) {
+                    observeOffers?.invoke(state, nativeAffordable)
                     observation?.recordOffers(state, nativeAffordable)
                     metrics.offerCounts.count(listed.size)
                     metrics.affordableCounts.count(nativeAffordable.size)

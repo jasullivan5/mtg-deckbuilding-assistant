@@ -33,21 +33,8 @@ private data class Cell(val configuration: DeckConfiguration, val dose: Dose)
 private fun Start.commander() = state.getZone(players.first(), Zone.COMMAND).single()
 private fun Start.staged(name: String) = state.getZone(players.last(), Zone.EXILE).single { state.cardName(it) == name }
 
-internal fun stagePressureCards(start: Start, placements: List<Pair<String, Zone>>): Start {
-    val shell = start.players.last()
-    var state = start.state
-    for ((name, destination) in placements) {
-        val id = (state.getHand(shell) + state.getZone(shell, Zone.LIBRARY)).first { state.cardName(it) == name }
-        state = state.moveToZone(id, checkNotNull(state.logicalZone(id)), ZoneKey(shell, destination))
-    }
-    return start.copy(state = state)
-}
-
 private fun stage(start: Start) = stagePressureCards(start,
     listOf("Mountain" to Zone.BATTLEFIELD, "Shock" to Zone.EXILE, "Lightning Bolt" to Zone.EXILE))
-
-internal fun passivePressureAction(offers: List<LegalAction>): GameAction =
-    offers.single { it.action is PassPriority || it.action is DeclareAttackers || it.action is DeclareBlockers }.action
 
 private fun Dose.release(start: Start, state: GameState): GameState {
     if (spell == null || state.gameOver || state.turnNumber < releaseTurn ||

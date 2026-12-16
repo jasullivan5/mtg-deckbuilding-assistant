@@ -107,7 +107,7 @@ internal object NativeSampling {
         return (if (offer.minTargets == 0) options + listOf(emptyList()) else options).takeIf { it.isNotEmpty() }
     }
 
-    fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false): Proposal {
+    fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
@@ -115,7 +115,7 @@ internal object NativeSampling {
         return when (decision) {
             is ReorderLibraryDecision -> {
                 val cards = decision.cards
-                if (!expanded || cards.size > 12 || cards.distinct().size != cards.size) return Proposal(null)
+                if (!expanded || cards.size > libraryReorderLimit || cards.distinct().size != cards.size) return Proposal(null)
                 val order = if (cards.size < 2) cards else cards.shuffled(random)
                 Proposal(SubmitDecision(decision.playerId, OrderedResponse(decision.id, order)),
                     (2..cards.size).sumOf { ln(it.toDouble()) })

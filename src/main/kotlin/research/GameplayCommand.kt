@@ -23,9 +23,12 @@ import kotlin.math.roundToInt
 import kotlin.random.Random
 
 @Serializable
-private data class PhysicalDefinition(
+internal data class PhysicalDefinition(
     val name: String, val oracleId: String?, val printingId: String?, val set: String?, val collector: String?
 )
+
+internal fun physicalDefinition(card: CardDefinition) =
+    PhysicalDefinition(card.name, card.oracleId, card.metadata.scryfallId, card.setCode, card.metadata.collectorNumber)
 
 @Serializable
 internal data class ControlBranch(
@@ -405,7 +408,7 @@ private fun runBatch(
             else -> "native-offer-then-completion/v1"
         }) + if (request.preference == SamplingPreference.UNFRAMED) "" else "/${request.preference.name}",
         revision, EngineBuild.revision, request,
-        definitions.map { PhysicalDefinition(it.name, it.oracleId, it.metadata.scryfallId, it.setCode, it.metadata.collectorNumber) },
+        definitions.map(::physicalDefinition),
         "${System.getProperty("java.runtime.version")}, ${System.getProperty("os.name")} ${System.getProperty("os.arch")}, " +
             "${Runtime.getRuntime().availableProcessors()} JVM processors",
         samples, System.nanoTime() - measuredAt, metrics.enumerationNs, metrics.decisionNs, metrics.processNs, metrics.decisionSubmitNs,
