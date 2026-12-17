@@ -132,3 +132,5 @@ $cli = '.\build\install\mtg-assistant\bin\mtg-assistant.bat'
 node docs/evidence/model-c/summarize-commander-evaluation.cjs generated/commander-resistance.json generated/commander-resistance-receipt.json
 .\dev.ps1 test --offline --console=plain --tests '*CommanderResistanceTest' --tests '*CommanderEvaluationTest' --tests '*NativeGameplayTest' --tests '*PressureResponseTest' --tests '*EvaluationAttributionTest'
 ```
+
+The focused command passed 28 tests on application `c182f305c919ec564d15e5ee24cb497d6b1c4e02` and the same Argentum revision. The prepared native control compared identical combat states and observed four unblocked damage versus zero with the two blocks, one trade and one surviving blocker. The matched replay tests checked identical histories through the deployment transaction and repeated later blocks. Six legacy unopposed and commander-removal witnesses matched their original final-state digests at seed pair `312000/322000`. The full application suite, catalog-wide comparisons and hosted verification were unexecuted for this isolated headless change.
