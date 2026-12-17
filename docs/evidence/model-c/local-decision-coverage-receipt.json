@@ -1,0 +1,154 @@
+{
+  "application": "eacd7e6f9bff9e4d7e25e74712c3f6ee80714927",
+  "prepared": {
+    "setup": "382004/392004 prefix=244 addedMountain=e23 root=9fea3baeb6d4c67ade00caa5c1fdeece09471762f16539b2fde66599b84379e3 redInPool=1 taps=[[e23], []]",
+    "branches": [
+      {
+        "name": "retained-cast",
+        "actions": [
+          {
+            "type": "CastSpell",
+            "playerId": "e0",
+            "cardId": "e28"
+          },
+          {
+            "type": "PassPriority",
+            "playerId": "e0"
+          },
+          {
+            "type": "PassPriority",
+            "playerId": "e1"
+          }
+        ],
+        "result": "BOUNDARY",
+        "digest": "d64180f5fd50c1a7e7e1fcaba8636a87e33fdff02df95d3d29372c7c55c521d6",
+        "damage": [],
+        "fizzles": [],
+        "sacrificed": false,
+        "retained": true,
+        "mana": 0,
+        "casts": [
+          "Goblin Bombardment e28"
+        ],
+        "spending": [],
+        "resolutions": [
+          "Goblin Bombardment e28"
+        ],
+        "arrivals": [
+          "Goblin Bombardment e28"
+        ],
+        "deaths": []
+      },
+      {
+        "name": "mana-cast",
+        "actions": [
+          {
+            "type": "ActivateAbility",
+            "playerId": "e0",
+            "sourceId": "e60",
+            "abilityId": "Carrier Thrall:1"
+          },
+          {
+            "type": "CastSpell",
+            "playerId": "e0",
+            "cardId": "e28"
+          },
+          {
+            "type": "PassPriority",
+            "playerId": "e0"
+          },
+          {
+            "type": "PassPriority",
+            "playerId": "e1"
+          }
+        ],
+        "result": "BOUNDARY",
+        "digest": "6015459e916421fa2b722b03eef36ec27bc3ee96bf91d936e56c5405e714bd90",
+        "damage": [],
+        "fizzles": [],
+        "sacrificed": true,
+        "retained": false,
+        "mana": 1,
+        "casts": [
+          "Goblin Bombardment e28"
+        ],
+        "spending": [
+          "Goblin Bombardment e28"
+        ],
+        "resolutions": [
+          "Goblin Bombardment e28"
+        ],
+        "arrivals": [
+          "Goblin Bombardment e28"
+        ],
+        "deaths": [
+          "Eldrazi Scion Token e60"
+        ]
+      }
+    ]
+  },
+  "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "budget": "starts=5 screeningSubmissions=3134 probes=3 screeningNanos=3461683400 found=true",
+  "scan": [
+    "382000 TURN_LIMIT null null",
+    "382001 TURN_LIMIT null null",
+    "382002 TURN_LIMIT null null",
+    "382003 TURN_LIMIT null null",
+    "382004 TURN_LIMIT null 244"
+  ],
+  "roots": [
+    {"seed":362020,"policy":372020,"prefix":381,"turn":16,"step":"PRECOMBAT_MAIN","resource":"e64","rootDigest":"bf43c592b1604b20cf7c587979d9fa287c2cd6fbb724fb4d6f0f55a4db761e7b","unchangedDigest":"c65ed0a4647b79253fd85c78c93a12ce65ee318ab2183ade86ed9a4dcc24bb19","localSubmissions":23,"enumerations":2,"localNanos":35919600,"sampledNanos":33465800,"replayNanos":3288154800,"sampledSubmissions":23,"sampledOfferWindows":20,"targetOffers":7,"castsBefore":0,"castsAfter":0,"affordableCastsBefore":0,"affordableCastsAfter":0,"castCandidatesOmitted":0,"sampleStops":{"DECISION_CHECKPOINT":3},
+      "systematic": [
+        {"name":"mana","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e64","abilityId":"Carrier Thrall:1"}],"result":"BOUNDARY","digest":"5ed1a1648e3ebabc1204c7d0e1f7b84d6ee1ce270b3c21c07c3a69ad45eae406","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64"]},
+        {"name":"pass","actions":[{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"33f9eec571b15cf60dfe9adcaf12b2e2555436d822f0a366b1c679f2d297b4d3","damage":[],"fizzles":[],"sacrificed":false,"retained":true,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":[]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e39"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"1781827255206d7db8fac56dddfc26988dd72e88729c23a0773b67dc5aff9d18","damage":["e11->e39 1 Raging Goblin"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64","Raging Goblin e39"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e48"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"95d31933d7e46b9dc423e459cc33518fe930a82db76426838abfbe7d6f220d91","damage":["e11->e48 1 Goblin Piker"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64","Goblin Piker e48"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e44"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"53d8beaa39c0912aee7c4632e7965f65141f38f889289a3f155c6d5814299c0c","damage":["e11->e44 1 Raging Goblin"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64","Raging Goblin e44"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e52"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"015ae8bd652dc9a59d724366b5c56ef1f1f8f525ae3bf7899c4fdbce0285f0b3","damage":["e11->e52 1 Raging Goblin"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64","Raging Goblin e52"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e64"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"0bb3ae292e85f89d2aeab5ec8a3a71e78981c6f07808df7c4ae6b8c8dfcc358f","damage":[],"fizzles":["All targets are invalid"],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"41a32a98b893c43ad5d8a6eb26d5016edddaffd6c51de5b3dadf62ecd374c567","damage":["e11->e1 1 null"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"a3f58a8d2fb49fd9651626cfd1b91a5a2010a41e80a8aef2f799725de702085b","damage":["e11->e0 1 null"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64"]}
+      ],
+      "sampled": [
+        {"name":"mana","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e64","abilityId":"Carrier Thrall:1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"f5a54b95c4f85f7c489d150575a0ba1ad8d50e29bbe2f0430cf7a11d6312bb11","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e39"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"e9fdc834146d2104c65cb1514878a01ac60d144c955f9e2d737cb6642e91771d","damage":["e11->e39 1 Raging Goblin"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64","Raging Goblin e39"]},
+        {"name":"pass","actions":[{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e64","abilityId":"Carrier Thrall:1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"2c0fdd49e36c9bded76b3ba1c718b77d57cf0be5910ecee1d05808c62461856e","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e64"]}
+      ]
+    },
+    {"seed":362021,"policy":372021,"prefix":377,"turn":17,"step":"BEGIN_COMBAT","resource":"e61","rootDigest":"674aa03c1dde4103e7bc5a6ce0b9550d72ed117ccd08306199c17d1c84fa54f9","unchangedDigest":"88110f07412e53ba459581719dc0f0f0bec7fd5881b0dbed00ff66cc961f3dd2","localSubmissions":17,"enumerations":2,"localNanos":21013100,"sampledNanos":16375000,"replayNanos":2054208900,"sampledSubmissions":17,"sampledOfferWindows":14,"targetOffers":5,"castsBefore":0,"castsAfter":0,"affordableCastsBefore":0,"affordableCastsAfter":0,"castCandidatesOmitted":0,"sampleStops":{"DECISION_CHECKPOINT":3},
+      "systematic": [
+        {"name":"mana","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1"}],"result":"BOUNDARY","digest":"5b8dbd16686105d88ac1a2f97290cc984f991a9d5c741dbb6cd6bdc36180c242","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61"]},
+        {"name":"pass","actions":[{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"e519b5bfeb86d299adca5a13cac80309bfd80f78bbbf6c3be5a60287c7bf102b","damage":[],"fizzles":[],"sacrificed":false,"retained":true,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":[]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"db7e76b4715c6cb90218137b0d72b517866535ee845362fd46a1c3de3355753c","damage":[],"fizzles":["All targets are invalid"],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e50"}],"costPayment":{"sacrificedPermanents":["e61"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"11d6c10be744133674f81574fb2b5da2d86cb46ddb3b1afa351832d4d5c31c9e","damage":["e2->e50 1 Raging Goblin"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61","Raging Goblin e50"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e46"}],"costPayment":{"sacrificedPermanents":["e61"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"cd8cbfe2018668a24a07c9ad08fb3a4adf969e03f92f4bf7cec1b725b055ed7b","damage":["e2->e46 1 Goblin Piker"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61","Goblin Piker e46"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e61"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"a7b09d54a23690b46edd308a8e38bed38d57eb8661d7db46c7332209a3470741","damage":["e2->e0 1 null"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e61"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"7715de7ca83c6166c947523659da38ad859da91322394ff405b2598971f31f8e","damage":["e2->e1 1 null"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61"]}
+      ],
+      "sampled": [
+        {"name":"mana","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"1c68d69c321f00d611388fff75ef7cad44e82760cb9c8ed2b5350e1ab2cb419f","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"2ff0db092678eee09e424ec1be015f36e2885c24f5f8b7f5839784122d1f0514","damage":[],"fizzles":["All targets are invalid"],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e61"]},
+        {"name":"pass","actions":[{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"e519b5bfeb86d299adca5a13cac80309bfd80f78bbbf6c3be5a60287c7bf102b","damage":[],"fizzles":[],"sacrificed":false,"retained":true,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":[]}
+      ]
+    },
+    {"seed":382004,"policy":392004,"prefix":244,"turn":11,"step":"PRECOMBAT_MAIN","resource":"e60","rootDigest":"a62c6987021ea16b1b88e47c6d27c213d0d622a31180d1dafefc48e5de030f14","unchangedDigest":"75fcbbd8220b502f46a4241263cb9139b0e809b1f442c4c364ab910b92673b1f","localSubmissions":24,"enumerations":2,"localNanos":31323300,"sampledNanos":23098900,"replayNanos":1710681200,"sampledSubmissions":24,"sampledOfferWindows":21,"targetOffers":6,"castsBefore":1,"castsAfter":1,"affordableCastsBefore":1,"affordableCastsAfter":1,"castCandidatesOmitted":0,"sampleStops":{"DECISION_CHECKPOINT":3},
+      "systematic": [
+        {"name":"mana","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e60","abilityId":"Carrier Thrall:1"}],"result":"BOUNDARY","digest":"07c4e6ed4695349432c468c28729bbf8b6e8198b7743bbb5a095b6782500d35c","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60"]},
+        {"name":"pass","actions":[{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"90c6cec0bc3c2a6975c3d399ea0e185502ba7ea5a86bd4048c628d393aa65a4e","damage":[],"fizzles":[],"sacrificed":false,"retained":true,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":[]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e3","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e60"}],"costPayment":{"sacrificedPermanents":["e60"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"df5388e71f882fd7a1ca13e621f6f45c49d3b85d7b5d16ca2feb1bf661dc7449","damage":[],"fizzles":["All targets are invalid"],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e3","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e50"}],"costPayment":{"sacrificedPermanents":["e60"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"2aba73ddf42e64faa71650a91ab4965c2584357d42a169af9c0b105f83b574a1","damage":["e3->e50 1 Raging Goblin"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60","Raging Goblin e50"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e3","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e54"}],"costPayment":{"sacrificedPermanents":["e60"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"d109e790ed690e3b600b09863303044db4c133b90302a62bf577161c8ee58e37","damage":["e3->e54 1 Raging Goblin"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60","Raging Goblin e54"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e3","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e48"}],"costPayment":{"sacrificedPermanents":["e60"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"723bf271a22edbb3e66a1c3cca5066fd9ac5a2e9de06709ec2cf00e6929e4b19","damage":["e3->e48 1 Goblin Piker"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60","Goblin Piker e48"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e3","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e60"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"1f505a39467a770a3be15ef72359f57dadbc8edd9a93247f55f61503b5558b12","damage":["e3->e0 1 null"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e3","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e60"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"8697f710d81b443064469c1977630adf9d30a73618e364baa100bb742ce31890","damage":["e3->e1 1 null"],"fizzles":[],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60"]},
+        {"name":"retained-cast","actions":[{"type":"CastSpell","playerId":"e0","cardId":"e28"}],"result":"Rejected(reason=ExecutionFailed(message=Not enough mana to auto-pay))","digest":"a62c6987021ea16b1b88e47c6d27c213d0d622a31180d1dafefc48e5de030f14","damage":[],"fizzles":[],"sacrificed":false,"retained":true,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":[]},
+        {"name":"mana-cast","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e60","abilityId":"Carrier Thrall:1"},{"type":"CastSpell","playerId":"e0","cardId":"e28"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"result":"BOUNDARY","digest":"2b3eb1d7d474337d93ef32c4931130dabed6951fb6d1161233435f9624a62d45","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":["Goblin Bombardment e28"],"spending":["Goblin Bombardment e28"],"resolutions":["Goblin Bombardment e28"],"arrivals":["Goblin Bombardment e28"],"deaths":["Eldrazi Scion Token e60"]}
+      ],
+      "sampled": [
+        {"name":"mana","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e60","abilityId":"Carrier Thrall:1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"b03311361cfb5702bcb3f6032a5eadac22fdd5a90712373e2defa795fbc63e64","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60"]},
+        {"name":"damage","actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e3","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e60"}],"costPayment":{"sacrificedPermanents":["e60"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"fe290219a0b6778b862d79aa07db512e5dc76b55c4331e3bbfeb59e2379a59f6","damage":[],"fizzles":["All targets are invalid"],"sacrificed":true,"retained":false,"mana":0,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60"]},
+        {"name":"pass","actions":[{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e60","abilityId":"Carrier Thrall:1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"result":"BOUNDARY","digest":"b03311361cfb5702bcb3f6032a5eadac22fdd5a90712373e2defa795fbc63e64","damage":[],"fizzles":[],"sacrificed":true,"retained":false,"mana":1,"casts":[],"spending":[],"resolutions":[],"arrivals":[],"deaths":["Eldrazi Scion Token e60"]}
+      ]
+    }
+  ]
+}

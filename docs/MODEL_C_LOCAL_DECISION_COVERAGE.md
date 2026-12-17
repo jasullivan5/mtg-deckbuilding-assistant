@@ -22,4 +22,29 @@ The first naturally encountered mana-to-spell root was `382004/392004`, start fi
 
 Model A distinguishes the Scion's mana ability from Bombardment's creature payment and damage instruction. The prior Model B query also binds Bombardment's sacrifice to a potential Cutthroat death response, conditional on the native death and live responder. The new causal witness uses native payment, damage or spell payment, plus the resulting event and state. A structural relationship supplies the question. It does not give a branch credit for effects without a matching event. [Previously retained mechanical binding](evidence/model-c/competing-resource-uses-receipt.json)
 
-The historical roots exposed no supported immediate hand casts before or after Scion mana. The first fresh root exposed one concrete cast to test in both states. These roots answer different contextual questions. Additional coverage helps identify whether a given cost can advance a concrete mechanical effect, and includes the downside of discarding the original resource. It does not establish how often a player would choose the sequence or how useful it would be across a deck's ordinary games.
+The historical roots exposed no supported immediate hand casts before or after Scion mana. The first fresh root exposed one concrete cast to test in both states. Native enumeration marked that cast affordable before and after. The rejection and successful isolated payment distinguish affordability from direct executability. These roots answer different contextual questions. Additional coverage helps identify whether a given cost can advance a concrete mechanical effect, and includes the downside of discarding the original resource. It does not establish how often a player would choose the sequence or how useful it would be across a deck's ordinary games.
+
+## Prepared substitution control
+
+Rebuild the natural seed 382004 prefix and move Mountain `e23` directly from the focal library to the battlefield. This artificial provisioning is outside the natural counts. The root already has a red mana floating. From the identical prepared state, the retained branch auto-pays for Bombardment with the red mana and one land tap, and leaves the Scion in play. The other branch sacrifices the Scion, spends its mana on the same cast, and leaves the provisioned Mountain untapped. Both branches put the same physical Bombardment into play. Replaying each native submission from the prepared root produced the same actions, events and final state. This is a resource substitution. The natural branch opened a cast the evaluator could otherwise only advertise as affordable.
+
+## Coverage boundaries
+
+The scope contains one named expenditure family, its native single-target choices, the Scion's fixed mana ability, pass, and plain hand casts. Up to sixteen complete casts are tried in both states. No qualifying cast was omitted by that cap in this run. Compound costs, multi-target spell completion, post-cast voluntary sequences, and arbitrary combat choices are outside the local sweep. Each isolation path stops on a settled stack, pending decision, rejection, terminal, or eight-submission boundary. The baseline sampled nine bounded suffixes, with one per initial arm at each root. It can discover later sampled actions, but repeated passes consume the same native submission budget as explicit interventions.
+
+The comparison establishes immediate trade-offs and one executable payment-to-effect chain. The natural screening stopped at the first qualifying start. Neither the resulting 18 target cases nor the nine correlated sampled suffixes supply deck-level gameplay probabilities. The next useful comparison would hold the extension budget fixed across several naturally feasible expenditures, then vary later response coverage to see where the attribution stops being useful.
+
+## Cost and verification
+
+Across the three roots, each method used 64 attempted native submissions. The systematic method made six offer enumerations and produced 26 local leaves. The sampled method inspected 55 offer windows over nine suffixes. Local work took 88.3 ms and sampled work took 72.9 ms on the verification host. Those short timings exclude screening and replay and do not establish a speed advantage. Natural discovery used 3,134 ordinary submissions and three additional probes in 3.46 s. Replaying all 26 local leaves, nine representative sampled paths, and three unchanged continuations from initialization took 7.05 s. The prepared control adds two independent re-executions from its artificial root. Replay and finding a natural case cost substantially more than the local native submissions. [Compact receipt](evidence/model-c/local-decision-coverage-receipt.json)
+
+The focused Kotlin command passed 21 tests at application `eacd7e6f9bff9e4d7e25e74712c3f6ee80714927`, based on merged PR #130 at `958a10f6687b79f3058f9c3640b56818bba2b381`, with clean Argentum `0d00b3dbaae99eba0cdc6cff3278499e693ddd13`. It exercised both new opt-in tests, the existing native initialization control, and native sampler regressions. This increment changes no production code. Full application, browser and catalog-wide verification were outside this scope.
+
+```powershell
+$env:MODEL_C_LOCAL_RESOURCE = '1'
+.\dev.ps1 test --rerun --offline --console=plain --tests '*LocalResourceCoverageTest' --tests '*CompetingResourceUsesTest' --tests '*NativeGameplayTest'
+$x = [xml](Get-Content (Get-ChildItem build/test-results/test -Filter '*LocalResourceCoverageTest.xml').FullName -Raw)
+($x.SelectNodes('//system-out') | ForEach-Object InnerText) -split "`n" | Where-Object { $_ -match '^LOCAL_' }
+```
+
+The receipt stores the exact actions, independent starting seeds, original and final state digests, per-path native observations and the prepared setup. To reconstruct a sampled suffix, its policy seed is `476000 + its zero-based position` in that root's sampled array.
