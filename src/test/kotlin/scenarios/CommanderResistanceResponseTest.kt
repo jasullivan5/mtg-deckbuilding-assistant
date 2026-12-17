@@ -205,7 +205,10 @@ class CommanderResistanceResponseTest : FunSpec({
         val legacy = EngineServices(CardRegistry().apply { register(definitions) })
         legacy.cardRegistry.getCard("Treasure") shouldBe null
         val (missing, oldState, oldReplay) = attempt(legacy)
-        val (restored, newState, newReplay) = attempt(commanderEvaluationServices(definitions))
+        val physicalMutavault = catalog.registry.requireCard("Mutavault")
+        val fixed = commanderEvaluationServices(definitions + physicalMutavault)
+        fixed.cardRegistry.getCard("Mutavault") shouldBe physicalMutavault
+        val (restored, newState, newReplay) = attempt(fixed)
         oldReplay.steps.dropLast(1) shouldBe newReplay.steps.dropLast(1)
         missing.events.filterIsInstance<ZoneChangeEvent>() shouldBe emptyList()
         val treasure = restored.events.filterIsInstance<ZoneChangeEvent>().single()

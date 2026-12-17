@@ -124,10 +124,12 @@ internal fun commanderGameplayRequest(deck: EvaluationDeck, condition: Evaluatio
     GameplayRequest(listOf(deck.library, CommanderPressure.shellLibrary(condition.pressure)), turns = turns, actions = actions,
         variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
 
-internal fun commanderEvaluationServices(definitions: Iterable<CardDefinition>) = EngineServices(CardRegistry().apply {
-    register(definitions)
-    register(PredefinedTokens.allTokens)
-})
+internal fun commanderEvaluationServices(definitions: Iterable<CardDefinition>): EngineServices {
+    // Native predefined effects need templates even when the token cannot be in either deck.
+    // Deck definitions take precedence for shared names such as Mutavault.
+    val tokenTemplates = CardRegistry().apply { register(PredefinedTokens.allTokens) }
+    return EngineServices(CardRegistry(tokenTemplates).apply { register(definitions) })
+}
 
 internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure) =
     NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
