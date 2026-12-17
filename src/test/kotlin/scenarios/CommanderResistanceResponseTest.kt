@@ -243,7 +243,7 @@ class CommanderResistanceResponseTest : FunSpec({
         legacy.cardRegistry.getCard("Treasure") shouldBe null
         val (missing, oldState, oldReplay) = attempt(legacy)
         val physicalMutavault = catalog.registry.requireCard("Mutavault")
-        val fixed = commanderEvaluationServices(definitions + physicalMutavault)
+        val fixed = nativeResearchServices(definitions + physicalMutavault)
         fixed.cardRegistry.getCard("Mutavault") shouldBe physicalMutavault
         val (restored, newState, newReplay) = attempt(fixed)
         oldReplay.steps.dropLast(1) shouldBe newReplay.steps.dropLast(1)
@@ -284,7 +284,7 @@ class CommanderResistanceResponseTest : FunSpec({
 
     test("sample and replay alternative native responses under the same resisting shell") {
         if (System.getenv("MODEL_C_RESISTANCE_RESPONSES") != "1") return@test
-        val services = commanderEvaluationServices(definitions)
+        val services = nativeResearchServices(definitions)
         val pressure = CommanderPressure(condition, services)
         val runner = commanderGameplay(request, services, pressure)
         val objectives = fixture.objectives.associateWith { objective ->

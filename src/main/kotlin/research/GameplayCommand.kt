@@ -2,6 +2,7 @@ package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
+import com.wingedsheep.mtg.sets.tokens.PredefinedTokens
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.components.identity.FaceDownComponent
 import com.wingedsheep.sdk.model.CardDefinition
@@ -175,13 +176,19 @@ internal fun gameplayCommand(
     val request = Json.decodeFromString<GameplayRequest>(bytes.toString(Charsets.UTF_8))
     val lookup = catalog()
     val definitions = gameplayDefinitions(lookup, request)
-    val registry = CardRegistry().apply { register(definitions) }
-    val runner = NativeGameplay(EngineServices(registry), request)
+    val runner = NativeGameplay(nativeResearchServices(definitions), request)
     val report = runBatch(runner, request, definitions, revision)
     val saved = labNativeJson.encodeToString(GameplayReport.serializer(), report)
     output.toAbsolutePath().parent?.let(Files::createDirectories)
     Files.writeString(output, saved + "\n", CREATE_NEW)
     out("Wrote $output (${Files.size(output)} bytes, ${report.samplesStarted} samples, ${report.stops})")
+}
+
+internal fun nativeResearchServices(definitions: Iterable<CardDefinition>): EngineServices {
+    // Native predefined effects need templates even when the token cannot be in either deck.
+    // Deck definitions take precedence for shared names such as Mutavault.
+    val tokenTemplates = CardRegistry().apply { register(PredefinedTokens.allTokens) }
+    return EngineServices(CardRegistry(tokenTemplates).apply { register(definitions) })
 }
 
 internal fun gameplayDefinitions(lookup: Catalog, request: GameplayRequest): List<CardDefinition> {

@@ -1,9 +1,6 @@
 package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
-import com.wingedsheep.engine.registry.CardRegistry
-import com.wingedsheep.mtg.sets.tokens.PredefinedTokens
-import com.wingedsheep.sdk.model.CardDefinition
 import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
@@ -124,13 +121,6 @@ internal fun commanderGameplayRequest(deck: EvaluationDeck, condition: Evaluatio
     GameplayRequest(listOf(deck.library, CommanderPressure.shellLibrary(condition.pressure)), turns = turns, actions = actions,
         variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
 
-internal fun commanderEvaluationServices(definitions: Iterable<CardDefinition>): EngineServices {
-    // Native predefined effects need templates even when the token cannot be in either deck.
-    // Deck definitions take precedence for shared names such as Mutavault.
-    val tokenTemplates = CardRegistry().apply { register(PredefinedTokens.allTokens) }
-    return EngineServices(CardRegistry(tokenTemplates).apply { register(definitions) })
-}
-
 internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure) =
     NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
         experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
@@ -164,7 +154,7 @@ internal fun evaluateCommanderDecks(
         }
         request.conditions.map { condition ->
             val key = deck to condition
-            val services = commanderEvaluationServices(definitions.getValue(key))
+            val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
             val runner = commanderGameplay(gameplay.getValue(key), services, pressure)
             val deadline = System.nanoTime() + request.secondsPerCell * 1_000_000_000L
