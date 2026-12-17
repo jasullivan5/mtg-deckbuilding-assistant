@@ -3,6 +3,7 @@ package dev.mtg.assistant.scenarios
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
+import com.wingedsheep.engine.state.ZoneKey
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
@@ -16,7 +17,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.*
 import java.nio.file.Files
 import java.nio.file.Path
-import kotlin.system.measureTimeMillis
 
 private const val localDepth = 8
 private const val castCap = 16
@@ -130,8 +130,9 @@ private fun evidence(name: String, path: LocalPath, root: GameState, resource: E
 private data class CoverageRoot(
     val seed: Long, val policy: Long, val prefix: Int, val turn: Int, val step: Step, val resource: EntityId,
     val rootDigest: String, val unchangedDigest: String, val localSubmissions: Int, val enumerations: Int,
-    val localNanos: Long, val sampledNanos: Long, val sampledSubmissions: Int, val targetOffers: Int,
-    val castsBefore: Int, val castsAfter: Int, val castCandidatesOmitted: Int,
+    val localNanos: Long, val sampledNanos: Long, val replayNanos: Long, val sampledSubmissions: Int,
+    val sampledOfferWindows: Int, val targetOffers: Int, val castsBefore: Int, val castsAfter: Int,
+    val affordableCastsBefore: Int, val affordableCastsAfter: Int, val castCandidatesOmitted: Int,
     val systematic: List<LocalEvidence>, val sampled: List<LocalEvidence>, val sampleStops: Map<String, Int>
 )
 
@@ -191,7 +192,8 @@ class LocalResourceCoverageTest : FunSpec({
             val mana = local.submit(path, choices.mana)
             check(!mana.rejected && mana.events.filterIsInstance<ManaAddedEvent>().single { it.sourceId == resource }.total == 1)
             val before = plainCasts(root.state, offers)
-            val after = plainCasts(mana.state, local.offers(mana.state))
+            val afterOffers = local.offers(mana.state)
+            val after = plainCasts(mana.state, afterOffers)
             val union = (before + after).distinct()
             val systematic = buildList {
                 add("mana" to mana)
@@ -228,6 +230,7 @@ class LocalResourceCoverageTest : FunSpec({
                 if (trials <= baseline.size) sampleReplays += Triple(trials, suffix, result)
             }
             val sampledNanos = System.nanoTime() - sampleStart
+            val replayStart = System.nanoTime()
             for ((trial, suffix, result) in sampleReplays) {
                 runner.trace(start, result, trial, seed, policy, prefix, BranchLineage(trial, suffix)).replayed shouldBe true
             }
@@ -238,9 +241,12 @@ class LocalResourceCoverageTest : FunSpec({
             }
             stateDigest(root.state) shouldBe digest
             runner.trace(start, unchanged, 0, seed, policy, prefix).replayed shouldBe true
+            val replayNanos = System.nanoTime() - replayStart
             println("LOCAL_ROOT " + Json.encodeToString(CoverageRoot(seed, policy, prefix, root.state.turnNumber, root.state.step,
                 resource, digest, stateDigest(unchanged.state), local.submissions, local.enumerations, localNanos, sampledNanos,
-                used, choices.damage.size, before.size, after.size, (union.size - castCap).coerceAtLeast(0),
+                replayNanos, used, sampled.sumOf { (_, leaf) -> leaf.rows.count { it.offers != null } },
+                choices.damage.size, before.size, after.size, plainCasts(root.state, offers.filter { it.affordable }).size,
+                plainCasts(mana.state, afterOffers.filter { it.affordable }).size, (union.size - castCap).coerceAtLeast(0),
                 systematic.map { (label, leaf) -> evidence(label, leaf, root.state, resource) },
                 sampled.map { (label, leaf) -> evidence(label, leaf, root.state, resource) }, stops)))
         }
@@ -253,41 +259,89 @@ class LocalResourceCoverageTest : FunSpec({
         var screenedSubmissions = 0
         var screeningProbes = 0
         var found = false
-        val screeningNanos = measureTimeMillis {
-            for (seed in 382000L..382023L) {
-                val policy = seed + 10_000
-                var root: Pair<Int, EntityId>? = null
-                val (start, scan) = explore(seed, policy) { opening, state, offers, prefix ->
-                    if (root == null && state.stack.isEmpty() && state.priorityPlayerId == state.activePlayerId &&
-                        state.priorityPlayerId == opening.players.first() &&
-                        state.step in listOf(Step.PRECOMBAT_MAIN, Step.POSTCOMBAT_MAIN)) {
-                        val actor = checkNotNull(state.priorityPlayerId)
-                        for (id in state.controlledBattlefield(actor).filter { state.cardName(it) == "Eldrazi Scion Token" }.take(2)) {
-                            val option = localSpend(state, offers, id) ?: continue
-                            val probe = LocalNative(runner, opening)
-                            val minted = probe.submit(LocalPath(state), option.mana)
-                            if (!minted.rejected && minted.events.filterIsInstance<ManaAddedEvent>().any { it.sourceId == id } &&
-                                plainCasts(minted.state, probe.offers(minted.state)).take(castCap).any { cast ->
-                                    probe.submit(minted, cast).events.filterIsInstance<SpellCastEvent>()
-                                        .any { id in it.spentManaSourceIds }
-                                }
-                            ) root = prefix to id
-                            screeningProbes += probe.submissions
-                            if (root != null) break
-                        }
+        var screeningNanos = 0L
+        for (seed in 382000L..382023L) {
+            val policy = seed + 10_000
+            var root: Pair<Int, EntityId>? = null
+            val scanStarted = System.nanoTime()
+            val (start, scan) = explore(seed, policy) { opening, state, offers, prefix ->
+                if (root == null && state.stack.isEmpty() && state.priorityPlayerId == state.activePlayerId &&
+                    state.priorityPlayerId == opening.players.first() &&
+                    state.step in listOf(Step.PRECOMBAT_MAIN, Step.POSTCOMBAT_MAIN)) {
+                    val actor = checkNotNull(state.priorityPlayerId)
+                    for (id in state.controlledBattlefield(actor).filter { state.cardName(it) == "Eldrazi Scion Token" }.take(2)) {
+                        val option = localSpend(state, offers, id) ?: continue
+                        val probe = LocalNative(runner, opening)
+                        val minted = probe.submit(LocalPath(state), option.mana)
+                        if (!minted.rejected && minted.events.filterIsInstance<ManaAddedEvent>().any { it.sourceId == id } &&
+                            plainCasts(minted.state, probe.offers(minted.state)).take(castCap).any { cast ->
+                                probe.submit(minted, cast).events.filterIsInstance<SpellCastEvent>()
+                                    .any { id in it.spentManaSourceIds }
+                            }
+                        ) root = prefix to id
+                        screeningProbes += probe.submissions
+                        if (root != null) break
                     }
                 }
-                screened++
-                screenedSubmissions += scan.steps.count { it.submission != null }
-                println("LOCAL_SCAN $seed ${scan.stop} ${scan.failure} ${root?.first}")
-                if (root != null) {
-                    val (p, id) = checkNotNull(root)
-                    compare(seed, policy, StudyRoot(p, id, start, scan))
-                    found = true
-                    break
-                }
+            }
+            screeningNanos += System.nanoTime() - scanStarted
+            screened++
+            screenedSubmissions += scan.steps.count { it.submission != null }
+            println("LOCAL_SCAN $seed ${scan.stop} ${scan.failure} ${root?.first}")
+            if (root != null) {
+                val (p, id) = checkNotNull(root)
+                compare(seed, policy, StudyRoot(p, id, start, scan))
+                found = true
+                break
             }
         }
-        println("LOCAL_BUDGET starts=$screened screeningSubmissions=$screenedSubmissions probes=$screeningProbes elapsedMs=$screeningNanos found=$found")
+        println("LOCAL_BUDGET starts=$screened screeningSubmissions=$screenedSubmissions probes=$screeningProbes screeningNanos=$screeningNanos found=$found")
+    }
+
+    test("prepared extra land separates mana substitution from enabling the natural cast") {
+        if (System.getenv("MODEL_C_LOCAL_RESOURCE") != "1") return@test
+        val seed = 382004L
+        val policy = 392004L
+        val start = runner.start(seed)
+        val cursor = runner.checkpoint(start, policy, GameplayMetrics(), retain = true)
+        val natural = runner.advance(cursor, request.turns, Long.MAX_VALUE, GameplayMetrics(), checkpointAfterSubmissions = 244).state
+        val actor = start.players.first()
+        val scion = EntityId("e60")
+        val naturalDigest = stateDigest(natural)
+        val library = ZoneKey(actor, Zone.LIBRARY)
+        val land = natural.getZone(library).first { natural.cardName(it) == "Mountain" }
+        // Artificial provisioning. The same prepared state is the immutable root of both controls.
+        val prepared = natural.moveToZone(land, library, ZoneKey(actor, Zone.BATTLEFIELD))
+        val preparedDigest = stateDigest(prepared)
+        val local = LocalNative(runner, start)
+        val offers = local.offers(prepared)
+        val spend = checkNotNull(localSpend(prepared, offers, scion))
+        val spell = plainCasts(prepared, offers).single { it.cardId == EntityId("e28") }
+        val root = LocalPath(prepared)
+        val retained = local.settle(local.submit(root, spell))
+        val consumed = local.settle(local.submit(local.submit(root, spend.mana), spell))
+        val retainedReceipt = evidence("retained-cast", retained, prepared, scion)
+        val consumedReceipt = evidence("mana-cast", consumed, prepared, scion)
+        val establishedCard = "Goblin Bombardment e28"
+        retainedReceipt.arrivals shouldBe listOf(establishedCard)
+        consumedReceipt.arrivals shouldBe listOf(establishedCard)
+        retainedReceipt.retained shouldBe true
+        consumedReceipt.sacrificed shouldBe true
+        retainedReceipt.spending shouldBe emptyList()
+        consumedReceipt.spending shouldBe listOf(establishedCard)
+        val taps = listOf(retained, consumed).map { leaf ->
+            leaf.events.filterIsInstance<TappedEvent>().map { it.entityId.value }
+        }
+        taps.map { it.size } shouldBe listOf(2, 1)
+        // Re-execute the exact submissions from the same prepared state to confirm isolated native replay.
+        for (leaf in listOf(retained, consumed)) {
+            val replay = leaf.rows.mapNotNull(StepRecord::submission).fold(root, local::submit)
+            replay.rows shouldBe leaf.rows
+            stateDigest(replay.state) shouldBe stateDigest(leaf.state)
+        }
+        stateDigest(natural) shouldBe naturalDigest
+        stateDigest(prepared) shouldBe preparedDigest
+        println("LOCAL_PREPARED $seed/$policy prefix=244 addedMountain=${land.value} root=$preparedDigest taps=$taps " +
+            Json.encodeToString(listOf(retainedReceipt, consumedReceipt)))
     }
 })
