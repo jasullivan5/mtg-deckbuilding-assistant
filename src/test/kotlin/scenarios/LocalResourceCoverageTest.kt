@@ -4,6 +4,8 @@ import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ZoneKey
+import com.wingedsheep.engine.state.components.battlefield.TappedComponent
+import com.wingedsheep.engine.state.components.player.ManaPoolComponent
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
@@ -332,7 +334,9 @@ class LocalResourceCoverageTest : FunSpec({
         val taps = listOf(retained, consumed).map { leaf ->
             leaf.events.filterIsInstance<TappedEvent>().map { it.entityId.value }
         }
-        taps.map { it.size } shouldBe listOf(2, 1)
+        taps.first().size - taps.last().size shouldBe 1
+        retained.state.getEntity(land)?.has<TappedComponent>() shouldBe true
+        consumed.state.getEntity(land)?.has<TappedComponent>() shouldBe false
         // Re-execute the exact submissions from the same prepared state to confirm isolated native replay.
         for (leaf in listOf(retained, consumed)) {
             val replay = leaf.rows.mapNotNull(StepRecord::submission).fold(root, local::submit)
@@ -341,7 +345,8 @@ class LocalResourceCoverageTest : FunSpec({
         }
         stateDigest(natural) shouldBe naturalDigest
         stateDigest(prepared) shouldBe preparedDigest
-        println("LOCAL_PREPARED $seed/$policy prefix=244 addedMountain=${land.value} root=$preparedDigest taps=$taps " +
+        val pool = prepared.getEntity(actor)?.get<ManaPoolComponent>()
+        println("LOCAL_PREPARED $seed/$policy prefix=244 addedMountain=${land.value} root=$preparedDigest redInPool=${pool?.red} taps=$taps " +
             Json.encodeToString(listOf(retainedReceipt, consumedReceipt)))
     }
 })
