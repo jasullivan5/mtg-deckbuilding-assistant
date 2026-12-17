@@ -3,7 +3,6 @@ package dev.mtg.assistant.scenarios
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
-import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
@@ -96,7 +95,8 @@ private fun plainCasts(state: GameState, offers: List<LegalAction>): List<CastSp
 private data class LocalEvidence(
     val name: String, val actions: List<GameAction>, val result: String, val digest: String,
     val damage: List<String>, val fizzles: List<String>, val sacrificed: Boolean, val retained: Boolean,
-    val mana: Int, val casts: List<String>, val spending: List<String>, val resolutions: List<String>
+    val mana: Int, val casts: List<String>, val spending: List<String>, val resolutions: List<String>,
+    val arrivals: List<String>, val deaths: List<String>
 )
 
 private fun evidence(name: String, path: LocalPath, root: GameState, resource: EntityId): LocalEvidence {
@@ -119,7 +119,11 @@ private fun evidence(name: String, path: LocalPath, root: GameState, resource: E
         events.filterIsInstance<ManaAddedEvent>().filter { it.sourceId == resource }.sumOf { it.total },
         events.filterIsInstance<SpellCastEvent>().map { "${it.cardName} ${it.spellEntityId}" },
         spent.map { "${it.cardName} ${it.spellEntityId}" },
-        events.filterIsInstance<ResolvedEvent>().map { "${it.name} ${it.entityId}" })
+        events.filterIsInstance<ResolvedEvent>().map { "${it.name} ${it.entityId}" },
+        events.filterIsInstance<ZoneChangeEvent>().filter { it.toZone == Zone.BATTLEFIELD }
+            .map { "${it.entityName} ${it.entityId}" },
+        events.filterIsInstance<ZoneChangeEvent>().filter { it.isBattlefieldDeparture && it.toZone == Zone.GRAVEYARD }
+            .map { "${it.entityName} ${it.entityId}" })
 }
 
 @Serializable
@@ -136,7 +140,6 @@ private data class HistoricalRoot(val seed: Long, val policy: Long, val prefix: 
     val originalDamage: ActivateAbility)
 
 class LocalResourceCoverageTest : FunSpec({
-    if (System.getenv("MODEL_C_LOCAL_RESOURCE") != "1") return@FunSpec
     val catalog by lazy { Catalog() }
     val request = slotPopulation("Carrier Thrall")
     val runner by lazy {
@@ -144,15 +147,16 @@ class LocalResourceCoverageTest : FunSpec({
             expandedCompletions = true, deferFailedAutoPay = true)
     }
 
-    fun explore(seed: Long, policy: Long, select: ((GameState, List<LegalAction>, Int) -> Unit)? = null): Pair<Start, Trajectory> {
+    fun explore(seed: Long, policy: Long, select: ((Start, GameState, List<LegalAction>, Int) -> Unit)? = null): Pair<Start, Trajectory> {
         val start = runner.start(seed)
         val c = runner.checkpoint(start, policy, GameplayMetrics(), retain = true, branchable = true)
         val path = runner.advance(c, request.turns, Long.MAX_VALUE, GameplayMetrics(),
-            observeOffers = { state, offers -> select?.invoke(state, offers, c.submissions) })
+            observeOffers = { state, offers -> select?.invoke(start, state, offers, c.submissions) })
         return start to path
     }
 
     test("systematic local coverage and matched native sampling retain identical roots and source-linked outcomes") {
+        if (System.getenv("MODEL_C_LOCAL_RESOURCE") != "1") return@test
         val fixture = Path.of(System.getProperty("assistant.projectRoot"),
             "docs/evidence/model-c/competing-resource-uses-receipt.json")
         val prior = Json.parseToJsonElement(Files.readString(fixture)).jsonObject.getValue("competingRoots").jsonArray
@@ -185,7 +189,7 @@ class LocalResourceCoverageTest : FunSpec({
             val referenceDamage = frozen?.originalDamage ?: choices.damage.first()
             check(referenceDamage in choices.damage)
             val mana = local.submit(path, choices.mana)
-            check(!mana.rejected && evidence("mana", mana, root.state, resource).mana == 1)
+            check(!mana.rejected && mana.events.filterIsInstance<ManaAddedEvent>().single { it.sourceId == resource }.total == 1)
             val before = plainCasts(root.state, offers)
             val after = plainCasts(mana.state, local.offers(mana.state))
             val union = (before + after).distinct()
@@ -253,14 +257,14 @@ class LocalResourceCoverageTest : FunSpec({
             for (seed in 382000L..382023L) {
                 val policy = seed + 10_000
                 var root: Pair<Int, EntityId>? = null
-                val (start, scan) = explore(seed, policy) { state, offers, prefix ->
+                val (start, scan) = explore(seed, policy) { opening, state, offers, prefix ->
                     if (root == null && state.stack.isEmpty() && state.priorityPlayerId == state.activePlayerId &&
-                        state.priorityPlayerId == state.turnOrder.first() &&
+                        state.priorityPlayerId == opening.players.first() &&
                         state.step in listOf(Step.PRECOMBAT_MAIN, Step.POSTCOMBAT_MAIN)) {
                         val actor = checkNotNull(state.priorityPlayerId)
                         for (id in state.controlledBattlefield(actor).filter { state.cardName(it) == "Eldrazi Scion Token" }.take(2)) {
                             val option = localSpend(state, offers, id) ?: continue
-                            val probe = LocalNative(runner, Start(state, emptyList(), state.turnOrder))
+                            val probe = LocalNative(runner, opening)
                             val minted = probe.submit(LocalPath(state), option.mana)
                             if (!minted.rejected && minted.events.filterIsInstance<ManaAddedEvent>().any { it.sourceId == id } &&
                                 plainCasts(minted.state, probe.offers(minted.state)).take(castCap).any { cast ->
