@@ -134,7 +134,7 @@ internal fun commanderEvaluationServices(definitions: Iterable<CardDefinition>):
 internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure) =
     NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
         experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
-        graveyardTargets = true, optionDecisions = true, countedEscape = true)
+        graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true)
 
 internal fun evaluateCommanderDecks(
     catalog: Catalog, request: CommanderEvaluationRequest, revision: String
@@ -263,7 +263,7 @@ internal fun evaluateCommanderDecks(
         }
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
-        "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay", request, discovery,
+        "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color", request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells)
 }
 

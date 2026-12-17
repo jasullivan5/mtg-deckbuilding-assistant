@@ -1,5 +1,7 @@
 package dev.mtg.assistant.scenarios
 
+import com.wingedsheep.engine.core.EngineServices
+import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.core.OrderedResponse
 import com.wingedsheep.engine.core.ReorderLibraryDecision
 import com.wingedsheep.engine.core.DecisionContext
@@ -129,13 +131,21 @@ class CommanderEvaluationTest : FunSpec({
     }
 
     test("Judith's historical rejected escape submits an explicit native four-card payment and replays") {
-        val request = demo.copy(decks = demo.decks.takeLast(1), conditions = demo.conditions.take(1), samples = 1,
-            engineSeed = 312005, policySeed = 322005)
-        val game = evaluateCommanderDecks(catalog, request, "escape-test").cells.single().games.single()
-        val selected = game.escapeCompletions.first { it.exiledCards.size == 4 }
-        val trace = checkNotNull(game.replay)
+        // Reproduce the frozen pre-template prefix. Restoring Treasure changes this seeded history.
+        val condition = demo.conditions.first()
+        val request = commanderGameplayRequest(demo.decks.last(), condition, demo.turns, demo.actions)
+        val services = EngineServices(CardRegistry().apply { register(gameplayDefinitions(catalog, request)) })
+        val pressure = CommanderPressure(condition, services)
+        val runner = NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
+            deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true,
+            optionDecisions = true, countedEscape = true)
+        val start = runner.start(312005)
+        val path = runner.explore(start, 322005, Long.MAX_VALUE, GameplayMetrics(), retain = true)
+        val trace = runner.trace(start, path, 0, 312005, 322005)
         trace.replayed shouldBe true
-        val transaction = trace.steps[selected.attempt - 1]
+        val transaction = trace.steps.first {
+            (it.submission as? CastSpell)?.additionalCostPayment?.exiledCards?.size == 4
+        }
         val cast = transaction.submission as CastSpell
         val ids = checkNotNull(cast.additionalCostPayment).exiledCards
         ids.distinct().size shouldBe 4

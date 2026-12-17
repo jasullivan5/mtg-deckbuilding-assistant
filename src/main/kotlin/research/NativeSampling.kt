@@ -16,7 +16,7 @@ internal data class Proposal(val action: GameAction?, val logChoices: Double = 0
 
 internal object NativeSampling {
     fun action(state: GameState, offer: LegalAction, random: Random, expanded: Boolean = false,
-        graveyardTargets: Boolean = false, countedEscape: Boolean = false): Proposal {
+        graveyardTargets: Boolean = false, countedEscape: Boolean = false, nativeManaColor: Boolean = false): Proposal {
         val template = offer.action
         if (offer.hasXCost || offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric ||
             offer.hasHarmonize || offer.tapForPower || offer.requiresForage ||
@@ -31,7 +31,12 @@ internal object NativeSampling {
                 val commander = state.format.usesCommanders
                 val colors = if (offer.requiresManaColorChoice) {
                     if (!commander || template !is ActivateAbility) return Proposal(null)
-                    offer.availableManaColors.orEmpty().takeIf { it.isNotEmpty() } ?: return Proposal(null)
+                    when (val listed = offer.availableManaColors) {
+                        // Argentum leaves unrestricted colors unlisted. Let the chosen activation
+                        // request its own native color decision after payment.
+                        null -> if (nativeManaColor && offer.isManaAbility) emptyList() else return Proposal(null)
+                        else -> listed.takeIf { it.isNotEmpty() } ?: return Proposal(null)
+                    }
                 } else emptyList()
                 val cost = offer.additionalCostInfo
                 val exileCandidates = if (countedEscape && template is CastSpell &&
@@ -130,7 +135,7 @@ internal object NativeSampling {
     }
 
     fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12,
-        optionDecisions: Boolean = false): Proposal {
+        optionDecisions: Boolean = false, nativeManaColor: Boolean = false): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
@@ -141,6 +146,10 @@ internal object NativeSampling {
                 val options = decision.options.indices.map { OptionChosenResponse(decision.id, it) } +
                     listOfNotNull(CancelDecisionResponse(decision.id).takeIf { decision.canCancel })
                 choose(options) { it }
+            }
+            is ChooseColorDecision -> {
+                if (!nativeManaColor || decision.minColors != 1 || decision.maxColors != 1) return Proposal(null)
+                choose(decision.availableColors.sortedBy { it.ordinal }) { ColorChosenResponse(decision.id, it) }
             }
             is ReorderLibraryDecision -> {
                 val cards = decision.cards

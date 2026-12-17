@@ -51,17 +51,25 @@ private fun choices(
             }
             ResponseKind.SACRIFICE_BLOCKED_ATTACKER -> {
                 if (state.step != Step.DECLARE_BLOCKERS) continue
-                val ability = offer.action as? ActivateAbility ?: continue
+                if (offer.isManaAbility) continue
                 val cost = offer.additionalCostInfo ?: continue
-                if (offer.isManaAbility || cost.costType != "SacrificePermanent" || cost.sacrificeCount != 1) continue
+                if (cost.costType !in setOf("SacrificePermanent", "SacrificeSelf") ||
+                    cost.sacrificeCount != 1 || cost.alsoRequired.isNotEmpty() || cost.countIsX) continue
                 for (creature in cost.validSacrificeTargets) {
                     val defender = state.getEntity(creature)?.get<BlockedComponent>()?.blockerIds
                         ?.firstOrNull { it in staged } ?: continue
                     for (targets in NativeSampling.targets(state, offer).orEmpty()) {
                         val target = (targets.singleOrNull() as? ChosenTarget.Permanent)?.entityId
                         if (targets.isNotEmpty() && target != defender) continue
-                        val payment = (ability.costPayment ?: AdditionalCostPayment()).copy(sacrificedPermanents = listOf(creature))
-                        yield(ResponseChoice(ability.copy(targets = targets, costPayment = payment), pass, defender, creature))
+                        val action = when (val template = offer.action) {
+                            is ActivateAbility -> template.copy(targets = targets, costPayment = if (cost.costType == "SacrificeSelf")
+                                template.costPayment else (template.costPayment ?: AdditionalCostPayment()).copy(sacrificedPermanents = listOf(creature)))
+                            is CastSpell -> template.copy(targets = targets,
+                                additionalCostPayment = (template.additionalCostPayment ?: AdditionalCostPayment())
+                                    .copy(sacrificedPermanents = listOf(creature)))
+                            else -> continue
+                        }
+                        yield(ResponseChoice(action, pass, defender, creature))
                     }
                 }
             }
@@ -219,6 +227,26 @@ class CommanderResistanceResponseTest : FunSpec({
         oldState.getBattlefield().none { oldState.cardName(it) == "Treasure" } shouldBe true
         newState.getBattlefield().filter { newState.cardName(it) == "Treasure" } shouldBe listOf(treasure.entityId)
         newState.getEntity(treasure.entityId)?.has<TokenComponent>() shouldBe true
+        val runner = commanderGameplay(request, fixed, CommanderPressure(condition, fixed))
+        val start = runner.start(342001)
+        val offer = runner.rootOffers(start.copy(state = newState)).single {
+            (it.action as? ActivateAbility)?.sourceId == treasure.entityId && it.isManaAbility
+        }
+        NativeSampling.action(newState, offer, kotlin.random.Random(1)).action shouldBe null
+        val activation = checkNotNull(NativeSampling.action(newState, offer, kotlin.random.Random(1), nativeManaColor = true).action)
+        val committed = runner.execute(newState, activation)
+        committed.error shouldBe null
+        val payment = committed.events.filterIsInstance<ZoneChangeEvent>().single { it.entityId == treasure.entityId }
+        payment.oldObject shouldBe treasure.newObject
+        payment.wasSacrificed shouldBe true
+        val decision = committed.state.pendingDecision as ChooseColorDecision
+        val response = checkNotNull(NativeSampling.decision(decision, kotlin.random.Random(1), nativeManaColor = true).action)
+        val paid = runner.execute(committed.state, response)
+        paid.error shouldBe null
+        val output = paid.events.filterIsInstance<ManaAddedEvent>().single()
+        output.sourceId shouldBe treasure.entityId
+        output.total shouldBe 1
+        println("RESISTANCE_TREASURE_ACTIVATION ${treasure.entityId.value} choices=${decision.availableColors} added=${output.total}")
         val ghast = catalog.registry.requireCard("Shambling Ghast")
         val production = treasureProduction(PathwayExtractor().extract(listOf(ghast))).single()
         check(production.outcomes.any { it.card == ghast.name && it.kind == OutcomeKind.CREATE_TOKEN })
