@@ -26,10 +26,10 @@ import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.system.measureTimeMillis
 
-private enum class ResponseKind { DIRECT_REMOVAL, SACRIFICE_BLOCKED_ATTACKER }
+private enum class ResponseKind { DIRECT_REMOVAL, SACRIFICE_BLOCKED_ATTACKER, GHAST_DEATH_MODE }
 
 private data class ResponseChoice(
-    val alternative: GameAction, val pass: PassPriority, val defender: EntityId, val creature: EntityId? = null
+    val alternative: GameAction, val comparison: GameAction, val defender: EntityId, val creature: EntityId? = null
 )
 
 private fun choices(
@@ -49,6 +49,7 @@ private fun choices(
                     if (target in staged) yield(ResponseChoice(cast.copy(targets = targets), pass, target))
                 }
             }
+            ResponseKind.GHAST_DEATH_MODE -> Unit
             ResponseKind.SACRIFICE_BLOCKED_ATTACKER -> {
                 if (state.step != Step.DECLARE_BLOCKERS) continue
                 if (offer.isManaAbility) continue
@@ -80,7 +81,7 @@ private fun choices(
 @Serializable
 private data class ResponseArm(
     val arm: String, val seed: Long?, val stop: String, val failure: String?, val submissions: Int, val turn: Int,
-    val life: List<Int>, val defenderZone: String?, val creatureZone: String?, val cardZone: String?,
+    val life: List<Int>, val defenderZone: String?, val defenderToughness: Int?, val creatureZone: String?, val cardZone: String?,
     val losses: List<String>, val resources: List<String>, val objectives: Map<EvaluationObjective, ObjectiveObservation>,
     val digest: String
 )
@@ -91,6 +92,23 @@ private data class ResponseRoot(
     val life: List<Int>, val defender: String, val creature: String?, val alternative: String, val affordable: List<String>,
     val nativeActions: List<GameAction>, val digest: String, val branches: List<ResponseArm>
 )
+
+private fun ghastModes(state: GameState, row: StepRecord, staged: Set<EntityId>): ResponseChoice? {
+    val pending = state.pendingDecision as? ChooseOptionDecision ?: return null
+    if (pending.prompt != "Choose a mode for Shambling Ghast" || pending.options.size != 2) return null
+    val death = row.events.filterIsInstance<ZoneChangeEvent>().singleOrNull {
+        it.entityName == "Shambling Ghast" && it.isBattlefieldDeparture && it.toZone == Zone.GRAVEYARD
+    } ?: return null
+    val blocker = row.events.filterIsInstance<DamageDealtEvent>().firstOrNull {
+        it.sourceId in staged && it.targetId == death.entityId && it.isCombatDamage &&
+            it.sourceId?.let { id -> state.logicalZone(id)?.zoneType == Zone.BATTLEFIELD } == true
+    }?.sourceId ?: return null
+    val treasure = pending.options.indexOfFirst { it.contains("Create a Treasure") }
+    val shrink = pending.options.indexOfFirst { it.contains("-1/-1") }
+    if (treasure < 0 || shrink < 0) return null
+    fun choose(index: Int) = SubmitDecision(pending.playerId, OptionChosenResponse(pending.id, index))
+    return ResponseChoice(choose(treasure), choose(shrink), blocker, death.entityId)
+}
 
 private fun label(state: GameState, id: EntityId) = "${state.cardName(id)} (${id.value})"
 
@@ -154,14 +172,15 @@ private class ResponseObservations(
 
     fun summarize(arm: String, seed: Long?, stop: String, failure: String?, submissions: Int, state: GameState) =
         ResponseArm(arm, seed, stop, failure, submissions, state.turnNumber, root.start.players.map(state::life),
-            state.logicalZone(choice.defender)?.zoneType?.name, choice.creature?.let { state.logicalZone(it)?.zoneType?.name },
+            state.logicalZone(choice.defender)?.zoneType?.name, state.projectedState.getToughness(choice.defender),
+            choice.creature?.let { state.logicalZone(it)?.zoneType?.name },
             (choice.alternative as? CastSpell)?.let { state.logicalZone(it.cardId)?.zoneType?.name },
             losses, signals, attribution.result(), stateDigest(state))
 }
 
 private fun isolate(
     runner: NativeGameplay, root: GameplayCheckpoint, action: GameAction, kind: ResponseKind,
-    report: ResponseObservations
+    report: ResponseObservations, defender: EntityId
 ): ResponseArm {
     var state = root.state
     var next = action
@@ -172,10 +191,19 @@ private fun isolate(
             StepRecord(state.turnNumber, state.step, "Isolated authored response", null, null, 0.0, next,
                 result.outcome, result.events), state, result.state)
         state = result.state
+        val pendingTargets = state.pendingDecision as? ChooseTargetsDecision
+        val requirement = pendingTargets?.targetRequirements?.singleOrNull()
+        if (kind == ResponseKind.GHAST_DEATH_MODE && pendingTargets != null && requirement != null &&
+            defender in pendingTargets.legalTargets[requirement.index].orEmpty()
+        ) {
+            next = SubmitDecision(pendingTargets.playerId, TargetsResponse(pendingTargets.id,
+                mapOf(requirement.index to listOf(defender))))
+            return@repeat
+        }
         val boundary = when {
             state.gameOver -> "TERMINAL"
             state.pendingDecision != null -> "CHOICE_BOUNDARY"
-            kind == ResponseKind.DIRECT_REMOVAL && state.stack.isEmpty() -> "STACK_SETTLED"
+            kind != ResponseKind.SACRIFICE_BLOCKED_ATTACKER && state.stack.isEmpty() -> "STACK_SETTLED"
             kind == ResponseKind.SACRIFICE_BLOCKED_ATTACKER && state.step != Step.DECLARE_BLOCKERS &&
                 state.step != Step.FIRST_STRIKE_COMBAT_DAMAGE -> "COMBAT_DAMAGE_BOUNDARY"
             else -> null
@@ -279,12 +307,21 @@ class CommanderResistanceResponseTest : FunSpec({
                 data class Selected(val choice: ResponseChoice, val prefix: Int, val digest: String, val offers: List<String>)
                 val selected = mutableMapOf<ResponseKind, Selected>()
                 val scan = runner.advance(cursor, request.turns, Long.MAX_VALUE, metrics, observeOffers = { state, offers ->
-                    for (kind in ResponseKind.entries) {
+                    for (kind in ResponseKind.entries.filter { it != ResponseKind.GHAST_DEATH_MODE }) {
                         if (kind in found || kind in selected) continue
                         val pick = choices(state, offers, defenders, focal, kind).take(12).firstOrNull {
                             runner.execute(state, it.alternative).error == null
                         } ?: continue
                         selected[kind] = Selected(pick, cursor.submissions, stateDigest(state), offers.map { it.description })
+                    }
+                }, observeTransaction = { row, _, state ->
+                    val kind = ResponseKind.GHAST_DEATH_MODE
+                    if (kind !in found && kind !in selected) {
+                        val pick = ghastModes(state, row, defenders)
+                        if (pick != null && listOf(pick.alternative, pick.comparison).all { runner.execute(state, it).error == null }) {
+                            val options = (state.pendingDecision as ChooseOptionDecision).options
+                            selected[kind] = Selected(pick, cursor.submissions, stateDigest(state), options)
+                        }
                     }
                 })
                 screeningSubmissions += cursor.submissions
@@ -304,8 +341,10 @@ class CommanderResistanceResponseTest : FunSpec({
                     stateDigest(unchanged.state) shouldBe stateDigest(scan.state)
                     runner.trace(start, unchanged, 0, seed, policy, prefix).replayed shouldBe true
                     val first = checkNotNull(unchanged.steps[prefix].submission)
-                    val arms = listOf("expend" to choice.alternative, "pass" to choice.pass).flatMapIndexed { ordinal, (arm, action) ->
-                        val immediate = isolate(runner, root, action, kind, ResponseObservations(root, choice, objectives))
+                    val armNames = if (kind == ResponseKind.GHAST_DEATH_MODE) listOf("treasure", "shrink") else listOf("expend", "pass")
+                    val actions = listOf(choice.alternative, choice.comparison)
+                    val arms = armNames.zip(actions).flatMapIndexed { ordinal, (arm, action) ->
+                        val immediate = isolate(runner, root, action, kind, ResponseObservations(root, choice, objectives), choice.defender)
                         listOf(immediate.copy(arm = "$arm-isolated")) + listOf(452001L, 452002L).map { suffixSeed ->
                             val fork = root.fork(suffixSeed)
                             val observation = ResponseObservations(root, choice, objectives)
@@ -325,18 +364,19 @@ class CommanderResistanceResponseTest : FunSpec({
                     val description = when (selectedAction) {
                         is CastSpell -> label(root.state, selectedAction.cardId)
                         is ActivateAbility -> label(root.state, selectedAction.sourceId)
-                        else -> error("Expected a spell or ability")
+                        is SubmitDecision -> "Shambling Ghast death-trigger modes"
+                        else -> error("Expected a spell, ability, or native mode")
                     }
                     println("RESISTANCE_ROOT " + Json.encodeToString(ResponseRoot(kind.name, seed, policy, prefix, root.state.turnNumber,
                         root.state.step.name, start.players.map(root.state::life), label(root.state, choice.defender),
-                        choice.creature?.let { label(root.state, it) }, description, offers, listOf(first, choice.alternative, choice.pass),
+                        choice.creature?.let { label(root.state, it) }, description, offers, listOf(first, choice.alternative, choice.comparison),
                         digest, listOf(reference) + arms)))
                     found += kind
                 }
                 if (found.size == ResponseKind.entries.size) break
             }
         }
-        check(ResponseKind.DIRECT_REMOVAL in found)
+        check(ResponseKind.DIRECT_REMOVAL in found && ResponseKind.GHAST_DEATH_MODE in found)
         println("RESISTANCE_BUDGET roots=$found screeningSubmissions=$screeningSubmissions elapsedMs=$elapsed engine=${EngineBuild.revision}")
     }
 })
