@@ -1,0 +1,995 @@
+{
+  "base": "447e8801a69917a4fb95ec9f9f0b9fa435e2888f",
+  "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "oldApplication": "530697a48b12b861ce0955ff646dea05a8615ddc",
+  "cells": [
+    {
+      "deck": "krenko-reference",
+      "condition": "COMBAT_REFERENCE",
+      "starts": 8,
+      "changed": 4,
+      "combat": [
+        297,
+        283
+      ],
+      "blockWindows": [
+        0,
+        0
+      ],
+      "opponentLosses": [
+        5,
+        5
+      ],
+      "focalLosses": [
+        0,
+        0
+      ],
+      "stops": [
+        {
+          "TERMINAL": 5,
+          "TURN_LIMIT": 3
+        },
+        {
+          "TERMINAL": 5,
+          "TURN_LIMIT": 3
+        }
+      ],
+      "objectives": [
+        {
+          "CREATURE_TOKENS": {
+            "observed": 116,
+            "attributed": 0,
+            "inferred": 116,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 16,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 11,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 0,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        },
+        {
+          "CREATURE_TOKENS": {
+            "observed": 116,
+            "attributed": 0,
+            "inferred": 116,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 11,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 5,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 0,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "engineSeed": 342000,
+          "policySeed": 352000,
+          "beforeDigest": "116c4818e543af7106611b00cc4ee49b7e26238ba7f326d588fb1e54712b3d60",
+          "afterDigest": "887a26c3047694167b85e1b14450e4ce4389ee62a197ae4c60a8834aae5d009e",
+          "firstDifferentSubmission": 273,
+          "old": [
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Wily Goblin",
+              "id": "e208"
+            }
+          ],
+          "corrected": [
+            {
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e209",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e209",
+                "generation": 254
+              }
+            },
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Wily Goblin",
+              "id": "e208"
+            }
+          ]
+        },
+        {
+          "engineSeed": 342001,
+          "policySeed": 352001,
+          "beforeDigest": "ec3457cbeb721d9e98989a9fca215389d3d2d057391980a7dce4fc4f1113f929",
+          "afterDigest": "38b4e8d41a6026c2e090654e45c4f52d8ba83f8e4784ef38d41042c346813fd6",
+          "firstDifferentSubmission": 755,
+          "old": [
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Wily Goblin",
+              "id": "e224"
+            }
+          ],
+          "corrected": [
+            {
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e225",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e225",
+                "generation": 334
+              }
+            },
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Wily Goblin",
+              "id": "e224"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deck": "krenko-reference",
+      "condition": "COMBAT_RESISTANCE",
+      "starts": 8,
+      "changed": 2,
+      "combat": [
+        206,
+        208
+      ],
+      "blockWindows": [
+        43,
+        37
+      ],
+      "opponentLosses": [
+        3,
+        3
+      ],
+      "focalLosses": [
+        0,
+        0
+      ],
+      "stops": [
+        {
+          "TERMINAL": 3,
+          "TURN_LIMIT": 5
+        },
+        {
+          "TERMINAL": 3,
+          "TURN_LIMIT": 5
+        }
+      ],
+      "objectives": [
+        {
+          "CREATURE_TOKENS": {
+            "observed": 261,
+            "attributed": 0,
+            "inferred": 261,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 11,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 5,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 0,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        },
+        {
+          "CREATURE_TOKENS": {
+            "observed": 265,
+            "attributed": 0,
+            "inferred": 265,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 13,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 12,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 0,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "engineSeed": 342000,
+          "policySeed": 352000,
+          "beforeDigest": "826ba6344f2e325e884a35bfd9d435bcefa7f1bb2009a0fe7429927b32111b4f",
+          "afterDigest": "826ba6344f2e325e884a35bfd9d435bcefa7f1bb2009a0fe7429927b32111b4f",
+          "firstDifferentSubmission": null,
+          "old": [],
+          "corrected": []
+        },
+        {
+          "engineSeed": 342001,
+          "policySeed": 352001,
+          "beforeDigest": "a07afc3a84b1053b7acd7d9d7eb61df7139892821ffb48c7724e5e1830d3d69d",
+          "afterDigest": "a07afc3a84b1053b7acd7d9d7eb61df7139892821ffb48c7724e5e1830d3d69d",
+          "firstDifferentSubmission": null,
+          "old": [],
+          "corrected": []
+        }
+      ]
+    },
+    {
+      "deck": "judith-sacrifice",
+      "condition": "COMBAT_REFERENCE",
+      "starts": 8,
+      "changed": 4,
+      "combat": [
+        168,
+        200
+      ],
+      "blockWindows": [
+        0,
+        0
+      ],
+      "opponentLosses": [
+        3,
+        3
+      ],
+      "focalLosses": [
+        0,
+        0
+      ],
+      "stops": [
+        {
+          "TERMINAL": 3,
+          "TURN_LIMIT": 4,
+          "UNSUPPORTED_OFFER": 1
+        },
+        {
+          "REJECTED": 1,
+          "TERMINAL": 3,
+          "TURN_LIMIT": 3,
+          "UNSUPPORTED_OFFER": 1
+        }
+      ],
+      "objectives": [
+        {
+          "CREATURE_TOKENS": {
+            "observed": 8,
+            "attributed": 0,
+            "inferred": 8,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 13,
+            "attributed": 5,
+            "inferred": 0,
+            "sourceOnly": 3,
+            "linkedFromTokenProduction": 1
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 2,
+            "attributed": 0,
+            "inferred": 2,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        },
+        {
+          "CREATURE_TOKENS": {
+            "observed": 14,
+            "attributed": 0,
+            "inferred": 14,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 5,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 2,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 4,
+            "attributed": 0,
+            "inferred": 2,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "engineSeed": 342000,
+          "policySeed": 352000,
+          "beforeDigest": "a334ebc539bd5956e4ec5a3465fe9ba00e279316adb6dd29228ffebc6e1d8fc0",
+          "afterDigest": "dd98bcac79c59414585fb308efd37f57e7fd5c3992bdd732a914d8b90b178730",
+          "firstDifferentSubmission": 97,
+          "old": [
+            {
+              "type": "ResolvedEvent",
+              "name": "Deadly Dispute",
+              "id": "e36"
+            }
+          ],
+          "corrected": [
+            {
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e203",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e203",
+                "generation": 236
+              }
+            },
+            {
+              "type": "ResolvedEvent",
+              "name": "Deadly Dispute",
+              "id": "e36"
+            }
+          ]
+        },
+        {
+          "engineSeed": 342001,
+          "policySeed": 352001,
+          "beforeDigest": "6b41c001f72272ebdce9433c6dfb499bcda4b6c06ec3d4c0d232725b28145b3b",
+          "afterDigest": "9696d5f5f26aa2169cd2300ef938082616ac309cfaa4b4d072ee422282ab435e",
+          "firstDifferentSubmission": 290,
+          "old": [
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Shambling Ghast",
+              "id": "e204"
+            }
+          ],
+          "corrected": [
+            {
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e205",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e205",
+                "generation": 251
+              }
+            },
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Shambling Ghast",
+              "id": "e204"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deck": "judith-sacrifice",
+      "condition": "COMBAT_RESISTANCE",
+      "starts": 8,
+      "changed": 3,
+      "combat": [
+        79,
+        62
+      ],
+      "blockWindows": [
+        22,
+        16
+      ],
+      "opponentLosses": [
+        0,
+        0
+      ],
+      "focalLosses": [
+        0,
+        0
+      ],
+      "stops": [
+        {
+          "TURN_LIMIT": 7,
+          "UNSUPPORTED_OFFER": 1
+        },
+        {
+          "TURN_LIMIT": 7,
+          "UNSUPPORTED_OFFER": 1
+        }
+      ],
+      "objectives": [
+        {
+          "CREATURE_TOKENS": {
+            "observed": 9,
+            "attributed": 0,
+            "inferred": 9,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 19,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 13,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 2,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        },
+        {
+          "CREATURE_TOKENS": {
+            "observed": 17,
+            "attributed": 0,
+            "inferred": 17,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          },
+          "OPPONENT_NONCOMBAT_DAMAGE": {
+            "observed": 26,
+            "attributed": 6,
+            "inferred": 0,
+            "sourceOnly": 16,
+            "linkedFromTokenProduction": 1
+          },
+          "OPPONENT_EXPLICIT_LIFE_LOSS": {
+            "observed": 3,
+            "attributed": 0,
+            "inferred": 0,
+            "sourceOnly": 0,
+            "linkedFromTokenProduction": 0
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "engineSeed": 342000,
+          "policySeed": 352000,
+          "beforeDigest": "4d7b218d9f0eb47219d3a46f3459937596f4a8b332cb89c9e6ab83565df1589a",
+          "afterDigest": "2ef420ada2c8ae879161a4887549e2e7bbd6cdda206a5a68cd492ccc59b479ff",
+          "firstDifferentSubmission": 98,
+          "old": [
+            {
+              "type": "ResolvedEvent",
+              "name": "Deadly Dispute",
+              "id": "e36"
+            }
+          ],
+          "corrected": [
+            {
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e203",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e203",
+                "generation": 238
+              }
+            },
+            {
+              "type": "ResolvedEvent",
+              "name": "Deadly Dispute",
+              "id": "e36"
+            }
+          ]
+        },
+        {
+          "engineSeed": 342001,
+          "policySeed": 352001,
+          "beforeDigest": "4d543a3a93f3dd406af0de52291adb3e1a936688954677196adcc8e95d46cdee",
+          "afterDigest": "0de535682a261d9b98d8c2f97f8c62d2aa6dceb8353f2e573a28e235f9c120b3",
+          "firstDifferentSubmission": 192,
+          "old": [
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Shambling Ghast",
+              "id": "e205"
+            }
+          ],
+          "corrected": [
+            {
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e206",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e206",
+                "generation": 247
+              }
+            },
+            {
+              "type": "AbilityResolvedEvent",
+              "name": "Shambling Ghast",
+              "id": "e205"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "control": [
+    {
+      "phase": "before",
+      "application": "7299f11b273c1ab369f4f95d775e277e84524197",
+      "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+      "stops": {
+        "TURN_LIMIT": 8
+      },
+      "traces": [
+        {
+          "engineSeed": 1000,
+          "policySeed": 2000,
+          "stop": "TURN_LIMIT",
+          "digest": "224800368e530ac5c2e9947ebaab14ae6c3e291da44cd57aae48303037319481",
+          "verified": true,
+          "resolved": [
+            10
+          ],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2001,
+          "stop": "TURN_LIMIT",
+          "digest": "05377119370c355c4cca29cbe0ca4ca0c3e3ab9a200b1ee95cac5db59046c5b8",
+          "verified": true,
+          "resolved": [
+            3
+          ],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2002,
+          "stop": "TURN_LIMIT",
+          "digest": "a34ddfeca425d5c5de7fd876b0ae15f86b6e820f53eeb2cf3cf51f284d37d471",
+          "verified": true,
+          "resolved": [],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2003,
+          "stop": "TURN_LIMIT",
+          "digest": "57f32f9ec4145be817db86513cf11574340d1fdc57a57a1181977eac0a4217e4",
+          "verified": true,
+          "resolved": [
+            10
+          ],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2004,
+          "stop": "TURN_LIMIT",
+          "digest": "9f2e6eb6a066c9c20e18a0bf0fc831460c6efdc058b0895ef29a5bcfae707d8c",
+          "verified": true,
+          "resolved": [
+            7
+          ],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2005,
+          "stop": "TURN_LIMIT",
+          "digest": "eec948191c3b14f0083b0d368221c245345f7935e3f564b7ec44581cb20421cb",
+          "verified": true,
+          "resolved": [
+            7
+          ],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2006,
+          "stop": "TURN_LIMIT",
+          "digest": "dd45877c6605b4811099e485e2be1d91e364ab63ed0d9fb17c879ad2a119b3d3",
+          "verified": true,
+          "resolved": [],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2007,
+          "stop": "TURN_LIMIT",
+          "digest": "1f242bbe27766423fcb532062b5fcedfb92ab2d9baf74edfa9780cad5017f417",
+          "verified": true,
+          "resolved": [],
+          "entries": []
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "application": "447e8801a69917a4fb95ec9f9f0b9fa435e2888f",
+      "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+      "stops": {
+        "TURN_LIMIT": 3,
+        "UNSUPPORTED_OFFER": 5
+      },
+      "traces": [
+        {
+          "engineSeed": 1000,
+          "policySeed": 2000,
+          "stop": "UNSUPPORTED_OFFER",
+          "digest": "e2bbc0511094af36d230d1ede671c49ff692bb0978df2afd971ad73dd8023b4c",
+          "verified": true,
+          "resolved": [
+            10
+          ],
+          "entries": [
+            {
+              "submission": 10,
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e28",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e28",
+                "generation": 35
+              }
+            }
+          ]
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2001,
+          "stop": "UNSUPPORTED_OFFER",
+          "digest": "486a27c2f54bd20d7b9d9d537c35eeb78ecc98afe8da95c8c7b506b0184fb65a",
+          "verified": true,
+          "resolved": [
+            3
+          ],
+          "entries": [
+            {
+              "submission": 3,
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e26",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e26",
+                "generation": 30
+              }
+            }
+          ]
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2002,
+          "stop": "TURN_LIMIT",
+          "digest": "a34ddfeca425d5c5de7fd876b0ae15f86b6e820f53eeb2cf3cf51f284d37d471",
+          "verified": true,
+          "resolved": [],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2003,
+          "stop": "UNSUPPORTED_OFFER",
+          "digest": "c8a887ecbf486e89bf785cb1832ba64d4ad9b0c71420aa2bceb0865a05050300",
+          "verified": true,
+          "resolved": [
+            10
+          ],
+          "entries": [
+            {
+              "submission": 10,
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e28",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e28",
+                "generation": 35
+              }
+            }
+          ]
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2004,
+          "stop": "UNSUPPORTED_OFFER",
+          "digest": "a6d389935b9dd366640a533d2fd2c522e5b7652d742dd4a8795829c0a8c925de",
+          "verified": true,
+          "resolved": [
+            7
+          ],
+          "entries": [
+            {
+              "submission": 7,
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e27",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e27",
+                "generation": 33
+              }
+            }
+          ]
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2005,
+          "stop": "UNSUPPORTED_OFFER",
+          "digest": "2f47b35b8fd12c8f5cd27254ddc98c0b0d2c54d2cee31acfb185ea7e88fadfb7",
+          "verified": true,
+          "resolved": [
+            7
+          ],
+          "entries": [
+            {
+              "submission": 7,
+              "type": "ZoneChangeEvent",
+              "name": "Treasure",
+              "id": "e27",
+              "zone": "Battlefield",
+              "object": {
+                "entityId": "e27",
+                "generation": 32
+              }
+            }
+          ]
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2006,
+          "stop": "TURN_LIMIT",
+          "digest": "dd45877c6605b4811099e485e2be1d91e364ab63ed0d9fb17c879ad2a119b3d3",
+          "verified": true,
+          "resolved": [],
+          "entries": []
+        },
+        {
+          "engineSeed": 1000,
+          "policySeed": 2007,
+          "stop": "TURN_LIMIT",
+          "digest": "1f242bbe27766423fcb532062b5fcedfb92ab2d9baf74edfa9780cad5017f417",
+          "verified": true,
+          "resolved": [],
+          "entries": []
+        }
+      ]
+    }
+  ],
+  "newRejectedWitness": {
+    "engineSeed": 342005,
+    "policySeed": 352005,
+    "attempt": 886,
+    "turn": 40,
+    "action": {
+      "type": "ActivateAbility",
+      "playerId": "e0",
+      "sourceId": "e84",
+      "abilityId": "Vampiric Rites:1",
+      "targets": [],
+      "costPayment": {
+        "sacrificedPermanents": [
+          "e85"
+        ],
+        "discardedCards": [],
+        "lifePaid": 0,
+        "exiledCards": [],
+        "variableCostPermanents": null,
+        "beheldCards": [],
+        "revealedCards": [],
+        "cardsPutOnLibrary": [],
+        "tappedPermanents": [],
+        "bouncedPermanents": [],
+        "blightTargets": [],
+        "counterPlacementTargets": [],
+        "blightAmount": 0,
+        "payXLifeAmount": 0,
+        "distributedCounterRemovals": [],
+        "lifeGainRecipient": null,
+        "millCount": null
+      },
+      "manaColorChoice": null,
+      "xValue": null,
+      "repeatCount": 1,
+      "paymentStrategy": {
+        "type": "AutoPay"
+      },
+      "alternativePayment": null,
+      "damageDistribution": null,
+      "opponentTargetsChosen": false,
+      "targetGroupCounts": null,
+      "chosenModes": null,
+      "modeTargetGroupCountsOrdered": [],
+      "modeTargetsOrdered": []
+    },
+    "outcome": {
+      "type": "Rejected",
+      "reason": {
+        "type": "ExecutionFailed",
+        "message": "Not enough mana to activate this ability"
+      }
+    },
+    "digest": "36803e9480a48e7d06f35b75f8ccf84231ab6863fb8c117454c2e5776a6bf4af"
+  },
+  "study": {
+    "revision": "37bf0f8cc322102bc5e88df238b8a2cc9487e9c3",
+    "firstScreenRevision": "447e8801a69917a4fb95ec9f9f0b9fa435e2888f",
+    "firstScreen": [
+      "USE_SCAN judith-sacrifice 362000 835 TERMINAL null false",
+      "USE_SCAN judith-sacrifice 362001 845 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362002 858 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362003 965 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362004 908 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362005 819 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362006 964 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362007 874 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362008 835 UNSUPPORTED_OFFER Turn face-up ({B}) false",
+      "USE_SCAN judith-sacrifice 362009 968 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362010 931 TURN_LIMIT null false",
+      "USE_SCAN judith-sacrifice 362011 394 UNSUPPORTED_OFFER Turn face-up ({B}) false",
+      "USE_SCAN krenko-reference 362000 954 TURN_LIMIT null false",
+      "USE_SCAN krenko-reference 362001 835 TERMINAL null false",
+      "USE_SCAN krenko-reference 362002 843 TURN_LIMIT null false",
+      "USE_SCAN krenko-reference 362003 860 TERMINAL null false",
+      "USE_SCAN krenko-reference 362004 966 TERMINAL null false",
+      "USE_SCAN krenko-reference 362005 924 TURN_LIMIT null false",
+      "USE_SCAN krenko-reference 362006 875 TURN_LIMIT null false",
+      "USE_SCAN krenko-reference 362007 1000 TURN_LIMIT null false",
+      "USE_SCAN krenko-reference 362008 795 TURN_LIMIT null false",
+      "USE_SCAN krenko-reference 362009 845 REJECTED Rejected: Not enough mana to activate this ability false",
+      "USE_SCAN krenko-reference 362010 1151 TURN_LIMIT null false",
+      "USE_SCAN krenko-reference 362011 933 TURN_LIMIT null false",
+      "USE_BUDGET starts=24 roots=0 screeningSubmissions=21177 stops={REJECTED=1, TERMINAL=4, TURN_LIMIT=17, UNSUPPORTED_OFFER=2} elapsedMs=20941"
+    ],
+    "mechanicalRelationship": {
+      "verdict": "MATCH",
+      "payment": "Goblin Bombardment|front|script.activatedAbilities[0]|script.activatedAbilities[0].cost.atom|SACRIFICE|0",
+      "responder": "Zulaport Cutthroat|front|script.triggeredAbilities[0]"
+    },
+    "engineSeedRanges": {
+      "commander": [
+        362000,
+        362011
+      ],
+      "carrierThrall": [
+        362012,
+        362023
+      ]
+    },
+    "suffixSeeds": [
+      462001,
+      462002,
+      462003,
+      462004
+    ],
+    "budget": "starts=34 roots=3 screeningSubmissions=27301 stops={REJECTED=1, TERMINAL=7, TURN_LIMIT=24, UNSUPPORTED_OFFER=2} elapsedMs=47198",
+    "scan": [
+      "judith-sacrifice 362000 835 TERMINAL null false",
+      "judith-sacrifice 362001 845 TURN_LIMIT null false",
+      "judith-sacrifice 362002 858 TURN_LIMIT null false",
+      "judith-sacrifice 362003 965 TURN_LIMIT null false",
+      "judith-sacrifice 362004 908 TURN_LIMIT null false",
+      "judith-sacrifice 362005 819 TURN_LIMIT null false",
+      "judith-sacrifice 362006 964 TURN_LIMIT null false",
+      "judith-sacrifice 362007 874 TURN_LIMIT null false",
+      "judith-sacrifice 362008 835 UNSUPPORTED_OFFER Turn face-up ({B}) false",
+      "judith-sacrifice 362009 968 TURN_LIMIT null false",
+      "judith-sacrifice 362010 931 TURN_LIMIT null false",
+      "judith-sacrifice 362011 394 UNSUPPORTED_OFFER Turn face-up ({B}) false",
+      "krenko-reference 362000 954 TURN_LIMIT null false",
+      "krenko-reference 362001 835 TERMINAL null false",
+      "krenko-reference 362002 843 TURN_LIMIT null false",
+      "krenko-reference 362003 860 TERMINAL null false",
+      "krenko-reference 362004 966 TERMINAL null false",
+      "krenko-reference 362005 924 TURN_LIMIT null false",
+      "krenko-reference 362006 875 TURN_LIMIT null false",
+      "krenko-reference 362007 1000 TURN_LIMIT null false",
+      "krenko-reference 362008 795 TURN_LIMIT null false",
+      "krenko-reference 362009 845 REJECTED Rejected: Not enough mana to activate this ability false",
+      "krenko-reference 362010 1151 TURN_LIMIT null false",
+      "krenko-reference 362011 933 TURN_LIMIT null false",
+      "carrier-thrall-slot 362012 649 TURN_LIMIT null false",
+      "carrier-thrall-slot 362013 628 TURN_LIMIT null false",
+      "carrier-thrall-slot 362014 610 TURN_LIMIT null false",
+      "carrier-thrall-slot 362015 589 TURN_LIMIT null false",
+      "carrier-thrall-slot 362016 592 TURN_LIMIT null false",
+      "carrier-thrall-slot 362017 640 TERMINAL null false",
+      "carrier-thrall-slot 362018 660 TURN_LIMIT null true",
+      "carrier-thrall-slot 362019 625 TERMINAL null false",
+      "carrier-thrall-slot 362020 520 TERMINAL null true",
+      "carrier-thrall-slot 362021 611 TURN_LIMIT null true"
+    ]
+  },
+  "competingRoots": [
+    {"deck":"carrier-thrall-slot","engineSeed":362018,"policySeed":372018,"prefix":643,"turn":24,"digest":"5cda4e3092242fb14cf94ba4b9624eda1f26bf6f80eaed7247a28b99b6e62f6f","physicalResource":"Eldrazi Scion Token e71","manaSource":"Eldrazi Scion Token e71","otherSource":"Goblin Bombardment e7","original":{"type":"ActivateAbility","playerId":"e0","sourceId":"e27","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e71"}],"costPayment":{"sacrificedPermanents":["e71"]}},"proposals":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e71","abilityId":"Carrier Thrall:1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e7","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e48"}],"costPayment":{"sacrificedPermanents":["e71"]}},{"type":"PassPriority","playerId":"e0"}],
+      "outcomes": [
+        {"choice":"unchanged","seed":null,"stop":"TURN_LIMIT","failure":null,"submissions":17,"paidAt":644,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed"],"digest":"2ab2d05917220219031db24e3ad8e37295462574036b6d1bf6a57304392da2d7"},
+        {"choice":"mana-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":1,"paidAt":644,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 1 mana from Eldrazi Scion Token e71 after consuming e71"],"digest":"6d33cf417b15d4b728c377729df3c93b4da2078277e460916cce490ee0932174"},
+        {"choice":"mana","seed":462001,"stop":"TURN_LIMIT","failure":null,"submissions":15,"paidAt":644,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 1 mana from Eldrazi Scion Token e71 after consuming e71"],"digest":"4041d0e97b7e3c8d1dcb643a45b649cad61977fb145d3e104064447417a44e81"},
+        {"choice":"mana","seed":462002,"stop":"TURN_LIMIT","failure":null,"submissions":14,"paidAt":644,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 1 mana from Eldrazi Scion Token e71 after consuming e71"],"digest":"5d8d4712effadc7c697825a4346ba444b0fe91778926781bb111946d5eff7b0e"},
+        {"choice":"mana","seed":462003,"stop":"TURN_LIMIT","failure":null,"submissions":14,"paidAt":644,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 1 mana from Eldrazi Scion Token e71 after consuming e71"],"digest":"5d8d4712effadc7c697825a4346ba444b0fe91778926781bb111946d5eff7b0e"},
+        {"choice":"mana","seed":462004,"stop":"TURN_LIMIT","failure":null,"submissions":15,"paidAt":644,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 1 mana from Eldrazi Scion Token e71 after consuming e71"],"digest":"4041d0e97b7e3c8d1dcb643a45b649cad61977fb145d3e104064447417a44e81"},
+        {"choice":"nonmana-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":3,"paidAt":644,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 activated Goblin Bombardment e72","646 resolved Goblin Bombardment e72 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","646 1 damage to Goblin Piker e48"],"digest":"0fb3c1f9a1a8bc9706d2205595cd062f805f708327f76c2e44c85ccf8425759a"},
+        {"choice":"nonmana","seed":462001,"stop":"TURN_LIMIT","failure":null,"submissions":17,"paidAt":644,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 activated Goblin Bombardment e72","646 resolved Goblin Bombardment e72 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","646 1 damage to Goblin Piker e48"],"digest":"e28db125787fb5baefa93135482df07a95e07a957b299fcbedd51d6e3d247078"},
+        {"choice":"nonmana","seed":462002,"stop":"TURN_LIMIT","failure":null,"submissions":16,"paidAt":644,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 activated Goblin Bombardment e72","646 resolved Goblin Bombardment e72 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","646 1 damage to Goblin Piker e48"],"digest":"06d295867ab765e0b9f5c2beeffaa9fba847ffa29980aa77b15bcdc3dfe8b5c1"},
+        {"choice":"nonmana","seed":462003,"stop":"TURN_LIMIT","failure":null,"submissions":16,"paidAt":644,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 activated Goblin Bombardment e72","646 resolved Goblin Bombardment e72 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","646 1 damage to Goblin Piker e48"],"digest":"06d295867ab765e0b9f5c2beeffaa9fba847ffa29980aa77b15bcdc3dfe8b5c1"},
+        {"choice":"nonmana","seed":462004,"stop":"TURN_LIMIT","failure":null,"submissions":17,"paidAt":644,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["644 Eldrazi Scion Token e71 was sacrificed","644 activated Goblin Bombardment e72","646 resolved Goblin Bombardment e72 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","646 1 damage to Goblin Piker e48"],"digest":"e28db125787fb5baefa93135482df07a95e07a957b299fcbedd51d6e3d247078"},
+        {"choice":"pass-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":1,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":true,"events":[],"digest":"28e8b5bc7d4748fdbc837dbf81b169e38fdab51eecf7f978f171999467ba663e"},
+        {"choice":"pass","seed":462001,"stop":"TURN_LIMIT","failure":null,"submissions":17,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":646,"attacks":0,"combatDamage":0,"life":[7,15],"losses":[],"retained":false,"events":["646 Eldrazi Scion Token e71 was sacrificed"],"digest":"bf1ffde49b05545948c63336d7dc5f56b5c5abe00ea03af49895cce8c144774c"},
+        {"choice":"pass","seed":462002,"stop":"TURN_LIMIT","failure":null,"submissions":15,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":646,"attacks":0,"combatDamage":0,"life":[7,15],"losses":[],"retained":false,"events":["646 Eldrazi Scion Token e71 was sacrificed"],"digest":"433fd44c8783fb66b36c341593b2cefd9fa3375f145f81dd32593db77fa85017"},
+        {"choice":"pass","seed":462003,"stop":"TURN_LIMIT","failure":null,"submissions":13,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":648,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["648 Eldrazi Scion Token e71 was sacrificed"],"digest":"791b2fe2e2c974d21f4194dbfb7c33a5a7d78314b2427916d174023ea07a86bc"},
+        {"choice":"pass","seed":462004,"stop":"TURN_LIMIT","failure":null,"submissions":15,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":646,"attacks":0,"combatDamage":0,"life":[7,16],"losses":[],"retained":false,"events":["646 Eldrazi Scion Token e71 was sacrificed"],"digest":"4041d0e97b7e3c8d1dcb643a45b649cad61977fb145d3e104064447417a44e81"}
+      ]
+    },
+    {"deck":"carrier-thrall-slot","engineSeed":362020,"policySeed":372020,"prefix":381,"turn":16,"digest":"bf43c592b1604b20cf7c587979d9fa287c2cd6fbb724fb4d6f0f55a4db761e7b","physicalResource":"Eldrazi Scion Token e64","manaSource":"Eldrazi Scion Token e64","otherSource":"Goblin Bombardment e11","original":{"type":"PassPriority","playerId":"e0"},"proposals":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e64","abilityId":"Carrier Thrall:1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e11","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e39"}],"costPayment":{"sacrificedPermanents":["e64"]}},{"type":"PassPriority","playerId":"e0"}],
+      "outcomes": [
+        {"choice":"unchanged","seed":null,"stop":"TERMINAL","failure":null,"submissions":139,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":384,"attacks":0,"combatDamage":0,"life":[0,20],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["384 Eldrazi Scion Token e64 was sacrificed"],"digest":"c65ed0a4647b79253fd85c78c93a12ce65ee318ab2183ade86ed9a4dcc24bb19"},
+        {"choice":"mana-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":1,"paidAt":382,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[6,20],"losses":[],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 1 mana from Eldrazi Scion Token e64 after consuming e64"],"digest":"5ed1a1648e3ebabc1204c7d0e1f7b84d6ee1ce270b3c21c07c3a69ad45eae406"},
+        {"choice":"mana","seed":462001,"stop":"TURN_LIMIT","failure":null,"submissions":268,"paidAt":382,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[1,17],"losses":[],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 1 mana from Eldrazi Scion Token e64 after consuming e64"],"digest":"c81d1b4d361f2b25989f65888b3c878bf7760b4ae2f763eaf8aa7b9c602c3882"},
+        {"choice":"mana","seed":462002,"stop":"TERMINAL","failure":null,"submissions":151,"paidAt":382,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[0,18],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 1 mana from Eldrazi Scion Token e64 after consuming e64"],"digest":"7d78fde787ec00012b89745134c4286b81cf1ca743051c6ae8efc9c758114e7e"},
+        {"choice":"mana","seed":462003,"stop":"TERMINAL","failure":null,"submissions":91,"paidAt":382,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[0,20],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 1 mana from Eldrazi Scion Token e64 after consuming e64"],"digest":"cebf6970b2f28921188bf34774be5a5c2199ce1661e1f25b9b1ecebf1d8bd748"},
+        {"choice":"mana","seed":462004,"stop":"TERMINAL","failure":null,"submissions":133,"paidAt":382,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[0,19],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 1 mana from Eldrazi Scion Token e64 after consuming e64"],"digest":"f3ed221b1e8099d0b6f4e89143630f5ba33127208f8182cfaab69e2b2901831b"},
+        {"choice":"nonmana-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":3,"paidAt":382,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[6,20],"losses":[],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 activated Goblin Bombardment e65","384 resolved Goblin Bombardment e65 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","384 1 damage to Raging Goblin e39"],"digest":"1781827255206d7db8fac56dddfc26988dd72e88729c23a0773b67dc5aff9d18"},
+        {"choice":"nonmana","seed":462001,"stop":"TERMINAL","failure":null,"submissions":154,"paidAt":382,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[0,20],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 activated Goblin Bombardment e65","384 resolved Goblin Bombardment e65 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","384 1 damage to Raging Goblin e39"],"digest":"d4340bd5076791d16dfcabeffb4c31dcde60c2da5bc4b16adbb2e5f974170b7c"},
+        {"choice":"nonmana","seed":462002,"stop":"TURN_LIMIT","failure":null,"submissions":245,"paidAt":382,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[4,19],"losses":[],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 activated Goblin Bombardment e65","384 resolved Goblin Bombardment e65 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","384 1 damage to Raging Goblin e39"],"digest":"2c4e94ca76b538345202677a4a8fc6c91551d62ba4af59195c928e40c214ff86"},
+        {"choice":"nonmana","seed":462003,"stop":"TURN_LIMIT","failure":null,"submissions":252,"paidAt":382,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[4,15],"losses":[],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 activated Goblin Bombardment e65","384 resolved Goblin Bombardment e65 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","384 1 damage to Raging Goblin e39"],"digest":"2f42252cd57ebacb8c0bcea26fb5996baf6aeb1ad6744dbf29e4fec0208a5423"},
+        {"choice":"nonmana","seed":462004,"stop":"TERMINAL","failure":null,"submissions":229,"paidAt":382,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[0,18],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["382 Eldrazi Scion Token e64 was sacrificed","382 activated Goblin Bombardment e65","384 resolved Goblin Bombardment e65 with DamageDealtEvent, CreatureDestroyedEvent, ZoneChangeEvent","384 1 damage to Raging Goblin e39"],"digest":"76e04be86f042c2306afb8580a10fcd186fc45a78fb756030bba26d91d63445f"},
+        {"choice":"pass-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":1,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[6,20],"losses":[],"retained":true,"events":[],"digest":"33f9eec571b15cf60dfe9adcaf12b2e2555436d822f0a366b1c679f2d297b4d3"},
+        {"choice":"pass","seed":462001,"stop":"TERMINAL","failure":null,"submissions":245,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":384,"attacks":0,"combatDamage":0,"life":[0,14],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["384 Eldrazi Scion Token e64 was sacrificed"],"digest":"d264fac1c7b9a8b34447d325e8ab583aededbec38bedde87e255c42d6525faa6"},
+        {"choice":"pass","seed":462002,"stop":"TERMINAL","failure":null,"submissions":157,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":388,"attacks":0,"combatDamage":0,"life":[0,17],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["388 Eldrazi Scion Token e64 was sacrificed"],"digest":"a35e5d0e6a14f2d2ed3840ac7460d485bbc9e5f83fd999a5c970db797c2fd15a"},
+        {"choice":"pass","seed":462003,"stop":"TERMINAL","failure":null,"submissions":148,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":384,"attacks":0,"combatDamage":0,"life":[-3,20],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["384 Eldrazi Scion Token e64 was sacrificed"],"digest":"33caec20aa529a8bfb0c39664fcdbe285356138036957eda1786feb74451e96f"},
+        {"choice":"pass","seed":462004,"stop":"TERMINAL","failure":null,"submissions":226,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":386,"attacks":0,"combatDamage":0,"life":[-3,18],"losses":["e0/LIFE_ZERO"],"retained":false,"events":["386 Eldrazi Scion Token e64 was sacrificed"],"digest":"29e3be1e8a7a7386ca269085029af3210d59929c109ea8d42cfd4cfdbcc84653"}
+      ]
+    },
+    {"deck":"carrier-thrall-slot","engineSeed":362021,"policySeed":372021,"prefix":377,"turn":17,"digest":"674aa03c1dde4103e7bc5a6ce0b9550d72ed117ccd08306199c17d1c84fa54f9","physicalResource":"Eldrazi Scion Token e61","manaSource":"Eldrazi Scion Token e61","otherSource":"Goblin Bombardment e2","original":{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e61"]}},"proposals":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"]}},{"type":"PassPriority","playerId":"e0"}],
+      "outcomes": [
+        {"choice":"unchanged","seed":null,"stop":"TURN_LIMIT","failure":null,"submissions":234,"paidAt":378,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[6,16],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed"],"digest":"88110f07412e53ba459581719dc0f0f0bec7fd5881b0dbed00ff66cc961f3dd2"},
+        {"choice":"mana-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":1,"paidAt":378,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[17,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 1 mana from Eldrazi Scion Token e61 after consuming e61"],"digest":"5b8dbd16686105d88ac1a2f97290cc984f991a9d5c741dbb6cd6bdc36180c242"},
+        {"choice":"mana","seed":462001,"stop":"TURN_LIMIT","failure":null,"submissions":231,"paidAt":378,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[11,16],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 1 mana from Eldrazi Scion Token e61 after consuming e61"],"digest":"c08e485f7b16ab78e1652a63d9bd1e21a33545e6f9aa6c27ed78cf55643415ad"},
+        {"choice":"mana","seed":462002,"stop":"TURN_LIMIT","failure":null,"submissions":218,"paidAt":378,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[10,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 1 mana from Eldrazi Scion Token e61 after consuming e61"],"digest":"e70cf4f1b5af0a70b637d5e511887e9cfeb5e6b9bac9effb373bfbd4d9e65cd3"},
+        {"choice":"mana","seed":462003,"stop":"TURN_LIMIT","failure":null,"submissions":228,"paidAt":378,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[9,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 1 mana from Eldrazi Scion Token e61 after consuming e61"],"digest":"8b9419d893359fdec1c775257647f177d1176964215876cea3bfd9cad4d41785"},
+        {"choice":"mana","seed":462004,"stop":"TURN_LIMIT","failure":null,"submissions":209,"paidAt":378,"firstMana":1,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[9,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 1 mana from Eldrazi Scion Token e61 after consuming e61"],"digest":"184111299baa572d0ebcbe3dd419eaa956c7a9b6cea069dab26a2c5a8b141104"},
+        {"choice":"nonmana-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":3,"paidAt":378,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[17,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 activated Goblin Bombardment e62"],"digest":"db7e76b4715c6cb90218137b0d72b517866535ee845362fd46a1c3de3355753c"},
+        {"choice":"nonmana","seed":462001,"stop":"TURN_LIMIT","failure":null,"submissions":233,"paidAt":378,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[11,16],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 activated Goblin Bombardment e62"],"digest":"f8314a18f864f74024c3c1e6d3fb823e79f88b342a560260b5fa82cb6c93aa79"},
+        {"choice":"nonmana","seed":462002,"stop":"TURN_LIMIT","failure":null,"submissions":220,"paidAt":378,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[10,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 activated Goblin Bombardment e62"],"digest":"ab2c0510cc747c5f5339ece20038f90c801f7e1b0000f0b343629fd05c358369"},
+        {"choice":"nonmana","seed":462003,"stop":"TURN_LIMIT","failure":null,"submissions":230,"paidAt":378,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[9,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 activated Goblin Bombardment e62"],"digest":"d82b6266f98b3b000004f2ad1eb85c26575f6d74b23a02b114f6230e3fef4503"},
+        {"choice":"nonmana","seed":462004,"stop":"TURN_LIMIT","failure":null,"submissions":211,"paidAt":378,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[9,17],"losses":[],"retained":false,"events":["378 Eldrazi Scion Token e61 was sacrificed","378 activated Goblin Bombardment e62"],"digest":"716521c96e1813b7f3b7a4c7a65df2dde5b7221ff75534cbf6b62f871adbb293"},
+        {"choice":"pass-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":1,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":null,"attacks":0,"combatDamage":0,"life":[17,17],"losses":[],"retained":true,"events":[],"digest":"e519b5bfeb86d299adca5a13cac80309bfd80f78bbbf6c3be5a60287c7bf102b"},
+        {"choice":"pass","seed":462001,"stop":"TURN_LIMIT","failure":null,"submissions":235,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":380,"attacks":0,"combatDamage":0,"life":[12,16],"losses":[],"retained":false,"events":["380 Eldrazi Scion Token e61 was sacrificed"],"digest":"dec48705f10cbb52b1fa36a8971367378ef3a8c863ec0ffa0da366052d6c3b90"},
+        {"choice":"pass","seed":462002,"stop":"TURN_LIMIT","failure":null,"submissions":230,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":384,"attacks":0,"combatDamage":0,"life":[5,16],"losses":[],"retained":false,"events":["384 Eldrazi Scion Token e61 was sacrificed"],"digest":"69c8cd11518b3d499ab6db007fca4e11f823d805a27e752fce8c16454165a29a"},
+        {"choice":"pass","seed":462003,"stop":"TURN_LIMIT","failure":null,"submissions":220,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":380,"attacks":0,"combatDamage":0,"life":[12,15],"losses":[],"retained":false,"events":["380 Eldrazi Scion Token e61 was sacrificed"],"digest":"da3affd081728b02b278adf843f445f40de9ca2b572403973135d0d43e336890"},
+        {"choice":"pass","seed":462004,"stop":"TURN_LIMIT","failure":null,"submissions":233,"paidAt":null,"firstMana":0,"manaSpentOn":null,"laterConsumedAt":382,"attacks":0,"combatDamage":0,"life":[12,15],"losses":[],"retained":false,"events":["382 Eldrazi Scion Token e61 was sacrificed"],"digest":"afe27737a71eb821450107c124bd0425868314c17b173670f242c080d050451d"}
+      ]
+    }
+  ]
+}
