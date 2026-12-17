@@ -94,6 +94,7 @@ private class ResponseObservations(
     private val watched = listOfNotNull(choice.defender, choice.creature, (choice.alternative as? CastSpell)?.cardId,
         (choice.alternative as? ActivateAbility)?.sourceId).toSet()
     private val created = mutableMapOf<EntityId, com.wingedsheep.engine.state.ObjectRef>()
+    private val spentTokens = mutableSetOf<EntityId>()
     private val signals = mutableListOf<String>()
     private val losses = mutableListOf<String>()
 
@@ -116,12 +117,18 @@ private class ResponseObservations(
                 }
                 if (event.entityId in watched || (event.oldObject != null && event.oldObject == created[event.entityId])) {
                     emit("${event.entityName} ${event.entityId.value} ${event.fromZone}->${event.toZone} sacrificed=${event.wasSacrificed}")
-                    if (event.oldObject == created[event.entityId]) created.remove(event.entityId)
+                    if (event.oldObject != null && event.oldObject == created[event.entityId]) {
+                        if (event.wasSacrificed) spentTokens += event.entityId
+                        created.remove(event.entityId)
+                    }
                 }
             }
-            is ManaAddedEvent -> if (event.sourceId != null && event.playerId == focal &&
-                before.objectRef(event.sourceId) == created[event.sourceId] && event.sourceId in created
-            ) emit("mana from ${event.sourceName} ${event.sourceId?.value}: ${event.total}")
+            is ManaAddedEvent -> if (event.sourceId in spentTokens && event.playerId == focal)
+                emit("mana from ${event.sourceName} ${event.sourceId?.value}: ${event.total}")
+            is SpellCastEvent -> if (event.casterId == focal) {
+                val sources = event.spentManaSourceIds.intersect(spentTokens)
+                if (sources.isNotEmpty()) emit("cast ${event.cardName} using mana from ${sources.joinToString { it.value }}")
+            }
             is ManaSpentEvent -> if (row.submission == choice.alternative && event.playerId == focal)
                 emit("spent ${event.total} mana on ${event.reason}")
             is AbilityTriggeredEvent -> if (event.sourceId in watched)
@@ -221,7 +228,8 @@ class CommanderResistanceResponseTest : FunSpec({
         val runner = commanderGameplay(request, services, pressure)
         val objectives = fixture.objectives.associateWith { objective ->
             val config = objective.configuration()
-            evaluateFocused(catalog, discoveryPopulation(catalog, "Judith, the Scourge Diva"), definitions,
+            evaluateFocused(catalog, discoveryPopulation(catalog, "Judith, the Scourge Diva"),
+                (request.decks.first() + request.commanders.first()).distinct().map(catalog.registry::requireCard),
                 config.family.id, scopedEvidence = true, configuration = config).results
                 .filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
         }
