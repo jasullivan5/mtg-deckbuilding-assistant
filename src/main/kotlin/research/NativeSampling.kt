@@ -16,7 +16,7 @@ internal data class Proposal(val action: GameAction?, val logChoices: Double = 0
 
 internal object NativeSampling {
     fun action(state: GameState, offer: LegalAction, random: Random, expanded: Boolean = false,
-        graveyardTargets: Boolean = false): Proposal {
+        graveyardTargets: Boolean = false, countedEscape: Boolean = false): Proposal {
         val template = offer.action
         if (offer.hasXCost || offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric ||
             offer.hasHarmonize || offer.tapForPower || offer.requiresForage ||
@@ -34,6 +34,18 @@ internal object NativeSampling {
                     offer.availableManaColors.orEmpty().takeIf { it.isNotEmpty() } ?: return Proposal(null)
                 } else emptyList()
                 val cost = offer.additionalCostInfo
+                val exileCandidates = if (countedEscape && template is CastSpell &&
+                    template.alternativeCostType == AlternativeCostType.ESCAPE && template.escapeAbility?.additionalCost != null
+                ) {
+                    if (cost == null || cost.costType != "ExileFromGraveyard" || cost.alsoRequired.isNotEmpty() ||
+                        cost.exileMinCount <= 0 || cost.exileMinCount != cost.exileMaxCount ||
+                        cost.exileMinTotalWeight != 0 || cost.exileCardTypes.isNotEmpty() ||
+                        cost.exileWeightPerTarget.isNotEmpty()
+                    ) return Proposal(null)
+                    cost.validExileTargets.filter { it != template.cardId }.distinct().takeIf {
+                        it.size >= cost.exileMinCount && it.all { id -> state.logicalZone(id)?.zoneType == Zone.GRAVEYARD }
+                    } ?: return Proposal(null)
+                } else emptyList()
                 val explicitSacrifice = commander || (expanded && template is ActivateAbility)
                 val sacrifices = if (explicitSacrifice && cost?.costType == "SacrificePermanent") {
                     if (cost.sacrificeCount != 1 || cost.alsoRequired.isNotEmpty() || cost.countIsX ||
@@ -44,10 +56,15 @@ internal object NativeSampling {
                 val target = choices.pick(random)
                 val payer = sacrifices.takeIf { it.isNotEmpty() }?.pick(random)
                 val color = colors.takeIf { it.isNotEmpty() }?.pick(random)
+                val exileCount = if (exileCandidates.isEmpty()) 0 else checkNotNull(cost).exileMinCount
+                val exiled = if (exileCandidates.size == exileCount) exileCandidates
+                    else exileCandidates.shuffled(random).take(exileCount)
                 val action = when (template) {
-                    is CastSpell -> template.copy(targets = target, additionalCostPayment = payer?.let {
-                        (template.additionalCostPayment ?: AdditionalCostPayment()).copy(sacrificedPermanents = listOf(it))
-                    } ?: template.additionalCostPayment)
+                    is CastSpell -> template.copy(targets = target, additionalCostPayment = when {
+                        payer != null -> (template.additionalCostPayment ?: AdditionalCostPayment()).copy(sacrificedPermanents = listOf(payer))
+                        exiled.isNotEmpty() -> (template.additionalCostPayment ?: AdditionalCostPayment()).copy(exiledCards = exiled)
+                        else -> template.additionalCostPayment
+                    })
                     is ActivateAbility -> template.copy(targets = target, manaColorChoice = color ?: template.manaColorChoice,
                         costPayment = payer?.let {
                             (template.costPayment ?: AdditionalCostPayment()).copy(sacrificedPermanents = listOf(it))
@@ -55,7 +72,9 @@ internal object NativeSampling {
                     else -> error("Expected a cast or activation")
                 }
                 Proposal(action, ln(choices.size.toDouble()) + ln(sacrifices.size.coerceAtLeast(1).toDouble()) +
-                    ln(colors.size.coerceAtLeast(1).toDouble()))
+                    ln(colors.size.coerceAtLeast(1).toDouble()) + (1..exileCount).sumOf {
+                        ln((exileCandidates.size - exileCount + it).toDouble() / it)
+                    })
             }
             is DeclareAttackers -> {
                 if (!offer.loneAttackers.isNullOrEmpty()) return Proposal(null)
@@ -110,12 +129,19 @@ internal object NativeSampling {
         return (if (offer.minTargets == 0) options + listOf(emptyList()) else options).takeIf { it.isNotEmpty() }
     }
 
-    fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12): Proposal {
+    fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12,
+        optionDecisions: Boolean = false): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
             )
         return when (decision) {
+            is ChooseOptionDecision -> {
+                if (!optionDecisions) return Proposal(null)
+                val options = decision.options.indices.map { OptionChosenResponse(decision.id, it) } +
+                    listOfNotNull(CancelDecisionResponse(decision.id).takeIf { decision.canCancel })
+                choose(options) { it }
+            }
             is ReorderLibraryDecision -> {
                 val cards = decision.cards
                 if (!expanded || cards.size > libraryReorderLimit || cards.distinct().size != cards.size) return Proposal(null)

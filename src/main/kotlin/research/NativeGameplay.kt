@@ -263,7 +263,9 @@ internal class NativeGameplay(
     private val experimentalBoundary: ((Start, GameState) -> GameState)? = null,
     private val deferFailedAutoPay: Boolean = false,
     private val libraryReorderLimit: Int = 12,
-    private val graveyardTargets: Boolean = false
+    private val graveyardTargets: Boolean = false,
+    private val optionDecisions: Boolean = false,
+    private val countedEscape: Boolean = false
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -346,7 +348,7 @@ internal class NativeGameplay(
         firstTransaction: ((BranchTransaction) -> Unit)? = null,
         checkpointAfterSubmissions: Int? = null,
         interventionProbe: ProspectiveInterventionProbe? = null,
-        observeTransaction: ((StepRecord, GameState) -> Unit)? = null,
+        observeTransaction: ((StepRecord, GameState, GameState) -> Unit)? = null,
         observeOffers: ((GameState, List<LegalAction>) -> Unit)? = null
     ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
@@ -398,7 +400,7 @@ internal class NativeGameplay(
                     assignments = choices
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
-                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit)
+                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()
@@ -438,7 +440,7 @@ internal class NativeGameplay(
                     candidates = emptyList() // Only focal choices contribute to branching.
                 } else {
                     val offer = candidates.pick(random)
-                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets)
+                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets, countedEscape)
                     val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
                         val started = System.nanoTime()
                         request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
@@ -496,7 +498,7 @@ internal class NativeGameplay(
                     proposal.logChoices, action, result.outcome, result.events, originalProposal)
                 if (game.retain) game.records += row
                 capture?.invoke(BranchTransaction(row, game.start.players.map(state::life), game.start.players.map(result.state::life)))
-                observeTransaction?.invoke(row, result.state)
+                observeTransaction?.invoke(row, state, result.state)
                 capture = null
             }
             val outcome = result.outcome

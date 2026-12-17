@@ -65,20 +65,29 @@ internal data class PressureObservation(
 )
 
 @Serializable
+internal data class OptionCompletion(val attempt: Int, val prompt: String, val chosenIndex: Int?)
+
+@Serializable
+internal data class EscapeCompletion(val attempt: Int, val exiledCards: List<String>)
+
+@Serializable
 internal data class EvaluatedGame(
     val sample: Int, val engineSeed: Long, val policySeed: Long, val openingHand: List<String>,
     val stop: String, val failure: String?, val pendingLibraryCards: Int?, val turn: Int,
     val attempts: Int, val rejected: Int, val autoPayDeferrals: Int, val libraryReorders: List<Int>,
+    val optionCompletions: List<OptionCompletion>, val escapeCompletions: List<EscapeCompletion>,
     val life: List<Int>, val lossReasons: Map<String, String>,
     val landsPlayed: Int, val manaSpent: Int, val sacrificeMana: Int, val controlledCreatureDeaths: Int,
-    val controlledSacrifices: Int, val createdTokenCombatDamage: Int,
+    val controlledSacrifices: Int, val createdTokenCombatDamage: Int, val uncertainCreatureTokenEntries: Int,
     val firstAffordableCommander: Int?, val affordableObjectiveSpells: Map<String, Int>,
     val commandCosts: List<Int>, val pressure: PressureObservation,
     val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?
 )
 
 @Serializable
-internal data class ObjectiveTotals(val observed: Int, val attributed: Int, val linkedFromTokenProduction: Int)
+internal data class ObjectiveTotals(
+    val observed: Int, val attributed: Int, val inferred: Int, val sourceOnly: Int, val linkedFromTokenProduction: Int
+)
 
 @Serializable
 internal data class EvaluationCell(
@@ -139,7 +148,8 @@ internal fun evaluateCommanderDecks(
             val pressure = CommanderPressure(condition)
             val runner = NativeGameplay(EngineServices(registry), gameplay.getValue(deck), pressure::stage,
                 pressure::choose, expandedCompletions = true, experimentalBoundary = pressure::release,
-                deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true)
+                deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true,
+                optionDecisions = true, countedEscape = true)
             val deadline = System.nanoTime() + request.secondsPerCell * 1_000_000_000L
             val games = mutableListOf<EvaluatedGame>()
             // Defer replay until this cell's sampling is done. Trace work is bounded by the selected
@@ -155,6 +165,8 @@ internal fun evaluateCommanderDecks(
                 val available = sortedMapOf<String, Int>()
                 val matchedCards = matches.values.flatten().toSet()
                 val libraryReorders = mutableListOf<Int>()
+                val options = mutableListOf<OptionCompletion>()
+                val escapes = mutableListOf<EscapeCompletion>()
                 var release: Int? = null
                 var commanderOffer: Int? = null
                 val commander = pressure.commander(opening)
@@ -165,15 +177,28 @@ internal fun evaluateCommanderDecks(
                         val name = state.cardName(cast.cardId)
                         if (name in matchedCards) available.putIfAbsent(name, state.turnNumber)
                     }
-                }, observeTransaction = { row, state ->
+                }, observeTransaction = { row, before, state ->
                     if (row.outcome !is Outcome.Rejected) {
-                        val ordered = (row.submission as? SubmitDecision)?.response as? OrderedResponse
+                        val response = (row.submission as? SubmitDecision)?.response
+                        val ordered = response as? OrderedResponse
                         if (row.candidate == "ReorderLibraryDecision" && ordered != null) {
                             libraryReorders.add(ordered.orderedObjects.size)
                         }
+                        val pending = before.pendingDecision as? ChooseOptionDecision
+                        if (pending != null && (response is OptionChosenResponse || response is CancelDecisionResponse)) {
+                            options.add(OptionCompletion(checkpoint.submissions, pending.prompt, (response as? OptionChosenResponse)?.optionIndex))
+                        }
+                        val escape = row.submission as? CastSpell
+                        if (escape?.alternativeCostType == AlternativeCostType.ESCAPE) {
+                            val selected = escape.additionalCostPayment?.exiledCards.orEmpty().toSet()
+                            val paid = row.events.filterIsInstance<ZoneChangeEvent>().filter {
+                                it.entityId in selected && it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.EXILE
+                            }.map { it.entityName }
+                            if (paid.isNotEmpty()) escapes.add(EscapeCompletion(checkpoint.submissions, paid))
+                        }
                         if (release == null && pressure.canRelease(opening, state)) release = checkpoint.submissions
                     }
-                    attribution.observe(checkpoint.submissions, row, state)
+                    attribution.observe(checkpoint.submissions, row, before, state)
                 })
                 if (sample < request.replaysPerCell) witnesses.add(opening to path)
                 val events = path.steps.flatMap(StepRecord::events)
@@ -194,10 +219,11 @@ internal fun evaluateCommanderDecks(
                     opening.state.getHand(focal).map(opening.state::cardName), path.stop, path.failure,
                     (path.state.pendingDecision as? ReorderLibraryDecision)?.cards?.size,
                     path.state.turnNumber, metrics.submitted, metrics.submitted - metrics.accepted, metrics.deferredAutoPay,
-                    libraryReorders, opening.players.map(path.state::life), deaths,
+                    libraryReorders, options, escapes, opening.players.map(path.state::life), deaths,
                     events.filterIsInstance<LandPlayedEvent>().count { it.controllerId == focal },
                     events.filterIsInstance<ManaSpentEvent>().filter { it.playerId == focal }.sumOf { it.total }, sacrificeMana,
                     attribution.confirmedCreatureDeaths, attribution.ownSacrifices, attribution.tokenCombatDamage,
+                    attribution.uncertainCreatureTokenEntries,
                     commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
                     attribution.result(), null)
             }
@@ -210,13 +236,14 @@ internal fun evaluateCommanderDecks(
                 games.count { "opponent" in it.lossReasons }, games.count { "focal" in it.lossReasons },
                 request.objectives.associateWith { objective ->
                     val values = games.map { it.objectives.getValue(objective) }
-                    ObjectiveTotals(values.sumOf { it.observed }, values.sumOf { it.attributed },
+                    ObjectiveTotals(values.sumOf { it.observed }, values.sumOf { it.attributed }, values.sumOf { it.inferred },
+                        values.sumOf { it.sourceOnly },
                         values.sumOf { it.linkedFromTokenProduction })
                 }, games)
         }
     }
-    return CommanderEvaluationReport("commander-evaluation-v1", revision, EngineBuild.revision, EngineBuild.implementationSha256,
-        "extended-unframed/expanded/reorder-100/graveyard-target/defer-atomic-auto-pay", request, discovery,
+    return CommanderEvaluationReport("commander-evaluation-v2", revision, EngineBuild.revision, EngineBuild.implementationSha256,
+        "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay", request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells)
 }
 

@@ -209,7 +209,7 @@ class SacrificeSlotPressureTest : FunSpec({
                         hand(start.state)
                         val game = native.checkpoint(start, policy, GameplayMetrics(), retain = true, branchable = true)
                         val path = native.advance(game, request.turns, Long.MAX_VALUE, GameplayMetrics(),
-                            observeTransaction = { row, state ->
+                            observeTransaction = { row, _, state ->
                                 transactions++
                                 hand(state)
                                 if (releasedTurn == null && dose.canRelease(start, state, token)) {
