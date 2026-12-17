@@ -92,3 +92,5 @@ Reproduce using the packaged command above with the same request and a fresh out
 ```powershell
 node docs/evidence/model-c/summarize-commander-evaluation.cjs generated/commander-evaluation.json generated/commander-evaluation-integrity-receipt.json docs/evidence/model-c/commander-evaluation-receipt.json
 ```
+
+The clean tested application source was `516b1ba39a91f98a1a6456f8dac48d977c3bc9c0` on clean Argentum `0d00b3dbaae99eba0cdc6cff3278499e693ddd13`. Both `.\dev.ps1 installDist --offline --console=plain` and the full Kotlin `.\dev.ps1 test --offline --console=plain` passed. The suite ran 1,175 passing tests in 181 suites and skipped the existing opt-in objective-construction catalog comparison. The packaged rerun and baseline comparison passed, and regenerating the compact version 2 receipt reproduced its bytes. Shared extraction, eligibility and objective policies were outside the change scope.
