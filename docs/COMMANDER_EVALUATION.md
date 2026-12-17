@@ -138,3 +138,7 @@ The focused command passed 28 tests on application `c182f305c919ec564d15e5ee24cb
 ## Controlled responses to resistance
 
 The follow-up compares native responses from shared Judith checkpoints and traces physical costs, token arrivals, and spending. It also resolved the historical Shambling Ghast observation by restoring native predefined tokens in the evaluator and completing the resulting single-color mana prompt. PR #128's recorded outcomes retain their original engine and application context. [Response study and reproduction](MODEL_C_RESISTANCE_RESPONSES.md)
+
+## Shared native initialization
+
+Both headless research commands now use the same physical-card registry with native predefined token templates as fallback. The first repeat of the PR #128 comparison confirms restored Treasure execution in recorded prefixes and quantifies downstream changes under the corrected sampler. The historical receipt above retains its original behavior and provenance. [Initialization audit and competing resource evidence](MODEL_C_COMPETING_RESOURCE_USES.md)

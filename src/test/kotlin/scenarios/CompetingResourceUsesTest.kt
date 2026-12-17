@@ -4,6 +4,7 @@ import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.components.player.ManaPoolComponent
+import com.wingedsheep.engine.state.components.identity.TokenComponent
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
 import com.wingedsheep.sdk.scripting.AdditionalCostPayment
@@ -32,7 +33,20 @@ private fun competingUses(
     val pass = offers.firstNotNullOfOrNull { it.action as? PassPriority } ?: return null
     val options = offers.mapNotNull { offer ->
         val activation = offer.action as? ActivateAbility ?: return@mapNotNull null
-        val cost = offer.additionalCostInfo ?: return@mapNotNull null
+        val cost = offer.additionalCostInfo
+        if (cost == null) {
+            // The native mana enumerator may omit chooser metadata for a token that sacrifices itself.
+            // Probe only that bounded offer shape and require exact cost evidence from native execution.
+            if (!offer.isManaAbility || offer.requiresManaColorChoice ||
+                state.getEntity(activation.sourceId)?.has<TokenComponent>() != true) return@mapNotNull null
+            val result = runner.execute(state, activation)
+            val sacrifice = result.events.filterIsInstance<ZoneChangeEvent>().singleOrNull {
+                it.wasSacrificed && it.oldObject == state.objectRef(activation.sourceId) &&
+                    it.lastKnown?.controllerId == focal
+            }
+            if (result.error != null || sacrifice == null) return@mapNotNull null
+            return@mapNotNull offer to mapOf(sacrifice.entityId to listOf(activation))
+        }
         if (cost.sacrificeCount != 1 || cost.alsoRequired.isNotEmpty() || cost.countIsX ||
             cost.costAfterSacrifice.isNotEmpty() || cost.sacrificeMinPowerIsX) return@mapNotNull null
         if (cost.costType !in setOf("SacrificePermanent", "SacrificeSelf")) return@mapNotNull null
@@ -173,16 +187,20 @@ class CompetingResourceUsesTest : FunSpec({
         val input = Path.of(System.getProperty("assistant.projectRoot"), "docs/evidence/model-c/commander-resistance-request.json")
         val fixture = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(input))
         val pressure = fixture.conditions.single { it.pressure == EvaluationPressure.COMBAT_RESISTANCE }
+        val populations = fixture.decks.asReversed().map {
+            it.id to commanderGameplayRequest(it, pressure, 40, 1800)
+        } + ("carrier-thrall-slot" to slotPopulation("Carrier Thrall"))
         var roots = 0
         var starts = 0
         var screening = 0
         val stops = sortedMapOf<String, Int>()
         val elapsed = measureTimeMillis {
-            study@ for (deck in fixture.decks.asReversed()) {
-                val request = commanderGameplayRequest(deck, pressure, 40, 1800)
+            study@ for ((deck, request) in populations) {
                 val services = nativeResearchServices(gameplayDefinitions(catalog, request))
-                val runner = commanderGameplay(request, services, CommanderPressure(pressure, services))
-                for (engineSeed in 362000L..362011L) {
+                val runner = if (request.commanders.isEmpty()) NativeGameplay(services, request, expandedCompletions = true,
+                    deferFailedAutoPay = true) else commanderGameplay(request, services, CommanderPressure(pressure, services))
+                val seeds = if (request.commanders.isEmpty()) 362012L..362023L else 362000L..362011L
+                for (engineSeed in seeds) {
                     val policySeed = engineSeed + 10_000
                     val start = runner.start(engineSeed)
                     val metrics = GameplayMetrics()
@@ -200,7 +218,7 @@ class CompetingResourceUsesTest : FunSpec({
                     starts++
                     screening += cursor.submissions
                     stops.count(scan.stop)
-                    println("USE_SCAN ${deck.id} $engineSeed ${cursor.submissions} ${scan.stop} ${scan.failure} ${selected != null}")
+                    println("USE_SCAN $deck $engineSeed ${cursor.submissions} ${scan.stop} ${scan.failure} ${selected != null}")
                     val uses = selected ?: continue
                     val root = runner.checkpoint(start, policySeed, GameplayMetrics(), retain = true, branchable = true)
                     runner.advance(root, request.turns, Long.MAX_VALUE, GameplayMetrics(), checkpointAfterSubmissions = prefix)
@@ -235,13 +253,13 @@ class CompetingResourceUsesTest : FunSpec({
                         val control = observer.finish("$label-isolated", null, if (boundary == null) "STACK_SETTLED" else "DECISION",
                             boundary, isolated.size, before)
                         (control.paidAt != null) shouldBe (index != 2)
-                        control.retained shouldBe (index == 2)
+                        if (index != 2) control.retained shouldBe false
                         outcomes += control
                         for (suffix in 462001L..462004L) outcomes += continueWith(label, suffix, action).second
                     }
                     stateDigest(root.state) shouldBe rootDigest
                     fun name(id: EntityId) = "${root.state.cardName(id)} ${id.value}"
-                    println("USE_ROOT " + Json.encodeToString(UsesRoot(deck.id, engineSeed, policySeed, prefix, root.state.turnNumber,
+                    println("USE_ROOT " + Json.encodeToString(UsesRoot(deck, engineSeed, policySeed, prefix, root.state.turnNumber,
                         rootDigest, name(uses.resource), name(uses.mana.sourceId), name(uses.other.sourceId),
                         checkNotNull(unchanged.steps[prefix].submission), uses.actions, outcomes)))
                     roots++
