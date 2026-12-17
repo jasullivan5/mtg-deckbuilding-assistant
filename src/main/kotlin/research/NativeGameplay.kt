@@ -265,7 +265,8 @@ internal class NativeGameplay(
     private val libraryReorderLimit: Int = 12,
     private val graveyardTargets: Boolean = false,
     private val optionDecisions: Boolean = false,
-    private val countedEscape: Boolean = false
+    private val countedEscape: Boolean = false,
+    private val nativeManaColor: Boolean = false
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -400,7 +401,7 @@ internal class NativeGameplay(
                     assignments = choices
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
-                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions)
+                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions, nativeManaColor)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()
@@ -440,7 +441,7 @@ internal class NativeGameplay(
                     candidates = emptyList() // Only focal choices contribute to branching.
                 } else {
                     val offer = candidates.pick(random)
-                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets, countedEscape)
+                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets, countedEscape, nativeManaColor)
                     val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
                         val started = System.nanoTime()
                         request.preference.retry(state, offer, sampled, candidates, random, metrics).also {

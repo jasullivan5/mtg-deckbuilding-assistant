@@ -134,3 +134,7 @@ node docs/evidence/model-c/summarize-commander-evaluation.cjs generated/commande
 ```
 
 The focused command passed 28 tests on application `c182f305c919ec564d15e5ee24cb497d6b1c4e02` and the same Argentum revision. The prepared native control compared identical combat states and observed four unblocked damage versus zero with the two blocks, one trade and one surviving blocker. The matched replay tests checked identical histories through the deployment transaction and repeated later blocks. Six legacy unopposed and commander-removal witnesses matched their original final-state digests at seed pair `312000/322000`. The full application suite, catalog-wide comparisons and hosted verification were unexecuted for this isolated headless change.
+
+## Controlled responses to resistance
+
+The follow-up compares native responses from shared Judith checkpoints and traces physical costs, token arrivals, and spending. It also resolved the historical Shambling Ghast observation by restoring native predefined tokens in the evaluator and completing the resulting single-color mana prompt. PR #128's recorded outcomes retain their original engine and application context. [Response study and reproduction](MODEL_C_RESISTANCE_RESPONSES.md)

@@ -1,0 +1,190 @@
+{
+  "studyRevision": "b7570713924cc9088530375cc60ccd97e0269ba5",
+  "engineRevision": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "treasure": {
+    "binding": "Shambling Ghast|front|script.triggeredAbilities[0]|script.triggeredAbilities[0].effect.modes[1].effect|CREATE_TOKEN",
+    "resolution": "e206 old=7e56591b24ae475a4846a2c9f3bb89a7c43487fee430f5cf75af7fdf312b8a4b restored=189b8bf3b1dc984095e64cf9f7f51bb21de8af3a2da8d42d2dd11ef7c6ea989f",
+    "activation": "e206 choices=[WHITE, BLUE, BLACK, RED, GREEN] added=1"
+  },
+  "budget": "roots=[DIRECT_REMOVAL, GHAST_DEATH_MODE] screeningSubmissions=7043 elapsedMs=23080 engine=0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "screening": [
+    "342000 903 TURN_LIMIT null [DIRECT_REMOVAL]",
+    "342001 884 TURN_LIMIT null [GHAST_DEATH_MODE]",
+    "342002 284 UNSUPPORTED_OFFER Turn face-up ({B}) []",
+    "342003 1121 TURN_LIMIT null []",
+    "342004 980 TURN_LIMIT null []",
+    "342005 876 TURN_LIMIT null []",
+    "342006 1022 TURN_LIMIT null []",
+    "342007 973 TURN_LIMIT null []"
+  ],
+  "packaged": [
+    {
+      "applicationRevision": "ddd3584b0969799c09884ba5c4509285ee0297df",
+      "engineRevision": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+      "engineImplementationSha256": "7f8bdcc7f994015af87a09e98a1d3ac533bebc8a93094638d0226eacbe68ffb0",
+      "policy": "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay",
+      "games": [
+        {
+          "engineSeed": 342000,
+          "policySeed": 352000,
+          "attempts": 100,
+          "stop": "UNSUPPORTED_OFFER",
+          "failure": "{T}, Sacrifice this permanent: Add one mana of any color",
+          "replayDigest": "a68e965ee929eacb1abea91bfc6125fefdbe7fb08b6a2f9373f9f015918bf006",
+          "treasureEvents": [
+            {
+              "submission": 98,
+              "type": "ZoneChangeEvent",
+              "id": "e203",
+              "zone": "Battlefield",
+              "sacrificed": false,
+              "newObject": {
+                "entityId": "e203",
+                "generation": 238
+              }
+            }
+          ]
+        },
+        {
+          "engineSeed": 342001,
+          "policySeed": 352001,
+          "attempts": 192,
+          "stop": "UNSUPPORTED_OFFER",
+          "failure": "{T}, Sacrifice this permanent: Add one mana of any color",
+          "replayDigest": "189b8bf3b1dc984095e64cf9f7f51bb21de8af3a2da8d42d2dd11ef7c6ea989f",
+          "treasureEvents": [
+            {
+              "submission": 192,
+              "type": "ZoneChangeEvent",
+              "id": "e206",
+              "zone": "Battlefield",
+              "sacrificed": false,
+              "newObject": {
+                "entityId": "e206",
+                "generation": 247
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "applicationRevision": "7299f11b273c1ab369f4f95d775e277e84524197",
+      "engineRevision": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+      "engineImplementationSha256": "7f8bdcc7f994015af87a09e98a1d3ac533bebc8a93094638d0226eacbe68ffb0",
+      "policy": "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color",
+      "games": [
+        {
+          "engineSeed": 342000,
+          "policySeed": 352000,
+          "attempts": 903,
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "replayDigest": "2ef420ada2c8ae879161a4887549e2e7bbd6cdda206a5a68cd492ccc59b479ff",
+          "treasureEvents": [
+            {
+              "submission": 98,
+              "type": "ZoneChangeEvent",
+              "id": "e203",
+              "zone": "Battlefield",
+              "sacrificed": false,
+              "newObject": {
+                "entityId": "e203",
+                "generation": 238
+              }
+            },
+            {
+              "submission": 101,
+              "type": "TappedEvent",
+              "id": "e203"
+            },
+            {
+              "submission": 101,
+              "type": "ZoneChangeEvent",
+              "id": "e203",
+              "zone": "Graveyard",
+              "sacrificed": true,
+              "newObject": {
+                "entityId": "e203",
+                "generation": 241
+              }
+            },
+            {
+              "submission": 102,
+              "type": "ManaAddedEvent",
+              "id": "e203",
+              "blue": 1
+            }
+          ]
+        },
+        {
+          "engineSeed": 342001,
+          "policySeed": 352001,
+          "attempts": 884,
+          "stop": "TURN_LIMIT",
+          "failure": null,
+          "replayDigest": "0de535682a261d9b98d8c2f97f8c62d2aa6dceb8353f2e573a28e235f9c120b3",
+          "treasureEvents": [
+            {
+              "submission": 192,
+              "type": "ZoneChangeEvent",
+              "id": "e206",
+              "zone": "Battlefield",
+              "sacrificed": false,
+              "newObject": {
+                "entityId": "e206",
+                "generation": 247
+              }
+            },
+            {
+              "submission": 193,
+              "type": "TappedEvent",
+              "id": "e206"
+            },
+            {
+              "submission": 193,
+              "type": "ZoneChangeEvent",
+              "id": "e206",
+              "zone": "Graveyard",
+              "sacrificed": true,
+              "newObject": {
+                "entityId": "e206",
+                "generation": 248
+              }
+            },
+            {
+              "submission": 194,
+              "type": "ManaAddedEvent",
+              "id": "e206",
+              "blue": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "roots": [
+    {"kind":"DIRECT_REMOVAL","engineSeed":342000,"policySeed":352000,"prefix":407,"turn":20,"step":"PRECOMBAT_MAIN","life":[40,40],"defender":"Horned Turtle (e150)","creature":null,"alternative":"Doom Blade (e61)","affordable":["Pass priority","Cast Goblin Piker","Cast Doom Blade","Cast Nested Shambler","{T}: Add {B}","{T}: Add {R}"],"nativeActions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e60","abilityId":"intrinsic_mana_B"},{"type":"CastSpell","playerId":"e0","cardId":"e61","targets":[{"type":"Permanent","entityId":"e150"}]},{"type":"PassPriority","playerId":"e0"}],"digest":"d4f54e3f8ffd2ce47571959c98697c195647ea53121cca8c11827a86946ad0d8",
+      "branches": [
+        {"arm":"unchanged","seed":352000,"stop":"TURN_LIMIT","failure":null,"submissions":496,"turn":41,"life":[44,37],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":null,"cardZone":"GRAVEYARD","losses":[],"resources":["448 spent 2 mana on Cast Doom Blade","448 Doom Blade e61 HAND->STACK sacrificed=false","450 Horned Turtle e150 BATTLEFIELD->GRAVEYARD sacrificed=false","450 Doom Blade e61 STACK->GRAVEYARD sacrificed=false","601 created Squirrel Token e209 alongside Nested Shambler e207","647 Squirrel Token e209 BATTLEFIELD->GRAVEYARD sacrificed=true"],"objectives":{"CREATURE_TOKENS":{"observed":1,"attributed":0,"inferred":1,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Nested Shambler":1},"examples":[{"objective":"CREATURE_TOKENS","submission":601,"turn":28,"amount":1,"source":"Nested Shambler","sourceId":"e88","resolutionId":"e207","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e209"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"2ef420ada2c8ae879161a4887549e2e7bbd6cdda206a5a68cd492ccc59b479ff"},
+        {"arm":"expend-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":5,"turn":20,"life":[40,40],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":null,"cardZone":"GRAVEYARD","losses":[],"resources":["408 spent 2 mana on Cast Doom Blade","408 Doom Blade e61 HAND->STACK sacrificed=false","410 Horned Turtle e150 BATTLEFIELD->GRAVEYARD sacrificed=false","410 Doom Blade e61 STACK->GRAVEYARD sacrificed=false"],"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"b853da7ffdd540b594c66d9bcfcf683d4c175c81698b85dd568e9a8b6dccbab1"},
+        {"arm":"expend","seed":452001,"stop":"TURN_LIMIT","failure":null,"submissions":529,"turn":41,"life":[43,26],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":null,"cardZone":"GRAVEYARD","losses":[],"resources":["408 spent 2 mana on Cast Doom Blade","408 Doom Blade e61 HAND->STACK sacrificed=false","410 Horned Turtle e150 BATTLEFIELD->GRAVEYARD sacrificed=false","410 Doom Blade e61 STACK->GRAVEYARD sacrificed=false","697 created Squirrel Token e211 alongside Nested Shambler e210","699 Squirrel Token e211 BATTLEFIELD->GRAVEYARD sacrificed=true","907 created Goat Token e220 alongside Woe Strider e219","914 Goat Token e220 BATTLEFIELD->GRAVEYARD sacrificed=true"],"objectives":{"CREATURE_TOKENS":{"observed":2,"attributed":0,"inferred":2,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Nested Shambler":1,"Woe Strider":1},"examples":[{"objective":"CREATURE_TOKENS","submission":697,"turn":32,"amount":1,"source":"Nested Shambler","sourceId":"e88","resolutionId":"e210","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e211"]},{"objective":"CREATURE_TOKENS","submission":907,"turn":40,"amount":1,"source":"Woe Strider","sourceId":"e90","resolutionId":"e219","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e220"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":5,"attributed":4,"inferred":0,"sourceOnly":1,"linkedFromTokenProduction":1,"sources":{"Impact Tremors":4,"Judith, the Scourge Diva":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":762,"turn":34,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e213","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":806,"turn":36,"amount":1,"source":"Judith, the Scourge Diva","sourceId":"e2","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":910,"turn":40,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e221","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","linkedProductionAt":907,"linkedToken":{"entityId":"e220","generation":362}},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":912,"turn":40,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e218","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":924,"turn":40,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e223","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"fc0cd731655a0e7c4c73d207e94438c72e794f2073276f2eed4c9d6d3093ef98"},
+        {"arm":"expend","seed":452002,"stop":"TURN_LIMIT","failure":null,"submissions":512,"turn":41,"life":[43,39],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":null,"cardZone":"GRAVEYARD","losses":[],"resources":["408 spent 2 mana on Cast Doom Blade","408 Doom Blade e61 HAND->STACK sacrificed=false","410 Horned Turtle e150 BATTLEFIELD->GRAVEYARD sacrificed=false","410 Doom Blade e61 STACK->GRAVEYARD sacrificed=false","589 created Squirrel Token e207 alongside Nested Shambler e206","630 Squirrel Token e207 BATTLEFIELD->GRAVEYARD sacrificed=true"],"objectives":{"CREATURE_TOKENS":{"observed":1,"attributed":0,"inferred":1,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Nested Shambler":1},"examples":[{"objective":"CREATURE_TOKENS","submission":589,"turn":28,"amount":1,"source":"Nested Shambler","sourceId":"e88","resolutionId":"e206","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e207"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":1,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":743,"turn":34,"amount":1,"source":null,"sourceId":null,"resolutionId":null,"evidence":"OBSERVATION_ONLY","sourceCardHasStructuralMatch":null,"nativeEffect":null}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"1c5e8549a11984e8b30130f0eec850df021a5545af1076949427a953c5bd4f7a"},
+        {"arm":"pass-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":1,"turn":20,"life":[40,40],"defenderZone":"BATTLEFIELD","defenderToughness":4,"creatureZone":null,"cardZone":"HAND","losses":[],"resources":[],"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"e8269361e24217b6c5b4f6b642fd9d0acfd9e09efa0587eaef34a0288a575012"},
+        {"arm":"pass","seed":452001,"stop":"TURN_LIMIT","failure":null,"submissions":548,"turn":41,"life":[48,30],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":null,"cardZone":"GRAVEYARD","losses":[],"resources":["410 spent 2 mana on Cast Doom Blade","410 Doom Blade e61 HAND->STACK sacrificed=false","412 Horned Turtle e150 BATTLEFIELD->GRAVEYARD sacrificed=false","412 Doom Blade e61 STACK->GRAVEYARD sacrificed=false","551 created Squirrel Token e208 alongside Nested Shambler e207","554 Squirrel Token e208 BATTLEFIELD->GRAVEYARD sacrificed=true","754 created Goblin Token e215 alongside Mogg War Marshal e214","799 created Goblin Token e220 alongside Mogg War Marshal e219","802 Goblin Token e220 BATTLEFIELD->GRAVEYARD sacrificed=true","803 Goblin Token e215 BATTLEFIELD->GRAVEYARD sacrificed=true","882 created Treasure e229 alongside Shambling Ghast e228","886 Treasure e229 BATTLEFIELD->GRAVEYARD sacrificed=true","887 mana from Treasure e229: 1","891 cast Goblin Piker using mana from e229"],"objectives":{"CREATURE_TOKENS":{"observed":3,"attributed":0,"inferred":3,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Nested Shambler":1,"Mogg War Marshal":2},"examples":[{"objective":"CREATURE_TOKENS","submission":551,"turn":26,"amount":1,"source":"Nested Shambler","sourceId":"e88","resolutionId":"e207","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e208"]},{"objective":"CREATURE_TOKENS","submission":754,"turn":34,"amount":1,"source":"Mogg War Marshal","sourceId":"e21","resolutionId":"e214","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e215"]},{"objective":"CREATURE_TOKENS","submission":799,"turn":36,"amount":1,"source":"Mogg War Marshal","sourceId":"e21","resolutionId":"e219","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e220"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":6,"attributed":6,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":2,"sources":{"Impact Tremors":6},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":756,"turn":34,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e216","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","linkedProductionAt":754,"linkedToken":{"entityId":"e215","generation":345}},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":758,"turn":34,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e213","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":809,"turn":36,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e221","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","linkedProductionAt":799,"linkedToken":{"entityId":"e220","generation":353}},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":867,"turn":38,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e225","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":874,"turn":38,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e226","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":895,"turn":38,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e230","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":1,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[{"objective":"OPPONENT_EXPLICIT_LIFE_LOSS","submission":613,"turn":28,"amount":1,"source":null,"sourceId":null,"resolutionId":null,"evidence":"OBSERVATION_ONLY","sourceCardHasStructuralMatch":null,"nativeEffect":null}],"omittedExamples":0}},"digest":"5ff7b6766ed84812ede8adb356af1b82b923cb9e6deda3a43b6936c04bd30147"},
+        {"arm":"pass","seed":452002,"stop":"TURN_LIMIT","failure":null,"submissions":521,"turn":41,"life":[45,31],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":null,"cardZone":"GRAVEYARD","losses":[],"resources":["419 damage Horned Turtle e150->Yahenni, Undying Partisan e22 1 combat=true","419 damage Yahenni, Undying Partisan e22->Horned Turtle e150 2 combat=true","446 spent 2 mana on Cast Doom Blade","446 Doom Blade e61 HAND->STACK sacrificed=false","452 Horned Turtle e150 BATTLEFIELD->GRAVEYARD sacrificed=false","452 Doom Blade e61 STACK->GRAVEYARD sacrificed=false","638 created Squirrel Token e209 alongside Nested Shambler e208","642 Squirrel Token e209 BATTLEFIELD->GRAVEYARD sacrificed=true"],"objectives":{"CREATURE_TOKENS":{"observed":1,"attributed":0,"inferred":1,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Nested Shambler":1},"examples":[{"objective":"CREATURE_TOKENS","submission":638,"turn":30,"amount":1,"source":"Nested Shambler","sourceId":"e88","resolutionId":"e208","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e209"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":6,"attributed":5,"inferred":0,"sourceOnly":1,"linkedFromTokenProduction":1,"sources":{"Impact Tremors":5,"Judith, the Scourge Diva":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":556,"turn":26,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e206","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":649,"turn":30,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e210","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","linkedProductionAt":638,"linkedToken":{"entityId":"e209","generation":319}},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":703,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e212","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":712,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e214","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":761,"turn":34,"amount":1,"source":"Judith, the Scourge Diva","sourceId":"e2","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":819,"turn":36,"amount":1,"source":"Impact Tremors","sourceId":"e5","resolutionId":"e219","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"ac599ad86da377bd62cba2dbbd4a690085023be98d48265281cde2747636d650"}
+      ]
+    },
+    {"kind":"GHAST_DEATH_MODE","engineSeed":342001,"policySeed":352001,"prefix":189,"turn":10,"step":"COMBAT_DAMAGE","life":[41,40],"defender":"Horned Turtle (e197)","creature":"Shambling Ghast (e41)","alternative":"Shambling Ghast death-trigger modes","affordable":["Target creature an opponent controls gets -1/-1 until end of turn.","Create a Treasure token."],"nativeActions":[{"type":"SubmitDecision","playerId":"e0","response":{"type":"OptionChosenResponse","decisionId":"r2","optionIndex":1}},{"type":"SubmitDecision","playerId":"e0","response":{"type":"OptionChosenResponse","decisionId":"r2","optionIndex":1}},{"type":"SubmitDecision","playerId":"e0","response":{"type":"OptionChosenResponse","decisionId":"r2","optionIndex":0}}],"digest":"69bf27a2c6e2262c6ce4cb9897d21a3e12869d9aec784b4be181292534d89e0f",
+      "branches": [
+        {"arm":"unchanged","seed":352001,"stop":"TURN_LIMIT","failure":null,"submissions":695,"turn":41,"life":[42,20],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":"GRAVEYARD","cardZone":null,"losses":[],"resources":["190 queued Shambling Ghast e205","192 created Treasure e206 alongside Shambling Ghast e205","192 resolved Shambling Ghast e205","193 Treasure e206 BATTLEFIELD->GRAVEYARD sacrificed=true","194 mana from Treasure e206: 1","226 Horned Turtle e197 BATTLEFIELD->GRAVEYARD sacrificed=false","307 created Goblin Token e208 alongside Dragon Fodder","307 created Goblin Token e209 alongside Dragon Fodder","354 damage Goblin Token e208->Player e1 1 combat=true","354 damage Goblin Token e209->Player e1 1 combat=true","397 Goblin Token e209 BATTLEFIELD->GRAVEYARD sacrificed=false","499 damage Goblin Token e208->Player e1 1 combat=true","592 damage Goblin Token e208->Player e1 1 combat=true","680 Goblin Token e208 BATTLEFIELD->GRAVEYARD sacrificed=false","863 created Eldrazi Scion Token e228 alongside Carrier Thrall e227","870 Eldrazi Scion Token e228 BATTLEFIELD->GRAVEYARD sacrificed=true"],"objectives":{"CREATURE_TOKENS":{"observed":3,"attributed":0,"inferred":3,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Dragon Fodder":2,"Carrier Thrall":1},"examples":[{"objective":"CREATURE_TOKENS","submission":307,"turn":16,"amount":2,"source":"Dragon Fodder","sourceId":"e65","resolutionId":"e65","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e208","e209"]},{"objective":"CREATURE_TOKENS","submission":863,"turn":40,"amount":1,"source":"Carrier Thrall","sourceId":"e89","resolutionId":"e227","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e228"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":9,"attributed":6,"inferred":0,"sourceOnly":3,"linkedFromTokenProduction":1,"sources":{"Impact Tremors":6,"Serrated Scorpion":2,"Goblin Bombardment":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":450,"turn":22,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e213","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":582,"turn":28,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e214","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":725,"turn":34,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e220","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":781,"turn":36,"amount":2,"source":"Serrated Scorpion","sourceId":"e28","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":785,"turn":36,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e222","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":865,"turn":40,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e229","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","linkedProductionAt":863,"linkedToken":{"entityId":"e228","generation":350}},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":867,"turn":40,"amount":1,"source":"Goblin Bombardment","sourceId":"e61","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":869,"turn":40,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e225","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":1,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[{"objective":"OPPONENT_EXPLICIT_LIFE_LOSS","submission":400,"turn":20,"amount":1,"source":null,"sourceId":null,"resolutionId":null,"evidence":"OBSERVATION_ONLY","sourceCardHasStructuralMatch":null,"nativeEffect":null}],"omittedExamples":0}},"digest":"0de535682a261d9b98d8c2f97f8c62d2aa6dceb8353f2e573a28e235f9c120b3"},
+        {"arm":"treasure-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":3,"turn":10,"life":[41,40],"defenderZone":"BATTLEFIELD","defenderToughness":4,"creatureZone":"GRAVEYARD","cardZone":null,"losses":[],"resources":["190 queued Shambling Ghast e205","192 created Treasure e206 alongside Shambling Ghast e205","192 resolved Shambling Ghast e205"],"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"189b8bf3b1dc984095e64cf9f7f51bb21de8af3a2da8d42d2dd11ef7c6ea989f"},
+        {"arm":"treasure","seed":452001,"stop":"TERMINAL","failure":null,"submissions":538,"turn":34,"life":[41,-2],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":"GRAVEYARD","cardZone":null,"losses":["e1/LIFE_ZERO"],"resources":["190 queued Shambling Ghast e205","192 created Treasure e206 alongside Shambling Ghast e205","192 resolved Shambling Ghast e205","199 Treasure e206 BATTLEFIELD->GRAVEYARD sacrificed=true","200 mana from Treasure e206: 1","268 created Goblin Token e208 alongside Goblin Instigator e207","310 created Goblin Token e209 alongside Dragon Fodder","310 created Goblin Token e210 alongside Dragon Fodder","320 damage Horned Turtle e197->Goblin Instigator e96 1 combat=true","320 damage Goblin Instigator e96->Horned Turtle e197 1 combat=true","320 damage Goblin Token e208->Player e1 1 combat=true","364 damage Horned Turtle e197->Goblin Token e208 1 combat=true","364 damage Goblin Token e208->Horned Turtle e197 1 combat=true","364 damage Goblin Token e209->Player e1 1 combat=true","364 damage Goblin Token e210->Player e1 1 combat=true","364 Goblin Token e208 BATTLEFIELD->GRAVEYARD sacrificed=false","396 Horned Turtle e197 BATTLEFIELD->GRAVEYARD sacrificed=false","454 damage Goblin Token e210->Player e1 2 combat=true","501 damage Goblin Token e209->Player e1 2 combat=true","501 damage Goblin Token e210->Player e1 2 combat=true","546 damage Goblin Token e209->Player e1 2 combat=true","546 damage Goblin Token e210->Player e1 2 combat=true","591 damage Goblin Token e209->Player e1 2 combat=true","635 damage Goblin Token e209->Player e1 2 combat=true","635 damage Goblin Token e210->Player e1 2 combat=true"],"objectives":{"CREATURE_TOKENS":{"observed":3,"attributed":0,"inferred":3,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Goblin Instigator":1,"Dragon Fodder":2},"examples":[{"objective":"CREATURE_TOKENS","submission":268,"turn":14,"amount":1,"source":"Goblin Instigator","sourceId":"e96","resolutionId":"e207","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e208"]},{"objective":"CREATURE_TOKENS","submission":310,"turn":16,"amount":2,"source":"Dragon Fodder","sourceId":"e65","resolutionId":"e65","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e209","e210"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":1,"attributed":1,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Impact Tremors":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":673,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e213","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"182a50b6e0a9056eb517960c43d6efd13a153bc56c33411b9ac11765e94b8571"},
+        {"arm":"treasure","seed":452002,"stop":"TURN_LIMIT","failure":null,"submissions":634,"turn":41,"life":[40,29],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":"GRAVEYARD","cardZone":null,"losses":[],"resources":["190 queued Shambling Ghast e205","192 created Treasure e206 alongside Shambling Ghast e205","192 resolved Shambling Ghast e205","193 Treasure e206 BATTLEFIELD->GRAVEYARD sacrificed=true","194 mana from Treasure e206: 1","226 Horned Turtle e197 BATTLEFIELD->GRAVEYARD sacrificed=false"],"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":3,"attributed":3,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Impact Tremors":3},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":497,"turn":26,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e208","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":626,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e209","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":631,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e210","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"10827c6f6a315304a8971214c172b158bb00893257986129b4226f270d8031ae"},
+        {"arm":"shrink-isolated","seed":null,"stop":"STACK_SETTLED","failure":null,"submissions":4,"turn":10,"life":[41,40],"defenderZone":"BATTLEFIELD","defenderToughness":3,"creatureZone":"GRAVEYARD","cardZone":null,"losses":[],"resources":["191 queued Shambling Ghast e205","193 resolved Shambling Ghast e205"],"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"ecf4ac7be7a02199aa45b6099fcb4d0ea4f950a610a0d236a419fdd78fa1edec"},
+        {"arm":"shrink","seed":452001,"stop":"TURN_LIMIT","failure":null,"submissions":650,"turn":41,"life":[37,30],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":"GRAVEYARD","cardZone":null,"losses":[],"resources":["191 queued Shambling Ghast e205","193 resolved Shambling Ghast e205","224 Horned Turtle e197 BATTLEFIELD->GRAVEYARD sacrificed=false"],"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":4,"attributed":0,"inferred":0,"sourceOnly":4,"linkedFromTokenProduction":0,"sources":{"Mogg Fanatic":1,"Serrated Scorpion":2,"Goblin Bombardment":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":566,"turn":29,"amount":1,"source":"Mogg Fanatic","sourceId":"e44","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":648,"turn":32,"amount":2,"source":"Serrated Scorpion","sourceId":"e28","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":742,"turn":36,"amount":1,"source":"Goblin Bombardment","sourceId":"e61","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"462b33c0e03ec81f24853ac45dc2dc8fe03fc675fdf8d0bdbe45dace59679176"},
+        {"arm":"shrink","seed":452002,"stop":"TURN_LIMIT","failure":null,"submissions":634,"turn":41,"life":[40,29],"defenderZone":"GRAVEYARD","defenderToughness":null,"creatureZone":"GRAVEYARD","cardZone":null,"losses":[],"resources":["191 queued Shambling Ghast e205","193 resolved Shambling Ghast e205","226 Horned Turtle e197 BATTLEFIELD->GRAVEYARD sacrificed=false"],"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":3,"attributed":3,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Impact Tremors":3},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":497,"turn":26,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e208","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":626,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e209","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":631,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e50","resolutionId":"e210","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"digest":"bd89e496002ab2713110df19f46c93fbe2724ca0e6949136336590a728f742ea"}
+      ]
+    }
+  ]
+}

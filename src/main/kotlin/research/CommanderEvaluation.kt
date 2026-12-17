@@ -2,6 +2,8 @@ package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.registry.CardRegistry
+import com.wingedsheep.mtg.sets.tokens.PredefinedTokens
+import com.wingedsheep.sdk.model.CardDefinition
 import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
@@ -118,15 +120,28 @@ internal fun commanderEvaluationCommand(
     out("Wrote $output (${report.cells.size} cells, ${report.cells.sumOf { it.games.size }} starts)")
 }
 
+internal fun commanderGameplayRequest(deck: EvaluationDeck, condition: EvaluationCondition, turns: Int, actions: Int) =
+    GameplayRequest(listOf(deck.library, CommanderPressure.shellLibrary(condition.pressure)), turns = turns, actions = actions,
+        variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
+
+internal fun commanderEvaluationServices(definitions: Iterable<CardDefinition>): EngineServices {
+    // Native predefined effects need templates even when the token cannot be in either deck.
+    // Deck definitions take precedence for shared names such as Mutavault.
+    val tokenTemplates = CardRegistry().apply { register(PredefinedTokens.allTokens) }
+    return EngineServices(CardRegistry(tokenTemplates).apply { register(definitions) })
+}
+
+internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure) =
+    NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
+        experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
+        graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true)
+
 internal fun evaluateCommanderDecks(
     catalog: Catalog, request: CommanderEvaluationRequest, revision: String
 ): CommanderEvaluationReport {
     val gameplay = request.decks.flatMap { deck ->
         request.conditions.map { condition ->
-            (deck to condition) to GameplayRequest(
-                listOf(deck.library, CommanderPressure.shellLibrary(condition.pressure)), turns = request.turns,
-                actions = request.actions, variant = GameplayVariant.EXTENDED,
-                commanders = listOf(deck.commander, CommanderPressure.shellCommander))
+            (deck to condition) to commanderGameplayRequest(deck, condition, request.turns, request.actions)
         }
     }.toMap()
     // Validate all configurations before spending any simulation budget.
@@ -149,12 +164,9 @@ internal fun evaluateCommanderDecks(
         }
         request.conditions.map { condition ->
             val key = deck to condition
-            val services = EngineServices(CardRegistry().apply { register(definitions.getValue(key)) })
+            val services = commanderEvaluationServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
-            val runner = NativeGameplay(services, gameplay.getValue(key), pressure::stage,
-                pressure::choose, expandedCompletions = true, experimentalBoundary = pressure::release,
-                deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true,
-                optionDecisions = true, countedEscape = true)
+            val runner = commanderGameplay(gameplay.getValue(key), services, pressure)
             val deadline = System.nanoTime() + request.secondsPerCell * 1_000_000_000L
             val games = mutableListOf<EvaluatedGame>()
             // Defer replay until this cell's sampling is done. Trace work is bounded by the selected
@@ -251,7 +263,7 @@ internal fun evaluateCommanderDecks(
         }
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
-        "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay", request, discovery,
+        "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color", request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells)
 }
 
