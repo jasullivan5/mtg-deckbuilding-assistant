@@ -16,7 +16,7 @@ import dev.mtg.assistant.research.*
 import dev.mtg.assistant.runCli
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
-import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.*
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.random.Random
@@ -60,6 +60,17 @@ class CommanderEvaluationTest : FunSpec({
             }
             for ((_, cells) in report.cells.groupBy { it.deck }) {
                 cells.map { it.games.single().replay?.opening }.distinct().size shouldBe 1
+            }
+            val historical = Path.of(System.getProperty("assistant.projectRoot"),
+                "docs/evidence/model-c/commander-evaluation-integrity-receipt.json")
+            val original = Json.parseToJsonElement(Files.readString(historical)).jsonObject.getValue("cells").jsonArray
+            for (cell in report.cells) {
+                val expected = original.map { it.jsonObject }.single {
+                    it.getValue("deck").jsonPrimitive.content == cell.deck &&
+                        it.getValue("condition").jsonObject.getValue("pressure").jsonPrimitive.content == cell.condition.pressure.name
+                }.getValue("games").jsonArray.first().jsonObject
+                cell.games.single().replay?.finalStateSha256 shouldBe expected.getValue("replayDigest").jsonPrimitive.content
+                cell.games.single().combat shouldBe null
             }
             val reference = report.cells.filter { it.deck == "krenko-reference" }.map { it.games.single() }
             check(reference[1].pressure.commanderDiedOnHit)
