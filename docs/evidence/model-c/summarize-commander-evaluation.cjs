@@ -3,7 +3,7 @@ const fs = require("node:fs");
 
 const [, , input, output, baseline] = process.argv;
 const report = JSON.parse(fs.readFileSync(input, "utf8"));
-assert(["commander-evaluation-v1", "commander-evaluation-v2"].includes(report.schema));
+assert(["commander-evaluation-v1", "commander-evaluation-v2", "commander-evaluation-v3"].includes(report.schema));
 const receipt = {
     schema: report.schema,
     applicationRevision: report.applicationRevision,

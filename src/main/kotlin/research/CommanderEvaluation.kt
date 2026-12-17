@@ -81,7 +81,7 @@ internal data class EvaluatedGame(
     val controlledSacrifices: Int, val createdTokenCombatDamage: Int, val uncertainCreatureTokenEntries: Int,
     val firstAffordableCommander: Int?, val affordableObjectiveSpells: Map<String, Int>,
     val commandCosts: List<Int>, val pressure: PressureObservation,
-    val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?
+    val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?, val combat: CombatObservation? = null
 )
 
 @Serializable
@@ -121,10 +121,14 @@ internal fun commanderEvaluationCommand(
 internal fun evaluateCommanderDecks(
     catalog: Catalog, request: CommanderEvaluationRequest, revision: String
 ): CommanderEvaluationReport {
-    val gameplay = request.decks.associateWith { deck ->
-        GameplayRequest(listOf(deck.library, CommanderPressure.shellLibrary), turns = request.turns, actions = request.actions,
-            variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
-    }
+    val gameplay = request.decks.flatMap { deck ->
+        request.conditions.map { condition ->
+            (deck to condition) to GameplayRequest(
+                listOf(deck.library, CommanderPressure.shellLibrary(condition.pressure)), turns = request.turns,
+                actions = request.actions, variant = GameplayVariant.EXTENDED,
+                commanders = listOf(deck.commander, CommanderPressure.shellCommander))
+        }
+    }.toMap()
     // Validate all configurations before spending any simulation budget.
     val definitions = gameplay.mapValues { (_, game) -> gameplayDefinitions(catalog, game) }
     val discovery = request.decks.flatMap { deck ->
@@ -143,10 +147,11 @@ internal fun evaluateCommanderDecks(
         val matches = discovery.filter { it.deck == deck.id }.associate { data ->
             data.objective to data.findings.filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
         }
-        val registry = CardRegistry().apply { register(definitions.getValue(deck)) }
         request.conditions.map { condition ->
-            val pressure = CommanderPressure(condition)
-            val runner = NativeGameplay(EngineServices(registry), gameplay.getValue(deck), pressure::stage,
+            val key = deck to condition
+            val services = EngineServices(CardRegistry().apply { register(definitions.getValue(key)) })
+            val pressure = CommanderPressure(condition, services)
+            val runner = NativeGameplay(services, gameplay.getValue(key), pressure::stage,
                 pressure::choose, expandedCompletions = true, experimentalBoundary = pressure::release,
                 deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true,
                 optionDecisions = true, countedEscape = true)
@@ -162,6 +167,7 @@ internal fun evaluateCommanderDecks(
                 val checkpoint = runner.checkpoint(opening, request.policySeed + sample, metrics, retain = true)
                 val (focal, opponent) = opening.players
                 val attribution = EvaluationAttribution(focal, opponent, matches)
+                val combat = if (condition.pressure.stagesDefenders) CombatObservationTracker(opening, pressure) else null
                 val available = sortedMapOf<String, Int>()
                 val matchedCards = matches.values.flatten().toSet()
                 val libraryReorders = mutableListOf<Int>()
@@ -171,6 +177,7 @@ internal fun evaluateCommanderDecks(
                 var commanderOffer: Int? = null
                 val commander = pressure.commander(opening)
                 val path = runner.advance(checkpoint, request.turns, deadline, metrics, observeOffers = { state, offers ->
+                    combat?.offers(state, offers)
                     if (state.priorityPlayerId == focal) for (offer in offers) {
                         val cast = offer.action as? CastSpell ?: continue
                         if (cast.cardId == commander && commanderOffer == null) commanderOffer = state.turnNumber
@@ -199,6 +206,7 @@ internal fun evaluateCommanderDecks(
                         if (release == null && pressure.canRelease(opening, state)) release = checkpoint.submissions
                     }
                     attribution.observe(checkpoint.submissions, row, before, state)
+                    combat?.observe(checkpoint.submissions, row, state)
                 })
                 if (sample < request.replaysPerCell) witnesses.add(opening to path)
                 val events = path.steps.flatMap(StepRecord::events)
@@ -225,7 +233,7 @@ internal fun evaluateCommanderDecks(
                     attribution.confirmedCreatureDeaths, attribution.ownSacrifices, attribution.tokenCombatDamage,
                     attribution.uncertainCreatureTokenEntries,
                     commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
-                    attribution.result(), null)
+                    attribution.result(), null, combat?.result(path.state))
             }
             for ((index, witness) in witnesses.withIndex()) {
                 val game = games[index]
@@ -242,7 +250,7 @@ internal fun evaluateCommanderDecks(
                 }, games)
         }
     }
-    return CommanderEvaluationReport("commander-evaluation-v2", revision, EngineBuild.revision, EngineBuild.implementationSha256,
+    return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
         "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay", request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells)
 }
