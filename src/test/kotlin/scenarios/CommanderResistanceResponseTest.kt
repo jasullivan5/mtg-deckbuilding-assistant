@@ -89,7 +89,8 @@ private fun label(state: GameState, id: EntityId) = "${state.cardName(id)} (${id
 private class ResponseObservations(
     private val root: GameplayCheckpoint, private val choice: ResponseChoice, matches: Map<EvaluationObjective, Set<String>>
 ) {
-    private val (focal, opponent) = root.start.players
+    private val focal = root.start.players.first()
+    private val opponent = root.start.players.last()
     private val attribution = EvaluationAttribution(focal, opponent, matches)
     private val watched = listOfNotNull(choice.defender, choice.creature, (choice.alternative as? CastSpell)?.cardId,
         (choice.alternative as? ActivateAbility)?.sourceId).toSet()
@@ -111,7 +112,7 @@ private class ResponseObservations(
                     after.projectedState.getController(event.entityId) == focal
                 ) {
                     created[event.entityId] = ref
-                    emit("created ${event.entityName} ${event.entityId.value} via ${(resolved as? AbilityResolvedEvent)?.let {
+                    emit("created ${event.entityName} ${event.entityId.value} alongside ${(resolved as? AbilityResolvedEvent)?.let {
                         "${it.sourceName} ${it.abilityEntityId?.value}"
                     } ?: (resolved as? ResolvedEvent)?.name ?: "unbound resolution"}")
                 }
@@ -136,7 +137,7 @@ private class ResponseObservations(
             is AbilityResolvedEvent -> if (event.sourceId in watched)
                 emit("resolved ${event.sourceName} ${event.abilityEntityId?.value}")
             is DamageDealtEvent -> if (event.sourceId in watched || event.targetId in watched ||
-                event.sourceId != null && event.sourceId in created && before.objectRef(event.sourceId) == created[event.sourceId])
+                event.sourceId?.let { created[it]?.let(before::isCurrentObject) } == true)
                 emit("damage ${event.sourceName} ${event.sourceId?.value}->${event.targetName} ${event.targetId.value} ${event.amount} combat=${event.isCombatDamage}")
             is PlayerLostEvent -> losses.add("${event.playerId.value}/${event.reason}")
             else -> Unit
@@ -195,7 +196,7 @@ class CommanderResistanceResponseTest : FunSpec({
             val cursor = runner.checkpoint(start, 352001, metrics, retain = true)
             val path = runner.advance(cursor, request.turns, Long.MAX_VALUE, metrics, checkpointAfterSubmissions = 192)
             path.steps[189].events.filterIsInstance<DecisionSubmittedEvent>().single().description
-                .contains("Create a Treasure token") shouldBe true
+                ?.contains("Create a Treasure token") shouldBe true
             val row = path.steps.last()
             val resolution = row.events.filterIsInstance<AbilityResolvedEvent>().single()
             resolution.sourceName shouldBe "Shambling Ghast"
@@ -219,8 +220,9 @@ class CommanderResistanceResponseTest : FunSpec({
         newState.getBattlefield().filter { newState.cardName(it) == "Treasure" } shouldBe listOf(treasure.entityId)
         newState.getEntity(treasure.entityId)?.has<TokenComponent>() shouldBe true
         val ghast = catalog.registry.requireCard("Shambling Ghast")
-        val outcomes = PathwayExtractor().extract(listOf(ghast)).eventOutcomes
-        check(outcomes.any { it.card == ghast.name && it.kind == OutcomeKind.CREATE_TOKEN })
+        val production = treasureProduction(PathwayExtractor().extract(listOf(ghast))).single()
+        check(production.outcomes.any { it.card == ghast.name && it.kind == OutcomeKind.CREATE_TOKEN })
+        println("RESISTANCE_TREASURE_FACT ${production.fact.id}")
         println("RESISTANCE_TREASURE ${treasure.entityId.value} old=${oldReplay.finalStateSha256} restored=${newReplay.finalStateSha256}")
     }
 
