@@ -69,7 +69,7 @@ const matches = (row, kind, predicate) => events(row, kind).some(predicate);
 const targetId = target => target?.entityId ?? target?.playerId;
 const sacrifice = (row, id) => matches(row, "PermanentsSacrificedEvent", event => event.permanentIds.includes(id));
 const outlet = row => events(row, "AbilityActivatedEvent").find(event => event.sourceName === "Goblin Bombardment");
-const dies = event => event.fromZone === "BATTLEFIELD" && event.toZone === "GRAVEYARD";
+const dies = event => event.fromZone === "Battlefield" && event.toZone === "Graveyard";
 const resolved = (row, ability) => !!ability?.abilityEntityId &&
     events(row, "AbilityResolvedEvent").length === 1 &&
     matches(row, "AbilityResolvedEvent", event => event.abilityEntityId === ability.abilityEntityId &&
@@ -84,7 +84,7 @@ const drain = (row, [focal, opponent]) =>
 function observe(root, branch) {
     const { token, pressureSpell } = root;
     const first = branch.actions[0];
-    const firstTarget = first?.costPayment?.sacrificedPermanents?.includes(token) ? targetId(first.targets[0]) : null;
+    const firstTarget = first?.costPayment?.sacrificedPermanents?.includes(token) ? targetId(first.targets?.[0]) : null;
     const sequences = [];
     const outcomes = [];
     const minted = branch.facts.find(row => sacrifice(row, token) &&
@@ -125,7 +125,7 @@ function observe(root, branch) {
                 outcomes.push("scion-paid-cast");
                 const arrival = branch.facts.find(later => later.at >= row.at &&
                     matches(later, "ResolvedEvent", event => event.entityId === cast.spellEntityId) &&
-                    matches(later, "ZoneChangeEvent", event => event.entityId === cast.spellEntityId && event.toZone === "BATTLEFIELD"));
+                    matches(later, "ZoneChangeEvent", event => event.entityId === cast.spellEntityId && event.toZone === "Battlefield"));
                 if (!arrival) continue;
                 outcomes.push("scion-paid-arrival");
                 sequences.push(`mana->${cast.cardName}:${cast.spellEntityId}`);
@@ -189,7 +189,7 @@ const comparison = roots.map(root => {
             event.spellEntityId === id && event.spentManaSourceIds?.includes(root.token));
         const arrived = branch => immediate(branch).some(row =>
             matches(row, "ResolvedEvent", event => event.entityId === id) &&
-            matches(row, "ZoneChangeEvent", event => event.entityId === id && event.toZone === "BATTLEFIELD"));
+            matches(row, "ZoneChangeEvent", event => event.entityId === id && event.toZone === "Battlefield"));
         if (!direct || !used || !arrived(mana)) return [];
         return [{
             spell: used.cardName, id,
@@ -202,9 +202,15 @@ const comparison = roots.map(root => {
     return { candidate: root.candidate, dose: root.dose, seed: root.seed, context: root.context, paymentPairs, methods };
 });
 
+function formatRoot({ local, completions, ordinary, ...root }) {
+    const methods = Object.entries({ local, completions, ordinary }).map(([name, { paths, ...metrics }]) =>
+        '      "' + name + '": ' + JSON.stringify(metrics).slice(0, -1) + ', "paths": [\n' +
+        paths.map(branch => "        " + JSON.stringify(branch)).join(",\n") + "\n      ]}");
+    return "    " + JSON.stringify(root).slice(0, -1) + ",\n" + methods.join(",\n") + "\n    }";
+}
 const receipt = JSON.stringify({ application, engine, summaries, comparison }, null, 2).slice(0, -2) +
     ',\n  "games": [\n' + games.map(game => "    " + JSON.stringify(game)).join(",\n") +
-    '\n  ],\n  "roots": [\n' + roots.map(root => "    " + JSON.stringify(root)).join(",\n") + '\n  ]\n}\n';
+    '\n  ],\n  "roots": [\n' + roots.map(formatRoot).join(",\n") + '\n  ]\n}\n';
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, receipt);
 for (const summary of summaries) console.log(JSON.stringify(summary));

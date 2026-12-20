@@ -1,0 +1,312 @@
+{
+  "application": "246d8eba2f8d407f1c9647fb13100bbf9cfc5e25",
+  "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "summaries": [
+    {
+      "candidate": "Carrier Thrall",
+      "dose": "PASSIVE",
+      "starts": 2,
+      "contexts": {
+        "AVAILABLE": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "OUTLET": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "MANA": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "COMPETING": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "MAIN_CAST": {
+          "games": 1,
+          "windows": 1,
+          "distinctTokensWithinGames": 1
+        },
+        "TIGHT_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "FUNDED_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "PRESSURE": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        }
+      },
+      "replacements": 3,
+      "replacementGames": 1,
+      "pressure": {
+        "releases": 0,
+        "casts": 0,
+        "hits": 0,
+        "kills": 0,
+        "preContactSacrifices": 0
+      },
+      "tokenOutletPayments": 3,
+      "tokenDeathDrains": 0,
+      "tokenCombatDamage": 0,
+      "bodyCombatDamage": 6,
+      "slotOutletDamage": 3,
+      "scionMana": 0,
+      "scionPaidCasts": 0,
+      "scionPaidGames": 0,
+      "horizon": 2,
+      "losses": [],
+      "incomplete": [],
+      "deferredPayments": 0,
+      "submissions": 1023,
+      "scanNs": 3037354700,
+      "opportunityNs": 3191700,
+      "enumerationNs": 1173204800,
+      "replayNs": 1740215900
+    },
+    {
+      "candidate": "Carrier Thrall",
+      "dose": "ONE",
+      "starts": 2,
+      "contexts": {
+        "AVAILABLE": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "OUTLET": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "MANA": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "COMPETING": {
+          "games": 1,
+          "windows": 5,
+          "distinctTokensWithinGames": 3
+        },
+        "MAIN_CAST": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "TIGHT_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "FUNDED_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "PRESSURE": {
+          "games": 1,
+          "windows": 1,
+          "distinctTokensWithinGames": 1
+        }
+      },
+      "replacements": 3,
+      "replacementGames": 1,
+      "pressure": {
+        "releases": 1,
+        "casts": 1,
+        "hits": 0,
+        "kills": 0,
+        "preContactSacrifices": 1
+      },
+      "tokenOutletPayments": 3,
+      "tokenDeathDrains": 0,
+      "tokenCombatDamage": 0,
+      "bodyCombatDamage": 6,
+      "slotOutletDamage": 3,
+      "scionMana": 0,
+      "scionPaidCasts": 0,
+      "scionPaidGames": 0,
+      "horizon": 2,
+      "losses": [],
+      "incomplete": [],
+      "deferredPayments": 0,
+      "submissions": 1028,
+      "scanNs": 1394568400,
+      "opportunityNs": 1827900,
+      "enumerationNs": 650735000,
+      "replayNs": 656063700
+    },
+    {
+      "candidate": "Doomed Dissenter",
+      "dose": "PASSIVE",
+      "starts": 2,
+      "contexts": {
+        "AVAILABLE": {
+          "games": 1,
+          "windows": 3,
+          "distinctTokensWithinGames": 3
+        },
+        "OUTLET": {
+          "games": 1,
+          "windows": 3,
+          "distinctTokensWithinGames": 3
+        },
+        "MANA": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "COMPETING": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "MAIN_CAST": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "TIGHT_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "FUNDED_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "PRESSURE": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        }
+      },
+      "replacements": 3,
+      "replacementGames": 1,
+      "pressure": {
+        "releases": 0,
+        "casts": 0,
+        "hits": 0,
+        "kills": 0,
+        "preContactSacrifices": 0
+      },
+      "tokenOutletPayments": 3,
+      "tokenDeathDrains": 0,
+      "tokenCombatDamage": 0,
+      "bodyCombatDamage": 3,
+      "slotOutletDamage": 2,
+      "scionMana": 0,
+      "scionPaidCasts": 0,
+      "scionPaidGames": 0,
+      "horizon": 2,
+      "losses": [],
+      "incomplete": [],
+      "deferredPayments": 0,
+      "submissions": 1013,
+      "scanNs": 1165694200,
+      "opportunityNs": 1197500,
+      "enumerationNs": 534711800,
+      "replayNs": 519905700
+    },
+    {
+      "candidate": "Doomed Dissenter",
+      "dose": "ONE",
+      "starts": 2,
+      "contexts": {
+        "AVAILABLE": {
+          "games": 1,
+          "windows": 7,
+          "distinctTokensWithinGames": 3
+        },
+        "OUTLET": {
+          "games": 1,
+          "windows": 7,
+          "distinctTokensWithinGames": 3
+        },
+        "MANA": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "COMPETING": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "MAIN_CAST": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "TIGHT_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "FUNDED_MAIN": {
+          "games": 0,
+          "windows": 0,
+          "distinctTokensWithinGames": 0
+        },
+        "PRESSURE": {
+          "games": 1,
+          "windows": 1,
+          "distinctTokensWithinGames": 1
+        }
+      },
+      "replacements": 3,
+      "replacementGames": 1,
+      "pressure": {
+        "releases": 1,
+        "casts": 1,
+        "hits": 1,
+        "kills": 0,
+        "preContactSacrifices": 0
+      },
+      "tokenOutletPayments": 3,
+      "tokenDeathDrains": 0,
+      "tokenCombatDamage": 0,
+      "bodyCombatDamage": 3,
+      "slotOutletDamage": 3,
+      "scionMana": 0,
+      "scionPaidCasts": 0,
+      "scionPaidGames": 0,
+      "horizon": 2,
+      "losses": [],
+      "incomplete": [],
+      "deferredPayments": 0,
+      "submissions": 1028,
+      "scanNs": 1135451700,
+      "opportunityNs": 1375200,
+      "enumerationNs": 498147700,
+      "replayNs": 517895200
+    }
+  ],
+  "comparison": [],
+  "games": [
+    {"dose":"PASSIVE","slot":{"candidate":"Carrier Thrall","seed":300000,"policySeed":310000,"firstHand":null,"firstOffer":null,"casts":["e20/14/2","e19/16/2","e23/22/2"],"paidMana":6,"deaths":[{"submission":256,"body":"e20","sacrifice":true,"trigger":"e59","resolution":258,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":308,"body":"e19","sacrifice":true,"trigger":"e63","resolution":310,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":449,"body":"e23","sacrifice":true,"trigger":"e67","resolution":451,"tokens":["e68"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":6,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":3,"scionMana":0,"resourceEvents":["256 paid e58 using e20","260 outlet e58 1 paid=e20","261 paid e61 using e60","308 paid e62 using e19","313 paid e65 using e64","449 paid e66 using e23","452 paid e69 using e68","454 outlet e69 1 paid=e68","456 outlet e66 1 paid=e23"],"stop":"TURN_LIMIT","failure":null,"finalLife":[19,15],"losses":[],"submissions":526,"digest":"6d87bf9bbe3f989d2497ce9002bab0572b6c32f9c325ce540c98f4e34ace33ab"},"opportunities":{"AVAILABLE":5,"MANA":5,"OUTLET":5,"COMPETING":5,"MAIN_CAST":1},"resourcesByContext":{"AVAILABLE":["e60","e64","e68"],"MANA":["e60","e64","e68"],"OUTLET":["e60","e64","e68"],"COMPETING":["e60","e64","e68"],"MAIN_CAST":["e60"]},"scionPaidCasts":[],"releasedAt":null,"pressureCastAt":null,"pressureTarget":null,"pressureDamage":0,"pressureKilled":false,"targetSacrificedBeforeContact":false,"deferredPayments":0,"scanNs":2299615700,"opportunityNs":2390900,"enumerationNs":826213100,"replayNs":1394121800},
+    {"dose":"PASSIVE","slot":{"candidate":"Carrier Thrall","seed":300001,"policySeed":310001,"firstHand":null,"firstOffer":null,"casts":["e25/14/2"],"paidMana":2,"deaths":[],"bodyCombat":6,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["303 combat e25 2","437 combat e25 2","489 combat e25 2"],"stop":"TURN_LIMIT","failure":null,"finalLife":[20,12],"losses":[],"submissions":497,"digest":"e180c4587685ace4cd3336766d86165d5b64019913d024c2261738093a6d1e16"},"opportunities":{},"resourcesByContext":{},"scionPaidCasts":[],"releasedAt":null,"pressureCastAt":null,"pressureTarget":null,"pressureDamage":0,"pressureKilled":false,"targetSacrificedBeforeContact":false,"deferredPayments":0,"scanNs":737739000,"opportunityNs":800800,"enumerationNs":346991700,"replayNs":346094100},
+    {"dose":"ONE","slot":{"candidate":"Carrier Thrall","seed":300000,"policySeed":310000,"firstHand":null,"firstOffer":null,"casts":["e20/14/2","e19/16/2","e23/22/2"],"paidMana":6,"deaths":[{"submission":256,"body":"e20","sacrifice":true,"trigger":"e59","resolution":258,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":313,"body":"e19","sacrifice":true,"trigger":"e63","resolution":315,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":454,"body":"e23","sacrifice":true,"trigger":"e67","resolution":456,"tokens":["e68"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":6,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":3,"scionMana":0,"resourceEvents":["256 paid e58 using e20","262 paid e61 using e60","268 outlet e58 1 paid=e20","313 paid e62 using e19","318 paid e65 using e64","454 paid e66 using e23","457 paid e69 using e68","459 outlet e69 1 paid=e68","461 outlet e66 1 paid=e23"],"stop":"TURN_LIMIT","failure":null,"finalLife":[19,15],"losses":[],"submissions":531,"digest":"46723a0260f7d3b81e998e65cb0a37cbfe43e8b5885f350db0b4aa73b3f68c2a"},"opportunities":{"AVAILABLE":5,"MANA":5,"OUTLET":5,"COMPETING":5,"PRESSURE":1},"resourcesByContext":{"AVAILABLE":["e60","e64","e68"],"MANA":["e60","e64","e68"],"OUTLET":["e60","e64","e68"],"COMPETING":["e60","e64","e68"],"PRESSURE":["e60"]},"scionPaidCasts":[],"releasedAt":258,"pressureCastAt":260,"pressureTarget":"e60","pressureDamage":0,"pressureKilled":false,"targetSacrificedBeforeContact":true,"deferredPayments":0,"scanNs":858094900,"opportunityNs":1276700,"enumerationNs":425782400,"replayNs":377338700},
+    {"dose":"ONE","slot":{"candidate":"Carrier Thrall","seed":300001,"policySeed":310001,"firstHand":null,"firstOffer":null,"casts":["e25/14/2"],"paidMana":2,"deaths":[],"bodyCombat":6,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["303 combat e25 2","437 combat e25 2","489 combat e25 2"],"stop":"TURN_LIMIT","failure":null,"finalLife":[20,12],"losses":[],"submissions":497,"digest":"e180c4587685ace4cd3336766d86165d5b64019913d024c2261738093a6d1e16"},"opportunities":{},"resourcesByContext":{},"scionPaidCasts":[],"releasedAt":null,"pressureCastAt":null,"pressureTarget":null,"pressureDamage":0,"pressureKilled":false,"targetSacrificedBeforeContact":false,"deferredPayments":0,"scanNs":536473500,"opportunityNs":551200,"enumerationNs":224952600,"replayNs":278725000},
+    {"dose":"PASSIVE","slot":{"candidate":"Doomed Dissenter","seed":300000,"policySeed":310000,"firstHand":null,"firstOffer":null,"casts":["e20/14/2","e19/16/2","e23/20/2"],"paidMana":6,"deaths":[{"submission":256,"body":"e20","sacrifice":true,"trigger":"e59","resolution":258,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":307,"body":"e19","sacrifice":true,"trigger":"e63","resolution":309,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":409,"body":"e23","sacrifice":true,"trigger":"e69","resolution":411,"tokens":["e70"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":6,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":2,"scionMana":0,"resourceEvents":["256 paid e58 using e20","259 paid e61 using e60","263 outlet e58 1 paid=e20","307 paid e62 using e19","310 paid e65 using e64","314 outlet e62 1 paid=e19","409 paid e68 using e23","412 paid e71 using e70"],"stop":"TURN_LIMIT","failure":null,"finalLife":[19,17],"losses":[],"submissions":516,"digest":"4ffd1465ac551c3f0ec397e59de7fd702e45734183bc67055cdc190efd0c222e"},"opportunities":{"AVAILABLE":3,"OUTLET":3},"resourcesByContext":{"AVAILABLE":["e60","e64","e70"],"OUTLET":["e60","e64","e70"]},"scionPaidCasts":[],"releasedAt":null,"pressureCastAt":null,"pressureTarget":null,"pressureDamage":0,"pressureKilled":false,"targetSacrificedBeforeContact":false,"deferredPayments":0,"scanNs":677390500,"opportunityNs":714900,"enumerationNs":314578200,"replayNs":290073800},
+    {"dose":"PASSIVE","slot":{"candidate":"Doomed Dissenter","seed":300001,"policySeed":310001,"firstHand":null,"firstOffer":null,"casts":["e25/14/2"],"paidMana":2,"deaths":[],"bodyCombat":3,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["303 combat e25 1","437 combat e25 1","489 combat e25 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[20,15],"losses":[],"submissions":497,"digest":"3b2168cb0d9acf9dcd3c82555e89ed0705dc0cb214da8b73902586c563f6e161"},"opportunities":{},"resourcesByContext":{},"scionPaidCasts":[],"releasedAt":null,"pressureCastAt":null,"pressureTarget":null,"pressureDamage":0,"pressureKilled":false,"targetSacrificedBeforeContact":false,"deferredPayments":0,"scanNs":488303700,"opportunityNs":482600,"enumerationNs":220133600,"replayNs":229831900},
+    {"dose":"ONE","slot":{"candidate":"Doomed Dissenter","seed":300000,"policySeed":310000,"firstHand":null,"firstOffer":null,"casts":["e20/14/2","e23/18/2","e19/24/2"],"paidMana":6,"deaths":[{"submission":256,"body":"e20","sacrifice":true,"trigger":"e59","resolution":258,"tokens":["e60"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":351,"body":"e23","sacrifice":true,"trigger":"e63","resolution":353,"tokens":["e64"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"},{"submission":502,"body":"e19","sacrifice":true,"trigger":"e69","resolution":504,"tokens":["e70"],"cutthroatTriggers":[],"cutthroatResolutions":[],"status":"PRODUCED"}],"bodyCombat":0,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":6,"tokenBombardmentPayments":3,"tokenDeathDrains":0,"outletDamage":3,"scionMana":0,"resourceEvents":["256 paid e58 using e20","259 paid e61 using e60","263 outlet e58 1 paid=e20","351 paid e62 using e23","358 paid e65 using e64","360 outlet e65 1 paid=e64","502 paid e68 using e19","508 paid e71 using e70","510 outlet e71 1 paid=e70"],"stop":"TURN_LIMIT","failure":null,"finalLife":[21,14],"losses":[],"submissions":531,"digest":"97767e86dd7f5e2b0a4242c9e2fe6ee370062dccf8151053a8baacf5572d52fc"},"opportunities":{"AVAILABLE":7,"OUTLET":7,"PRESSURE":1},"resourcesByContext":{"AVAILABLE":["e60","e64","e70"],"OUTLET":["e60","e64","e70"],"PRESSURE":["e64"]},"scionPaidCasts":[],"releasedAt":258,"pressureCastAt":355,"pressureTarget":"e64","pressureDamage":1,"pressureKilled":false,"targetSacrificedBeforeContact":false,"deferredPayments":0,"scanNs":615316700,"opportunityNs":934400,"enumerationNs":284135400,"replayNs":307320900},
+    {"dose":"ONE","slot":{"candidate":"Doomed Dissenter","seed":300001,"policySeed":310001,"firstHand":null,"firstOffer":null,"casts":["e25/14/2"],"paidMana":2,"deaths":[],"bodyCombat":3,"tokenCombat":0,"tappedEntries":0,"bombardmentPayments":0,"tokenBombardmentPayments":0,"tokenDeathDrains":0,"outletDamage":0,"scionMana":0,"resourceEvents":["303 combat e25 1","437 combat e25 1","489 combat e25 1"],"stop":"TURN_LIMIT","failure":null,"finalLife":[20,15],"losses":[],"submissions":497,"digest":"3b2168cb0d9acf9dcd3c82555e89ed0705dc0cb214da8b73902586c563f6e161"},"opportunities":{},"resourcesByContext":{},"scionPaidCasts":[],"releasedAt":null,"pressureCastAt":null,"pressureTarget":null,"pressureDamage":0,"pressureKilled":false,"targetSacrificedBeforeContact":false,"deferredPayments":0,"scanNs":520135000,"opportunityNs":440800,"enumerationNs":214012300,"replayNs":210574300}
+  ],
+  "roots": [
+
+  ]
+}
