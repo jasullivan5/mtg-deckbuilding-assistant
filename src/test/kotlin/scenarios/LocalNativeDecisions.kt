@@ -79,4 +79,3 @@ internal fun plainCasts(state: GameState, offers: List<LegalAction>): List<CastS
         ) return@flatMap emptyList()
         NativeSampling.targets(state, offer).orEmpty().map { cast.copy(targets = it) }
     }.distinct()
-

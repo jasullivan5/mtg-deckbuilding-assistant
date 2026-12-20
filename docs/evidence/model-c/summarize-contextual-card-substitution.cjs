@@ -212,4 +212,3 @@ for (const row of comparison) {
     console.log(JSON.stringify({ ...row, methods: Object.fromEntries(Object.entries(row.methods).map(([name, method]) =>
         [name, { ...method, firstChoices: method.firstChoices.length }])) }));
 }
-
