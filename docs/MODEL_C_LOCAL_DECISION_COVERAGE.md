@@ -48,3 +48,5 @@ $x = [xml](Get-Content (Get-ChildItem build/test-results/test -Filter '*LocalRes
 ```
 
 The receipt stores the exact actions, independent starting seeds, original and final state digests, per-path native observations and the prepared setup. To reconstruct a sampled suffix, its policy seed is `476000 + its zero-based position` in that root's sampled array.
+
+The [contextual substitution follow-up](MODEL_C_CONTEXTUAL_CARD_SUBSTITUTION.md) measures window incidence across matched deck histories and varies targets and completions in the stochastic reference.

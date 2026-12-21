@@ -9,7 +9,6 @@ import com.wingedsheep.engine.state.components.player.ManaPoolComponent
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
-import com.wingedsheep.sdk.scripting.AdditionalCostPayment
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.explorer.labNativeJson
 import dev.mtg.assistant.research.*
@@ -24,74 +23,12 @@ private const val localDepth = 8
 private const val castCap = 16
 
 private data class SpendChoice(val mana: ActivateAbility, val damage: List<ActivateAbility>, val pass: PassPriority)
-private data class LocalPath(val state: GameState, val rows: List<StepRecord> = emptyList()) {
-    val events get() = rows.flatMap(StepRecord::events)
-    val rejected get() = rows.lastOrNull()?.outcome is Outcome.Rejected
-}
-
-private class LocalNative(private val runner: NativeGameplay, private val start: Start) {
-    var submissions = 0
-        private set
-    var enumerations = 0
-        private set
-
-    fun offers(state: GameState): List<LegalAction> {
-        if (state.gameOver || state.pendingDecision != null || state.priorityPlayerId == null) return emptyList()
-        enumerations++
-        return runner.rootOffers(start.copy(state = state))
-    }
-
-    fun submit(path: LocalPath, action: GameAction): LocalPath {
-        check(path.rows.size < localDepth)
-        submissions++
-        val state = path.state
-        val result = runner.execute(state, action)
-        val row = StepRecord(state.turnNumber, state.step, "Local native submission", null, null, 0.0, action,
-            result.outcome, result.events)
-        return LocalPath(result.state, path.rows + row)
-    }
-
-    fun settle(path: LocalPath): LocalPath {
-        var current = path
-        while (!current.rejected && current.rows.size < localDepth && current.state.stack.isNotEmpty() &&
-            !current.state.gameOver && current.state.pendingDecision == null) {
-            val actor = current.state.priorityPlayerId ?: break
-            current = submit(current, PassPriority(actor))
-        }
-        return current
-    }
-}
-
 private fun localSpend(state: GameState, offers: List<LegalAction>, resource: EntityId): SpendChoice? {
-    val mana = offers.firstNotNullOfOrNull {
-        (it.action as? ActivateAbility)?.takeIf { ability ->
-            it.affordable && it.isManaAbility && !it.requiresManaColorChoice && ability.sourceId == resource
-        }
-    } ?: return null
+    val mana = resourceMana(offers, resource) ?: return null
     val pass = offers.firstNotNullOfOrNull { it.action as? PassPriority } ?: return null
-    val damage = offers.flatMap { offer ->
-        val action = offer.action as? ActivateAbility ?: return@flatMap emptyList()
-        val cost = offer.additionalCostInfo ?: return@flatMap emptyList()
-        if (!offer.affordable || state.cardName(action.sourceId) != "Goblin Bombardment" ||
-            cost.sacrificeCount != 1 || resource !in cost.validSacrificeTargets
-        ) return@flatMap emptyList()
-        NativeSampling.targets(state, offer).orEmpty().map {
-            action.copy(targets = it, costPayment = AdditionalCostPayment(sacrificedPermanents = listOf(resource)))
-        }
-    }
+    val damage = bombardmentChoices(state, offers, resource)
     return SpendChoice(mana, damage, pass).takeIf { damage.isNotEmpty() }
 }
-
-private fun plainCasts(state: GameState, offers: List<LegalAction>): List<CastSpell> =
-    offers.flatMap { offer ->
-        val cast = offer.action as? CastSpell ?: return@flatMap emptyList()
-        if (state.logicalZone(cast.cardId)?.zoneType != Zone.HAND || offer.additionalCostInfo != null ||
-            offer.targetRequirements != null || offer.hasXCost || offer.modalEnumeration != null ||
-            offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric || offer.hasHarmonize ||
-            offer.tapForPower || offer.requiresForage || offer.requiresDamageDistribution || offer.maxAdditionalManaForCounters != null
-        ) return@flatMap emptyList()
-        NativeSampling.targets(state, offer).orEmpty().map { cast.copy(targets = it) }
-    }.distinct()
 
 @Serializable
 private data class LocalEvidence(
@@ -184,7 +121,7 @@ class LocalResourceCoverageTest : FunSpec({
             val unchanged = runner.advance(root.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics())
             unchanged.steps shouldBe uninterrupted.steps
             stateDigest(unchanged.state) shouldBe stateDigest(uninterrupted.state)
-            val local = LocalNative(runner, start)
+            val local = LocalNative(runner, start, localDepth)
             val path = LocalPath(root.state)
             val localStart = System.nanoTime()
             val offers = local.offers(root.state)
@@ -273,7 +210,7 @@ class LocalResourceCoverageTest : FunSpec({
                     val actor = checkNotNull(state.priorityPlayerId)
                     for (id in state.controlledBattlefield(actor).filter { state.cardName(it) == "Eldrazi Scion Token" }.take(2)) {
                         val option = localSpend(state, offers, id) ?: continue
-                        val probe = LocalNative(runner, opening)
+                        val probe = LocalNative(runner, opening, localDepth)
                         val minted = probe.submit(LocalPath(state), option.mana)
                         if (!minted.rejected && minted.events.filterIsInstance<ManaAddedEvent>().any { it.sourceId == id } &&
                             plainCasts(minted.state, probe.offers(minted.state)).take(castCap).any { cast ->
@@ -315,7 +252,7 @@ class LocalResourceCoverageTest : FunSpec({
         // Artificial provisioning. The same prepared state is the immutable root of both controls.
         val prepared = natural.moveToZone(land, library, ZoneKey(actor, Zone.BATTLEFIELD))
         val preparedDigest = stateDigest(prepared)
-        val local = LocalNative(runner, start)
+        val local = LocalNative(runner, start, localDepth)
         val offers = local.offers(prepared)
         val spend = checkNotNull(localSpend(prepared, offers, scion))
         val spell = plainCasts(prepared, offers).single { it.cardId == EntityId("e28") }

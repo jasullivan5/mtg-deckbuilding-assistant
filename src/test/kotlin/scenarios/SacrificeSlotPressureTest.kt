@@ -23,25 +23,25 @@ private val tokenBySlot = linkedMapOf("Doomed Dissenter" to "Zombie Token", "Car
     "Nested Shambler" to "Squirrel Token")
 
 @Serializable
-private enum class TokenDose(val spell: String?) { PASSIVE(null), ONE("Geistflame"), TWO("Shock") }
+internal enum class TokenDose(val spell: String?) { PASSIVE(null), ONE("Geistflame"), TWO("Shock") }
 
-private fun stageTokenPressure(start: Start) = stagePressureCards(start,
+internal fun stageTokenPressure(start: Start) = stagePressureCards(start,
     listOf("Mountain" to Zone.BATTLEFIELD, "Geistflame" to Zone.EXILE, "Shock" to Zone.EXILE))
 
-private fun TokenDose.parked(start: Start) = spell?.let { name ->
+internal fun TokenDose.parked(start: Start) = spell?.let { name ->
     start.state.getZone(start.players.last(), Zone.EXILE).single { start.state.cardName(it) == name }
 }
 
 private fun targets(start: Start, state: GameState, token: String) =
     state.controlledBattlefield(start.players.first()).filter { state.cardName(it) == token }
 
-private fun TokenDose.canRelease(start: Start, state: GameState, token: String): Boolean {
+internal fun TokenDose.canRelease(start: Start, state: GameState, token: String): Boolean {
     val id = parked(start) ?: return false
     val visit = checkNotNull(start.state.objectRef(id))
     return !state.gameOver && state.isCurrentObject(visit) && targets(start, state, token).isNotEmpty()
 }
 
-private fun TokenDose.choose(start: Start, state: GameState, offers: List<LegalAction>, token: String): GameAction? {
+internal fun TokenDose.choose(start: Start, state: GameState, offers: List<LegalAction>, token: String): GameAction? {
     if (state.priorityPlayerId != start.players.last()) return null
     val id = parked(start)
     if (id != null && state.logicalZone(id)?.zoneType == Zone.HAND) {
@@ -51,6 +51,14 @@ private fun TokenDose.choose(start: Start, state: GameState, offers: List<LegalA
     }
     return passivePressureAction(offers)
 }
+
+internal fun tokenPressurePopulation(candidate: String) = slotPopulation(candidate).let {
+    it.copy(decks = listOf(it.decks.first(), List(26) { "Mountain" } + listOf("Geistflame", "Shock")))
+}
+
+internal fun TokenDose.release(start: Start, state: GameState, token: String) =
+    if (!canRelease(start, state, token)) state else state.moveToZone(checkNotNull(parked(start)),
+        ZoneKey(start.players.last(), Zone.EXILE), ZoneKey(start.players.last(), Zone.HAND))
 
 @Serializable
 private data class TargetAtCast(val id: String, val turn: Int, val toughness: Int?, val tapped: Boolean)
@@ -174,8 +182,7 @@ class SacrificeSlotPressureTest : FunSpec({
         var branchCount = 0
         for ((base, size) in listOf(300000L to 2, 301000L to 4, 302000L to 4)) {
             for ((candidate, token) in tokenBySlot.entries.let { if (base == 302000L) it.reversed() else it.toList() }) {
-                val request = slotPopulation(candidate).copy(
-                    decks = listOf(slotPopulation(candidate).decks.first(), List(26) { "Mountain" } + listOf("Geistflame", "Shock")))
+                val request = tokenPressurePopulation(candidate)
                 val services = EngineServices(CardRegistry().apply { register(gameplayDefinitions(catalog, request)) })
                 for (seed in base until base + size) {
                     val policy = seed + 10000
@@ -190,8 +197,7 @@ class SacrificeSlotPressureTest : FunSpec({
                                 dose.choose(start, state, offers, token)
                             },
                             expandedCompletions = true, experimentalBoundary = { start, state ->
-                                if (!dose.canRelease(start, state, token)) state else state.moveToZone(checkNotNull(dose.parked(start)),
-                                    ZoneKey(start.players.last(), Zone.EXILE), ZoneKey(start.players.last(), Zone.HAND))
+                                dose.release(start, state, token)
                             })
                         val start = native.start(seed)
                         val actor = start.players.first()
