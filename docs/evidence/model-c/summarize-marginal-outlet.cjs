@@ -70,7 +70,7 @@ const summary = [...groups.entries()].map(([key, group]) => {
     };
 });
 const witnessesCompact = { ...witness, paths: undefined };
-const receipt = JSON.stringify({ application, engine, summary, witness: witnessesCompact }, null, 2).slice(0, -4) +
+const receipt = JSON.stringify({ application, engine, summary, witness: witnessesCompact }, null, 2).slice(0, -6) +
     ',\n    "paths": [\n' + witness.paths.map(path => "      " + JSON.stringify(path)).join(",\n") +
     '\n    ]\n  },\n  "lanes": [\n' + lanes.map(lane => "    " + JSON.stringify(lane)).join(",\n") + "\n  ]\n}\n";
 assert.deepEqual(JSON.parse(receipt).witness.paths, witness.paths);
