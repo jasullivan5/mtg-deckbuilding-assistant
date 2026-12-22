@@ -1,0 +1,112 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const [input, output, application, engine] = process.argv.slice(2);
+assert.match(application, /^[a-f0-9]{40}$/);
+assert.match(engine, /^[a-f0-9]{40}$/);
+const xml = fs.readFileSync(input, "utf8");
+assert.match(xml, /<testsuite\b[^>]*failures="0"[^>]*errors="0"/);
+const lines = xml.split(/\r?\n/).map(line => line.replace(/^\s*<system-out><!\[CDATA\[/, "")
+    .replace(/\]\]><\/system-out>$/, ""));
+const tagged = key => lines.filter(line => line.startsWith(key + " ")).map(line => line.slice(key.length + 1));
+const [report] = tagged("CONVERSION_BROAD").map(JSON.parse);
+const [broadNs] = tagged("CONVERSION_TIME").map(Number);
+const roots = tagged("CONVERSION_ROOT").map(JSON.parse);
+assert.equal(report.engineRevision, engine);
+assert.equal(report.request.decks.length, 1);
+assert.equal(report.cells.length, 2);
+function tally(xs, key) {
+    const map = {};
+    for (const x of xs) {
+        const k = key(x);
+        map[k] = (map[k] ?? 0) + 1;
+    }
+    return map;
+}
+const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
+const occurrence = (xs, f) => xs.filter(f).length;
+const selected = x => x.selectedAt != null;
+const contributes = x => x.objectiveEvents?.length > 0;
+const response = x => {
+    const binding = x.responders ?? [];
+    const values = Array.isArray(binding) ? binding.filter(x => typeof x === "string") : Object.values(binding);
+    return values.includes("MATCH") ? "MATCH" : values.includes("UNKNOWN") ? "UNKNOWN" :
+        values.length ? "NO_MATCH" : "ABSENT";
+};
+
+const games = report.cells.flatMap(cell => cell.games.map(game => {
+    const { replay, ...compact } = game;
+    return { condition: cell.condition.pressure, ...compact, replayDigest: replay?.finalStateSha256 ?? null };
+}));
+const summary = report.cells.map(cell => {
+    const games = cell.games;
+    assert.equal(games.length, report.request.samples);
+    const instances = games.flatMap(g => g.sacrificeConversion.instances);
+    const checked = instances.filter(x => x.verifiedAtOpening);
+    const paid = instances.filter(selected);
+    const objectives = paid.flatMap(x => x.objectiveEvents ?? []);
+    assert.equal(sum(games, g => g.sacrificeConversion.probeAttempts), instances.length);
+    for (const x of instances) assert.ok(x.end !== "OPEN");
+    const flags = [...new Set(games.flatMap(g => Object.keys(g.sacrificeConversion.windows)))].sort();
+    return {
+        condition: cell.condition.pressure, games: games.length,
+        attempts: sum(games, g => g.attempts), stops: cell.stops,
+        incomplete: games.filter(g => !["TERMINAL", "TURN_LIMIT"].includes(g.stop))
+            .map(g => [g.engineSeed, g.stop, g.failure, g.attempts]),
+        opponentLosses: cell.opponentLosses, focalLosses: cell.focalLosses,
+        blocks: sum(games, g => g.combat?.windowsWithStagedBlock ?? 0),
+        windows: Object.fromEntries(flags.map(k => [k, {
+            games: occurrence(games, g => g.sacrificeConversion.windows[k] > 0),
+            count: sum(games, g => g.sacrificeConversion.windows[k] ?? 0),
+        }])),
+        gamesWithVerified: occurrence(games, g => g.sacrificeConversion.instances.some(x => x.verifiedAtOpening)),
+        gamesWithSelection: occurrence(games, g => g.sacrificeConversion.instances.some(selected)),
+        gamesWithContribution: occurrence(games, g => g.sacrificeConversion.instances.some(contributes)),
+        instances: instances.length, verified: checked.length,
+        probeBoundaries: tally(instances.filter(x => !x.verifiedAtOpening), x => x.probeFailure ?? "UNRESOLVED"),
+        persistent: occurrence(instances, x => (x.windows ?? 1) > 1),
+        repeatedWindows: sum(instances, x => (x.windows ?? 1) - 1),
+        recurringEpisodes: sum(games, g => {
+            const episodes = g.sacrificeConversion.instances;
+            return episodes.length - new Set(episodes.map(x => JSON.stringify([x.source, x.ability, x.payer]))).size;
+        }),
+        verifiedEnds: tally(checked, x => x.end),
+        verifiedSelected: occurrence(checked, selected),
+        rejected: sum(instances, x => x.rejected ?? 0),
+        selections: paid.length, activationOutcome: tally(paid, x => x.activationOutcome ?? "UNRESOLVED"),
+        contributing: occurrence(paid, contributes),
+        verifiedContributing: occurrence(checked, contributes),
+        responses: tally(instances, response),
+        selectedResponses: tally(paid, response),
+        downstreamPayments: sum(paid, x => x.downstreamPayments ?? 0),
+        objectiveAmounts: Object.fromEntries([...new Set(objectives.map(x => x.objective))].map(k =>
+            [k, sum(objectives.filter(x => x.objective === k), x => x.amount)])),
+        objectiveEvidence: tally(objectives, x => x.evidence),
+        observerNs: sum(games, g => g.sacrificeConversion.observerNs),
+    };
+});
+
+const rootSummary = roots.map(({ local, sampled, ...r }) => {
+    const summarize = paths => {
+        const episodes = paths.flatMap(path => path.receipt.instances).filter(selected);
+        return {
+            paths: paths.length, attempted: sum(paths, p => p.attempts),
+            selected: episodes.length, stops: tally(paths, p => p.stop),
+            outcomes: [...new Set(episodes.flatMap(x => (x.objectiveEvents ?? []).map(e => e.objective)))].sort(),
+            fizzle: occurrence(episodes, x => x.activationOutcome === "FIZZLED"),
+            contributing: occurrence(episodes, contributes),
+            downstream: sum(episodes, x => x.downstreamPayments ?? 0),
+            targets: [...new Set(episodes.map(x => JSON.stringify([x.source, x.payer, x.target ?? null])))].length,
+            probes: sum(paths, p => p.receipt.probeAttempts),
+        };
+    };
+    return { ...r, local: summarize(local), sampled: summarize(sampled) };
+});
+const { request, definitions, discovery, policy } = report;
+const receipt = JSON.stringify({ application, engine, broadNs, request, definitions, discovery, policy, summary, rootSummary }, null, 2)
+    .slice(0, -2) + ',\n  "games": [\n' + games.map(row => "    " + JSON.stringify(row)).join(",\n") +
+    '\n  ],\n  "roots": [\n' + roots.map(row => "    " + JSON.stringify(row)).join(",\n") + "\n  ]\n}\n";
+assert.equal(JSON.parse(receipt).games.length, games.length);
+fs.writeFileSync(output, receipt);
+for (const row of summary) console.log(JSON.stringify(row));
+for (const row of rootSummary) console.log(JSON.stringify(row));

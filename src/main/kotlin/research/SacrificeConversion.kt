@@ -92,7 +92,7 @@ internal class SacrificeRelationships(definitions: List<CardDefinition>) {
                 val condition = DeathPairConditions(subject = subject, token = token, owner = owner)
                 val key = SacrificeJoin(source, quote.action.abilityId.value, name, condition)
                 put(ref, joins.getOrPut(key) {
-                    val producer = producers[source to quote.action.abilityId]
+                    val producer = producers[source to quote.action.abilityId.value]
                     if (producer == null || owner == DeathOwner.ANY || subject == DeathSubject.ANY) Verdict.UNKNOWN
                     else {
                         val found = declarations.map { evaluateDeathInteraction(producer, it, condition).verdict }
@@ -142,7 +142,8 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
         endedAt = at
     }
 
-    fun offers(at: Int, state: GameState, offers: List<LegalAction>, runner: NativeGameplay): List<SacrificeQuote> {
+    fun offers(at: Int, state: GameState, offers: List<LegalAction>, runner: NativeGameplay,
+        verifyOpening: Boolean = true): List<SacrificeQuote> {
         if (state.priorityPlayerId != focal) return emptyList()
         val started = System.nanoTime()
         val board = state.controlledBattlefield(focal)
@@ -168,13 +169,16 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
                 old
             } else {
                 old?.close("RESPONSE_CHANGED", at)
-                val action = quote.completions().first()
-                probeAttempts++
-                val result = runner.execute(state, action)
-                val paid = result.events.any { it is ZoneChangeEvent && it.oldObject == quote.payer && it.wasSacrificed }
+                val result = if (verifyOpening) {
+                    probeAttempts++
+                    runner.execute(state, quote.completions().first())
+                } else null
+                val paid = result?.events?.any {
+                    it is ZoneChangeEvent && it.oldObject == quote.payer && it.wasSacrificed
+                } == true
                 SacrificeOpportunity(source, state.cardName(source.entityId), key.ability, quote.payer,
-                    state.cardName(quote.payer.entityId), responders, at, verifiedAtOpening = result.error == null && paid,
-                    probeFailure = result.error ?: "Native payment unconfirmed".takeUnless { paid }).also {
+                    state.cardName(quote.payer.entityId), responders, at, verifiedAtOpening = result != null && result.error == null && paid,
+                    probeFailure = result?.let { it.error ?: "Native payment unconfirmed".takeUnless { paid } }).also {
                     active[key] = it
                     instances += it
                 }

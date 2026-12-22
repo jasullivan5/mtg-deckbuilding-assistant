@@ -18,7 +18,7 @@ import java.nio.file.Path
 private val opportunityJson = Json(labNativeJson) { encodeDefaults = false }
 
 private data class OpportunitySite(val condition: EvaluationCondition, val seed: Long, val kind: String,
-    val checkpoint: GameplayCheckpoint)
+    val checkpoint: GameplayCheckpoint, val quote: SacrificeQuote)
 
 @Serializable
 private data class OpportunitySuffix(val label: String, val seed: Long?, val attempts: Int, val actions: List<GameAction>,
@@ -39,9 +39,8 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     val prefix = root.submissions
     val offers = runner.rootOffers(start.copy(state = root.state))
     val quotes = sacrificeQuotes(root.state, offers, focal)
-    val first = if (site.kind == "compatible responder") quotes.first {
-        scope.responses(root.state, focal, it, root.state.controlledBattlefield(focal)).values.any { result -> result == Verdict.MATCH }
-    } else quotes.first { it.targets.size > 1 }
+    val first = quotes.first { it.payer == site.quote.payer && it.action.sourceId == site.quote.action.sourceId &&
+        it.action.abilityId == site.quote.action.abilityId }
     // Hold the first source fixed while testing alternative targets and a distinct eligible payment.
     val related = quotes.filter { it.action.sourceId == first.action.sourceId && it.action.abilityId == first.action.abilityId }
     val targetChoices = first.completions()
@@ -55,9 +54,9 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     val alternateOutlet = quotes.firstOrNull { it.action.sourceId != first.action.sourceId && it.payer == first.payer }
         ?.completions()?.first()
     val actions = chosenTargets + listOfNotNull(alternatePayer, alternateOutlet) + PassPriority(focal)
-    val records = mutableListOf<Triple<String, Long?, Trajectory>>()
+    val records = mutableListOf<Pair<Long?, Trajectory>>()
     val local = LocalNative(runner, start, 12)
-    fun observer() = SacrificeConversionObserver(focal, scope).also { it.offers(prefix + 1, root.state, offers, runner) }
+    fun observer() = SacrificeConversionObserver(focal, scope).also { it.offers(prefix + 1, root.state, offers, runner, verifyOpening = false) }
     val exact = actions.mapIndexed { index, action ->
         val tracking = observer()
         val attribution = EvaluationAttribution(focal, opponent, matches)
@@ -84,7 +83,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
         }
         val failure = (path.rows.last().outcome as? Outcome.Rejected)?.reason?.message
         val record = Trajectory(stop, path.state, root.records + path.rows, root.first, failure, 0.0, null, null)
-        records += Triple("local", null, record)
+        records += null to record
         OpportunitySuffix("local ${index + 1}", null, path.rows.size, path.rows.mapNotNull(StepRecord::submission),
             stop, failure, stateDigest(path.state), tracking.result(prefix + path.rows.size))
     }
@@ -92,7 +91,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     val sampleMark = System.nanoTime()
     val ledger = GameplayMetrics()
     val sampled = buildList {
-        while (ledger.submitted < local.submissions) {
+        while (ledger.submitted < local.submissions && size < local.submissions + 6) {
             val suffix = 1_575_000L + size
             val fork = root.fork(suffix)
             val tracking = observer()
@@ -105,15 +104,14 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
                     tracking.observe(fork.submissions, row, before, after, attribution.realizedAt(fork.submissions))
                 })
             val rows = result.steps.drop(prefix).mapNotNull(StepRecord::submission)
-            if (rows.isEmpty()) break
-            records += Triple("ordinary", suffix, result)
+            records += suffix to result
             add(OpportunitySuffix("ordinary", suffix, rows.size, rows, result.stop, result.failure,
                 stateDigest(result.state), tracking.result(fork.submissions)))
         }
     }
     val sampleNs = System.nanoTime() - sampleMark
     val replayMark = System.nanoTime()
-    records.forEachIndexed { index, (_, suffix, result) ->
+    records.forEachIndexed { index, (suffix, result) ->
         runner.trace(start, result, index, site.seed, policy, prefix, BranchLineage(index, suffix)).replayed shouldBe true
     }
     println("CONVERSION_ROOT " + opportunityJson.encodeToString(OpportunityComparison(site.condition.pressure,
@@ -142,16 +140,19 @@ class CommanderSacrificeConversionTest : FunSpec({
                 condition, seed, checkpoint, state, quotes ->
             if (!pilot && state.turnNumber in 6..29 && state.stack.isEmpty() &&
                 checkpoint.submissions + 12 < request.actions) {
-                fun capture(kind: String) {
+                fun capture(kind: String, quote: SacrificeQuote?) {
+                    if (quote == null) return
                     val key = condition.pressure to kind
                     if (key in sites || sites.values.any { it.condition == condition && it.seed == seed &&
                             it.checkpoint.submissions == checkpoint.submissions }) return
-                    sites[key] = OpportunitySite(condition, seed, kind, checkpoint.capturePriority(state, seed, 0))
+                    sites[key] = OpportunitySite(condition, seed, kind, checkpoint.capturePriority(state, seed, 0), quote)
                 }
                 val focal = checkpoint.start.players.first()
-                if (quotes.any { scope.responses(state, focal, it, state.controlledBattlefield(focal)).values.any { v -> v == Verdict.MATCH } })
-                    capture("compatible responder")
-                if (quotes.any { it.targets.size > 1 }) capture("target alternatives")
+                val board = state.controlledBattlefield(focal)
+                capture("compatible responder", quotes.firstOrNull {
+                    Verdict.MATCH in scope.responses(state, focal, it, board).values
+                })
+                capture("target alternatives", quotes.firstOrNull { it.targets.size > 1 })
             }
         }
         val broadNs = System.nanoTime() - started
