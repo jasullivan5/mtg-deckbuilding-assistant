@@ -1,11 +1,13 @@
 package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
 import dev.mtg.assistant.discovery.*
 import dev.mtg.assistant.explorer.labNativeJson
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.nio.file.Files
@@ -32,7 +34,8 @@ internal data class CommanderEvaluationRequest(
     val turns: Int = 32,
     val actions: Int = 1400,
     val secondsPerCell: Int = 15,
-    val replaysPerCell: Int = 1
+    val replaysPerCell: Int = 1,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: Boolean = false
 ) {
     init {
         require(decks.size in 1..4 && decks.map { it.id }.distinct().size == decks.size) { "Supply 1–4 distinct deck ids." }
@@ -80,7 +83,8 @@ internal data class EvaluatedGame(
     val controlledSacrifices: Int, val createdTokenCombatDamage: Int, val uncertainCreatureTokenEntries: Int,
     val firstAffordableCommander: Int?, val affordableObjectiveSpells: Map<String, Int>,
     val commandCosts: List<Int>, val pressure: PressureObservation,
-    val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?, val combat: CombatObservation? = null
+    val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?, val combat: CombatObservation? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: SacrificeConversion? = null
 )
 
 @Serializable
@@ -127,7 +131,8 @@ internal fun commanderGameplay(request: GameplayRequest, services: EngineService
         graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true)
 
 internal fun evaluateCommanderDecks(
-    catalog: Catalog, request: CommanderEvaluationRequest, revision: String
+    catalog: Catalog, request: CommanderEvaluationRequest, revision: String,
+    opportunityBoundary: ((EvaluationCondition, Long, GameplayCheckpoint, GameState, List<SacrificeQuote>) -> Unit)? = null
 ): CommanderEvaluationReport {
     val gameplay = request.decks.flatMap { deck ->
         request.conditions.map { condition ->
@@ -152,6 +157,9 @@ internal fun evaluateCommanderDecks(
         val matches = discovery.filter { it.deck == deck.id }.associate { data ->
             data.objective to data.findings.filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
         }
+        val relationships = if (request.sacrificeConversion)
+            SacrificeRelationships((listOf(deck.commander) + deck.library).distinct().map(catalog.registry::requireCard))
+        else null
         request.conditions.map { condition ->
             val key = deck to condition
             val services = nativeResearchServices(definitions.getValue(key))
@@ -169,6 +177,7 @@ internal fun evaluateCommanderDecks(
                 val checkpoint = runner.checkpoint(opening, request.policySeed + sample, metrics, retain = true)
                 val (focal, opponent) = opening.players
                 val attribution = EvaluationAttribution(focal, opponent, matches)
+                val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
                 val combat = if (condition.pressure.stagesDefenders) CombatObservationTracker(opening, pressure) else null
                 val available = sortedMapOf<String, Int>()
                 val matchedCards = matches.values.flatten().toSet()
@@ -180,6 +189,9 @@ internal fun evaluateCommanderDecks(
                 val commander = pressure.commander(opening)
                 val path = runner.advance(checkpoint, request.turns, deadline, metrics, observeOffers = { state, offers ->
                     combat?.offers(state, offers)
+                    val quotes = conversion?.offers(checkpoint.submissions + 1, state, offers, runner)
+                    if (opportunityBoundary != null && !quotes.isNullOrEmpty())
+                        opportunityBoundary(condition, request.engineSeed + sample, checkpoint, state, quotes)
                     if (state.priorityPlayerId == focal) for (offer in offers) {
                         val cast = offer.action as? CastSpell ?: continue
                         if (cast.cardId == commander && commanderOffer == null) commanderOffer = state.turnNumber
@@ -208,6 +220,7 @@ internal fun evaluateCommanderDecks(
                         if (release == null && pressure.canRelease(opening, state)) release = checkpoint.submissions
                     }
                     attribution.observe(checkpoint.submissions, row, before, state)
+                    conversion?.observe(checkpoint.submissions, row, before, state, attribution.realizedAt(checkpoint.submissions))
                     combat?.observe(checkpoint.submissions, row, state)
                 })
                 if (sample < request.replaysPerCell) witnesses.add(opening to path)
@@ -235,7 +248,7 @@ internal fun evaluateCommanderDecks(
                     attribution.confirmedCreatureDeaths, attribution.ownSacrifices, attribution.tokenCombatDamage,
                     attribution.uncertainCreatureTokenEntries,
                     commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
-                    attribution.result(), null, combat?.result(path.state))
+                    attribution.result(), null, combat?.result(path.state), conversion?.result(checkpoint.submissions))
             }
             for ((index, witness) in witnesses.withIndex()) {
                 val game = games[index]

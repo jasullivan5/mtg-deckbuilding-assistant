@@ -167,6 +167,10 @@ internal class EvaluationAttribution(
         }
     }
 
+    fun realizedAt(submission: Int): List<Realization> = observations.values.flatMap { rows ->
+        rows.asReversed().takeWhile { it.submission == submission }
+    }
+
     fun result(): Map<EvaluationObjective, ObjectiveObservation> = matches.keys.associateWith { objective ->
         val receipts = observations[objective].orEmpty()
         val bound = receipts.filter { it.evidence != AttributionEvidence.OBSERVATION_ONLY }
