@@ -5,6 +5,7 @@ import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.components.player.ManaPoolComponent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.CardDefinition
 import com.wingedsheep.sdk.model.EntityId
@@ -72,7 +73,6 @@ internal fun judithPayments(state: GameState, offers: List<LegalAction>, focal: 
                 is ActivateAbility -> action.copy(targets = preferred, costPayment =
                     if (cost.costType == "SacrificeSelf") action.costPayment else payment(action.costPayment))
                 is CastSpell -> action.copy(targets = preferred, additionalCostPayment = payment(action.additionalCostPayment))
-                else -> error("Expected cast or activation")
             }
             add(JudithPayment(completed, payer))
         }
@@ -83,7 +83,8 @@ internal fun judithPayments(state: GameState, offers: List<LegalAction>, focal: 
 private data class JudithGameEvidence(val deck: String, val condition: EvaluationPressure, val seed: Long, val policy: Long,
     val attempts: Int, val accepted: Int, val deferrals: Int, val stop: String, val failure: String?, val turn: Int,
     val life: List<Int>, val digest: String, val losses: List<String>, val windows: Map<String, Int>,
-    val sacrifices: Int, val deaths: Int, val manaSpent: Int, val sacrificeMana: Int, val defenderBlocks: Int,
+    val sacrifices: Int, val deaths: Int, val manaSpent: Int, val sacrificeMana: Int, val combat: CombatObservation,
+    val candidateCasts: Int, val candidateActivations: Int,
     val objectives: Map<EvaluationObjective, ObjectiveObservation>, val elapsedNs: Long, val offerNs: Long, val replayNs: Long)
 
 private data class JudithStudyRoot(val kind: String, val checkpoint: GameplayCheckpoint, val option: GameAction)
@@ -106,6 +107,7 @@ private fun capabilityWindows(state: GameState, offers: List<LegalAction>, focal
     if (visible.any { it in capability.inputs }) add("INPUT_VISIBLE")
     if (spells.any { it in capability.inputs }) add("INPUT_OFFER")
     if (visibleOutlet) add("OUTLET_VISIBLE")
+    if (visible.any { it in capability.sacrificeSpells }) add("SACRIFICE_SPELL_VISIBLE")
     if (castOutlet) add("OUTLET_CAST_OFFER")
     if (outlet) add("OUTLET_ESTABLISHED")
     if (visible.any { it in capability.responders }) add("RESPONDER_VISIBLE")
@@ -119,7 +121,11 @@ private fun capabilityWindows(state: GameState, offers: List<LegalAction>, focal
     if (payments.isNotEmpty() && responder) add("PAIR_WITH_RESPONDER")
     if (outlet && bodies == 0) add("OUTLET_WITHOUT_BODY")
     if (outlet && bodies > 0 && !activationPayment) add("OUTLET_BODY_WITHOUT_PAIR")
-    if (bodies > 0 && !outlet && !visibleOutlet && !castOutlet && !spellPayment) add("BODY_WITHOUT_OUTLET_ACCESS")
+    if (bodies > 0 && !outlet && !visibleOutlet && !castOutlet && !spellPayment) {
+        add("BODY_WITHOUT_OUTLET_ACCESS")
+        if (state.activePlayerId == focal && state.stack.isEmpty() &&
+            state.step in listOf(Step.PRECOMBAT_MAIN, Step.POSTCOMBAT_MAIN)) add("MAIN_BODY_WITHOUT_OUTLET_ACCESS")
+    }
     if (bodies > 0 && !outlet && visibleOutlet && !castOutlet && !spellPayment) add("VISIBLE_OUTLET_WITHOUT_CAST")
     if (bodies > 0 && !outlet && spellPayment) add("SPELL_WITHOUT_STANDING_OUTLET")
 }
@@ -135,8 +141,8 @@ class JudithCapabilityStudyTest : FunSpec({
             "docs/evidence/model-c/commander-resistance-request.json")
         val fixture = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixtureFile))
         val original = fixture.decks.single { it.id == "judith-sacrifice" }
-        val modified = original.copy(id = "judith-spawning-pit",
-            library = original.library.map { if (it == "Goblin Piker") "Spawning Pit" else it })
+        val modified = original.copy(id = "judith-phyrexian-ghoul",
+            library = original.library.map { if (it == "Goblin Piker") "Phyrexian Ghoul" else it })
         val scope = discoveryPopulation(catalog, original.commander)
         val decks = if (pilot) listOf(original) else listOf(original, modified)
         val candidates = listOf("Goblin Piker", "Spawning Pit", "Phyrexian Ghoul").map(catalog.registry::requireCard)
@@ -146,8 +152,8 @@ class JudithCapabilityStudyTest : FunSpec({
             val row = checkNotNull(scope.byName[card.name])
             println("JUDITH_CANDIDATE " + labNativeJson.encodeToString(row))
         }
-        scope.byName.getValue("Spawning Pit").deck shouldBe Verdict.MATCH
-        declarations(catalog.registry.requireCard("Spawning Pit")).any {
+        scope.byName.getValue("Phyrexian Ghoul").deck shouldBe Verdict.MATCH
+        declarations(catalog.registry.requireCard("Phyrexian Ghoul")).any {
             it.kind == "outlet" && it.verdict == Verdict.MATCH
         } shouldBe true
         for (deck in decks) {
@@ -187,21 +193,27 @@ class JudithCapabilityStudyTest : FunSpec({
                                 val payments = judithPayments(state, offers, focal)
                                 val flags = capabilityWindows(state, offers, focal, capability, payments)
                                 flags.forEach(windows::count)
-                                if (!pilot && deck == original && state.turnNumber >= 6 && state.stack.isEmpty()) {
+                                if (!pilot && state.turnNumber >= 6 && state.stack.isEmpty() && cursor.submissions + 42 < request.actions) {
                                     fun candidate(kind: String, option: GameAction?) {
                                         if (kind in selected || kind in roots || option == null) return
                                         roots[kind] = JudithStudyRoot(kind, cursor.capturePriority(state, seed, 0), option)
                                     }
                                     val casts = plainCasts(state, offers)
-                                    if ("OUTLET_WITHOUT_BODY" in flags) candidate("input first", casts.firstOrNull {
-                                        state.cardName(it.cardId) in capability.inputs + capability.tokenMatches
-                                    })
-                                    if ("CREATURE_ESTABLISHED" in flags && "OUTLET_ESTABLISHED" !in flags &&
-                                        payments.isEmpty()) candidate("outlet first", casts.firstOrNull {
-                                        state.cardName(it.cardId) in capability.outlets
-                                    })
-                                    if ("SPELL_WITHOUT_STANDING_OUTLET" in flags) candidate("sacrifice spell substitute",
-                                        payments.firstOrNull { it.action is CastSpell }?.action)
+                                    if (deck == original) {
+                                        if ("OUTLET_WITHOUT_BODY" in flags) candidate("input first", casts.firstOrNull {
+                                            state.cardName(it.cardId) in capability.inputs + capability.tokenMatches
+                                        })
+                                        if ("CREATURE_ESTABLISHED" in flags && "OUTLET_ESTABLISHED" !in flags &&
+                                            payments.isEmpty()) candidate("outlet first", casts.firstOrNull {
+                                            state.cardName(it.cardId) in capability.outlets
+                                        })
+                                        if ("SPELL_WITHOUT_STANDING_OUTLET" in flags) candidate("sacrifice spell substitute",
+                                            payments.firstOrNull { it.action is CastSpell }?.action)
+                                    } else if ("CREATURE_ESTABLISHED" in flags && payments.isEmpty()) {
+                                        candidate("Ghoul first", casts.firstOrNull {
+                                            state.cardName(it.cardId) == "Phyrexian Ghoul"
+                                        })
+                                    }
                                 }
                             }
                         },
@@ -225,7 +237,11 @@ class JudithCapabilityStudyTest : FunSpec({
                         seed, policy, metrics.submitted, metrics.accepted, metrics.deferredAutoPay, path.stop, path.failure,
                         path.state.turnNumber, start.players.map(path.state::life), stateDigest(path.state), losses, windows,
                         attribution.ownSacrifices, attribution.confirmedCreatureDeaths, mana, sacrificeMana,
-                        combat.result(path.state).windowsWithStagedBlock, attribution.result(), elapsed, metrics.enumerationNs, replay)))
+                        combat.result(path.state),
+                        events.filterIsInstance<SpellCastEvent>().count { it.casterId == focal && it.cardName == "Phyrexian Ghoul" },
+                        events.filterIsInstance<AbilityActivatedEvent>().count {
+                            it.controllerId == focal && it.sourceName == "Phyrexian Ghoul"
+                        }, attribution.result(), elapsed, metrics.enumerationNs, replay)))
                     for ((kind, root) in roots) {
                         selected += kind
                         examineJudithRoot(root.kind, root.checkpoint, root.option, native, request, condition.pressure,
