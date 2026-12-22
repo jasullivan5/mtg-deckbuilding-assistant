@@ -23,14 +23,16 @@ const summary = roots.map(({ candidate, dose, context, rounds }) => {
     assert.equal(unique(rounds.map(row => row.planned)).length, 1);
     const byMethod = rounds.map(row => {
         const signatures = unique(row.paths.flatMap(path => path.observations.map(event => event.chain)));
-        const afterWarm = unique(row.paths.flatMap(path => path.observations
-            .filter(event => event.at > 6).map(event => event.chain)));
+        const observations = row.paths.flatMap(path => path.observations);
+        const warm = unique(observations.filter(event => event.at <= 6).map(event => event.chain));
+        const addedAfterWarm = signatures.filter(key => !warm.includes(key));
         return {
             method: row.method, planned: row.planned, attempts: row.attempts, accepted: row.accepted,
             warmup: row.warmup, elapsedNs: row.elapsedNs, replayNs: row.replayNs, offerNs: row.offerNs,
             processNs: row.processNs, allocationNs: row.allocationNs, selections: row.selections,
-            signatures, afterWarm,
-            deepest: Math.max(0, ...row.paths.flatMap(path => path.observations.map(event => event.stage))),
+            signatures, warm, addedAfterWarm,
+            deepest: Math.max(0, ...observations.map(event => event.stage)),
+            maxDepth: Math.max(...row.paths.map(path => path.actions.length)),
             losses: sum(row.paths, path => path.losses.length),
             stops: counts(row.paths.map(path => path.stop)),
             pendingStack: row.paths.filter(path => path.stack.length).length,
