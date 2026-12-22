@@ -15,24 +15,24 @@ import java.nio.file.Path
 import kotlin.random.Random
 
 private const val warmDepth = 6
-private const val depthCap = 42
+private const val depthCap = 144
 
 private data class Opening(val name: String, val actions: List<GameAction>)
 private data class ContinuationLane(val opening: Opening, val seed: Long, var cursor: GameplayCheckpoint,
     val contribution: ContinuationContribution, var result: Trajectory? = null)
 
 @Serializable
-private enum class Allocation { FIXED, RANDOM, ADAPTIVE }
+private enum class ContinuationAllocationArm { FIXED, RANDOM, ADAPTIVE }
 
 @Serializable
-private data class AllocationReceipt(val method: Allocation, val planned: Int, val attempts: Int, val accepted: Int,
+private data class AllocationReceipt(val method: ContinuationAllocationArm, val planned: Int, val attempts: Int, val accepted: Int,
     val warmup: Int, val offerNs: Long, val processNs: Long, val allocationNs: Long, val elapsedNs: Long,
     val replayNs: Long, val selections: Map<String, Int>, val paths: List<ContinuationReceipt>)
 
 @Serializable
 private data class ContinuationReceipt(val opening: String, val seed: Long, val actions: List<GameAction>,
     val rejectedAt: List<Int>, val warmDigest: String, val stop: String, val failure: String?, val digest: String,
-    val stack: List<EntityId>, val frontier: String?, val observations: List<ContributionObservation>,
+    val stack: List<EntityId>, val frontier: String?, val replacementPresent: Boolean, val observations: List<ContributionObservation>,
     val losses: List<EntityId>, val life: List<Int>)
 
 @Serializable
@@ -59,7 +59,7 @@ private fun openings(root: JsonObject, token: EntityId): List<Opening> {
     }
 }
 
-private fun allocate(method: Allocation, runner: NativeGameplay, request: GameplayRequest, root: GameplayCheckpoint,
+private fun allocate(method: ContinuationAllocationArm, runner: NativeGameplay, request: GameplayRequest, root: GameplayCheckpoint,
     token: EntityId, pressure: EntityId?, engineSeed: Long, policy: Long, choices: List<Opening>, replicates: Int,
     fixedDepth: Int): AllocationReceipt {
     val mark = System.nanoTime()
@@ -104,9 +104,9 @@ private fun allocate(method: Allocation, runner: NativeGameplay, request: Gamepl
         val live = lanes.filter { it.open() }
         if (live.isEmpty()) break
         val lane = when (method) {
-            Allocation.FIXED -> live.minBy { it.depth() }
-            Allocation.RANDOM -> live.random(random)
-            Allocation.ADAPTIVE -> {
+            ContinuationAllocationArm.FIXED -> live.minBy { it.depth() }
+            ContinuationAllocationArm.RANDOM -> live.random(random)
+            ContinuationAllocationArm.ADAPTIVE -> {
                 val mechanicallyOpen = if (bursts % 3 == 2) emptyList() else live.filter {
                     it.contribution.frontier(it.cursor.state) != null
                 }
@@ -134,7 +134,7 @@ private fun allocate(method: Allocation, runner: NativeGameplay, request: Gamepl
         ContinuationReceipt(lane.opening.name, lane.seed, rows.map { checkNotNull(it.submission) },
             rows.mapIndexedNotNull { at, row -> (at + 1).takeIf { row.outcome is Outcome.Rejected } },
             warmDigests[index], stop, result.failure, stateDigest(result.state), result.state.stack,
-            lane.contribution.frontier(result.state), lane.contribution.observations,
+            lane.contribution.frontier(result.state), result.state.isCurrentObject(visit), lane.contribution.observations,
             rows.flatMap { it.events }.filterIsInstance<PlayerLostEvent>().map { it.playerId },
             root.start.players.map(result.state::life))
     }
@@ -181,14 +181,20 @@ class AdaptiveContinuationTest : FunSpec({
             val choices = openings(old, token)
             val preparationNs = System.nanoTime() - started
             // Rotate method order across the three roots to reduce consistent warm-up order effects.
-            val order = Allocation.entries.drop(index) + Allocation.entries.take(index)
+            val order = ContinuationAllocationArm.entries.drop(index) + ContinuationAllocationArm.entries.take(index)
             val rounds = order.map { method ->
                 allocate(method, runner, request, root, token, pressure, engineSeed, policy, choices, if (pilot) 1 else 3,
-                    if (pilot) 12 else 18)
+                    if (pilot) 12 else 36)
             }.sortedBy { it.method }
             rounds.map { it.planned }.distinct().size shouldBe 1
             val fixed = rounds.first()
             for (round in rounds) {
+                if (context == "TIGHT_MAIN") {
+                    round.paths.filter { it.opening == "direct cast" }.forEach { it.rejectedAt shouldBe listOf(1) }
+                    round.paths.filter { it.opening == "mana then cast" }.forEach {
+                        check(it.observations.any { event -> event.chain == "Scion-paid outlet established" })
+                    }
+                }
                 round.paths.map { it.warmDigest } shouldBe fixed.paths.map { it.warmDigest }
                 round.paths.zip(fixed.paths).forEach { (lane, reference) ->
                     val shared = minOf(lane.actions.size, reference.actions.size)
