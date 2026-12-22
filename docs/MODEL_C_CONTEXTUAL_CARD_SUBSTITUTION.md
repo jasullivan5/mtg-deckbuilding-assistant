@@ -31,7 +31,7 @@ Replacement creation and a usable priority window occurred in 10 of 12 starts in
 | Thrall | Passive | 23 | 10 / 51 | 10 / 51 | 2 / 3 | 1 / 1 | 0 / 0 |
 | Thrall | One damage | 22 | 10 / 48 | 10 / 48 | 2 / 3 | 1 / 1 | 5 / 9 |
 | Dissenter | Passive | 21 | 10 / 54 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| Dissenter | One damage | 22 | 10 / 53 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Dissenter | One damage | 22 | 10 / 53 | 0 / 0 | 0 / 0 | 0 / 0 | 8 / 17 |
 
 **Thrall turned bodies into mana, including when they were about to take damage.** Ordinary trajectories generated 11 Scion mana in each condition. Three casts in three games per condition named a Scion as a spent-mana source. The three targeted Scions sacrificed before Geistflame could hit all made mana. Both Scions that took the hit died. Bombardment consumed 12 Scions in passive play and nine under pressure. Each cell had four Cutthroat drain resolutions attributable to replacement deaths. These counts describe realized uses under the sampled policy.
 
