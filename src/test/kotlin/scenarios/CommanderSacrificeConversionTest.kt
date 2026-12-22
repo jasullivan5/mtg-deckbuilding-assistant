@@ -14,6 +14,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.nio.file.Files
 import java.nio.file.Path
+import kotlin.random.Random
 
 private val opportunityJson = Json(labNativeJson) { encodeDefaults = false }
 
@@ -60,6 +61,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     val exact = actions.mapIndexed { index, action ->
         val tracking = observer()
         val attribution = EvaluationAttribution(focal, opponent, matches)
+        val completionRandom = Random(1_573_000L)
         var path = LocalPath(root.state)
         var next = action
         do {
@@ -69,10 +71,15 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
             val row = path.rows.last()
             attribution.observe(at, row, before, path.state)
             tracking.observe(at, row, before, path.state, attribution.realizedAt(at))
-            val priority = path.state.priorityPlayerId
-            if (path.rejected || path.state.stack.isEmpty() || path.state.pendingDecision != null ||
-                path.rows.size == 12 || priority == null || path.state.gameOver) break
-            next = PassPriority(priority)
+            if (path.rejected || path.rows.size == 12 || path.state.gameOver) break
+            val decision = path.state.pendingDecision
+            next = if (decision != null) {
+                NativeSampling.decision(decision, completionRandom, expanded = true, optionDecisions = true,
+                    nativeManaColor = true).action ?: break
+            } else {
+                if (path.state.stack.isEmpty()) break
+                PassPriority(path.state.priorityPlayerId ?: break)
+            }
         } while (true)
         val stop = when {
             path.rejected -> "REJECTED"
@@ -81,7 +88,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
             path.state.stack.isNotEmpty() -> "STACK_OPEN"
             else -> "ISOLATED"
         }
-        val failure = (path.rows.last().outcome as? Outcome.Rejected)?.reason?.message
+        val failure = (path.rows.last().outcome as? Outcome.Rejected)?.reason?.message ?: path.state.pendingDecision?.kind()
         val record = Trajectory(stop, path.state, root.records + path.rows, root.first, failure, 0.0, null, null)
         records += null to record
         OpportunitySuffix("local ${index + 1}", null, path.rows.size, path.rows.mapNotNull(StepRecord::submission),
