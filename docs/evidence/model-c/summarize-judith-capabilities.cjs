@@ -38,6 +38,8 @@ const summary = [...groups].map(([key, group]) => {
         ...Object.fromEntries(["attempts", "accepted", "deferrals", "sacrifices", "deaths", "manaSpent",
             "sacrificeMana", "candidateCasts", "candidateActivations", "elapsedNs", "offerNs", "replayNs"].map(key => [key, sum(group, row => row[key])])),
         defenderBlocks: sum(group, row => row.combat.windowsWithStagedBlock),
+        deployments: group.filter(row => row.combat.defendersDeployed > 0).length,
+        deathsInStagedHitTransactions: sum(group, row => row.combat.focalDeathsInStagedHitTransactions),
         combatDamage: sum(group, row => row.combat.focalCombatDamageToOpponent),
         horizons: group.filter(row => row.stop === "TURN_LIMIT").length,
         losses: group.filter(row => row.losses.length).map(row => [row.seed, row.losses]),

@@ -26,7 +26,7 @@ internal data class JudithDeclaration(val card: String, val path: String, val ki
     val prerequisites: List<String>)
 
 private data class JudithCapabilities(val outlets: Set<String>, val sacrificeSpells: Set<String>,
-    val responders: Set<String>, val inputs: Set<String>, val tokenMatches: Set<String>)
+    val responders: Set<String>, val selfSacrifices: Set<String>, val inputs: Set<String>, val tokenMatches: Set<String>)
 
 private fun declarations(card: CardDefinition): List<JudithDeclaration> {
     val walk = PathwayExtractor(inspectCardEntries = true).extract(listOf(card))
@@ -35,11 +35,16 @@ private fun declarations(card: CardDefinition): List<JudithDeclaration> {
         val route = when {
             producer.action.activatedIndex() != null && fact.costOrEffect == "ACTIVATION_COST" &&
                 producer.ability().activateFromZone == Zone.BATTLEFIELD ->
-                if (producer.ability().isManaAbility) "mana sacrifice" else "outlet"
+                when {
+                    producer.ability().isManaAbility -> "mana sacrifice"
+                    fact.cardEntry?.sourceCreatureAtArrival != null -> "source-only sacrifice"
+                    else -> "outlet"
+                }
             fact.costOrEffect == "CASTING_COST" -> "sacrifice spell"
             else -> return@mapNotNull null
         }
-        val verdict = fact.compatible(FactConstraints(creature = true, from = Zone.BATTLEFIELD,
+        val verdict = if (route == "source-only sacrifice" && fact.cardEntry?.sourceCreatureAtArrival == Verdict.NO_MATCH)
+            Verdict.NO_MATCH else fact.compatible(FactConstraints(creature = true, from = Zone.BATTLEFIELD,
             to = Zone.GRAVEYARD, sourceController = Controller.YOU))
         JudithDeclaration(card.name, fact.path, route, verdict, fact.prerequisites + fact.unresolved)
     }
@@ -110,6 +115,7 @@ private fun capabilityWindows(state: GameState, offers: List<LegalAction>, focal
     if (visible.any { it in capability.sacrificeSpells }) add("SACRIFICE_SPELL_VISIBLE")
     if (castOutlet) add("OUTLET_CAST_OFFER")
     if (outlet) add("OUTLET_ESTABLISHED")
+    if (board.any { it in capability.selfSacrifices }) add("SELF_SACRIFICE_ESTABLISHED")
     if (visible.any { it in capability.responders }) add("RESPONDER_VISIBLE")
     if (spells.any { it in capability.responders }) add("RESPONDER_CAST_OFFER")
     if (responder) add("RESPONDER_ESTABLISHED")
@@ -121,7 +127,7 @@ private fun capabilityWindows(state: GameState, offers: List<LegalAction>, focal
     if (payments.isNotEmpty() && responder) add("PAIR_WITH_RESPONDER")
     if (outlet && bodies == 0) add("OUTLET_WITHOUT_BODY")
     if (outlet && bodies > 0 && !activationPayment) add("OUTLET_BODY_WITHOUT_PAIR")
-    if (bodies > 0 && !outlet && !visibleOutlet && !castOutlet && !spellPayment) {
+    if (bodies > 0 && !outlet && !visibleOutlet && !castOutlet && payments.isEmpty()) {
         add("BODY_WITHOUT_OUTLET_ACCESS")
         if (state.activePlayerId == focal && state.stack.isEmpty() &&
             state.step in listOf(Step.PRECOMBAT_MAIN, Step.POSTCOMBAT_MAIN)) add("MAIN_BODY_WITHOUT_OUTLET_ACCESS")
@@ -166,7 +172,7 @@ class JudithCapabilityStudyTest : FunSpec({
             }
             fun cards(kind: String) = structural.filter { it.kind == kind && it.verdict == Verdict.MATCH }.map { it.card }.toSet()
             val capability = JudithCapabilities(cards("outlet"), cards("sacrifice spell"), cards("death response"),
-                definitions.filter { it.isCreature }.map { it.name }.toSet(), matches.getValue(EvaluationObjective.CREATURE_TOKENS))
+                cards("source-only sacrifice"), definitions.filter { it.isCreature }.map { it.name }.toSet(), matches.getValue(EvaluationObjective.CREATURE_TOKENS))
             println("JUDITH_STRUCTURE " + labNativeJson.encodeToString(mapOf(deck.id to structural)))
             for (condition in fixture.conditions) {
                 val request = commanderGameplayRequest(deck, condition, 32, 1350)

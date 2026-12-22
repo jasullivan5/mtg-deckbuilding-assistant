@@ -38,7 +38,10 @@ internal fun examineJudithRoot(kind: String, root: GameplayCheckpoint, option: G
         judithPayments(state, local.offers(state), focal)
     val before = payments(root.state)
     val after = payments(immediate.state)
-    val second = after.firstOrNull { it.action is ActivateAbility }?.let { local.settle(local.submit(immediate, it.action)) }
+    val available = after.filter { it.action is ActivateAbility }
+    val existing = root.state.controlledBattlefield(focal).toSet()
+    val second = (available.firstOrNull { it.payer in existing } ?: available.firstOrNull())
+        ?.let { local.settle(local.submit(immediate, it.action)) }
 
     val replay = mutableListOf<Pair<Long?, Trajectory>>()
     fun evidence(label: String, suffix: Long?, path: Trajectory, attribution: EvaluationAttribution): JudithBranchResult {
