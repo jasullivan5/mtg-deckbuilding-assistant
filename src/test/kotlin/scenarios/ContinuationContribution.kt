@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 internal data class ContributionObservation(val at: Int, val chain: String, val stage: Int, val detail: String)
 
-private data class PaidOutlet(val source: EntityId, val payer: EntityId, val target: EntityId, val chain: String,
+private data class PaidOutlet(val source: EntityId, val target: EntityId, val chain: String,
     val depth: Int)
 private data class LinkedDeath(val source: EntityId, val chain: String, val depth: Int)
 
@@ -111,7 +111,7 @@ internal class ContinuationContribution(
                 }
                 val depth = if (newOutlet != null) 4 else if (pressureSurvived) 2 else 1
                 if (newOutlet != null) usedOutlets += newOutlet
-                activations[usedId] = PaidOutlet(used.sourceId, payer, target, chain, depth)
+                activations[usedId] = PaidOutlet(used.sourceId, target, chain, depth)
                 record("$chain activation", depth, "$payer paid $usedId from ${used.sourceId}, targeting $target")
                 if (deaths.size == 1 && deaths.single().entityId == payer) {
                     for (trigger in triggers.filter { it.sourceName == "Zulaport Cutthroat" }) {
