@@ -1,0 +1,915 @@
+{
+  "application": "998f05f3c7f0c88113534e2441211d3b816505f6",
+  "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "summary": [
+    {
+      "candidate": "Carrier Thrall",
+      "dose": "PASSIVE",
+      "context": "TIGHT_MAIN",
+      "methods": [
+        {
+          "method": "FIXED",
+          "planned": 73,
+          "attempts": 73,
+          "accepted": 72,
+          "warmup": 37,
+          "elapsedNs": 227552000,
+          "replayNs": 1360687900,
+          "offerNs": 57632500,
+          "processNs": 70687000,
+          "allocationNs": 182700,
+          "selections": {
+            "other": 5,
+            "new outlet": 1
+          },
+          "signatures": [
+            "Scion mana",
+            "Scion-paid outlet cast",
+            "Scion-paid outlet established",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "warm": [
+            "Scion mana",
+            "Scion-paid outlet cast",
+            "Scion-paid outlet established",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "addedAfterWarm": [],
+          "deepest": 3,
+          "maxDepth": 12,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 6,
+            "REJECTED": 1
+          },
+          "pendingStack": 0,
+          "linkedFrontier": {
+            "none": 6,
+            "new outlet": 1
+          },
+          "perOpening": {
+            "direct cast": {
+              "paths": 1,
+              "attempts": 1,
+              "observationsInPaths": {}
+            },
+            "mana": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1
+              }
+            },
+            "mana then cast": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "Scion-paid outlet cast": 1,
+                "Scion-paid outlet established": 1
+              }
+            },
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            }
+          },
+          "missed": []
+        },
+        {
+          "method": "RANDOM",
+          "planned": 73,
+          "attempts": 73,
+          "accepted": 72,
+          "warmup": 37,
+          "elapsedNs": 127545100,
+          "replayNs": 1035226900,
+          "offerNs": 53885400,
+          "processNs": 44623800,
+          "allocationNs": 152900,
+          "selections": {
+            "other": 6
+          },
+          "signatures": [
+            "Scion mana",
+            "Scion-paid outlet cast",
+            "Scion-paid outlet established",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "warm": [
+            "Scion mana",
+            "Scion-paid outlet cast",
+            "Scion-paid outlet established",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "addedAfterWarm": [],
+          "deepest": 3,
+          "maxDepth": 18,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 6,
+            "REJECTED": 1
+          },
+          "pendingStack": 0,
+          "linkedFrontier": {
+            "none": 6,
+            "new outlet": 1
+          },
+          "perOpening": {
+            "direct cast": {
+              "paths": 1,
+              "attempts": 1,
+              "observationsInPaths": {}
+            },
+            "mana": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1
+              }
+            },
+            "mana then cast": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "Scion-paid outlet cast": 1,
+                "Scion-paid outlet established": 1
+              }
+            },
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 18,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 18,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            }
+          },
+          "missed": []
+        },
+        {
+          "method": "ADAPTIVE",
+          "planned": 73,
+          "attempts": 73,
+          "accepted": 72,
+          "warmup": 37,
+          "elapsedNs": 131059800,
+          "replayNs": 957057600,
+          "offerNs": 52969800,
+          "processNs": 47541100,
+          "allocationNs": 133800,
+          "selections": {
+            "new outlet": 4,
+            "other": 2
+          },
+          "signatures": [
+            "Scion mana",
+            "Scion-paid outlet cast",
+            "Scion-paid outlet established",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "warm": [
+            "Scion mana",
+            "Scion-paid outlet cast",
+            "Scion-paid outlet established",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "addedAfterWarm": [],
+          "deepest": 3,
+          "maxDepth": 30,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 6,
+            "REJECTED": 1
+          },
+          "pendingStack": 0,
+          "linkedFrontier": {
+            "none": 6,
+            "new outlet": 1
+          },
+          "perOpening": {
+            "direct cast": {
+              "paths": 1,
+              "attempts": 1,
+              "observationsInPaths": {}
+            },
+            "mana": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1
+              }
+            },
+            "mana then cast": {
+              "paths": 1,
+              "attempts": 30,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "Scion-paid outlet cast": 1,
+                "Scion-paid outlet established": 1
+              }
+            },
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            }
+          },
+          "missed": []
+        }
+      ]
+    },
+    {
+      "candidate": "Carrier Thrall",
+      "dose": "ONE",
+      "context": "PRESSURE",
+      "methods": [
+        {
+          "method": "FIXED",
+          "planned": 60,
+          "attempts": 60,
+          "accepted": 60,
+          "warmup": 30,
+          "elapsedNs": 136064500,
+          "replayNs": 862078200,
+          "offerNs": 45150200,
+          "processNs": 59603600,
+          "allocationNs": 67300,
+          "selections": {
+            "linked stack": 4,
+            "other": 1
+          },
+          "signatures": [
+            "Scion mana",
+            "pressure fizzle",
+            "pressure kill",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "warm": [
+            "Scion mana",
+            "pressure kill",
+            "replacement outlet activation"
+          ],
+          "addedAfterWarm": [
+            "pressure fizzle",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "deepest": 2,
+          "maxDepth": 12,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 5
+          },
+          "pendingStack": 5,
+          "linkedFrontier": {
+            "floating source mana": 2,
+            "none": 1,
+            "linked stack": 2
+          },
+          "perOpening": {
+            "mana": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "pressure fizzle": 1
+              }
+            },
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "pressure fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "pressure kill": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            }
+          },
+          "missed": []
+        },
+        {
+          "method": "RANDOM",
+          "planned": 60,
+          "attempts": 60,
+          "accepted": 60,
+          "warmup": 30,
+          "elapsedNs": 149337300,
+          "replayNs": 1048259100,
+          "offerNs": 45606600,
+          "processNs": 73173400,
+          "allocationNs": 128200,
+          "selections": {
+            "linked stack": 3,
+            "other": 1,
+            "floating source mana": 1
+          },
+          "signatures": [
+            "Scion mana",
+            "pressure fizzle",
+            "pressure kill",
+            "replacement outlet activation",
+            "replacement outlet opponent damage"
+          ],
+          "warm": [
+            "Scion mana",
+            "pressure kill",
+            "replacement outlet activation"
+          ],
+          "addedAfterWarm": [
+            "pressure fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "deepest": 2,
+          "maxDepth": 18,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 5
+          },
+          "pendingStack": 5,
+          "linkedFrontier": {
+            "floating source mana": 2,
+            "none": 1,
+            "linked stack": 2
+          },
+          "perOpening": {
+            "mana": {
+              "paths": 1,
+              "attempts": 18,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "pressure fizzle": 1
+              }
+            },
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "pressure fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "pressure kill": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "replacement outlet activation": 1
+              }
+            }
+          },
+          "missed": [
+            "replacement outlet fizzle"
+          ]
+        },
+        {
+          "method": "ADAPTIVE",
+          "planned": 60,
+          "attempts": 60,
+          "accepted": 60,
+          "warmup": 30,
+          "elapsedNs": 114580300,
+          "replayNs": 861612700,
+          "offerNs": 37446500,
+          "processNs": 48906200,
+          "allocationNs": 235400,
+          "selections": {
+            "linked stack": 5
+          },
+          "signatures": [
+            "Scion mana",
+            "pressure fizzle",
+            "pressure kill",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "warm": [
+            "Scion mana",
+            "pressure kill",
+            "replacement outlet activation"
+          ],
+          "addedAfterWarm": [
+            "pressure fizzle",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage"
+          ],
+          "deepest": 2,
+          "maxDepth": 18,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 5
+          },
+          "pendingStack": 5,
+          "linkedFrontier": {
+            "floating source mana": 2,
+            "none": 2,
+            "linked stack": 1
+          },
+          "perOpening": {
+            "mana": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "pressure fizzle": 1
+              }
+            },
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "Scion mana": 1,
+                "pressure fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "pressure kill": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 18,
+              "observationsInPaths": {
+                "pressure fizzle": 1,
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            }
+          },
+          "missed": []
+        }
+      ]
+    },
+    {
+      "candidate": "Doomed Dissenter",
+      "dose": "ONE",
+      "context": "PRESSURE",
+      "methods": [
+        {
+          "method": "FIXED",
+          "planned": 48,
+          "attempts": 48,
+          "accepted": 48,
+          "warmup": 24,
+          "elapsedNs": 90012600,
+          "replayNs": 651795200,
+          "offerNs": 28443400,
+          "processNs": 38143800,
+          "allocationNs": 60300,
+          "selections": {
+            "linked stack": 3,
+            "other": 1
+          },
+          "signatures": [
+            "pressure survival",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "retained Zombie activation",
+            "retained Zombie fizzle"
+          ],
+          "warm": [
+            "pressure survival",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "retained Zombie activation",
+            "retained Zombie fizzle"
+          ],
+          "addedAfterWarm": [],
+          "deepest": 3,
+          "maxDepth": 12,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 4
+          },
+          "pendingStack": 4,
+          "linkedFrontier": {
+            "linked stack": 3,
+            "none": 1
+          },
+          "perOpening": {
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "pressure survival": 1,
+                "retained Zombie activation": 1,
+                "retained Zombie fizzle": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1
+              }
+            }
+          },
+          "missed": [
+            "pressure fizzle",
+            "replacement outlet drain",
+            "replacement outlet opponent damage"
+          ]
+        },
+        {
+          "method": "RANDOM",
+          "planned": 48,
+          "attempts": 48,
+          "accepted": 48,
+          "warmup": 24,
+          "elapsedNs": 83222500,
+          "replayNs": 629585500,
+          "offerNs": 25417300,
+          "processNs": 36041600,
+          "allocationNs": 68600,
+          "selections": {
+            "linked stack": 4
+          },
+          "signatures": [
+            "pressure fizzle",
+            "pressure survival",
+            "replacement outlet activation",
+            "replacement outlet drain",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage",
+            "retained Zombie activation",
+            "retained Zombie fizzle"
+          ],
+          "warm": [
+            "pressure survival",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "retained Zombie activation",
+            "retained Zombie fizzle"
+          ],
+          "addedAfterWarm": [
+            "pressure fizzle",
+            "replacement outlet drain",
+            "replacement outlet opponent damage"
+          ],
+          "deepest": 3,
+          "maxDepth": 24,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 4
+          },
+          "pendingStack": 4,
+          "linkedFrontier": {
+            "linked stack": 2,
+            "none": 2
+          },
+          "perOpening": {
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 24,
+              "observationsInPaths": {
+                "pressure fizzle": 1,
+                "replacement outlet activation": 1,
+                "replacement outlet drain": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 12,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "pressure survival": 1,
+                "retained Zombie activation": 1,
+                "retained Zombie fizzle": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "replacement outlet activation": 1
+              }
+            }
+          },
+          "missed": []
+        },
+        {
+          "method": "ADAPTIVE",
+          "planned": 48,
+          "attempts": 48,
+          "accepted": 48,
+          "warmup": 24,
+          "elapsedNs": 91622400,
+          "replayNs": 668111400,
+          "offerNs": 27724000,
+          "processNs": 41189400,
+          "allocationNs": 106700,
+          "selections": {
+            "linked stack": 4
+          },
+          "signatures": [
+            "pressure survival",
+            "replacement outlet activation",
+            "replacement outlet drain",
+            "replacement outlet fizzle",
+            "replacement outlet opponent damage",
+            "retained Zombie activation",
+            "retained Zombie fizzle"
+          ],
+          "warm": [
+            "pressure survival",
+            "replacement outlet activation",
+            "replacement outlet fizzle",
+            "retained Zombie activation",
+            "retained Zombie fizzle"
+          ],
+          "addedAfterWarm": [
+            "replacement outlet drain",
+            "replacement outlet opponent damage"
+          ],
+          "deepest": 3,
+          "maxDepth": 18,
+          "losses": 0,
+          "stops": {
+            "BUDGET": 4
+          },
+          "pendingStack": 4,
+          "linkedFrontier": {
+            "linked stack": 3,
+            "none": 1
+          },
+          "perOpening": {
+            "opponent outlet": {
+              "paths": 1,
+              "attempts": 18,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet drain": 1,
+                "replacement outlet opponent damage": 1
+              }
+            },
+            "ordinary": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet fizzle": 1
+              }
+            },
+            "pass": {
+              "paths": 1,
+              "attempts": 6,
+              "observationsInPaths": {
+                "pressure survival": 1,
+                "retained Zombie activation": 1,
+                "retained Zombie fizzle": 1
+              }
+            },
+            "self outlet": {
+              "paths": 1,
+              "attempts": 18,
+              "observationsInPaths": {
+                "replacement outlet activation": 1,
+                "replacement outlet drain": 1,
+                "replacement outlet fizzle": 1
+              }
+            }
+          },
+          "missed": [
+            "pressure fizzle"
+          ]
+        }
+      ]
+    }
+  ],
+  "roots": [
+    {"candidate":"Carrier Thrall","dose":"PASSIVE","context":"TIGHT_MAIN","seed":402007,"policy":412007,"prefix":333,"token":"e69","pressure":null,"digest":"9c208ed15345ab379c00f478298d5bb71663c3bff61195cf760210dccdbb8329","preparationNs":34779321000, "rounds": [
+      {"method":"FIXED","planned":73,"attempts":73,"accepted":72,"warmup":37,"offerNs":57632500,"processNs":70687000,"allocationNs":182700,"elapsedNs":227552000,"replayNs":1360687900,"selections":{"other":5,"new outlet":1}, "paths": [
+        {"opening":"ordinary","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e69"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"cda7459fa5e0b1075a5382be971cb7b3b4308b2e88ee0eb27ada8a48f3b92ac6","stop":"BUDGET","failure":null,"digest":"71b672a5ad2409163ea577405f6ffddb1f0c1cd322932a026ce44811b446210f","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e69"},{"at":3,"chain":"replacement outlet fizzle","stage":2,"detail":"e70 aimed at e69; All targets are invalid"}],"losses":[],"life":[19,19]},
+        {"opening":"pass","seed":1402007,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"24e58252442d24d666be3f405cd483eb7488c6de41cd78e6ef20f90e18e8e9b8","stop":"BUDGET","failure":null,"digest":"8fa10833447b8388b6591eb139c5d4e498a775199eaf066ce46c1821f9fa882f","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":3,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"}],"losses":[],"life":[19,19]},
+        {"opening":"opponent outlet","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"e49e4ced8edfa4b07a0d80c6151c6f59ae49128f6bbf6d413da14b26ca34a752","stop":"BUDGET","failure":null,"digest":"8b9a9b97897d5baf126967406700b26fd12104b9b82d52117162c6c76bd78b47","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e1"},{"at":3,"chain":"replacement outlet opponent damage","stage":2,"detail":"e70 -> e1, 1 damage"}],"losses":[],"life":[19,18]},
+        {"opening":"self outlet","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e69"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"1fae0fedb70589bc152e5d2dd342d86fd7c447273325d1a4aecf209365ce1a57","stop":"BUDGET","failure":null,"digest":"dd6e7050b49f75887a72ce5361c08fbeb1bb3b382050a119fb37db48edb1d86d","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e69"},{"at":3,"chain":"replacement outlet fizzle","stage":2,"detail":"e70 aimed at e69; All targets are invalid"}],"losses":[],"life":[19,19]},
+        {"opening":"mana","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"3662da3f3152dd3cf6f78695558b0a041facf4a59806e9b90f2b5511d3d3251b","stop":"BUDGET","failure":null,"digest":"c748b89fddc4baf4076c59ca27df04e91637a4b31e7f95534d5f1745f69331bb","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"}],"losses":[],"life":[19,19]},
+        {"opening":"direct cast","seed":1402007,"actions":[{"type":"CastSpell","playerId":"e0","cardId":"e10","targets":[],"xValue":null,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"additionalCostPayment":null,"castFaceDown":false,"castPrototyped":false,"declaredCostSlot":null,"declaredCostTimes":1,"declaredCostIndices":[],"additionalCostChoices":{},"wasWaterbendPaid":false,"additionalManaForCounters":0,"optionalCostPayments":[],"giftRecipient":null,"splicedCardIds":[],"damageDistribution":null,"useAlternativeCost":false,"chosenModes":[],"modeTargetsOrdered":[],"modeDamageDistribution":{},"graveyardLifeCost":0,"graveyardCastRider":null,"conspiredCreatures":[],"casualtyCreature":null,"faceIndex":null,"castFused":false,"useWithoutPayingManaCost":false,"alternativeCostType":null,"beamMeUpSource":null,"escapeAbility":null,"targetGroupCounts":null}],"rejectedAt":[1],"warmDigest":"9c208ed15345ab379c00f478298d5bb71663c3bff61195cf760210dccdbb8329","stop":"REJECTED","failure":"Rejected: Not enough mana to auto-pay","digest":"9c208ed15345ab379c00f478298d5bb71663c3bff61195cf760210dccdbb8329","stack":[],"frontier":null,"replacementPresent":true,"observations":[],"losses":[],"life":[19,19]},
+        {"opening":"mana then cast","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"CastSpell","playerId":"e0","cardId":"e10","targets":[],"xValue":null,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"additionalCostPayment":null,"castFaceDown":false,"castPrototyped":false,"declaredCostSlot":null,"declaredCostTimes":1,"declaredCostIndices":[],"additionalCostChoices":{},"wasWaterbendPaid":false,"additionalManaForCounters":0,"optionalCostPayments":[],"giftRecipient":null,"splicedCardIds":[],"damageDistribution":null,"useAlternativeCost":false,"chosenModes":[],"modeTargetsOrdered":[],"modeDamageDistribution":{},"graveyardLifeCost":0,"graveyardCastRider":null,"conspiredCreatures":[],"casualtyCreature":null,"faceIndex":null,"castFused":false,"useWithoutPayingManaCost":false,"alternativeCostType":null,"beamMeUpSource":null,"escapeAbility":null,"targetGroupCounts":null},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"b183404dbb32ae662d264d1538f7b7afae2cc8ce9af13e97271e586eedde8f3f","stop":"BUDGET","failure":null,"digest":"6e2abfa017960d4a7008d05022299ce36ea10d5f87d911cebb19adaea8653db0","stack":[],"frontier":"new outlet","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"},{"at":2,"chain":"Scion-paid outlet cast","stage":2,"detail":"e69 -> e10; sources [e69, e2]"},{"at":4,"chain":"Scion-paid outlet established","stage":3,"detail":"e10 entered"}],"losses":[],"life":[19,19]}
+      ]},
+      {"method":"RANDOM","planned":73,"attempts":73,"accepted":72,"warmup":37,"offerNs":53885400,"processNs":44623800,"allocationNs":152900,"elapsedNs":127545100,"replayNs":1035226900,"selections":{"other":6}, "paths": [
+        {"opening":"ordinary","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e69"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"cda7459fa5e0b1075a5382be971cb7b3b4308b2e88ee0eb27ada8a48f3b92ac6","stop":"BUDGET","failure":null,"digest":"39121e059b1d51ad6e03101b0bd8ccb0aba94003d97f2267e8a5ea47885e2727","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e69"},{"at":3,"chain":"replacement outlet fizzle","stage":2,"detail":"e70 aimed at e69; All targets are invalid"}],"losses":[],"life":[19,19]},
+        {"opening":"pass","seed":1402007,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"24e58252442d24d666be3f405cd483eb7488c6de41cd78e6ef20f90e18e8e9b8","stop":"BUDGET","failure":null,"digest":"8fa10833447b8388b6591eb139c5d4e498a775199eaf066ce46c1821f9fa882f","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":3,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"}],"losses":[],"life":[19,19]},
+        {"opening":"opponent outlet","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"e49e4ced8edfa4b07a0d80c6151c6f59ae49128f6bbf6d413da14b26ca34a752","stop":"BUDGET","failure":null,"digest":"ff4fc2e8890e9c35a6d267f0b3aec75313f065397a1d82e1276df989db423114","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e1"},{"at":3,"chain":"replacement outlet opponent damage","stage":2,"detail":"e70 -> e1, 1 damage"}],"losses":[],"life":[19,18]},
+        {"opening":"self outlet","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e69"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"1fae0fedb70589bc152e5d2dd342d86fd7c447273325d1a4aecf209365ce1a57","stop":"BUDGET","failure":null,"digest":"1fae0fedb70589bc152e5d2dd342d86fd7c447273325d1a4aecf209365ce1a57","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e69"},{"at":3,"chain":"replacement outlet fizzle","stage":2,"detail":"e70 aimed at e69; All targets are invalid"}],"losses":[],"life":[19,19]},
+        {"opening":"mana","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"3662da3f3152dd3cf6f78695558b0a041facf4a59806e9b90f2b5511d3d3251b","stop":"BUDGET","failure":null,"digest":"c748b89fddc4baf4076c59ca27df04e91637a4b31e7f95534d5f1745f69331bb","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"}],"losses":[],"life":[19,19]},
+        {"opening":"direct cast","seed":1402007,"actions":[{"type":"CastSpell","playerId":"e0","cardId":"e10","targets":[],"xValue":null,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"additionalCostPayment":null,"castFaceDown":false,"castPrototyped":false,"declaredCostSlot":null,"declaredCostTimes":1,"declaredCostIndices":[],"additionalCostChoices":{},"wasWaterbendPaid":false,"additionalManaForCounters":0,"optionalCostPayments":[],"giftRecipient":null,"splicedCardIds":[],"damageDistribution":null,"useAlternativeCost":false,"chosenModes":[],"modeTargetsOrdered":[],"modeDamageDistribution":{},"graveyardLifeCost":0,"graveyardCastRider":null,"conspiredCreatures":[],"casualtyCreature":null,"faceIndex":null,"castFused":false,"useWithoutPayingManaCost":false,"alternativeCostType":null,"beamMeUpSource":null,"escapeAbility":null,"targetGroupCounts":null}],"rejectedAt":[1],"warmDigest":"9c208ed15345ab379c00f478298d5bb71663c3bff61195cf760210dccdbb8329","stop":"REJECTED","failure":"Rejected: Not enough mana to auto-pay","digest":"9c208ed15345ab379c00f478298d5bb71663c3bff61195cf760210dccdbb8329","stack":[],"frontier":null,"replacementPresent":true,"observations":[],"losses":[],"life":[19,19]},
+        {"opening":"mana then cast","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"CastSpell","playerId":"e0","cardId":"e10","targets":[],"xValue":null,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"additionalCostPayment":null,"castFaceDown":false,"castPrototyped":false,"declaredCostSlot":null,"declaredCostTimes":1,"declaredCostIndices":[],"additionalCostChoices":{},"wasWaterbendPaid":false,"additionalManaForCounters":0,"optionalCostPayments":[],"giftRecipient":null,"splicedCardIds":[],"damageDistribution":null,"useAlternativeCost":false,"chosenModes":[],"modeTargetsOrdered":[],"modeDamageDistribution":{},"graveyardLifeCost":0,"graveyardCastRider":null,"conspiredCreatures":[],"casualtyCreature":null,"faceIndex":null,"castFused":false,"useWithoutPayingManaCost":false,"alternativeCostType":null,"beamMeUpSource":null,"escapeAbility":null,"targetGroupCounts":null},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"b183404dbb32ae662d264d1538f7b7afae2cc8ce9af13e97271e586eedde8f3f","stop":"BUDGET","failure":null,"digest":"b183404dbb32ae662d264d1538f7b7afae2cc8ce9af13e97271e586eedde8f3f","stack":[],"frontier":"new outlet","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"},{"at":2,"chain":"Scion-paid outlet cast","stage":2,"detail":"e69 -> e10; sources [e69, e2]"},{"at":4,"chain":"Scion-paid outlet established","stage":3,"detail":"e10 entered"}],"losses":[],"life":[19,19]}
+      ]},
+      {"method":"ADAPTIVE","planned":73,"attempts":73,"accepted":72,"warmup":37,"offerNs":52969800,"processNs":47541100,"allocationNs":133800,"elapsedNs":131059800,"replayNs":957057600,"selections":{"new outlet":4,"other":2}, "paths": [
+        {"opening":"ordinary","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e69"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"cda7459fa5e0b1075a5382be971cb7b3b4308b2e88ee0eb27ada8a48f3b92ac6","stop":"BUDGET","failure":null,"digest":"cda7459fa5e0b1075a5382be971cb7b3b4308b2e88ee0eb27ada8a48f3b92ac6","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e69"},{"at":3,"chain":"replacement outlet fizzle","stage":2,"detail":"e70 aimed at e69; All targets are invalid"}],"losses":[],"life":[19,19]},
+        {"opening":"pass","seed":1402007,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"24e58252442d24d666be3f405cd483eb7488c6de41cd78e6ef20f90e18e8e9b8","stop":"BUDGET","failure":null,"digest":"8fa10833447b8388b6591eb139c5d4e498a775199eaf066ce46c1821f9fa882f","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":3,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"}],"losses":[],"life":[19,19]},
+        {"opening":"opponent outlet","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"e49e4ced8edfa4b07a0d80c6151c6f59ae49128f6bbf6d413da14b26ca34a752","stop":"BUDGET","failure":null,"digest":"e49e4ced8edfa4b07a0d80c6151c6f59ae49128f6bbf6d413da14b26ca34a752","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e1"},{"at":3,"chain":"replacement outlet opponent damage","stage":2,"detail":"e70 -> e1, 1 damage"}],"losses":[],"life":[19,18]},
+        {"opening":"self outlet","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e23","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e69"}],"costPayment":{"sacrificedPermanents":["e69"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"1fae0fedb70589bc152e5d2dd342d86fd7c447273325d1a4aecf209365ce1a57","stop":"BUDGET","failure":null,"digest":"1fae0fedb70589bc152e5d2dd342d86fd7c447273325d1a4aecf209365ce1a57","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e69 paid e70 from e23, targeting e69"},{"at":3,"chain":"replacement outlet fizzle","stage":2,"detail":"e70 aimed at e69; All targets are invalid"}],"losses":[],"life":[19,19]},
+        {"opening":"mana","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e2","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"3662da3f3152dd3cf6f78695558b0a041facf4a59806e9b90f2b5511d3d3251b","stop":"BUDGET","failure":null,"digest":"c748b89fddc4baf4076c59ca27df04e91637a4b31e7f95534d5f1745f69331bb","stack":[],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"}],"losses":[],"life":[19,19]},
+        {"opening":"direct cast","seed":1402007,"actions":[{"type":"CastSpell","playerId":"e0","cardId":"e10","targets":[],"xValue":null,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"additionalCostPayment":null,"castFaceDown":false,"castPrototyped":false,"declaredCostSlot":null,"declaredCostTimes":1,"declaredCostIndices":[],"additionalCostChoices":{},"wasWaterbendPaid":false,"additionalManaForCounters":0,"optionalCostPayments":[],"giftRecipient":null,"splicedCardIds":[],"damageDistribution":null,"useAlternativeCost":false,"chosenModes":[],"modeTargetsOrdered":[],"modeDamageDistribution":{},"graveyardLifeCost":0,"graveyardCastRider":null,"conspiredCreatures":[],"casualtyCreature":null,"faceIndex":null,"castFused":false,"useWithoutPayingManaCost":false,"alternativeCostType":null,"beamMeUpSource":null,"escapeAbility":null,"targetGroupCounts":null}],"rejectedAt":[1],"warmDigest":"9c208ed15345ab379c00f478298d5bb71663c3bff61195cf760210dccdbb8329","stop":"REJECTED","failure":"Rejected: Not enough mana to auto-pay","digest":"9c208ed15345ab379c00f478298d5bb71663c3bff61195cf760210dccdbb8329","stack":[],"frontier":null,"replacementPresent":true,"observations":[],"losses":[],"life":[19,19]},
+        {"opening":"mana then cast","seed":1402007,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e69","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"CastSpell","playerId":"e0","cardId":"e10","targets":[],"xValue":null,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"additionalCostPayment":null,"castFaceDown":false,"castPrototyped":false,"declaredCostSlot":null,"declaredCostTimes":1,"declaredCostIndices":[],"additionalCostChoices":{},"wasWaterbendPaid":false,"additionalManaForCounters":0,"optionalCostPayments":[],"giftRecipient":null,"splicedCardIds":[],"damageDistribution":null,"useAlternativeCost":false,"chosenModes":[],"modeTargetsOrdered":[],"modeDamageDistribution":{},"graveyardLifeCost":0,"graveyardCastRider":null,"conspiredCreatures":[],"casualtyCreature":null,"faceIndex":null,"castFused":false,"useWithoutPayingManaCost":false,"alternativeCostType":null,"beamMeUpSource":null,"escapeAbility":null,"targetGroupCounts":null},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"SubmitDecision","playerId":"e1","response":{"type":"CardsSelectedResponse","decisionId":"r9","selectedCards":["e46"]}},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e12","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e6","abilityId":"intrinsic_mana_R","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e19","abilityId":"intrinsic_mana_B","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]}],"rejectedAt":[],"warmDigest":"b183404dbb32ae662d264d1538f7b7afae2cc8ce9af13e97271e586eedde8f3f","stop":"BUDGET","failure":null,"digest":"1ddd75d33f4ddebf8fce2568f1f4497f4b6b18ee9dedb4ed4ab6714953f6471f","stack":[],"frontier":"new outlet","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e69 produced one colorless"},{"at":2,"chain":"Scion-paid outlet cast","stage":2,"detail":"e69 -> e10; sources [e69, e2]"},{"at":4,"chain":"Scion-paid outlet established","stage":3,"detail":"e10 entered"}],"losses":[],"life":[19,19]}
+      ]}
+    ]},
+    {"candidate":"Carrier Thrall","dose":"ONE","context":"PRESSURE","seed":402000,"policy":412000,"prefix":406,"token":"e61","pressure":"e54","digest":"c1e68bdce54de37717a099cd844d1b060a1618b2d271e5d83ac7738308e295b6","preparationNs":422600400, "rounds": [
+      {"method":"FIXED","planned":60,"attempts":60,"accepted":60,"warmup":30,"offerNs":45150200,"processNs":59603600,"allocationNs":67300,"elapsedNs":136064500,"replayNs":862078200,"selections":{"linked stack":4,"other":1}, "paths": [
+        {"opening":"ordinary","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e15"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"43a7f0721d37739e5b361099aab3b6fd2780637b75ce3544ac6e40eb008e2e9c","stop":"BUDGET","failure":null,"digest":"8587713c4f3331f5dded08c5ebc7ce2013a64587c490c904eda778faf7884d77","stack":["e13","e58","e59","e62","e63"],"frontier":"floating source mana","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e61 produced one colorless"},{"at":11,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[19,16]},
+        {"opening":"pass","seed":1402000,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"313652465064d948778b3fd46b119d585f5d5e05892fb89b45d292b035a58fb5","stop":"BUDGET","failure":null,"digest":"e49ec046f7fc67f5a5f0fed86249c6bc5e93952e402f6eb672d7f5bda54f0915","stack":["e13","e58","e59","e62"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"pressure kill","stage":1,"detail":"e54 -> e61, 1 damage"}],"losses":[],"life":[20,14]},
+        {"opening":"opponent outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e67"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"cec6ec0edda8833b21613118df1ec40ae9ab2b8ab8846d54cfcc73b211bd5335","stop":"BUDGET","failure":null,"digest":"3ad57b4c0eae8bc568e8a41a9bd39085b2a77c3ea1d477bf778f5392dfdf0d39","stack":["e13","e58","e59","e62","e63","e54"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e64 from e24, targeting e1"},{"at":11,"chain":"replacement outlet opponent damage","stage":2,"detail":"e64 -> e1, 1 damage"}],"losses":[],"life":[19,14]},
+        {"opening":"self outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e67"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"c16cf159e7f69c9c0a285ce53153d0aee5aaeec4dec28ef027270acf64c845c4","stop":"BUDGET","failure":null,"digest":"9639f38ab576171119d983127c14a82f5dac81e8646a357f8487edc50efd41d0","stack":["e13","e58","e59","e62","e63","e54"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e64 from e24, targeting e61"},{"at":11,"chain":"replacement outlet fizzle","stage":2,"detail":"e64 aimed at e61; All targets are invalid"}],"losses":[],"life":[19,15]},
+        {"opening":"mana","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"3e505d3ec2b8701ab1e91438da06013a6d75b37eb0e577390c3859d83224d792","stop":"BUDGET","failure":null,"digest":"65198f3c7ede1065ee9004f2a6a04492b43f8d987bf1c5b1169e45e52e1e83d9","stack":["e13","e58","e59","e62","e63"],"frontier":"floating source mana","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e61 produced one colorless"},{"at":11,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[19,15]}
+      ]},
+      {"method":"RANDOM","planned":60,"attempts":60,"accepted":60,"warmup":30,"offerNs":45606600,"processNs":73173400,"allocationNs":128200,"elapsedNs":149337300,"replayNs":1048259100,"selections":{"linked stack":3,"other":1,"floating source mana":1}, "paths": [
+        {"opening":"ordinary","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e15"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"43a7f0721d37739e5b361099aab3b6fd2780637b75ce3544ac6e40eb008e2e9c","stop":"BUDGET","failure":null,"digest":"8587713c4f3331f5dded08c5ebc7ce2013a64587c490c904eda778faf7884d77","stack":["e13","e58","e59","e62","e63"],"frontier":"floating source mana","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e61 produced one colorless"},{"at":11,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[19,16]},
+        {"opening":"pass","seed":1402000,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"313652465064d948778b3fd46b119d585f5d5e05892fb89b45d292b035a58fb5","stop":"BUDGET","failure":null,"digest":"e49ec046f7fc67f5a5f0fed86249c6bc5e93952e402f6eb672d7f5bda54f0915","stack":["e13","e58","e59","e62"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"pressure kill","stage":1,"detail":"e54 -> e61, 1 damage"}],"losses":[],"life":[20,14]},
+        {"opening":"opponent outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e67"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"cec6ec0edda8833b21613118df1ec40ae9ab2b8ab8846d54cfcc73b211bd5335","stop":"BUDGET","failure":null,"digest":"3ad57b4c0eae8bc568e8a41a9bd39085b2a77c3ea1d477bf778f5392dfdf0d39","stack":["e13","e58","e59","e62","e63","e54"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e64 from e24, targeting e1"},{"at":11,"chain":"replacement outlet opponent damage","stage":2,"detail":"e64 -> e1, 1 damage"}],"losses":[],"life":[19,14]},
+        {"opening":"self outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"c16cf159e7f69c9c0a285ce53153d0aee5aaeec4dec28ef027270acf64c845c4","stop":"BUDGET","failure":null,"digest":"c16cf159e7f69c9c0a285ce53153d0aee5aaeec4dec28ef027270acf64c845c4","stack":["e13","e58","e59","e62","e63","e54","e64"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e64 from e24, targeting e61"}],"losses":[],"life":[20,15]},
+        {"opening":"mana","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"3e505d3ec2b8701ab1e91438da06013a6d75b37eb0e577390c3859d83224d792","stop":"BUDGET","failure":null,"digest":"9683f17e4cf85d29047cdb65c6437f0046a6406eb97a8781f32930d49442c0dc","stack":["e13","e58"],"frontier":"floating source mana","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e61 produced one colorless"},{"at":11,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[21,13]}
+      ]},
+      {"method":"ADAPTIVE","planned":60,"attempts":60,"accepted":60,"warmup":30,"offerNs":37446500,"processNs":48906200,"allocationNs":235400,"elapsedNs":114580300,"replayNs":861612700,"selections":{"linked stack":5}, "paths": [
+        {"opening":"ordinary","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e15"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"43a7f0721d37739e5b361099aab3b6fd2780637b75ce3544ac6e40eb008e2e9c","stop":"BUDGET","failure":null,"digest":"8587713c4f3331f5dded08c5ebc7ce2013a64587c490c904eda778faf7884d77","stack":["e13","e58","e59","e62","e63"],"frontier":"floating source mana","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e61 produced one colorless"},{"at":11,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[19,16]},
+        {"opening":"pass","seed":1402000,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"313652465064d948778b3fd46b119d585f5d5e05892fb89b45d292b035a58fb5","stop":"BUDGET","failure":null,"digest":"313652465064d948778b3fd46b119d585f5d5e05892fb89b45d292b035a58fb5","stack":["e13","e58","e59","e62","e63"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"pressure kill","stage":1,"detail":"e54 -> e61, 1 damage"}],"losses":[],"life":[20,15]},
+        {"opening":"opponent outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e67"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"cec6ec0edda8833b21613118df1ec40ae9ab2b8ab8846d54cfcc73b211bd5335","stop":"BUDGET","failure":null,"digest":"3ad57b4c0eae8bc568e8a41a9bd39085b2a77c3ea1d477bf778f5392dfdf0d39","stack":["e13","e58","e59","e62","e63","e54"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e64 from e24, targeting e1"},{"at":11,"chain":"replacement outlet opponent damage","stage":2,"detail":"e64 -> e1, 1 damage"}],"losses":[],"life":[19,14]},
+        {"opening":"self outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e67"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"c16cf159e7f69c9c0a285ce53153d0aee5aaeec4dec28ef027270acf64c845c4","stop":"BUDGET","failure":null,"digest":"d58d4f617fabd39907688def81edfaceaf159d7925774b94edfe21391cbeefb7","stack":["e13","e58","e59"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e64 from e24, targeting e61"},{"at":11,"chain":"replacement outlet fizzle","stage":2,"detail":"e64 aimed at e61; All targets are invalid"},{"at":13,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[20,14]},
+        {"opening":"mana","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e61","abilityId":"Carrier Thrall:1","targets":[],"costPayment":null,"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e66"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"3e505d3ec2b8701ab1e91438da06013a6d75b37eb0e577390c3859d83224d792","stop":"BUDGET","failure":null,"digest":"65198f3c7ede1065ee9004f2a6a04492b43f8d987bf1c5b1169e45e52e1e83d9","stack":["e13","e58","e59","e62","e63"],"frontier":"floating source mana","replacementPresent":false,"observations":[{"at":1,"chain":"Scion mana","stage":1,"detail":"e61 produced one colorless"},{"at":11,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[19,15]}
+      ]}
+    ]},
+    {"candidate":"Doomed Dissenter","dose":"ONE","context":"PRESSURE","seed":402000,"policy":412000,"prefix":405,"token":"e61","pressure":"e54","digest":"355084f34368b1c8595f05786926c61d00a3484f12dc03e926f40c302817e3d2","preparationNs":314770300, "rounds": [
+      {"method":"FIXED","planned":48,"attempts":48,"accepted":48,"warmup":24,"offerNs":28443400,"processNs":38143800,"allocationNs":60300,"elapsedNs":90012600,"replayNs":651795200,"selections":{"linked stack":3,"other":1}, "paths": [
+        {"opening":"ordinary","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e28"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e68"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]}],"rejectedAt":[],"warmDigest":"c983e198baae6081b9cdae0c0b65ce88d8a0e5170226af2c5e78464ec399ceb4","stop":"BUDGET","failure":null,"digest":"42c1a23c26dbf689395ae7d4494b7427dbe22d5ed73a40e36202e726bbab175a","stack":["e13","e58","e59","e54","e62","e63","e69"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":3,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e67 from e24, targeting e61"},{"at":5,"chain":"replacement outlet fizzle","stage":2,"detail":"e67 aimed at e61; All targets are invalid"}],"losses":[],"life":[21,17]},
+        {"opening":"pass","seed":1402000,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e28"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"0f78f7c1d0c8822fccad3b813eafbb87ed535c4194e2ecaff5bb9e145a06525b","stop":"BUDGET","failure":null,"digest":"e2b014e6addec6c83f22929fb1a6ef13638d33da6bae3716b0c6b8a37d799076","stack":["e13","e58","e59","e62","e63"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"pressure survival","stage":1,"detail":"e54 -> e61, 1 damage"},{"at":4,"chain":"retained Zombie activation","stage":2,"detail":"e61 paid e67 from e24, targeting e61"},{"at":6,"chain":"retained Zombie fizzle","stage":3,"detail":"e67 aimed at e61; All targets are invalid"}],"losses":[],"life":[21,17]},
+        {"opening":"opponent outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e68"}],"costPayment":{"sacrificedPermanents":["e68"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"4ed0a2faa2f727be7827f6a13e499dff5c6c76a8442708362c0340aaeacf8539","stop":"BUDGET","failure":null,"digest":"cc8d56ab38aebc0c7accd9612f124af122ecaf32609efcbb63a24ec3330049ed","stack":["e13","e58","e59","e54","e62","e63","e64"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e62 from e24, targeting e1"}],"losses":[],"life":[20,17]},
+        {"opening":"self outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e68"}],"costPayment":{"sacrificedPermanents":["e68"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"e4c8d9f2bf0cb36dc483dfdbc3a244be67d0f11ef5210d33c4c5cc09b0a1087f","stop":"BUDGET","failure":null,"digest":"9da6fa35865db39fc6a04db362c66b6380368dcf95ed4fc090a1b9d29929c676","stack":["e13","e58","e59","e54","e62","e63","e64"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e62 from e24, targeting e61"}],"losses":[],"life":[20,17]}
+      ]},
+      {"method":"RANDOM","planned":48,"attempts":48,"accepted":48,"warmup":24,"offerNs":25417300,"processNs":36041600,"allocationNs":68600,"elapsedNs":83222500,"replayNs":629585500,"selections":{"linked stack":4}, "paths": [
+        {"opening":"ordinary","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e28"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e68"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]}],"rejectedAt":[],"warmDigest":"c983e198baae6081b9cdae0c0b65ce88d8a0e5170226af2c5e78464ec399ceb4","stop":"BUDGET","failure":null,"digest":"42c1a23c26dbf689395ae7d4494b7427dbe22d5ed73a40e36202e726bbab175a","stack":["e13","e58","e59","e54","e62","e63","e69"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":3,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e67 from e24, targeting e61"},{"at":5,"chain":"replacement outlet fizzle","stage":2,"detail":"e67 aimed at e61; All targets are invalid"}],"losses":[],"life":[21,17]},
+        {"opening":"pass","seed":1402000,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e28"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"0f78f7c1d0c8822fccad3b813eafbb87ed535c4194e2ecaff5bb9e145a06525b","stop":"BUDGET","failure":null,"digest":"0f78f7c1d0c8822fccad3b813eafbb87ed535c4194e2ecaff5bb9e145a06525b","stack":["e13","e58","e59","e62","e63","e64","e65","e66"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"pressure survival","stage":1,"detail":"e54 -> e61, 1 damage"},{"at":4,"chain":"retained Zombie activation","stage":2,"detail":"e61 paid e67 from e24, targeting e61"},{"at":6,"chain":"retained Zombie fizzle","stage":3,"detail":"e67 aimed at e61; All targets are invalid"}],"losses":[],"life":[20,18]},
+        {"opening":"opponent outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e68"}],"costPayment":{"sacrificedPermanents":["e68"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"4ed0a2faa2f727be7827f6a13e499dff5c6c76a8442708362c0340aaeacf8539","stop":"BUDGET","failure":null,"digest":"cb21dc6b44e8a37b0f41de8bad0bbeb819ce37359adf6708577392863d81df0c","stack":["e13"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e62 from e24, targeting e1"},{"at":16,"chain":"replacement outlet drain","stage":2,"detail":"e63 from e28, focal +1 / opponent -1"},{"at":18,"chain":"replacement outlet opponent damage","stage":2,"detail":"e62 -> e1, 1 damage"},{"at":20,"chain":"pressure fizzle","stage":1,"detail":"e54 aimed at e61"}],"losses":[],"life":[22,12]},
+        {"opening":"self outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"e4c8d9f2bf0cb36dc483dfdbc3a244be67d0f11ef5210d33c4c5cc09b0a1087f","stop":"BUDGET","failure":null,"digest":"e4c8d9f2bf0cb36dc483dfdbc3a244be67d0f11ef5210d33c4c5cc09b0a1087f","stack":["e13","e58","e59","e54","e62","e63","e64","e65","e66"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e62 from e24, targeting e61"}],"losses":[],"life":[20,18]}
+      ]},
+      {"method":"ADAPTIVE","planned":48,"attempts":48,"accepted":48,"warmup":24,"offerNs":27724000,"processNs":41189400,"allocationNs":106700,"elapsedNs":91622400,"replayNs":668111400,"selections":{"linked stack":4}, "paths": [
+        {"opening":"ordinary","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e28"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"}],"rejectedAt":[],"warmDigest":"c983e198baae6081b9cdae0c0b65ce88d8a0e5170226af2c5e78464ec399ceb4","stop":"BUDGET","failure":null,"digest":"c983e198baae6081b9cdae0c0b65ce88d8a0e5170226af2c5e78464ec399ceb4","stack":["e13","e58","e59","e54","e62","e63","e64","e65","e66"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":3,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e67 from e24, targeting e61"},{"at":5,"chain":"replacement outlet fizzle","stage":2,"detail":"e67 aimed at e61; All targets are invalid"}],"losses":[],"life":[20,18]},
+        {"opening":"pass","seed":1402000,"actions":[{"type":"PassPriority","playerId":"e0"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e28"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"0f78f7c1d0c8822fccad3b813eafbb87ed535c4194e2ecaff5bb9e145a06525b","stop":"BUDGET","failure":null,"digest":"0f78f7c1d0c8822fccad3b813eafbb87ed535c4194e2ecaff5bb9e145a06525b","stack":["e13","e58","e59","e62","e63","e64","e65","e66"],"frontier":null,"replacementPresent":false,"observations":[{"at":1,"chain":"pressure survival","stage":1,"detail":"e54 -> e61, 1 damage"},{"at":4,"chain":"retained Zombie activation","stage":2,"detail":"e61 paid e67 from e24, targeting e61"},{"at":6,"chain":"retained Zombie fizzle","stage":3,"detail":"e67 aimed at e61; All targets are invalid"}],"losses":[],"life":[20,18]},
+        {"opening":"opponent outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e68"}],"costPayment":{"sacrificedPermanents":["e68"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"4ed0a2faa2f727be7827f6a13e499dff5c6c76a8442708362c0340aaeacf8539","stop":"BUDGET","failure":null,"digest":"44b907a4abdef6ed6c76bbc92be72b11302c0094e422230d2873ba2a519034f3","stack":["e13","e58","e59","e54"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e62 from e24, targeting e1"},{"at":16,"chain":"replacement outlet drain","stage":2,"detail":"e63 from e28, focal +1 / opponent -1"},{"at":18,"chain":"replacement outlet opponent damage","stage":2,"detail":"e62 -> e1, 1 damage"}],"losses":[],"life":[21,14]},
+        {"opening":"self outlet","seed":1402000,"actions":[{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e61"}],"costPayment":{"sacrificedPermanents":["e61"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e1"}],"costPayment":{"sacrificedPermanents":["e28"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Player","playerId":"e0"}],"costPayment":{"sacrificedPermanents":["e15"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"ActivateAbility","playerId":"e0","sourceId":"e24","abilityId":"Goblin Bombardment:1","targets":[{"type":"Permanent","entityId":"e68"}],"costPayment":{"sacrificedPermanents":["e68"],"discardedCards":[],"lifePaid":0,"exiledCards":[],"variableCostPermanents":null,"beheldCards":[],"revealedCards":[],"cardsPutOnLibrary":[],"tappedPermanents":[],"bouncedPermanents":[],"blightTargets":[],"counterPlacementTargets":[],"blightAmount":0,"payXLifeAmount":0,"distributedCounterRemovals":[],"lifeGainRecipient":null,"millCount":null},"manaColorChoice":null,"xValue":null,"repeatCount":1,"paymentStrategy":{"type":"AutoPay"},"alternativePayment":null,"damageDistribution":null,"opponentTargetsChosen":false,"targetGroupCounts":null,"chosenModes":null,"modeTargetGroupCountsOrdered":[],"modeTargetsOrdered":[]},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"},{"type":"PassPriority","playerId":"e0"},{"type":"PassPriority","playerId":"e1"}],"rejectedAt":[],"warmDigest":"e4c8d9f2bf0cb36dc483dfdbc3a244be67d0f11ef5210d33c4c5cc09b0a1087f","stop":"BUDGET","failure":null,"digest":"2ef5c6dd6da3725518f13dc0dd0b0a81be6370566270d95a32964a75579563fb","stack":["e13","e58","e59","e54"],"frontier":"linked stack","replacementPresent":false,"observations":[{"at":1,"chain":"replacement outlet activation","stage":1,"detail":"e61 paid e62 from e24, targeting e61"},{"at":16,"chain":"replacement outlet drain","stage":2,"detail":"e63 from e28, focal +1 / opponent -1"},{"at":18,"chain":"replacement outlet fizzle","stage":2,"detail":"e62 aimed at e61; All targets are invalid"}],"losses":[],"life":[21,15]}
+      ]}
+    ]}
+  ]
+}

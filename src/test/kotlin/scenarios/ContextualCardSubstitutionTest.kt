@@ -28,6 +28,12 @@ private data class ContextGame(
 private data class SubstitutionRoot(val context: Context, val token: EntityId, val game: GameplayCheckpoint)
 private val trackedContexts = listOf(Context.PRESSURE, Context.TIGHT_MAIN, Context.FUNDED_MAIN, Context.OUTLET)
 
+internal fun substitutionGameplay(services: EngineServices, request: GameplayRequest, dose: TokenDose, tokenName: String) =
+    NativeGameplay(services, request, experimentalStart = ::stageTokenPressure,
+        externalPriority = { start, state, offers -> dose.choose(start, state, offers, tokenName) },
+        experimentalBoundary = { start, state -> dose.release(start, state, tokenName) },
+        expandedCompletions = true, deferFailedAutoPay = true)
+
 class ContextualCardSubstitutionTest : FunSpec({
     val catalog by lazy { Catalog() }
 
@@ -41,10 +47,7 @@ class ContextualCardSubstitutionTest : FunSpec({
             val services = nativeResearchServices(gameplayDefinitions(catalog, request))
             val passivePrefixes = mutableMapOf<Long, List<StepRecord>>()
             for (dose in listOf(TokenDose.PASSIVE, TokenDose.ONE)) {
-                val runner = NativeGameplay(services, request, experimentalStart = ::stageTokenPressure,
-                    externalPriority = { start, state, offers -> dose.choose(start, state, offers, tokenName) },
-                    experimentalBoundary = { start, state -> dose.release(start, state, tokenName) },
-                    expandedCompletions = true, deferFailedAutoPay = true)
+                val runner = substitutionGameplay(services, request, dose, tokenName)
                 val selected = linkedMapOf<Long, List<SubstitutionRoot>>()
                 for (seed in seeds) {
                     val policy = seed + 10_000
