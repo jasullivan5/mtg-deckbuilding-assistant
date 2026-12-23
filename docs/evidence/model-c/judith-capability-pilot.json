@@ -1,0 +1,301 @@
+{
+  "application": "786e7dace4057e0e70fbdd59671e3272153c88ad",
+  "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "summary": [
+    {
+      "deck": "judith-sacrifice",
+      "condition": "COMBAT_REFERENCE",
+      "starts": 4,
+      "windows": {
+        "ACTIVATION_PAIR": {
+          "games": 3,
+          "windows": 28
+        },
+        "BODY_WITHOUT_OUTLET_ACCESS": {
+          "games": 1,
+          "windows": 273
+        },
+        "CREATURE_ESTABLISHED": {
+          "games": 3,
+          "windows": 845
+        },
+        "FOCAL": {
+          "games": 4,
+          "windows": 1556
+        },
+        "INPUT_OFFER": {
+          "games": 4,
+          "windows": 53
+        },
+        "INPUT_VISIBLE": {
+          "games": 4,
+          "windows": 1556
+        },
+        "LAND_OFFER": {
+          "games": 4,
+          "windows": 75
+        },
+        "MAIN_BODY_WITHOUT_OUTLET_ACCESS": {
+          "games": 1,
+          "windows": 34
+        },
+        "MANA_ROUTE": {
+          "games": 4,
+          "windows": 594
+        },
+        "OUTLET_BODY_WITHOUT_PAIR": {
+          "games": 2,
+          "windows": 129
+        },
+        "OUTLET_CAST_OFFER": {
+          "games": 4,
+          "windows": 14
+        },
+        "OUTLET_ESTABLISHED": {
+          "games": 4,
+          "windows": 288
+        },
+        "OUTLET_VISIBLE": {
+          "games": 4,
+          "windows": 984
+        },
+        "OUTLET_WITHOUT_BODY": {
+          "games": 2,
+          "windows": 131
+        },
+        "PAIR_WITH_RESPONDER": {
+          "games": 3,
+          "windows": 34
+        },
+        "RESPONDER_CAST_OFFER": {
+          "games": 4,
+          "windows": 28
+        },
+        "RESPONDER_ESTABLISHED": {
+          "games": 3,
+          "windows": 534
+        },
+        "RESPONDER_VISIBLE": {
+          "games": 4,
+          "windows": 1556
+        },
+        "SACRIFICE_SPELL_VISIBLE": {
+          "games": 3,
+          "windows": 325
+        },
+        "SPELL_PAIR": {
+          "games": 3,
+          "windows": 19
+        },
+        "SPELL_WITHOUT_STANDING_OUTLET": {
+          "games": 3,
+          "windows": 19
+        },
+        "VISIBLE_OUTLET_WITHOUT_CAST": {
+          "games": 2,
+          "windows": 391
+        }
+      },
+      "objectives": {
+        "CREATURE_TOKENS": {
+          "observed": 2,
+          "attributed": 0,
+          "inferred": 2,
+          "sourceOnly": 0,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 9,
+          "attributed": 0,
+          "inferred": 0,
+          "sourceOnly": 6,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 0,
+          "attributed": 0,
+          "inferred": 0,
+          "sourceOnly": 0,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "attempts": 2739,
+      "accepted": 2739,
+      "deferrals": 0,
+      "sacrifices": 18,
+      "deaths": 18,
+      "manaSpent": 51,
+      "sacrificeMana": 0,
+      "candidateCasts": 0,
+      "candidateActivations": 0,
+      "elapsedNs": 5521677100,
+      "offerNs": 2614466100,
+      "replayNs": 2090211500,
+      "defenderBlocks": 0,
+      "deployments": 0,
+      "deathsInStagedHitTransactions": 0,
+      "combatDamage": 22,
+      "horizons": 4,
+      "losses": [],
+      "incomplete": []
+    },
+    {
+      "deck": "judith-sacrifice",
+      "condition": "COMBAT_RESISTANCE",
+      "starts": 4,
+      "windows": {
+        "ACTIVATION_PAIR": {
+          "games": 4,
+          "windows": 21
+        },
+        "BODY_WITHOUT_OUTLET_ACCESS": {
+          "games": 2,
+          "windows": 321
+        },
+        "CREATURE_ESTABLISHED": {
+          "games": 4,
+          "windows": 701
+        },
+        "FOCAL": {
+          "games": 4,
+          "windows": 1550
+        },
+        "INPUT_OFFER": {
+          "games": 4,
+          "windows": 58
+        },
+        "INPUT_VISIBLE": {
+          "games": 4,
+          "windows": 1550
+        },
+        "LAND_OFFER": {
+          "games": 4,
+          "windows": 80
+        },
+        "MAIN_BODY_WITHOUT_OUTLET_ACCESS": {
+          "games": 2,
+          "windows": 37
+        },
+        "MANA_ROUTE": {
+          "games": 4,
+          "windows": 563
+        },
+        "OUTLET_BODY_WITHOUT_PAIR": {
+          "games": 1,
+          "windows": 1
+        },
+        "OUTLET_CAST_OFFER": {
+          "games": 4,
+          "windows": 24
+        },
+        "OUTLET_ESTABLISHED": {
+          "games": 4,
+          "windows": 141
+        },
+        "OUTLET_VISIBLE": {
+          "games": 4,
+          "windows": 1038
+        },
+        "OUTLET_WITHOUT_BODY": {
+          "games": 1,
+          "windows": 121
+        },
+        "PAIR_WITH_RESPONDER": {
+          "games": 3,
+          "windows": 22
+        },
+        "RESPONDER_CAST_OFFER": {
+          "games": 4,
+          "windows": 31
+        },
+        "RESPONDER_ESTABLISHED": {
+          "games": 4,
+          "windows": 371
+        },
+        "RESPONDER_VISIBLE": {
+          "games": 4,
+          "windows": 1550
+        },
+        "SACRIFICE_SPELL_VISIBLE": {
+          "games": 3,
+          "windows": 544
+        },
+        "SPELL_PAIR": {
+          "games": 3,
+          "windows": 21
+        },
+        "SPELL_WITHOUT_STANDING_OUTLET": {
+          "games": 3,
+          "windows": 20
+        },
+        "VISIBLE_OUTLET_WITHOUT_CAST": {
+          "games": 3,
+          "windows": 330
+        }
+      },
+      "objectives": {
+        "CREATURE_TOKENS": {
+          "observed": 6,
+          "attributed": 0,
+          "inferred": 6,
+          "sourceOnly": 0,
+          "linkedFromTokenProduction": 0
+        },
+        "OPPONENT_NONCOMBAT_DAMAGE": {
+          "observed": 11,
+          "attributed": 5,
+          "inferred": 0,
+          "sourceOnly": 6,
+          "linkedFromTokenProduction": 2
+        },
+        "OPPONENT_EXPLICIT_LIFE_LOSS": {
+          "observed": 0,
+          "attributed": 0,
+          "inferred": 0,
+          "sourceOnly": 0,
+          "linkedFromTokenProduction": 0
+        }
+      },
+      "attempts": 2781,
+      "accepted": 2781,
+      "deferrals": 0,
+      "sacrifices": 15,
+      "deaths": 21,
+      "manaSpent": 66,
+      "sacrificeMana": 0,
+      "candidateCasts": 0,
+      "candidateActivations": 0,
+      "elapsedNs": 3441198700,
+      "offerNs": 1575580400,
+      "replayNs": 1709459600,
+      "defenderBlocks": 7,
+      "deployments": 4,
+      "deathsInStagedHitTransactions": 6,
+      "combatDamage": 4,
+      "horizons": 4,
+      "losses": [],
+      "incomplete": []
+    }
+  ],
+  "structures": [
+    ["judith-sacrifice",[{"card":"Judith, the Scourge Diva","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature, IsNontoken], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Judith, the Scourge Diva","path":"script.staticAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Static ability not interpreted for this objective","com.wingedsheep.sdk.scripting.ModifyStats"]},{"card":"Mogg Fanatic","path":"script.activatedAbilities[0].cost","kind":"source-only sacrifice","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD"]},{"card":"Goblin Arsonist","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Mogg War Marshal","path":"script.triggeredAbilities[2]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Mogg War Marshal","path":"script.triggeredAbilities[0].effect.gate.cost","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.PayManaCostEffect"]},{"card":"Goblin Bombardment","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Skirk Prospector","path":"script.activatedAbilities[0].cost.atom","kind":"mana sacrifice","verdict":"UNKNOWN","prerequisites":["Timing=ManaAbility; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Mogg Raider","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"UNKNOWN","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Mogg Raider","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.ModifyStatsEffect"]},{"card":"Goblin Sledder","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"UNKNOWN","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Goblin Sledder","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.ModifyStatsEffect"]},{"card":"Village Rites","path":"script.additionalCosts[0].atom","kind":"sacrifice spell","verdict":"MATCH","prerequisites":["Cast timing, mana and additional costs, cast restrictions and legal targets from native script","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Deadly Dispute","path":"script.additionalCosts[0].atom","kind":"sacrifice spell","verdict":"MATCH","prerequisites":["Cast timing, mana and additional costs, cast restrictions and legal targets from native script","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Reassembling Skeleton","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Bloodsoaked Champion","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Bloodsoaked Champion","path":"script.staticAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Static ability not interpreted for this objective","com.wingedsheep.sdk.scripting.CantBlock"]},{"card":"Bloodghast","path":"script.triggeredAbilities[0].effect.then","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Bloodghast","path":"script.staticAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Static ability not interpreted for this objective","com.wingedsheep.sdk.scripting.CantBlock"]},{"card":"Bloodghast","path":"script.staticAbilities[1]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Static ability not interpreted for this objective","com.wingedsheep.sdk.scripting.ConditionalStaticAbility"]},{"card":"Gravecrawler","path":"script.staticAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Static ability not interpreted for this objective","com.wingedsheep.sdk.scripting.CantBlock"]},{"card":"Gravecrawler","path":"script.staticAbilities[1]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Static ability not interpreted for this objective","com.wingedsheep.sdk.scripting.MayCastSelfFromZones"]},{"card":"Persistent Specimen","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Gutterbones","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Gutterbones","path":"script.replacementEffects","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Additional script field retained but not interpreted","com.wingedsheep.sdk.model.CardScript"]},{"card":"Doomed Dissenter","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Doomed Necromancer","path":"script.activatedAbilities[0].cost.costs[2]","kind":"source-only sacrifice","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD"]},{"card":"Doomed Necromancer","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Carrier Thrall","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Shambling Ghast","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Festering Goblin","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"UNKNOWN","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Nested Shambler","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Nested Shambler","path":"script.triggeredAbilities[0].effect.tokenConstraints","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Unresolved token variant: creature=MATCH; controller=YOU; quantity=UNKNOWN; []","com.wingedsheep.sdk.scripting.effects.CreateTokenEffect"]},{"card":"Serrated Scorpion","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Zulaport Cutthroat","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Blood Artist","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Falkenrath Noble","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Grim Haruspex","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature, IsNontoken], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=OTHER; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Grim Haruspex","path":"keywordAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Keyword-granted actions are not expanded","com.wingedsheep.sdk.scripting.KeywordAbility$Morph"]},{"card":"Midnight Reaper","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature, IsNontoken], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Morbid Opportunist","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"UNKNOWN","prerequisites":["Trigger=CreaturesYouControlDiedEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=ControlledByAny, anyOf=[]), excludeSelf=true); binding=ANY; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=1"]},{"card":"Viscera Seer","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Carrion Feeder","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Carrion Feeder","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.AddCountersEffect"]},{"card":"Carrion Feeder","path":"script.staticAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Static ability not interpreted for this objective","com.wingedsheep.sdk.scripting.CantBlock"]},{"card":"Nantuko Husk","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Nantuko Husk","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.ModifyStatsEffect"]},{"card":"Bloodthrone Vampire","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Bloodthrone Vampire","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.ModifyStatsEffect"]},{"card":"Woe Strider","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=true; distinctNames=false; all required objects must be payable"]},{"card":"Woe Strider","path":"script.replacementEffects","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Additional script field retained but not interpreted","com.wingedsheep.sdk.model.CardScript"]},{"card":"Woe Strider","path":"keywordAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Keyword-granted actions are not expanded","com.wingedsheep.sdk.scripting.KeywordAbility$Escape"]},{"card":"Yahenni, Undying Partisan","path":"script.activatedAbilities[0].cost.atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=true; distinctNames=false; all required objects must be payable"]},{"card":"Yahenni, Undying Partisan","path":"script.triggeredAbilities[0]","kind":"death response","verdict":"MATCH","prerequisites":["Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=ControlledByOpponent, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]","InterveningIf=null; restriction=null; cap=null"]},{"card":"Yahenni, Undying Partisan","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.GrantKeywordEffect"]},{"card":"Vampiric Rites","path":"script.activatedAbilities[0].cost.costs[1].atom","kind":"outlet","verdict":"MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Vampiric Rites","path":"script.activatedAbilities[0].effect.effects[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.GainLifeEffect"]},{"card":"Altar's Reap","path":"script.additionalCosts[0].atom","kind":"sacrifice spell","verdict":"MATCH","prerequisites":["Cast timing, mana and additional costs, cast restrictions and legal targets from native script","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]},{"card":"Unearth","path":"script.spellEffect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Unearth","path":"keywordAbilities[0]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Keyword-granted actions are not expanded","com.wingedsheep.sdk.scripting.KeywordAbility$Cycling"]},{"card":"Raise Dead","path":"script.spellEffect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.MoveToZoneEffect"]},{"card":"Mind Stone","path":"script.activatedAbilities[1].cost.costs[2]","kind":"source-only sacrifice","verdict":"NO_MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD"]},{"card":"Charcoal Diamond","path":"script.replacementEffects","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Additional script field retained but not interpreted","com.wingedsheep.sdk.model.CardScript"]},{"card":"Command Tower","path":"script.activatedAbilities[0].effect","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.AddManaOfChoiceEffect"]},{"card":"Bloodfell Caves","path":"script.replacementEffects","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Additional script field retained but not interpreted","com.wingedsheep.sdk.model.CardScript"]},{"card":"Rakdos Guildgate","path":"script.replacementEffects","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Additional script field retained but not interpreted","com.wingedsheep.sdk.model.CardScript"]},{"card":"Evolving Wilds","path":"script.activatedAbilities[0].cost.costs[1]","kind":"source-only sacrifice","verdict":"NO_MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD"]},{"card":"Evolving Wilds","path":"script.activatedAbilities[0].effect.effects[3]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.ShuffleLibraryEffect"]},{"card":"Evolving Wilds","path":"script.activatedAbilities[0].effect.effects[4]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.EmitLibrarySearchedEventEffect"]},{"card":"Terramorphic Expanse","path":"script.activatedAbilities[0].cost.costs[1]","kind":"source-only sacrifice","verdict":"NO_MATCH","prerequisites":["Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD"]},{"card":"Terramorphic Expanse","path":"script.activatedAbilities[0].effect.effects[3]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.ShuffleLibraryEffect"]},{"card":"Terramorphic Expanse","path":"script.activatedAbilities[0].effect.effects[4]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.EmitLibrarySearchedEventEffect"]},{"card":"Foulmire Knight","path":"script.spellEffect.effects[1]","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Effect not interpreted; native action retained (may contain further capabilities)","com.wingedsheep.sdk.scripting.effects.LoseLifeEffect"]},{"card":"Diregraf Ghoul","path":"script.replacementEffects","kind":"unsupported","verdict":"UNKNOWN","prerequisites":["Additional script field retained but not interpreted","com.wingedsheep.sdk.model.CardScript"]},{"card":"Bone Splinters","path":"script.additionalCosts[0].atom","kind":"sacrifice spell","verdict":"MATCH","prerequisites":["Cast timing, mana and additional costs, cast restrictions and legal targets from native script","Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable"]}]]
+  ],
+  "candidates": [
+    {"card":"Goblin Piker","format":"MATCH","deck":"MATCH","identity":["RED"],"reason":"format from verified source legalFormats; identity must be a full subset of [BLACK, RED]","provenance":{"origin":"UPSTREAM_ARGENTUM","source":"https://github.com/jasullivan5/argentum-engine/tree/0d00b3dbaae99eba0cdc6cff3278499e693ddd13","verifiedAt":null},"effectiveMetadata":null},
+    {"card":"Spawning Pit","format":"MATCH","deck":"UNKNOWN","identity":[],"reason":"format from verified source legalFormats; identity must be a full subset of [BLACK, RED]","provenance":{"origin":"UPSTREAM_ARGENTUM","source":"https://github.com/jasullivan5/argentum-engine/tree/0d00b3dbaae99eba0cdc6cff3278499e693ddd13","verifiedAt":null},"effectiveMetadata":null},
+    {"card":"Phyrexian Ghoul","format":"MATCH","deck":"MATCH","identity":["BLACK"],"reason":"format from verified source legalFormats; identity must be a full subset of [BLACK, RED]","provenance":{"origin":"UPSTREAM_ARGENTUM","source":"https://github.com/jasullivan5/argentum-engine/tree/0d00b3dbaae99eba0cdc6cff3278499e693ddd13","verifiedAt":null},"effectiveMetadata":null}
+  ],
+  "games": [
+    {"deck":"judith-sacrifice","condition":"COMBAT_REFERENCE","seed":472000,"policy":482000,"attempts":683,"accepted":683,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[37,33],"digest":"188cfd4363a87809e7c08926a4e2ab8692d3b2a0db83e962e4bc744dac7542a3","losses":[],"windows":{"FOCAL":385,"INPUT_VISIBLE":385,"OUTLET_VISIBLE":385,"RESPONDER_VISIBLE":385,"LAND_OFFER":21,"MANA_ROUTE":127,"INPUT_OFFER":15,"CREATURE_ESTABLISHED":173,"VISIBLE_OUTLET_WITHOUT_CAST":148,"OUTLET_CAST_OFFER":2,"RESPONDER_CAST_OFFER":1,"RESPONDER_ESTABLISHED":46,"SACRIFICE_SPELL_VISIBLE":28,"SPELL_PAIR":11,"PAIR_WITH_RESPONDER":11,"SPELL_WITHOUT_STANDING_OUTLET":11,"OUTLET_ESTABLISHED":134,"ACTIVATION_PAIR":12,"OUTLET_BODY_WITHOUT_PAIR":1,"OUTLET_WITHOUT_BODY":121},"sacrifices":6,"deaths":7,"manaSpent":16,"sacrificeMana":0,"combat":{"deployedAt":null,"deployedTurn":null,"defendersDeployed":0,"focalAttackDeclarations":3,"focalAttackers":3,"blockWindows":3,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":4,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":3,"attributed":0,"inferred":0,"sourceOnly":3,"linkedFromTokenProduction":0,"sources":{"Goblin Bombardment":3},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":465,"turn":23,"amount":1,"source":"Goblin Bombardment","sourceId":"e6","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":503,"turn":25,"amount":1,"source":"Goblin Bombardment","sourceId":"e6","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":599,"turn":29,"amount":1,"source":"Goblin Bombardment","sourceId":"e6","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":2116724900,"offerNs":937679600,"replayNs":672689200},
+    {"deck":"judith-sacrifice","condition":"COMBAT_REFERENCE","seed":472001,"policy":482001,"attempts":706,"accepted":706,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[42,30],"digest":"1c67bb1c7897c77581a3db9abfa24c9859e369670636fefdcaed1b0afbbcd093","losses":[],"windows":{"FOCAL":403,"INPUT_VISIBLE":403,"OUTLET_VISIBLE":289,"SACRIFICE_SPELL_VISIBLE":157,"RESPONDER_VISIBLE":403,"LAND_OFFER":13,"INPUT_OFFER":14,"RESPONDER_CAST_OFFER":7,"MANA_ROUTE":141,"CREATURE_ESTABLISHED":394,"RESPONDER_ESTABLISHED":291,"VISIBLE_OUTLET_WITHOUT_CAST":243,"SPELL_PAIR":4,"PAIR_WITH_RESPONDER":19,"SPELL_WITHOUT_STANDING_OUTLET":4,"OUTLET_CAST_OFFER":7,"OUTLET_ESTABLISHED":143,"ACTIVATION_PAIR":15,"OUTLET_BODY_WITHOUT_PAIR":128},"sacrifices":7,"deaths":7,"manaSpent":14,"sacrificeMana":0,"combat":{"deployedAt":null,"deployedTurn":null,"defendersDeployed":0,"focalAttackDeclarations":5,"focalAttackers":5,"blockWindows":5,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":8,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":1,"attributed":0,"inferred":1,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Goblin Instigator":1},"examples":[{"objective":"CREATURE_TOKENS","submission":373,"turn":19,"amount":1,"source":"Goblin Instigator","sourceId":"e37","resolutionId":"e203","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e204"],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":2,"attributed":0,"inferred":0,"sourceOnly":2,"linkedFromTokenProduction":0,"sources":{"Serrated Scorpion":2},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":287,"turn":15,"amount":2,"source":"Serrated Scorpion","sourceId":"e61","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":1308640800,"offerNs":614207500,"replayNs":495918200},
+    {"deck":"judith-sacrifice","condition":"COMBAT_REFERENCE","seed":472002,"policy":482002,"attempts":639,"accepted":639,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[38,37],"digest":"4e662f78fe181adf9fd8a58ce3e0eb25a056d49c3792ccb3ce50751b1575aae1","losses":[],"windows":{"FOCAL":359,"INPUT_VISIBLE":359,"RESPONDER_VISIBLE":359,"LAND_OFFER":19,"MANA_ROUTE":147,"OUTLET_VISIBLE":279,"INPUT_OFFER":1,"OUTLET_CAST_OFFER":3,"RESPONDER_CAST_OFFER":1,"OUTLET_ESTABLISHED":10,"OUTLET_WITHOUT_BODY":10},"sacrifices":1,"deaths":0,"manaSpent":8,"sacrificeMana":0,"combat":{"deployedAt":null,"deployedTurn":null,"defendersDeployed":0,"focalAttackDeclarations":0,"focalAttackers":0,"blockWindows":0,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":0,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":3,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":437,"turn":23,"amount":3,"source":null,"sourceId":null,"resolutionId":null,"evidence":"OBSERVATION_ONLY","sourceCardHasStructuralMatch":null,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":971862600,"offerNs":537562000,"replayNs":433293200},
+    {"deck":"judith-sacrifice","condition":"COMBAT_REFERENCE","seed":472003,"policy":482003,"attempts":711,"accepted":711,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[41,29],"digest":"3585f797854a227014765f51c51076d40c164c569b6da67201448145d9368ef1","losses":[],"windows":{"FOCAL":409,"INPUT_VISIBLE":409,"OUTLET_VISIBLE":31,"SACRIFICE_SPELL_VISIBLE":140,"RESPONDER_VISIBLE":409,"LAND_OFFER":22,"MANA_ROUTE":179,"INPUT_OFFER":23,"OUTLET_CAST_OFFER":2,"RESPONDER_CAST_OFFER":19,"CREATURE_ESTABLISHED":278,"OUTLET_ESTABLISHED":1,"ACTIVATION_PAIR":1,"RESPONDER_ESTABLISHED":197,"BODY_WITHOUT_OUTLET_ACCESS":273,"MAIN_BODY_WITHOUT_OUTLET_ACCESS":34,"SPELL_PAIR":4,"PAIR_WITH_RESPONDER":4,"SPELL_WITHOUT_STANDING_OUTLET":4},"sacrifices":4,"deaths":4,"manaSpent":13,"sacrificeMana":0,"combat":{"deployedAt":null,"deployedTurn":null,"defendersDeployed":0,"focalAttackDeclarations":4,"focalAttackers":6,"blockWindows":4,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":10,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":1,"attributed":0,"inferred":1,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Doomed Dissenter":1},"examples":[{"objective":"CREATURE_TOKENS","submission":402,"turn":20,"amount":1,"source":"Doomed Dissenter","sourceId":"e36","resolutionId":"e206","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e207"],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":1,"attributed":0,"inferred":0,"sourceOnly":1,"linkedFromTokenProduction":0,"sources":{"Judith, the Scourge Diva":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":217,"turn":12,"amount":1,"source":"Judith, the Scourge Diva","sourceId":"e2","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":1124448800,"offerNs":525017000,"replayNs":488310900},
+    {"deck":"judith-sacrifice","condition":"COMBAT_RESISTANCE","seed":472000,"policy":482000,"attempts":687,"accepted":687,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[37,35],"digest":"5d24e7297c895b0de8346489d66cc8dda48802325ce2db92e78e081617bcd0ee","losses":[],"windows":{"FOCAL":384,"INPUT_VISIBLE":384,"OUTLET_VISIBLE":384,"RESPONDER_VISIBLE":384,"LAND_OFFER":21,"MANA_ROUTE":126,"INPUT_OFFER":15,"CREATURE_ESTABLISHED":156,"VISIBLE_OUTLET_WITHOUT_CAST":131,"OUTLET_CAST_OFFER":2,"RESPONDER_CAST_OFFER":1,"RESPONDER_ESTABLISHED":46,"SACRIFICE_SPELL_VISIBLE":28,"SPELL_PAIR":11,"PAIR_WITH_RESPONDER":11,"SPELL_WITHOUT_STANDING_OUTLET":11,"OUTLET_ESTABLISHED":134,"ACTIVATION_PAIR":12,"OUTLET_BODY_WITHOUT_PAIR":1,"OUTLET_WITHOUT_BODY":121},"sacrifices":6,"deaths":7,"manaSpent":16,"sacrificeMana":0,"combat":{"deployedAt":60,"deployedTurn":4,"defendersDeployed":2,"focalAttackDeclarations":3,"focalAttackers":3,"blockWindows":3,"windowsWithStagedDefenderListed":1,"windowsWithStagedBlock":1,"stagedBlockAssignments":2,"focalCombatDamageToOpponent":2,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":3,"focalDeathsInStagedHitTransactions":1,"stagedDefenderDeaths":2,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":{"submission":164,"turn":9,"assignments":{"Horned Turtle (e131)":["Gutterbones (e41)"],"Goblin Piker (e146)":["Gutterbones (e41)"]}},"exchange":{"submission":167,"turn":9,"attackerDamaged":"Gutterbones (e41)","blocker":"Horned Turtle (e131)","damage":1,"diedInTransaction":true}},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":3,"attributed":0,"inferred":0,"sourceOnly":3,"linkedFromTokenProduction":0,"sources":{"Goblin Bombardment":3},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":469,"turn":23,"amount":1,"source":"Goblin Bombardment","sourceId":"e6","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":507,"turn":25,"amount":1,"source":"Goblin Bombardment","sourceId":"e6","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":603,"turn":29,"amount":1,"source":"Goblin Bombardment","sourceId":"e6","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":896007300,"offerNs":435923100,"replayNs":431580200},
+    {"deck":"judith-sacrifice","condition":"COMBAT_RESISTANCE","seed":472001,"policy":482001,"attempts":691,"accepted":691,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[41,37],"digest":"4ab8a78b771146e000f554253c937ae64106573641b1bfbc29d1ad9169f63691","losses":[],"windows":{"FOCAL":376,"INPUT_VISIBLE":376,"OUTLET_VISIBLE":376,"SACRIFICE_SPELL_VISIBLE":376,"RESPONDER_VISIBLE":376,"LAND_OFFER":22,"INPUT_OFFER":13,"RESPONDER_CAST_OFFER":4,"MANA_ROUTE":123,"CREATURE_ESTABLISHED":127,"RESPONDER_ESTABLISHED":122,"VISIBLE_OUTLET_WITHOUT_CAST":117,"SPELL_PAIR":6,"PAIR_WITH_RESPONDER":7,"SPELL_WITHOUT_STANDING_OUTLET":5,"OUTLET_CAST_OFFER":7,"OUTLET_ESTABLISHED":5,"ACTIVATION_PAIR":7},"sacrifices":3,"deaths":5,"manaSpent":15,"sacrificeMana":0,"combat":{"deployedAt":65,"deployedTurn":4,"defendersDeployed":2,"focalAttackDeclarations":3,"focalAttackers":3,"blockWindows":3,"windowsWithStagedDefenderListed":2,"windowsWithStagedBlock":2,"stagedBlockAssignments":4,"focalCombatDamageToOpponent":1,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":6,"focalDeathsInStagedHitTransactions":2,"stagedDefenderDeaths":1,"stagedDefendersOnBattlefieldAtStop":1,"firstBlock":{"submission":95,"turn":5,"assignments":{"Horned Turtle (e119)":["Serrated Scorpion (e61)"],"Goblin Piker (e146)":["Serrated Scorpion (e61)"]}},"exchange":{"submission":98,"turn":5,"attackerDamaged":"Serrated Scorpion (e61)","blocker":"Horned Turtle (e119)","damage":1,"diedInTransaction":true}},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":2,"attributed":0,"inferred":2,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Beetleback Chief":2},"examples":[{"objective":"CREATURE_TOKENS","submission":660,"turn":31,"amount":2,"source":"Beetleback Chief","sourceId":"e63","resolutionId":"e209","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e210","e211"],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":2,"attributed":0,"inferred":0,"sourceOnly":2,"linkedFromTokenProduction":0,"sources":{"Serrated Scorpion":2},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":100,"turn":5,"amount":2,"source":"Serrated Scorpion","sourceId":"e61","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":885890700,"offerNs":397715000,"replayNs":414229200},
+    {"deck":"judith-sacrifice","condition":"COMBAT_RESISTANCE","seed":472002,"policy":482002,"attempts":678,"accepted":678,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[40,34],"digest":"c6c69c3d004f5d959f1a65cbcf0ea1bdb290dcc800a8dc5f83565d35e0bb8c74","losses":[],"windows":{"FOCAL":383,"INPUT_VISIBLE":383,"RESPONDER_VISIBLE":383,"LAND_OFFER":20,"MANA_ROUTE":148,"OUTLET_VISIBLE":247,"INPUT_OFFER":12,"OUTLET_CAST_OFFER":13,"RESPONDER_CAST_OFFER":12,"CREATURE_ESTABLISHED":141,"VISIBLE_OUTLET_WITHOUT_CAST":82,"BODY_WITHOUT_OUTLET_ACCESS":49,"OUTLET_ESTABLISHED":1,"ACTIVATION_PAIR":1,"MAIN_BODY_WITHOUT_OUTLET_ACCESS":6,"RESPONDER_ESTABLISHED":18},"sacrifices":2,"deaths":3,"manaSpent":23,"sacrificeMana":0,"combat":{"deployedAt":57,"deployedTurn":4,"defendersDeployed":2,"focalAttackDeclarations":1,"focalAttackers":1,"blockWindows":1,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":1,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":2,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":2,"attributed":0,"inferred":2,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Beetleback Chief":2},"examples":[{"objective":"CREATURE_TOKENS","submission":442,"turn":23,"amount":2,"source":"Beetleback Chief","sourceId":"e24","resolutionId":"e204","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e205","e206"],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":5,"attributed":5,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":2,"sources":{"Impact Tremors":5},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":444,"turn":23,"amount":1,"source":"Impact Tremors","sourceId":"e29","resolutionId":"e208","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","tokens":[],"linkedProductionAt":442,"linkedToken":{"entityId":"e206","generation":280},"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":446,"turn":23,"amount":1,"source":"Impact Tremors","sourceId":"e29","resolutionId":"e207","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","tokens":[],"linkedProductionAt":442,"linkedToken":{"entityId":"e205","generation":279},"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":448,"turn":23,"amount":1,"source":"Impact Tremors","sourceId":"e29","resolutionId":"e203","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":504,"turn":25,"amount":1,"source":"Impact Tremors","sourceId":"e29","resolutionId":"e210","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":643,"turn":31,"amount":1,"source":"Impact Tremors","sourceId":"e29","resolutionId":"e212","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect","tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":782953800,"offerNs":351548800,"replayNs":436189800},
+    {"deck":"judith-sacrifice","condition":"COMBAT_RESISTANCE","seed":472003,"policy":482003,"attempts":725,"accepted":725,"deferrals":0,"stop":"TURN_LIMIT","failure":null,"turn":33,"life":[41,39],"digest":"6cc50538da2753223bc13fba7caa4defd419ca9c19491512a70bad1673d8c05f","losses":[],"windows":{"FOCAL":407,"INPUT_VISIBLE":407,"OUTLET_VISIBLE":31,"SACRIFICE_SPELL_VISIBLE":140,"RESPONDER_VISIBLE":407,"LAND_OFFER":17,"MANA_ROUTE":166,"INPUT_OFFER":18,"OUTLET_CAST_OFFER":2,"RESPONDER_CAST_OFFER":14,"CREATURE_ESTABLISHED":277,"OUTLET_ESTABLISHED":1,"ACTIVATION_PAIR":1,"RESPONDER_ESTABLISHED":185,"BODY_WITHOUT_OUTLET_ACCESS":272,"MAIN_BODY_WITHOUT_OUTLET_ACCESS":31,"SPELL_PAIR":4,"PAIR_WITH_RESPONDER":4,"SPELL_WITHOUT_STANDING_OUTLET":4},"sacrifices":4,"deaths":6,"manaSpent":12,"sacrificeMana":0,"combat":{"deployedAt":54,"deployedTurn":4,"defendersDeployed":2,"focalAttackDeclarations":4,"focalAttackers":4,"blockWindows":4,"windowsWithStagedDefenderListed":4,"windowsWithStagedBlock":4,"stagedBlockAssignments":5,"focalCombatDamageToOpponent":0,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":6,"focalDeathsInStagedHitTransactions":3,"stagedDefenderDeaths":1,"stagedDefendersOnBattlefieldAtStop":1,"firstBlock":{"submission":505,"turn":24,"assignments":{"Horned Turtle (e154)":["Doomed Dissenter (e36)"],"Goblin Piker (e173)":["Doomed Dissenter (e36)"]}},"exchange":{"submission":508,"turn":24,"attackerDamaged":"Doomed Dissenter (e36)","blocker":"Horned Turtle (e154)","damage":1,"diedInTransaction":true}},"candidateCasts":0,"candidateActivations":0,"objectives":{"CREATURE_TOKENS":{"observed":2,"attributed":0,"inferred":2,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Doomed Dissenter":1,"Nested Shambler":1},"examples":[{"objective":"CREATURE_TOKENS","submission":510,"turn":24,"amount":1,"source":"Doomed Dissenter","sourceId":"e36","resolutionId":"e206","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e207"],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false},{"objective":"CREATURE_TOKENS","submission":671,"turn":30,"amount":1,"source":"Nested Shambler","sourceId":"e5","resolutionId":"e210","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e211"],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":1,"attributed":0,"inferred":0,"sourceOnly":1,"linkedFromTokenProduction":0,"sources":{"Judith, the Scourge Diva":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":221,"turn":12,"amount":1,"source":"Judith, the Scourge Diva","sourceId":"e2","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null,"tokens":[],"linkedProductionAt":null,"linkedToken":null,"onOpponentLossTransaction":false}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"elapsedNs":876346900,"offerNs":390393500,"replayNs":427460400}
+  ],
+  "roots": [
+
+  ]
+}
