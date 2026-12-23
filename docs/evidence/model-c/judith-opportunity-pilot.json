@@ -1,0 +1,1259 @@
+{
+  "application": "ab0aa7349bfe815a6c45ba1bcf213c771c6a2bc4",
+  "engine": "0d00b3dbaae99eba0cdc6cff3278499e693ddd13",
+  "broadNs": 14144019000,
+  "request": {
+    "decks": [
+      {
+        "id": "judith-sacrifice",
+        "commander": "Judith, the Scourge Diva",
+        "library": [
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Swamp",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mountain",
+          "Mogg Fanatic",
+          "Goblin Arsonist",
+          "Mogg War Marshal",
+          "Goblin Instigator",
+          "Goblin Bombardment",
+          "Skirk Prospector",
+          "Mogg Raider",
+          "Goblin Sledder",
+          "Dragon Fodder",
+          "Krenko's Command",
+          "Hordeling Outburst",
+          "Beetleback Chief",
+          "Impact Tremors",
+          "Lightning Bolt",
+          "Shock",
+          "Abrade",
+          "Terminate",
+          "Doom Blade",
+          "Murder",
+          "Cast Down",
+          "Village Rites",
+          "Deadly Dispute",
+          "Reassembling Skeleton",
+          "Bloodsoaked Champion",
+          "Bloodghast",
+          "Gravecrawler",
+          "Persistent Specimen",
+          "Gutterbones",
+          "Doomed Dissenter",
+          "Doomed Necromancer",
+          "Carrier Thrall",
+          "Shambling Ghast",
+          "Festering Goblin",
+          "Nested Shambler",
+          "Serrated Scorpion",
+          "Zulaport Cutthroat",
+          "Blood Artist",
+          "Falkenrath Noble",
+          "Grim Haruspex",
+          "Midnight Reaper",
+          "Morbid Opportunist",
+          "Viscera Seer",
+          "Carrion Feeder",
+          "Nantuko Husk",
+          "Bloodthrone Vampire",
+          "Woe Strider",
+          "Yahenni, Undying Partisan",
+          "Vampiric Rites",
+          "Altar's Reap",
+          "Unearth",
+          "Raise Dead",
+          "Mind Stone",
+          "Charcoal Diamond",
+          "Rakdos Signet",
+          "Sol Ring",
+          "Command Tower",
+          "Bloodfell Caves",
+          "Rakdos Guildgate",
+          "Evolving Wilds",
+          "Terramorphic Expanse",
+          "Foulmire Knight",
+          "Diregraf Ghoul",
+          "Goblin Piker",
+          "Bone Splinters"
+        ]
+      }
+    ],
+    "objectives": [
+      "CREATURE_TOKENS",
+      "OPPONENT_NONCOMBAT_DAMAGE",
+      "OPPONENT_EXPLICIT_LIFE_LOSS"
+    ],
+    "conditions": [
+      {
+        "pressure": "COMBAT_REFERENCE"
+      },
+      {
+        "pressure": "COMBAT_RESISTANCE",
+        "earliestTurn": 4
+      }
+    ],
+    "engineSeed": 473000,
+    "policySeed": 483000,
+    "samples": 3,
+    "actions": 1350,
+    "secondsPerCell": 60,
+    "sacrificeConversion": true
+  },
+  "definitions": [
+    {
+      "name": "Swamp",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "322"
+    },
+    {
+      "name": "Mountain",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TRK",
+      "collector": "324"
+    },
+    {
+      "name": "Mogg Fanatic",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "190"
+    },
+    {
+      "name": "Goblin Arsonist",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "147"
+    },
+    {
+      "name": "Mogg War Marshal",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TSP",
+      "collector": "170"
+    },
+    {
+      "name": "Goblin Instigator",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M19",
+      "collector": "142"
+    },
+    {
+      "name": "Goblin Bombardment",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "179"
+    },
+    {
+      "name": "Skirk Prospector",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ONS",
+      "collector": "230"
+    },
+    {
+      "name": "Mogg Raider",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TMP",
+      "collector": "191"
+    },
+    {
+      "name": "Goblin Sledder",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ONS",
+      "collector": "209"
+    },
+    {
+      "name": "Dragon Fodder",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ALA",
+      "collector": "97"
+    },
+    {
+      "name": "Krenko's Command",
+      "oracleId": "9cfe86ae-eebe-44aa-a956-4b3e9e621105",
+      "printingId": "84df41e9-e973-4441-b17f-434517134d46",
+      "set": "M13",
+      "collector": "139"
+    },
+    {
+      "name": "Hordeling Outburst",
+      "oracleId": null,
+      "printingId": null,
+      "set": "KTK",
+      "collector": "111"
+    },
+    {
+      "name": "Beetleback Chief",
+      "oracleId": null,
+      "printingId": null,
+      "set": "PC2",
+      "collector": "40"
+    },
+    {
+      "name": "Impact Tremors",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DTK",
+      "collector": "140"
+    },
+    {
+      "name": "Lightning Bolt",
+      "oracleId": null,
+      "printingId": null,
+      "set": "LEA",
+      "collector": "161"
+    },
+    {
+      "name": "Shock",
+      "oracleId": null,
+      "printingId": null,
+      "set": "STH",
+      "collector": "98"
+    },
+    {
+      "name": "Abrade",
+      "oracleId": null,
+      "printingId": null,
+      "set": "HOU",
+      "collector": "83"
+    },
+    {
+      "name": "Terminate",
+      "oracleId": null,
+      "printingId": null,
+      "set": "PLS",
+      "collector": "128"
+    },
+    {
+      "name": "Doom Blade",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M10",
+      "collector": "93"
+    },
+    {
+      "name": "Murder",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M13",
+      "collector": "101"
+    },
+    {
+      "name": "Cast Down",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DOM",
+      "collector": "81"
+    },
+    {
+      "name": "Village Rites",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M21",
+      "collector": "126"
+    },
+    {
+      "name": "Deadly Dispute",
+      "oracleId": null,
+      "printingId": null,
+      "set": "AFR",
+      "collector": "94"
+    },
+    {
+      "name": "Reassembling Skeleton",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ARC",
+      "collector": "22"
+    },
+    {
+      "name": "Bloodsoaked Champion",
+      "oracleId": null,
+      "printingId": null,
+      "set": "KTK",
+      "collector": "66"
+    },
+    {
+      "name": "Bloodghast",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ZEN",
+      "collector": "83"
+    },
+    {
+      "name": "Gravecrawler",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DKA",
+      "collector": "64"
+    },
+    {
+      "name": "Persistent Specimen",
+      "oracleId": null,
+      "printingId": null,
+      "set": "VOW",
+      "collector": "125"
+    },
+    {
+      "name": "Gutterbones",
+      "oracleId": null,
+      "printingId": null,
+      "set": "RNA",
+      "collector": "76"
+    },
+    {
+      "name": "Doomed Dissenter",
+      "oracleId": null,
+      "printingId": null,
+      "set": "AKH",
+      "collector": "87"
+    },
+    {
+      "name": "Doomed Necromancer",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ONS",
+      "collector": "140"
+    },
+    {
+      "name": "Carrier Thrall",
+      "oracleId": null,
+      "printingId": null,
+      "set": "BFZ",
+      "collector": "106"
+    },
+    {
+      "name": "Shambling Ghast",
+      "oracleId": null,
+      "printingId": null,
+      "set": "AFR",
+      "collector": "119"
+    },
+    {
+      "name": "Festering Goblin",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ONS",
+      "collector": "148"
+    },
+    {
+      "name": "Nested Shambler",
+      "oracleId": null,
+      "printingId": null,
+      "set": "MH2",
+      "collector": "95"
+    },
+    {
+      "name": "Serrated Scorpion",
+      "oracleId": null,
+      "printingId": null,
+      "set": "IKO",
+      "collector": "99"
+    },
+    {
+      "name": "Zulaport Cutthroat",
+      "oracleId": null,
+      "printingId": null,
+      "set": "BFZ",
+      "collector": "126"
+    },
+    {
+      "name": "Blood Artist",
+      "oracleId": null,
+      "printingId": null,
+      "set": "AVR",
+      "collector": "86"
+    },
+    {
+      "name": "Falkenrath Noble",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ISD",
+      "collector": "100"
+    },
+    {
+      "name": "Grim Haruspex",
+      "oracleId": null,
+      "printingId": null,
+      "set": "KTK",
+      "collector": "73"
+    },
+    {
+      "name": "Midnight Reaper",
+      "oracleId": null,
+      "printingId": null,
+      "set": "GRN",
+      "collector": "77"
+    },
+    {
+      "name": "Morbid Opportunist",
+      "oracleId": null,
+      "printingId": null,
+      "set": "MID",
+      "collector": "113"
+    },
+    {
+      "name": "Viscera Seer",
+      "oracleId": null,
+      "printingId": null,
+      "set": "M11",
+      "collector": "120"
+    },
+    {
+      "name": "Carrion Feeder",
+      "oracleId": null,
+      "printingId": null,
+      "set": "SCG",
+      "collector": "59"
+    },
+    {
+      "name": "Nantuko Husk",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ONS",
+      "collector": "159"
+    },
+    {
+      "name": "Bloodthrone Vampire",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "98"
+    },
+    {
+      "name": "Woe Strider",
+      "oracleId": null,
+      "printingId": null,
+      "set": "THB",
+      "collector": "123"
+    },
+    {
+      "name": "Yahenni, Undying Partisan",
+      "oracleId": null,
+      "printingId": null,
+      "set": "AER",
+      "collector": "74"
+    },
+    {
+      "name": "Vampiric Rites",
+      "oracleId": null,
+      "printingId": null,
+      "set": "BFZ",
+      "collector": "124"
+    },
+    {
+      "name": "Altar's Reap",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ISD",
+      "collector": "86"
+    },
+    {
+      "name": "Unearth",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ULG",
+      "collector": "72"
+    },
+    {
+      "name": "Raise Dead",
+      "oracleId": null,
+      "printingId": null,
+      "set": "LEA",
+      "collector": "122"
+    },
+    {
+      "name": "Mind Stone",
+      "oracleId": null,
+      "printingId": null,
+      "set": "WTH",
+      "collector": "153"
+    },
+    {
+      "name": "Charcoal Diamond",
+      "oracleId": null,
+      "printingId": null,
+      "set": "MIR",
+      "collector": "296"
+    },
+    {
+      "name": "Rakdos Signet",
+      "oracleId": null,
+      "printingId": null,
+      "set": "DIS",
+      "collector": "165"
+    },
+    {
+      "name": "Sol Ring",
+      "oracleId": null,
+      "printingId": null,
+      "set": "LEA",
+      "collector": "269"
+    },
+    {
+      "name": "Command Tower",
+      "oracleId": null,
+      "printingId": null,
+      "set": "CMD",
+      "collector": "269"
+    },
+    {
+      "name": "Bloodfell Caves",
+      "oracleId": null,
+      "printingId": null,
+      "set": "KTK",
+      "collector": "229"
+    },
+    {
+      "name": "Rakdos Guildgate",
+      "oracleId": null,
+      "printingId": null,
+      "set": "RTR",
+      "collector": "244"
+    },
+    {
+      "name": "Evolving Wilds",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ROE",
+      "collector": "228"
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "oracleId": null,
+      "printingId": null,
+      "set": "TSP",
+      "collector": "279"
+    },
+    {
+      "name": "Foulmire Knight",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ELD",
+      "collector": "90"
+    },
+    {
+      "name": "Diregraf Ghoul",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ISD",
+      "collector": "97"
+    },
+    {
+      "name": "Goblin Piker",
+      "oracleId": null,
+      "printingId": null,
+      "set": "P02",
+      "collector": "102"
+    },
+    {
+      "name": "Bone Splinters",
+      "oracleId": null,
+      "printingId": null,
+      "set": "ALA",
+      "collector": "67"
+    },
+    {
+      "name": "Horned Turtle",
+      "oracleId": null,
+      "printingId": null,
+      "set": "POR",
+      "collector": "57"
+    },
+    {
+      "name": "Judith, the Scourge Diva",
+      "oracleId": "c01516e0-eec3-4370-b935-7674982e8850",
+      "printingId": "0a742125-730d-4082-bfd8-5feb7733def4",
+      "set": "RNA",
+      "collector": "185"
+    },
+    {
+      "name": "Niv-Mizzet, Parun",
+      "oracleId": null,
+      "printingId": null,
+      "set": "GRN",
+      "collector": "192"
+    }
+  ],
+  "discovery": [
+    {
+      "deck": "judith-sacrifice",
+      "objective": "CREATURE_TOKENS",
+      "findings": [
+        {
+          "card": "Mogg War Marshal",
+          "identifier": "TSP:170:Mogg War Marshal",
+          "action": "Mogg War Marshal|front|script.triggeredAbilities[1]",
+          "path": "script.triggeredAbilities[1].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Mogg War Marshal|front|script.triggeredAbilities[1]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Mogg War Marshal",
+          "identifier": "TSP:170:Mogg War Marshal",
+          "action": "Mogg War Marshal|front|script.triggeredAbilities[2]",
+          "path": "script.triggeredAbilities[2].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Mogg War Marshal|front|script.triggeredAbilities[2]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Goblin Instigator",
+          "identifier": "M19:142:Goblin Instigator",
+          "action": "Goblin Instigator|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Goblin Instigator|front|script.triggeredAbilities[0]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Dragon Fodder",
+          "identifier": "ALA:97:Dragon Fodder",
+          "action": "Dragon Fodder|front|script.spell",
+          "path": "script.spellEffect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=2); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Dragon Fodder|front|script.spell; prerequisites=[Cast timing, mana and additional costs, cast restrictions and legal targets from native script]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Krenko's Command",
+          "identifier": "9cfe86ae-eebe-44aa-a956-4b3e9e621105",
+          "action": "Krenko's Command|front|script.spell",
+          "path": "script.spellEffect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=2); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Krenko's Command|front|script.spell; prerequisites=[Cast timing, mana and additional costs, cast restrictions and legal targets from native script]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Hordeling Outburst",
+          "identifier": "KTK:111:Hordeling Outburst",
+          "action": "Hordeling Outburst|front|script.spell",
+          "path": "script.spellEffect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=3); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Hordeling Outburst|front|script.spell; prerequisites=[Cast timing, mana and additional costs, cast restrictions and legal targets from native script]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Beetleback Chief",
+          "identifier": "PC2:40:Beetleback Chief",
+          "action": "Beetleback Chief|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=2); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Beetleback Chief|front|script.triggeredAbilities[0]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Deadly Dispute",
+          "identifier": "AFR:94:Deadly Dispute",
+          "action": "Deadly Dispute|front|script.spell",
+          "path": "script.spellEffect.effects[1]",
+          "verdict": "NO_MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Deadly Dispute|front|script.spell; prerequisites=[Cast timing, mana and additional costs, cast restrictions and legal targets from native script]; native costs/targets retained in action evidence",
+            "Associated CASTING_COST route Deadly Dispute|front|script.spell: SACRIFICE; {\"type\":\"AtomSacrifice\",\"filter\":{\"cardPredicates\":[{\"type\":\"Or\",\"predicates\":[{\"type\":\"IsArtifact\"},{\"type\":\"IsCreature\"}]}]}}; prerequisites=[Cast timing, mana and additional costs, cast restrictions and legal targets from native script, Sacrifice count=1; each qualifying creature produces its own death event if not replaced; excludeSelf=false; distinctNames=false; all required objects must be payable]; alternative routes are alternatives, not cumulative costs"
+          ]
+        },
+        {
+          "card": "Doomed Dissenter",
+          "identifier": "AKH:87:Doomed Dissenter",
+          "action": "Doomed Dissenter|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Doomed Dissenter|front|script.triggeredAbilities[0]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Carrier Thrall",
+          "identifier": "BFZ:106:Carrier Thrall",
+          "action": "Carrier Thrall|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Carrier Thrall|front|script.triggeredAbilities[0]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Shambling Ghast",
+          "identifier": "AFR:119:Shambling Ghast",
+          "action": "Shambling Ghast|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect.modes[1].effect",
+          "verdict": "NO_MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Mode 1 selected; chooseCount=1; mode mana=null; extra-mode cost=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Shambling Ghast|front|script.triggeredAbilities[0]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Nested Shambler",
+          "identifier": "MH2:95:Nested Shambler",
+          "action": "Nested Shambler|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "UNKNOWN",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: EntityProperty(entity=Self, numericProperty=Power); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Nested Shambler|front|script.triggeredAbilities[0]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        },
+        {
+          "card": "Woe Strider",
+          "identifier": "THB:123:Woe Strider",
+          "action": "Woe Strider|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native action costs, choices, timing and legal resources must be satisfied; source face must be available",
+            "Quantity must evaluate strictly positive at resolution: Fixed(amount=1); a conditional capability is not a guaranteed outcome",
+            "Native token template/copiable values, entry/delayed riders and replacement effects apply; no gameplay outcome is guaranteed",
+            "Associated native action=Woe Strider|front|script.triggeredAbilities[0]; prerequisites=[Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD], InterveningIf=null; restriction=null; cap=null]; native costs/targets retained in action evidence"
+          ]
+        }
+      ],
+      "unsupported": {
+        "Bloodfell Caves": 1,
+        "Bloodghast": 3,
+        "Bloodsoaked Champion": 2,
+        "Bloodthrone Vampire": 1,
+        "Carrion Feeder": 2,
+        "Charcoal Diamond": 1,
+        "Command Tower": 1,
+        "Diregraf Ghoul": 1,
+        "Doomed Necromancer": 1,
+        "Evolving Wilds": 2,
+        "Foulmire Knight": 1,
+        "Goblin Sledder": 1,
+        "Gravecrawler": 2,
+        "Grim Haruspex": 1,
+        "Gutterbones": 2,
+        "Judith, the Scourge Diva": 1,
+        "Mogg Raider": 1,
+        "Mogg War Marshal": 1,
+        "Nantuko Husk": 1,
+        "Nested Shambler": 1,
+        "Persistent Specimen": 1,
+        "Raise Dead": 1,
+        "Rakdos Guildgate": 1,
+        "Reassembling Skeleton": 1,
+        "Terramorphic Expanse": 2,
+        "Unearth": 2,
+        "Vampiric Rites": 1,
+        "Woe Strider": 2,
+        "Yahenni, Undying Partisan": 1
+      }
+    },
+    {
+      "deck": "judith-sacrifice",
+      "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+      "findings": [
+        {
+          "card": "Judith, the Scourge Diva",
+          "identifier": "c01516e0-eec3-4370-b935-7674982e8850",
+          "action": "Judith, the Scourge Diva|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature, IsNontoken], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Choose a legal player on announcement and retain that legal player target on resolution.",
+            "Native damage source, prevention and replacement rules apply.",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution."
+          ]
+        },
+        {
+          "card": "Mogg Fanatic",
+          "identifier": "TMP:190:Mogg Fanatic",
+          "action": "Mogg Fanatic|front|script.activatedAbilities[0]",
+          "path": "script.activatedAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution."
+          ]
+        },
+        {
+          "card": "Goblin Arsonist",
+          "identifier": "ROE:147:Goblin Arsonist",
+          "action": "Goblin Arsonist|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect.then",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Gate={\"type\":\"Gate.MayDecide\"}; success branch",
+            "Choose a legal player on announcement and retain that legal player target on resolution.",
+            "Native damage source, prevention and replacement rules apply.",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution.",
+            "The optional operation must be chosen."
+          ]
+        },
+        {
+          "card": "Goblin Bombardment",
+          "identifier": "TMP:179:Goblin Bombardment",
+          "action": "Goblin Bombardment|front|script.activatedAbilities[0]",
+          "path": "script.activatedAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Timing=InstantSpeed; restrictions=[]; activateFrom=BATTLEFIELD",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution."
+          ]
+        },
+        {
+          "card": "Impact Tremors",
+          "identifier": "DTK:140:Impact Tremors",
+          "action": "Impact Tremors|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=null, to=BATTLEFIELD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native damage source, prevention and replacement rules apply."
+          ]
+        },
+        {
+          "card": "Lightning Bolt",
+          "identifier": "LEA:161:Lightning Bolt",
+          "action": "Lightning Bolt|front|script.spell",
+          "path": "script.spellEffect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution."
+          ]
+        },
+        {
+          "card": "Shock",
+          "identifier": "STH:98:Shock",
+          "action": "Shock|front|script.spell",
+          "path": "script.spellEffect",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution."
+          ]
+        },
+        {
+          "card": "Abrade",
+          "identifier": "HOU:83:Abrade",
+          "action": "Abrade|front|script.spell",
+          "path": "script.spellEffect.modes[0].effect",
+          "verdict": "NO_MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script",
+            "Mode 0 selected; chooseCount=1; mode mana=null; extra-mode cost=null"
+          ]
+        },
+        {
+          "card": "Serrated Scorpion",
+          "identifier": "IKO:99:Serrated Scorpion",
+          "action": "Serrated Scorpion|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect.effects[0]",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=SELF; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native damage source, prevention and replacement rules apply."
+          ]
+        },
+        {
+          "card": "Midnight Reaper",
+          "identifier": "GRN:77:Midnight Reaper",
+          "action": "Midnight Reaper|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect.effects[0]",
+          "verdict": "NO_MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature, IsNontoken], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Native damage source, prevention and replacement rules apply."
+          ]
+        }
+      ],
+      "unsupported": {
+        "Bloodfell Caves": 1,
+        "Bloodghast": 3,
+        "Bloodsoaked Champion": 2,
+        "Bloodthrone Vampire": 1,
+        "Carrion Feeder": 2,
+        "Charcoal Diamond": 1,
+        "Command Tower": 1,
+        "Diregraf Ghoul": 1,
+        "Doomed Necromancer": 1,
+        "Evolving Wilds": 2,
+        "Foulmire Knight": 1,
+        "Goblin Sledder": 1,
+        "Gravecrawler": 2,
+        "Grim Haruspex": 1,
+        "Gutterbones": 2,
+        "Judith, the Scourge Diva": 1,
+        "Mogg Raider": 1,
+        "Mogg War Marshal": 1,
+        "Nantuko Husk": 1,
+        "Nested Shambler": 1,
+        "Persistent Specimen": 1,
+        "Raise Dead": 1,
+        "Rakdos Guildgate": 1,
+        "Reassembling Skeleton": 1,
+        "Terramorphic Expanse": 2,
+        "Unearth": 2,
+        "Vampiric Rites": 1,
+        "Woe Strider": 2,
+        "Yahenni, Undying Partisan": 1
+      }
+    },
+    {
+      "deck": "judith-sacrifice",
+      "objective": "OPPONENT_EXPLICIT_LIFE_LOSS",
+      "findings": [
+        {
+          "card": "Zulaport Cutthroat",
+          "identifier": "BFZ:126:Zulaport Cutthroat",
+          "action": "Zulaport Cutthroat|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect.effects[0]",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=ControlledByYou, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null"
+          ]
+        },
+        {
+          "card": "Blood Artist",
+          "identifier": "AVR:86:Blood Artist",
+          "action": "Blood Artist|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect.effects[0]",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution."
+          ]
+        },
+        {
+          "card": "Falkenrath Noble",
+          "identifier": "ISD:100:Falkenrath Noble",
+          "action": "Falkenrath Noble|front|script.triggeredAbilities[0]",
+          "path": "script.triggeredAbilities[0].effect.effects[0]",
+          "verdict": "MATCH",
+          "prerequisites": [
+            "Trigger=ZoneChangeEvent(filter=GameObjectFilter(cardPredicates=[IsCreature], statePredicates=[], controllerPredicate=null, anyOf=[]), from=BATTLEFIELD, to=GRAVEYARD, excludeTo=null, excludeSacrifice=false, requireCraftMaterial=false, requireEmergeSacrifice=false); binding=ANY; activeZones=[BATTLEFIELD]",
+            "InterveningIf=null; restriction=null; cap=null",
+            "Choose a legal opposing player on announcement and retain that legal target at resolution."
+          ]
+        },
+        {
+          "card": "Foulmire Knight",
+          "identifier": "ELD:90:Foulmire Knight",
+          "action": "Foulmire Knight|front.cardFaces[0]:Profane Insight|script.spell",
+          "path": "script.spellEffect.effects[1]",
+          "verdict": "NO_MATCH",
+          "prerequisites": [
+            "Cast timing, mana and additional costs, cast restrictions and legal targets from native script"
+          ]
+        }
+      ],
+      "unsupported": {
+        "Bloodfell Caves": 1,
+        "Bloodghast": 3,
+        "Bloodsoaked Champion": 2,
+        "Bloodthrone Vampire": 1,
+        "Carrion Feeder": 2,
+        "Charcoal Diamond": 1,
+        "Command Tower": 1,
+        "Diregraf Ghoul": 1,
+        "Doomed Necromancer": 1,
+        "Evolving Wilds": 2,
+        "Goblin Sledder": 1,
+        "Gravecrawler": 2,
+        "Grim Haruspex": 1,
+        "Gutterbones": 2,
+        "Judith, the Scourge Diva": 1,
+        "Mogg Raider": 1,
+        "Mogg War Marshal": 1,
+        "Nantuko Husk": 1,
+        "Nested Shambler": 1,
+        "Persistent Specimen": 1,
+        "Raise Dead": 1,
+        "Rakdos Guildgate": 1,
+        "Reassembling Skeleton": 1,
+        "Terramorphic Expanse": 2,
+        "Unearth": 2,
+        "Vampiric Rites": 1,
+        "Woe Strider": 2,
+        "Yahenni, Undying Partisan": 1
+      }
+    }
+  ],
+  "policy": "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color",
+  "summary": [
+    {
+      "condition": "COMBAT_REFERENCE",
+      "games": 3,
+      "attempts": 2113,
+      "stops": {
+        "TURN_LIMIT": 3
+      },
+      "incomplete": [],
+      "opponentLosses": 0,
+      "focalLosses": 0,
+      "blocks": 0,
+      "windows": {
+        "FOCAL": {
+          "games": 3,
+          "count": 1221
+        },
+        "NO_CONTROLLED_CREATURE": {
+          "games": 3,
+          "count": 1033
+        },
+        "NO_RECOGNIZED_STANDING_OUTLET": {
+          "games": 3,
+          "count": 768
+        },
+        "OFFERED": {
+          "games": 3,
+          "count": 78
+        },
+        "PRESENT_WITHOUT_SUPPORTED_QUOTE": {
+          "games": 1,
+          "count": 16
+        }
+      },
+      "gamesWithVerified": 3,
+      "gamesWithSelection": 3,
+      "gamesWithContribution": 1,
+      "instances": 33,
+      "verified": 33,
+      "probeBoundaries": {},
+      "persistent": 24,
+      "repeatedWindows": 64,
+      "recurringEpisodes": 8,
+      "verifiedEnds": {
+        "SELECTED": 20,
+        "RESPONSE_CHANGED": 7,
+        "OBJECT_LEFT": 3,
+        "QUOTE_LOST": 3
+      },
+      "verifiedSelected": 20,
+      "rejected": 0,
+      "selections": 20,
+      "activationOutcome": {
+        "RESOLVED": 18,
+        "FIZZLED": 2
+      },
+      "contributing": 3,
+      "verifiedContributing": 3,
+      "responses": {
+        "MATCH": 4,
+        "ABSENT": 22,
+        "UNKNOWN": 4,
+        "NO_MATCH": 3
+      },
+      "selectedResponses": {
+        "MATCH": 4,
+        "ABSENT": 13,
+        "UNKNOWN": 3
+      },
+      "downstreamPayments": 1,
+      "objectiveAmounts": {
+        "CREATURE_TOKENS": 1,
+        "OPPONENT_NONCOMBAT_DAMAGE": 3
+      },
+      "objectiveEvidence": {
+        "RESOLUTION_INFERENCE": 1,
+        "SOURCE_ONLY": 3
+      },
+      "observerNs": 197243600
+    },
+    {
+      "condition": "COMBAT_RESISTANCE",
+      "games": 3,
+      "attempts": 2170,
+      "stops": {
+        "TURN_LIMIT": 3
+      },
+      "incomplete": [],
+      "opponentLosses": 0,
+      "focalLosses": 0,
+      "blocks": 1,
+      "windows": {
+        "FOCAL": {
+          "games": 3,
+          "count": 1240
+        },
+        "NO_CONTROLLED_CREATURE": {
+          "games": 3,
+          "count": 1008
+        },
+        "NO_RECOGNIZED_STANDING_OUTLET": {
+          "games": 3,
+          "count": 818
+        },
+        "OFFERED": {
+          "games": 3,
+          "count": 76
+        }
+      },
+      "gamesWithVerified": 3,
+      "gamesWithSelection": 3,
+      "gamesWithContribution": 1,
+      "instances": 34,
+      "verified": 34,
+      "probeBoundaries": {},
+      "persistent": 24,
+      "repeatedWindows": 71,
+      "recurringEpisodes": 7,
+      "verifiedEnds": {
+        "SELECTED": 21,
+        "RESPONSE_CHANGED": 7,
+        "OBJECT_LEFT": 5,
+        "QUOTE_LOST": 1
+      },
+      "verifiedSelected": 21,
+      "rejected": 0,
+      "selections": 21,
+      "activationOutcome": {
+        "RESOLVED": 16,
+        "FIZZLED": 5
+      },
+      "contributing": 1,
+      "verifiedContributing": 1,
+      "responses": {
+        "MATCH": 4,
+        "ABSENT": 22,
+        "UNKNOWN": 5,
+        "NO_MATCH": 3
+      },
+      "selectedResponses": {
+        "MATCH": 4,
+        "ABSENT": 14,
+        "UNKNOWN": 3
+      },
+      "downstreamPayments": 1,
+      "objectiveAmounts": {
+        "CREATURE_TOKENS": 1,
+        "OPPONENT_NONCOMBAT_DAMAGE": 1
+      },
+      "objectiveEvidence": {
+        "RESOLUTION_INFERENCE": 1,
+        "SOURCE_ONLY": 1
+      },
+      "observerNs": 101806400
+    }
+  ],
+  "rootSummary": [],
+  "games": [
+    {"condition":"COMBAT_REFERENCE","sample":0,"engineSeed":473000,"policySeed":483000,"openingHand":["Swamp","Goblin Piker","Mountain","Swamp","Goblin Bombardment","Swamp","Mountain"],"stop":"TURN_LIMIT","failure":null,"pendingLibraryCards":null,"turn":33,"attempts":735,"rejected":0,"autoPayDeferrals":0,"libraryReorders":[],"optionCompletions":[],"escapeCompletions":[],"life":[35,36],"lossReasons":{},"landsPlayed":14,"manaSpent":27,"sacrificeMana":0,"controlledCreatureDeaths":12,"controlledSacrifices":12,"createdTokenCombatDamage":0,"uncertainCreatureTokenEntries":0,"firstAffordableCommander":10,"affordableObjectiveSpells":{"Goblin Bombardment":6,"Hordeling Outburst":24,"Judith, the Scourge Diva":10},"commandCosts":[3,5],"pressure":{"releasedAt":null,"castAt":null,"hitAt":null,"damage":null,"toughness":null,"fizzled":false,"commanderDiedOnHit":false,"returnedToCommand":false,"commandCastsAfterHit":[],"earlierActivationResolvedAfterHit":false},"objectives":{"CREATURE_TOKENS":{"observed":4,"attributed":0,"inferred":4,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Nested Shambler":1,"Hordeling Outburst":3},"examples":[{"objective":"CREATURE_TOKENS","submission":178,"turn":10,"amount":1,"source":"Nested Shambler","sourceId":"e69","resolutionId":"e203","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e204"]},{"objective":"CREATURE_TOKENS","submission":652,"turn":30,"amount":3,"source":"Hordeling Outburst","sourceId":"e96","resolutionId":"e96","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e215","e216","e217"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":4,"attributed":0,"inferred":0,"sourceOnly":3,"linkedFromTokenProduction":0,"sources":{"Goblin Bombardment":3},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":180,"turn":10,"amount":1,"source":"Goblin Bombardment","sourceId":"e48","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":228,"turn":12,"amount":1,"source":null,"sourceId":null,"resolutionId":null,"evidence":"OBSERVATION_ONLY","sourceCardHasStructuralMatch":null,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":501,"turn":24,"amount":1,"source":"Goblin Bombardment","sourceId":"e48","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":549,"turn":26,"amount":1,"source":"Goblin Bombardment","sourceId":"e48","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"combat":{"deployedAt":null,"deployedTurn":null,"defendersDeployed":0,"focalAttackDeclarations":0,"focalAttackers":0,"blockWindows":0,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":0,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"sacrificeConversion":{"windows":{"FOCAL":432,"NO_CONTROLLED_CREATURE":378,"NO_RECOGNIZED_STANDING_OUTLET":95,"OFFERED":31},"instances":[{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e69","generation":233},"payerName":"Nested Shambler","responders":[{"entityId":"e69","generation":233},"MATCH"],"at":175,"lastAt":176,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":176,"activation":"e202","selectedAt":176,"activationOutcome":"RESOLVED","activationEndedAt":180,"target":"e1","downstreamPayments":1,"triggerIds":["e203"],"objectiveEvents":[{"at":178,"objective":"CREATURE_TOKENS","amount":1,"source":"e69","resolution":"e203","evidence":"RESOLUTION_INFERENCE"},{"at":180,"objective":"OPPONENT_NONCOMBAT_DAMAGE","amount":1,"source":"e48","resolution":"e202","evidence":"SOURCE_ONLY"}]},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e204","generation":243},"payerName":"Squirrel Token","responders":[],"at":179,"lastAt":181,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":181,"activation":"e205","selectedAt":181,"activationOutcome":"FIZZLED","activationEndedAt":183,"target":"e204"},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e2","generation":250},"payerName":"Judith, the Scourge Diva","responders":[{"entityId":"e2","generation":250},"MATCH"],"at":222,"lastAt":224,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":224,"activation":"e206","selectedAt":224,"activationOutcome":"RESOLVED","activationEndedAt":230,"target":"e0"},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e93","generation":282},"payerName":"Doomed Necromancer","responders":[],"at":489,"lastAt":490,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":492},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e93","generation":282},"payerName":"Doomed Necromancer","responders":[{"entityId":"e64","generation":284},"UNKNOWN"],"at":492,"lastAt":494,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":494,"activation":"e209","selectedAt":494,"activationOutcome":"RESOLVED","activationEndedAt":498,"target":"e0","triggerIds":["e210"]},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e64","generation":284},"payerName":"Morbid Opportunist","responders":[{"entityId":"e64","generation":284},"UNKNOWN"],"at":492,"lastAt":499,"windows":5,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":499,"activation":"e211","selectedAt":499,"activationOutcome":"RESOLVED","activationEndedAt":501,"target":"e1","objectiveEvents":[{"at":501,"objective":"OPPONENT_NONCOMBAT_DAMAGE","amount":1,"source":"e48","resolution":"e211","evidence":"SOURCE_ONLY"}]},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e77","generation":296},"payerName":"Goblin Piker","responders":[],"at":545,"lastAt":546,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":546,"activation":"e212","selectedAt":546,"activationOutcome":"RESOLVED","activationEndedAt":549,"target":"e1","objectiveEvents":[{"at":549,"objective":"OPPONENT_NONCOMBAT_DAMAGE","amount":1,"source":"e48","resolution":"e212","evidence":"SOURCE_ONLY"}]},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e50","generation":300},"payerName":"Viscera Seer","responders":[],"at":552,"lastAt":554,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":554,"activation":"e213","selectedAt":554,"activationOutcome":"RESOLVED","activationEndedAt":556,"target":"e0"},{"source":{"entityId":"e50","generation":300},"sourceName":"Viscera Seer","ability":"Viscera Seer:1","payer":{"entityId":"e50","generation":300},"payerName":"Viscera Seer","responders":[],"at":552,"lastAt":554,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":554},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e95","generation":311},"payerName":"Gutterbones","responders":[],"at":641,"lastAt":647,"windows":7,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":647,"activation":"e214","selectedAt":647,"activationOutcome":"RESOLVED","activationEndedAt":650,"target":"e0"},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e215","generation":315},"payerName":"Goblin Token","responders":[],"at":653,"lastAt":654,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":656},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e216","generation":316},"payerName":"Goblin Token","responders":[],"at":653,"lastAt":654,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":656},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e217","generation":317},"payerName":"Goblin Token","responders":[],"at":653,"lastAt":654,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":656},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e215","generation":315},"payerName":"Goblin Token","responders":[{"entityId":"e2","generation":320},"NO_MATCH"],"at":656,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":659},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e216","generation":316},"payerName":"Goblin Token","responders":[{"entityId":"e2","generation":320},"NO_MATCH"],"at":656,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":659},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e217","generation":317},"payerName":"Goblin Token","responders":[{"entityId":"e2","generation":320},"NO_MATCH"],"at":656,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":659},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e2","generation":320},"payerName":"Judith, the Scourge Diva","responders":[{"entityId":"e2","generation":320},"MATCH"],"at":656,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":656,"activation":"e218","selectedAt":656,"activationOutcome":"RESOLVED","activationEndedAt":662,"target":"e216"},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e215","generation":315},"payerName":"Goblin Token","responders":[],"at":659,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":660},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e216","generation":316},"payerName":"Goblin Token","responders":[],"at":659,"lastAt":661,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":662},{"source":{"entityId":"e48","generation":239},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e217","generation":317},"payerName":"Goblin Token","responders":[],"at":659,"lastAt":663,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":663,"activation":"e220","selectedAt":663,"activationOutcome":"RESOLVED","activationEndedAt":665,"target":"e0"}],"recognizedOutlets":["Goblin Bombardment","Viscera Seer","Carrion Feeder","Nantuko Husk","Bloodthrone Vampire","Woe Strider","Yahenni, Undying Partisan"],"uncertainOutletPaths":["Mogg Raider script.activatedAbilities[0].cost.atom","Goblin Sledder script.activatedAbilities[0].cost.atom","Vampiric Rites script.activatedAbilities[0].cost.costs[1].atom"],"probeAttempts":20,"observerNs":136119500},"replayDigest":"c9bd2a66595e539aec9100b12fd35b668acdf5296fd2b88b3b04fcef2b4bdbc0"},
+    {"condition":"COMBAT_REFERENCE","sample":1,"engineSeed":473001,"policySeed":483001,"openingHand":["Rakdos Guildgate","Goblin Bombardment","Mountain","Gutterbones","Impact Tremors","Shock","Swamp"],"stop":"TURN_LIMIT","failure":null,"pendingLibraryCards":null,"turn":33,"attempts":683,"rejected":0,"autoPayDeferrals":0,"libraryReorders":[],"optionCompletions":[{"attempt":551,"prompt":"Choose a mode for Shambling Ghast","chosenIndex":0}],"escapeCompletions":[],"life":[34,36],"lossReasons":{},"landsPlayed":11,"manaSpent":13,"sacrificeMana":0,"controlledCreatureDeaths":6,"controlledSacrifices":7,"createdTokenCombatDamage":0,"uncertainCreatureTokenEntries":0,"firstAffordableCommander":28,"affordableObjectiveSpells":{"Goblin Bombardment":16,"Impact Tremors":16,"Judith, the Scourge Diva":28,"Mogg Fanatic":2,"Shock":2},"commandCosts":[],"pressure":{"releasedAt":null,"castAt":null,"hitAt":null,"damage":null,"toughness":null,"fizzled":false,"commanderDiedOnHit":false,"returnedToCommand":false,"commandCastsAfterHit":[],"earlierActivationResolvedAfterHit":false},"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":4,"attributed":4,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Impact Tremors":4},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":543,"turn":28,"amount":1,"source":"Impact Tremors","sourceId":"e52","resolutionId":"e204","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":606,"turn":30,"amount":1,"source":"Impact Tremors","sourceId":"e52","resolutionId":"e209","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":614,"turn":30,"amount":1,"source":"Impact Tremors","sourceId":"e52","resolutionId":"e211","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":667,"turn":32,"amount":1,"source":"Impact Tremors","sourceId":"e52","resolutionId":"e213","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"combat":{"deployedAt":null,"deployedTurn":null,"defendersDeployed":0,"focalAttackDeclarations":0,"focalAttackers":0,"blockWindows":0,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":0,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"sacrificeConversion":{"windows":{"FOCAL":388,"NO_CONTROLLED_CREATURE":363,"NO_RECOGNIZED_STANDING_OUTLET":307,"OFFERED":17},"instances":[{"source":{"entityId":"e4","generation":249},"sourceName":"Goblin Sledder","ability":"Goblin Sledder:1","payer":{"entityId":"e4","generation":249},"payerName":"Goblin Sledder","responders":[],"at":283,"lastAt":286,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":286,"activation":"e202","selectedAt":286,"activationOutcome":"FIZZLED","activationEndedAt":288,"target":"e4"},{"source":{"entityId":"e56","generation":286},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e31","generation":281},"payerName":"Shambling Ghast","responders":[{"entityId":"e31","generation":281},"MATCH"],"at":550,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":550,"activation":"e206","selectedAt":550,"activationOutcome":"RESOLVED","activationEndedAt":557,"target":"e0"},{"source":{"entityId":"e56","generation":286},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e74","generation":297},"payerName":"Gutterbones","responders":[],"at":604,"lastAt":608,"windows":4,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":608,"activation":"e210","selectedAt":608,"activationOutcome":"RESOLVED","activationEndedAt":610,"target":"e0"},{"source":{"entityId":"e56","generation":286},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e71","generation":302},"payerName":"Goblin Piker","responders":[],"at":613,"lastAt":615,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":615,"activation":"e212","selectedAt":615,"activationOutcome":"RESOLVED","activationEndedAt":617,"target":"e0"},{"source":{"entityId":"e56","generation":286},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e58","generation":312},"payerName":"Bloodghast","responders":[],"at":666,"lastAt":677,"windows":7,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":677,"activation":"e214","selectedAt":677,"activationOutcome":"RESOLVED","activationEndedAt":679,"target":"e0"}],"recognizedOutlets":["Goblin Bombardment","Viscera Seer","Carrion Feeder","Nantuko Husk","Bloodthrone Vampire","Woe Strider","Yahenni, Undying Partisan"],"uncertainOutletPaths":["Mogg Raider script.activatedAbilities[0].cost.atom","Goblin Sledder script.activatedAbilities[0].cost.atom","Vampiric Rites script.activatedAbilities[0].cost.costs[1].atom"],"probeAttempts":5,"observerNs":29659600},"replayDigest":null},
+    {"condition":"COMBAT_REFERENCE","sample":2,"engineSeed":473002,"policySeed":483002,"openingHand":["Bloodsoaked Champion","Bloodghast","Swamp","Command Tower","Mountain","Goblin Piker","Vampiric Rites"],"stop":"TURN_LIMIT","failure":null,"pendingLibraryCards":null,"turn":33,"attempts":695,"rejected":0,"autoPayDeferrals":0,"libraryReorders":[],"optionCompletions":[],"escapeCompletions":[],"life":[44,36],"lossReasons":{},"landsPlayed":11,"manaSpent":15,"sacrificeMana":0,"controlledCreatureDeaths":7,"controlledSacrifices":6,"createdTokenCombatDamage":0,"uncertainCreatureTokenEntries":0,"firstAffordableCommander":10,"affordableObjectiveSpells":{"Hordeling Outburst":20,"Judith, the Scourge Diva":10,"Serrated Scorpion":2,"Woe Strider":26},"commandCosts":[3],"pressure":{"releasedAt":null,"castAt":null,"hitAt":null,"damage":null,"toughness":null,"fizzled":false,"commanderDiedOnHit":false,"returnedToCommand":false,"commandCastsAfterHit":[],"earlierActivationResolvedAfterHit":false},"objectives":{"CREATURE_TOKENS":{"observed":1,"attributed":0,"inferred":1,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Woe Strider":1},"examples":[{"objective":"CREATURE_TOKENS","submission":536,"turn":26,"amount":1,"source":"Woe Strider","sourceId":"e94","resolutionId":"e206","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e207"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":2,"attributed":0,"inferred":0,"sourceOnly":2,"linkedFromTokenProduction":0,"sources":{"Serrated Scorpion":2},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":439,"turn":22,"amount":2,"source":"Serrated Scorpion","sourceId":"e66","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"combat":{"deployedAt":null,"deployedTurn":null,"defendersDeployed":0,"focalAttackDeclarations":1,"focalAttackers":1,"blockWindows":1,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":2,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":null,"exchange":null},"sacrificeConversion":{"windows":{"FOCAL":401,"NO_CONTROLLED_CREATURE":292,"NO_RECOGNIZED_STANDING_OUTLET":366,"OFFERED":30,"PRESENT_WITHOUT_SUPPORTED_QUOTE":16},"instances":[{"source":{"entityId":"e23","generation":238},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e69","generation":244},"payerName":"Goblin Piker","responders":[],"at":214,"lastAt":215,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":215,"activation":"e202","selectedAt":215,"activationOutcome":"RESOLVED","activationEndedAt":218},{"source":{"entityId":"e23","generation":238},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e2","generation":256},"payerName":"Judith, the Scourge Diva","responders":[{"entityId":"e2","generation":256},"UNKNOWN"],"at":266,"verifiedAtOpening":true,"probeFailure":null,"end":"QUOTE_LOST","endedAt":268},{"source":{"entityId":"e23","generation":238},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e66","generation":273},"payerName":"Serrated Scorpion","responders":[{"entityId":"e66","generation":273},"UNKNOWN"],"at":429,"lastAt":437,"windows":8,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":437,"activation":"e204","selectedAt":437,"activationOutcome":"RESOLVED","activationEndedAt":443,"triggerIds":["e205"]},{"source":{"entityId":"e94","generation":290},"sourceName":"Woe Strider","ability":"Woe Strider:2","payer":{"entityId":"e207","generation":292},"payerName":"Goat Token","responders":[],"at":537,"lastAt":544,"windows":6,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":544,"activation":"e208","selectedAt":544,"activationOutcome":"RESOLVED","activationEndedAt":551},{"source":{"entityId":"e23","generation":238},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e94","generation":290},"payerName":"Woe Strider","responders":[],"at":538,"verifiedAtOpening":true,"probeFailure":null,"end":"QUOTE_LOST","endedAt":539},{"source":{"entityId":"e23","generation":238},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e207","generation":292},"payerName":"Goat Token","responders":[],"at":538,"verifiedAtOpening":true,"probeFailure":null,"end":"QUOTE_LOST","endedAt":539},{"source":{"entityId":"e94","generation":290},"sourceName":"Woe Strider","ability":"Woe Strider:2","payer":{"entityId":"e79","generation":295},"payerName":"Gutterbones","responders":[],"at":541,"lastAt":545,"windows":4,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":545,"activation":"e209","selectedAt":545,"activationOutcome":"RESOLVED","activationEndedAt":548},{"source":{"entityId":"e23","generation":238},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e94","generation":290},"payerName":"Woe Strider","responders":[],"at":579,"lastAt":591,"windows":12,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":591,"activation":"e210","selectedAt":591,"activationOutcome":"RESOLVED","activationEndedAt":593}],"recognizedOutlets":["Goblin Bombardment","Viscera Seer","Carrion Feeder","Nantuko Husk","Bloodthrone Vampire","Woe Strider","Yahenni, Undying Partisan"],"uncertainOutletPaths":["Mogg Raider script.activatedAbilities[0].cost.atom","Goblin Sledder script.activatedAbilities[0].cost.atom","Vampiric Rites script.activatedAbilities[0].cost.costs[1].atom"],"probeAttempts":8,"observerNs":31464500},"replayDigest":null},
+    {"condition":"COMBAT_RESISTANCE","sample":0,"engineSeed":473000,"policySeed":483000,"openingHand":["Swamp","Goblin Piker","Mountain","Swamp","Goblin Bombardment","Swamp","Mountain"],"stop":"TURN_LIMIT","failure":null,"pendingLibraryCards":null,"turn":33,"attempts":749,"rejected":0,"autoPayDeferrals":0,"libraryReorders":[],"optionCompletions":[],"escapeCompletions":[],"life":[39,38],"lossReasons":{},"landsPlayed":14,"manaSpent":27,"sacrificeMana":0,"controlledCreatureDeaths":12,"controlledSacrifices":12,"createdTokenCombatDamage":0,"uncertainCreatureTokenEntries":0,"firstAffordableCommander":10,"affordableObjectiveSpells":{"Goblin Bombardment":6,"Hordeling Outburst":24,"Judith, the Scourge Diva":10},"commandCosts":[3,5],"pressure":{"releasedAt":null,"castAt":null,"hitAt":null,"damage":null,"toughness":null,"fizzled":false,"commanderDiedOnHit":false,"returnedToCommand":false,"commandCastsAfterHit":[],"earlierActivationResolvedAfterHit":false},"objectives":{"CREATURE_TOKENS":{"observed":4,"attributed":0,"inferred":4,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Nested Shambler":1,"Hordeling Outburst":3},"examples":[{"objective":"CREATURE_TOKENS","submission":181,"turn":10,"amount":1,"source":"Nested Shambler","sourceId":"e69","resolutionId":"e203","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e204"]},{"objective":"CREATURE_TOKENS","submission":665,"turn":30,"amount":3,"source":"Hordeling Outburst","sourceId":"e96","resolutionId":"e96","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e215","e216","e217"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":2,"attributed":0,"inferred":0,"sourceOnly":1,"linkedFromTokenProduction":0,"sources":{"Goblin Bombardment":1},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":183,"turn":10,"amount":1,"source":"Goblin Bombardment","sourceId":"e48","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":232,"turn":12,"amount":1,"source":null,"sourceId":null,"resolutionId":null,"evidence":"OBSERVATION_ONLY","sourceCardHasStructuralMatch":null,"nativeEffect":null}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"combat":{"deployedAt":55,"deployedTurn":4,"defendersDeployed":2,"focalAttackDeclarations":0,"focalAttackers":0,"blockWindows":0,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":0,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":1,"stagedDefendersOnBattlefieldAtStop":1,"firstBlock":null,"exchange":null},"sacrificeConversion":{"windows":{"FOCAL":432,"NO_CONTROLLED_CREATURE":378,"NO_RECOGNIZED_STANDING_OUTLET":95,"OFFERED":31},"instances":[{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e69","generation":235},"payerName":"Nested Shambler","responders":[{"entityId":"e69","generation":235},"MATCH"],"at":178,"lastAt":179,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":179,"activation":"e202","selectedAt":179,"activationOutcome":"RESOLVED","activationEndedAt":183,"target":"e1","downstreamPayments":1,"triggerIds":["e203"],"objectiveEvents":[{"at":181,"objective":"CREATURE_TOKENS","amount":1,"source":"e69","resolution":"e203","evidence":"RESOLUTION_INFERENCE"},{"at":183,"objective":"OPPONENT_NONCOMBAT_DAMAGE","amount":1,"source":"e48","resolution":"e202","evidence":"SOURCE_ONLY"}]},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e204","generation":245},"payerName":"Squirrel Token","responders":[],"at":182,"lastAt":184,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":184,"activation":"e205","selectedAt":184,"activationOutcome":"FIZZLED","activationEndedAt":186,"target":"e204"},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e2","generation":252},"payerName":"Judith, the Scourge Diva","responders":[{"entityId":"e2","generation":252},"MATCH"],"at":226,"lastAt":228,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":228,"activation":"e206","selectedAt":228,"activationOutcome":"FIZZLED","activationEndedAt":234,"target":"e2"},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e93","generation":284},"payerName":"Doomed Necromancer","responders":[],"at":499,"lastAt":500,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":502},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e93","generation":284},"payerName":"Doomed Necromancer","responders":[{"entityId":"e64","generation":286},"UNKNOWN"],"at":502,"lastAt":504,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":504,"activation":"e209","selectedAt":504,"activationOutcome":"RESOLVED","activationEndedAt":508,"target":"e147","triggerIds":["e210"]},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e64","generation":286},"payerName":"Morbid Opportunist","responders":[{"entityId":"e64","generation":286},"UNKNOWN"],"at":502,"lastAt":509,"windows":5,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":509,"activation":"e211","selectedAt":509,"activationOutcome":"FIZZLED","activationEndedAt":511,"target":"e64"},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e77","generation":299},"payerName":"Goblin Piker","responders":[],"at":556,"lastAt":557,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":557,"activation":"e212","selectedAt":557,"activationOutcome":"RESOLVED","activationEndedAt":560,"target":"e128"},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e50","generation":303},"payerName":"Viscera Seer","responders":[],"at":563,"lastAt":565,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":565,"activation":"e213","selectedAt":565,"activationOutcome":"RESOLVED","activationEndedAt":567,"target":"e0"},{"source":{"entityId":"e50","generation":303},"sourceName":"Viscera Seer","ability":"Viscera Seer:1","payer":{"entityId":"e50","generation":303},"payerName":"Viscera Seer","responders":[],"at":563,"lastAt":565,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":565},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e95","generation":314},"payerName":"Gutterbones","responders":[],"at":654,"lastAt":660,"windows":7,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":660,"activation":"e214","selectedAt":660,"activationOutcome":"RESOLVED","activationEndedAt":663,"target":"e128"},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e215","generation":318},"payerName":"Goblin Token","responders":[],"at":666,"lastAt":667,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":669},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e216","generation":319},"payerName":"Goblin Token","responders":[],"at":666,"lastAt":667,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":669},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e217","generation":320},"payerName":"Goblin Token","responders":[],"at":666,"lastAt":667,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":669},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e215","generation":318},"payerName":"Goblin Token","responders":[{"entityId":"e2","generation":323},"NO_MATCH"],"at":669,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":672},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e216","generation":319},"payerName":"Goblin Token","responders":[{"entityId":"e2","generation":323},"NO_MATCH"],"at":669,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":672},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e217","generation":320},"payerName":"Goblin Token","responders":[{"entityId":"e2","generation":323},"NO_MATCH"],"at":669,"verifiedAtOpening":true,"probeFailure":null,"end":"RESPONSE_CHANGED","endedAt":672},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e2","generation":323},"payerName":"Judith, the Scourge Diva","responders":[{"entityId":"e2","generation":323},"MATCH"],"at":669,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":669,"activation":"e218","selectedAt":669,"activationOutcome":"RESOLVED","activationEndedAt":675,"target":"e215"},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e215","generation":318},"payerName":"Goblin Token","responders":[],"at":672,"lastAt":674,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":675},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e216","generation":319},"payerName":"Goblin Token","responders":[],"at":672,"lastAt":676,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":676,"activation":"e220","selectedAt":676,"activationOutcome":"RESOLVED","activationEndedAt":678,"target":"e128"},{"source":{"entityId":"e48","generation":241},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e217","generation":320},"payerName":"Goblin Token","responders":[],"at":672,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":673}],"recognizedOutlets":["Goblin Bombardment","Viscera Seer","Carrion Feeder","Nantuko Husk","Bloodthrone Vampire","Woe Strider","Yahenni, Undying Partisan"],"uncertainOutletPaths":["Mogg Raider script.activatedAbilities[0].cost.atom","Goblin Sledder script.activatedAbilities[0].cost.atom","Vampiric Rites script.activatedAbilities[0].cost.costs[1].atom"],"probeAttempts":20,"observerNs":50214200},"replayDigest":"833577abf1264fcd6868730778547f2ef2ae6a2a7e5c7b3324c25d4c94675d85"},
+    {"condition":"COMBAT_RESISTANCE","sample":1,"engineSeed":473001,"policySeed":483001,"openingHand":["Rakdos Guildgate","Goblin Bombardment","Mountain","Gutterbones","Impact Tremors","Shock","Swamp"],"stop":"TURN_LIMIT","failure":null,"pendingLibraryCards":null,"turn":33,"attempts":691,"rejected":0,"autoPayDeferrals":0,"libraryReorders":[],"optionCompletions":[{"attempt":563,"prompt":"Choose a mode for Shambling Ghast","chosenIndex":1}],"escapeCompletions":[],"life":[38,37],"lossReasons":{},"landsPlayed":11,"manaSpent":11,"sacrificeMana":0,"controlledCreatureDeaths":5,"controlledSacrifices":6,"createdTokenCombatDamage":0,"uncertainCreatureTokenEntries":0,"firstAffordableCommander":28,"affordableObjectiveSpells":{"Goblin Bombardment":16,"Impact Tremors":16,"Judith, the Scourge Diva":28,"Mogg Fanatic":2,"Shock":2},"commandCosts":[],"pressure":{"releasedAt":null,"castAt":null,"hitAt":null,"damage":null,"toughness":null,"fizzled":false,"commanderDiedOnHit":false,"returnedToCommand":false,"commandCastsAfterHit":[],"earlierActivationResolvedAfterHit":false},"objectives":{"CREATURE_TOKENS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":3,"attributed":3,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Impact Tremors":3},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":555,"turn":28,"amount":1,"source":"Impact Tremors","sourceId":"e52","resolutionId":"e205","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":578,"turn":28,"amount":1,"source":"Impact Tremors","sourceId":"e52","resolutionId":"e210","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"},{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":630,"turn":30,"amount":1,"source":"Impact Tremors","sourceId":"e52","resolutionId":"e212","evidence":"EVENT_SOURCE","sourceCardHasStructuralMatch":true,"nativeEffect":"DealDamageEffect"}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"combat":{"deployedAt":57,"deployedTurn":4,"defendersDeployed":2,"focalAttackDeclarations":0,"focalAttackers":0,"blockWindows":0,"windowsWithStagedDefenderListed":0,"windowsWithStagedBlock":0,"stagedBlockAssignments":0,"focalCombatDamageToOpponent":0,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":0,"focalDeathsInStagedHitTransactions":0,"stagedDefenderDeaths":0,"stagedDefendersOnBattlefieldAtStop":2,"firstBlock":null,"exchange":null},"sacrificeConversion":{"windows":{"FOCAL":383,"NO_CONTROLLED_CREATURE":369,"NO_RECOGNIZED_STANDING_OUTLET":307,"OFFERED":6},"instances":[{"source":{"entityId":"e4","generation":251},"sourceName":"Goblin Sledder","ability":"Goblin Sledder:1","payer":{"entityId":"e4","generation":251},"payerName":"Goblin Sledder","responders":[],"at":289,"lastAt":292,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":292,"activation":"e202","selectedAt":292,"activationOutcome":"RESOLVED","activationEndedAt":295,"target":"e138"},{"source":{"entityId":"e56","generation":288},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e31","generation":283},"payerName":"Shambling Ghast","responders":[{"entityId":"e31","generation":283},"MATCH"],"at":562,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":562,"activation":"e207","selectedAt":562,"activationOutcome":"FIZZLED","activationEndedAt":567,"target":"e31"},{"source":{"entityId":"e56","generation":288},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e74","generation":296},"payerName":"Gutterbones","responders":[],"at":574,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":574,"activation":"e211","selectedAt":574,"activationOutcome":"FIZZLED","activationEndedAt":576,"target":"e74"},{"source":{"entityId":"e56","generation":288},"sourceName":"Goblin Bombardment","ability":"Goblin Bombardment:1","payer":{"entityId":"e58","generation":305},"payerName":"Bloodghast","responders":[],"at":626,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":626,"activation":"e213","selectedAt":626,"activationOutcome":"RESOLVED","activationEndedAt":628,"target":"e114"}],"recognizedOutlets":["Goblin Bombardment","Viscera Seer","Carrion Feeder","Nantuko Husk","Bloodthrone Vampire","Woe Strider","Yahenni, Undying Partisan"],"uncertainOutletPaths":["Mogg Raider script.activatedAbilities[0].cost.atom","Goblin Sledder script.activatedAbilities[0].cost.atom","Vampiric Rites script.activatedAbilities[0].cost.costs[1].atom"],"probeAttempts":4,"observerNs":15731400},"replayDigest":null},
+    {"condition":"COMBAT_RESISTANCE","sample":2,"engineSeed":473002,"policySeed":483002,"openingHand":["Bloodsoaked Champion","Bloodghast","Swamp","Command Tower","Mountain","Goblin Piker","Vampiric Rites"],"stop":"TURN_LIMIT","failure":null,"pendingLibraryCards":null,"turn":33,"attempts":730,"rejected":0,"autoPayDeferrals":0,"libraryReorders":[],"optionCompletions":[],"escapeCompletions":[],"life":[49,37],"lossReasons":{},"landsPlayed":14,"manaSpent":22,"sacrificeMana":0,"controlledCreatureDeaths":11,"controlledSacrifices":9,"createdTokenCombatDamage":0,"uncertainCreatureTokenEntries":0,"firstAffordableCommander":14,"affordableObjectiveSpells":{"Goblin Bombardment":32,"Hordeling Outburst":24,"Judith, the Scourge Diva":14,"Serrated Scorpion":2,"Woe Strider":24},"commandCosts":[3],"pressure":{"releasedAt":null,"castAt":null,"hitAt":null,"damage":null,"toughness":null,"fizzled":false,"commanderDiedOnHit":false,"returnedToCommand":false,"commandCastsAfterHit":[],"earlierActivationResolvedAfterHit":false},"objectives":{"CREATURE_TOKENS":{"observed":5,"attributed":0,"inferred":5,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{"Woe Strider":1,"Nested Shambler":1,"Hordeling Outburst":3},"examples":[{"objective":"CREATURE_TOKENS","submission":508,"turn":24,"amount":1,"source":"Woe Strider","sourceId":"e94","resolutionId":"e206","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e208"]},{"objective":"CREATURE_TOKENS","submission":601,"turn":28,"amount":1,"source":"Nested Shambler","sourceId":"e88","resolutionId":"e210","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":false,"nativeEffect":"CreateTokenEffect","tokens":["e211"]},{"objective":"CREATURE_TOKENS","submission":611,"turn":28,"amount":3,"source":"Hordeling Outburst","sourceId":"e6","resolutionId":"e6","evidence":"RESOLUTION_INFERENCE","sourceCardHasStructuralMatch":true,"nativeEffect":"CreateTokenEffect","tokens":["e212","e213","e214"]}],"omittedExamples":0},"OPPONENT_NONCOMBAT_DAMAGE":{"observed":2,"attributed":0,"inferred":0,"sourceOnly":2,"linkedFromTokenProduction":0,"sources":{"Serrated Scorpion":2},"examples":[{"objective":"OPPONENT_NONCOMBAT_DAMAGE","submission":189,"turn":10,"amount":2,"source":"Serrated Scorpion","sourceId":"e66","resolutionId":null,"evidence":"SOURCE_ONLY","sourceCardHasStructuralMatch":true,"nativeEffect":null}],"omittedExamples":0},"OPPONENT_EXPLICIT_LIFE_LOSS":{"observed":0,"attributed":0,"inferred":0,"sourceOnly":0,"linkedFromTokenProduction":0,"sources":{},"examples":[],"omittedExamples":0}},"combat":{"deployedAt":57,"deployedTurn":4,"defendersDeployed":2,"focalAttackDeclarations":2,"focalAttackers":2,"blockWindows":2,"windowsWithStagedDefenderListed":1,"windowsWithStagedBlock":1,"stagedBlockAssignments":2,"focalCombatDamageToOpponent":1,"unresolvedCombatDamageToOpponent":0,"stagedCombatDamageToFocalPermanents":3,"focalDeathsInStagedHitTransactions":1,"stagedDefenderDeaths":2,"stagedDefendersOnBattlefieldAtStop":0,"firstBlock":{"submission":65,"turn":4,"assignments":{"Horned Turtle (e137)":["Bloodsoaked Champion (e50)"],"Goblin Piker (e164)":["Bloodsoaked Champion (e50)"]}},"exchange":{"submission":68,"turn":4,"attackerDamaged":"Bloodsoaked Champion (e50)","blocker":"Horned Turtle (e137)","damage":1,"diedInTransaction":true}},"sacrificeConversion":{"windows":{"FOCAL":425,"NO_CONTROLLED_CREATURE":261,"NO_RECOGNIZED_STANDING_OUTLET":416,"OFFERED":39},"instances":[{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e66","generation":238},"payerName":"Serrated Scorpion","responders":[{"entityId":"e66","generation":238},"UNKNOWN"],"at":184,"lastAt":187,"windows":4,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":187,"activation":"e202","selectedAt":187,"activationOutcome":"RESOLVED","activationEndedAt":191,"triggerIds":["e203"]},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e2","generation":261},"payerName":"Judith, the Scourge Diva","responders":[{"entityId":"e2","generation":261},"UNKNOWN"],"at":278,"verifiedAtOpening":true,"probeFailure":null,"end":"QUOTE_LOST","endedAt":280},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e79","generation":275},"payerName":"Gutterbones","responders":[],"at":400,"lastAt":402,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":402,"activation":"e205","selectedAt":402,"activationOutcome":"RESOLVED","activationEndedAt":404},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e94","generation":291},"payerName":"Woe Strider","responders":[],"at":504,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":504,"activation":"e207","selectedAt":504,"activationOutcome":"RESOLVED","activationEndedAt":506},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e208","generation":296},"payerName":"Goat Token","responders":[],"at":538,"lastAt":545,"windows":8,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":545,"activation":"e209","selectedAt":545,"activationOutcome":"RESOLVED","activationEndedAt":547},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e88","generation":305},"payerName":"Nested Shambler","responders":[{"entityId":"e88","generation":305},"UNKNOWN"],"at":589,"lastAt":596,"windows":7,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":596},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e211","generation":312},"payerName":"Squirrel Token","responders":[],"at":602,"lastAt":603,"windows":2,"verifiedAtOpening":true,"probeFailure":null,"end":"OBJECT_LEFT","endedAt":604},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e212","generation":320},"payerName":"Goblin Token","responders":[],"at":643,"lastAt":655,"windows":12,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":655,"activation":"e216","selectedAt":655,"activationOutcome":"RESOLVED","activationEndedAt":662},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e213","generation":321},"payerName":"Goblin Token","responders":[],"at":643,"lastAt":656,"windows":13,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":656,"activation":"e217","selectedAt":656,"activationOutcome":"RESOLVED","activationEndedAt":660},{"source":{"entityId":"e23","generation":244},"sourceName":"Vampiric Rites","ability":"Vampiric Rites:1","payer":{"entityId":"e214","generation":322},"payerName":"Goblin Token","responders":[],"at":643,"lastAt":645,"windows":3,"verifiedAtOpening":true,"probeFailure":null,"end":"SELECTED","endedAt":645,"activation":"e215","selectedAt":645,"activationOutcome":"RESOLVED","activationEndedAt":649}],"recognizedOutlets":["Goblin Bombardment","Viscera Seer","Carrion Feeder","Nantuko Husk","Bloodthrone Vampire","Woe Strider","Yahenni, Undying Partisan"],"uncertainOutletPaths":["Mogg Raider script.activatedAbilities[0].cost.atom","Goblin Sledder script.activatedAbilities[0].cost.atom","Vampiric Rites script.activatedAbilities[0].cost.costs[1].atom"],"probeAttempts":10,"observerNs":35860800},"replayDigest":null}
+  ],
+  "roots": [
+
+  ]
+}
