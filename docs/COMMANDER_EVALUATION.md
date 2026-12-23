@@ -17,6 +17,8 @@ The request accepts one to four decks and one to three distinct conditions. `UNO
 
 Budget fields are `samples` (1–24 per cell), `turns` (1–40 player turns after initialization), `actions` (1–1,800 attempted native submissions per game), `secondsPerCell` (1–60 seconds of sampling), and `replaysPerCell` (0–2 and at most the sample count). Replay and objective discovery run outside the sampling wall guard. Trace work is independently bounded by the selected trace count and attempted submissions. A wall stop can curtail a sample or leave some starts unattempted. Compare both denominators when using reports collected on different machines.
 
+Set `"sacrificeConversion": true` to retain experimental standing-outlet opportunity episodes, native payment probes and their linked outcomes. The regular gameplay policy also runs in this mode. The [Judith opportunity conversion study](MODEL_C_JUDITH_OPPORTUNITY_CONVERSION.md) specifies the episode boundaries and the comparison with local forks.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |
