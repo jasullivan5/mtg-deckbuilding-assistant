@@ -266,6 +266,7 @@ class CommanderSacrificeConversionTest : FunSpec({
         paid.triggers.all { it.outcome == "RESOLVED" } shouldBe true
         paid.triggers.single { it.source == judith }.announcedAt shouldBe 2
         paid.prompts.single().answeredAt shouldBe 2
+        paid.prompts.single().announcedTrigger shouldBe paid.triggers.single { it.source == judith }.id
         paid.objectiveEvents.filter { it.objective == EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE }.sumOf { it.amount } shouldBe 2
         paid.objectiveEvents.single { it.objective == EvaluationObjective.OPPONENT_EXPLICIT_LIFE_LOSS }.amount shouldBe 1
         paid.downstreamPayments shouldBe 1

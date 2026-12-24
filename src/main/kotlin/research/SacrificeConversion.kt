@@ -2,6 +2,7 @@ package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.event.TriggerContext
+import com.wingedsheep.engine.handlers.effects.TargetResolutionUtils.toEntityId
 import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ObjectRef
@@ -125,7 +126,8 @@ internal data class SacrificeTrigger(val id: EntityId, val source: EntityId, val
 
 @Serializable
 internal data class SacrificePrompt(val id: String, val source: EntityId, val requestedAt: Int,
-    val kind: String, val ability: AbilityIdentity?, var answeredAt: Int? = null, var response: DecisionResponse? = null)
+    val kind: String, val ability: AbilityIdentity?, var answeredAt: Int? = null, var response: DecisionResponse? = null,
+    var announcedTrigger: EntityId? = null)
 
 @Serializable
 internal data class SacrificeOpportunity(val source: ObjectRef, val sourceName: String, val ability: String,
@@ -274,12 +276,18 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
         val departures = active.keys.filter { !state.isCurrentObject(it.payer) || !state.isCurrentObject(it.source) }
         for (pair in departures) active.remove(pair)?.close("OBJECT_LEFT", at)
 
-        val submitted = row.submission as? SubmitDecision
-        if (submitted != null && submitted.response.decisionId == before.pendingDecision?.id &&
-            row.outcome !is Outcome.Rejected) prompts[submitted.response.decisionId]?.let {
-            it.answeredAt = at
-            it.response = submitted.response
+        val response = (row.submission as? SubmitDecision)?.response?.takeIf {
+            it.decisionId == before.pendingDecision?.id && row.outcome !is Outcome.Rejected
         }
+        val answered = response?.decisionId?.let(prompts::get)
+        answered?.let {
+            it.answeredAt = at
+            it.response = response
+        }
+        val answeredTrigger = if (answered?.kind == "TRIGGER_TARGET")
+            (before.peekContinuation() as? Suspension)?.answer as? TriggeredAbilityContinuation else null
+        val selected = (response as? TargetsResponse)?.selectedTargets?.values?.singleOrNull()
+        val announcementsForAnswer = mutableListOf<EntityId>()
 
         val suspension = state.peekContinuation() as? Suspension
         if (suspension != null && suspension.question.id !in prompts) {
@@ -318,8 +326,13 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
                 episode.triggerIds += id
                 episode.triggers += trigger
                 linked[id] = episode
+                if (answeredTrigger?.abilityIdentity != null && native.abilityIdentity == answeredTrigger.abilityIdentity &&
+                    native.sourceId == answeredTrigger.sourceId &&
+                    native.triggerContext.deathVisit() == answeredTrigger.triggerContext.deathVisit() &&
+                    trigger.targets.map { it.toEntityId() } == selected) announcementsForAnswer += id
             }
         }
+        answered?.announcedTrigger = announcementsForAnswer.singleOrNull()
 
         fun finish(id: EntityId?, outcome: String) {
             val episode = linked[id] ?: return

@@ -85,6 +85,7 @@ const summary = report.cells.map(cell => {
         linkedTriggers: tally(paid.flatMap(x => x.triggers ?? []), t => t.outcome ?? "UNRESOLVED"),
         deferredAnnouncements: sum(paid, x => occurrence(x.triggers ?? [], t => t.announcedAt > x.selectedAt)),
         answeredPrompts: tally(paid.flatMap(x => x.prompts ?? []).filter(p => p.answeredAt != null), p => p.kind),
+        targetAnswersWithStackIdentity: sum(paid, x => occurrence(x.prompts ?? [], p => p.announcedTrigger != null)),
         observerNs: sum(games, g => g.sacrificeConversion.observerNs),
     };
 });
@@ -115,6 +116,13 @@ if (baselinePath) {
     assert.equal(report.policy, baseline.policy);
     assert.deepEqual(rootSummary.map(r => [r.condition, r.seed, r.kind, r.prefix, r.digest]),
         baseline.rootSummary.map(r => [r.condition, r.seed, r.kind, r.prefix, r.digest]));
+    function pathPlay(paths) {
+        return paths.map(({ attempts, actions, stop, digest }) => ({ attempts, actions, stop, digest }));
+    }
+    for (const [index, root] of roots.entries()) {
+        assert.equal(root.localAttempts, root.sampledAttempts);
+        if (root.isolated) assert.deepEqual(pathPlay(root.isolated), pathPlay(baseline.roots[index].local));
+    }
     function gamePlay({ objectives, sacrificeConversion, ...rest }) {
         return { ...rest, observed: Object.fromEntries(Object.entries(objectives).map(([k, v]) => [k, v.observed])) };
     }
