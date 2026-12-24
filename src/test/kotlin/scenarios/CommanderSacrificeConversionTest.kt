@@ -4,10 +4,13 @@ import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.model.EntityId
+import com.wingedsheep.sdk.core.Zone
+import com.wingedsheep.sdk.core.Color
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.discovery.Verdict
 import dev.mtg.assistant.explorer.labNativeJson
 import dev.mtg.assistant.research.*
+import dev.mtg.assistant.scenarioDriver
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.serialization.Serializable
@@ -23,13 +26,69 @@ private data class OpportunitySite(val condition: EvaluationCondition, val seed:
 
 @Serializable
 private data class OpportunitySuffix(val label: String, val seed: Long?, val attempts: Int, val actions: List<GameAction>,
-    val stop: String, val failure: String?, val digest: String, val receipt: SacrificeConversion)
+    val stop: String, val failure: String?, val digest: String, val receipt: SacrificeConversion,
+    val damage: List<OpportunityDamage>, val moves: List<OpportunityMove>)
+
+@Serializable
+private data class OpportunityDamage(val at: Int, val source: EntityId?, val sourceName: String?, val target: EntityId,
+    val targetName: String?, val amount: Int, val combat: Boolean)
+
+@Serializable
+private data class OpportunityMove(val at: Int, val entity: EntityId, val from: Zone?, val to: Zone,
+    val sacrificed: Boolean)
 
 @Serializable
 private data class OpportunityComparison(val condition: EvaluationPressure, val seed: Long, val policy: Long,
     val kind: String, val prefix: Int, val turn: Int, val digest: String, val localAttempts: Int, val sampledAttempts: Int,
     val localNs: Long, val sampledNs: Long, val replayNs: Long, val local: List<OpportunitySuffix>,
-    val sampled: List<OpportunitySuffix>)
+    val sampled: List<OpportunitySuffix>, val isolatedNs: Long, val isolatedAttempts: Int,
+    val isolated: List<OpportunitySuffix>)
+
+private data class OpportunityPath(val path: LocalPath, val states: List<GameState> = emptyList()) {
+    fun submit(native: LocalNative, action: GameAction): OpportunityPath {
+        val next = native.submit(path, action)
+        return OpportunityPath(next, states + next.state)
+    }
+}
+
+private fun OpportunityPath.complete(native: LocalNative, random: Random,
+    fork: ((OpportunityPath, PendingDecision) -> List<OpportunityPath>?)? = null): List<OpportunityPath> {
+    var cursor = this
+    while (true) {
+        val (state, rows) = cursor.path
+        if (cursor.path.rejected || rows.size == 12 || state.gameOver) break
+        val decision = state.pendingDecision
+        val next = if (decision != null) {
+            fork?.invoke(cursor, decision)?.let { return it }
+            NativeSampling.decision(decision, random, expanded = true, optionDecisions = true,
+                nativeManaColor = true).action ?: break
+        } else {
+            if (state.stack.isEmpty()) break
+            PassPriority(state.priorityPlayerId ?: break)
+        }
+        cursor = cursor.submit(native, next)
+    }
+    return listOf(cursor)
+}
+
+private fun opportunitySuffix(label: String, seed: Long?, rows: List<StepRecord>, stop: String, failure: String?,
+    state: GameState, receipt: SacrificeConversion, prefix: Int): OpportunitySuffix {
+    val damage = mutableListOf<OpportunityDamage>()
+    val moves = mutableListOf<OpportunityMove>()
+    for ((index, row) in rows.withIndex()) for (event in row.events) {
+        val at = prefix + index + 1
+        when (event) {
+            is DamageDealtEvent -> damage += OpportunityDamage(at, event.sourceId, event.sourceName, event.targetId,
+                event.targetName, event.amount, event.isCombatDamage)
+            is ZoneChangeEvent -> if (event.isBattlefieldDeparture || event.toZone == Zone.COMMAND) {
+                moves += OpportunityMove(at, event.entityId, event.fromZone, event.toZone, event.wasSacrificed)
+            }
+            else -> Unit
+        }
+    }
+    return OpportunitySuffix(label, seed, rows.size, rows.mapNotNull(StepRecord::submission), stop, failure,
+        stateDigest(state), receipt, damage, moves)
+}
 
 private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, game: GameplayRequest, policy: Long,
     scope: SacrificeRelationships, matches: Map<EvaluationObjective, Set<String>>) {
@@ -58,43 +117,63 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     val records = mutableListOf<Pair<Long?, Trajectory>>()
     val local = LocalNative(runner, start, 12)
     fun observer() = SacrificeConversionObserver(focal, scope).also { it.offers(prefix + 1, root.state, offers, runner, verifyOpening = false) }
-    val exact = actions.mapIndexed { index, action ->
-        val tracking = observer()
-        val attribution = EvaluationAttribution(focal, opponent, matches)
-        val completionRandom = Random(1_573_000L)
-        var path = LocalPath(root.state)
-        var next = action
-        do {
-            val before = path.state
-            path = local.submit(path, next)
-            val at = prefix + path.rows.size
-            val row = path.rows.last()
-            attribution.observe(at, row, before, path.state)
-            tracking.observe(at, row, before, path.state, attribution.realizedAt(at))
-            if (path.rejected || path.rows.size == 12 || path.state.gameOver) break
-            val decision = path.state.pendingDecision
-            next = if (decision != null) {
-                NativeSampling.decision(decision, completionRandom, expanded = true, optionDecisions = true,
-                    nativeManaColor = true).action ?: break
-            } else {
-                if (path.state.stack.isEmpty()) break
-                PassPriority(path.state.priorityPlayerId ?: break)
+    fun collect(native: LocalNative, downstream: Boolean): List<OpportunitySuffix> = actions.flatMapIndexed { index, action ->
+        val initial = OpportunityPath(LocalPath(root.state)).submit(native, action)
+        val payment = initial.path.events.filterIsInstance<ZoneChangeEvent>()
+            .singleOrNull { it.wasSacrificed && it.toZone == Zone.GRAVEYARD }
+        val old = payment?.oldObject
+        val graveyard = payment?.newObject
+        fun targetFork(partial: OpportunityPath, decision: PendingDecision): List<OpportunityPath>? {
+            if (decision !is ChooseTargetsDecision || old == null || graveyard == null ||
+                partial.path.state.targetsForDeath(old, graveyard) != decision) return null
+            return NativeSampling.targetResponses(decision).take(8).takeIf { it.size > 1 }?.flatMap { response ->
+                partial.submit(native, SubmitDecision(decision.playerId, response)).complete(native, Random(1_573_000L))
             }
-        } while (true)
-        val stop = when {
-            path.rejected -> "REJECTED"
-            path.state.gameOver -> "TERMINAL"
-            path.state.pendingDecision != null -> "PENDING"
-            path.state.stack.isNotEmpty() -> "STACK_OPEN"
-            else -> "ISOLATED"
         }
-        val failure = (path.rows.last().outcome as? Outcome.Rejected)?.reason?.message ?: path.state.pendingDecision?.kind()
-        val record = Trajectory(stop, path.state, root.records + path.rows, root.first, failure, 0.0, null, null)
-        records += null to record
-        OpportunitySuffix("local ${index + 1}", null, path.rows.size, path.rows.mapNotNull(StepRecord::submission),
-            stop, failure, stateDigest(path.state), tracking.result(prefix + path.rows.size))
+        val leaves = initial.complete(native, Random(1_573_000L)) { partial, decision ->
+            when {
+                !downstream -> null
+                decision is YesNoDecision && graveyard != null &&
+                    partial.path.state.commanderChoiceForDeath(graveyard) == decision ->
+                    listOf(false, true).flatMap { answer ->
+                        val response = SubmitDecision(decision.playerId, YesNoResponse(decision.id, answer))
+                        partial.submit(native, response).complete(native, Random(1_573_000L), ::targetFork)
+                    }
+                else -> targetFork(partial, decision)
+            }
+        }
+        leaves.mapIndexed { branch, leaf ->
+            val path = leaf.path
+            val tracking = observer()
+            val attribution = EvaluationAttribution(focal, opponent, matches)
+            for ((i, row) in path.rows.withIndex()) {
+                val before = leaf.states.getOrNull(i - 1) ?: root.state
+                val after = leaf.states[i]
+                val at = prefix + i + 1
+                attribution.observe(at, row, before, after)
+                tracking.observe(at, row, before, after, attribution.realizedAt(at))
+            }
+            val stop = when {
+                path.rejected -> "REJECTED"
+                path.state.gameOver -> "TERMINAL"
+                path.state.pendingDecision != null -> "PENDING"
+                path.state.stack.isNotEmpty() -> "STACK_OPEN"
+                else -> "ISOLATED"
+            }
+            val failure = (path.rows.last().outcome as? Outcome.Rejected)?.reason?.message ?: path.state.pendingDecision?.kind()
+            records += null to Trajectory(stop, path.state, root.records + path.rows, root.first, failure, 0.0, null, null)
+            val label = if (downstream) "downstream ${index + 1}.${branch + 1}" else "isolated ${index + 1}"
+            opportunitySuffix(label, null, path.rows, stop, failure, path.state,
+                tracking.result(prefix + path.rows.size), prefix)
+        }
     }
+    val exact = collect(local, downstream = true)
     val localNs = System.nanoTime() - localMark
+    val isolatedMark = System.nanoTime()
+    val isolatedNative = LocalNative(runner, start, 12)
+    val isolated = collect(isolatedNative, downstream = false)
+    val isolatedNs = System.nanoTime() - isolatedMark
+
     val sampleMark = System.nanoTime()
     val ledger = GameplayMetrics()
     val sampled = buildList {
@@ -110,10 +189,10 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
                     attribution.observe(fork.submissions, row, before, after)
                     tracking.observe(fork.submissions, row, before, after, attribution.realizedAt(fork.submissions))
                 })
-            val rows = result.steps.drop(prefix).mapNotNull(StepRecord::submission)
+            val rows = result.steps.drop(prefix).filter { it.submission != null }
             records += suffix to result
-            add(OpportunitySuffix("ordinary", suffix, rows.size, rows, result.stop, result.failure,
-                stateDigest(result.state), tracking.result(fork.submissions)))
+            add(opportunitySuffix("ordinary", suffix, rows, result.stop, result.failure,
+                result.state, tracking.result(fork.submissions), prefix))
         }
     }
     val sampleNs = System.nanoTime() - sampleMark
@@ -123,11 +202,77 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     }
     println("CONVERSION_ROOT " + opportunityJson.encodeToString(OpportunityComparison(site.condition.pressure,
         site.seed, policy, site.kind, prefix, root.state.turnNumber, stateDigest(root.state),
-        local.submissions, ledger.submitted, localNs, sampleNs, System.nanoTime() - replayMark, exact, sampled)))
+        local.submissions, ledger.submitted, localNs, sampleNs, System.nanoTime() - replayMark, exact, sampled,
+        isolatedNs, isolatedNative.submissions, isolated)))
 }
 
 class CommanderSacrificeConversionTest : FunSpec({
     val catalog by lazy { Catalog() }
+
+    test("deferred death responses bind each payment visit and exclude an intervening death from the same source") {
+        val names = listOf("Goblin Bombardment", "Judith, the Scourge Diva", "Zulaport Cutthroat",
+            "Nested Shambler", "Goblin Piker", "Shock")
+        val cards = names.map(catalog.registry::requireCard)
+        val driver = scenarioDriver(*cards.toTypedArray())
+        val (focal, opponent) = driver.state.turnOrder
+        val outlet = driver.putPermanentOnBattlefield(focal, names[0])
+        val judith = driver.putCreatureOnBattlefield(focal, names[1])
+        driver.putCreatureOnBattlefield(focal, names[2])
+        val payer = driver.putCreatureOnBattlefield(focal, names[3])
+        val bystander = driver.putCreatureOnBattlefield(focal, names[4])
+        val shock = driver.putCardInHand(focal, names[5])
+        driver.giveMana(focal, Color.RED)
+        val request = GameplayRequest(List(2) { List(10) { "Forest" } })
+        val runner = NativeGameplay(nativeResearchServices(cards + catalog.registry.requireCard("Forest")), request)
+        val start = Start(driver.state, emptyList(), listOf(focal, opponent))
+        val observer = SacrificeConversionObserver(focal, SacrificeRelationships(cards))
+        val evaluator = EvaluationAttribution(focal, opponent,
+            EvaluationObjective.entries.associateWith { names.toSet() })
+        val native = LocalNative(runner, start, 40)
+        var path = LocalPath(start.state)
+        fun submit(action: GameAction) {
+            val before = path.state
+            path = native.submit(path, action)
+            path.rejected shouldBe false
+            val row = path.rows.last()
+            evaluator.observe(path.rows.size, row, before, path.state)
+            observer.observe(path.rows.size, row, before, path.state, evaluator.realizedAt(path.rows.size))
+        }
+        fun answerTargets() {
+            val decision = path.state.pendingDecision as ChooseTargetsDecision
+            submit(SubmitDecision(focal, NativeSampling.targetResponses(decision).single {
+                it.selectedTargets.values.single() == listOf(opponent)
+            }))
+        }
+        fun passPair() {
+            repeat(2) { submit(PassPriority(checkNotNull(path.state.priorityPlayerId))) }
+        }
+        val quotes = observer.offers(1, start.state, runner.rootOffers(start), runner)
+        val spend = quotes.single { it.payer.entityId == payer }.completions()
+            .single { it.targets == listOf(ChosenTarget.Player(opponent)) }
+        submit(spend)
+        val death = path.rows.single().events.filterIsInstance<ZoneChangeEvent>().single { it.wasSacrificed }
+        checkNotNull(path.state.targetsForDeath(checkNotNull(death.oldObject), checkNotNull(death.newObject)))
+        answerTargets()
+        // A separate cast kills another creature while the first stack is still open.
+        submit(CastSpell(focal, shock, targets = listOf(ChosenTarget.Permanent(bystander))))
+        passPair()
+        answerTargets()
+        while (path.state.stack.isNotEmpty()) passPair()
+        val token = evaluator.result().getValue(EvaluationObjective.CREATURE_TOKENS).examples.single().tokens.first()
+        submit(spend.copy(sourceId = outlet, costPayment = spend.costPayment!!.copy(sacrificedPermanents = listOf(token))))
+        val paid = observer.result(path.rows.size).instances.single { it.selectedAt != null }
+        paid.triggers.map { it.name }.toSet() shouldBe names.slice(1..3).toSet()
+        paid.triggers.all { it.outcome == "RESOLVED" } shouldBe true
+        paid.triggers.single { it.source == judith }.announcedAt shouldBe 2
+        paid.prompts.single().answeredAt shouldBe 2
+        paid.objectiveEvents.filter { it.objective == EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE }.sumOf { it.amount } shouldBe 2
+        paid.objectiveEvents.single { it.objective == EvaluationObjective.OPPONENT_EXPLICIT_LIFE_LOSS }.amount shouldBe 1
+        paid.downstreamPayments shouldBe 1
+        paid.resourceUses.single().token.entityId shouldBe token
+        evaluator.result().getValue(EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE).observed shouldBe 3
+        evaluator.result().getValue(EvaluationObjective.OPPONENT_EXPLICIT_LIFE_LOSS).observed shouldBe 2
+    }
 
     test("track bounded sacrifice opportunities and compare isolated and sampled continuations") {
         val mode = System.getenv("MODEL_C_OPPORTUNITY_CONVERSION")
