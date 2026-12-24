@@ -1,6 +1,7 @@
 package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.handlers.EffectContext
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ObjectRef
 import com.wingedsheep.engine.state.components.battlefield.BattlefieldEntryTimestampComponent
@@ -126,12 +127,16 @@ internal class EvaluationAttribution(
 
         events.filterIsInstance<AbilityTriggeredEvent>().filter { it.triggerCause == AbilityTriggerCause.PERMANENT_ENTERING }
             .mapNotNullTo(entryTriggers) { it.abilityEntityId }
-        for (hit in events.filterIsInstance<DamageDealtEvent>().filter { it.targetIsPlayer && it.targetId == opponent }) {
+        val opponentHits = events.filterIsInstance<DamageDealtEvent>().filter { it.targetIsPlayer && it.targetId == opponent }
+        for (hit in opponentHits) {
             val source = hit.sourceLastKnown?.takeIf { it.entityId == hit.sourceId }
             val sourceResolution = focalResolution?.takeIf {
                 it.sourceId == hit.sourceId && it.effect is DealDamageEffect &&
                     it.effect.damageSource == null && !it.effect.excessToController &&
-                    before.bindsOpponent(it, it.effect.target, opponent)
+                    before.bindsOpponent(it, it.effect.target, opponent) && opponentHits.count { candidate ->
+                        !candidate.isCombatDamage && candidate.sourceId == it.sourceId &&
+                            candidate.sourceLastKnown?.controllerId in setOf(null, focal)
+                    } == 1
             }
             val actor = source?.controllerId ?: sourceResolution?.controller
             if (hit.isCombatDamage) {
@@ -226,10 +231,14 @@ private fun Effect?.explicitLoss(): LoseLifeEffect? = when (this) {
 
 // Admit only bindings directly recoverable from the native stack or native opponent relation.
 private fun GameState.bindsOpponent(resolution: Resolution, target: EffectTarget, opponent: EntityId): Boolean {
-    val targets = getEntity(resolution.id)?.get<TargetsComponent>()?.targets.orEmpty()
+    val binding = getEntity(resolution.id)?.get<TargetsComponent>()
+    val targets = binding?.targets.orEmpty()
     fun chosen(index: Int) = (targets.getOrNull(index) as? ChosenTarget.Player)?.playerId == opponent
     return when (target) {
         is EffectTarget.ContextTarget -> chosen(target.index)
+        is EffectTarget.BoundVariable -> binding != null && binding.targetRequirements.size == 1 && targets.size == 1 &&
+            (EffectContext.buildNamedTargets(binding.targetRequirements, targets)[target.name] as? ChosenTarget.Player)
+                ?.playerId == opponent
         is EffectTarget.PlayerRef -> when (target.player) {
             Player.EachOpponent, Player.AnOpponent -> opponent in getOpponents(resolution.controller)
             Player.TargetOpponent, Player.TargetPlayer -> targets.size == 1 && chosen(0)

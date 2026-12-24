@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const [input, output, application, engine] = process.argv.slice(2);
+const [input, output, application, engine, baselinePath] = process.argv.slice(2);
 assert.match(application, /^[a-f0-9]{40}$/);
 assert.match(engine, /^[a-f0-9]{40}$/);
 const xml = fs.readFileSync(input, "utf8");
@@ -82,28 +82,70 @@ const summary = report.cells.map(cell => {
         objectiveAmounts: Object.fromEntries([...new Set(objectives.map(x => x.objective))].map(k =>
             [k, sum(objectives.filter(x => x.objective === k), x => x.amount)])),
         objectiveEvidence: tally(objectives, x => x.evidence),
+        linkedTriggers: tally(paid.flatMap(x => x.triggers ?? []), t => t.outcome ?? "UNRESOLVED"),
+        deferredAnnouncements: sum(paid, x => occurrence(x.triggers ?? [], t => t.announcedAt > x.selectedAt)),
+        answeredPrompts: tally(paid.flatMap(x => x.prompts ?? []).filter(p => p.answeredAt != null), p => p.kind),
+        targetAnswersWithStackIdentity: sum(paid, x => occurrence(x.prompts ?? [], p => p.announcedTrigger != null)),
         observerNs: sum(games, g => g.sacrificeConversion.observerNs),
     };
 });
 
-const rootSummary = roots.map(({ local, sampled, ...r }) => {
+const rootSummary = roots.map(({ local, sampled, isolated, ...r }) => {
     const summarize = paths => {
         const episodes = paths.flatMap(path => path.receipt.instances).filter(selected);
         return {
-            paths: paths.length, attempted: sum(paths, p => p.attempts),
+            paths: paths.length, pathLengthSum: sum(paths, p => p.attempts),
             selected: episodes.length, stops: tally(paths, p => p.stop),
             outcomes: [...new Set(episodes.flatMap(x => (x.objectiveEvents ?? []).map(e => e.objective)))].sort(),
             fizzle: occurrence(episodes, x => x.activationOutcome === "FIZZLED"),
             contributing: occurrence(episodes, contributes),
             downstream: sum(episodes, x => x.downstreamPayments ?? 0),
             targets: [...new Set(episodes.map(x => JSON.stringify([x.source, x.payer, x.target ?? null])))].length,
+            triggerTargets: [...new Set(episodes.flatMap(x => (x.triggers ?? [])
+                .filter(t => t.targets.length > 0).map(t => JSON.stringify([x.payer, t.source, t.targets]))))].length,
             probes: sum(paths, p => p.receipt.probeAttempts),
         };
     };
-    return { ...r, local: summarize(local), sampled: summarize(sampled) };
+    return { ...r, local: summarize(local), sampled: summarize(sampled), isolated: isolated && summarize(isolated) };
 });
+let comparison;
+if (baselinePath) {
+    const baseline = JSON.parse(fs.readFileSync(baselinePath, "utf8"));
+    assert.deepEqual(report.request, baseline.request);
+    assert.equal(report.engineRevision, baseline.engine);
+    assert.equal(report.policy, baseline.policy);
+    assert.deepEqual(rootSummary.map(r => [r.condition, r.seed, r.kind, r.prefix, r.digest]),
+        baseline.rootSummary.map(r => [r.condition, r.seed, r.kind, r.prefix, r.digest]));
+    function pathPlay(paths) {
+        return paths.map(({ attempts, actions, stop, digest }) => ({ attempts, actions, stop, digest }));
+    }
+    for (const [index, root] of roots.entries()) {
+        assert.equal(root.localAttempts, root.sampledAttempts);
+        if (root.isolated) assert.deepEqual(pathPlay(root.isolated), pathPlay(baseline.roots[index].local));
+    }
+    function gamePlay({ objectives, sacrificeConversion, ...rest }) {
+        return { ...rest, observed: Object.fromEntries(Object.entries(objectives).map(([k, v]) => [k, v.observed])) };
+    }
+    function episodePlay({ triggerIds, graveyardVisit, prompts, triggers, objectiveEvents, downstreamPayments, resourceUses, ...rest }) {
+        return rest;
+    }
+    assert.equal(games.length, baseline.games.length);
+    comparison = games.map((game, i) => {
+        const old = baseline.games[i];
+        assert.deepEqual(gamePlay(game), gamePlay(old));
+        assert.deepEqual(game.sacrificeConversion.windows, old.sacrificeConversion.windows);
+        const episodes = game.sacrificeConversion.instances;
+        const past = old.sacrificeConversion.instances;
+        assert.deepEqual(episodes.map(episodePlay), past.map(episodePlay));
+        return {
+            condition: game.condition, seed: game.engineSeed,
+            newlyContributing: occurrence(episodes, (x, j) => contributes(x) && !contributes(past[j])),
+            lostContribution: occurrence(past, (x, j) => contributes(x) && !contributes(episodes[j])),
+        };
+    });
+}
 const { request, definitions, discovery, policy } = report;
-const receipt = JSON.stringify({ application, engine, broadNs, request, definitions, discovery, policy, summary, rootSummary }, null, 2)
+const receipt = JSON.stringify({ application, engine, broadNs, request, definitions, discovery, policy, summary, rootSummary, comparison }, null, 2)
     .slice(0, -2) + ',\n  "games": [\n' + games.map(row => "    " + JSON.stringify(row)).join(",\n") +
     '\n  ],\n  "roots": [\n' + roots.map(row => "    " + JSON.stringify(row)).join(",\n") + "\n  ]\n}\n";
 assert.equal(JSON.parse(receipt).games.length, games.length);

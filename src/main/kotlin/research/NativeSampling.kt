@@ -165,18 +165,19 @@ internal object NativeSampling {
                 choose(selections) { CardsSelectedResponse(decision.id, it) }
             }
             is YesNoDecision -> choose(listOf(false, true)) { YesNoResponse(decision.id, it) }
-            is ChooseTargetsDecision -> {
-                val requirement = decision.targetRequirements.singleOrNull() ?: return Proposal(null)
-                if (requirement.maxTargets != 1 || requirement.minTargets !in 0..1 ||
-                    requirement.totalCap != null || requirement.distinctCategories != null
-                ) return Proposal(null)
-                val targets = decision.legalTargets[requirement.index].orEmpty().map(::listOf)
-                choose(if (requirement.minTargets == 0) targets + listOf(emptyList()) else targets) {
-                    TargetsResponse(decision.id, mapOf(requirement.index to it))
-                }
-            }
+            is ChooseTargetsDecision -> choose(targetResponses(decision)) { it }
             else -> Proposal(null)
         }
+    }
+
+    fun targetResponses(decision: ChooseTargetsDecision): List<TargetsResponse> {
+        val requirement = decision.targetRequirements.singleOrNull() ?: return emptyList()
+        if (requirement.maxTargets != 1 || requirement.minTargets !in 0..1 ||
+            requirement.totalCap != null || requirement.distinctCategories != null
+        ) return emptyList()
+        val targets = decision.legalTargets[requirement.index].orEmpty().map(::listOf)
+        val selections = if (requirement.minTargets == 0) targets + listOf(emptyList()) else targets
+        return selections.map { TargetsResponse(decision.id, mapOf(requirement.index to it)) }
     }
 
     private fun SelectCardsDecision.isPlainSelection(): Boolean =

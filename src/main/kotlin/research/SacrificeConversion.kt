@@ -1,15 +1,20 @@
 package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.event.TriggerContext
+import com.wingedsheep.engine.handlers.effects.TargetResolutionUtils.toEntityId
 import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ObjectRef
 import com.wingedsheep.engine.state.components.identity.CardComponent
 import com.wingedsheep.engine.state.components.identity.TokenComponent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.engine.state.components.stack.TargetsComponent
+import com.wingedsheep.engine.state.components.stack.TriggeredAbilityOnStackComponent
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.CardDefinition
 import com.wingedsheep.sdk.model.EntityId
+import com.wingedsheep.sdk.scripting.AbilityIdentity
 import com.wingedsheep.sdk.scripting.AdditionalCostPayment
 import dev.mtg.assistant.discovery.*
 import kotlinx.serialization.Serializable
@@ -109,7 +114,20 @@ internal class SacrificeRelationships(definitions: List<CardDefinition>) {
 
 @Serializable
 internal data class SacrificeOutcome(val at: Int, val objective: EvaluationObjective, val amount: Int,
-    val source: EntityId?, val resolution: EntityId?, val evidence: AttributionEvidence)
+    val source: EntityId?, val resolution: EntityId, val evidence: AttributionEvidence,
+    val produced: List<ObjectRef> = emptyList())
+
+@Serializable
+internal data class SacrificeResourceUse(val token: ObjectRef, val at: Int)
+
+@Serializable
+internal data class SacrificeTrigger(val id: EntityId, val source: EntityId, val name: String, val announcedAt: Int,
+    val ability: AbilityIdentity?, val targets: List<ChosenTarget>, var outcome: String = "UNRESOLVED", var endedAt: Int? = null)
+
+@Serializable
+internal data class SacrificePrompt(val id: String, val source: EntityId, val requestedAt: Int,
+    val kind: String, val ability: AbilityIdentity?, var answeredAt: Int? = null, var response: DecisionResponse? = null,
+    var announcedTrigger: EntityId? = null)
 
 @Serializable
 internal data class SacrificeOpportunity(val source: ObjectRef, val sourceName: String, val ability: String,
@@ -118,7 +136,10 @@ internal data class SacrificeOpportunity(val source: ObjectRef, val sourceName: 
     var end: String = "OPEN", var endedAt: Int? = null, var rejected: Int = 0, var activation: EntityId? = null,
     var selectedAt: Int? = null, var activationOutcome: String? = null, var activationEndedAt: Int? = null,
     var target: EntityId? = null, var downstreamPayments: Int = 0,
-    val triggerIds: MutableList<EntityId> = mutableListOf(), val objectiveEvents: MutableList<SacrificeOutcome> = mutableListOf())
+    var graveyardVisit: ObjectRef? = null, val resourceUses: MutableList<SacrificeResourceUse> = mutableListOf(),
+    val prompts: MutableList<SacrificePrompt> = mutableListOf(),
+    val triggerIds: MutableList<EntityId> = mutableListOf(), val triggers: MutableList<SacrificeTrigger> = mutableListOf(),
+    val objectiveEvents: MutableList<SacrificeOutcome> = mutableListOf())
 
 @Serializable
 internal data class SacrificeConversion(val windows: Map<String, Int>, val instances: List<SacrificeOpportunity>,
@@ -126,6 +147,31 @@ internal data class SacrificeConversion(val windows: Map<String, Int>, val insta
     val observerNs: Long)
 
 private data class SacrificePair(val source: ObjectRef, val ability: String, val payer: ObjectRef)
+private data class DeathVisit(val battlefield: ObjectRef, val graveyard: ObjectRef)
+
+private fun TriggerContext?.deathVisit(): DeathVisit? {
+    val origin = this?.triggeringOrigin ?: return null
+    val destination = triggeringObject ?: return null
+    if (origin == destination || triggeringEntityId != origin.entityId || origin.entityId != destination.entityId) return null
+    return DeathVisit(origin, destination)
+}
+
+/** Native suspension of a targeted trigger caused by this exact tracked departure. */
+internal fun GameState.targetsForDeath(payer: ObjectRef, graveyard: ObjectRef): ChooseTargetsDecision? {
+    val suspension = peekContinuation() as? Suspension ?: return null
+    val answer = suspension.answer as? TriggeredAbilityContinuation ?: return null
+    return (suspension.question as? ChooseTargetsDecision)
+        ?.takeIf { answer.triggerContext.deathVisit() == DeathVisit(payer, graveyard) }
+}
+
+/** State-based commander routing while the paid object is still on its recorded graveyard visit. */
+internal fun GameState.commanderChoiceForDeath(graveyard: ObjectRef): YesNoDecision? {
+    val suspension = peekContinuation() as? Suspension ?: return null
+    val answer = suspension.answer as? CommanderZoneChoiceContinuation ?: return null
+    return (suspension.question as? YesNoDecision)?.takeIf {
+        answer.currentZone == Zone.GRAVEYARD && answer.commanderId == graveyard.entityId && isCurrentObject(graveyard)
+    }
+}
 
 /** Focal offer windows are observations. The same outlet, payer and response bindings share an episode. */
 internal class SacrificeConversionObserver(private val focal: EntityId, private val relationships: SacrificeRelationships) {
@@ -133,6 +179,9 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
     private val instances = mutableListOf<SacrificeOpportunity>()
     private val windows = sortedMapOf<String, Int>()
     private val linked = mutableMapOf<EntityId, SacrificeOpportunity>()
+    private val deaths = mutableMapOf<DeathVisit, SacrificeOpportunity>()
+    private val triggers = mutableMapOf<EntityId, SacrificeTrigger>()
+    private val prompts = mutableMapOf<String, SacrificePrompt>()
     private val tokens = mutableMapOf<EntityId, Pair<ObjectRef, SacrificeOpportunity>>()
     private var probeAttempts = 0
     private var ns = 0L
@@ -203,7 +252,8 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
         }
         val current = key?.let(active::get)
         if (row.outcome is Outcome.Rejected && current != null) current.rejected++
-        if (current != null && payments.any { it.oldObject == current.payer }) {
+        val payment = current?.let { episode -> payments.singleOrNull { it.oldObject == episode.payer } }
+        if (current != null && payment != null && row.outcome !is Outcome.Rejected) {
             current.close("SELECTED", at)
             active.remove(key)
             current.selectedAt = at
@@ -213,62 +263,114 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
                 is ChosenTarget.Card -> chosen.cardId
                 else -> null
             }
-            val activation = row.events.filterIsInstance<AbilityActivatedEvent>().singleOrNull { it.sourceId == current.source.entityId }
+            val activation = row.events.filterIsInstance<AbilityActivatedEvent>().singleOrNull {
+                it.sourceId == current.source.entityId && it.controllerId == focal && !it.isManaAbility
+            }
             current.activation = activation?.abilityEntityId
             current.activation?.let { linked[it] = current }
-            val deaths = row.events.filterIsInstance<ZoneChangeEvent>().filter { it.isBattlefieldDeparture && it.toZone == Zone.GRAVEYARD }
-            if (deaths.singleOrNull()?.oldObject == current.payer) {
-                val sources = current.responders.keys.map { it.entityId }.toSet()
-                row.events.filterIsInstance<AbilityTriggeredEvent>()
-                    .filter { it.controllerId == focal && it.sourceId in sources }.mapNotNull { it.abilityEntityId }.forEach {
-                        current.triggerIds += it
-                        linked[it] = current
-                    }
+            if (payment.isBattlefieldDeparture && payment.toZone == Zone.GRAVEYARD) payment.newObject?.let {
+                current.graveyardVisit = it
+                deaths[DeathVisit(current.payer, it)] = current
             }
         }
         val departures = active.keys.filter { !state.isCurrentObject(it.payer) || !state.isCurrentObject(it.source) }
         for (pair in departures) active.remove(pair)?.close("OBJECT_LEFT", at)
 
-        val resolutions = row.events.filterIsInstance<AbilityResolvedEvent>()
-        for (event in resolutions) {
-            val opportunity = linked[event.abilityEntityId] ?: continue
-            if (event.abilityEntityId == opportunity.activation) {
-                opportunity.activationOutcome = "RESOLVED"
-                opportunity.activationEndedAt = at
+        val response = (row.submission as? SubmitDecision)?.response?.takeIf {
+            it.decisionId == before.pendingDecision?.id && row.outcome !is Outcome.Rejected
+        }
+        val answered = response?.decisionId?.let(prompts::get)
+        answered?.let {
+            it.answeredAt = at
+            it.response = response
+        }
+        val answeredTrigger = if (answered?.kind == "TRIGGER_TARGET")
+            (before.peekContinuation() as? Suspension)?.answer as? TriggeredAbilityContinuation else null
+        val selected = (response as? TargetsResponse)?.selectedTargets?.values?.singleOrNull()
+        val announcementsForAnswer = mutableListOf<EntityId>()
+
+        val suspension = state.peekContinuation() as? Suspension
+        if (suspension != null && suspension.question.id !in prompts) {
+            fun record(episode: SacrificeOpportunity, source: EntityId, kind: String, ability: AbilityIdentity? = null) {
+                val prompt = SacrificePrompt(suspension.question.id, source, at, kind, ability)
+                prompts[prompt.id] = prompt
+                episode.prompts += prompt
+            }
+            when (val answer = suspension.answer) {
+                is TriggeredAbilityContinuation -> if (answer.controllerId == focal && suspension.question is ChooseTargetsDecision) {
+                    deaths[answer.triggerContext.deathVisit()]?.let {
+                        record(it, answer.sourceId, "TRIGGER_TARGET", answer.abilityIdentity)
+                    }
+                }
+                is CommanderZoneChoiceContinuation -> if (answer.ownerId == focal) {
+                    val visit = state.objectRef(answer.commanderId)
+                    if (visit != null && state.commanderChoiceForDeath(visit) != null) {
+                        deaths.values.singleOrNull { it.graveyardVisit == visit }?.let {
+                            record(it, answer.commanderId, "COMMANDER_ZONE")
+                        }
+                    }
+                }
+                else -> Unit
             }
         }
-        for (event in row.events.filterIsInstance<AbilityCounteredEvent>()) {
-            val opportunity = linked[event.abilityEntityId] ?: continue
-            if (event.abilityEntityId == opportunity.activation) {
-                opportunity.activationOutcome = "COUNTERED"
-                opportunity.activationEndedAt = at
+
+        for (event in row.events.filterIsInstance<AbilityTriggeredEvent>()) {
+            val id = event.abilityEntityId ?: continue
+            val entity = state.getEntity(id) ?: continue
+            val native = entity.get<TriggeredAbilityOnStackComponent>() ?: continue
+            if (native.controllerId != focal || event.controllerId != focal || native.sourceId != event.sourceId) continue
+            val episode = deaths[native.triggerContext.deathVisit()] ?: continue
+            val trigger = SacrificeTrigger(id, native.sourceId, native.sourceName, at, native.abilityIdentity,
+                entity.get<TargetsComponent>()?.targets.orEmpty())
+            if (triggers.putIfAbsent(id, trigger) == null) {
+                episode.triggerIds += id
+                episode.triggers += trigger
+                linked[id] = episode
+                if (answeredTrigger?.abilityIdentity != null && native.abilityIdentity == answeredTrigger.abilityIdentity &&
+                    native.sourceId == answeredTrigger.sourceId &&
+                    native.triggerContext.deathVisit() == answeredTrigger.triggerContext.deathVisit() &&
+                    trigger.targets.map { it.toEntityId() } == selected) announcementsForAnswer += id
             }
         }
-        val vanished = if (row.events.any { it is AbilityFizzledEvent }) (before.stack - state.stack.toSet()).singleOrNull() else null
-        val fizzled = linked[vanished]
-        if (fizzled != null && vanished == fizzled.activation && row.events.any {
-                it is AbilityFizzledEvent && it.sourceId == fizzled.source.entityId
-            }) {
-            fizzled.activationOutcome = "FIZZLED"
-            fizzled.activationEndedAt = at
+        answered?.announcedTrigger = announcementsForAnswer.singleOrNull()
+
+        fun finish(id: EntityId?, outcome: String) {
+            val episode = linked[id] ?: return
+            if (id == episode.activation) {
+                episode.activationOutcome = outcome
+                episode.activationEndedAt = at
+            } else triggers[id]?.let {
+                it.outcome = outcome
+                it.endedAt = at
+            }
+        }
+        row.events.filterIsInstance<AbilityResolvedEvent>().forEach { finish(it.abilityEntityId, "RESOLVED") }
+        row.events.filterIsInstance<AbilityCounteredEvent>().forEach { finish(it.abilityEntityId, "COUNTERED") }
+        val fizzles = row.events.filterIsInstance<AbilityFizzledEvent>()
+        if (fizzles.isNotEmpty()) {
+            val vanished = (before.stack - state.stack.toSet()).singleOrNull()
+            val source = triggers[vanished]?.source ?: linked[vanished]?.takeIf { it.activation == vanished }?.source?.entityId
+            if (source != null && fizzles.singleOrNull()?.sourceId == source) finish(vanished, "FIZZLED")
         }
 
         for (event in realized) {
-            // The evaluator's source-only damage can be bound here by the isolated native activation.
-            val resolution = event.resolutionId ?: resolutions.singleOrNull()?.takeIf {
-                event.sourceId != null && it.sourceId == event.sourceId &&
-                    (event.objective != EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE ||
-                        linked[it.abilityEntityId]?.target == row.events.filterIsInstance<DamageDealtEvent>().singleOrNull()?.targetId)
-            }?.abilityEntityId
+            val resolution = event.resolutionId ?: continue
             val opportunity = linked[resolution] ?: continue
             if (event.evidence == AttributionEvidence.OBSERVATION_ONLY) continue
-            opportunity.objectiveEvents += SacrificeOutcome(at, event.objective, event.amount, event.sourceId, resolution, event.evidence)
-            for (id in event.tokens) state.objectRef(id)?.let { tokens[id] = it to opportunity }
+            val born = event.tokens.mapNotNull { id ->
+                row.events.filterIsInstance<ZoneChangeEvent>().singleOrNull {
+                    it.entityId == id && it.fromZone == null && it.toZone == Zone.BATTLEFIELD
+                }?.newObject
+            }
+            opportunity.objectiveEvents += SacrificeOutcome(at, event.objective, event.amount, event.sourceId,
+                resolution, event.evidence, born)
+            for (visit in born) tokens[visit.entityId] = visit to opportunity
         }
         for (payment in payments) {
             val birth = tokens[payment.entityId] ?: continue
             if (payment.oldObject == birth.first) {
                 birth.second.downstreamPayments++
+                birth.second.resourceUses += SacrificeResourceUse(birth.first, at)
                 tokens.remove(payment.entityId)
             }
         }
