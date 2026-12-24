@@ -19,6 +19,8 @@ Budget fields are `samples` (1–24 per cell), `turns` (1–40 player turns afte
 
 Set `"sacrificeConversion": true` to retain experimental standing-outlet opportunity episodes, native payment probes and their linked outcomes. The regular gameplay policy also runs in this mode. The [Judith opportunity conversion study](MODEL_C_JUDITH_OPPORTUNITY_CONVERSION.md) specifies the episode boundaries and the comparison with local forks.
 
+The [Judith deferred-response study](MODEL_C_JUDITH_DEFERRED_RESPONSES.md) extends this observation through native target and commander-zone prompts. A death response links to a payment only when its trigger context carries the same battlefield departure and graveyard arrival identities. The receipt retains the prompt, native stack identity, chosen targets, outcome and any supported later use of the token visit.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |
