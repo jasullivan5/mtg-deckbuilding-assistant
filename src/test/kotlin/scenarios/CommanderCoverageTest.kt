@@ -25,12 +25,17 @@ class CommanderCoverageTest : FunSpec({
         val compact = Json(labNativeJson) { encodeDefaults = false }
         try {
             var earlier: CommanderEvaluationReport? = null
+            var verifiedCountedProduction = false
+            var linkedCombat = false
             for (allocation in listOf(CoverageAllocation.BREADTH, CoverageAllocation.ADAPTIVE)) {
                 val run = request.copy(coverage = checkNotNull(request.coverage).copy(allocation = allocation))
                 Files.writeString(input, compact.encodeToString(run))
                 runCli(arrayOf("research", "commander-evaluate", "--request", input.toString(), "--output", output.toString()),
                     { catalog }, {}, { error(it) }) shouldBe 0
                 val report = labNativeJson.decodeFromString<CommanderEvaluationReport>(Files.readString(output))
+                println("PRODUCTION_REPORT " + compact.encodeToString(report.copy(cells = report.cells.map { cell ->
+                    cell.copy(games = cell.games.map { it.copy(replay = null) })
+                })))
                 for ((index, cell) in report.cells.withIndex()) {
                     val coverage = checkNotNull(cell.coverage)
                     cell.games.size shouldBe request.samples
@@ -42,16 +47,20 @@ class CommanderCoverageTest : FunSpec({
                 }
                 val branches = report.cells.flatMap { checkNotNull(it.coverage).branches }
                 check(branches.any { it.family == "ESTABLISH_COMMAND" && it.production?.establishedFromCommand?.isNotEmpty() == true })
-                check(branches.any { path -> path.production?.batches.orEmpty().any {
-                    it.nativeCountBeforeResolution != null && it.nativeCountBeforeResolution == it.evidence.amount
-                } })
-                check(branches.any { path -> path.production?.uses.orEmpty().any { it.kind == "COMBAT" } })
-                println("PRODUCTION_REPORT " + compact.encodeToString(report.copy(cells = report.cells.map { cell ->
-                    cell.copy(games = cell.games.map { it.copy(replay = null) })
-                })))
+                for (path in branches) {
+                    val ledger = checkNotNull(path.production)
+                    for (batch in ledger.batches.filter { it.nativeCountBeforeResolution != null }) {
+                        batch.nativeCountBeforeResolution shouldBe batch.evidence.amount
+                        if (ledger.commitments.any { it.stackId == batch.evidence.resolutionId && it.tapped })
+                            verifiedCountedProduction = true
+                    }
+                    if (ledger.uses.any { it.kind == "COMBAT" }) linkedCombat = true
+                }
                 earlier = report
                 Files.delete(output)
             }
+            check(verifiedCountedProduction) { "A submitted tap activation must link to its native battlefield count and production." }
+            check(linkedCombat) { "A branch must link a native combat hit to a token produced in its observed history." }
         } finally {
             Files.deleteIfExists(output)
             Files.deleteIfExists(input)

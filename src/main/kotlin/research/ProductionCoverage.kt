@@ -14,6 +14,7 @@ import com.wingedsheep.sdk.model.EntityId
 import com.wingedsheep.sdk.scripting.effects.CreateTokenEffect
 import com.wingedsheep.sdk.scripting.predicates.CardPredicate
 import com.wingedsheep.sdk.scripting.references.Player
+import com.wingedsheep.sdk.scripting.values.Aggregation
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.discovery.Verdict
 import kotlinx.serialization.Serializable
@@ -138,16 +139,21 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
         for (effect in attribution.realizedAt(at)) {
             if (effect.objective == EvaluationObjective.CREATURE_TOKENS) {
                 val onStack = effect.resolutionId?.let(before::getEntity)?.get<ActivatedAbilityOnStackComponent>()
-                val count = (onStack?.effect as? CreateTokenEffect)?.count as? DynamicAmount.Count
+                val count = (onStack?.effect as? CreateTokenEffect)?.count
+                val filter = when (count) {
+                    is DynamicAmount.Count -> count.filter.takeIf { count.zone == Zone.BATTLEFIELD && count.player == Player.You }
+                    is DynamicAmount.AggregateBattlefield -> count.filter.takeIf {
+                        count.player == Player.You && count.aggregation == Aggregation.COUNT && !count.excludeTriggeringEntity
+                    }
+                    else -> null
+                }
                 // Type and subtype reads need only the resolving controller and the projected board.
                 // Other predicates can depend on bindings that this receipt does not reconstruct.
-                val nativeInput = count?.takeIf {
-                    it.zone == Zone.BATTLEFIELD && it.player == Player.You && it.filter.anyOf.isEmpty() &&
-                        it.filter.statePredicates.isEmpty() && it.filter.controllerPredicate == null &&
-                        it.filter.cardPredicates.all { predicate -> predicate == CardPredicate.IsCreature || predicate is CardPredicate.HasSubtype }
-                }?.let {
-                    scope.amounts.evaluate(before, it, EffectContext(effect.sourceId, focal))
-                }
+                val comparable = filter != null && filter.anyOf.isEmpty() && filter.statePredicates.isEmpty() &&
+                    filter.controllerPredicate == null &&
+                    filter.cardPredicates.all { it == CardPredicate.IsCreature || it is CardPredicate.HasSubtype }
+                val nativeInput = if (comparable && count != null)
+                    scope.amounts.evaluate(before, count, EffectContext(effect.sourceId, focal)) else null
                 batches += ProductionBatch(effect, nativeInput)
                 for (move in moves) if (move.entityId in effect.tokens && move.fromZone == null && move.toZone == Zone.BATTLEFIELD)
                     move.newObject?.let { births[it] = at }
