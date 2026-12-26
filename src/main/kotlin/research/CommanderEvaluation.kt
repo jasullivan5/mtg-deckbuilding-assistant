@@ -210,7 +210,7 @@ internal fun evaluateCommanderDecks(
                         verifyOpening = request.sacrificeConversion)
                     if (coverage != null && coverageObservation != null && state.priorityPlayerId == focal) {
                         val potential = sacrificeQuotes(state, offers, focal)
-                        coverageObservation.offers(state, potential)
+                        coverageObservation.offers(state, offers, potential)
                         coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential)
                     }
                     if (observeFocalOffers != null && state.priorityPlayerId == focal) {

@@ -16,7 +16,7 @@ import kotlin.random.Random
 internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, val rootsPerCell: Int = 12) {
     init {
         require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
-            "Coverage requires 2–24 roots and 48–6000 native submissions per root within the cell budget."
+            "Coverage requires 2–24 roots and a cell budget from 48 submissions per root through 6000 total."
         }
     }
 }
@@ -36,7 +36,8 @@ internal data class CommanderCoverageReport(
     val eligibleContexts: Map<String, Int>, val broadAttempts: Int, val diagnosticAttempts: Int,
     val branchAttempts: Int, val referenceAttempts: Int, val broadNs: Long, val discoveryNs: Long,
     val branchNs: Long, val referenceNs: Long, val replayNs: Long, val branchReplayAttempts: Int,
-    val branchEnumerationNs: Long, val referenceEnumerationNs: Long, val matchedBroadReproduced: Int
+    val branchEnumerationNs: Long, val referenceEnumerationNs: Long, val matchedBroadReproduced: Int,
+    val allocationBursts: Map<String, Int>
 )
 
 private data class CoverageChoice(val source: String, val action: GameAction)
@@ -61,7 +62,12 @@ internal class CoverageObservation(private val focal: EntityId) {
     private var mana = 0
     private var sacrifices = 0
 
-    fun offers(state: GameState, quotes: List<SacrificeQuote>) {
+    fun offers(state: GameState, offers: List<LegalAction>, quotes: List<SacrificeQuote>) {
+        for (id in state.getHand(focal)) {
+            if (state.getEntity(id)?.get<CardComponent>()?.typeLine?.cardTypes?.any { it.isPermanent } == true)
+                keys += "IN_HAND/${state.cardName(id)}"
+        }
+        for (cast in plainCasts(state, offers)) keys += "OFFERED_CAST/${state.cardName(cast.cardId)}"
         for ((payer, choices) in quotes.groupBy(SacrificeQuote::payer)) {
             val sources = choices.map { state.cardName(it.action.sourceId) }.distinct().sorted()
             if (sources.size > 1) keys += "COMPETING_OUTLETS/${state.cardName(payer.entityId)}|${sources.joinToString(",")}"
@@ -135,7 +141,7 @@ private class CoverageTrail(private val runner: NativeGameplay, start: Start, sc
 
     fun offers(at: Int, state: GameState, offers: List<LegalAction>) {
         conversion.offers(at, state, offers, runner, verifyOpening = false)
-        if (state.priorityPlayerId == focal) observation.offers(state, sacrificeQuotes(state, offers, focal))
+        if (state.priorityPlayerId == focal) observation.offers(state, offers, sacrificeQuotes(state, offers, focal))
     }
 
     fun observe(at: Int, row: StepRecord, before: GameState, after: GameState) {
@@ -244,6 +250,7 @@ internal class CommanderCoverage(
         }
         val branches = mutableListOf<CoveragePath>()
         val branchMetrics = GameplayMetrics()
+        val allocation = sortedMapOf<String, Int>()
         var replayNs = 0L
         var replayAttempts = 0
         val started = System.nanoTime()
@@ -275,8 +282,16 @@ internal class CommanderCoverage(
                 val pending = live.filter { lane -> lane.result == null || lane.checkpoint.state.pendingDecision != null ||
                     lane.checkpoint.state.stack.isNotEmpty() || lane.trail.observation.established.any(lane.checkpoint.state::isCurrentObject) }
                 // Regular breadth bursts prevent a live stack or a surviving permanent from taking every continuation.
-                val pool = if (bursts++ % 3 == 0 || pending.isEmpty()) live else pending
+                val breadth = bursts++ % 3 == 0
+                val pool = if (breadth || pending.isEmpty()) live else pending
                 val lane = pool.minBy { it.depth }
+                allocation.count(when {
+                    lane.result == null -> "OPENING"
+                    breadth -> "BREADTH"
+                    pending.isEmpty() -> "FALLBACK"
+                    lane.checkpoint.state.pendingDecision != null || lane.checkpoint.state.stack.isNotEmpty() -> "UNRESOLVED"
+                    else -> "ESTABLISHED"
+                })
                 val cursor = if (lane.result == null) lane.checkpoint else lane.checkpoint.fork()
                 val count = minOf(12, 144 - lane.depth, budget - (branchMetrics.submitted - rootMark),
                     game.actions - cursor.submissions - 1)
@@ -371,6 +386,6 @@ internal class CommanderCoverage(
         }
         return CommanderCoverageReport(broad, branches, reference, discovery, broadAttempts, diagnostics,
             branchMetrics.submitted, ordinary.submitted, broadNs, discoveryNs, branchNs, System.nanoTime() - referenceStarted,
-            replayNs, replayAttempts, branchMetrics.enumerationNs, ordinary.enumerationNs, matched)
+            replayNs, replayAttempts, branchMetrics.enumerationNs, ordinary.enumerationNs, matched, allocation)
     }
 }
