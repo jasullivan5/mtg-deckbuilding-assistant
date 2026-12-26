@@ -350,7 +350,8 @@ internal class NativeGameplay(
         checkpointAfterSubmissions: Int? = null,
         interventionProbe: ProspectiveInterventionProbe? = null,
         observeTransaction: ((StepRecord, GameState, GameState) -> Unit)? = null,
-        observeOffers: ((GameState, List<LegalAction>) -> Unit)? = null
+        observeOffers: ((GameState, List<LegalAction>) -> Unit)? = null,
+        observeDecision: ((GameState, PendingDecision) -> Unit)? = null
     ): Trajectory {
         require(turns in (game.horizon + 1)..request.turns && (game.stop == null || game.stop == "TURN_LIMIT"))
         require(checkpointAfterSubmissions == null || checkpointAfterSubmissions in (game.submissions + 1) until request.actions)
@@ -395,6 +396,7 @@ internal class NativeGameplay(
                     metrics.decisionKinds.count(decision.kind())
                 }
             } else if (decision != null) {
+                observeDecision?.invoke(state, decision)
                 val mark = System.nanoTime()
                 proposal = if (request.variant.combat && decision is CombatResolutionDecision) {
                     val choices = combatChoices(state, decision)

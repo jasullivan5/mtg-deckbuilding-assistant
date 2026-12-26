@@ -1,0 +1,376 @@
+package dev.mtg.assistant.research
+
+import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.legalactions.LegalAction
+import com.wingedsheep.engine.state.GameState
+import com.wingedsheep.engine.state.ObjectRef
+import com.wingedsheep.engine.state.components.identity.CardComponent
+import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.core.Zone
+import com.wingedsheep.sdk.model.EntityId
+import dev.mtg.assistant.discovery.Verdict
+import kotlinx.serialization.Serializable
+import kotlin.random.Random
+
+@Serializable
+internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, val rootsPerCell: Int = 12) {
+    init {
+        require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
+            "Coverage requires 2–24 roots and 48–6000 native submissions per root within the cell budget."
+        }
+    }
+}
+
+@Serializable
+internal data class CoveragePath(
+    val engineSeed: Long, val policySeed: Long, val suffixSeed: Long?, val family: String?,
+    val prefix: Int, val prefixDigest: String?, val attempts: Int, val stop: String, val failure: String?,
+    val digest: String, val coverage: Set<String>, val manaSpent: Int, val sacrifices: Int,
+    val actions: List<GameAction> = emptyList(), val payments: List<SacrificeOpportunity> = emptyList(),
+    val opening: String? = null, val sharedActions: List<GameAction> = emptyList()
+)
+
+@Serializable
+internal data class CommanderCoverageReport(
+    val broad: List<CoveragePath>, val branches: List<CoveragePath>, val reference: List<CoveragePath>,
+    val eligibleContexts: Map<String, Int>, val broadAttempts: Int, val diagnosticAttempts: Int,
+    val branchAttempts: Int, val referenceAttempts: Int, val broadNs: Long, val discoveryNs: Long,
+    val branchNs: Long, val referenceNs: Long, val replayNs: Long, val branchReplayAttempts: Int,
+    val branchEnumerationNs: Long, val referenceEnumerationNs: Long, val matchedBroadReproduced: Int
+)
+
+private data class CoverageChoice(val source: String, val action: GameAction)
+private data class CoverageRoot(val family: String, val seed: Long, val checkpoint: GameplayCheckpoint,
+    val choices: List<CoverageChoice>, val offers: List<LegalAction> = emptyList())
+
+private fun targetName(state: GameState, focal: EntityId, choice: ChosenTarget): String = when (choice) {
+    is ChosenTarget.Player -> if (choice.playerId == focal) "focal" else "opponent"
+    is ChosenTarget.Permanent -> state.cardName(choice.entityId)
+    is ChosenTarget.Card -> state.cardName(choice.cardId)
+    is ChosenTarget.Spell -> state.cardName(choice.spellEntityId)
+}
+
+/** Used in all arms. Exact episode receipts are retained for the conditional paths. */
+internal class CoverageObservation(private val focal: EntityId) {
+    private val casting = mutableSetOf<EntityId>()
+    val established = linkedSetOf<ObjectRef>()
+    var paidDeath: Pair<ObjectRef, ObjectRef>? = null
+        private set
+    private val keys = sortedSetOf<String>()
+    private val targets = mutableMapOf<Int, String>()
+    private var mana = 0
+    private var sacrifices = 0
+
+    fun offers(state: GameState, quotes: List<SacrificeQuote>) {
+        for ((payer, choices) in quotes.groupBy(SacrificeQuote::payer)) {
+            val sources = choices.map { state.cardName(it.action.sourceId) }.distinct().sorted()
+            if (sources.size > 1) keys += "COMPETING_OUTLETS/${state.cardName(payer.entityId)}|${sources.joinToString(",")}"
+        }
+    }
+
+    fun observe(at: Int, row: StepRecord, before: GameState, after: GameState) {
+        if (row.outcome is Outcome.Rejected) return
+        val cast = row.submission as? CastSpell
+        if (cast?.playerId == focal && row.events.any { it is SpellCastEvent && it.spellEntityId == cast.cardId }) {
+            casting += cast.cardId
+            keys += "CAST/${before.cardName(cast.cardId)}"
+        }
+        val activation = row.submission as? ActivateAbility
+        if (activation?.playerId == focal && activation.targets.isNotEmpty())
+            targets[at] = activation.targets.joinToString(",") { targetName(before, focal, it) }
+        for (move in row.events.filterIsInstance<ZoneChangeEvent>()) {
+            if (move.fromZone == Zone.STACK && casting.remove(move.entityId) && move.toZone == Zone.BATTLEFIELD &&
+                after.projectedState.getController(move.entityId) == focal) {
+                keys += "ESTABLISHED/${move.entityName}"
+                move.newObject?.let(established::add)
+            }
+            if (!move.wasSacrificed || move.lastKnown?.controllerId != focal) continue
+            sacrifices++
+            val old = move.oldObject
+            val new = move.newObject
+            if (activation?.playerId == focal &&
+                activation.costPayment?.sacrificedPermanents?.singleOrNull() == move.entityId &&
+                move.toZone == Zone.GRAVEYARD && old != null && new != null) paidDeath = old to new
+        }
+        mana += row.events.filterIsInstance<ManaSpentEvent>().filter { it.playerId == focal }.sumOf { it.total }
+        for (lost in row.events.filterIsInstance<PlayerLostEvent>())
+            keys += "TERMINAL/${if (lost.playerId == focal) "focal" else "opponent"}/${lost.reason}"
+    }
+
+    fun finish(seed: Long, policy: Long, suffix: Long?, family: String?, prefix: Int, prefixDigest: String?,
+        path: Trajectory, conversion: SacrificeConversion, attribution: Map<EvaluationObjective, ObjectiveObservation>,
+        opening: String? = null, sharedActions: List<GameAction> = emptyList()): CoveragePath {
+        val paid = conversion.instances.filter { it.selectedAt != null }
+        for (episode in conversion.instances) {
+            val pair = "${episode.sourceName}|${episode.payerName}"
+            keys += "QUOTED/$pair"
+            if (Verdict.MATCH in episode.responders.values) keys += "COMPATIBLE/$pair"
+        }
+        for (episode in paid) {
+            val pair = "${episode.sourceName}|${episode.payerName}"
+            keys += "PAYMENT/$pair|${targets[episode.selectedAt] ?: "untargeted"}"
+            keys += "ACTIVATION/${episode.activationOutcome ?: "UNRESOLVED"}/$pair"
+            for (trigger in episode.triggers) keys += "RESPONSE/$pair|${trigger.name}|${trigger.outcome}"
+            for (event in episode.objectiveEvents) {
+                val responder = episode.triggers.firstOrNull { it.id == event.resolution }?.name ?: episode.sourceName
+                keys += "LINKED/${event.objective}/$pair|$responder"
+            }
+            if (episode.downstreamPayments > 0) keys += "TOKEN_REUSED/$pair"
+        }
+        for ((objective, observation) in attribution) for (source in observation.sources.keys)
+            keys += "OBJECTIVE/$objective/$source"
+        val actions = path.steps.drop(prefix).mapNotNull(StepRecord::submission)
+        return CoveragePath(seed, policy, suffix, family, prefix, prefixDigest, actions.size, path.stop, path.failure,
+            stateDigest(path.state), keys.toSet(), mana, sacrifices,
+            if (family != null) actions else emptyList(), if (family != null) paid else emptyList(), opening, sharedActions)
+    }
+}
+
+private class CoverageTrail(private val runner: NativeGameplay, start: Start, scope: SacrificeRelationships,
+    matches: Map<EvaluationObjective, Set<String>>) {
+    val focal = start.players.first()
+    val effect = EvaluationAttribution(focal, start.players.last(), matches)
+    val conversion = SacrificeConversionObserver(focal, scope)
+    val observation = CoverageObservation(focal)
+
+    fun offers(at: Int, state: GameState, offers: List<LegalAction>) {
+        conversion.offers(at, state, offers, runner, verifyOpening = false)
+        if (state.priorityPlayerId == focal) observation.offers(state, sacrificeQuotes(state, offers, focal))
+    }
+
+    fun observe(at: Int, row: StepRecord, before: GameState, after: GameState) {
+        observation.observe(at, row, before, after)
+        effect.observe(at, row, before, after)
+        conversion.observe(at, row, before, after, effect.realizedAt(at))
+    }
+}
+
+/** Shared work stays in the ancestor. A child reconstructs its observers from immutable native frames. */
+private sealed interface CoverageFrame {
+    fun apply(trail: CoverageTrail)
+
+    data class Offers(val at: Int, val state: GameState, val offered: List<LegalAction>) : CoverageFrame {
+        override fun apply(trail: CoverageTrail) = trail.offers(at, state, offered)
+    }
+
+    data class Transaction(val at: Int, val row: StepRecord, val before: GameState, val after: GameState) : CoverageFrame {
+        override fun apply(trail: CoverageTrail) = trail.observe(at, row, before, after)
+    }
+}
+
+private class CoverageLane(val root: CoverageRoot, val choice: CoverageChoice, val suffix: Long,
+    var checkpoint: GameplayCheckpoint, val trail: CoverageTrail, val frames: MutableList<CoverageFrame>) {
+    var result: Trajectory? = null
+    val depth get() = checkpoint.submissions - root.checkpoint.submissions
+}
+
+internal class CommanderCoverage(
+    private val request: CommanderEvaluationRequest, private val game: GameplayRequest, private val runner: NativeGameplay,
+    private val scope: SacrificeRelationships, private val matches: Map<EvaluationObjective, Set<String>>
+) {
+    private val config = checkNotNull(request.coverage)
+    private val random = Random(request.policySeed xor 719_363L)
+    private val roots = linkedMapOf<Pair<Long, String>, CoverageRoot>()
+    private val contexts = linkedMapOf<Pair<Long, String>, MutableSet<String>>()
+    private val discovery = sortedMapOf<String, Int>()
+    private var discoveryNs = 0L
+    private val broad = mutableListOf<CoveragePath>()
+
+    private fun paymentChoices(state: GameState, focal: EntityId, quotes: List<SacrificeQuote>,
+        first: SacrificeQuote): List<CoverageChoice> {
+        val chosen = first.completions()
+        val otherOutlet = quotes.firstOrNull { it.payer == first.payer && it.action.sourceId != first.action.sourceId }
+        val otherPayer = quotes.firstOrNull { it.action.sourceId == first.action.sourceId &&
+            it.action.abilityId == first.action.abilityId && it.payer != first.payer }
+        return (chosen.take(2) + listOfNotNull(otherOutlet?.completions()?.first(), otherPayer?.completions()?.first()))
+            .distinct().take(3).map { CoverageChoice(state.cardName(it.sourceId), it) } + CoverageChoice("pass", PassPriority(focal))
+    }
+
+    fun consider(seed: Long, cursor: GameplayCheckpoint, state: GameState, offers: List<LegalAction>,
+        quotes: List<SacrificeQuote>) {
+        val focal = cursor.start.players.first()
+        if (state.priorityPlayerId != focal || state.stack.isNotEmpty() || state.turnNumber < 4 ||
+            cursor.submissions + 24 >= game.actions) return
+        val mark = System.nanoTime()
+        fun admit(family: String, signature: String, proposed: List<CoverageChoice>) {
+            val key = seed to family
+            val unique = contexts.getOrPut(key) { linkedSetOf() }
+            if (unique.size >= 64) return
+            if (!unique.add(signature)) return
+            discovery.count(family)
+            if (random.nextInt(unique.size) == 0)
+                roots[key] = CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), proposed, offers)
+        }
+        val casts = plainCasts(state, offers).filter {
+            !it.castFaceDown && state.getEntity(it.cardId)?.get<CardComponent>()?.typeLine?.cardTypes?.any { t -> t.isPermanent } == true
+        }.distinctBy { state.cardName(it.cardId) }
+        if (casts.isNotEmpty()) {
+            // Mechanically different capability declarations receive separate strata. Card names are never priorities.
+            val groups = casts.groupBy {
+                val name = state.cardName(it.cardId)
+                when (name) {
+                    in scope.outlets -> "OUTLET"
+                    in scope.deathResponseCards -> "RESPONSE"
+                    else -> "PERMANENT"
+                }
+            }
+            for ((role, group) in groups) for (primary in group) {
+                val alternative = casts.firstOrNull { it.cardId != primary.cardId }
+                val choices = listOfNotNull(primary, alternative).map { CoverageChoice(state.cardName(it.cardId), it) } +
+                    CoverageChoice("pass", PassPriority(focal))
+                admit("ESTABLISH_$role", choices.joinToString("|") { it.source }, choices)
+            }
+        }
+        if (quotes.isNotEmpty()) {
+            val grouped = quotes.groupBy { state.cardName(it.action.sourceId) }
+            val first = grouped.values.minBy { it.size }.first()
+            val choices = paymentChoices(state, focal, quotes, first)
+            admit("PAYMENT", quotes.map { "${state.cardName(it.action.sourceId)}|${state.cardName(it.payer.entityId)}" }
+                .distinct().sorted().joinToString(";"), choices)
+        }
+        discoveryNs += System.nanoTime() - mark
+    }
+
+    fun retainBroad(seed: Long, policy: Long, path: Trajectory, observation: CoverageObservation,
+        conversion: SacrificeConversion, attribution: Map<EvaluationObjective, ObjectiveObservation>) {
+        broad += observation.finish(seed, policy, null, null, 0, null, path, conversion, attribution)
+    }
+
+    fun finish(broadNs: Long, diagnostics: Int): CommanderCoverageReport {
+        val selected = roots.values.groupBy { it.family }.values.map { it.shuffled(random).iterator() }
+        val chosen = buildList {
+            while (size < config.rootsPerCell && selected.any { it.hasNext() })
+                for (group in selected) if (size < config.rootsPerCell && group.hasNext()) add(group.next())
+        }
+        val branches = mutableListOf<CoveragePath>()
+        val branchMetrics = GameplayMetrics()
+        var replayNs = 0L
+        var replayAttempts = 0
+        val started = System.nanoTime()
+        for (root in chosen) {
+            val rootMark = branchMetrics.submitted
+            val budget = config.branchSubmissions / chosen.size
+            val policy = request.policySeed + root.seed - request.engineSeed
+            val suffix = random.nextLong()
+            val lanes = mutableListOf<CoverageLane>()
+            val downstream = linkedMapOf<String, Pair<CoverageRoot, List<CoverageFrame>>>()
+            val used = mutableSetOf<String>()
+
+            fun enqueue(site: CoverageRoot, frames: List<CoverageFrame>) {
+                for (choice in site.choices) {
+                    val trail = CoverageTrail(runner, site.checkpoint.start, scope, matches)
+                    val history = frames.toMutableList()
+                    if (choice.action is ActivateAbility && site.offers.isNotEmpty())
+                        history += CoverageFrame.Offers(site.checkpoint.submissions + 1, site.checkpoint.state, site.offers)
+                    history.forEach { it.apply(trail) }
+                    lanes += CoverageLane(site, choice, suffix, site.checkpoint.fork(suffix), trail, history)
+                }
+            }
+            enqueue(root, emptyList())
+            var bursts = 0
+            while (branchMetrics.submitted - rootMark < budget) {
+                val live = lanes.filter { lane -> (lane.result == null || lane.result?.stop == "DECISION_CHECKPOINT") &&
+                    lane.depth < 144 && lane.checkpoint.submissions + 1 < game.actions }
+                if (live.isEmpty()) break
+                val pending = live.filter { lane -> lane.result == null || lane.checkpoint.state.pendingDecision != null ||
+                    lane.checkpoint.state.stack.isNotEmpty() || lane.trail.observation.established.any(lane.checkpoint.state::isCurrentObject) }
+                // Regular breadth bursts prevent a live stack or a surviving permanent from taking every continuation.
+                val pool = if (bursts++ % 3 == 0 || pending.isEmpty()) live else pending
+                val lane = pool.minBy { it.depth }
+                val cursor = if (lane.result == null) lane.checkpoint else lane.checkpoint.fork()
+                val count = minOf(12, 144 - lane.depth, budget - (branchMetrics.submitted - rootMark),
+                    game.actions - cursor.submissions - 1)
+                fun capture(family: String, state: GameState, choices: List<CoverageChoice>) {
+                    if (choices.size < 2 || family in used || family in downstream ||
+                        cursor.submissions + 12 >= game.actions) return
+                    downstream[family] = CoverageRoot(family, root.seed,
+                        cursor.capturePriority(state, suffix, 0), choices) to lane.frames.toList()
+                }
+                lane.result = runner.advance(cursor, game.turns, Long.MAX_VALUE, branchMetrics,
+                    firstSubmission = lane.choice.action.takeIf { lane.result == null },
+                    checkpointAfterSubmissions = cursor.submissions + count,
+                    observeOffers = { state, offers ->
+                        val frame = CoverageFrame.Offers(cursor.submissions + 1, state, offers)
+                        frame.apply(lane.trail)
+                        lane.frames += frame
+                        if (state.priorityPlayerId == lane.trail.focal && state.stack.isEmpty() &&
+                            lane.trail.observation.established.isNotEmpty() && "AFTER_ENTRY" !in used) {
+                            val focal = lane.trail.focal
+                            val bodies = state.controlledBattlefield(focal)
+                            val added = lane.trail.observation.established.filter(state::isCurrentObject).toSet()
+                            val quotes = sacrificeQuotes(state, offers, focal)
+                            val linked = quotes.firstOrNull { q -> scope.responses(state, focal, q, bodies).any {
+                                (ref, verdict) -> ref in added && q.payer != ref && verdict == Verdict.MATCH
+                            } } ?: quotes.firstOrNull { q -> q.payer in added ||
+                                added.any { it.entityId == q.action.sourceId } }
+                            if (linked != null) capture("AFTER_ENTRY", state, paymentChoices(state, focal, quotes, linked))
+                        }
+                    },
+                    observeDecision = { state, decision ->
+                        val death = lane.trail.observation.paidDeath
+                        if (death != null && decision.playerId == lane.trail.focal) {
+                            val answers = when (decision) {
+                                is ChooseTargetsDecision -> if (state.targetsForDeath(death.first, death.second) == decision)
+                                    NativeSampling.targetResponses(decision).take(3) else emptyList()
+                                is YesNoDecision -> if (state.commanderChoiceForDeath(death.second) == decision)
+                                    listOf(YesNoResponse(decision.id, false), YesNoResponse(decision.id, true)) else emptyList()
+                                else -> emptyList()
+                            }
+                            capture("DEFERRED_DECISION", state, answers.map { CoverageChoice(decision.kind(), SubmitDecision(decision.playerId, it)) })
+                        }
+                    },
+                    observeTransaction = { row, before, after ->
+                        val frame = CoverageFrame.Transaction(cursor.submissions, row, before, after)
+                        frame.apply(lane.trail)
+                        lane.frames += frame
+                    })
+                lane.checkpoint = cursor
+                for ((family, entry) in downstream) {
+                    used += family
+                    enqueue(entry.first, entry.second)
+                }
+                downstream.clear()
+            }
+            for (lane in lanes) {
+                val path = lane.result ?: continue
+                val prefix = lane.root.checkpoint.submissions
+                val replay = System.nanoTime()
+                runner.trace(lane.root.checkpoint.start, path, branches.size, root.seed, policy, prefix,
+                    BranchLineage(branches.size, suffix))
+                replayNs += System.nanoTime() - replay
+                replayAttempts += path.steps.count { it.submission != null }
+                branches += lane.trail.observation.finish(root.seed, policy, suffix, lane.root.family, prefix,
+                    stateDigest(lane.root.checkpoint.state), path, lane.trail.conversion.result(lane.checkpoint.submissions),
+                    lane.trail.effect.result(), lane.choice.source,
+                    lane.root.checkpoint.records.drop(root.checkpoint.submissions).mapNotNull(StepRecord::submission))
+            }
+        }
+        val branchNs = System.nanoTime() - started - replayNs
+        val broadAttempts = broad.sumOf { it.attempts }
+        val referenceStarted = System.nanoTime()
+        val reference = mutableListOf<CoveragePath>()
+        val ordinary = GameplayMetrics()
+        val target = broadAttempts + diagnostics + branchMetrics.submitted
+        var matched = 0
+        while (ordinary.submitted < target && reference.size < request.samples + 24) {
+            val index = reference.size
+            val seed = request.engineSeed + index
+            val policy = request.policySeed + index
+            val start = runner.start(seed)
+            val trail = CoverageTrail(runner, start, scope, matches)
+            val cursor = runner.checkpoint(start, policy, ordinary, retain = true)
+            val remaining = target - ordinary.submitted
+            val path = runner.advance(cursor, game.turns, Long.MAX_VALUE, ordinary,
+                checkpointAfterSubmissions = remaining.takeIf { it < game.actions },
+                observeOffers = { state, offers -> trail.offers(cursor.submissions + 1, state, offers) },
+                observeTransaction = { row, before, after -> trail.observe(cursor.submissions, row, before, after) })
+            val row = trail.observation.finish(seed, policy, null, null, 0, null, path,
+                trail.conversion.result(cursor.submissions), trail.effect.result())
+            if (index < broad.size && row.digest == broad[index].digest && row.attempts == broad[index].attempts) matched++
+            reference += row
+        }
+        return CommanderCoverageReport(broad, branches, reference, discovery, broadAttempts, diagnostics,
+            branchMetrics.submitted, ordinary.submitted, broadNs, discoveryNs, branchNs, System.nanoTime() - referenceStarted,
+            replayNs, replayAttempts, branchMetrics.enumerationNs, ordinary.enumerationNs, matched)
+    }
+}

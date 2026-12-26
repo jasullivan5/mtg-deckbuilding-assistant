@@ -36,7 +36,8 @@ internal data class CommanderEvaluationRequest(
     val actions: Int = 1400,
     val secondsPerCell: Int = 15,
     val replaysPerCell: Int = 1,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: Boolean = false
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageRequest? = null
 ) {
     init {
         require(decks.size in 1..4 && decks.map { it.id }.distinct().size == decks.size) { "Supply 1–4 distinct deck ids." }
@@ -45,6 +46,8 @@ internal data class CommanderEvaluationRequest(
         require(samples in 1..24 && turns in 1..40 && actions in 1..1800 && secondsPerCell in 1..60 &&
             replaysPerCell in 0..minOf(2, samples) && engineSeed <= Long.MAX_VALUE - samples &&
             policySeed <= Long.MAX_VALUE - samples) { "An evaluation budget or seed range is outside its supported bounds." }
+        require(coverage == null || (engineSeed <= Long.MAX_VALUE - samples - 24 &&
+            policySeed <= Long.MAX_VALUE - samples - 24)) { "Coverage seeds must also allow 24 additional ordinary starts." }
     }
 }
 
@@ -97,7 +100,8 @@ internal data class ObjectiveTotals(
 internal data class EvaluationCell(
     val deck: String, val condition: EvaluationCondition, val requested: Int, val notStarted: Int,
     val stops: Map<String, Int>, val opponentLosses: Int, val focalLosses: Int,
-    val objectiveTotals: Map<EvaluationObjective, ObjectiveTotals>, val games: List<EvaluatedGame>
+    val objectiveTotals: Map<EvaluationObjective, ObjectiveTotals>, val games: List<EvaluatedGame>,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageReport? = null
 )
 
 @Serializable
@@ -164,7 +168,7 @@ internal fun evaluateCommanderDecks(
         val matches = discovery.filter { it.deck == deck.id }.associate { data ->
             data.objective to data.findings.filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
         }
-        val relationships = if (request.sacrificeConversion)
+        val relationships = if (request.sacrificeConversion || request.coverage != null)
             SacrificeRelationships((listOf(deck.commander) + deck.library).distinct().map(catalog.registry::requireCard))
         else null
         request.conditions.map { condition ->
@@ -172,6 +176,11 @@ internal fun evaluateCommanderDecks(
             val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
             val runner = commanderGameplay(gameplay.getValue(key), services, pressure)
+            val coverage = request.coverage?.let {
+                CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches)
+            }
+            val broadMark = System.nanoTime()
+            var diagnostics = 0
             val deadline = System.nanoTime() + request.secondsPerCell * 1_000_000_000L
             val games = mutableListOf<EvaluatedGame>()
             // Defer replay until this cell's sampling is done. Trace work is bounded by the selected
@@ -185,6 +194,7 @@ internal fun evaluateCommanderDecks(
                 val (focal, opponent) = opening.players
                 val attribution = EvaluationAttribution(focal, opponent, matches)
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
+                val coverageObservation = coverage?.let { CoverageObservation(focal) }
                 val combat = if (condition.pressure.stagesDefenders) CombatObservationTracker(opening, pressure) else null
                 val available = sortedMapOf<String, Int>()
                 val matchedCards = matches.values.flatten().toSet()
@@ -196,7 +206,13 @@ internal fun evaluateCommanderDecks(
                 val commander = pressure.commander(opening)
                 val path = runner.advance(checkpoint, request.turns, deadline, metrics, observeOffers = { state, offers ->
                     combat?.offers(state, offers)
-                    val quotes = conversion?.offers(checkpoint.submissions + 1, state, offers, runner)
+                    val quotes = conversion?.offers(checkpoint.submissions + 1, state, offers, runner,
+                        verifyOpening = request.sacrificeConversion)
+                    if (coverage != null && coverageObservation != null && state.priorityPlayerId == focal) {
+                        val potential = sacrificeQuotes(state, offers, focal)
+                        coverageObservation.offers(state, potential)
+                        coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential)
+                    }
                     if (observeFocalOffers != null && state.priorityPlayerId == focal) {
                         observeFocalOffers(CommanderOfferWindow(deck, condition, request.engineSeed + sample,
                             checkpoint, state, offers, quotes.orEmpty()))
@@ -230,6 +246,7 @@ internal fun evaluateCommanderDecks(
                     }
                     attribution.observe(checkpoint.submissions, row, before, state)
                     conversion?.observe(checkpoint.submissions, row, before, state, attribution.realizedAt(checkpoint.submissions))
+                    coverageObservation?.observe(checkpoint.submissions, row, before, state)
                     combat?.observe(checkpoint.submissions, row, state)
                 })
                 if (sample < request.replaysPerCell) witnesses.add(opening to path)
@@ -247,6 +264,13 @@ internal fun evaluateCommanderDecks(
                     }) 0 else row.events.filterIsInstance<ManaAddedEvent>()
                         .filter { it.playerId == focal && it.sourceId == source }.sumOf { it.total }
                 }
+                val objectives = attribution.result()
+                val converted = conversion?.result(checkpoint.submissions)
+                if (coverage != null && coverageObservation != null && converted != null) {
+                    diagnostics += converted.probeAttempts
+                    coverage.retainBroad(request.engineSeed + sample, request.policySeed + sample, path,
+                        coverageObservation, converted, objectives)
+                }
                 games += EvaluatedGame(sample, request.engineSeed + sample, request.policySeed + sample,
                     opening.state.getHand(focal).map(opening.state::cardName), path.stop, path.failure,
                     (path.state.pendingDecision as? ReorderLibraryDecision)?.cards?.size,
@@ -257,7 +281,7 @@ internal fun evaluateCommanderDecks(
                     attribution.confirmedCreatureDeaths, attribution.ownSacrifices, attribution.tokenCombatDamage,
                     attribution.uncertainCreatureTokenEntries,
                     commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
-                    attribution.result(), null, combat?.result(path.state), conversion?.result(checkpoint.submissions))
+                    objectives, null, combat?.result(path.state), converted.takeIf { request.sacrificeConversion })
             }
             for ((index, witness) in witnesses.withIndex()) {
                 val game = games[index]
@@ -271,7 +295,7 @@ internal fun evaluateCommanderDecks(
                     ObjectiveTotals(values.sumOf { it.observed }, values.sumOf { it.attributed }, values.sumOf { it.inferred },
                         values.sumOf { it.sourceOnly },
                         values.sumOf { it.linkedFromTokenProduction })
-                }, games)
+                }, games, coverage?.finish(System.nanoTime() - broadMark, diagnostics))
         }
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
