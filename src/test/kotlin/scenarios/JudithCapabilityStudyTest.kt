@@ -28,7 +28,7 @@ internal data class JudithDeclaration(val card: String, val path: String, val ki
 private data class JudithCapabilities(val outlets: Set<String>, val sacrificeSpells: Set<String>,
     val responders: Set<String>, val selfSacrifices: Set<String>, val inputs: Set<String>, val tokenMatches: Set<String>)
 
-private fun declarations(card: CardDefinition): List<JudithDeclaration> {
+internal fun declarations(card: CardDefinition): List<JudithDeclaration> {
     val walk = PathwayExtractor(inspectCardEntries = true).extract(listOf(card))
     val payments = deathProducers(card, walk).mapNotNull { producer ->
         val fact = producer.payment

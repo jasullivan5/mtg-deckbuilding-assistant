@@ -21,13 +21,19 @@ import kotlin.random.Random
 
 private val opportunityJson = Json(labNativeJson) { encodeDefaults = false }
 
-private data class OpportunitySite(val condition: EvaluationCondition, val seed: Long, val kind: String,
-    val checkpoint: GameplayCheckpoint, val quote: SacrificeQuote)
+internal data class OpportunitySite(val condition: EvaluationCondition, val seed: Long, val kind: String,
+    val checkpoint: GameplayCheckpoint, val quote: SacrificeQuote, val deck: String? = null, val slot: String? = null)
 
 @Serializable
 private data class OpportunitySuffix(val label: String, val seed: Long?, val attempts: Int, val actions: List<GameAction>,
     val stop: String, val failure: String?, val digest: String, val receipt: SacrificeConversion,
-    val damage: List<OpportunityDamage>, val moves: List<OpportunityMove>)
+    val damage: List<OpportunityDamage>, val moves: List<OpportunityMove>, val slotAfter: OpportunitySlot? = null)
+
+@Serializable
+private data class OpportunitySlot(val entity: EntityId, val zone: Zone?, val power: Int?, val toughness: Int?)
+
+private fun GameState.slotState(id: EntityId) = OpportunitySlot(id, logicalZone(id)?.zoneType,
+    projectedState.getPower(id), projectedState.getToughness(id))
 
 @Serializable
 private data class OpportunityDamage(val at: Int, val source: EntityId?, val sourceName: String?, val target: EntityId,
@@ -42,7 +48,7 @@ private data class OpportunityComparison(val condition: EvaluationPressure, val 
     val kind: String, val prefix: Int, val turn: Int, val digest: String, val localAttempts: Int, val sampledAttempts: Int,
     val localNs: Long, val sampledNs: Long, val replayNs: Long, val local: List<OpportunitySuffix>,
     val sampled: List<OpportunitySuffix>, val isolatedNs: Long, val isolatedAttempts: Int,
-    val isolated: List<OpportunitySuffix>)
+    val isolated: List<OpportunitySuffix>, val deck: String? = null, val slotBefore: OpportunitySlot? = null)
 
 private data class OpportunityPath(val path: LocalPath, val states: List<GameState> = emptyList()) {
     fun submit(native: LocalNative, action: GameAction): OpportunityPath {
@@ -72,7 +78,7 @@ private fun OpportunityPath.complete(native: LocalNative, random: Random,
 }
 
 private fun opportunitySuffix(label: String, seed: Long?, rows: List<StepRecord>, stop: String, failure: String?,
-    state: GameState, receipt: SacrificeConversion, prefix: Int): OpportunitySuffix {
+    state: GameState, receipt: SacrificeConversion, prefix: Int, slot: EntityId?): OpportunitySuffix {
     val damage = mutableListOf<OpportunityDamage>()
     val moves = mutableListOf<OpportunityMove>()
     for ((index, row) in rows.withIndex()) for (event in row.events) {
@@ -87,16 +93,17 @@ private fun opportunitySuffix(label: String, seed: Long?, rows: List<StepRecord>
         }
     }
     return OpportunitySuffix(label, seed, rows.size, rows.mapNotNull(StepRecord::submission), stop, failure,
-        stateDigest(state), receipt, damage, moves)
+        stateDigest(state), receipt, damage, moves, slot?.let(state::slotState))
 }
 
-private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, game: GameplayRequest, policy: Long,
-    scope: SacrificeRelationships, matches: Map<EvaluationObjective, Set<String>>) {
+internal fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, game: GameplayRequest, policy: Long,
+    scope: SacrificeRelationships, matches: Map<EvaluationObjective, Set<String>>, initialTargetsInNativeOrder: Boolean = false) {
     val localMark = System.nanoTime()
     val root = site.checkpoint
     val start = root.start
     val (focal, opponent) = start.players
     val prefix = root.submissions
+    val slot = site.slot?.let { name -> root.state.controlledBattlefield(focal).singleOrNull { root.state.cardName(it) == name } }
     val offers = runner.rootOffers(start.copy(state = root.state))
     val quotes = sacrificeQuotes(root.state, offers, focal)
     val first = quotes.first { it.payer == site.quote.payer && it.action.sourceId == site.quote.action.sourceId &&
@@ -104,7 +111,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     // Hold the first source fixed while testing alternative targets and a distinct eligible payment.
     val related = quotes.filter { it.action.sourceId == first.action.sourceId && it.action.abilityId == first.action.abilityId }
     val targetChoices = first.completions()
-    val chosenTargets = listOfNotNull(
+    val chosenTargets = if (initialTargetsInNativeOrder) targetChoices.take(2) else listOfNotNull(
         targetChoices.firstOrNull { it.targets.singleOrNull() == ChosenTarget.Player(opponent) },
         targetChoices.firstOrNull { it.targets.singleOrNull() == ChosenTarget.Permanent(first.payer.entityId) },
         targetChoices.firstOrNull { it.targets.singleOrNull() == ChosenTarget.Player(focal) },
@@ -164,7 +171,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
             records += null to Trajectory(stop, path.state, root.records + path.rows, root.first, failure, 0.0, null, null)
             val label = if (downstream) "downstream ${index + 1}.${branch + 1}" else "isolated ${index + 1}"
             opportunitySuffix(label, null, path.rows, stop, failure, path.state,
-                tracking.result(prefix + path.rows.size), prefix)
+                tracking.result(prefix + path.rows.size), prefix, slot)
         }
     }
     val exact = collect(local, downstream = true)
@@ -192,7 +199,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
             val rows = result.steps.drop(prefix).filter { it.submission != null }
             records += suffix to result
             add(opportunitySuffix("ordinary", suffix, rows, result.stop, result.failure,
-                result.state, tracking.result(fork.submissions), prefix))
+                result.state, tracking.result(fork.submissions), prefix, slot))
         }
     }
     val sampleNs = System.nanoTime() - sampleMark
@@ -203,7 +210,7 @@ private fun compareOpportunity(site: OpportunitySite, runner: NativeGameplay, ga
     println("CONVERSION_ROOT " + opportunityJson.encodeToString(OpportunityComparison(site.condition.pressure,
         site.seed, policy, site.kind, prefix, root.state.turnNumber, stateDigest(root.state),
         local.submissions, ledger.submitted, localNs, sampleNs, System.nanoTime() - replayMark, exact, sampled,
-        isolatedNs, isolatedNative.submissions, isolated)))
+        isolatedNs, isolatedNative.submissions, isolated, site.deck, slot?.let(root.state::slotState))))
 }
 
 class CommanderSacrificeConversionTest : FunSpec({
@@ -289,9 +296,9 @@ class CommanderSacrificeConversionTest : FunSpec({
         val scope = SacrificeRelationships((listOf(deck.commander) + deck.library).distinct().map(catalog.registry::requireCard))
         val sites = linkedMapOf<Pair<EvaluationPressure, String>, OpportunitySite>()
         val started = System.nanoTime()
-        val report = evaluateCommanderDecks(catalog, request, System.getProperty("assistant.applicationRevision") ?: "study") {
-                condition, seed, checkpoint, state, quotes ->
-            if (!pilot && state.turnNumber in 6..29 && state.stack.isEmpty() &&
+        val report = evaluateCommanderDecks(catalog, request, System.getProperty("assistant.applicationRevision") ?: "study") { window ->
+            val (_, condition, seed, checkpoint, state, _, quotes) = window
+            if (quotes.isNotEmpty() && !pilot && state.turnNumber in 6..29 && state.stack.isEmpty() &&
                 checkpoint.submissions + 12 < request.actions) {
                 fun capture(kind: String, quote: SacrificeQuote?) {
                     if (quote == null) return
