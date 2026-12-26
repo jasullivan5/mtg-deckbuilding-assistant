@@ -1,6 +1,7 @@
 package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.sdk.core.Zone
 import dev.mtg.assistant.Catalog
@@ -130,9 +131,15 @@ internal fun commanderGameplay(request: GameplayRequest, services: EngineService
         experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
         graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true)
 
+internal data class CommanderOfferWindow(
+    val deck: EvaluationDeck, val condition: EvaluationCondition, val seed: Long,
+    val checkpoint: GameplayCheckpoint, val state: GameState, val offers: List<LegalAction>,
+    val verifiedSacrificeQuotes: List<SacrificeQuote>
+)
+
 internal fun evaluateCommanderDecks(
     catalog: Catalog, request: CommanderEvaluationRequest, revision: String,
-    opportunityBoundary: ((EvaluationCondition, Long, GameplayCheckpoint, GameState, List<SacrificeQuote>) -> Unit)? = null
+    observeFocalOffers: ((CommanderOfferWindow) -> Unit)? = null
 ): CommanderEvaluationReport {
     val gameplay = request.decks.flatMap { deck ->
         request.conditions.map { condition ->
@@ -190,8 +197,10 @@ internal fun evaluateCommanderDecks(
                 val path = runner.advance(checkpoint, request.turns, deadline, metrics, observeOffers = { state, offers ->
                     combat?.offers(state, offers)
                     val quotes = conversion?.offers(checkpoint.submissions + 1, state, offers, runner)
-                    if (opportunityBoundary != null && !quotes.isNullOrEmpty())
-                        opportunityBoundary(condition, request.engineSeed + sample, checkpoint, state, quotes)
+                    if (observeFocalOffers != null && state.priorityPlayerId == focal) {
+                        observeFocalOffers(CommanderOfferWindow(deck, condition, request.engineSeed + sample,
+                            checkpoint, state, offers, quotes.orEmpty()))
+                    }
                     if (state.priorityPlayerId == focal) for (offer in offers) {
                         val cast = offer.action as? CastSpell ?: continue
                         if (cast.cardId == commander && commanderOffer == null) commanderOffer = state.turnNumber

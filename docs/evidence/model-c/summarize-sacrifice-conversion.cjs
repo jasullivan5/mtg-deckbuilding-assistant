@@ -12,9 +12,16 @@ const tagged = key => lines.filter(line => line.startsWith(key + " ")).map(line 
 const [report] = tagged("CONVERSION_BROAD").map(JSON.parse);
 const [broadNs] = tagged("CONVERSION_TIME").map(Number);
 const roots = tagged("CONVERSION_ROOT").map(JSON.parse);
+const constructionWindows = tagged("CONSTRUCTION_WINDOW").map(JSON.parse);
+const construction = report.request.decks.length === 3;
 assert.equal(report.engineRevision, engine);
-assert.equal(report.request.decks.length, 1);
-assert.equal(report.cells.length, 2);
+assert.equal(report.request.decks.length, construction ? 3 : 1);
+assert.equal(report.cells.length, construction ? 6 : 2);
+const key = (deck, condition, seed) => JSON.stringify([deck, condition, seed]);
+const windowByGame = new Map(constructionWindows.map(g => [key(g.deck, g.condition, g.seed), g.windows]));
+const slotIndex = construction ? report.request.decks[0].library.indexOf("Goblin Piker") : -1;
+if (construction) assert.ok(slotIndex >= 0);
+const slots = new Map(report.request.decks.map(deck => [deck.id, deck.library[slotIndex]]));
 function tally(xs, key) {
     const map = {};
     for (const x of xs) {
@@ -36,20 +43,40 @@ const response = x => {
 
 const games = report.cells.flatMap(cell => cell.games.map(game => {
     const { replay, ...compact } = game;
-    return { condition: cell.condition.pressure, ...compact, replayDigest: replay?.finalStateSha256 ?? null };
+    return { condition: cell.condition.pressure, ...compact, replayDigest: replay?.finalStateSha256 ?? null,
+        ...(construction ? { deck: cell.deck,
+            access: windowByGame.get(key(cell.deck, cell.condition.pressure, game.engineSeed)) ?? {} } : {}) };
 }));
 const summary = report.cells.map(cell => {
     const games = cell.games;
-    assert.equal(games.length, report.request.samples);
+    assert.equal(games.length + (cell.notStarted ?? 0), report.request.samples);
     const instances = games.flatMap(g => g.sacrificeConversion.instances);
     const checked = instances.filter(x => x.verifiedAtOpening);
     const paid = instances.filter(selected);
     const objectives = paid.flatMap(x => x.objectiveEvents ?? []);
+    const slot = slots.get(cell.deck);
+    const access = games.map(game => windowByGame.get(key(cell.deck, cell.condition.pressure, game.engineSeed)) ?? {});
     assert.equal(sum(games, g => g.sacrificeConversion.probeAttempts), instances.length);
     for (const x of instances) assert.ok(x.end !== "OPEN");
     const flags = [...new Set(games.flatMap(g => Object.keys(g.sacrificeConversion.windows)))].sort();
     return {
         condition: cell.condition.pressure, games: games.length,
+        ...(construction ? {
+            deck: cell.deck, slot, notStarted: cell.notStarted ?? 0, observedObjectives: cell.objectiveTotals,
+            access: Object.fromEntries([...new Set(access.flatMap(Object.keys))].sort().map(k => [k, {
+                games: occurrence(access, g => g[k] > 0), windows: sum(access, g => g[k] ?? 0),
+            }])),
+            slotPaid: occurrence(paid, x => x.payerName === slot),
+            slotOutletUsed: occurrence(paid, x => x.sourceName === slot),
+            slotOutletContributions: occurrence(paid, x => x.sourceName === slot && contributes(x)),
+            slotResponses: tally(paid.flatMap(x => x.triggers ?? []).filter(t => t.name === slot), t => t.outcome ?? "UNRESOLVED"),
+            slotResponseAmount: sum(paid, x => {
+                const ids = new Set((x.triggers ?? []).filter(t => t.name === slot).map(t => t.id));
+                return sum((x.objectiveEvents ?? []).filter(e => ids.has(e.resolution)), e => e.amount);
+            }),
+            sacrificePayments: sum(games, g => g.controlledSacrifices),
+            focalCombatDamage: sum(games, g => g.combat?.focalCombatDamageToOpponent ?? 0),
+        } : {}),
         attempts: sum(games, g => g.attempts), stops: cell.stops,
         incomplete: games.filter(g => !["TERMINAL", "TURN_LIMIT"].includes(g.stop))
             .map(g => [g.engineSeed, g.stop, g.failure, g.attempts]),
@@ -145,7 +172,13 @@ if (baselinePath) {
     });
 }
 const { request, definitions, discovery, policy } = report;
-const receipt = JSON.stringify({ application, engine, broadNs, request, definitions, discovery, policy, summary, rootSummary, comparison }, null, 2)
+const candidateEvidence = construction ? {
+    eligibility: tagged("CONSTRUCTION_CANDIDATE").map(JSON.parse),
+    objective: tagged("CONSTRUCTION_PAYOFF").map(JSON.parse),
+    relationships: tagged("CONSTRUCTION_RELATIONSHIP").map(JSON.parse),
+} : undefined;
+const receipt = JSON.stringify({ application, engine, broadNs, request, definitions, discovery, policy,
+    candidateEvidence, summary, rootSummary, comparison }, null, 2)
     .slice(0, -2) + ',\n  "games": [\n' + games.map(row => "    " + JSON.stringify(row)).join(",\n") +
     '\n  ],\n  "roots": [\n' + roots.map(row => "    " + JSON.stringify(row)).join(",\n") + "\n  ]\n}\n";
 assert.equal(JSON.parse(receipt).games.length, games.length);
