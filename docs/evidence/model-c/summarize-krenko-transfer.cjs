@@ -39,6 +39,10 @@ function summary(paths) {
     return {
         paths: paths.length, stops: tally(paths, path => path.stop), families: tally(paths, path => path.family ?? "ordinary"),
         offered: offers,
+        handCastsOfferedIn: tally(paths.flatMap(p => p.coverage.filter(key => key.startsWith("OFFERED_CAST/"))),
+            key => key.slice("OFFERED_CAST/".length)),
+        establishedIn: tally(paths.flatMap(p => p.coverage.filter(key => key.startsWith("ESTABLISHED/"))),
+            key => key.slice("ESTABLISHED/".length)),
         castFromCommand: any(r => r.commitments.some(row => row.mode === "COMMAND")),
         commanderEntries: any(r => r.establishedFromCommand.length),
         activatedCommander: any(r => r.commitments.some(row => row.mode === "ACTIVATE" && row.source === commander)),
@@ -48,6 +52,12 @@ function summary(paths) {
         cardProduction,
         commanderYields: tally(batches.filter(b => b.evidence.source === commander),
             b => `${b.nativeCountBeforeResolution ?? "?"}→${b.evidence.amount}`),
+        repeatedCommanderProduction: any(r => {
+            const resolutions = new Set(r.batches.map(b => b.evidence.resolutionId));
+            const visits = tally(r.commitments.filter(c => c.source === commander && c.mode === "ACTIVATE" &&
+                c.sourceVisit != null && resolutions.has(c.stackId)), c => JSON.stringify(c.sourceVisit));
+            return Object.values(visits).some(count => count > 1);
+        }),
         tokenCombat: sum(uses.filter(u => u.kind === "COMBAT"), u => u.amount),
         tokenEntryDamage: sum(uses.filter(u => u.kind === "ENTRY" && u.evidence.objective === "OPPONENT_NONCOMBAT_DAMAGE"), u => u.amount),
         combatToOpponent: sum(records, row => row.opposingCombatDamage),

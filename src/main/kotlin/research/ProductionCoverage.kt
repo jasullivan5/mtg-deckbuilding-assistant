@@ -12,6 +12,7 @@ import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.CardDefinition
 import com.wingedsheep.sdk.model.EntityId
 import com.wingedsheep.sdk.scripting.effects.CreateTokenEffect
+import com.wingedsheep.sdk.scripting.predicates.CardPredicate
 import com.wingedsheep.sdk.scripting.references.Player
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.discovery.Verdict
@@ -138,7 +139,13 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
             if (effect.objective == EvaluationObjective.CREATURE_TOKENS) {
                 val onStack = effect.resolutionId?.let(before::getEntity)?.get<ActivatedAbilityOnStackComponent>()
                 val count = (onStack?.effect as? CreateTokenEffect)?.count as? DynamicAmount.Count
-                val nativeInput = count?.takeIf { it.zone == Zone.BATTLEFIELD && it.player == Player.You }?.let {
+                // Type and subtype reads need only the resolving controller and the projected board.
+                // Other predicates can depend on bindings that this receipt does not reconstruct.
+                val nativeInput = count?.takeIf {
+                    it.zone == Zone.BATTLEFIELD && it.player == Player.You && it.filter.anyOf.isEmpty() &&
+                        it.filter.statePredicates.isEmpty() && it.filter.controllerPredicate == null &&
+                        it.filter.cardPredicates.all { predicate -> predicate == CardPredicate.IsCreature || predicate is CardPredicate.HasSubtype }
+                }?.let {
                     scope.amounts.evaluate(before, it, EffectContext(effect.sourceId, focal))
                 }
                 batches += ProductionBatch(effect, nativeInput)
