@@ -1,0 +1,171 @@
+package dev.mtg.assistant.research
+
+import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.handlers.DynamicAmountEvaluator
+import com.wingedsheep.engine.handlers.EffectContext
+import com.wingedsheep.engine.legalactions.LegalAction
+import com.wingedsheep.engine.state.GameState
+import com.wingedsheep.engine.state.ObjectRef
+import com.wingedsheep.engine.state.components.identity.TokenComponent
+import com.wingedsheep.engine.state.components.stack.ActivatedAbilityOnStackComponent
+import com.wingedsheep.sdk.core.Zone
+import com.wingedsheep.sdk.model.CardDefinition
+import com.wingedsheep.sdk.model.EntityId
+import com.wingedsheep.sdk.scripting.effects.CreateTokenEffect
+import com.wingedsheep.sdk.scripting.references.Player
+import com.wingedsheep.sdk.scripting.values.DynamicAmount
+import dev.mtg.assistant.discovery.Verdict
+import kotlinx.serialization.Serializable
+
+internal data class ProductionChoice(val family: String, val choices: List<CoverageChoice>)
+
+/** Model B admits actions. Native offers, available completions and execution bound the experiment. */
+internal class ProductionCoverage(definitions: List<CardDefinition>, findings: List<ScopedFinding>,
+    val amounts: DynamicAmountEvaluator) {
+    private val matches = findings.filter { it.verdict == Verdict.MATCH }
+    val producerCards = matches.map { it.card }.toSet()
+    private val abilities = definitions.flatMap { card ->
+        card.script.activatedAbilities.mapIndexedNotNull { index, ability ->
+            val action = "${card.name}|front|script.activatedAbilities[$index]"
+            (card.name to ability.id).takeIf { matches.any { it.action == action } }
+        }
+    }.toSet()
+
+    fun produces(state: GameState, activation: ActivateAbility) =
+        (state.cardName(activation.sourceId) to activation.abilityId) in abilities
+
+    fun choices(state: GameState, offers: List<LegalAction>, focal: EntityId): List<ProductionChoice> = buildList {
+        fun castChoice(cast: CastSpell) = CoverageChoice(state.cardName(cast.cardId), cast)
+        val casts = plainCasts(state, offers, setOf(Zone.HAND, Zone.COMMAND)).filterNot { it.castFaceDown }
+        val pass = CoverageChoice("pass", PassPriority(focal))
+        for (cast in casts.distinctBy { it.cardId }) {
+            val zone = state.logicalZone(cast.cardId)?.zoneType
+            val family = when {
+                zone == Zone.COMMAND -> "ESTABLISH_COMMAND"
+                state.cardName(cast.cardId) in producerCards -> "PRODUCER_CAST"
+                else -> continue
+            }
+            val alternative = casts.firstOrNull { it.cardId != cast.cardId }
+            add(ProductionChoice(family, listOfNotNull(castChoice(cast), alternative?.let(::castChoice)) + pass))
+        }
+        for (offer in offers) {
+            val action = offer.action as? ActivateAbility ?: continue
+            if (!produces(state, action) || !offer.affordable || offer.isManaAbility || offer.additionalCostInfo != null ||
+                offer.hasXCost || offer.modalEnumeration != null || offer.requiresDamageDistribution ||
+                state.logicalZone(action.sourceId)?.zoneType != Zone.BATTLEFIELD) continue
+            val targets = NativeSampling.targets(state, offer)?.take(2).orEmpty()
+            if (targets.isEmpty()) continue
+            val alternatives = targets.map { CoverageChoice(state.cardName(action.sourceId), action.copy(targets = it)) }
+            add(ProductionChoice("PRODUCER_ACTIVATE", alternatives + listOfNotNull(casts.firstOrNull()?.let(::castChoice)) + pass))
+        }
+        for (offer in offers) {
+            val attack = offer.action as? DeclareAttackers ?: continue
+            // Mandatory attackers are fixed in both alternatives. Leave compound rules to ordinary play.
+            if (!offer.loneAttackers.isNullOrEmpty()) continue
+            val mandatory = offer.mandatoryAttackers.orEmpty()
+            if (mandatory.any { offer.attackTargetsFor(it).size != 1 }) continue
+            val optionalToken = offer.validAttackers.orEmpty().firstOrNull {
+                it !in mandatory && state.getEntity(it)?.has<TokenComponent>() == true && offer.attackTargetsFor(it).size == 1
+            } ?: continue
+            val required = mandatory.associateWith { offer.attackTargetsFor(it).single() }
+            add(ProductionChoice("TOKEN_ATTACK", listOf(
+                CoverageChoice("commit token", attack.copy(attackers = required + (optionalToken to offer.attackTargetsFor(optionalToken).single()))),
+                CoverageChoice("retain token", attack.copy(attackers = required)))))
+        }
+    }
+}
+
+@Serializable
+internal data class ProductionCommitment(val at: Int, val mode: String, val source: String,
+    val sourceVisit: ObjectRef?, val stackId: EntityId?, val mana: Int, val tapped: Boolean)
+
+@Serializable
+internal data class ProductionBatch(val evidence: Realization, val nativeCountBeforeResolution: Int?)
+
+@Serializable
+internal data class ProducedTokenUse(val at: Int, val birth: Int, val token: ObjectRef, val kind: String, val amount: Int,
+    val evidence: Realization? = null)
+
+@Serializable
+internal data class ProductionReceipt(val offeredWindows: Map<String, Int>,
+    val commitments: List<ProductionCommitment>, val batches: List<ProductionBatch>, val uses: List<ProducedTokenUse>,
+    val establishedFromCommand: List<Int>, val unresolvedActivations: List<EntityId>, val opposingCombatDamage: Int)
+
+internal class ProductionObservation(private val focal: EntityId, private val scope: ProductionCoverage) {
+    private val offered = sortedMapOf<String, Int>()
+    private val commitments = mutableListOf<ProductionCommitment>()
+    private val batches = mutableListOf<ProductionBatch>()
+    private val uses = mutableListOf<ProducedTokenUse>()
+    private val births = mutableMapOf<ObjectRef, Int>()
+    private val commandCasts = mutableSetOf<EntityId>()
+    private val commandEntries = mutableListOf<Int>()
+    private val openActivations = mutableSetOf<EntityId>()
+    private var combat = 0
+
+    fun offers(state: GameState, offers: List<LegalAction>): List<ProductionChoice> =
+        scope.choices(state, offers, focal).also { choices ->
+            choices.map { "${it.family}/${it.choices.first().source}" }.distinct().forEach { offered.count(it) }
+        }
+
+    fun observe(at: Int, row: StepRecord, before: GameState, after: GameState, attribution: EvaluationAttribution) {
+        val moves = row.events.filterIsInstance<ZoneChangeEvent>()
+        val activation = row.submission as? ActivateAbility
+        val cast = row.submission as? CastSpell
+        val mana = row.events.filterIsInstance<ManaSpentEvent>().filter { it.playerId == focal }.sumOf { it.total }
+        if (activation?.playerId == focal && scope.produces(before, activation)) {
+            for (event in row.events.filterIsInstance<AbilityActivatedEvent>().filter { it.sourceId == activation.sourceId && it.controllerId == focal }) {
+                val id = event.abilityEntityId
+                id?.let(openActivations::add)
+                commitments += ProductionCommitment(at, "ACTIVATE", event.sourceName, before.objectRef(event.sourceId), id, mana, event.costsTap)
+            }
+        }
+        if (cast?.playerId == focal) {
+            for (event in row.events.filterIsInstance<SpellCastEvent>().filter { it.spellEntityId == cast.cardId }) {
+                val command = event.castFromZone == Zone.COMMAND
+                if (command) commandCasts += cast.cardId
+                val name = before.cardName(cast.cardId)
+                if (command || name in scope.producerCards)
+                    commitments += ProductionCommitment(at, if (command) "COMMAND" else "CAST", name,
+                        before.objectRef(cast.cardId), cast.cardId, event.totalManaSpent, false)
+            }
+        }
+        for (move in moves) {
+            if (move.fromZone == Zone.STACK && commandCasts.remove(move.entityId) && move.toZone == Zone.BATTLEFIELD &&
+                after.projectedState.getController(move.entityId) == focal) commandEntries += at
+        }
+        for (event in row.events) when (event) {
+            is AbilityResolvedEvent -> openActivations.remove(event.abilityEntityId)
+            is AbilityCounteredEvent -> openActivations.remove(event.abilityEntityId)
+            else -> Unit
+        }
+        for (effect in attribution.realizedAt(at)) {
+            if (effect.objective == EvaluationObjective.CREATURE_TOKENS) {
+                val onStack = effect.resolutionId?.let(before::getEntity)?.get<ActivatedAbilityOnStackComponent>()
+                val count = (onStack?.effect as? CreateTokenEffect)?.count as? DynamicAmount.Count
+                val nativeInput = count?.takeIf { it.zone == Zone.BATTLEFIELD && it.player == Player.You }?.let {
+                    scope.amounts.evaluate(before, it, EffectContext(effect.sourceId, focal))
+                }
+                batches += ProductionBatch(effect, nativeInput)
+                for (move in moves) if (move.entityId in effect.tokens && move.fromZone == null && move.toZone == Zone.BATTLEFIELD)
+                    move.newObject?.let { births[it] = at }
+            } else if (effect.linkedToken != null && effect.linkedProductionAt != null) {
+                uses += ProducedTokenUse(at, effect.linkedProductionAt, effect.linkedToken, "ENTRY", effect.amount, effect)
+            }
+        }
+        for (event in row.events.filterIsInstance<AttackersDeclaredEvent>().filter { it.attackingPlayerId == focal }) {
+            for (attacker in event.attackers) {
+                val visit = before.objectRef(attacker) ?: continue
+                val birth = births[visit] ?: continue
+                uses += ProducedTokenUse(at, birth, visit, "ATTACK", 1)
+            }
+        }
+        for (hit in attribution.tokenHits) uses += ProducedTokenUse(at, hit.birth, hit.token, "COMBAT", hit.damage)
+        for (hit in row.events.filterIsInstance<DamageDealtEvent>())
+            if (hit.isCombatDamage && hit.targetIsPlayer && hit.targetId in before.getOpponents(focal) &&
+                hit.sourceLastKnown?.controllerId == focal) combat += hit.amount
+    }
+
+    fun produced(ref: ObjectRef?) = ref in births
+
+    fun result() = ProductionReceipt(offered, commitments, batches, uses, commandEntries, openActivations.toList(), combat)
+}

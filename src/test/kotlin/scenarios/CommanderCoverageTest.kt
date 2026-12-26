@@ -13,6 +13,52 @@ import java.nio.file.Path
 import kotlinx.serialization.json.Json
 
 class CommanderCoverageTest : FunSpec({
+    test("creature production coverage transfers to matched Krenko gameplay") {
+        if (System.getenv("MODEL_C_PRODUCTION_COVERAGE") != "1") return@test
+        val fixture = Path.of(System.getProperty("assistant.projectRoot"),
+            "docs/evidence/model-c/krenko-transfer-request.json")
+        val request = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
+        val catalog = Catalog()
+        val directory = Files.createTempDirectory("commander-production")
+        val input = directory.resolve("request.json")
+        val output = directory.resolve("report.json")
+        val compact = Json(labNativeJson) { encodeDefaults = false }
+        try {
+            var earlier: CommanderEvaluationReport? = null
+            for (allocation in listOf(CoverageAllocation.BREADTH, CoverageAllocation.ADAPTIVE)) {
+                val run = request.copy(coverage = checkNotNull(request.coverage).copy(allocation = allocation))
+                Files.writeString(input, compact.encodeToString(run))
+                runCli(arrayOf("research", "commander-evaluate", "--request", input.toString(), "--output", output.toString()),
+                    { catalog }, {}, { error(it) }) shouldBe 0
+                val report = labNativeJson.decodeFromString<CommanderEvaluationReport>(Files.readString(output))
+                for ((index, cell) in report.cells.withIndex()) {
+                    val coverage = checkNotNull(cell.coverage)
+                    cell.games.size shouldBe request.samples
+                    coverage.matchedBroadReproduced shouldBe cell.games.size
+                    coverage.referenceAttempts shouldBe coverage.broadAttempts + coverage.diagnosticAttempts + coverage.branchAttempts
+                    coverage.reference.take(request.samples).map { it.production } shouldBe coverage.broad.map { it.production }
+                    earlier?.cells?.get(index)?.coverage?.let { coverage.broad shouldBe it.broad }
+                    check(coverage.branchReplayAttempts < checkNotNull(coverage.costs).unsharedBranchReplayAttempts)
+                }
+                val branches = report.cells.flatMap { checkNotNull(it.coverage).branches }
+                check(branches.any { it.family == "ESTABLISH_COMMAND" && it.production?.establishedFromCommand?.isNotEmpty() == true })
+                check(branches.any { path -> path.production?.batches.orEmpty().any {
+                    it.nativeCountBeforeResolution != null && it.nativeCountBeforeResolution == it.evidence.amount
+                } })
+                check(branches.any { path -> path.production?.uses.orEmpty().any { it.kind == "COMBAT" } })
+                println("PRODUCTION_REPORT " + compact.encodeToString(report.copy(cells = report.cells.map { cell ->
+                    cell.copy(games = cell.games.map { it.copy(replay = null) })
+                })))
+                earlier = report
+                Files.delete(output)
+            }
+        } finally {
+            Files.deleteIfExists(output)
+            Files.deleteIfExists(input)
+            Files.deleteIfExists(directory)
+        }
+    }
+
     test("compare adaptive and breadth coverage on two fresh matched Judith populations") {
         if (System.getenv("MODEL_C_COVERAGE_EFFICIENCY") != "1") return@test
         val fixture = Path.of(System.getProperty("assistant.projectRoot"),
