@@ -23,6 +23,8 @@ The [Judith deferred-response study](MODEL_C_JUDITH_DEFERRED_RESPONSES.md) exten
 
 The [Judith construction comparison](MODEL_C_JUDITH_OUTLET_PAYOFF.md) uses the same observer across matched lists and follows naturally offered casts when ordinary play leaves the changed slot in hand.
 
+The [Judith establishment study](MODEL_C_JUDITH_ESTABLISHMENT.md) checks which casting windows execute natively and follows established cards to later payment and response decisions under matched submission budgets.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |
