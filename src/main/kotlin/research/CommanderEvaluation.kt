@@ -195,6 +195,7 @@ internal fun evaluateCommanderDecks(
                 val attribution = EvaluationAttribution(focal, opponent, matches)
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
                 val coverageObservation = coverage?.let { CoverageObservation(focal) }
+                var observationNs = 0L
                 val combat = if (condition.pressure.stagesDefenders) CombatObservationTracker(opening, pressure) else null
                 val available = sortedMapOf<String, Int>()
                 val matchedCards = matches.values.flatten().toSet()
@@ -206,12 +207,16 @@ internal fun evaluateCommanderDecks(
                 val commander = pressure.commander(opening)
                 val path = runner.advance(checkpoint, request.turns, deadline, metrics, observeOffers = { state, offers ->
                     combat?.offers(state, offers)
+                    val observationMark = if (coverage != null) System.nanoTime() else 0L
                     val quotes = conversion?.offers(checkpoint.submissions + 1, state, offers, runner,
                         verifyOpening = request.sacrificeConversion)
                     if (coverage != null && coverageObservation != null && state.priorityPlayerId == focal) {
                         val potential = sacrificeQuotes(state, offers, focal)
                         coverageObservation.offers(state, offers, potential)
+                        observationNs += System.nanoTime() - observationMark
                         coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential)
+                    } else if (coverage != null) {
+                        observationNs += System.nanoTime() - observationMark
                     }
                     if (observeFocalOffers != null && state.priorityPlayerId == focal) {
                         observeFocalOffers(CommanderOfferWindow(deck, condition, request.engineSeed + sample,
@@ -244,9 +249,11 @@ internal fun evaluateCommanderDecks(
                         }
                         if (release == null && pressure.canRelease(opening, state)) release = checkpoint.submissions
                     }
+                    val observationMark = if (coverage != null) System.nanoTime() else 0L
                     attribution.observe(checkpoint.submissions, row, before, state)
                     conversion?.observe(checkpoint.submissions, row, before, state, attribution.realizedAt(checkpoint.submissions))
                     coverageObservation?.observe(checkpoint.submissions, row, before, state)
+                    if (coverage != null) observationNs += System.nanoTime() - observationMark
                     combat?.observe(checkpoint.submissions, row, state)
                 })
                 if (sample < request.replaysPerCell) witnesses.add(opening to path)
@@ -269,7 +276,7 @@ internal fun evaluateCommanderDecks(
                 if (coverage != null && coverageObservation != null && converted != null) {
                     diagnostics += converted.probeAttempts
                     coverage.retainBroad(request.engineSeed + sample, request.policySeed + sample, path,
-                        coverageObservation, converted, objectives)
+                        coverageObservation, converted, objectives, metrics, observationNs, broadMark)
                 }
                 games += EvaluatedGame(sample, request.engineSeed + sample, request.policySeed + sample,
                     opening.state.getHand(focal).map(opening.state::cardName), path.stop, path.failure,
@@ -283,10 +290,13 @@ internal fun evaluateCommanderDecks(
                     commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
                     objectives, null, combat?.result(path.state), converted.takeIf { request.sacrificeConversion })
             }
+            val broadReplayMark = System.nanoTime()
             for ((index, witness) in witnesses.withIndex()) {
                 val game = games[index]
                 games[index] = game.copy(replay = runner.trace(witness.first, witness.second, game.sample, game.engineSeed, game.policySeed))
             }
+            val broadReplayNs = System.nanoTime() - broadReplayMark
+            val broadNs = System.nanoTime() - broadMark
             EvaluationCell(deck.id, condition, request.samples, request.samples - games.size,
                 games.groupingBy { it.stop }.eachCount().toSortedMap(),
                 games.count { "opponent" in it.lossReasons }, games.count { "focal" in it.lossReasons },
@@ -295,7 +305,7 @@ internal fun evaluateCommanderDecks(
                     ObjectiveTotals(values.sumOf { it.observed }, values.sumOf { it.attributed }, values.sumOf { it.inferred },
                         values.sumOf { it.sourceOnly },
                         values.sumOf { it.linkedFromTokenProduction })
-                }, games, coverage?.finish(System.nanoTime() - broadMark, diagnostics))
+                }, games, coverage?.finish(broadNs, diagnostics, broadReplayNs))
         }
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,

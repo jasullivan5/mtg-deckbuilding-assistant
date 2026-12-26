@@ -82,6 +82,10 @@ internal data class StepRecord(
 @Serializable
 internal data class BranchLineage(val ordinal: Int, val suffixPolicySeed: Long?)
 
+internal data class NativeReplayWitness(
+    val trajectory: Trajectory, val checkpoint: Int, val checkpointDigest: String
+)
+
 @Serializable
 internal data class Trace(
     val sample: Int,
@@ -539,24 +543,64 @@ internal class NativeGameplay(
         start: Start, trajectory: Trajectory, sample: Int, engineSeed: Long, policySeed: Long,
         checkpointSubmissions: Int? = null, branch: BranchLineage? = null
     ): Trace {
-        val fresh = this.start(engineSeed)
-        check(stateDigest(fresh.state) == stateDigest(start.state) && fresh.events == start.events) {
-            "Initialization diverged for sample $sample"
-        }
+        val fresh = replayStart(start, engineSeed)
         var state = fresh.state
         for (record in trajectory.steps) {
-            val action = record.submission ?: break
-            val result = execute(state, action)
-            check(result.outcome == record.outcome && result.events == record.events) {
-                "Native submission replay diverged for sample $sample at ${record.turn}/${record.step}: $action"
-            }
-            state = if (result.outcome is Outcome.Rejected) result.state else
-                experimentalBoundary?.invoke(fresh, result.state) ?: result.state
+            if (record.submission == null) break
+            state = replayStep(fresh, state, record)
         }
         val expected = stateDigest(trajectory.state)
         check(stateDigest(state) == expected) { "Native replay produced a different checkpoint for sample $sample" }
         return Trace(sample, engineSeed, policySeed, labNativeJson.encodeToJsonElement(GameState.serializer(), start.state),
             start.events, trajectory.steps, expected, trajectory.stop, true, checkpointSubmissions, branch)
+    }
+
+    /** Replay from a fresh initialization, sharing only equal recorded prefixes in this batch. */
+    fun verifyReplayBatch(start: Start, engineSeed: Long, witnesses: List<NativeReplayWitness>): Int {
+        if (witnesses.isEmpty()) return 0
+        data class Path(val records: List<StepRecord>, val checkpoint: Int, val boundary: String, val endpoint: String)
+        data class Boundary(val state: GameState, val index: Int, val paths: List<Path>)
+        val fresh = replayStart(start, engineSeed)
+        val paths = witnesses.map { witness ->
+            val records = witness.trajectory.steps.takeWhile { it.submission != null }
+            require(witness.checkpoint in 0..records.size)
+            Path(records, witness.checkpoint, witness.checkpointDigest, stateDigest(witness.trajectory.state))
+        }
+        val work = ArrayDeque<Boundary>()
+        work.addLast(Boundary(fresh.state, 0, paths))
+        var attempted = 0
+        while (work.isNotEmpty()) {
+            val (state, index, pending) = work.removeLast()
+            val checks = pending.flatMap { path ->
+                listOfNotNull(path.boundary.takeIf { index == path.checkpoint },
+                    path.endpoint.takeIf { index == path.records.size })
+            }
+            if (checks.isNotEmpty()) {
+                val actual = stateDigest(state)
+                check(checks.all { actual == it }) { "Native batch replay diverged for seed $engineSeed at submission $index" }
+            }
+            for ((record, children) in pending.filter { index < it.records.size }.groupBy { it.records[index] }) {
+                work.addLast(Boundary(replayStep(fresh, state, record), index + 1, children))
+                attempted++
+            }
+        }
+        return attempted
+    }
+
+    private fun replayStart(expected: Start, seed: Long): Start = start(seed).also { fresh ->
+        check(stateDigest(fresh.state) == stateDigest(expected.state) && fresh.events == expected.events) {
+            "Initialization diverged for seed $seed"
+        }
+    }
+
+    private fun replayStep(start: Start, state: GameState, record: StepRecord): GameState {
+        val action = checkNotNull(record.submission)
+        val result = execute(state, action)
+        check(result.outcome == record.outcome && result.events == record.events) {
+            "Native submission replay diverged at ${record.turn}/${record.step}: $action"
+        }
+        return if (result.outcome is Outcome.Rejected) result.state else
+            experimentalBoundary?.invoke(start, result.state) ?: result.state
     }
 }
 
