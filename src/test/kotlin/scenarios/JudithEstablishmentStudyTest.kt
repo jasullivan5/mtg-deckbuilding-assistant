@@ -177,6 +177,16 @@ private fun establish(runner: NativeGameplay, game: GameplayRequest, root: Estab
                     if (event.toZone == Zone.BATTLEFIELD) counts.count("SLOT_ENTERED")
                     if (event.isBattlefieldDeparture) counts.count("SLOT_LEFT")
                 }
+                val combat = row.events.filterIsInstance<DamageDealtEvent>().filter {
+                    it.isCombatDamage && it.targetId == opponent && it.sourceId == root.slot &&
+                        it.sourceLastKnown?.controllerId == focal
+                }.sumOf { it.amount }
+                if (combat > 0) counts["SLOT_COMBAT_DAMAGE"] = (counts["SLOT_COMBAT_DAMAGE"] ?: 0) + combat
+                if (after.logicalZone(root.slot)?.zoneType == Zone.BATTLEFIELD &&
+                    after.projectedState.getController(root.slot) == focal) {
+                    val power = after.projectedState.getPower(root.slot)
+                    if (power != null) counts["MAX_SLOT_POWER"] = maxOf(counts["MAX_SLOT_POWER"] ?: power, power)
+                }
             })
         val episode = tracking.result(fork.submissions)
         val supporting = episode.instances.filter { it.selectedAt != null }
