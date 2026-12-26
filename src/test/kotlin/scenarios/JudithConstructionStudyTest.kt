@@ -108,8 +108,8 @@ class JudithConstructionStudyTest : FunSpec({
             val flags = counts.getOrPut(ConstructionGame(deck.id, condition.pressure, seed)) { sortedMapOf() }
             flags.count("FOCAL")
             if (state.getHand(focal).any { state.cardName(it) == slot }) flags.count("SLOT_IN_HAND")
-            if (offers.any { it.affordable && (it.action as? CastSpell)?.cardId?.let(state::cardName) == slot })
-                flags.count("SLOT_CAST_OFFER")
+            val slotOffers = offers.filter { it.affordable && (it.action as? CastSpell)?.cardId?.let(state::cardName) == slot }
+            if (slotOffers.isNotEmpty()) flags.count("SLOT_CAST_OFFER")
             if (occupants.isNotEmpty()) flags.count("SLOT_ESTABLISHED")
             if (board.any { state.cardName(it) in responders.getValue(deck.id) }) flags.count("RESPONDER_ESTABLISHED")
             if (quotes.any { it.payer.entityId in occupants }) flags.count("SLOT_VERIFIED_PAYER")
@@ -136,10 +136,19 @@ class JudithConstructionStudyTest : FunSpec({
                         other.action.abilityId == q.action.abilityId
                 } }
                 val quote = competing ?: options.firstOrNull()
-                if (quote != null && (competing != null || key !in roots)) {
+                val previous = roots[key]
+                if (quote != null && (competing != null || previous == null || previous.cast != null)) {
                     roots[key] = OpportunitySite(condition, seed,
                         if (competing != null) "competing payment" else "slot payment",
                         cursor.capturePriority(state, seed, 0), quote, deck.id, slot)
+                } else if (quote == null && (previous == null || previous.kind == "cast offer")) {
+                    val cast = plainCasts(state, slotOffers).firstOrNull()
+                    val complement = if (slot == GHOUL) board.any(state.projectedState::isCreature)
+                    else board.any { state.cardName(it) in scope.outlets } || quotes.isNotEmpty()
+                    if (cast != null && (previous == null || complement)) {
+                        roots[key] = OpportunitySite(condition, seed, if (complement) "cast with complement" else "cast offer",
+                            cursor.capturePriority(state, seed, 0), null, deck.id, slot, cast, slotIsOutlet = slot == GHOUL)
+                    }
                 }
             }
         }
