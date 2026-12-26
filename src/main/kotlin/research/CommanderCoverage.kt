@@ -188,7 +188,9 @@ private sealed interface CoverageFrame {
     fun apply(trail: CoverageTrail)
 
     data class Offers(val at: Int, val state: GameState, val offered: List<LegalAction>) : CoverageFrame {
-        override fun apply(trail: CoverageTrail) = trail.offers(at, state, offered)
+        override fun apply(trail: CoverageTrail) {
+            trail.offers(at, state, offered)
+        }
     }
 
     data class Transaction(val at: Int, val row: StepRecord, val before: GameState, val after: GameState) : CoverageFrame {

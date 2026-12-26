@@ -110,7 +110,6 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
     fun observe(at: Int, row: StepRecord, before: GameState, after: GameState, attribution: EvaluationAttribution) {
         val moves = row.events.filterIsInstance<ZoneChangeEvent>()
         val activation = row.submission as? ActivateAbility
-        val cast = row.submission as? CastSpell
         val mana = row.events.filterIsInstance<ManaSpentEvent>().filter { it.playerId == focal }.sumOf { it.total }
         if (activation?.playerId == focal && scope.produces(before, activation)) {
             for (event in row.events.filterIsInstance<AbilityActivatedEvent>().filter { it.sourceId == activation.sourceId && it.controllerId == focal }) {
@@ -119,15 +118,12 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
                 commitments += ProductionCommitment(at, "ACTIVATE", event.sourceName, before.objectRef(event.sourceId), id, mana, event.costsTap)
             }
         }
-        if (cast?.playerId == focal) {
-            for (event in row.events.filterIsInstance<SpellCastEvent>().filter { it.spellEntityId == cast.cardId }) {
-                val command = event.castFromZone == Zone.COMMAND
-                if (command) commandCasts += cast.cardId
-                val name = before.cardName(cast.cardId)
-                if (command || name in scope.producerCards)
-                    commitments += ProductionCommitment(at, if (command) "COMMAND" else "CAST", name,
-                        before.objectRef(cast.cardId), cast.cardId, event.totalManaSpent, false)
-            }
+        for (event in row.events.filterIsInstance<SpellCastEvent>().filter { it.casterId == focal }) {
+            val command = event.castFromZone == Zone.COMMAND
+            if (command) commandCasts += event.spellEntityId
+            if (command || event.cardName in scope.producerCards)
+                commitments += ProductionCommitment(at, if (command) "COMMAND" else "CAST", event.cardName,
+                    before.objectRef(event.spellEntityId), event.spellEntityId, event.totalManaSpent, false)
         }
         for (move in moves) {
             if (move.fromZone == Zone.STACK && commandCasts.remove(move.entityId) && move.toZone == Zone.BATTLEFIELD &&
