@@ -145,7 +145,7 @@ internal data class SacrificeOpportunity(val source: ObjectRef, val sourceName: 
 @Serializable
 internal data class SacrificeConversion(val windows: Map<String, Int>, val instances: List<SacrificeOpportunity>,
     val recognizedOutlets: Set<String>, val uncertainOutletPaths: List<String>, val probeAttempts: Int,
-    val observerNs: Long)
+    val observerNs: Long, val probeNs: Long = 0)
 
 private data class SacrificePair(val source: ObjectRef, val ability: String, val payer: ObjectRef)
 private data class DeathVisit(val battlefield: ObjectRef, val graveyard: ObjectRef)
@@ -185,6 +185,7 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
     private val prompts = mutableMapOf<String, SacrificePrompt>()
     private val tokens = mutableMapOf<EntityId, Pair<ObjectRef, SacrificeOpportunity>>()
     private var probeAttempts = 0
+    private var probeNs = 0L
     private var ns = 0L
 
     private fun SacrificeOpportunity.close(reason: String, at: Int) {
@@ -221,7 +222,8 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
                 old?.close("RESPONSE_CHANGED", at)
                 val result = if (verifyOpening) {
                     probeAttempts++
-                    runner.execute(state, quote.completions().first())
+                    val probeMark = System.nanoTime()
+                    runner.execute(state, quote.completions().first()).also { probeNs += System.nanoTime() - probeMark }
                 } else null
                 val paid = result?.events?.any {
                     it is ZoneChangeEvent && it.oldObject == quote.payer && it.wasSacrificed
@@ -381,6 +383,6 @@ internal class SacrificeConversionObserver(private val focal: EntityId, private 
     fun result(at: Int): SacrificeConversion {
         active.values.forEach { it.close("CENSORED", at) }
         active.clear()
-        return SacrificeConversion(windows, instances, relationships.outlets, relationships.uncertainOutletPaths, probeAttempts, ns)
+        return SacrificeConversion(windows, instances, relationships.outlets, relationships.uncertainOutletPaths, probeAttempts, ns, probeNs)
     }
 }

@@ -18,6 +18,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.random.Random
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 
 class NativeGameplayTest : FunSpec({
@@ -34,6 +35,35 @@ class NativeGameplayTest : FunSpec({
     fun deckFixture(name: String): GameplayRequest {
         val path = Path.of(System.getProperty("assistant.projectRoot"), "docs/evidence/model-c/$name.json")
         return Json.decodeFromString(Files.readString(path))
+    }
+
+    test("shared replay verifies the same native records and rejects corrupt endpoints and fork boundaries") {
+        val request = request("Shock", prepared = false, turns = 4)
+        val native = runner(request)
+        val start = native.start(617)
+        val prefix = native.checkpoint(start, 3000, GameplayMetrics(), retain = true)
+        native.advance(prefix, request.turns, Long.MAX_VALUE, GameplayMetrics(),
+            checkpointAfterSubmissions = 6).stop shouldBe "DECISION_CHECKPOINT"
+        val boundary = stateDigest(prefix.state)
+        val outcomes = (4L..5L).map { seed ->
+            val cursor = prefix.fork(seed)
+            native.advance(cursor, request.turns, Long.MAX_VALUE, GameplayMetrics(), checkpointAfterSubmissions = 18)
+        }
+        val witnesses = outcomes.map { NativeReplayWitness(it, 6, boundary) }
+        for ((index, outcome) in outcomes.withIndex()) native.trace(start, outcome, index, 617, 3000).replayed shouldBe true
+        check(native.verifyReplayBatch(start, 617, witnesses) <= 30)
+        shouldThrow<IllegalStateException> {
+            native.verifyReplayBatch(start, 617, witnesses + witnesses.first().copy(checkpointDigest = stateDigest(start.state)))
+        }
+        shouldThrow<IllegalStateException> {
+            val bad = outcomes.first().copy(state = start.state)
+            native.verifyReplayBatch(start, 617, witnesses + NativeReplayWitness(bad, 6, boundary))
+        }
+        shouldThrow<IllegalStateException> {
+            val good = outcomes.first()
+            val corrupt = good.steps.toMutableList().apply { this[6] = this[6].copy(outcome = null) }
+            native.verifyReplayBatch(start, 617, witnesses + NativeReplayWitness(good.copy(steps = corrupt), 6, boundary))
+        }
     }
 
     test("native preferences keep both original and replacement submissions in reach") {

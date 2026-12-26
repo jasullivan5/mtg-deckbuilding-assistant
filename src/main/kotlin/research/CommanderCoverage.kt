@@ -13,13 +13,27 @@ import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
 @Serializable
-internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, val rootsPerCell: Int = 12) {
+internal enum class CoverageAllocation { ADAPTIVE, BREADTH }
+
+@Serializable
+internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, val rootsPerCell: Int = 12,
+    val allocation: CoverageAllocation = CoverageAllocation.ADAPTIVE) {
     init {
         require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
             "Coverage requires 2–24 roots and a cell budget from 48 submissions per root through 6000 total."
         }
     }
 }
+
+@Serializable
+internal data class CoverageSlice(val phase: String, val endpoints: Int, val submissions: Int, val elapsedNs: Long)
+
+@Serializable
+internal data class CoverageCosts(
+    val broadEnumerationNs: Long, val broadObservationNs: Long, val diagnosticNs: Long,
+    val branchObservationNs: Long, val referenceObservationNs: Long, val broadReplayNs: Long,
+    val unsharedBranchReplayAttempts: Int
+)
 
 @Serializable
 internal data class CoveragePath(
@@ -37,7 +51,8 @@ internal data class CommanderCoverageReport(
     val branchAttempts: Int, val referenceAttempts: Int, val broadNs: Long, val discoveryNs: Long,
     val branchNs: Long, val referenceNs: Long, val replayNs: Long, val branchReplayAttempts: Int,
     val branchEnumerationNs: Long, val referenceEnumerationNs: Long, val matchedBroadReproduced: Int,
-    val allocationBursts: Map<String, Int>
+    val allocationBursts: Map<String, Int>, val progress: List<CoverageSlice> = emptyList(),
+    val costs: CoverageCosts? = null
 )
 
 private data class CoverageChoice(val source: String, val action: GameAction)
@@ -138,21 +153,25 @@ internal class CoverageObservation(private val focal: EntityId) {
 }
 
 private class CoverageTrail(private val runner: NativeGameplay, start: Start, scope: SacrificeRelationships,
-    matches: Map<EvaluationObjective, Set<String>>) {
+    matches: Map<EvaluationObjective, Set<String>>, private val time: (Long) -> Unit) {
     val focal = start.players.first()
     val effect = EvaluationAttribution(focal, start.players.last(), matches)
     val conversion = SacrificeConversionObserver(focal, scope)
     val observation = CoverageObservation(focal)
 
     fun offers(at: Int, state: GameState, offers: List<LegalAction>) {
+        val mark = System.nanoTime()
         conversion.offers(at, state, offers, runner, verifyOpening = false)
         if (state.priorityPlayerId == focal) observation.offers(state, offers, sacrificeQuotes(state, offers, focal))
+        time(System.nanoTime() - mark)
     }
 
     fun observe(at: Int, row: StepRecord, before: GameState, after: GameState) {
+        val mark = System.nanoTime()
         observation.observe(at, row, before, after)
         effect.observe(at, row, before, after)
         conversion.observe(at, row, before, after, effect.realizedAt(at))
+        time(System.nanoTime() - mark)
     }
 }
 
@@ -187,6 +206,11 @@ internal class CommanderCoverage(
     private val discovery = sortedMapOf<String, Int>()
     private var discoveryNs = 0L
     private val broad = mutableListOf<CoveragePath>()
+    private val progress = mutableListOf<CoverageSlice>()
+    private var broadWork = 0
+    private var broadEnumerationNs = 0L
+    private var broadObservationNs = 0L
+    private var diagnosticNs = 0L
 
     private fun paymentChoices(state: GameState, focal: EntityId, quotes: List<SacrificeQuote>,
         first: SacrificeQuote): List<CoverageChoice> {
@@ -249,17 +273,28 @@ internal class CommanderCoverage(
     }
 
     fun retainBroad(seed: Long, policy: Long, path: Trajectory, observation: CoverageObservation,
-        conversion: SacrificeConversion, attribution: Map<EvaluationObjective, ObjectiveObservation>) {
+        conversion: SacrificeConversion, attribution: Map<EvaluationObjective, ObjectiveObservation>,
+        metrics: GameplayMetrics, observationNs: Long, started: Long) {
         broad += observation.finish(seed, policy, null, null, 0, null, path, conversion, attribution)
+        broadWork += metrics.submitted + conversion.probeAttempts
+        broadEnumerationNs += metrics.enumerationNs
+        broadObservationNs += observationNs
+        diagnosticNs += conversion.probeNs
+        progress += CoverageSlice("BROAD", broad.size, broadWork, System.nanoTime() - started)
     }
 
-    fun finish(broadNs: Long, diagnostics: Int): CommanderCoverageReport {
+    fun finish(broadNs: Long, diagnostics: Int, broadReplayNs: Long): CommanderCoverageReport {
+        val started = System.nanoTime()
+        val breadthMode = config.allocation == CoverageAllocation.BREADTH
+        val laneCap = if (breadthMode) 36 else 144
+        val rootCap = if (breadthMode) (config.rootsPerCell + config.rootsPerCell / 2).coerceAtMost(config.branchSubmissions / 48)
+            else config.rootsPerCell
         val selected = roots.values.groupBy { it.family }.values.map { it.shuffled(random).iterator() }
         val chosen = buildList {
             val distinct = mutableSetOf<Triple<Long, Int, Pair<String, String>>>()
             fun admit(root: CoverageRoot) {
                 val identity = Triple(root.seed, root.checkpoint.submissions, root.family to root.choices.first().source)
-                if (size < config.rootsPerCell && distinct.add(identity)) add(root)
+                if (size < rootCap && distinct.add(identity)) add(root)
             }
             // Reserve part of the budget for less frequently offered sources in each establishment family.
             val rare = exposure.values.mapNotNull { record -> record.representative?.let { it to record.seeds.size } }
@@ -268,16 +303,16 @@ internal class CommanderCoverage(
             while (size < reserved && rare.any { it.hasNext() }) {
                 for (group in rare) if (size < reserved && group.hasNext()) admit(group.next().first)
             }
-            while (size < config.rootsPerCell && selected.any { it.hasNext() }) {
-                for (group in selected) if (size < config.rootsPerCell && group.hasNext()) admit(group.next())
+            while (size < rootCap && selected.any { it.hasNext() }) {
+                for (group in selected) if (size < rootCap && group.hasNext()) admit(group.next())
             }
         }
         val branches = mutableListOf<CoveragePath>()
         val branchMetrics = GameplayMetrics()
         val allocation = sortedMapOf<String, Int>()
-        var replayNs = 0L
-        var replayAttempts = 0
-        val started = System.nanoTime()
+        val replay = linkedMapOf<Long, Pair<Start, MutableList<NativeReplayWitness>>>()
+        var unsharedReplayAttempts = 0
+        var branchObservationNs = 0L
         for (root in chosen) {
             val rootMark = branchMetrics.submitted
             val budget = config.branchSubmissions / chosen.size
@@ -289,7 +324,7 @@ internal class CommanderCoverage(
 
             fun enqueue(site: CoverageRoot, frames: List<CoverageFrame>) {
                 for (choice in site.choices) {
-                    val trail = CoverageTrail(runner, site.checkpoint.start, scope, matches)
+                    val trail = CoverageTrail(runner, site.checkpoint.start, scope, matches) { branchObservationNs += it }
                     val history = frames.toMutableList()
                     if (choice.action is ActivateAbility && site.offers.isNotEmpty())
                         history += CoverageFrame.Offers(site.checkpoint.submissions + 1, site.checkpoint.state, site.offers)
@@ -301,12 +336,12 @@ internal class CommanderCoverage(
             var bursts = 0
             while (branchMetrics.submitted - rootMark < budget) {
                 val live = lanes.filter { lane -> (lane.result == null || lane.result?.stop == "DECISION_CHECKPOINT") &&
-                    lane.depth < 144 && lane.checkpoint.submissions + 1 < game.actions }
+                    lane.depth < laneCap && lane.checkpoint.submissions + 1 < game.actions }
                 if (live.isEmpty()) break
                 val pending = live.filter { lane -> lane.result == null || lane.checkpoint.state.pendingDecision != null ||
                     lane.checkpoint.state.stack.isNotEmpty() || lane.trail.observation.established.any(lane.checkpoint.state::isCurrentObject) }
                 // Regular breadth bursts prevent a live stack or a surviving permanent from taking every continuation.
-                val breadth = bursts++ % 3 == 0
+                val breadth = breadthMode || bursts++ % 3 == 0
                 val pool = if (breadth || pending.isEmpty()) live else pending
                 val lane = pool.minBy { it.depth }
                 allocation.count(when {
@@ -317,7 +352,7 @@ internal class CommanderCoverage(
                     else -> "ESTABLISHED"
                 })
                 val cursor = if (lane.result == null) lane.checkpoint else lane.checkpoint.fork()
-                val count = minOf(12, 144 - lane.depth, budget - (branchMetrics.submitted - rootMark),
+                val count = minOf(12, laneCap - lane.depth, budget - (branchMetrics.submitted - rootMark),
                     game.actions - cursor.submissions - 1)
                 fun capture(family: String, state: GameState, choices: List<CoverageChoice>) {
                     if (choices.size < 2 || family in used || family in downstream ||
@@ -373,30 +408,32 @@ internal class CommanderCoverage(
             for (lane in lanes) {
                 val path = lane.result ?: continue
                 val prefix = lane.root.checkpoint.submissions
-                val replay = System.nanoTime()
-                runner.trace(lane.root.checkpoint.start, path, branches.size, root.seed, policy, prefix,
-                    BranchLineage(branches.size, suffix))
-                replayNs += System.nanoTime() - replay
-                replayAttempts += path.steps.count { it.submission != null }
+                val boundary = stateDigest(lane.root.checkpoint.state)
+                replay.getOrPut(root.seed) { lane.root.checkpoint.start to mutableListOf() }.second
+                    .add(NativeReplayWitness(path, prefix, boundary))
+                unsharedReplayAttempts += path.steps.count { it.submission != null }
                 branches += lane.trail.observation.finish(root.seed, policy, suffix, lane.root.family, prefix,
-                    stateDigest(lane.root.checkpoint.state), path, lane.trail.conversion.result(lane.checkpoint.submissions),
+                    boundary, path, lane.trail.conversion.result(lane.checkpoint.submissions),
                     lane.trail.effect.result(), lane.choice.source,
                     lane.root.checkpoint.records.drop(root.checkpoint.submissions).mapNotNull(StepRecord::submission))
             }
+            progress += CoverageSlice("BRANCH", branches.size, broadWork + branchMetrics.submitted,
+                broadNs - broadReplayNs + System.nanoTime() - started)
         }
-        val branchNs = System.nanoTime() - started - replayNs
+        val branchNs = System.nanoTime() - started
         val broadAttempts = broad.sumOf { it.attempts }
         val referenceStarted = System.nanoTime()
         val reference = mutableListOf<CoveragePath>()
         val ordinary = GameplayMetrics()
         val target = broadAttempts + diagnostics + branchMetrics.submitted
         var matched = 0
+        var referenceObservationNs = 0L
         while (ordinary.submitted < target && reference.size < request.samples + 24) {
             val index = reference.size
             val seed = request.engineSeed + index
             val policy = request.policySeed + index
             val start = runner.start(seed)
-            val trail = CoverageTrail(runner, start, scope, matches)
+            val trail = CoverageTrail(runner, start, scope, matches) { referenceObservationNs += it }
             val cursor = runner.checkpoint(start, policy, ordinary, retain = true)
             val remaining = target - ordinary.submitted
             val path = runner.advance(cursor, game.turns, Long.MAX_VALUE, ordinary,
@@ -407,9 +444,16 @@ internal class CommanderCoverage(
                 trail.conversion.result(cursor.submissions), trail.effect.result())
             if (index < broad.size && row.digest == broad[index].digest && row.attempts == broad[index].attempts) matched++
             reference += row
+            progress += CoverageSlice("REFERENCE", reference.size, ordinary.submitted, System.nanoTime() - referenceStarted)
         }
+        val referenceNs = System.nanoTime() - referenceStarted
+        val replayStarted = System.nanoTime()
+        val replayAttempts = replay.entries.sumOf { (seed, batch) -> runner.verifyReplayBatch(batch.first, seed, batch.second) }
+        val replayNs = System.nanoTime() - replayStarted
         return CommanderCoverageReport(broad, branches, reference, discovery, broadAttempts, diagnostics,
-            branchMetrics.submitted, ordinary.submitted, broadNs, discoveryNs, branchNs, System.nanoTime() - referenceStarted,
-            replayNs, replayAttempts, branchMetrics.enumerationNs, ordinary.enumerationNs, matched, allocation)
+            branchMetrics.submitted, ordinary.submitted, broadNs, discoveryNs, branchNs, referenceNs,
+            replayNs, replayAttempts, branchMetrics.enumerationNs, ordinary.enumerationNs, matched, allocation, progress,
+            CoverageCosts(broadEnumerationNs, broadObservationNs, diagnosticNs, branchObservationNs,
+                referenceObservationNs, broadReplayNs, unsharedReplayAttempts))
     }
 }

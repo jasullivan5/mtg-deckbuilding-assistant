@@ -3,13 +3,60 @@ package dev.mtg.assistant.scenarios
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.explorer.labNativeJson
 import dev.mtg.assistant.research.CommanderEvaluationReport
+import dev.mtg.assistant.research.CommanderEvaluationRequest
+import dev.mtg.assistant.research.CoverageAllocation
 import dev.mtg.assistant.runCli
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import java.nio.file.Files
 import java.nio.file.Path
+import kotlinx.serialization.json.Json
 
 class CommanderCoverageTest : FunSpec({
+    test("compare adaptive and breadth coverage on two fresh matched Judith populations") {
+        if (System.getenv("MODEL_C_COVERAGE_EFFICIENCY") != "1") return@test
+        val fixture = Path.of(System.getProperty("assistant.projectRoot"),
+            "docs/evidence/model-c/judith-coverage-efficiency-request.json")
+        val original = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
+        val catalog = Catalog()
+        val directory = Files.createTempDirectory("commander-efficiency")
+        val input = directory.resolve("request.json")
+        val output = directory.resolve("report.json")
+        val compact = Json(labNativeJson) { encodeDefaults = false }
+        try {
+            repeat(2) { batch ->
+                val arms = CoverageAllocation.entries.let { if (batch == 0) it else it.reversed() }
+                var earlier: CommanderEvaluationReport? = null
+                for (allocation in arms) {
+                    val request = original.copy(engineSeed = original.engineSeed + batch * 10_000,
+                        policySeed = original.policySeed + batch * 10_000,
+                        coverage = checkNotNull(original.coverage).copy(allocation = allocation))
+                    Files.writeString(input, compact.encodeToString(request))
+                    runCli(arrayOf("research", "commander-evaluate", "--request", input.toString(), "--output", output.toString()),
+                        { catalog }, {}, { error(it) }) shouldBe 0
+                    val report = labNativeJson.decodeFromString<CommanderEvaluationReport>(Files.readString(output))
+                    for ((index, cell) in report.cells.withIndex()) {
+                        val run = checkNotNull(cell.coverage)
+                        val costs = checkNotNull(run.costs)
+                        cell.games.size shouldBe request.samples
+                        run.matchedBroadReproduced shouldBe cell.games.size
+                        run.referenceAttempts shouldBe run.broadAttempts + run.diagnosticAttempts + run.branchAttempts
+                        run.branchAttempts shouldBe run.branches.sumOf { it.attempts }
+                        check(run.branchReplayAttempts < costs.unsharedBranchReplayAttempts)
+                        earlier?.cells?.get(index)?.coverage?.let { run.broad shouldBe it.broad }
+                    }
+                    println("EFFICIENCY_REPORT " + compact.encodeToString(report.copy(cells = report.cells.map { it.copy(games = emptyList()) })))
+                    earlier = report
+                    Files.delete(output)
+                }
+            }
+        } finally {
+            Files.deleteIfExists(output)
+            Files.deleteIfExists(input)
+            Files.deleteIfExists(directory)
+        }
+    }
+
     test("Commander coverage reuses natural decisions and matches an independent ordinary budget") {
         if (System.getenv("MODEL_C_COMMANDER_COVERAGE") != "1") return@test
         val request = Path.of(System.getProperty("assistant.projectRoot"),
