@@ -3,7 +3,8 @@ const fs = require("node:fs");
 
 const [input, output] = process.argv.slice(2);
 const raw = fs.readFileSync(input, "utf8");
-const tagged = raw.split(/\r?\n/).find(line => line.startsWith("COVERAGE_REPORT "));
+const tagged = raw.split(/\r?\n/).map(line => line.replace(/^\s*<system-out><!\[CDATA\[/, ""))
+    .find(line => line.startsWith("COVERAGE_REPORT "));
 const report = JSON.parse(tagged ? tagged.slice("COVERAGE_REPORT ".length).replace(/\]\]><\/system-out>$/, "") : raw);
 const prefix = key => key.split("/")[0];
 const set = paths => new Set(paths.flatMap(path => path.coverage));

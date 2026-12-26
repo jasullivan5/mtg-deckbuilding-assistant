@@ -44,6 +44,11 @@ private data class CoverageChoice(val source: String, val action: GameAction)
 private data class CoverageRoot(val family: String, val seed: Long, val checkpoint: GameplayCheckpoint,
     val choices: List<CoverageChoice>, val offers: List<LegalAction> = emptyList())
 
+private class EstablishmentExposure {
+    val seeds = mutableSetOf<Long>()
+    var representative: CoverageRoot? = null
+}
+
 private fun targetName(state: GameState, focal: EntityId, choice: ChosenTarget): String = when (choice) {
     is ChosenTarget.Player -> if (choice.playerId == focal) "focal" else "opponent"
     is ChosenTarget.Permanent -> state.cardName(choice.entityId)
@@ -178,6 +183,7 @@ internal class CommanderCoverage(
     private val random = Random(request.policySeed xor 719_363L)
     private val roots = linkedMapOf<Pair<Long, String>, CoverageRoot>()
     private val contexts = linkedMapOf<Pair<Long, String>, MutableSet<String>>()
+    private val exposure = linkedMapOf<Pair<String, String>, EstablishmentExposure>()
     private val discovery = sortedMapOf<String, Int>()
     private var discoveryNs = 0L
     private val broad = mutableListOf<CoveragePath>()
@@ -224,7 +230,12 @@ internal class CommanderCoverage(
                 val alternative = casts.firstOrNull { it.cardId != primary.cardId }
                 val choices = listOfNotNull(primary, alternative).map { CoverageChoice(state.cardName(it.cardId), it) } +
                     CoverageChoice("pass", PassPriority(focal))
-                admit("ESTABLISH_$role", choices.joinToString("|") { it.source }, choices)
+                val family = "ESTABLISH_$role"
+                admit(family, choices.joinToString("|") { it.source }, choices)
+                val record = exposure.getOrPut(family to choices.first().source, ::EstablishmentExposure)
+                if (record.seeds.add(seed) && random.nextInt(record.seeds.size) == 0) {
+                    record.representative = CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), choices, offers)
+                }
             }
         }
         if (quotes.isNotEmpty()) {
@@ -245,8 +256,21 @@ internal class CommanderCoverage(
     fun finish(broadNs: Long, diagnostics: Int): CommanderCoverageReport {
         val selected = roots.values.groupBy { it.family }.values.map { it.shuffled(random).iterator() }
         val chosen = buildList {
-            while (size < config.rootsPerCell && selected.any { it.hasNext() })
-                for (group in selected) if (size < config.rootsPerCell && group.hasNext()) add(group.next())
+            val distinct = mutableSetOf<Triple<Long, Int, Pair<String, String>>>()
+            fun admit(root: CoverageRoot) {
+                val identity = Triple(root.seed, root.checkpoint.submissions, root.family to root.choices.first().source)
+                if (size < config.rootsPerCell && distinct.add(identity)) add(root)
+            }
+            // Reserve part of the budget for less frequently offered sources in each establishment family.
+            val rare = exposure.values.mapNotNull { record -> record.representative?.let { it to record.seeds.size } }
+                .groupBy { it.first.family }.values.map { group -> group.shuffled(random).sortedBy { it.second }.iterator() }
+            val reserved = config.rootsPerCell / 3
+            while (size < reserved && rare.any { it.hasNext() }) {
+                for (group in rare) if (size < reserved && group.hasNext()) admit(group.next().first)
+            }
+            while (size < config.rootsPerCell && selected.any { it.hasNext() }) {
+                for (group in selected) if (size < config.rootsPerCell && group.hasNext()) admit(group.next())
+            }
         }
         val branches = mutableListOf<CoveragePath>()
         val branchMetrics = GameplayMetrics()

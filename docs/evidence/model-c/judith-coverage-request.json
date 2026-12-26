@@ -332,13 +332,13 @@
   ],
   "engineSeed": 557000,
   "policySeed": 567000,
-  "samples": 16,
+  "samples": 24,
   "actions": 1350,
   "secondsPerCell": 60,
   "sacrificeConversion": true,
   "replaysPerCell": 1,
   "coverage": {
-    "branchSubmissions": 2400,
-    "rootsPerCell": 12
+    "branchSubmissions": 3600,
+    "rootsPerCell": 18
   }
 }
