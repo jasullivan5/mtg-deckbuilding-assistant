@@ -25,6 +25,8 @@ The [Judith construction comparison](MODEL_C_JUDITH_OUTLET_PAYOFF.md) uses the s
 
 The [Judith establishment study](MODEL_C_JUDITH_ESTABLISHMENT.md) checks which casting windows execute natively and follows established cards to later payment and response decisions under matched submission budgets.
 
+Set `"coverage": {"branchSubmissions": 3600, "rootsPerCell": 18}` to add integrated decision coverage and an independently executed ordinary reference. The branch budget is per cell, with 2–24 roots and at least 48 submissions per root within a maximum of 6,000. The existing evaluation games still use the ordinary policy. The [integrated coverage study](MODEL_C_COMMANDER_INTEGRATED_COVERAGE.md) describes the selection, native execution accounting and receipt format.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |

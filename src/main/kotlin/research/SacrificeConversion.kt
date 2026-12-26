@@ -52,6 +52,7 @@ internal class SacrificeRelationships(definitions: List<CardDefinition>) {
     private val responders = linkedMapOf<String, List<DeathResponder>>()
     private val joins = mutableMapOf<SacrificeJoin, Verdict>()
     val outlets: Set<String>
+    val deathResponseCards: Set<String> get() = responders.keys
     val uncertainOutletPaths = mutableListOf<String>()
 
     init {
