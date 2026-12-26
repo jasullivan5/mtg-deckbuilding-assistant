@@ -21,6 +21,8 @@ Set `"sacrificeConversion": true` to retain experimental standing-outlet opportu
 
 The [Judith deferred-response study](MODEL_C_JUDITH_DEFERRED_RESPONSES.md) extends this observation through native target and commander-zone prompts. A death response links to a payment only when its trigger context carries the same battlefield departure and graveyard arrival identities. The receipt retains the prompt, native stack identity, chosen targets, outcome and any supported later use of the token visit.
 
+The [Judith construction comparison](MODEL_C_JUDITH_OUTLET_PAYOFF.md) uses the same observer across matched lists and follows naturally offered casts when ordinary play leaves the changed slot in hand.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |
