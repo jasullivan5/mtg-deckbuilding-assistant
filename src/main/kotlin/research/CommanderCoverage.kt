@@ -60,7 +60,7 @@ internal data class CommanderCoverageReport(
 
 internal data class CoverageChoice(val source: String, val action: GameAction)
 private data class CoverageRoot(val family: String, val seed: Long, val checkpoint: GameplayCheckpoint,
-    val choices: List<CoverageChoice>, val offers: List<LegalAction> = emptyList())
+    val choices: List<CoverageChoice>, val offers: List<LegalAction> = emptyList(), val origin: ProductionOrigin? = null)
 
 private class EstablishmentExposure {
     val seeds = mutableSetOf<Long>()
@@ -157,12 +157,15 @@ internal class CoverageObservation(private val focal: EntityId) {
 }
 
 private class CoverageTrail(private val runner: NativeGameplay, start: Start, scope: SacrificeRelationships,
-    matches: Map<EvaluationObjective, Set<String>>, productionScope: ProductionCoverage?, private val time: (Long) -> Unit) {
+    matches: Map<EvaluationObjective, Set<String>>, productionScope: ProductionCoverage?, origin: ProductionOrigin? = null,
+    private val time: (Long) -> Unit) {
     val focal = start.players.first()
-    val effect = EvaluationAttribution(focal, start.players.last(), matches, retainTokenHits = productionScope != null)
+    val effect = EvaluationAttribution(focal, start.players.last(), matches, retainTokenHits = productionScope != null).also {
+        if (origin != null) it.inheritTokenEntries(origin.entries)
+    }
     val conversion = SacrificeConversionObserver(focal, scope)
     val observation = CoverageObservation(focal)
-    val production = productionScope?.let { ProductionObservation(focal, it) }
+    val production = productionScope?.let { ProductionObservation(focal, it, origin) }
 
     fun offers(at: Int, state: GameState, offers: List<LegalAction>): List<ProductionChoice> {
         val mark = System.nanoTime()
@@ -234,11 +237,13 @@ internal class CommanderCoverage(
     }
 
     fun consider(seed: Long, cursor: GameplayCheckpoint, state: GameState, offers: List<LegalAction>,
-        quotes: List<SacrificeQuote>, productionChoices: List<ProductionChoice>) {
+        quotes: List<SacrificeQuote>, productionChoices: List<ProductionChoice>, origin: () -> ProductionOrigin?) {
         val focal = cursor.start.players.first()
         if (state.priorityPlayerId != focal || state.turnNumber < 4 ||
             cursor.submissions + 24 >= game.actions) return
         val mark = System.nanoTime()
+        fun root(family: String, choices: List<CoverageChoice>) =
+            CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), choices, offers, origin())
         fun admit(family: String, signature: String, proposed: List<CoverageChoice>) {
             val key = seed to family
             val unique = contexts.getOrPut(key) { linkedSetOf() }
@@ -246,7 +251,7 @@ internal class CommanderCoverage(
             if (!unique.add(signature)) return
             discovery.count(family)
             if (random.nextInt(unique.size) == 0)
-                roots[key] = CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), proposed, offers)
+                roots[key] = root(family, proposed)
         }
         for ((family, choices) in productionChoices) admit(family, choices.joinToString("|") { it.source }, choices)
         val casts = if (state.stack.isNotEmpty()) emptyList() else plainCasts(state, offers).filter {
@@ -270,7 +275,7 @@ internal class CommanderCoverage(
                 admit(family, choices.joinToString("|") { it.source }, choices)
                 val record = exposure.getOrPut(family to choices.first().source, ::EstablishmentExposure)
                 if (record.seeds.add(seed) && random.nextInt(record.seeds.size) == 0) {
-                    record.representative = CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), choices, offers)
+                    record.representative = root(family, choices)
                 }
             }
         }
@@ -336,7 +341,9 @@ internal class CommanderCoverage(
 
             fun enqueue(site: CoverageRoot, frames: List<CoverageFrame>) {
                 for (choice in site.choices) {
-                    val trail = CoverageTrail(runner, site.checkpoint.start, scope, matches, productionScope) { branchObservationNs += it }
+                    val trail = CoverageTrail(runner, site.checkpoint.start, scope, matches, productionScope, root.origin) {
+                        branchObservationNs += it
+                    }
                     val history = frames.toMutableList()
                     if ((productionScope != null || choice.action is ActivateAbility) && site.offers.isNotEmpty())
                         history += CoverageFrame.Offers(site.checkpoint.submissions + 1, site.checkpoint.state, site.offers)

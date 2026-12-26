@@ -17,7 +17,8 @@ const tally = (rows, key) => rows.reduce((out, row) => { add(out, key(row)); ret
 
 function outcomeKeys(path) {
     const receipt = path.production;
-    const sourceAt = new Map(receipt.batches.map(row => [row.evidence.submission, row.evidence.source ?? "unattributed"]));
+    const sources = receipt.batches.map(row => row.evidence).concat(Object.values(receipt.inheritedBirths ?? {}));
+    const sourceAt = new Map(sources.map(row => [row.submission, row.source ?? "unattributed"]));
     return [
         ...receipt.commitments.map(c => `COMMIT/${c.mode}/${c.source}`),
         ...receipt.batches.map(({ evidence, nativeCountBeforeResolution }) =>
@@ -33,12 +34,16 @@ function summary(paths) {
     const batches = records.flatMap(r => r.batches);
     const uses = records.flatMap(r => r.uses);
     const offers = {};
+    const offerWindows = {};
     const cardProduction = {};
-    for (const record of records) for (const name of Object.keys(record.offeredWindows)) add(offers, name);
+    for (const record of records) for (const [name, windows] of Object.entries(record.offeredWindows)) {
+        add(offers, name);
+        add(offerWindows, name, windows);
+    }
     for (const batch of batches) add(cardProduction, batch.evidence.source ?? "unattributed", batch.evidence.amount);
     return {
         paths: paths.length, stops: tally(paths, path => path.stop), families: tally(paths, path => path.family ?? "ordinary"),
-        offered: offers,
+        offered: offers, offerWindows,
         handCastsOfferedIn: tally(paths.flatMap(p => p.coverage.filter(key => key.startsWith("OFFERED_CAST/"))),
             key => key.slice("OFFERED_CAST/".length)),
         establishedIn: tally(paths.flatMap(p => p.coverage.filter(key => key.startsWith("ESTABLISHED/"))),
@@ -55,7 +60,7 @@ function summary(paths) {
         repeatedCommanderProduction: any(r => {
             const resolutions = new Set(r.batches.map(b => b.evidence.resolutionId));
             const visits = tally(r.commitments.filter(c => c.source === commander && c.mode === "ACTIVATE" &&
-                c.sourceVisit != null && resolutions.has(c.stackId)), c => JSON.stringify(c.sourceVisit));
+                c.sourceVisit != null && c.stackId != null && resolutions.has(c.stackId)), c => JSON.stringify(c.sourceVisit));
             return Object.values(visits).some(count => count > 1);
         }),
         tokenCombat: sum(uses.filter(u => u.kind === "COMBAT"), u => u.amount),

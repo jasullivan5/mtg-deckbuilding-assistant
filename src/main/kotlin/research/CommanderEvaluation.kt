@@ -224,7 +224,9 @@ internal fun evaluateCommanderDecks(
                         coverageObservation.offers(state, offers, potential)
                         val productionChoices = production?.offers(state, offers).orEmpty()
                         observationNs += System.nanoTime() - observationMark
-                        coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential, productionChoices)
+                        coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential, productionChoices) {
+                            production?.snapshot(state, attribution)
+                        }
                     } else if (coverage != null) {
                         observationNs += System.nanoTime() - observationMark
                     }

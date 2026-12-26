@@ -10,7 +10,13 @@ The integrated evaluator admits four additional families at naturally occurring 
 
 The study runs 12 matched starts per condition with engine base `611000` and policy base `621000`, 40 turns, 1,800 submissions per trajectory, a 60-second broad sampling guard and one full broad replay per cell per allocation. Breadth uses up to 15 roots and 36 submissions per lane. Adaptive uses 10 roots and up to 144 submissions per lane. Both have 2,160 branch submissions available per condition. Each independent ordinary reference spends exactly its integrated arm's work in native submissions, with extra starts to absorb the branch budget. These are two allocations on the same 24 original histories. They provide one paired population and two views of conditional coverage.
 
-The production ledger is opt-in. It records native offers by decision family, accepted cast and activation events, paid mana and tap cost, and resolution evidence. It reuses the ordinary evaluator's exact token-entry payoff linkage and combat controller and timestamp checks. For a direct activated token effect counting the controller's battlefield, it evaluates that native count at the demonstrated resolution boundary. This avoids attributing a count from a different turn or a different ability on the same card. A token already present at a natural checkpoint can be selected for attack without its birth being in the observed suffix. Such a branch can show native combat but may leave production credit unresolved. The same limitation applies to entry events preceding the root.
+The production ledger is opt-in. It records native offers by decision family, accepted cast and activation events, paid mana and tap cost, and resolution evidence. It reuses the ordinary evaluator's exact token-entry payoff linkage and combat controller and timestamp checks. For a direct activated token effect counting the controller's battlefield by type or subtype, it evaluates the native count or aggregate at the demonstrated resolution boundary. Quantities requiring additional decision bindings remain unassigned. Branches inherit the exact prior births of tokens still on the battlefield at the root. The receipt stores this evidence separately from production in the suffix. Entry-trigger announcements before the root can still limit attribution.
+
+## Mechanical interpretation
+
+Dragon Fodder and Krenko's Command are interchangeable at the level of their two-token instruction. Goblin Instigator reaches the same creature-token objective through an entry trigger and leaves a nontoken Goblin body. Those Goblins can feed a later Krenko count. Krenko's tapped activation reads its supported creature subtype aggregate at resolution, so a token can contribute while summoning sick or tapped. Goblin Warchief can change the entry-to-activation delay through haste and casting requirements through its spell discount. Impact Tremors can realize damage from a token's entry without waiting for an attack. Goblin War Strike offers another noncombat route using a Goblin count. These statements describe supported mechanical relationships. The matched results identify which relationships the workload actually exercised.
+
+The prior integrated workflow supplied natural prefixes, opportunity reservoirs, fork and continuation handling, independent sampling, pressure control and shared replay. The transfer adds different mechanical admissions and a production-and-use ledger. Chosen sacrifice payments, death-response matching and commander-zone choices after a death remain in their existing specialist observer. The new ledger binds token birth and use through native resolution and object identities.
 
 ## Reproduction
 
@@ -18,7 +24,7 @@ Use JDK 25 and a clean sibling Argentum checkout. Run from the application direc
 
 ```powershell
 $env:MODEL_C_PRODUCTION_COVERAGE = '1'
-.\dev.ps1 test --offline --console=plain --tests '*CommanderCoverageTest' --tests '*CommanderEvaluationTest' --tests '*EvaluationAttributionTest' --tests '*NativeGameplayTest'
+.\dev.ps1 test --offline --console=plain --tests '*CommanderCoverageTest' --tests '*CommanderEvaluationTest' --tests '*EvaluationAttributionTest' --tests '*NativeGameplayTest' --tests '*CommanderSacrificeConversionTest'
 node docs/evidence/model-c/summarize-krenko-transfer.cjs build/test-results/test/TEST-dev.mtg.assistant.scenarios.CommanderCoverageTest.xml docs/evidence/model-c/krenko-transfer-receipt.json
 ```
 

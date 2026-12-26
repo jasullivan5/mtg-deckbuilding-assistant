@@ -54,13 +54,14 @@ class CommanderCoverageTest : FunSpec({
                         if (ledger.commitments.any { it.stackId == batch.evidence.resolutionId && it.tapped })
                             verifiedCountedProduction = true
                     }
-                    if (ledger.uses.any { it.kind == "COMBAT" }) linkedCombat = true
+                    if (ledger.uses.any { it.kind == "COMBAT" &&
+                        it.token.entityId in ledger.inheritedBirths[it.birth]?.tokens.orEmpty() }) linkedCombat = true
                 }
                 earlier = report
                 Files.delete(output)
             }
             check(verifiedCountedProduction) { "A submitted tap activation must link to its native battlefield count and production." }
-            check(linkedCombat) { "A branch must link a native combat hit to a token produced in its observed history." }
+            check(linkedCombat) { "A branch must link a native combat hit to the exact inherited token birth." }
         } finally {
             Files.deleteIfExists(output)
             Files.deleteIfExists(input)

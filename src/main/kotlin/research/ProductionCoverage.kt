@@ -17,6 +17,7 @@ import com.wingedsheep.sdk.scripting.references.Player
 import com.wingedsheep.sdk.scripting.values.Aggregation
 import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.discovery.Verdict
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
 internal data class ProductionChoice(val family: String, val choices: List<CoverageChoice>)
@@ -91,14 +92,19 @@ internal data class ProducedTokenUse(val at: Int, val birth: Int, val token: Obj
 @Serializable
 internal data class ProductionReceipt(val offeredWindows: Map<String, Int>,
     val commitments: List<ProductionCommitment>, val batches: List<ProductionBatch>, val uses: List<ProducedTokenUse>,
-    val establishedFromCommand: List<Int>, val unresolvedActivations: List<EntityId>, val opposingCombatDamage: Int)
+    val establishedFromCommand: List<Int>, val unresolvedActivations: List<EntityId>, val opposingCombatDamage: Int,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val inheritedBirths: Map<Int, Realization> = emptyMap())
 
-internal class ProductionObservation(private val focal: EntityId, private val scope: ProductionCoverage) {
+internal data class ProductionOrigin(val entries: List<TokenEntry>, val evidence: Map<Int, Realization>)
+
+internal class ProductionObservation(private val focal: EntityId, private val scope: ProductionCoverage,
+    private val origin: ProductionOrigin? = null) {
     private val offered = sortedMapOf<String, Int>()
     private val commitments = mutableListOf<ProductionCommitment>()
     private val batches = mutableListOf<ProductionBatch>()
     private val uses = mutableListOf<ProducedTokenUse>()
     private val births = mutableMapOf<ObjectRef, Int>()
+    private val inherited = origin?.entries.orEmpty().associate { it.ref to it.submission }
     private val commandCasts = mutableSetOf<EntityId>()
     private val commandEntries = mutableListOf<Int>()
     private val openActivations = mutableSetOf<EntityId>()
@@ -164,7 +170,7 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
         for (event in row.events.filterIsInstance<AttackersDeclaredEvent>().filter { it.attackingPlayerId == focal }) {
             for (attacker in event.attackers) {
                 val visit = before.objectRef(attacker) ?: continue
-                val birth = births[visit] ?: continue
+                val birth = births[visit] ?: inherited[visit] ?: continue
                 uses += ProducedTokenUse(at, birth, visit, "ATTACK", 1)
             }
         }
@@ -176,5 +182,12 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
 
     fun produced(ref: ObjectRef?) = ref in births
 
-    fun result() = ProductionReceipt(offered, commitments, batches, uses, commandEntries, openActivations.toList(), combat)
+    fun snapshot(state: GameState, attribution: EvaluationAttribution): ProductionOrigin {
+        val entries = attribution.currentTokenEntries(state)
+        val submissions = entries.map { it.submission }.toSet()
+        return ProductionOrigin(entries, batches.map { it.evidence }.filter { it.submission in submissions }.associateBy { it.submission })
+    }
+
+    fun result() = ProductionReceipt(offered, commitments, batches, uses, commandEntries, openActivations.toList(), combat,
+        origin?.evidence.orEmpty())
 }
