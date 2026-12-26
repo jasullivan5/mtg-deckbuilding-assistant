@@ -26,7 +26,11 @@ private data class EstablishmentGame(val deck: String, val condition: Evaluation
 private data class EstablishmentPath(val label: String, val seed: Long, val startsAfter: Int,
     val attempts: Int, val stop: String, val failure: String?, val digest: String, val actions: List<GameAction>,
     val slotAtEnd: Zone?, val slotPower: Int?, val life: List<Int>, val events: Map<String, Int>,
-    val supportingEpisodes: List<SacrificeOpportunity>)
+    val supportingEpisodes: List<SacrificeOpportunity>, val slotObjectives: List<Realization>,
+    val slotMoves: List<EstablishmentMove>)
+
+@Serializable
+private data class EstablishmentMove(val at: Int, val from: Zone?, val to: Zone, val sacrificed: Boolean)
 
 @Serializable
 private data class EstablishmentResult(val deck: String, val condition: EvaluationPressure, val seed: Long,
@@ -143,6 +147,8 @@ private fun establish(runner: NativeGameplay, game: GameplayRequest, root: Estab
         val tracking = SacrificeConversionObserver(focal, scope)
         val attribution = EvaluationAttribution(focal, opponent, matches)
         val counts = sortedMapOf<String, Int>()
+        val slotObjectives = mutableListOf<Realization>()
+        val slotMoves = mutableListOf<EstablishmentMove>()
         if (first is ActivateAbility) tracking.offers(from.submissions + 1, from.state,
             runner.rootOffers(start.copy(state = from.state)), runner, verifyOpening = false)
         val limit = minOf(fork.submissions + depth, game.actions - 1)
@@ -157,16 +163,19 @@ private fun establish(runner: NativeGameplay, game: GameplayRequest, root: Estab
             },
             observeTransaction = { row, before, after ->
                 attribution.observe(fork.submissions, row, before, after)
-                tracking.observe(fork.submissions, row, before, after, attribution.realizedAt(fork.submissions))
+                val realized = attribution.realizedAt(fork.submissions)
+                tracking.observe(fork.submissions, row, before, after, realized)
+                slotObjectives += realized.filter { it.sourceId == root.slot }
                 val cast = row.submission as? CastSpell
                 if (cast.isSlot(root.slot)) {
                     counts.count(if (row.outcome is Outcome.Rejected) "SLOT_CAST_REJECTED" else "SLOT_CAST_ACCEPTED")
                     val paid = row.events.filterIsInstance<ManaSpentEvent>().filter { it.playerId == focal }.sumOf { it.total }
                     if (paid > 0) counts["SLOT_CAST_MANA"] = paid
                 }
-                for (event in row.events.filterIsInstance<ZoneChangeEvent>()) {
-                    if (event.entityId == root.slot && event.toZone == Zone.BATTLEFIELD) counts.count("SLOT_ENTERED")
-                    if (event.entityId == root.slot && event.isBattlefieldDeparture) counts.count("SLOT_LEFT")
+                for (event in row.events.filterIsInstance<ZoneChangeEvent>().filter { it.entityId == root.slot }) {
+                    slotMoves += EstablishmentMove(fork.submissions, event.fromZone, event.toZone, event.wasSacrificed)
+                    if (event.toZone == Zone.BATTLEFIELD) counts.count("SLOT_ENTERED")
+                    if (event.isBattlefieldDeparture) counts.count("SLOT_LEFT")
                 }
             })
         val episode = tracking.result(fork.submissions)
@@ -176,7 +185,7 @@ private fun establish(runner: NativeGameplay, game: GameplayRequest, root: Estab
         val end = result.state
         return EstablishmentPath(label, suffix, from.submissions, rows.size, result.stop, result.failure, stateDigest(end),
             rows, end.logicalZone(root.slot)?.zoneType, end.projectedState.getPower(root.slot),
-            start.players.map(end::life), counts, supporting)
+            start.players.map(end::life), counts, supporting, slotObjectives, slotMoves)
     }
 
     val mark = System.nanoTime()
