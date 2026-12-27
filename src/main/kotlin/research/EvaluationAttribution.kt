@@ -195,8 +195,9 @@ internal class EvaluationAttribution(
         rows.asReversed().takeWhile { it.submission == submission }
     }
 
-    fun result(): Map<EvaluationObjective, ObjectiveObservation> = matches.keys.associateWith { objective ->
-        val receipts = observations[objective].orEmpty()
+    fun result(window: IntRange? = null): Map<EvaluationObjective, ObjectiveObservation> = matches.keys.associateWith { objective ->
+        val observed = observations[objective].orEmpty()
+        val receipts = if (window == null) observed else observed.filter { it.submission in window }
         val bound = receipts.filter { it.evidence != AttributionEvidence.OBSERVATION_ONLY }
         val examples = receipts.sortedByDescending {
             when {

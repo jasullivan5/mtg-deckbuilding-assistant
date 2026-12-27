@@ -37,7 +37,6 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
             focusPackages.values.all { it.size in 2..5 && it.distinct().size == it.size }) {
             "Supply two to five distinct cards per package, or one card through focusCards."
         }
-        require((focusCards.isEmpty() && focusPackages.isEmpty()) || dependency) { "Opportunity-centered coverage requires dependency observations." }
     }
 }
 
@@ -62,7 +61,8 @@ internal data class CoveragePath(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val prefixTurn: Int? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val endTurn: Int? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val failedSource: String? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val rejectedSubmissions: List<RejectedSubmission> = emptyList()
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val rejectedSubmissions: List<RejectedSubmission> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val matchedWindow: MatchedBranchWindow? = null
 )
 
 @Serializable
@@ -96,7 +96,7 @@ private fun targetName(state: GameState, focal: EntityId, choice: ChosenTarget):
 }
 
 /** Used in all arms. Exact episode receipts are retained for the conditional paths. */
-internal class CoverageObservation(private val focal: EntityId) {
+internal class CoverageObservation(private val focal: EntityId, private val tracked: Set<String> = emptySet()) {
     private val casting = mutableSetOf<EntityId>()
     val established = linkedSetOf<ObjectRef>()
     var paidDeath: Pair<ObjectRef, ObjectRef>? = null
@@ -107,7 +107,20 @@ internal class CoverageObservation(private val focal: EntityId) {
     private var mana = 0
     private var sacrifices = 0
 
-    fun offers(state: GameState, offers: List<LegalAction>, quotes: List<SacrificeQuote>) {
+    private val milestones = linkedMapOf<Pair<String, CapabilityStage>, CapabilityObservation>()
+    private val trackedCasts = mutableSetOf<EntityId>()
+    val capabilities get() = milestones.values.toList()
+
+    private fun mark(card: String, stage: CapabilityStage, at: Int, turn: Int) {
+        if (card in tracked) milestones.putIfAbsent(card to stage, CapabilityObservation(card, stage, at, turn))
+    }
+
+    fun offers(at: Int, state: GameState, offers: List<LegalAction>, quotes: List<SacrificeQuote>) {
+        if (tracked.isNotEmpty()) {
+            for (id in state.getHand(focal)) mark(state.cardName(id), CapabilityStage.HAND, at, state.turnNumber)
+            for (cast in plainCasts(state, offers, setOf(Zone.HAND, Zone.COMMAND)))
+                mark(state.cardName(cast.cardId), CapabilityStage.PLAIN_CAST_OFFER, at, state.turnNumber)
+        }
         for (id in state.getHand(focal)) {
             if (state.getEntity(id)?.get<CardComponent>()?.typeLine?.cardTypes?.any { it.isPermanent } == true)
                 keys += "IN_HAND/${state.cardName(id)}"
@@ -124,6 +137,16 @@ internal class CoverageObservation(private val focal: EntityId) {
             rejected += RejectedSubmission(at, row.candidate, row.outcome.reason.toString())
             return
         }
+        if (tracked.isNotEmpty()) for (event in row.events) when (event) {
+            is SpellCastEvent -> if (event.casterId == focal && event.cardName in tracked) {
+                trackedCasts += event.spellEntityId
+                mark(event.cardName, CapabilityStage.CAST, at, row.turn)
+            }
+            is AbilityActivatedEvent -> if (event.controllerId == focal) mark(event.sourceName, CapabilityStage.ACTIVATED, at, row.turn)
+            is AttackersDeclaredEvent -> if (event.attackingPlayerId == focal) for (id in event.attackers)
+                mark(before.cardName(id), CapabilityStage.ATTACKED, at, row.turn)
+            else -> Unit
+        }
         val cast = row.submission as? CastSpell
         if (cast?.playerId == focal && row.events.any { it is SpellCastEvent && it.spellEntityId == cast.cardId }) {
             casting += cast.cardId
@@ -133,6 +156,9 @@ internal class CoverageObservation(private val focal: EntityId) {
         if (activation?.playerId == focal && activation.targets.isNotEmpty())
             targets[at] = activation.targets.joinToString(",") { targetName(before, focal, it) }
         for (move in row.events.filterIsInstance<ZoneChangeEvent>()) {
+            if (move.fromZone == Zone.STACK && trackedCasts.remove(move.entityId) && move.toZone == Zone.BATTLEFIELD &&
+                after.projectedState.getController(move.entityId) == focal)
+                mark(move.entityName, CapabilityStage.ESTABLISHED, at, row.turn)
             if (move.fromZone == Zone.STACK && casting.remove(move.entityId) && move.toZone == Zone.BATTLEFIELD &&
                 after.projectedState.getController(move.entityId) == focal) {
                 keys += "ESTABLISHED/${move.entityName}"
@@ -154,7 +180,8 @@ internal class CoverageObservation(private val focal: EntityId) {
     fun finish(seed: Long, policy: Long, suffix: Long?, family: String?, prefix: Int, prefixDigest: String?,
         path: Trajectory, conversion: SacrificeConversion, attribution: Map<EvaluationObjective, ObjectiveObservation>,
         opening: String? = null, sharedActions: List<GameAction> = emptyList(),
-        production: ProductionReceipt? = null, prefixTurn: Int? = null): CoveragePath {
+        production: ProductionReceipt? = null, prefixTurn: Int? = null, matchedWindow: MatchedBranchWindow? = null,
+        endpoint: WindowResources? = null, recordTurn: Boolean = false): CoveragePath {
         val paid = conversion.instances.filter { it.selectedAt != null }
         for (episode in conversion.instances) {
             val pair = "${episode.sourceName}|${episode.payerName}"
@@ -184,9 +211,9 @@ internal class CoverageObservation(private val focal: EntityId) {
             }
         } else null
         return CoveragePath(seed, policy, suffix, family, prefix, prefixDigest, actions.size, path.stop, path.failure,
-            stateDigest(path.state), keys.toSet(), mana, sacrifices,
+            stateDigest(path.state), keys.toSet(), endpoint?.manaSpent ?: mana, endpoint?.sacrifices ?: sacrifices,
             if (family != null) actions else emptyList(), if (family != null) paid else emptyList(), opening, sharedActions, production,
-            prefixTurn, path.state.turnNumber.takeIf { production?.timing != null }, failedSource, rejected)
+            prefixTurn, path.state.turnNumber.takeIf { recordTurn || production?.timing != null }, failedSource, rejected, matchedWindow)
     }
 }
 
@@ -208,7 +235,7 @@ private class CoverageTrail(private val runner: NativeGameplay, start: Start, sc
     fun offers(at: Int, state: GameState, offers: List<LegalAction>): List<ProductionChoice> {
         val mark = System.nanoTime()
         conversion.offers(at, state, offers, runner, verifyOpening = false)
-        if (state.priorityPlayerId == focal) observation.offers(state, offers, sacrificeQuotes(state, offers, focal))
+        if (state.priorityPlayerId == focal) observation.offers(at - 1, state, offers, sacrificeQuotes(state, offers, focal))
         val productionChoices = if (state.priorityPlayerId == focal) production?.offers(at - 1, state, offers).orEmpty() else emptyList()
         time(System.nanoTime() - mark)
         return productionChoices
@@ -248,7 +275,8 @@ private class CoverageLane(val root: CoverageRoot, val choice: CoverageChoice, v
 internal class CommanderCoverage(
     private val request: CommanderEvaluationRequest, private val game: GameplayRequest, private val runner: NativeGameplay,
     private val scope: SacrificeRelationships, private val matches: Map<EvaluationObjective, Set<String>>,
-    private val productionScope: ProductionCoverage?, private val disruptionPressure: CommanderPressure? = null
+    private val productionScope: ProductionCoverage?, private val disruptionPressure: CommanderPressure? = null,
+    private val focusedCards: Set<String> = emptySet()
 ) {
     private val config = checkNotNull(request.coverage)
     private val random = Random(request.policySeed xor 719_363L)
@@ -310,7 +338,15 @@ internal class CommanderCoverage(
                 record.representative = root(family, choices)
             }
         }
-        for (option in productionChoices) {
+        val focalCasts = if (productionScope == null && focusedCards.isNotEmpty()) {
+            val casts = plainCasts(state, offers).filterNot { it.castFaceDown }
+            casts.filter { state.cardName(it.cardId) in focusedCards }.distinctBy { it.cardId }.map { cast ->
+                val alternatives = listOfNotNull(cast, casts.firstOrNull { it.cardId != cast.cardId })
+                    .map { CoverageChoice(state.cardName(it.cardId), it) }
+                ProductionChoice("FOCAL_CAST", alternatives + CoverageChoice("pass", PassPriority(focal)))
+            }
+        } else emptyList()
+        for (option in productionChoices + focalCasts) {
             if (state.turnNumber < 4 && option.family !in setOf("COMPLEMENT_CAST", "FOCAL_CAST", "FOCAL_ATTACK")) continue
             admit(option.family, option.signature(), option.choices)
             if (option.family == "COMPLEMENT_CAST" || (config.dependency && option.family in setOf("PRODUCER_CAST", "PAYOFF_CAST")))
@@ -540,11 +576,27 @@ internal class CommanderCoverage(
                 replay.getOrPut(root.seed) { lane.root.checkpoint.start to mutableListOf() }.second
                     .add(NativeReplayWitness(path, prefix, boundary))
                 unsharedReplayAttempts += path.steps.count { it.submission != null }
+                val conversion = lane.trail.conversion.result(lane.checkpoint.submissions)
+                val suffixRows = if (request.comparative) path.steps.filter { it.submission != null }.drop(prefix) else emptyList()
+                val siblings = if (request.comparative) lanes.filter { it.root === lane.root && it.result != null } else emptyList()
+                val matchedWindow = if (siblings.size >= 2) {
+                    val common = siblings.minOf { it.depth }
+                    val window = (prefix + 1)..(prefix + common)
+                    val rows = suffixRows.take(common)
+                    check(rows.size == common)
+                    MatchedBranchWindow(prefix, window.last, siblings.size, lane.root.choices.size,
+                        windowResources(lane.trail.focal, rows), lane.trail.effect.result(window),
+                        rows.flatMap(StepRecord::events).filterIsInstance<PlayerLostEvent>().associate {
+                            (if (it.playerId == lane.trail.focal) "focal" else "opponent") to it.reason.name
+                        }, conversion.instances.flatMap { it.objectiveEvents }.filter { it.at in window }.distinct())
+                } else null
                 branches += lane.trail.observation.finish(root.seed, policy, suffix, lane.root.family, prefix,
-                    boundary, path, lane.trail.conversion.result(lane.checkpoint.submissions),
+                    boundary, path, conversion,
                     lane.trail.effect.result(), lane.choice.source,
                     lane.root.checkpoint.records.drop(root.checkpoint.submissions).mapNotNull(StepRecord::submission),
-                    lane.trail.production?.result(path.state), lane.root.checkpoint.state.turnNumber.takeIf { config.producerTiming })
+                    lane.trail.production?.result(path.state), lane.root.checkpoint.state.turnNumber.takeIf { config.producerTiming || request.comparative },
+                    matchedWindow, if (request.comparative) windowResources(lane.trail.focal, suffixRows) else null,
+                    recordTurn = request.comparative)
             }
             progress += CoverageSlice("BRANCH", branches.size, broadWork + branchMetrics.submitted,
                 broadNs - broadReplayNs + System.nanoTime() - started)
