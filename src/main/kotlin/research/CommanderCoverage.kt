@@ -23,7 +23,9 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
     @EncodeDefault(EncodeDefault.Mode.NEVER) val producerTiming: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val disruption: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val dependency: Boolean = false,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusCards: Map<String, String> = emptyMap()) {
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusCards: Map<String, String> = emptyMap(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusPackages: Map<String, List<String>> = emptyMap()) {
+    fun focused(deck: String) = focusPackages[deck]?.toSet() ?: setOfNotNull(focusCards[deck])
     init {
         require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
             "Coverage requires 2–24 roots and a cell budget from 48 submissions per root through 6000 total."
@@ -31,7 +33,11 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
         require(!producerTiming || production) { "Producer timing requires production coverage." }
         require(!disruption || producerTiming) { "Disruption coverage requires producer timing." }
         require(!dependency || producerTiming) { "Dependency coverage requires producer timing." }
-        require(focusCards.isEmpty() || dependency) { "Opportunity-centered coverage requires dependency observations." }
+        require(focusCards.keys.intersect(focusPackages.keys).isEmpty() &&
+            focusPackages.values.all { it.size in 2..5 && it.distinct().size == it.size }) {
+            "Supply two to five distinct cards per package, or one card through focusCards."
+        }
+        require((focusCards.isEmpty() && focusPackages.isEmpty()) || dependency) { "Opportunity-centered coverage requires dependency observations." }
     }
 }
 
@@ -258,8 +264,8 @@ internal class CommanderCoverage(
     private var broadObservationNs = 0L
     private var diagnosticNs = 0L
 
-    private fun admit(seed: Long, family: String, signature: String, root: () -> CoverageRoot) {
-        val key = seed to family
+    private fun admit(seed: Long, family: String, signature: String, focalCard: String? = null, root: () -> CoverageRoot) {
+        val key = seed to listOfNotNull(family, focalCard).joinToString("/")
         val unique = contexts.getOrPut(key) { linkedSetOf() }
         if (unique.size >= 64 || !unique.add(signature)) return
         discovery.count(family)
@@ -295,7 +301,8 @@ internal class CommanderCoverage(
         fun root(family: String, choices: List<CoverageChoice>) =
             CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), choices, offers, origin())
         fun admit(family: String, signature: String, proposed: List<CoverageChoice>) {
-            admit(seed, family, signature) { root(family, proposed) }
+            val card = proposed.first().source.takeIf { family.startsWith("FOCAL_") && config.focusPackages.isNotEmpty() }
+            admit(seed, family, signature, card) { root(family, proposed) }
         }
         fun reserve(family: String, choices: List<CoverageChoice>) {
             val record = exposure.getOrPut(family to choices.first().source, ::EstablishmentExposure)
@@ -365,9 +372,13 @@ internal class CommanderCoverage(
         }
         val grouped = if (coveredFamilies.isNotEmpty()) families.entries.sortedByDescending { it.key in coveredFamilies }
             .map { it.value } else families.values
-        val focused = families.filterKeys { it in setOf("FOCAL_CAST", "FOCAL_ATTACK") }
-            .values.map { it.shuffled(random).iterator() }
-        val selected = grouped.map { it.shuffled(random).iterator() }
+        val focusFamilies = setOf("FOCAL_CAST", "FOCAL_ATTACK")
+        val focused = families.filterKeys { it in focusFamilies }.values.flatten()
+            .groupBy { it.family to it.choices.first().source }.values.map { it.shuffled(random).iterator() }
+        val general = if (config.focusPackages.isEmpty()) grouped else grouped.map { group ->
+            group.filter { it.family !in focusFamilies }
+        }
+        val selected = general.map { it.shuffled(random).iterator() }
         val chosen = buildList {
             val distinct = mutableSetOf<Triple<Long, Int, Pair<String, String>>>()
             fun admit(root: CoverageRoot) {
@@ -375,8 +386,9 @@ internal class CommanderCoverage(
                 if (size < rootCap && distinct.add(identity)) add(root)
             }
             // Draw from distinct game/family opportunities without changing ordinary proposals.
-            while (size < rootCap && focused.any { it.hasNext() }) {
-                for (group in focused) if (size < rootCap && group.hasNext()) admit(group.next())
+            val focusCap = if (config.focusPackages.isEmpty()) rootCap else rootCap - maxOf(1, rootCap / 4)
+            while (size < focusCap && focused.any { it.hasNext() }) {
+                for (group in focused) if (size < focusCap && group.hasNext()) admit(group.next())
             }
             // Reserve part of the budget for less frequently offered sources in each establishment family.
             val rare = exposure.values.mapNotNull { record -> record.representative?.let { it to record.seeds.size } }
