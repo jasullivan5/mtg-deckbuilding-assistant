@@ -141,7 +141,7 @@ class CommanderEvaluationTest : FunSpec({
         val runner = commanderGameplay(request, services, CommanderPressure(condition, services), nativeManaPayment = true)
         val start = runner.start(771011)
         val metrics = GameplayMetrics()
-        val checkpoint = runner.checkpoint(start, 781011, metrics, retain = true)
+        val checkpoint = runner.checkpoint(start, 781011, metrics, retain = true, branchable = true)
         val prefix = runner.advance(checkpoint, request.turns, Long.MAX_VALUE, metrics, checkpointAfterSubmissions = 853)
         prefix.stop shouldBe "DECISION_CHECKPOINT"
         val offer = services.legalActionEnumerator.enumerate(prefix.state, start.players.first()).single {
