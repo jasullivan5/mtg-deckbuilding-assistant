@@ -112,13 +112,14 @@ internal data class ProductionReceipt(val offeredWindows: Map<String, Int>,
     val commitments: List<ProductionCommitment>, val batches: List<ProductionBatch>, val uses: List<ProducedTokenUse>,
     val establishedFromCommand: List<Int>, val unresolvedActivations: List<EntityId>, val opposingCombatDamage: Int,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val inheritedBirths: Map<Int, Realization> = emptyMap(),
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val timing: ProductionTiming? = null)
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val timing: ProductionTiming? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val disruption: DisruptionReceipt? = null)
 
 internal data class ProductionOrigin(val entries: List<TokenEntry>, val evidence: Map<Int, Realization>,
-    val moments: List<CapabilityMoment> = emptyList())
+    val moments: List<CapabilityMoment> = emptyList(), val disruption: DisruptionReceipt? = null)
 
 internal class ProductionObservation(private val focal: EntityId, private val scope: ProductionCoverage,
-    private val origin: ProductionOrigin? = null) {
+    private val origin: ProductionOrigin? = null, val disruption: CommanderDisruption? = null) {
     private val offered = sortedMapOf<String, Int>()
     private val commitments = mutableListOf<ProductionCommitment>()
     private val batches = mutableListOf<ProductionBatch>()
@@ -138,8 +139,11 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
         moments.putIfAbsent(moment.copy(at = 0, turn = if (perTurn) turn else 0), moment)
     }
 
-    fun offers(at: Int, state: GameState, offers: List<LegalAction>): List<ProductionChoice> =
-        scope.choices(state, offers, focal).also { choices ->
+    fun offers(at: Int, state: GameState, offers: List<LegalAction>): List<ProductionChoice> {
+        val native = scope.choices(state, offers, focal)
+        val base = disruption?.development(native) ?: native
+        val response = disruption?.alternatives(state, offers, base)
+        return (base + listOfNotNull(response)).also { choices ->
             choices.map { "${it.family}/${it.choices.first().source}" }.distinct().forEach { offered.count(it) }
             if (scope.complements != null) {
                 val turn = state.turnNumber
@@ -150,7 +154,7 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
                 for ((family, alternatives) in choices) {
                     val primary = alternatives.first()
                     when (family) {
-                        "ESTABLISH_COMMAND", "COMPLEMENT_CAST" -> {
+                        "ESTABLISH_COMMAND", "RECOVER_COMMAND", "COMPLEMENT_CAST" -> {
                             val id = (primary.action as CastSpell).cardId
                             mark("OFFER", primary.source, at, turn, state.objectRef(id))
                         }
@@ -165,8 +169,10 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
                 }
             }
         }
+    }
 
     fun observe(at: Int, row: StepRecord, before: GameState, after: GameState, attribution: EvaluationAttribution) {
+        disruption?.observe(at, row, before, after, attribution)
         val moves = row.events.filterIsInstance<ZoneChangeEvent>()
         val timingTurn = row.turn.takeIf { scope.complements != null }
         val activation = row.submission as? ActivateAbility
@@ -252,12 +258,12 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
         val entries = attribution.currentTokenEntries(state)
         val submissions = entries.map { it.submission }.toSet()
         return ProductionOrigin(entries, batches.map { it.evidence }.filter { it.submission in submissions }.associateBy { it.submission },
-            moments.values.toList())
+            moments.values.toList(), disruption?.evidence)
     }
 
     fun result(state: GameState) = ProductionReceipt(offered, commitments, batches, uses, commandEntries, openActivations.toList(), combat,
         origin?.evidence.orEmpty(), scope.complements?.let {
             ProductionTiming(moments.values.toList(), origin?.moments.orEmpty(),
                 (births.keys + inherited.keys).count(state::isCurrentObject))
-        })
+        }, disruption?.evidence)
 }
