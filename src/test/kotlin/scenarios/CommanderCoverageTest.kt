@@ -7,6 +7,7 @@ import dev.mtg.assistant.research.CommanderEvaluationReport
 import dev.mtg.assistant.research.CommanderEvaluationRequest
 import dev.mtg.assistant.research.CoverageAllocation
 import dev.mtg.assistant.research.EvaluationPressure
+import dev.mtg.assistant.research.EvaluationObjective
 import dev.mtg.assistant.runCli
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -15,6 +16,43 @@ import java.nio.file.Path
 import kotlinx.serialization.json.Json
 
 class CommanderCoverageTest : FunSpec({
+    test("matched dependency study distinguishes Krenko and independent contributions") {
+        if (System.getenv("MODEL_C_CAPABILITY_DEPENDENCY") != "1") return@test
+        val fixture = Path.of(System.getProperty("assistant.projectRoot"),
+            "docs/evidence/model-c/krenko-dependency-request.json")
+        val request = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
+        val output = Files.createTempDirectory("commander-dependency").resolve("report.json")
+        val compact = Json(labNativeJson) { encodeDefaults = false }
+        try {
+            runCli(arrayOf("research", "commander-evaluate", "--request", fixture.toString(), "--output", output.toString()),
+                { Catalog() }, {}, { error(it) }) shouldBe 0
+            val report = labNativeJson.decodeFromString<CommanderEvaluationReport>(Files.readString(output))
+            println("DEPENDENCY_REPORT " + compact.encodeToString(report.copy(cells = report.cells.map { cell ->
+                cell.copy(games = cell.games.map { it.copy(replay = null) })
+            })))
+            val variant = request.decks.last().id
+            check(report.discovery.single { it.deck == variant && it.objective == EvaluationObjective.CREATURE_TOKENS }
+                .findings.any { it.card == "Squee, Dubious Monarch" && it.verdict == Verdict.MATCH })
+            for (cell in report.cells) {
+                val run = checkNotNull(cell.coverage)
+                cell.games.size shouldBe request.samples
+                run.matchedBroadReproduced shouldBe request.samples
+                run.referenceAttempts shouldBe run.broadAttempts + run.diagnosticAttempts + run.branchAttempts
+                run.reference.take(request.samples).map { it.production } shouldBe run.broad.map { it.production }
+                check(run.branchReplayAttempts < checkNotNull(run.costs).unsharedBranchReplayAttempts)
+                for (path in run.broad + run.branches + run.reference) {
+                    val production = checkNotNull(path.production)
+                    val ledger = checkNotNull(production.dependency)
+                    ledger.hits.filter { it.kind == "COMBAT" }.sumOf { it.amount } shouldBe production.opposingCombatDamage
+                    check(ledger.hits.all { it.tokenBirth == null || it.tokenBirth <= it.at })
+                }
+            }
+        } finally {
+            Files.deleteIfExists(output)
+            Files.deleteIfExists(output.parent)
+        }
+    }
+
     test("matched commander disruption compares native Bolt and its parked control") {
         if (System.getenv("MODEL_C_COMMANDER_RECOVERY") != "1") return@test
         val fixture = Path.of(System.getProperty("assistant.projectRoot"),

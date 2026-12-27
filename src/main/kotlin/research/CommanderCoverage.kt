@@ -21,13 +21,15 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
     val allocation: CoverageAllocation = CoverageAllocation.ADAPTIVE,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val production: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val producerTiming: Boolean = false,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val disruption: Boolean = false) {
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val disruption: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val dependency: Boolean = false) {
     init {
         require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
             "Coverage requires 2–24 roots and a cell budget from 48 submissions per root through 6000 total."
         }
         require(!producerTiming || production) { "Producer timing requires production coverage." }
         require(!disruption || producerTiming) { "Disruption coverage requires producer timing." }
+        require(!dependency || producerTiming) { "Dependency coverage requires producer timing." }
     }
 }
 
@@ -183,7 +185,8 @@ private class CoverageTrail(private val runner: NativeGameplay, start: Start, sc
     val conversion = SacrificeConversionObserver(focal, scope)
     val observation = CoverageObservation(focal)
     val production = productionScope?.let {
-        ProductionObservation(focal, it, origin, pressure?.let { CommanderDisruption(it, start, origin?.disruption) })
+        ProductionObservation(focal, it, origin, pressure?.let { CommanderDisruption(it, start, origin?.disruption) },
+            if (it.trackDependency) start.state.getZone(focal, Zone.COMMAND).singleOrNull() else null)
     }
 
     fun offers(at: Int, state: GameState, offers: List<LegalAction>): List<ProductionChoice> {
@@ -293,7 +296,8 @@ internal class CommanderCoverage(
         for (option in productionChoices) {
             if (state.turnNumber < 4 && option.family != "COMPLEMENT_CAST") continue
             admit(option.family, option.signature(), option.choices)
-            if (option.family == "COMPLEMENT_CAST") reserve(option.family, option.choices)
+            if (option.family == "COMPLEMENT_CAST" || (config.dependency && option.family in setOf("PRODUCER_CAST", "PAYOFF_CAST")))
+                reserve(option.family, option.choices)
         }
         val casts = if (state.stack.isNotEmpty() || state.turnNumber < 4) emptyList() else plainCasts(state, offers).filter {
             !it.castFaceDown && state.getEntity(it.cardId)?.get<CardComponent>()?.typeLine?.cardTypes?.any { t -> t.isPermanent } == true
@@ -345,8 +349,11 @@ internal class CommanderCoverage(
         val rootCap = if (breadthMode) (config.rootsPerCell + config.rootsPerCell / 2).coerceAtMost(config.branchSubmissions / 48)
             else config.rootsPerCell
         val families = roots.values.groupBy { it.family }
-        val disruptionFamilies = setOf("THREAT_RESPONSE", "EXPOSED_PRODUCER", "COMMAND_ROUTING", "RECOVER_COMMAND")
-        val grouped = if (config.disruption) families.entries.sortedByDescending { it.key in disruptionFamilies }
+        val coveredFamilies = buildSet {
+            if (config.disruption) addAll(listOf("THREAT_RESPONSE", "EXPOSED_PRODUCER", "COMMAND_ROUTING", "RECOVER_COMMAND"))
+            if (config.dependency) addAll(listOf("PRODUCER_CAST", "PRODUCER_ATTACK", "PAYOFF_CAST"))
+        }
+        val grouped = if (coveredFamilies.isNotEmpty()) families.entries.sortedByDescending { it.key in coveredFamilies }
             .map { it.value } else families.values
         val selected = grouped.map { it.shuffled(random).iterator() }
         val chosen = buildList {
@@ -443,6 +450,13 @@ internal class CommanderCoverage(
                                 if (newComplement) capture("COMMAND_AFTER_COMPLEMENT", state, choices)
                             }
                             "THREAT_RESPONSE", "EXPOSED_PRODUCER", "RECOVER_COMMAND" -> capture(family, state, choices)
+                            "PRODUCER_ATTACK" -> {
+                                val commit = choices.first().action as DeclareAttackers
+                                val retain = choices.last().action as DeclareAttackers
+                                val source = (commit.attackers.keys - retain.attackers.keys).single()
+                                if (state.objectRef(source) in lane.trail.observation.established)
+                                    capture("AFTER_PRODUCER_ATTACK", state, choices)
+                            }
                             "TOKEN_ATTACK" -> {
                                 val committed = choices.first().action as DeclareAttackers
                                 val retained = choices.last().action as DeclareAttackers
