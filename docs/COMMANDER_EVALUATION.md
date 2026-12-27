@@ -39,6 +39,8 @@ Set `"dependency": true` with producer timing to retain opponent contribution an
 
 Inside dependency coverage, set `"focusCards": {"deck-id": "Card Name"}` to reserve exploration for supported native cast and optional attack decisions involving the evaluated library card. This changes checkpoint allocation and leaves the ordinary proposal policy independent. Exact token-visit joins keep distinct production batches separate across continuations. The top-level `"nativeManaPayment": true` enables the bounded native mana-response completion and atomic rejection handling described in the [sampling reliability study](MODEL_C_COMMANDER_KRENKO_RELIABILITY.md). Set `"countedSelfZonePayment": true` to complete a supported fixed-count graveyard exile on a native self-zone cast offer.
 
+For a multi-card comparison, set `"focusPackages": {"deck-id": ["First Card", "Second Card"]}` inside dependency coverage. The evaluator samples distinct game, card and opportunity families, with part of the budget available for general exploration. See the [Krenko construction study](MODEL_C_COMMANDER_KRENKO_CONSTRUCTION.md).
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |
