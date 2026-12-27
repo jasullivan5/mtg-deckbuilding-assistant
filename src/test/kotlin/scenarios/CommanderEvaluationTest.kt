@@ -13,7 +13,6 @@ import com.wingedsheep.engine.core.ZoneChangeEvent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
-import com.wingedsheep.sdk.scripting.AdditionalCostPayment
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.explorer.labNativeJson
 import dev.mtg.assistant.research.*
@@ -155,15 +154,17 @@ class CommanderEvaluationTest : FunSpec({
         cost.costType shouldBe "ExileFromGraveyard"
         cost.exileMinCount shouldBe 4
         cost.exileMaxCount shouldBe 4
-        val ids = cost.validExileTargets.filterNot { it == action.cardId }.distinct().take(4)
+        val sampled = NativeSampling.action(prefix.state, offer, Random(77), countedSelfZonePayment = true).action as CastSpell
+        val ids = checkNotNull(sampled.additionalCostPayment).exiledCards
         ids.size shouldBe 4
+        ids.distinct().size shouldBe 4
+        check(action.cardId !in ids && ids.all { it in cost.validExileTargets })
         val unattached = runner.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
             firstSubmission = action, checkpointAfterSubmissions = 854)
         unattached.stop shouldBe "REJECTED"
         stateDigest(unattached.state) shouldBe stateDigest(prefix.state)
-        val paid = action.copy(additionalCostPayment = AdditionalCostPayment(exiledCards = ids))
         val verified = runner.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
-            firstSubmission = paid, checkpointAfterSubmissions = 854)
+            firstSubmission = sampled, checkpointAfterSubmissions = 854)
         val events = verified.steps.last().events
         val cast = events.filterIsInstance<SpellCastEvent>().single()
         cast.castFromZone shouldBe Zone.GRAVEYARD

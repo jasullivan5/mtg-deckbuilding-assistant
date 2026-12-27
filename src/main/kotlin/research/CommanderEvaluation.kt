@@ -39,6 +39,7 @@ internal data class CommanderEvaluationRequest(
     val replaysPerCell: Int = 1,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val nativeManaPayment: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val countedSelfZonePayment: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageRequest? = null
 ) {
     init {
@@ -140,11 +141,11 @@ internal fun commanderGameplayRequest(deck: EvaluationDeck, condition: Evaluatio
         variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
 
 internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure,
-    nativeManaPayment: Boolean = false) =
+    nativeManaPayment: Boolean = false, countedSelfZonePayment: Boolean = false) =
     NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
         experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
         graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true,
-        nativeManaPayment = nativeManaPayment)
+        nativeManaPayment = nativeManaPayment, countedSelfZonePayment = countedSelfZonePayment)
 
 internal data class CommanderOfferWindow(
     val deck: EvaluationDeck, val condition: EvaluationCondition, val seed: Long,
@@ -194,7 +195,8 @@ internal fun evaluateCommanderDecks(
             val key = deck to condition
             val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
-            val runner = commanderGameplay(gameplay.getValue(key), services, pressure, request.nativeManaPayment)
+            val runner = commanderGameplay(gameplay.getValue(key), services, pressure, request.nativeManaPayment,
+                request.countedSelfZonePayment)
             val productionScope = request.coverage?.takeIf { it.production }?.let { config ->
                 val findings = discovery.single { it.deck == deck.id && it.objective == EvaluationObjective.CREATURE_TOKENS }.findings
                 val complements = hasteDiscovery[deck.id]?.filter {
@@ -352,7 +354,8 @@ internal fun evaluateCommanderDecks(
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
         "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color" +
-            (if (request.nativeManaPayment) "/native-payment-and-atomic-deferral" else ""), request, discovery,
+            (if (request.nativeManaPayment) "/native-payment-and-atomic-deferral" else "") +
+            (if (request.countedSelfZonePayment) "/counted-self-zone" else ""), request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells, hasteDiscovery)
 }
 
