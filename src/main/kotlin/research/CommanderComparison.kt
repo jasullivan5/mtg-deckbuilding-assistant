@@ -103,8 +103,21 @@ private val completedStops = setOf("TERMINAL", "TURN_LIMIT", "ACTION_LIMIT")
 private fun EvaluatedGame.closed() = "opponent" in lossReasons
 private fun EvaluatedGame.complete() = stop in completedStops
 private fun Boolean.count() = if (this) 1 else 0
-private fun EvaluatedGame.resourceCounts() = mapOf("manaSpent" to manaSpent, "sacrifices" to controlledSacrifices,
-    "sacrificeMana" to sacrificeMana, "landsPlayed" to landsPlayed, "tokenCombatDamage" to createdTokenCombatDamage)
+private fun EvaluatedGame.resourceCounts() = buildMap {
+    put("manaSpent", manaSpent)
+    put("sacrifices", controlledSacrifices)
+    put("sacrificeMana", sacrificeMana)
+    put("landsPlayed", landsPlayed)
+    put("tokenCombatDamage", createdTokenCombatDamage)
+    objectives[EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT]?.counters?.let { counters ->
+        put("counterPlacementEvents", counters.events)
+        put("fixedPlacementTargetPrompts", counters.targetOpportunities.size)
+        put("counterDependentMana", counters.dependentMana.sumOf { it.amount })
+        put("focalCombatDamage", counters.combatDamage)
+        put("combatDamageFromCounteredCreatures", counters.combatDamageFromCounteredCreatures)
+        battlefieldPlusOneCounters?.let { put("battlefieldPlusOneCounters", it) }
+    }
+}
 
 internal fun binaryPairDifference(n: Int, rightOnly: Int, leftOnly: Int): BinaryPairDifference {
     if (n == 0) return BinaryPairDifference(0, 0, null, null)

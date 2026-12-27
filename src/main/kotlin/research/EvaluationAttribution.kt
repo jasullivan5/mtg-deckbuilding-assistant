@@ -16,16 +16,18 @@ import com.wingedsheep.sdk.scripting.effects.*
 import com.wingedsheep.sdk.scripting.references.Player
 import com.wingedsheep.sdk.scripting.targets.EffectTarget
 import dev.mtg.assistant.discovery.*
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
 @Serializable
 internal enum class EvaluationObjective {
-    CREATURE_TOKENS, OPPONENT_NONCOMBAT_DAMAGE, OPPONENT_EXPLICIT_LIFE_LOSS;
+    CREATURE_TOKENS, OPPONENT_NONCOMBAT_DAMAGE, OPPONENT_EXPLICIT_LIFE_LOSS, PLUS_ONE_COUNTER_PLACEMENT;
 
     fun configuration(): FocusedConfiguration = when (this) {
         CREATURE_TOKENS -> FocusedConfiguration.Tokens(CreatedTokenType.CREATURE, CreatedTokenSubtype.ANY)
         OPPONENT_NONCOMBAT_DAMAGE -> FocusedConfiguration.PlayerEvent(PlayerEventKind.DAMAGE)
         OPPONENT_EXPLICIT_LIFE_LOSS -> FocusedConfiguration.PlayerEvent(PlayerEventKind.LOSE_LIFE)
+        PLUS_ONE_COUNTER_PLACEMENT -> FocusedConfiguration.Counters(PlacementCounter.PLUS_ONE_PLUS_ONE, PlacementRecipient.CREATURE)
     }
 }
 
@@ -38,16 +40,18 @@ internal data class Realization(
     val source: String?, val sourceId: EntityId?, val resolutionId: EntityId?,
     val evidence: AttributionEvidence, val sourceCardHasStructuralMatch: Boolean?, val nativeEffect: String?,
     val tokens: List<EntityId> = emptyList(), val linkedProductionAt: Int? = null,
-    val linkedToken: ObjectRef? = null, val onOpponentLossTransaction: Boolean = false
+    val linkedToken: ObjectRef? = null, val onOpponentLossTransaction: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val placement: PlacementReceipt? = null
 )
 
 @Serializable
 internal data class ObjectiveObservation(
     val observed: Int, val attributed: Int, val inferred: Int, val sourceOnly: Int, val linkedFromTokenProduction: Int,
-    val sources: Map<String, Int>, val examples: List<Realization>, val omittedExamples: Int
+    val sources: Map<String, Int>, val examples: List<Realization>, val omittedExamples: Int,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val counters: CounterEvaluation? = null
 )
 
-private data class Resolution(
+internal data class Resolution(
     val sourceId: EntityId, val id: EntityId, val name: String, val controller: EntityId,
     val effect: Effect?, val triggerObject: ObjectRef? = null
 )
@@ -58,8 +62,11 @@ internal data class ObservedTokenHit(val token: ObjectRef, val birth: Int, val d
 internal class EvaluationAttribution(
     private val focal: EntityId, private val opponent: EntityId,
     private val matches: Map<EvaluationObjective, Set<String>>,
-    private val retainTokenHits: Boolean = false
+    private val retainTokenHits: Boolean = false,
+    services: EngineServices? = null
 ) {
+    private val counters = if (EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT in matches)
+        CounterEvaluationObserver(focal, opponent, checkNotNull(services)) else null
     private val entryTriggers = mutableSetOf<EntityId>()
     private val created = mutableMapOf<EntityId, TokenEntry>()
     private val observations = mutableMapOf<EvaluationObjective, MutableList<Realization>>()
@@ -103,15 +110,21 @@ internal class EvaluationAttribution(
 
         fun record(objective: EvaluationObjective, amount: Int, evidence: AttributionEvidence,
             sourceId: EntityId? = null, sourceName: String? = null, sourceResolution: Resolution? = null,
-            tokens: List<EntityId> = emptyList()) {
+            tokens: List<EntityId> = emptyList(), placement: PlacementReceipt? = null) {
             if (amount <= 0 || objective !in matches) return
             val triggerObject = sourceResolution?.triggerObject?.takeIf { sourceResolution.id in entryTriggers }
             val linkedAt = triggerObject?.let { created[it.entityId]?.takeIf { birth -> birth.ref == it }?.submission }
             observations.getOrPut(objective, ::mutableListOf).add(Realization(
                 objective, submission, row.turn, amount, sourceName, sourceId, sourceResolution?.id, evidence,
                 sourceName?.let { it in matches.getValue(objective) }, sourceResolution?.effect?.kind(), tokens,
-                linkedAt, triggerObject.takeIf { linkedAt != null }, closing
+                linkedAt, triggerObject.takeIf { linkedAt != null }, closing, placement
             ))
+        }
+
+        counters?.observe(submission, row, before, after, resolution) { placement, source ->
+            record(EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT, placement.event.amount,
+                if (source == null) AttributionEvidence.OBSERVATION_ONLY else AttributionEvidence.RESOLUTION_INFERENCE,
+                source?.sourceId, source?.name, source, placement = placement)
         }
 
         val controlChanges = events.filterIsInstance<ControlChangedEvent>().map { it.permanentId }.toSet()
@@ -202,6 +215,7 @@ internal class EvaluationAttribution(
         val examples = receipts.sortedByDescending {
             when {
                 it.onOpponentLossTransaction -> 3
+                it.placement?.modifier != null -> 2
                 it.linkedProductionAt != null -> 2
                 it.evidence != AttributionEvidence.OBSERVATION_ONLY -> 1
                 else -> 0
@@ -213,7 +227,8 @@ internal class EvaluationAttribution(
             bound.filter { it.evidence == AttributionEvidence.SOURCE_ONLY }.sumOf { it.amount },
             bound.filter { it.linkedProductionAt != null }.sumOf { it.amount },
             bound.groupBy { it.source ?: checkNotNull(it.sourceId).value }.mapValues { (_, rows) -> rows.sumOf { it.amount } },
-            examples, receipts.size - examples.size)
+            examples, receipts.size - examples.size,
+            if (objective == EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT) counters?.result(window, receipts) else null)
     }
 }
 

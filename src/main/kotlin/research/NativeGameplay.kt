@@ -257,7 +257,7 @@ internal class GameplayCheckpoint(
 }
 
 internal class NativeGameplay(
-    private val services: EngineServices,
+    internal val services: EngineServices,
     private val request: GameplayRequest,
     // Applied on every start, including when replay reconstructs the initial position.
     private val experimentalStart: ((Start) -> Start)? = null,
@@ -272,7 +272,8 @@ internal class NativeGameplay(
     private val countedEscape: Boolean = false,
     private val nativeManaColor: Boolean = false,
     private val nativeManaPayment: Boolean = false,
-    private val countedSelfZonePayment: Boolean = false
+    private val countedSelfZonePayment: Boolean = false,
+    private val twoTargetPrompts: Boolean = false
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -409,7 +410,8 @@ internal class NativeGameplay(
                     assignments = choices
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
-                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions, nativeManaColor, nativeManaPayment)
+                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions,
+                    nativeManaColor, nativeManaPayment, twoTargetPrompts && state.counterTargetPrompt(decision.playerId) != null)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()

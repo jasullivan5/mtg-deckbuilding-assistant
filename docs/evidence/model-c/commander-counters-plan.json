@@ -1,0 +1,34 @@
+{
+  "commander": "Rishkar, Peema Renegade",
+  "forests": 40,
+  "shared": [
+    "Quirion Beastcaller", "Oran-Rief Ooze", "Renata, Called to the Hunt", "Ivy Lane Denizen",
+    "Bond Beetle", "Pridemalkin", "Servant of the Scale", "Crowned Ceratok",
+    "Pelt Collector", "Experiment One", "Bristly Bill, Spine Sower", "Incubation Druid",
+    "Llanowar Elves", "Elvish Mystic", "Fyndhorn Elves", "Arbor Elf",
+    "Sakura-Tribe Elder", "Paradise Druid", "Elvish Visionary", "Wall of Blossoms",
+    "Elvish Rejuvenator", "Reclamation Sage", "Wood Elves", "Farhaven Elf",
+    "Llanowar Visionary", "Garruk's Companion", "Runeclaw Bear", "Rumbling Baloth",
+    "Centaur Courser", "Nessian Courser", "Baloth Gorger", "Colossal Dreadmaw",
+    "Grazing Whiptail", "Thrashing Brontodon", "Krosan Tusker", "Generous Ent",
+    "Larger Than Life", "Giant Growth", "Titanic Growth", "Overrun",
+    "Nature's Claim", "Naturalize", "Return to Nature", "Wilt",
+    "Cultivate", "Kodama's Reach", "Rampant Growth", "Nature's Lore",
+    "Explore", "Harmonize", "Hunter's Insight", "Return of the Wildspeaker",
+    "Fertilid", "Kraul Harpooner", "Scavenging Ooze", "Barkhide Troll"
+  ],
+  "packages": {
+    "direct": ["Ironshell Beetle", "Duskshell Crawler", "Ridgescale Tusker"],
+    "amplification": ["Hardened Scales", "Branching Evolution", "Doubling Season"]
+  },
+  "seeds": [839000, 840000],
+  "policyOffset": 10000,
+  "samples": 12,
+  "turns": 30,
+  "actions": 1200,
+  "secondsPerCell": 60,
+  "replaysPerCell": 1,
+  "conditions": [{"pressure": "UNOPPOSED"}, {"pressure": "COMMANDER_BOLT", "earliestTurn": 6}],
+  "coverage": {"rootsPerCell": 8, "branchSubmissions": 1152},
+  "stop": "Run both fixed batches and retain every stop. Branches and equal-work reference starts remain outside the paired ordinary population."
+}

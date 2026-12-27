@@ -139,7 +139,8 @@ internal object NativeSampling {
     }
 
     fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12,
-        optionDecisions: Boolean = false, nativeManaColor: Boolean = false, nativeManaPayment: Boolean = false): Proposal {
+        optionDecisions: Boolean = false, nativeManaColor: Boolean = false, nativeManaPayment: Boolean = false,
+        twoTargetPrompts: Boolean = false): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
@@ -177,13 +178,26 @@ internal object NativeSampling {
                 choose(selections) { CardsSelectedResponse(decision.id, it) }
             }
             is YesNoDecision -> choose(listOf(false, true)) { YesNoResponse(decision.id, it) }
-            is ChooseTargetsDecision -> choose(targetResponses(decision)) { it }
+            is ChooseTargetsDecision -> choose(targetResponses(decision, twoTargetPrompts)) { it }
             else -> Proposal(null)
         }
     }
 
-    fun targetResponses(decision: ChooseTargetsDecision): List<TargetsResponse> {
+    fun targetResponses(decision: ChooseTargetsDecision, twoTargetPrompts: Boolean = false): List<TargetsResponse> {
         val requirement = decision.targetRequirements.singleOrNull() ?: return emptyList()
+        if (twoTargetPrompts && requirement.maxTargets == 2) {
+            if (requirement.minTargets !in 0..2 || requirement.totalCap != null || requirement.distinctCategories != null ||
+                requirement.sameOwner || requirement.sameNumericProperty != null || requirement.selectionGroups != null ||
+                requirement.exclusiveGroups != null || requirement.differentNames || requirement.differentControllers ||
+                requirement.legalTargetsByPrefix != null) return emptyList()
+            val eligible = decision.legalTargets[requirement.index].orEmpty().distinct()
+            if (eligible.size > 64) return emptyList()
+            return buildList {
+                if (requirement.minTargets == 0) add(emptyList())
+                if (requirement.minTargets <= 1) eligible.forEach { add(listOf(it)) }
+                for (i in eligible.indices) for (j in i + 1 until eligible.size) add(listOf(eligible[i], eligible[j]))
+            }.map { TargetsResponse(decision.id, mapOf(requirement.index to it)) }
+        }
         if (requirement.maxTargets != 1 || requirement.minTargets !in 0..1 ||
             requirement.totalCap != null || requirement.distinctCategories != null
         ) return emptyList()

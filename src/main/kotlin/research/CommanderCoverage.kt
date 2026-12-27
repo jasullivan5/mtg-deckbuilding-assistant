@@ -222,7 +222,8 @@ private class CoverageTrail(private val runner: NativeGameplay, start: Start, sc
     pressure: CommanderPressure? = null,
     private val time: (Long) -> Unit) {
     val focal = start.players.first()
-    val effect = EvaluationAttribution(focal, start.players.last(), matches, retainTokenHits = productionScope != null).also {
+    val effect = EvaluationAttribution(focal, start.players.last(), matches, retainTokenHits = productionScope != null,
+        services = runner.services).also {
         if (origin != null) it.inheritTokenEntries(origin.entries)
     }
     val conversion = SacrificeConversionObserver(focal, scope)
@@ -279,6 +280,7 @@ internal class CommanderCoverage(
     private val focusedCards: Set<String> = emptySet()
 ) {
     private val config = checkNotNull(request.coverage)
+    private val counterStudy = EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT in matches
     private val random = Random(request.policySeed xor 719_363L)
     private val roots = linkedMapOf<Pair<Long, String>, CoverageRoot>()
     private val contexts = linkedMapOf<Pair<Long, String>, MutableSet<String>>()
@@ -310,6 +312,21 @@ internal class CommanderCoverage(
         discoveryNs += System.nanoTime() - mark
     }
 
+    fun considerCounterTargets(seed: Long, cursor: GameplayCheckpoint, state: GameState) {
+        if (cursor.submissions + 24 >= game.actions) return
+        val (decision, trigger) = state.counterTargetPrompt(cursor.start.players.first()) ?: return
+        val mark = System.nanoTime()
+        val responses = NativeSampling.targetResponses(decision, twoTargetPrompts = true)
+        val choices = responses.groupBy { it.selectedTargets.values.sumOf { targets -> targets.size } }
+            .map { (size, options) ->
+                CoverageChoice("$size targets", SubmitDecision(decision.playerId, options.first()))
+            }
+        if (choices.size >= 2) admit(seed, "COUNTER_TARGETS", "${trigger.sourceName}/${decision.id}") {
+            CoverageRoot("COUNTER_TARGETS", seed, cursor.capturePriority(state, seed, 0), choices)
+        }
+        discoveryNs += System.nanoTime() - mark
+    }
+
     private fun paymentChoices(state: GameState, focal: EntityId, quotes: List<SacrificeQuote>,
         first: SacrificeQuote): List<CoverageChoice> {
         val chosen = first.completions()
@@ -323,7 +340,7 @@ internal class CommanderCoverage(
     fun consider(seed: Long, cursor: GameplayCheckpoint, state: GameState, offers: List<LegalAction>,
         quotes: List<SacrificeQuote>, productionChoices: List<ProductionChoice>, origin: () -> ProductionOrigin?) {
         val focal = cursor.start.players.first()
-        if (state.priorityPlayerId != focal || (state.turnNumber < 4 && !config.producerTiming) ||
+        if (state.priorityPlayerId != focal || (state.turnNumber < 4 && !config.producerTiming && !counterStudy) ||
             cursor.submissions + 24 >= game.actions) return
         val mark = System.nanoTime()
         fun root(family: String, choices: List<CoverageChoice>) =
@@ -339,9 +356,15 @@ internal class CommanderCoverage(
             }
         }
         val focalCasts = if (productionScope == null && focusedCards.isNotEmpty()) {
-            val casts = plainCasts(state, offers).filterNot { it.castFaceDown }
+            val zones = if (counterStudy) setOf(Zone.HAND, Zone.COMMAND) else setOf(Zone.HAND)
+            val casts = plainCasts(state, offers, zones).filterNot { it.castFaceDown }
             casts.filter { state.cardName(it.cardId) in focusedCards }.distinctBy { it.cardId }.map { cast ->
-                val alternatives = listOfNotNull(cast, casts.firstOrNull { it.cardId != cast.cardId })
+                val other = casts.filter { it.cardId != cast.cardId }
+                val alternative = if (counterStudy)
+                    other.firstOrNull { state.cardName(it.cardId) in matches[EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT].orEmpty() }
+                        ?: other.firstOrNull()
+                else other.firstOrNull()
+                val alternatives = listOfNotNull(cast, alternative)
                     .map { CoverageChoice(state.cardName(it.cardId), it) }
                 ProductionChoice("FOCAL_CAST", alternatives + CoverageChoice("pass", PassPriority(focal)))
             }
@@ -351,6 +374,15 @@ internal class CommanderCoverage(
             admit(option.family, option.signature(), option.choices)
             if (option.family == "COMPLEMENT_CAST" || (config.dependency && option.family in setOf("PRODUCER_CAST", "PAYOFF_CAST")))
                 reserve(option.family, option.choices)
+        }
+        if (counterStudy && state.stack.isEmpty()) {
+            val activation = offers.asSequence().filter { it.isManaAbility && !it.requiresTargets &&
+                !it.requiresManaColorChoice && it.additionalCostInfo == null }.mapNotNull { it.action as? ActivateAbility }
+                .firstOrNull { state.counterManaGrant(it, runner.services) != null }
+            if (activation != null) {
+                val source = state.cardName(activation.sourceId)
+                admit("COUNTER_MANA", source, listOf(CoverageChoice(source, activation), CoverageChoice("pass", PassPriority(focal))))
+            }
         }
         val casts = if (state.stack.isNotEmpty() || state.turnNumber < 4) emptyList() else plainCasts(state, offers).filter {
             !it.castFaceDown && state.getEntity(it.cardId)?.get<CardComponent>()?.typeLine?.cardTypes?.any { t -> t.isPermanent } == true
@@ -408,7 +440,7 @@ internal class CommanderCoverage(
         }
         val grouped = if (coveredFamilies.isNotEmpty()) families.entries.sortedByDescending { it.key in coveredFamilies }
             .map { it.value } else families.values
-        val focusFamilies = setOf("FOCAL_CAST", "FOCAL_ATTACK")
+        val focusFamilies = setOf("FOCAL_CAST", "FOCAL_ATTACK", "COUNTER_TARGETS", "COUNTER_MANA")
         val focused = families.filterKeys { it in focusFamilies }.values.flatten()
             .groupBy { it.family to it.choices.first().source }.values.map { it.shuffled(random).iterator() }
         val general = if (config.focusPackages.isEmpty()) grouped else grouped.map { group ->
