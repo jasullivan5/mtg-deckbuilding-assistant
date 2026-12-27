@@ -42,6 +42,9 @@ internal data class CommanderEvaluationRequest(
     init {
         require(decks.size in 1..4 && decks.map { it.id }.distinct().size == decks.size) { "Supply 1–4 distinct deck ids." }
         require(objectives.isNotEmpty() && objectives.distinct().size == objectives.size) { "Supply distinct supported objectives." }
+        require(coverage?.production != true || EvaluationObjective.CREATURE_TOKENS in objectives) {
+            "Production coverage requires the creature-token objective."
+        }
         require(conditions.size in 1..3 && conditions.distinct().size == conditions.size) { "Supply 1–3 distinct conditions." }
         require(samples in 1..24 && turns in 1..40 && actions in 1..1800 && secondsPerCell in 1..60 &&
             replaysPerCell in 0..minOf(2, samples) && engineSeed <= Long.MAX_VALUE - samples &&
@@ -168,16 +171,21 @@ internal fun evaluateCommanderDecks(
         val matches = discovery.filter { it.deck == deck.id }.associate { data ->
             data.objective to data.findings.filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
         }
+        val deckDefinitions = (listOf(deck.commander) + deck.library).distinct().map(catalog.registry::requireCard)
         val relationships = if (request.sacrificeConversion || request.coverage != null)
-            SacrificeRelationships((listOf(deck.commander) + deck.library).distinct().map(catalog.registry::requireCard))
+            SacrificeRelationships(deckDefinitions)
         else null
         request.conditions.map { condition ->
             val key = deck to condition
             val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
             val runner = commanderGameplay(gameplay.getValue(key), services, pressure)
+            val productionScope = request.coverage?.takeIf { it.production }?.let {
+                val findings = discovery.single { it.deck == deck.id && it.objective == EvaluationObjective.CREATURE_TOKENS }.findings
+                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator)
+            }
             val coverage = request.coverage?.let {
-                CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches)
+                CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope)
             }
             val broadMark = System.nanoTime()
             var diagnostics = 0
@@ -192,7 +200,8 @@ internal fun evaluateCommanderDecks(
                 val metrics = GameplayMetrics()
                 val checkpoint = runner.checkpoint(opening, request.policySeed + sample, metrics, retain = true)
                 val (focal, opponent) = opening.players
-                val attribution = EvaluationAttribution(focal, opponent, matches)
+                val attribution = EvaluationAttribution(focal, opponent, matches, retainTokenHits = productionScope != null)
+                val production = productionScope?.let { ProductionObservation(focal, it) }
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
                 val coverageObservation = coverage?.let { CoverageObservation(focal) }
                 var observationNs = 0L
@@ -213,8 +222,11 @@ internal fun evaluateCommanderDecks(
                     if (coverage != null && coverageObservation != null && state.priorityPlayerId == focal) {
                         val potential = sacrificeQuotes(state, offers, focal)
                         coverageObservation.offers(state, offers, potential)
+                        val productionChoices = production?.offers(state, offers).orEmpty()
                         observationNs += System.nanoTime() - observationMark
-                        coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential)
+                        coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential, productionChoices) {
+                            production?.snapshot(state, attribution)
+                        }
                     } else if (coverage != null) {
                         observationNs += System.nanoTime() - observationMark
                     }
@@ -251,6 +263,7 @@ internal fun evaluateCommanderDecks(
                     }
                     val observationMark = if (coverage != null) System.nanoTime() else 0L
                     attribution.observe(checkpoint.submissions, row, before, state)
+                    production?.observe(checkpoint.submissions, row, before, state, attribution)
                     conversion?.observe(checkpoint.submissions, row, before, state, attribution.realizedAt(checkpoint.submissions))
                     coverageObservation?.observe(checkpoint.submissions, row, before, state)
                     if (coverage != null) observationNs += System.nanoTime() - observationMark
@@ -276,7 +289,7 @@ internal fun evaluateCommanderDecks(
                 if (coverage != null && coverageObservation != null && converted != null) {
                     diagnostics += converted.probeAttempts
                     coverage.retainBroad(request.engineSeed + sample, request.policySeed + sample, path,
-                        coverageObservation, converted, objectives, metrics, observationNs, broadMark)
+                        coverageObservation, converted, objectives, metrics, observationNs, broadMark, production?.result())
                 }
                 games += EvaluatedGame(sample, request.engineSeed + sample, request.policySeed + sample,
                     opening.state.getHand(focal).map(opening.state::cardName), path.stop, path.failure,

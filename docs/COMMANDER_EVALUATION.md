@@ -29,6 +29,8 @@ Set `"coverage": {"branchSubmissions": 3600, "rootsPerCell": 18}` to add integra
 
 Set `"allocation": "BREADTH"` inside `coverage` to use the experimental wider selection and shorter continuations. The default allocation is `ADAPTIVE`. Coverage receipts include completed-work timing slices and shared-prefix verification costs. See the [coverage efficiency study](MODEL_C_COMMANDER_COVERAGE_EFFICIENCY.md) for paired budgets and reproduction.
 
+Set `"production": true` inside `coverage` with the `CREATURE_TOKENS` objective to explore supported commander casts, producer casts and activations, and commitment or retention of a token in combat. The [Krenko transfer study](MODEL_C_COMMANDER_KRENKO_TRANSFER.md) describes the native links, reachability boundaries and matched ordinary comparison.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |

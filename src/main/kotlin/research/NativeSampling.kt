@@ -231,10 +231,10 @@ internal object NativeSampling {
 
 internal fun <T> List<T>.pick(random: Random): T = if (size == 1) single() else this[random.nextInt(size)]
 
-internal fun plainCasts(state: GameState, offers: List<LegalAction>): List<CastSpell> =
+internal fun plainCasts(state: GameState, offers: List<LegalAction>, zones: Set<Zone> = setOf(Zone.HAND)): List<CastSpell> =
     offers.flatMap { offer ->
         val cast = offer.action as? CastSpell ?: return@flatMap emptyList()
-        if (state.logicalZone(cast.cardId)?.zoneType != Zone.HAND || offer.additionalCostInfo != null ||
+        if (state.logicalZone(cast.cardId)?.zoneType !in zones || offer.additionalCostInfo != null ||
             offer.targetRequirements != null || offer.hasXCost || offer.modalEnumeration != null ||
             offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric || offer.hasHarmonize ||
             offer.tapForPower || offer.requiresForage || offer.requiresDamageDistribution || offer.maxAdditionalManaForCounters != null

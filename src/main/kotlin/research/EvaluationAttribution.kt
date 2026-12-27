@@ -51,11 +51,14 @@ private data class Resolution(
     val sourceId: EntityId, val id: EntityId, val name: String, val controller: EntityId,
     val effect: Effect?, val triggerObject: ObjectRef? = null
 )
-private data class TokenEntry(val ref: ObjectRef, val battlefieldTimestamp: Long?, val submission: Int)
+internal data class TokenEntry(val ref: ObjectRef, val battlefieldTimestamp: Long?, val submission: Int)
+
+internal data class ObservedTokenHit(val token: ObjectRef, val birth: Int, val damage: Int)
 
 internal class EvaluationAttribution(
     private val focal: EntityId, private val opponent: EntityId,
-    private val matches: Map<EvaluationObjective, Set<String>>
+    private val matches: Map<EvaluationObjective, Set<String>>,
+    private val retainTokenHits: Boolean = false
 ) {
     private val entryTriggers = mutableSetOf<EntityId>()
     private val created = mutableMapOf<EntityId, TokenEntry>()
@@ -68,8 +71,16 @@ internal class EvaluationAttribution(
         private set
     var uncertainCreatureTokenEntries = 0
         private set
+    val tokenHits = mutableListOf<ObservedTokenHit>()
+
+    fun currentTokenEntries(state: GameState) = created.values.filter { state.isCurrentObject(it.ref) }
+
+    fun inheritTokenEntries(entries: List<TokenEntry>) {
+        entries.forEach { created[it.ref.entityId] = it }
+    }
 
     fun observe(submission: Int, row: StepRecord, before: GameState, after: GameState) {
+        if (retainTokenHits) tokenHits.clear()
         val events = row.events
         val moves = events.filterIsInstance<ZoneChangeEvent>()
         val departures = moves.filter { it.isBattlefieldDeparture }
@@ -142,7 +153,10 @@ internal class EvaluationAttribution(
             if (hit.isCombatDamage) {
                 val birth = hit.sourceId?.let(created::get)
                 if (actor == focal && birth?.battlefieldTimestamp != null &&
-                    birth.battlefieldTimestamp == source?.battlefieldEntryTimestamp) tokenCombatDamage += hit.amount
+                    birth.battlefieldTimestamp == source?.battlefieldEntryTimestamp) {
+                    tokenCombatDamage += hit.amount
+                    if (retainTokenHits) tokenHits += ObservedTokenHit(birth.ref, birth.submission, hit.amount)
+                }
                 continue
             }
             if (actor != null && actor != focal) continue
