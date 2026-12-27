@@ -48,7 +48,9 @@ internal data class CommanderEvaluationRequest(
         require(coverage?.production != true || EvaluationObjective.CREATURE_TOKENS in objectives) {
             "Production coverage requires the creature-token objective."
         }
-        require(coverage?.focusCards.orEmpty().all { (id, name) -> decks.any { it.id == id && name in it.library } }) {
+        require((coverage?.focusCards.orEmpty().keys + coverage?.focusPackages.orEmpty().keys).all { id ->
+            decks.any { it.id == id && it.library.containsAll(checkNotNull(coverage).focused(id)) }
+        }) {
             "Each coverage focus must name a library card in its evaluated deck."
         }
         require(conditions.size in 1..3 && conditions.distinct().size == conditions.size) { "Supply 1–3 distinct conditions." }
@@ -203,7 +205,7 @@ internal fun evaluateCommanderDecks(
                     it.verdict == Verdict.MATCH && it.deckEligibility == Verdict.MATCH && it.face == "front"
                 }?.map { it.card }?.toSet()
                 val payoffs = if (config.dependency) matches[EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE].orEmpty() else null
-                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements, payoffs, config.focusCards[deck.id])
+                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements, payoffs, config.focused(deck.id))
             }
             val coverage = request.coverage?.let { config ->
                 CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope,

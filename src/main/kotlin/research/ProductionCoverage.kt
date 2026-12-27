@@ -31,7 +31,7 @@ internal data class ProductionChoice(val family: String, val choices: List<Cover
 
 /** Model B admits actions. Native offers, available completions and execution bound the experiment. */
 internal class ProductionCoverage(definitions: List<CardDefinition>, findings: List<ScopedFinding>,
-    val amounts: DynamicAmountEvaluator, val complements: Set<String>? = null, private val payoffs: Set<String>? = null, private val focusCard: String? = null) {
+    val amounts: DynamicAmountEvaluator, val complements: Set<String>? = null, private val payoffs: Set<String>? = null, private val focusCards: Set<String> = emptySet()) {
     private val matches = findings.filter { it.verdict == Verdict.MATCH }
     val producerCards = matches.map { it.card }.toSet()
     private val abilities = definitions.flatMap { card ->
@@ -51,7 +51,7 @@ internal class ProductionCoverage(definitions: List<CardDefinition>, findings: L
     fun produces(state: GameState, activation: ActivateAbility) =
         (state.cardName(activation.sourceId) to activation.abilityId) in abilities
 
-    fun isFocus(name: String) = name == focusCard
+    fun isFocus(name: String) = name in focusCards
 
     fun isComplement(name: String) = name in complements.orEmpty()
 

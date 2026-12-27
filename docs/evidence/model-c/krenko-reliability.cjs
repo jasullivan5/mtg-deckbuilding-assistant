@@ -63,7 +63,7 @@ function summarize(directory) {
             const bySeed = new Map(variant.map(row => [row.seed, row]));
             return baseline.filter(row => bySeed.has(row.seed)).map(row => [row, bySeed.get(row.seed)]);
         });
-        return { condition: condition.pressure, batches: groups.map(pairedStats),
+        return { condition: condition.pressure, batches: groups.map(group => pairedStats(group)),
             cumulative: groups.map((_, index) => pairedStats(groups.slice(0, index + 1).flat())),
             eachBatch: samplesByBatch.map(decks => decks.map(stats)),
             cumulativeByDeck: samplesByBatch.map((_, index) => plan.decks.map((_, i) =>
@@ -254,7 +254,7 @@ function terminalDifferenceInterval(n, positive, negative) {
         round(1 - lower(n - positive) - lower(negative))];
 }
 
-function pairedStats(pairs) {
+function pairedStats(pairs, keys = ["hand", "offer", "entry", "terminal", "tokens", "combat", "noncombat", "slotDamage"]) {
     const n = pairs.length;
     const completePairs = pairs.filter(pair => pair.every(complete));
     function pairedMean(key) {
@@ -274,8 +274,7 @@ function pairedStats(pairs) {
     const terminal = pairedMean("terminal");
     return { pairs: n, completePairs: completePairs.length,
         terminalConservative95: terminalDifferenceInterval(n, terminal.higher, terminal.lower),
-        differences: Object.fromEntries(["hand", "offer", "entry", "terminal", "tokens", "combat", "noncombat", "slotDamage"]
-            .map(key => [key, key === "terminal" ? terminal : pairedMean(key)])),
+        differences: Object.fromEntries(keys.map(key => [key, key === "terminal" ? terminal : pairedMean(key)])),
         completeTerminalDelta: sum(completePairs.map(([b, v]) => Number(v.terminal) - Number(b.terminal))),
         interruptBoundsTerminalDelta: [
             sum(pairs.map(([b, v]) => Number(v.terminal) - Number(b.terminal || !complete(b)))),
@@ -292,13 +291,17 @@ assert.equal(producerFor(sameClock, 7, { entityId: "b" }), "one");
 assert.equal(producerFor(sameClock, 7), undefined);
 assert.equal(producerFor(sameClock, 7, { entityId: "missing" }), undefined);
 
-const [mode, directory, output] = process.argv.slice(2);
-if (mode === "prepare") {
-    fs.mkdirSync(directory, { recursive: true });
-    for (const run of runs) fs.writeFileSync(path.join(directory, run.id + ".request.json"),
-        JSON.stringify(run.request, null, 2) + "\n");
-} else if (mode === "summarize") {
-    fs.writeFileSync(output, JSON.stringify(summarize(directory)) + "\n");
-} else {
-    throw new Error("Use prepare <directory> or summarize <directory> <receipt>.");
+module.exports = { complete, count, distribution, pairedStats, proportion, sum, terminalDifferenceInterval };
+
+if (require.main === module) {
+    const [mode, directory, output] = process.argv.slice(2);
+    if (mode === "prepare") {
+        fs.mkdirSync(directory, { recursive: true });
+        for (const run of runs) fs.writeFileSync(path.join(directory, run.id + ".request.json"),
+            JSON.stringify(run.request, null, 2) + "\n");
+    } else if (mode === "summarize") {
+        fs.writeFileSync(output, JSON.stringify(summarize(directory)) + "\n");
+    } else {
+        throw new Error("Use prepare <directory> or summarize <directory> <receipt>.");
+    }
 }

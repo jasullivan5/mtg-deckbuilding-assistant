@@ -1,0 +1,44 @@
+{
+  "population": "krenko-dependency-request.json",
+  "anchor": "krenko-reference",
+  "constructions": [
+    {
+      "id": "krenko-haste",
+      "cards": {
+        "Goblin Firestarter": "Mass Hysteria",
+        "Goblin Piker": "Rising of the Day",
+        "Goblin Heelcutter": "Urabrask the Hidden"
+      }
+    },
+    {
+      "id": "krenko-alternatives",
+      "cards": {
+        "Goblin Firestarter": "Witty Roastmaster",
+        "Goblin Piker": "Squee, Dubious Monarch",
+        "Goblin Heelcutter": "Pashalik Mons"
+      }
+    }
+  ],
+  "samples": 24,
+  "turns": 40,
+  "actions": 1800,
+  "secondsPerCell": 60,
+  "replaysPerCell": 1,
+  "seeds": [
+    791000,
+    792000,
+    793000
+  ],
+  "policyOffset": 10000,
+  "coverage": {
+    "branchSubmissions": 1152,
+    "rootsPerCell": 8,
+    "production": true,
+    "producerTiming": true,
+    "disruption": true,
+    "dependency": true
+  },
+  "terminalPrecisionPp": 10,
+  "mechanicalIncidenceDifferencePp": 15,
+  "stopping": "Exactly three batches. Compare 95% conservative paired terminal intervals against a 10 percentage-point threshold. Report half-width and direction independently. A mechanical incidence difference of at least 15 points is practically material when stable across batches and supported by paired uncertainty. Retain all interruptions. No original deck arm and no outcome-dependent increase."
+}
