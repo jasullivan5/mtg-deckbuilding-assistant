@@ -23,6 +23,7 @@ const requests = plan.seeds.map(seed => ({
 const scout = { ...requests[0], decks: [requests[0].decks[0]], conditions: [plan.conditions[0]],
     engineSeed: 841000, policySeed: 851000, samples: 8, turns: 1, actions: 1, replaysPerCell: 0 };
 delete scout.coverage;
+const coverageControl = { from: "Generous Ent", to: "Vastwood Gorger" };
 
 function exposureRequest(directory) {
     const result = read(path.join(directory, "exposure-scout.result.json"));
@@ -33,7 +34,7 @@ function exposureRequest(directory) {
     assert.equal(hands.length, scout.samples);
     // Prioritize the number of starts with some package access, then evenness
     // across the three slots. Ties follow the frozen library order.
-    const candidates = plan.shared.map(card => ({
+    const candidates = plan.shared.filter(card => card !== coverageControl.from).map(card => ({
         card, starts: hands.flatMap((hand, i) => hand.includes(card) ? [i] : []),
     })).filter(candidate => candidate.starts.length > 0);
     let selected;
@@ -51,7 +52,7 @@ function exposureRequest(directory) {
     assert.ok(selected);
     const request = { ...requests[0], engineSeed: scout.engineSeed, policySeed: scout.policySeed, samples: scout.samples,
         decks: requests[0].decks.map(deck => {
-            const library = [...deck.library];
+            const library = deck.library.map(card => card === coverageControl.from ? coverageControl.to : card);
             selected.forEach((slot, index) => {
                 const before = library.indexOf(slot.card);
                 const after = library.indexOf(plan.packages[deck.id][index]);
@@ -178,6 +179,39 @@ function combine(batches) {
     return { totals, pairs };
 }
 
+function largestPlacementWitness(report) {
+    const cell = report.cells[0];
+    const game = cell.games.reduce((largest, row) =>
+        row.objectives[objective].observed > largest.objectives[objective].observed ? row : largest);
+    assert.equal(game.replay?.replayed, true);
+    const rows = game.replay.steps.filter(row => row.submission != null);
+    const transactions = rows.flatMap((row, i) => {
+        const additions = row.events.filter(event => event.type === "CountersAddedEvent" && event.counterType === "PLUS_ONE_PLUS_ONE");
+        return additions.length ? [{ at: i + 1, turn: row.turn, additions,
+            resolutions: row.events.filter(event => event.type === "AbilityResolvedEvent") }] : [];
+    });
+    const peak = transactions.reduce((largest, row) =>
+        sum(row.additions.map(event => event.amount)) > sum(largest.additions.map(event => event.amount)) ? row : largest);
+    const [resolution] = peak.resolutions;
+    assert.equal(peak.resolutions.length, 1);
+    function activates(row, id) {
+        return row.events.some(event => event.type === "AbilityActivatedEvent" && event.abilityEntityId === id);
+    }
+    const action = rows.find(row => activates(row, resolution.abilityEntityId)).submission;
+    const activations = rows.flatMap((row, i) => {
+        if (row.submission.sourceId !== action.sourceId || row.submission.abilityId !== action.abilityId) return [];
+        const accepted = row.events.filter(event => event.type === "AbilityActivatedEvent" && event.sourceId === action.sourceId &&
+            event.abilityEntityId != null && !event.isManaAbility);
+        assert.equal(accepted.length, 1);
+        return [{ at: i + 1, abilityEntityId: accepted[0].abilityEntityId,
+            manaSpentEvents: row.events.filter(event => event.type === "ManaSpentEvent") }];
+    });
+    const ids = new Set(activations.map(row => row.abilityEntityId));
+    return { seed: game.engineSeed, deck: cell.deck, condition: cell.condition, stop: game.stop, life: game.life,
+        objectiveQuantity: game.objectives[objective].observed, battlefieldQuantity: game.battlefieldPlusOneCounters, action,
+        activations, resolutions: transactions.filter(row => row.resolutions.some(event => ids.has(event.abilityEntityId))) };
+}
+
 const [mode, directory, output] = process.argv.slice(2);
 function writeRequest(name, request) {
     fs.writeFileSync(path.join(directory, name + ".request.json"), JSON.stringify(request, null, 2) + "\n");
@@ -203,8 +237,10 @@ if (mode === "prepare") {
         const expected = plan.packages[cell.deck].filter((_, slot) => exposure.selected[slot].starts.includes(index));
         assert.deepEqual([...game.openingPackage].sort(), expected.sort());
     }
-    const selection = JSON.stringify({ slots: exposure.selected, scoutHands: exposure.hands });
+    const selection = JSON.stringify({ slots: exposure.selected, scoutHands: exposure.hands, coverageControl });
     const combined = JSON.stringify(combine(batches), null, 2);
+    const witness = largestPlacementWitness(read(path.join(directory, "exposure.result.json")));
     fs.writeFileSync(output, `{"combined":${combined},\n"batches":[\n${batches.map(format).join(",\n")}` +
-        `\n],\n"exposureSelection":${selection},\n"exposure":${format(conditional)}\n}\n`);
+        `\n],\n"exposureSelection":${selection},\n"exposure":${format(conditional)},` +
+        `\n"largestPlacementWitness":${JSON.stringify(witness)}\n}\n`);
 } else throw new Error("Use prepare <directory>, exposure <directory>, or summarize <directory> <receipt>.");

@@ -54,10 +54,13 @@ Each explored lane can carry a `matchedWindow` with exact bounds in absolute nat
 | Objective | Scoped structural query | Realized observation |
 | --- | --- | --- |
 | `CREATURE_TOKENS` | Create creature tokens of any subtype under your control | Newly created creature tokens with focal control supported by the native entry transaction |
+| `PLUS_ONE_COUNTER_PLACEMENT` | Place or modify a separate placement of +1/+1 counters on creatures you control | Native addition events on focal creature visits, with a bounded split between requested placement and replacement contributions |
 | `OPPONENT_NONCOMBAT_DAMAGE` | Noncombat damage to an opponent | Native noncombat damage recorded on the shell player |
 | `OPPONENT_EXPLICIT_LIFE_LOSS` | Opponent life loss | Decreases reported as native `LIFE_LOSS` on the shell player. The reason alone also admits life setting and exchange. |
 
 Structural results retain discovery verdicts, exact native paths and prerequisites. Unsupported extraction counts and absent findings can limit attribution. The sampler never consults these findings when choosing focal actions. Per-game availability describes the first native affordable commander offer and first affordable spell offers for structurally matched cards. Native affordability can require an explicit resource activation. The opt-in research sampler records an atomic auto-payment refusal and resamples the other offers at the same priority state. It leaves standalone mana and sacrifice decisions to ordinary sampling.
+
+The counter objective also records supported fixed-placement target prompts, separately submitted counter-dependent mana activations, and combat damage from counter-bearing creatures. The end-of-run battlefield total is a snapshot. The counter request enables sampling of canonical choices for supported two-target placement prompts. Coverage can fork on target counts, a counter-dependent mana activation, or existing focused cast offers. [Rishkar construction study](MODEL_C_COMMANDER_COUNTER_PLACEMENT.md)
 
 Version 2 separates the whole observed amount from three disjoint grades of source evidence:
 
