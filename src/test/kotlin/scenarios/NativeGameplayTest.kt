@@ -37,6 +37,21 @@ class NativeGameplayTest : FunSpec({
         return Json.decodeFromString(Files.readString(path))
     }
 
+    test("native mana-source completion uses only offered auto-payment and decline") {
+        val player = com.wingedsheep.sdk.model.EntityId("payer")
+        val source = com.wingedsheep.sdk.model.EntityId("source")
+        val question = SelectManaSourcesDecision("payment", player, "Pay", DecisionContext(),
+            emptyList(), "{R}", listOf(source))
+        fun answer(decision: SelectManaSourcesDecision, enabled: Boolean = true) =
+            NativeSampling.decision(decision, Random(1), nativeManaPayment = enabled).action
+        answer(question, enabled = false) shouldBe null
+        answer(question) shouldBe SubmitDecision(player, ManaSourcesSelectedResponse("payment", autoPay = true))
+        val noSuggestion = question.copy(autoPaySuggestion = emptyList())
+        answer(noSuggestion) shouldBe null
+        answer(noSuggestion.copy(canDecline = true)) shouldBe
+            SubmitDecision(player, ManaSourcesSelectedResponse("payment", declined = true))
+    }
+
     test("shared replay verifies the same native records and rejects corrupt endpoints and fork boundaries") {
         val request = request("Shock", prepared = false, turns = 4)
         val native = runner(request)
