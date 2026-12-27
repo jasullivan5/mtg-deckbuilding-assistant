@@ -41,6 +41,14 @@ Inside dependency coverage, set `"focusCards": {"deck-id": "Card Name"}` to rese
 
 For a multi-card comparison, set `"focusPackages": {"deck-id": ["First Card", "Second Card"]}` inside dependency coverage. The evaluator samples distinct game, card and opportunity families, with part of the budget available for general exploration. See the [Krenko construction study](MODEL_C_COMMANDER_KRENKO_CONSTRUCTION.md).
 
+## Comparing supplied constructions
+
+Set the top-level `"comparative": true` to include `comparison` in the same JSON report. The supplied decks, objectives, external conditions and budgets continue to drive execution. The comparison summarizes ordinary starts per cell and pairs matched engine and policy seeds either across constructions at one condition or across conditions for one construction. It reports terminal discordance, conservative paired 95% intervals, complete-pair sensitivity, and extreme terminal bounds for interrupted pairs. Each objective retains its own observed amounts, evidence grades and sourced amounts. Native outcomes and conditional branches have separate counts.
+
+Pass `focusCards` or `focusPackages` inside `coverage` to inspect library cards alongside the commander. This works with or without production observation. The common card timeline counts hand access, supported affordable plain casts, accepted casts, establishment, activation and attacks. Objective attribution supplies evidence for triggered or other uses. The summary includes native resource distributions and stage costs. Enable `sacrificeConversion` for verified payment windows and deferred-death evidence. Enable the existing production flags for token births, use and supported disruption receipts. These extensions are opt-in and use their own observation boundaries.
+
+Each explored lane can carry a `matchedWindow` with exact bounds in absolute native submissions. The root is exclusive and the common endpoint is inclusive. The endpoint is the shortest executed sibling. `observedSiblings` and `offeredSiblings` identify coverage of the opening alternatives. Use window resources for comparisons. With comparison enabled, branch top-level mana and sacrifices describe each lane’s full suffix from its own root. A receipt can contain objective realization from a causal payment made before the window. That payment remains in the earlier path evidence. Single observed siblings have only endpoint evidence. [Judith and Krenko transfer](MODEL_C_COMMANDER_CONTEXTUAL_EVALUATION.md)
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |

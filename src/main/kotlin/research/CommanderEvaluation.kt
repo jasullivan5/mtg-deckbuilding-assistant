@@ -40,6 +40,7 @@ internal data class CommanderEvaluationRequest(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val nativeManaPayment: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val countedSelfZonePayment: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val comparative: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageRequest? = null
 ) {
     init {
@@ -99,7 +100,8 @@ internal data class EvaluatedGame(
     val firstAffordableCommander: Int?, val affordableObjectiveSpells: Map<String, Int>,
     val commandCosts: List<Int>, val pressure: PressureObservation,
     val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?, val combat: CombatObservation? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: SacrificeConversion? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: SacrificeConversion? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val capabilities: List<CapabilityObservation> = emptyList()
 )
 
 @Serializable
@@ -112,7 +114,8 @@ internal data class EvaluationCell(
     val deck: String, val condition: EvaluationCondition, val requested: Int, val notStarted: Int,
     val stops: Map<String, Int>, val opponentLosses: Int, val focalLosses: Int,
     val objectiveTotals: Map<EvaluationObjective, ObjectiveTotals>, val games: List<EvaluatedGame>,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageReport? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageReport? = null,
+    @kotlinx.serialization.Transient val work: ComparisonWork? = null
 )
 
 @Serializable
@@ -120,7 +123,8 @@ internal data class CommanderEvaluationReport(
     val schema: String, val applicationRevision: String, val engineRevision: String, val engineImplementationSha256: String,
     val policy: String, val request: CommanderEvaluationRequest,
     val discovery: List<EvaluationDiscovery>, val definitions: List<PhysicalDefinition>, val cells: List<EvaluationCell>,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val hasteDiscovery: Map<String, List<ResultEvidence>> = emptyMap()
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val hasteDiscovery: Map<String, List<ResultEvidence>> = emptyMap(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val comparison: CommanderComparison? = null
 )
 
 internal fun commanderEvaluationCommand(
@@ -209,7 +213,7 @@ internal fun evaluateCommanderDecks(
             }
             val coverage = request.coverage?.let { config ->
                 CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope,
-                    pressure.takeIf { config.disruption })
+                    pressure.takeIf { config.disruption }, config.focused(deck.id))
             }
             val broadMark = System.nanoTime()
             var diagnostics = 0
@@ -231,7 +235,8 @@ internal fun evaluateCommanderDecks(
                         commander = if (it.trackDependency) pressure.commander(opening) else null)
                 }
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
-                val coverageObservation = coverage?.let { CoverageObservation(focal) }
+                val tracked = if (request.comparative) setOf(deck.commander) + request.coverage?.focused(deck.id).orEmpty() else emptySet()
+                val coverageObservation = if (coverage != null || request.comparative) CoverageObservation(focal, tracked) else null
                 var observationNs = 0L
                 val combat = if (condition.pressure.stagesDefenders) CombatObservationTracker(opening, pressure) else null
                 val available = sortedMapOf<String, Int>()
@@ -249,12 +254,14 @@ internal fun evaluateCommanderDecks(
                         verifyOpening = request.sacrificeConversion)
                     if (coverage != null && coverageObservation != null && state.priorityPlayerId == focal) {
                         val potential = sacrificeQuotes(state, offers, focal)
-                        coverageObservation.offers(state, offers, potential)
+                        coverageObservation.offers(checkpoint.submissions, state, offers, potential)
                         val productionChoices = production?.offers(checkpoint.submissions, state, offers).orEmpty()
                         observationNs += System.nanoTime() - observationMark
                         coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential, productionChoices) {
                             production?.snapshot(state, attribution)
                         }
+                    } else if (request.comparative && state.priorityPlayerId == focal) {
+                        coverageObservation?.offers(checkpoint.submissions, state, offers, emptyList())
                     } else if (coverage != null) {
                         observationNs += System.nanoTime() - observationMark
                     }
@@ -310,13 +317,7 @@ internal fun evaluateCommanderDecks(
                     val seat = if (entry.playerId == focal) "focal" else "opponent"
                     seat to entry.reason.name
                 }
-                val sacrificeMana = path.steps.sumOf { row ->
-                    val source = (row.submission as? ActivateAbility)?.sourceId
-                    if (source == null || row.events.none {
-                        it is ZoneChangeEvent && it.wasSacrificed && it.lastKnown?.controllerId == focal
-                    }) 0 else row.events.filterIsInstance<ManaAddedEvent>()
-                        .filter { it.playerId == focal && it.sourceId == source }.sumOf { it.total }
-                }
+                val resources = windowResources(focal, path.steps)
                 val objectives = attribution.result()
                 val converted = conversion?.result(checkpoint.submissions)
                 if (coverage != null && coverageObservation != null && converted != null) {
@@ -329,12 +330,12 @@ internal fun evaluateCommanderDecks(
                     (path.state.pendingDecision as? ReorderLibraryDecision)?.cards?.size,
                     path.state.turnNumber, metrics.submitted, metrics.submitted - metrics.accepted, metrics.deferredAutoPay,
                     libraryReorders, options, escapes, opening.players.map(path.state::life), deaths,
-                    events.filterIsInstance<LandPlayedEvent>().count { it.controllerId == focal },
-                    events.filterIsInstance<ManaSpentEvent>().filter { it.playerId == focal }.sumOf { it.total }, sacrificeMana,
+                    resources.landsPlayed, resources.manaSpent, resources.sacrificeMana,
                     attribution.confirmedCreatureDeaths, attribution.ownSacrifices, attribution.tokenCombatDamage,
                     attribution.uncertainCreatureTokenEntries,
                     commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
-                    objectives, null, combat?.result(path.state), converted.takeIf { request.sacrificeConversion })
+                    objectives, null, combat?.result(path.state), converted.takeIf { request.sacrificeConversion },
+                    coverageObservation?.capabilities.orEmpty())
             }
             val broadReplayMark = System.nanoTime()
             for ((index, witness) in witnesses.withIndex()) {
@@ -343,6 +344,13 @@ internal fun evaluateCommanderDecks(
             }
             val broadReplayNs = System.nanoTime() - broadReplayMark
             val broadNs = System.nanoTime() - broadMark
+            val explored = coverage?.finish(broadNs, diagnostics, broadReplayNs)
+            val work = if (request.comparative) ComparisonWork(games.sumOf { it.attempts }, broadNs,
+                witnesses.sumOf { (_, path) -> path.steps.count { it.submission != null } }, broadReplayNs,
+                diagnostics + if (coverage == null) games.sumOf { it.sacrificeConversion?.probeAttempts ?: 0 } else 0,
+                explored?.branchAttempts, explored?.referenceAttempts, explored?.matchedBroadReproduced,
+                explored?.discoveryNs, explored?.branchNs, explored?.referenceNs, explored?.branchReplayAttempts,
+                explored?.replayNs, explored?.costs) else null
             EvaluationCell(deck.id, condition, request.samples, request.samples - games.size,
                 games.groupingBy { it.stop }.eachCount().toSortedMap(),
                 games.count { "opponent" in it.lossReasons }, games.count { "focal" in it.lossReasons },
@@ -351,14 +359,15 @@ internal fun evaluateCommanderDecks(
                     ObjectiveTotals(values.sumOf { it.observed }, values.sumOf { it.attributed }, values.sumOf { it.inferred },
                         values.sumOf { it.sourceOnly },
                         values.sumOf { it.linkedFromTokenProduction })
-                }, games, coverage?.finish(broadNs, diagnostics, broadReplayNs))
+                }, games, explored, work)
         }
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
         "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color" +
             (if (request.nativeManaPayment) "/native-payment-and-atomic-deferral" else "") +
             (if (request.countedSelfZonePayment) "/counted-self-zone" else ""), request, discovery,
-        definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells, hasteDiscovery)
+        definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells, hasteDiscovery,
+        if (request.comparative) commanderComparison(request, cells) else null)
 }
 
 private fun observePressure(

@@ -1,0 +1,20 @@
+{
+  "judithPopulation": "judith-coverage-request.json",
+  "judithDecks": [
+    "judith-phyrexian-ghoul",
+    "judith-vengeful-bloodwitch"
+  ],
+  "judithFocus": {
+    "judith-phyrexian-ghoul": "Phyrexian Ghoul",
+    "judith-vengeful-bloodwitch": "Vengeful Bloodwitch"
+  },
+  "judithSeeds": [
+    826000,
+    827000
+  ],
+  "judithSamples": 12,
+  "judithPolicyOffset": 10000,
+  "krenkoPopulation": "krenko-construction-plan.json",
+  "krenkoSeed": 792000,
+  "stop": "Run the two fresh Judith batches and replay the one retained Krenko batch. Retain all cutoffs and native failures. No outcome-dependent extensions."
+}
