@@ -154,24 +154,28 @@ class CommanderEvaluationTest : FunSpec({
         cost.costType shouldBe "ExileFromGraveyard"
         cost.exileMinCount shouldBe 4
         cost.exileMaxCount shouldBe 4
-        val sampled = NativeSampling.action(prefix.state, offer, Random(77), countedSelfZonePayment = true).action as CastSpell
-        val ids = checkNotNull(sampled.additionalCostPayment).exiledCards
-        ids.size shouldBe 4
-        ids.distinct().size shouldBe 4
-        check(action.cardId !in ids && ids.all { it in cost.validExileTargets })
         val unattached = runner.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
             firstSubmission = action, checkpointAfterSubmissions = 854)
         unattached.stop shouldBe "REJECTED"
         stateDigest(unattached.state) shouldBe stateDigest(prefix.state)
-        val verified = runner.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
-            firstSubmission = sampled, checkpointAfterSubmissions = 854)
-        val events = verified.steps.last().events
+        val enabled = commanderGameplay(request, services, CommanderPressure(condition, services),
+            nativeManaPayment = true, countedSelfZonePayment = true)
+        val verified = enabled.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
+            checkpointAfterSubmissions = 854)
+        val transaction = verified.steps.last()
+        val sampled = transaction.submission as CastSpell
+        sampled.cardId shouldBe action.cardId
+        val ids = checkNotNull(sampled.additionalCostPayment).exiledCards
+        ids.size shouldBe 4
+        ids.distinct().size shouldBe 4
+        check(action.cardId !in ids && ids.all { it in cost.validExileTargets })
+        val events = transaction.events
         val cast = events.filterIsInstance<SpellCastEvent>().single()
         cast.castFromZone shouldBe Zone.GRAVEYARD
         check(cast.totalManaSpent in 1..4)
         events.filterIsInstance<ZoneChangeEvent>().filter { it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.EXILE }
             .map { it.entityId }.toSet() shouldBe ids.toSet()
-        runner.trace(start, verified, 0, 771011, 781011).replayed shouldBe true
+        enabled.trace(start, verified, 0, 771011, 781011).replayed shouldBe true
     }
 
     test("Judith's historical rejected escape submits an explicit native four-card payment and replays") {
