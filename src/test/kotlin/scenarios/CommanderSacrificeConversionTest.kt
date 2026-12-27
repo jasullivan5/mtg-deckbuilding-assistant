@@ -267,7 +267,8 @@ class CommanderSacrificeConversionTest : FunSpec({
         val start = Start(driver.state, emptyList(), listOf(focal, opponent))
         val observer = SacrificeConversionObserver(focal, SacrificeRelationships(cards))
         val evaluator = EvaluationAttribution(focal, opponent,
-            EvaluationObjective.entries.associateWith { names.toSet() })
+            listOf(EvaluationObjective.CREATURE_TOKENS, EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE,
+                EvaluationObjective.OPPONENT_EXPLICIT_LIFE_LOSS).associateWith { names.toSet() })
         val native = LocalNative(runner, start, 40)
         var path = LocalPath(start.state)
         fun submit(action: GameAction) {

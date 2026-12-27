@@ -66,7 +66,9 @@ internal data class CommanderEvaluationRequest(
 @Serializable
 internal data class ScopedFinding(
     val card: String, val identifier: String, val action: String, val path: String,
-    val verdict: Verdict, val prerequisites: List<String>
+    val verdict: Verdict, val prerequisites: List<String>,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val counterPlacement: CounterPlacement? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val counterModifier: CounterPlacementModifier? = null
 )
 
 @Serializable
@@ -101,7 +103,8 @@ internal data class EvaluatedGame(
     val commandCosts: List<Int>, val pressure: PressureObservation,
     val objectives: Map<EvaluationObjective, ObjectiveObservation>, val replay: Trace?, val combat: CombatObservation? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: SacrificeConversion? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val capabilities: List<CapabilityObservation> = emptyList()
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val capabilities: List<CapabilityObservation> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val battlefieldPlusOneCounters: Int? = null
 )
 
 @Serializable
@@ -147,11 +150,11 @@ internal fun commanderGameplayRequest(deck: EvaluationDeck, condition: Evaluatio
         variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
 
 internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure,
-    nativeManaPayment: Boolean = false, countedSelfZonePayment: Boolean = false) =
+    nativeManaPayment: Boolean = false, countedSelfZonePayment: Boolean = false, twoTargetPrompts: Boolean = false) =
     NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
         experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
         graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true,
-        nativeManaPayment = nativeManaPayment, countedSelfZonePayment = countedSelfZonePayment)
+        nativeManaPayment = nativeManaPayment, countedSelfZonePayment = countedSelfZonePayment, twoTargetPrompts = twoTargetPrompts)
 
 internal data class CommanderOfferWindow(
     val deck: EvaluationDeck, val condition: EvaluationCondition, val seed: Long,
@@ -178,7 +181,9 @@ internal fun evaluateCommanderDecks(
             val evaluated = evaluateFocused(catalog, population, cards, configured.family.id,
                 scopedEvidence = true, configuration = configured)
             EvaluationDiscovery(deck.id, objective, evaluated.results.map {
-                ScopedFinding(it.card, it.identifier, it.actionId, it.abilityPath, it.verdict, it.prerequisites)
+                ScopedFinding(it.card, it.identifier, it.actionId, it.abilityPath, it.verdict, it.prerequisites,
+                    it.counterPlacement.takeIf { objective == EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT },
+                    it.counterModifier.takeIf { objective == EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT })
             }, evaluated.unsupported.groupingBy { it.card }.eachCount().toSortedMap())
         }
     }
@@ -194,6 +199,7 @@ internal fun evaluateCommanderDecks(
             data.objective to data.findings.filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
         }
         val deckDefinitions = (listOf(deck.commander) + deck.library).distinct().map(catalog.registry::requireCard)
+        val counterStudy = EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT in matches
         val relationships = if (request.sacrificeConversion || request.coverage != null)
             SacrificeRelationships(deckDefinitions)
         else null
@@ -202,7 +208,7 @@ internal fun evaluateCommanderDecks(
             val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
             val runner = commanderGameplay(gameplay.getValue(key), services, pressure, request.nativeManaPayment,
-                request.countedSelfZonePayment)
+                request.countedSelfZonePayment, twoTargetPrompts = counterStudy)
             val productionScope = request.coverage?.takeIf { it.production }?.let { config ->
                 val findings = discovery.single { it.deck == deck.id && it.objective == EvaluationObjective.CREATURE_TOKENS }.findings
                 val complements = hasteDiscovery[deck.id]?.filter {
@@ -228,14 +234,16 @@ internal fun evaluateCommanderDecks(
                 val metrics = GameplayMetrics()
                 val checkpoint = runner.checkpoint(opening, request.policySeed + sample, metrics, retain = true)
                 val (focal, opponent) = opening.players
-                val attribution = EvaluationAttribution(focal, opponent, matches, retainTokenHits = productionScope != null)
+                val attribution = EvaluationAttribution(focal, opponent, matches, retainTokenHits = productionScope != null,
+                    services = services)
                 val production = productionScope?.let {
                     ProductionObservation(focal, it, disruption = if (request.coverage?.disruption == true)
                         CommanderDisruption(pressure, opening, null) else null,
                         commander = if (it.trackDependency) pressure.commander(opening) else null)
                 }
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
-                val tracked = if (request.comparative) setOf(deck.commander) + request.coverage?.focused(deck.id).orEmpty() else emptySet()
+                val tracked = if (request.comparative) setOf(deck.commander) + request.coverage?.focused(deck.id).orEmpty() +
+                    matches[EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT].orEmpty() else emptySet()
                 val coverageObservation = if (coverage != null || request.comparative) CoverageObservation(focal, tracked) else null
                 var observationNs = 0L
                 val combat = if (condition.pressure.stagesDefenders) CombatObservationTracker(opening, pressure) else null
@@ -276,6 +284,7 @@ internal fun evaluateCommanderDecks(
                         if (name in matchedCards) available.putIfAbsent(name, state.turnNumber)
                     }
                 }, observeDecision = { state, question ->
+                    if (counterStudy) coverage?.considerCounterTargets(request.engineSeed + sample, checkpoint, state)
                     val routing = production?.disruption?.routing(state, question).orEmpty()
                     if (routing.isNotEmpty()) coverage?.considerRouting(request.engineSeed + sample, checkpoint, state, routing) {
                         production?.snapshot(state, attribution)
@@ -335,7 +344,8 @@ internal fun evaluateCommanderDecks(
                     attribution.uncertainCreatureTokenEntries,
                     commanderOffer, available, commandCosts, observePressure(pressure, opening, path.steps, release),
                     objectives, null, combat?.result(path.state), converted.takeIf { request.sacrificeConversion },
-                    coverageObservation?.capabilities.orEmpty())
+                    coverageObservation?.capabilities.orEmpty(),
+                    if (counterStudy) path.state.battlefieldPlusOneCounters(focal) else null)
             }
             val broadReplayMark = System.nanoTime()
             for ((index, witness) in witnesses.withIndex()) {
@@ -365,7 +375,9 @@ internal fun evaluateCommanderDecks(
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
         "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color" +
             (if (request.nativeManaPayment) "/native-payment-and-atomic-deferral" else "") +
-            (if (request.countedSelfZonePayment) "/counted-self-zone" else ""), request, discovery,
+            (if (request.countedSelfZonePayment) "/counted-self-zone" else "") +
+            (if (EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT in request.objectives) "/bounded-counter-target-prompts" else ""),
+        request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells, hasteDiscovery,
         if (request.comparative) commanderComparison(request, cells) else null)
 }

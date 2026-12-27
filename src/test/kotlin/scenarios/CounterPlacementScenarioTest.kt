@@ -4,10 +4,17 @@ import com.wingedsheep.engine.core.CastSpell
 import com.wingedsheep.engine.core.ActivateAbility
 import com.wingedsheep.engine.core.CountersAddedEvent
 import com.wingedsheep.engine.core.PaymentStrategy
+import com.wingedsheep.engine.core.ChooseTargetsDecision
+import com.wingedsheep.engine.core.GameAction
+import com.wingedsheep.engine.core.PassPriority
+import com.wingedsheep.engine.core.SubmitDecision
+import com.wingedsheep.engine.core.TargetsResponse
 import com.wingedsheep.engine.state.components.battlefield.CountersComponent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.core.CounterType
+import dev.mtg.assistant.discovery.CounterTransformation
+import dev.mtg.assistant.research.*
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 
@@ -15,6 +22,67 @@ class CounterPlacementScenarioTest : FunSpec({
     val catalog by lazy { Catalog() }
     fun card(name: String) = checkNotNull(catalog.card(name))
     val plus = CounterType.PLUS_ONE_PLUS_ONE
+
+    for ((modifiers, expected, transformation) in listOf(
+        Triple(emptyList(), 1, null),
+        Triple(listOf("Hardened Scales"), 2, CounterTransformation.Additive(1)),
+        Triple(listOf("Branching Evolution"), 2, CounterTransformation.Multiplicative(2)),
+        Triple(listOf("Hardened Scales", "Branching Evolution"), 4, null)
+    )) test("evaluation follows a native Rishkar placement with modifiers $modifiers") {
+        val cards = (listOf("Rishkar, Peema Renegade", "Walking Corpse") + modifiers).map(::card)
+        val d = scenarioDriver(*cards.toTypedArray())
+        val me = d.player1
+        val opponent = d.player2
+        val objective = EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT
+        val services = nativeResearchServices(cards)
+        val observer = EvaluationAttribution(me, opponent, mapOf(objective to setOf(cards.first().name)), services = services)
+        var at = 0
+        fun submit(action: GameAction) {
+            val before = d.state
+            val result = d.submit(action)
+            result.error shouldBe null
+            observer.observe(++at, StepRecord(before.turnNumber, before.step, "counter control", null, null,
+                0.0, action, result.outcome, result.events), before, d.state)
+        }
+        val mine = d.putCreatureOnBattlefield(me, "Walking Corpse")
+        val theirs = d.putCreatureOnBattlefield(opponent, "Walking Corpse")
+        d.removeSummoningSickness(mine)
+        modifiers.forEach { d.putPermanentOnBattlefield(me, it) }
+        d.giveMana(me, Color.GREEN, 3)
+        val rishkar = d.putCardInHand(me, cards.first().name)
+        submit(CastSpell(me, rishkar, paymentStrategy = PaymentStrategy.FromPool))
+        repeat(2) { submit(PassPriority(checkNotNull(d.state.priorityPlayerId))) }
+        val decision = d.state.pendingDecision as ChooseTargetsDecision
+        val index = decision.targetRequirements.single().index
+        val response = TargetsResponse(decision.id, mapOf(index to listOf(mine, theirs)))
+        NativeSampling.targetResponses(decision).size shouldBe 0
+        NativeSampling.targetResponses(decision, twoTargetPrompts = true).any {
+            it.selectedTargets.getValue(index).toSet() == setOf(mine, theirs)
+        } shouldBe true
+        submit(SubmitDecision(me, response))
+        repeat(2) { submit(PassPriority(checkNotNull(d.state.priorityPlayerId))) }
+        val placementAt = at
+        val resolved = observer.result().getValue(objective)
+        resolved.observed shouldBe expected
+        resolved.inferred shouldBe expected
+        val placement = checkNotNull(resolved.examples.single().placement)
+        placement.requested shouldBe 1
+        placement.withoutStaticModifiers shouldBe 1
+        placement.event.entityId shouldBe mine
+        placement.modifier?.transformation shouldBe transformation
+        val counters = checkNotNull(resolved.counters)
+        counters.targetOpportunities.single().eligibleCreatures shouldBe 2
+        counters.unresolvedQuantity shouldBe if (modifiers.size == 2) 3 else 0
+        d.state.battlefieldPlusOneCounters(me) shouldBe expected
+        d.state.battlefieldPlusOneCounters(opponent) shouldBe 1
+        val grant = services.castPermissionUtils.getStaticGrantedAbilitiesWithGranter(mine, d.state)
+            .single { it.granterId == rishkar }
+        submit(ActivateAbility(me, mine, grant.ability.id))
+        val manaWindow = observer.result(at..at).getValue(objective)
+        manaWindow.observed shouldBe 0
+        manaWindow.counters?.dependentMana?.single()?.amount shouldBe 1
+        observer.result(placementAt..placementAt).getValue(objective).counters?.dependentMana shouldBe emptyList()
+    }
 
     test("Steel Overseer places one counter per controlled artifact creature") {
         val overseer = card("Steel Overseer")
