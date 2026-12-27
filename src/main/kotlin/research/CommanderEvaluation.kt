@@ -189,12 +189,13 @@ internal fun evaluateCommanderDecks(
             val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
             val runner = commanderGameplay(gameplay.getValue(key), services, pressure)
-            val productionScope = request.coverage?.takeIf { it.production }?.let {
+            val productionScope = request.coverage?.takeIf { it.production }?.let { config ->
                 val findings = discovery.single { it.deck == deck.id && it.objective == EvaluationObjective.CREATURE_TOKENS }.findings
                 val complements = hasteDiscovery[deck.id]?.filter {
                     it.verdict == Verdict.MATCH && it.deckEligibility == Verdict.MATCH && it.face == "front"
                 }?.map { it.card }?.toSet()
-                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements)
+                val payoffs = if (config.dependency) matches[EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE].orEmpty() else null
+                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements, payoffs)
             }
             val coverage = request.coverage?.let { config ->
                 CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope,
@@ -216,7 +217,8 @@ internal fun evaluateCommanderDecks(
                 val attribution = EvaluationAttribution(focal, opponent, matches, retainTokenHits = productionScope != null)
                 val production = productionScope?.let {
                     ProductionObservation(focal, it, disruption = if (request.coverage?.disruption == true)
-                        CommanderDisruption(pressure, opening, null) else null)
+                        CommanderDisruption(pressure, opening, null) else null,
+                        commander = if (it.trackDependency) pressure.commander(opening) else null)
                 }
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
                 val coverageObservation = coverage?.let { CoverageObservation(focal) }

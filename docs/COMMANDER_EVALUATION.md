@@ -35,6 +35,8 @@ With production coverage enabled, set `"producerTiming": true` to add an opt-in 
 
 With producer timing enabled, set `"disruption": true` to observe the existing `COMMANDER_BOLT` intervention and branch at supported exposure, response, command-zone and recovery decisions. The [Krenko recovery study](MODEL_C_COMMANDER_KRENKO_RECOVERY.md) describes the native event links and the matched parked-Bolt control.
 
+Set `"dependency": true` with producer timing to retain opponent contribution and terminal transactions, and to branch on supported casts and combat decisions for producers or noncombat damage permanents. The [Krenko dependency study](MODEL_C_COMMANDER_KRENKO_DEPENDENCY.md) explains the evidence used to distinguish independent production, recorded token utilization and loss outcomes.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |
