@@ -466,8 +466,9 @@ class NativeGameplayTest : FunSpec({
     test("an ongoing haste grant makes the newly cast producer's activation available this turn") {
         val producer = "Krenko, Mob Boss"
         val control = "Raid Bombardment"
-        val request = GameplayRequest(listOf(listOf(producer, "Fervor", control, "Goblin Piker", "Impact Tremors") +
-            List(9) { "Mountain" }, List(14) { "Mountain" }))
+        val grants = listOf("Fervor", "Mass Hysteria")
+        val request = GameplayRequest(listOf(listOf(producer, control, "Goblin Piker", "Impact Tremors") + grants +
+            List(8) { "Mountain" }, List(14) { "Mountain" }))
         val native = runner(request)
         val start = native.start(617)
         val (player, opponent) = start.players
@@ -486,7 +487,7 @@ class NativeGameplayTest : FunSpec({
         root = put(root, producer, Zone.HAND)
         val source = root.getHand(player).single { root.cardName(it) == producer }
         val shared = stateDigest(root)
-        for (enabler in listOf(control, "Fervor")) {
+        for (enabler in listOf(control) + grants) {
             var state = put(root, enabler, Zone.HAND)
             var submissions = 0
             fun submit(action: GameAction) {
@@ -512,19 +513,19 @@ class NativeGameplayTest : FunSpec({
             submit(CastSpell(player, source))
             resolve()
             state.turnNumber shouldBe root.turnNumber
-            state.projectedState.hasKeyword(source, Keyword.HASTE) shouldBe (enabler == "Fervor")
+            state.projectedState.hasKeyword(source, Keyword.HASTE) shouldBe (enabler in grants)
             val lifeBefore = state.life(opponent)
             val offers = native.rootOffers(start.copy(state = state)).filter { it.affordable }
             val monitor = ProducerOffers()
             monitor.record(state, offers, EntryEvidenceRequest(producer, "Impact Tremors", "Goblin Token",
-                includeProducerLifecycle = true, contextPermanent = "Fervor"), submissions)
+                includeProducerLifecycle = true, contextPermanent = enabler), submissions)
             val legal = offers.singleOrNull { (it.action as? ActivateAbility)?.sourceId == source }
-            (legal != null) shouldBe (enabler == "Fervor")
+            (legal != null) shouldBe (enabler in grants)
             if (legal != null) {
                 val context = checkNotNull(monitor.activationContexts).single()
                 context.sourceId shouldBe source
                 context.haste shouldBe true
-                context.permanents.map(state::cardName) shouldBe listOf("Fervor")
+                context.permanents.map(state::cardName) shouldBe listOf(enabler)
                 submit(legal.action)
                 resolve()
             } else monitor.activationContexts shouldBe null
