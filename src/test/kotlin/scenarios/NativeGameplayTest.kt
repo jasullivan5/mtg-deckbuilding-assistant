@@ -37,6 +37,32 @@ class NativeGameplayTest : FunSpec({
         return Json.decodeFromString(Files.readString(path))
     }
 
+    test("comparative expenditure counts accepted resource events in the supplied native window") {
+        val player = com.wingedsheep.sdk.model.EntityId("focal")
+        val opponent = com.wingedsheep.sdk.model.EntityId("opponent")
+        val source = com.wingedsheep.sdk.model.EntityId("land")
+        fun row(actor: com.wingedsheep.sdk.model.EntityId, amount: Int) = StepRecord(1, Step.PRECOMBAT_MAIN,
+            "native resource fixture", null, null, 0.0, PassPriority(actor), Outcome.Done,
+            listOf(ManaSpentEvent(actor, "recorded payment", red = amount)))
+        val prefix = row(player, 5)
+        val payment = row(player, 3)
+        val opposingPayment = row(opponent, 1)
+        val land = payment.copy(events = listOf(LandPlayedEvent(source, player, Zone.HAND)))
+        val longerTail = row(player, 7)
+        val records = listOf(prefix, payment, opposingPayment, land, longerTail)
+        windowResources(player, records.drop(1).take(3)) shouldBe WindowResources(3, 0, 0, 1)
+        windowResources(player, records.drop(1)) shouldBe WindowResources(10, 0, 0, 1)
+    }
+
+    test("paired incidence retains uncertainty when no sampled starts disagree") {
+        val estimated = binaryPairDifference(24, 0, 0)
+        estimated.rateDifference shouldBe 0.0
+        val interval = checkNotNull(estimated.conservative95)
+        check(interval.first() < 0.0 && interval.last() > 0.0)
+        interval.first() shouldBe -interval.last()
+        binaryPairDifference(0, 0, 0).conservative95 shouldBe null
+    }
+
     test("native mana-source completion uses only offered auto-payment and decline") {
         val player = com.wingedsheep.sdk.model.EntityId("payer")
         val source = com.wingedsheep.sdk.model.EntityId("source")
