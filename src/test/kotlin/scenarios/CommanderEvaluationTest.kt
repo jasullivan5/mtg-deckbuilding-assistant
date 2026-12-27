@@ -137,7 +137,7 @@ class CommanderEvaluationTest : FunSpec({
         val study = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
         val condition = study.conditions.first()
         val request = commanderGameplayRequest(study.decks.last(), condition, study.turns, study.actions)
-        val services = EngineServices(CardRegistry().apply { register(gameplayDefinitions(catalog, request)) })
+        val services = nativeResearchServices(gameplayDefinitions(catalog, request))
         val runner = commanderGameplay(request, services, CommanderPressure(condition, services), nativeManaPayment = true)
         val start = runner.start(771011)
         val metrics = GameplayMetrics()
