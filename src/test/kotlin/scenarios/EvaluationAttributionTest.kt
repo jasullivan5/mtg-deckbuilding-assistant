@@ -84,6 +84,23 @@ class EvaluationAttributionTest : FunSpec({
         )
     }
 
+    test("combat receipts keep distinct token visits with the same production submission") {
+        val driver = scenarioDriver(catalog.registry.requireCard("Goblin Piker"))
+        val (focal, opponent) = driver.state.turnOrder
+        val first = driver.putCreatureOnBattlefield(focal, "Goblin Piker")
+        val second = driver.putCreatureOnBattlefield(focal, "Goblin Piker")
+        val firstVisit = checkNotNull(driver.state.objectRef(first))
+        val secondVisit = checkNotNull(driver.state.objectRef(second))
+        val receipt = EvaluationAttribution(focal, opponent, mapOf(tokens to emptySet()), retainTokenHits = true)
+        receipt.inheritTokenEntries(listOf(TokenEntry(firstVisit, 10, 7), TokenEntry(secondVisit, 11, 7)))
+        fun hit(id: EntityId, time: Long) = DamageDealtEvent(id, opponent, 1, true, "Goblin", targetIsPlayer = true,
+            sourceLastKnown = EntitySnapshot(id, controllerId = focal, wasToken = true, battlefieldEntryTimestamp = time))
+        val state = driver.state
+        receipt.observe(9, evaluationRow(hit(first, 10), hit(second, 11), hit(second, 15)), state, state)
+        receipt.tokenHits shouldBe listOf(ObservedTokenHit(firstVisit, 7, 1), ObservedTokenHit(secondVisit, 7, 1))
+        receipt.tokenCombatDamage shouldBe 2
+    }
+
     test("same-transaction counts cannot substitute for the native token identity of the triggering object") {
         val driver = scenarioDriver(catalog.registry.requireCard("Goblin Piker"), catalog.registry.requireCard("Impact Tremors"))
         val (focal, opponent) = driver.state.turnOrder

@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { producerFor } = require("./production-batch.cjs");
 
 const [input, output] = process.argv.slice(2);
 const xml = fs.readFileSync(input, "utf8");
@@ -17,13 +18,13 @@ const tally = (rows, key) => rows.reduce((out, row) => { add(out, key(row)); ret
 
 function outcomeKeys(path) {
     const receipt = path.production;
-    const sources = receipt.batches.map(row => row.evidence).concat(Object.values(receipt.inheritedBirths ?? {}));
-    const sourceAt = new Map(sources.map(row => [row.submission, row.source ?? "unattributed"]));
+    const sources = receipt.batches.map(row => row.evidence)
+        .concat(receipt.inheritedBatches ?? Object.values(receipt.inheritedBirths ?? {}));
     return [
         ...receipt.commitments.map(c => `COMMIT/${c.mode}/${c.source}`),
         ...receipt.batches.map(({ evidence, nativeCountBeforeResolution }) =>
             `PRODUCE/${evidence.source ?? "unattributed"}/${nativeCountBeforeResolution == null ? "yield" : "count"}/${evidence.amount}`),
-        ...receipt.uses.map(u => `USE/${sourceAt.get(u.birth) ?? "unattributed"}/${u.kind}/${u.evidence?.source ?? "-"}`),
+        ...receipt.uses.map(u => `USE/${producerFor(sources, u.birth, u.token) ?? "unattributed"}/${u.kind}/${u.evidence?.source ?? "-"}`),
         ...path.coverage.filter(key => /^(ESTABLISHED|TERMINAL)\//.test(key)),
     ];
 }

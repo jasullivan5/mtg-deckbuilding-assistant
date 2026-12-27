@@ -270,7 +270,9 @@ internal class NativeGameplay(
     private val graveyardTargets: Boolean = false,
     private val optionDecisions: Boolean = false,
     private val countedEscape: Boolean = false,
-    private val nativeManaColor: Boolean = false
+    private val nativeManaColor: Boolean = false,
+    private val nativeManaPayment: Boolean = false,
+    private val countedSelfZonePayment: Boolean = false
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -407,7 +409,7 @@ internal class NativeGameplay(
                     assignments = choices
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
-                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions, nativeManaColor)
+                } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions, nativeManaColor, nativeManaPayment)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()
@@ -447,7 +449,7 @@ internal class NativeGameplay(
                     candidates = emptyList() // Only focal choices contribute to branching.
                 } else {
                     val offer = candidates.pick(random)
-                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets, countedEscape, nativeManaColor)
+                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets, countedEscape, nativeManaColor, countedSelfZonePayment)
                     val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
                         val started = System.nanoTime()
                         request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
@@ -512,9 +514,14 @@ internal class NativeGameplay(
             if (outcome is Outcome.Rejected) {
                 // Native process is atomic on rejection. Sample the remaining offers at this exact
                 // boundary, including standalone mana abilities. Never insert a payment action.
-                if (deferFailedAutoPay && result.state === state && result.events.isEmpty() && action is CastSpell &&
-                    action.paymentStrategy == PaymentStrategy.AutoPay &&
-                    outcome.reason is Rejection.ExecutionFailed && result.error == "Not enough mana to auto-pay" &&
+                val refusedAutoPay = when (action) {
+                    is CastSpell -> action.paymentStrategy == PaymentStrategy.AutoPay &&
+                        outcome.reason is Rejection.ExecutionFailed && result.error == "Not enough mana to auto-pay"
+                    is ActivateAbility -> nativeManaPayment && action.paymentStrategy == PaymentStrategy.AutoPay &&
+                        result.error == "Not enough mana to activate this ability"
+                    else -> false
+                }
+                if (deferFailedAutoPay && result.state === state && result.events.isEmpty() && refusedAutoPay &&
                     originalOffer != null && candidates.any { it != originalOffer }
                 ) {
                     game.deferredOffers.add(originalOffer)

@@ -38,6 +38,8 @@ internal data class CommanderEvaluationRequest(
     val secondsPerCell: Int = 15,
     val replaysPerCell: Int = 1,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificeConversion: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val nativeManaPayment: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val countedSelfZonePayment: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageRequest? = null
 ) {
     init {
@@ -45,6 +47,9 @@ internal data class CommanderEvaluationRequest(
         require(objectives.isNotEmpty() && objectives.distinct().size == objectives.size) { "Supply distinct supported objectives." }
         require(coverage?.production != true || EvaluationObjective.CREATURE_TOKENS in objectives) {
             "Production coverage requires the creature-token objective."
+        }
+        require(coverage?.focusCards.orEmpty().all { (id, name) -> decks.any { it.id == id && name in it.library } }) {
+            "Each coverage focus must name a library card in its evaluated deck."
         }
         require(conditions.size in 1..3 && conditions.distinct().size == conditions.size) { "Supply 1–3 distinct conditions." }
         require(samples in 1..24 && turns in 1..40 && actions in 1..1800 && secondsPerCell in 1..60 &&
@@ -135,10 +140,12 @@ internal fun commanderGameplayRequest(deck: EvaluationDeck, condition: Evaluatio
     GameplayRequest(listOf(deck.library, CommanderPressure.shellLibrary(condition.pressure)), turns = turns, actions = actions,
         variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
 
-internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure) =
+internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure,
+    nativeManaPayment: Boolean = false, countedSelfZonePayment: Boolean = false) =
     NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
         experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
-        graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true)
+        graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true,
+        nativeManaPayment = nativeManaPayment, countedSelfZonePayment = countedSelfZonePayment)
 
 internal data class CommanderOfferWindow(
     val deck: EvaluationDeck, val condition: EvaluationCondition, val seed: Long,
@@ -188,14 +195,15 @@ internal fun evaluateCommanderDecks(
             val key = deck to condition
             val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
-            val runner = commanderGameplay(gameplay.getValue(key), services, pressure)
+            val runner = commanderGameplay(gameplay.getValue(key), services, pressure, request.nativeManaPayment,
+                request.countedSelfZonePayment)
             val productionScope = request.coverage?.takeIf { it.production }?.let { config ->
                 val findings = discovery.single { it.deck == deck.id && it.objective == EvaluationObjective.CREATURE_TOKENS }.findings
                 val complements = hasteDiscovery[deck.id]?.filter {
                     it.verdict == Verdict.MATCH && it.deckEligibility == Verdict.MATCH && it.face == "front"
                 }?.map { it.card }?.toSet()
                 val payoffs = if (config.dependency) matches[EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE].orEmpty() else null
-                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements, payoffs)
+                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements, payoffs, config.focusCards[deck.id])
             }
             val coverage = request.coverage?.let { config ->
                 CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope,
@@ -345,7 +353,9 @@ internal fun evaluateCommanderDecks(
         }
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
-        "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color", request, discovery,
+        "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color" +
+            (if (request.nativeManaPayment) "/native-payment-and-atomic-deferral" else "") +
+            (if (request.countedSelfZonePayment) "/counted-self-zone" else ""), request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells, hasteDiscovery)
 }
 

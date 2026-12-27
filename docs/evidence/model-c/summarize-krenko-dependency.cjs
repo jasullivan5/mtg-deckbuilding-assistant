@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { producerFor } = require("./production-batch.cjs");
 
 const [input, output] = process.argv.slice(2);
 const xml = fs.readFileSync(input, "utf8");
@@ -26,10 +27,11 @@ function observation(path, original) {
     const hits = (earlier?.dependency.hits ?? []).filter(h => h.at <= anchor).concat(suffix.hits);
     const uses = (earlier?.uses ?? []).filter(u => u.at <= anchor).concat(ledger.uses);
     const timeline = ledger.timing.inherited.concat(ledger.timing.moments);
-    const birth = new Map(batches.map(b => [b.evidence.submission, b.evidence.source]));
+    const evidence = batches.map(b => b.evidence);
+    const birth = (at, token) => producerFor(evidence, at, token);
     const route = hit => {
         if (hit.tokenBirth != null) {
-            const source = birth.get(hit.tokenBirth);
+            const source = birth(hit.tokenBirth, hit.tokenVisit);
             if (source == null) return "TOKEN_BIRTH_UNATTRIBUTED";
             return source === primary ? "PRIMARY_TOKEN" : "INDEPENDENT_TOKEN";
         }
@@ -72,12 +74,12 @@ function outcome(evidence, accepts) {
         const key = `${hit.source ?? "unattributed"}/${hit.kind}/${hit.evidence}`;
         add(sources, key, hit.amount);
         if (hit.tokenBirth != null)
-            add(tokenRoutes, `${birth.get(hit.tokenBirth) ?? "unattributed"}/${hit.kind}/${hit.source ?? "-"}`, hit.amount);
+            add(tokenRoutes, `${birth(hit.tokenBirth, hit.tokenVisit) ?? "unattributed"}/${hit.kind}/${hit.source ?? "-"}`, hit.amount);
     }
     return {
         tokens: sum(realized, b => b.evidence.amount), byProducer, tokenRoutes, sources, damage: amounts(damage, evidence),
         terminal: closing && accepts(closing.at, closing.turn) || false,
-        closingHits: damage.filter(hit => closing?.at === hit.at).map(hit => ({ ...hit, route: route(hit), birthSource: birth.get(hit.tokenBirth) })),
+        closingHits: damage.filter(hit => closing?.at === hit.at).map(hit => ({ ...hit, route: route(hit), birthSource: birth(hit.tokenBirth, hit.tokenVisit) })),
     };
 }
 
@@ -95,7 +97,7 @@ function compact(evidence, candidate) {
         pressure, entered, activated, dependency, primaryProduction, closing, observed: outcome(evidence, () => true),
         continuedDamage: sum(continued, u => u.amount),
         continuedAfterLoss: continued.map(u => ({ at: u.at, turn: u.turn, birth: u.birth, token: u.token,
-            kind: u.kind, amount: u.amount, producer: evidence.birth.get(u.birth) })),
+            kind: u.kind, amount: u.amount, producer: evidence.birth(u.birth, u.token) })),
         independentProductionAfterLoss: pressure.loss ? sum(batches.filter(b => b.evidence.submission > pressure.loss.time.at &&
             b.evidence.source != null && b.evidence.source !== primary), b => b.evidence.amount) : 0,
         mana: path.manaSpent, sacrifices: path.sacrifices, retainedTokens: path.production.timing.retainedTokens,

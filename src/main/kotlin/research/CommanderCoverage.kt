@@ -22,7 +22,8 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
     @EncodeDefault(EncodeDefault.Mode.NEVER) val production: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val producerTiming: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val disruption: Boolean = false,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val dependency: Boolean = false) {
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val dependency: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusCards: Map<String, String> = emptyMap()) {
     init {
         require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
             "Coverage requires 2–24 roots and a cell budget from 48 submissions per root through 6000 total."
@@ -30,6 +31,7 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
         require(!producerTiming || production) { "Producer timing requires production coverage." }
         require(!disruption || producerTiming) { "Disruption coverage requires producer timing." }
         require(!dependency || producerTiming) { "Dependency coverage requires producer timing." }
+        require(focusCards.isEmpty() || dependency) { "Opportunity-centered coverage requires dependency observations." }
     }
 }
 
@@ -53,8 +55,12 @@ internal data class CoveragePath(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val production: ProductionReceipt? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val prefixTurn: Int? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val endTurn: Int? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val failedSource: String? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val failedSource: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val rejectedSubmissions: List<RejectedSubmission> = emptyList()
 )
+
+@Serializable
+internal data class RejectedSubmission(val at: Int, val candidate: String, val reason: String)
 
 @Serializable
 internal data class CommanderCoverageReport(
@@ -91,6 +97,7 @@ internal class CoverageObservation(private val focal: EntityId) {
         private set
     private val keys = sortedSetOf<String>()
     private val targets = mutableMapOf<Int, String>()
+    private val rejected = mutableListOf<RejectedSubmission>()
     private var mana = 0
     private var sacrifices = 0
 
@@ -107,7 +114,10 @@ internal class CoverageObservation(private val focal: EntityId) {
     }
 
     fun observe(at: Int, row: StepRecord, before: GameState, after: GameState) {
-        if (row.outcome is Outcome.Rejected) return
+        if (row.outcome is Outcome.Rejected) {
+            rejected += RejectedSubmission(at, row.candidate, row.outcome.reason.toString())
+            return
+        }
         val cast = row.submission as? CastSpell
         if (cast?.playerId == focal && row.events.any { it is SpellCastEvent && it.spellEntityId == cast.cardId }) {
             casting += cast.cardId
@@ -170,7 +180,7 @@ internal class CoverageObservation(private val focal: EntityId) {
         return CoveragePath(seed, policy, suffix, family, prefix, prefixDigest, actions.size, path.stop, path.failure,
             stateDigest(path.state), keys.toSet(), mana, sacrifices,
             if (family != null) actions else emptyList(), if (family != null) paid else emptyList(), opening, sharedActions, production,
-            prefixTurn, path.state.turnNumber.takeIf { production?.timing != null }, failedSource)
+            prefixTurn, path.state.turnNumber.takeIf { production?.timing != null }, failedSource, rejected)
     }
 }
 
@@ -294,7 +304,7 @@ internal class CommanderCoverage(
             }
         }
         for (option in productionChoices) {
-            if (state.turnNumber < 4 && option.family != "COMPLEMENT_CAST") continue
+            if (state.turnNumber < 4 && option.family !in setOf("COMPLEMENT_CAST", "FOCAL_CAST", "FOCAL_ATTACK")) continue
             admit(option.family, option.signature(), option.choices)
             if (option.family == "COMPLEMENT_CAST" || (config.dependency && option.family in setOf("PRODUCER_CAST", "PAYOFF_CAST")))
                 reserve(option.family, option.choices)
@@ -355,12 +365,18 @@ internal class CommanderCoverage(
         }
         val grouped = if (coveredFamilies.isNotEmpty()) families.entries.sortedByDescending { it.key in coveredFamilies }
             .map { it.value } else families.values
+        val focused = families.filterKeys { it in setOf("FOCAL_CAST", "FOCAL_ATTACK") }
+            .values.map { it.shuffled(random).iterator() }
         val selected = grouped.map { it.shuffled(random).iterator() }
         val chosen = buildList {
             val distinct = mutableSetOf<Triple<Long, Int, Pair<String, String>>>()
             fun admit(root: CoverageRoot) {
                 val identity = Triple(root.seed, root.checkpoint.submissions, root.family to root.choices.first().source)
                 if (size < rootCap && distinct.add(identity)) add(root)
+            }
+            // Draw from distinct game/family opportunities without changing ordinary proposals.
+            while (size < rootCap && focused.any { it.hasNext() }) {
+                for (group in focused) if (size < rootCap && group.hasNext()) admit(group.next())
             }
             // Reserve part of the budget for less frequently offered sources in each establishment family.
             val rare = exposure.values.mapNotNull { record -> record.representative?.let { it to record.seeds.size } }
@@ -450,7 +466,7 @@ internal class CommanderCoverage(
                                 if (newComplement) capture("COMMAND_AFTER_COMPLEMENT", state, choices)
                             }
                             "THREAT_RESPONSE", "EXPOSED_PRODUCER", "RECOVER_COMMAND" -> capture(family, state, choices)
-                            "PRODUCER_ATTACK" -> {
+                            "PRODUCER_ATTACK", "FOCAL_ATTACK" -> {
                                 val commit = choices.first().action as DeclareAttackers
                                 val retain = choices.last().action as DeclareAttackers
                                 val source = (commit.attackers.keys - retain.attackers.keys).single()

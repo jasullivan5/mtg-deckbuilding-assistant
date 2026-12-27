@@ -1,5 +1,6 @@
 package dev.mtg.assistant.scenarios
 
+import com.wingedsheep.engine.core.AlternativeCostType
 import com.wingedsheep.engine.core.EngineServices
 import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.core.OrderedResponse
@@ -128,6 +129,53 @@ class CommanderEvaluationTest : FunSpec({
                 it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.BATTLEFIELD
         })
         check(sacrifice.optionCompletions.isNotEmpty())
+    }
+
+    test("Squee self-zone offer can pay the four exiles at the observed rejected checkpoint") {
+        val fixture = Path.of(System.getProperty("assistant.projectRoot"),
+            "docs/evidence/model-c/krenko-dependency-request.json")
+        val study = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
+        val condition = study.conditions.first()
+        val request = commanderGameplayRequest(study.decks.last(), condition, study.turns, study.actions)
+        val services = nativeResearchServices(gameplayDefinitions(catalog, request))
+        val runner = commanderGameplay(request, services, CommanderPressure(condition, services), nativeManaPayment = true)
+        val start = runner.start(771011)
+        val metrics = GameplayMetrics()
+        val checkpoint = runner.checkpoint(start, 781011, metrics, retain = true, branchable = true)
+        val prefix = runner.advance(checkpoint, request.turns, Long.MAX_VALUE, metrics, checkpointAfterSubmissions = 853)
+        prefix.stop shouldBe "DECISION_CHECKPOINT"
+        val offer = services.legalActionEnumerator.enumerate(prefix.state, start.players.first()).single {
+            val cast = it.action as? CastSpell
+            it.affordable && cast != null && cast.alternativeCostType == AlternativeCostType.SELF_ZONE &&
+                prefix.state.cardName(cast.cardId) == "Squee, Dubious Monarch"
+        }
+        val action = offer.action as CastSpell
+        val cost = checkNotNull(offer.additionalCostInfo)
+        cost.costType shouldBe "ExileFromGraveyard"
+        cost.exileMinCount shouldBe 4
+        cost.exileMaxCount shouldBe 4
+        val unattached = runner.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
+            firstSubmission = action, checkpointAfterSubmissions = 854)
+        unattached.stop shouldBe "REJECTED"
+        stateDigest(unattached.state) shouldBe stateDigest(prefix.state)
+        val enabled = commanderGameplay(request, services, CommanderPressure(condition, services),
+            nativeManaPayment = true, countedSelfZonePayment = true)
+        val verified = enabled.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
+            checkpointAfterSubmissions = 854)
+        val transaction = verified.steps.last()
+        val sampled = transaction.submission as CastSpell
+        sampled.cardId shouldBe action.cardId
+        val ids = checkNotNull(sampled.additionalCostPayment).exiledCards
+        ids.size shouldBe 4
+        ids.distinct().size shouldBe 4
+        check(action.cardId !in ids && ids.all { it in cost.validExileTargets })
+        val events = transaction.events
+        val cast = events.filterIsInstance<SpellCastEvent>().single()
+        cast.castFromZone shouldBe Zone.GRAVEYARD
+        check(cast.totalManaSpent in 1..4)
+        events.filterIsInstance<ZoneChangeEvent>().filter { it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.EXILE }
+            .map { it.entityId }.toSet() shouldBe ids.toSet()
+        enabled.trace(start, verified, 0, 771011, 781011).replayed shouldBe true
     }
 
     test("Judith's historical rejected escape submits an explicit native four-card payment and replays") {

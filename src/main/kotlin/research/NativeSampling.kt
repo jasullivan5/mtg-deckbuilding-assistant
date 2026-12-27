@@ -16,7 +16,8 @@ internal data class Proposal(val action: GameAction?, val logChoices: Double = 0
 
 internal object NativeSampling {
     fun action(state: GameState, offer: LegalAction, random: Random, expanded: Boolean = false,
-        graveyardTargets: Boolean = false, countedEscape: Boolean = false, nativeManaColor: Boolean = false): Proposal {
+        graveyardTargets: Boolean = false, countedEscape: Boolean = false, nativeManaColor: Boolean = false,
+        countedSelfZonePayment: Boolean = false): Proposal {
         val template = offer.action
         if (offer.hasXCost || offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric ||
             offer.hasHarmonize || offer.tapForPower || offer.requiresForage ||
@@ -39,9 +40,12 @@ internal object NativeSampling {
                     }
                 } else emptyList()
                 val cost = offer.additionalCostInfo
-                val exileCandidates = if (countedEscape && template is CastSpell &&
+                val escape = template is CastSpell && countedEscape &&
                     template.alternativeCostType == AlternativeCostType.ESCAPE && template.escapeAbility?.additionalCost != null
-                ) {
+                val selfZone = template is CastSpell && countedSelfZonePayment &&
+                    template.alternativeCostType == AlternativeCostType.SELF_ZONE &&
+                    state.logicalZone(template.cardId)?.zoneType == Zone.GRAVEYARD && cost?.costType == "ExileFromGraveyard"
+                val exileCandidates = if (template is CastSpell && (escape || selfZone)) {
                     if (cost == null || cost.costType != "ExileFromGraveyard" || cost.alsoRequired.isNotEmpty() ||
                         cost.exileMinCount <= 0 || cost.exileMinCount != cost.exileMaxCount ||
                         cost.exileMinTotalWeight != 0 || cost.exileCardTypes.isNotEmpty() ||
@@ -135,12 +139,20 @@ internal object NativeSampling {
     }
 
     fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12,
-        optionDecisions: Boolean = false, nativeManaColor: Boolean = false): Proposal {
+        optionDecisions: Boolean = false, nativeManaColor: Boolean = false, nativeManaPayment: Boolean = false): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
             )
         return when (decision) {
+            is SelectManaSourcesDecision -> {
+                if (!nativeManaPayment) return Proposal(null)
+                val options = listOfNotNull(
+                    ManaSourcesSelectedResponse(decision.id, autoPay = true).takeIf { decision.autoPayable },
+                    ManaSourcesSelectedResponse(decision.id, declined = true).takeIf { decision.canDecline }
+                )
+                choose(options) { it }
+            }
             is ChooseOptionDecision -> {
                 if (!optionDecisions) return Proposal(null)
                 val options = decision.options.indices.map { OptionChosenResponse(decision.id, it) } +
