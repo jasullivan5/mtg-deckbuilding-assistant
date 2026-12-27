@@ -6,6 +6,7 @@ import dev.mtg.assistant.explorer.labNativeJson
 import dev.mtg.assistant.research.CommanderEvaluationReport
 import dev.mtg.assistant.research.CommanderEvaluationRequest
 import dev.mtg.assistant.research.CoverageAllocation
+import dev.mtg.assistant.research.EvaluationPressure
 import dev.mtg.assistant.runCli
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -14,6 +15,44 @@ import java.nio.file.Path
 import kotlinx.serialization.json.Json
 
 class CommanderCoverageTest : FunSpec({
+    test("matched commander disruption compares native Bolt and its parked control") {
+        if (System.getenv("MODEL_C_COMMANDER_RECOVERY") != "1") return@test
+        val fixture = Path.of(System.getProperty("assistant.projectRoot"),
+            "docs/evidence/model-c/krenko-recovery-request.json")
+        val request = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
+        val output = Files.createTempDirectory("commander-recovery").resolve("report.json")
+        val compact = Json(labNativeJson) { encodeDefaults = false }
+        try {
+            runCli(arrayOf("research", "commander-evaluate", "--request", fixture.toString(), "--output", output.toString()),
+                { Catalog() }, {}, { error(it) }) shouldBe 0
+            val report = labNativeJson.decodeFromString<CommanderEvaluationReport>(Files.readString(output))
+            println("RECOVERY_REPORT " + compact.encodeToString(report.copy(cells = report.cells.map { cell ->
+                cell.copy(games = cell.games.map { it.copy(replay = null) })
+            })))
+            for (cell in report.cells) {
+                val run = checkNotNull(cell.coverage)
+                cell.games.size shouldBe request.samples
+                run.matchedBroadReproduced shouldBe request.samples
+                run.referenceAttempts shouldBe run.broadAttempts + run.diagnosticAttempts + run.branchAttempts
+                run.reference.take(request.samples).map { it.production } shouldBe run.broad.map { it.production }
+                check(run.branchReplayAttempts < checkNotNull(run.costs).unsharedBranchReplayAttempts)
+                val evidence = run.broad.map { checkNotNull(it.production?.disruption) }
+                if (cell.condition.pressure == EvaluationPressure.UNOPPOSED) check(evidence.none { it.exposure != null })
+                else check(evidence.any { it.cast != null })
+                for ((i, disruption) in evidence.withIndex()) {
+                    disruption.exposure?.at shouldBe cell.games[i].pressure.releasedAt
+                    disruption.cast?.at shouldBe cell.games[i].pressure.castAt
+                    if (disruption.damage != null) disruption.settlement?.at shouldBe cell.games[i].pressure.hitAt
+                    if (disruption.loss?.inBoltHitTransaction == true)
+                        disruption.loss.time shouldBe disruption.settlement
+                }
+            }
+        } finally {
+            Files.deleteIfExists(output)
+            Files.deleteIfExists(output.parent)
+        }
+    }
+
     test("matched producer timing compares the established Krenko list and one haste substitution") {
         if (System.getenv("MODEL_C_PRODUCER_TIMING") != "1") return@test
         val fixture = Path.of(System.getProperty("assistant.projectRoot"),

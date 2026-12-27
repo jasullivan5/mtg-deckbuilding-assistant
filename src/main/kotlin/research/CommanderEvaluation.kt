@@ -196,8 +196,9 @@ internal fun evaluateCommanderDecks(
                 }?.map { it.card }?.toSet()
                 ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements)
             }
-            val coverage = request.coverage?.let {
-                CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope)
+            val coverage = request.coverage?.let { config ->
+                CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope,
+                    pressure.takeIf { config.disruption })
             }
             val broadMark = System.nanoTime()
             var diagnostics = 0
@@ -213,7 +214,10 @@ internal fun evaluateCommanderDecks(
                 val checkpoint = runner.checkpoint(opening, request.policySeed + sample, metrics, retain = true)
                 val (focal, opponent) = opening.players
                 val attribution = EvaluationAttribution(focal, opponent, matches, retainTokenHits = productionScope != null)
-                val production = productionScope?.let { ProductionObservation(focal, it) }
+                val production = productionScope?.let {
+                    ProductionObservation(focal, it, disruption = if (request.coverage?.disruption == true)
+                        CommanderDisruption(pressure, opening, null) else null)
+                }
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
                 val coverageObservation = coverage?.let { CoverageObservation(focal) }
                 var observationNs = 0L
@@ -251,6 +255,11 @@ internal fun evaluateCommanderDecks(
                         if (cast.cardId == commander && commanderOffer == null) commanderOffer = state.turnNumber
                         val name = state.cardName(cast.cardId)
                         if (name in matchedCards) available.putIfAbsent(name, state.turnNumber)
+                    }
+                }, observeDecision = { state, question ->
+                    val routing = production?.disruption?.routing(state, question).orEmpty()
+                    if (routing.isNotEmpty()) coverage?.considerRouting(request.engineSeed + sample, checkpoint, state, routing) {
+                        production?.snapshot(state, attribution)
                     }
                 }, observeTransaction = { row, before, state ->
                     if (row.outcome !is Outcome.Rejected) {

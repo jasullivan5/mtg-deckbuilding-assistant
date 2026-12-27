@@ -33,6 +33,8 @@ Set `"production": true` inside `coverage` with the `CREATURE_TOKENS` objective 
 
 With production coverage enabled, set `"producerTiming": true` to add an opt-in timeline and explore establishment of discovered ongoing haste sources. The [Krenko timing study](MODEL_C_COMMANDER_KRENKO_TIMING.md) describes the paired construction comparison, timestamp definitions and conditional horizons.
 
+With producer timing enabled, set `"disruption": true` to observe the existing `COMMANDER_BOLT` intervention and branch at supported exposure, response, command-zone and recovery decisions. The [Krenko recovery study](MODEL_C_COMMANDER_KRENKO_RECOVERY.md) describes the native event links and the matched parked-Bolt control.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |
