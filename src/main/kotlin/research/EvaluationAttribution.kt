@@ -73,6 +73,13 @@ internal class EvaluationAttribution(
         private set
     val tokenHits = mutableListOf<ObservedTokenHit>()
 
+    fun tokenHit(hit: DamageDealtEvent): ObservedTokenHit? {
+        val source = hit.sourceLastKnown?.takeIf { it.entityId == hit.sourceId && it.controllerId == focal } ?: return null
+        val birth = created[source.entityId] ?: return null
+        if (birth.battlefieldTimestamp == null || birth.battlefieldTimestamp != source.battlefieldEntryTimestamp) return null
+        return ObservedTokenHit(birth.ref, birth.submission, hit.amount)
+    }
+
     fun currentTokenEntries(state: GameState) = created.values.filter { state.isCurrentObject(it.ref) }
 
     fun inheritTokenEntries(entries: List<TokenEntry>) {
@@ -151,11 +158,9 @@ internal class EvaluationAttribution(
             }
             val actor = source?.controllerId ?: sourceResolution?.controller
             if (hit.isCombatDamage) {
-                val birth = hit.sourceId?.let(created::get)
-                if (actor == focal && birth?.battlefieldTimestamp != null &&
-                    birth.battlefieldTimestamp == source?.battlefieldEntryTimestamp) {
-                    tokenCombatDamage += hit.amount
-                    if (retainTokenHits) tokenHits += ObservedTokenHit(birth.ref, birth.submission, hit.amount)
+                tokenHit(hit)?.let {
+                    tokenCombatDamage += it.damage
+                    if (retainTokenHits) tokenHits += it
                 }
                 continue
             }

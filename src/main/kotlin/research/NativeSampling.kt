@@ -135,12 +135,20 @@ internal object NativeSampling {
     }
 
     fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12,
-        optionDecisions: Boolean = false, nativeManaColor: Boolean = false): Proposal {
+        optionDecisions: Boolean = false, nativeManaColor: Boolean = false, nativeManaPayment: Boolean = false): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
             )
         return when (decision) {
+            is SelectManaSourcesDecision -> {
+                if (!nativeManaPayment) return Proposal(null)
+                val options = listOfNotNull(
+                    ManaSourcesSelectedResponse(decision.id, autoPay = true).takeIf { decision.autoPayable },
+                    ManaSourcesSelectedResponse(decision.id, declined = true).takeIf { decision.canDecline }
+                )
+                choose(options) { it }
+            }
             is ChooseOptionDecision -> {
                 if (!optionDecisions) return Proposal(null)
                 val options = decision.options.indices.map { OptionChosenResponse(decision.id, it) } +

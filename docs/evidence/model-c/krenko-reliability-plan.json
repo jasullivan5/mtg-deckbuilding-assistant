@@ -1,0 +1,64 @@
+{
+  "population": "krenko-dependency-request.json",
+  "decks": [
+    "krenko-reference",
+    "krenko-squee"
+  ],
+  "samples": 24,
+  "turns": 40,
+  "actions": 1800,
+  "secondsPerCell": 60,
+  "replaysPerCell": 1,
+  "batches": [
+    {
+      "engineSeed": 771000,
+      "policySeed": 781000,
+      "arms": [
+        "focused-breadth"
+      ]
+    },
+    {
+      "engineSeed": 772000,
+      "policySeed": 782000,
+      "arms": [
+        "focused-breadth"
+      ]
+    },
+    {
+      "engineSeed": 773000,
+      "policySeed": 783000,
+      "arms": [
+        "focused-breadth"
+      ]
+    },
+    {
+      "engineSeed": 774000,
+      "policySeed": 784000,
+      "arms": [
+        "focused-breadth",
+        "focused-deep",
+        "general-deep"
+      ]
+    }
+  ],
+  "coverage": {
+    "branchSubmissions": 1728,
+    "rootsPerCell": 12,
+    "production": true,
+    "producerTiming": true,
+    "disruption": true,
+    "dependency": true
+  },
+  "focusCards": {
+    "krenko-reference": "Goblin Piker",
+    "krenko-squee": "Squee, Dubious Monarch"
+  },
+  "completionAudit": {
+    "engineSeed": 751000,
+    "policySeed": 761000,
+    "samples": 5,
+    "deck": "krenko-squee",
+    "condition": "UNOPPOSED"
+  },
+  "stop": "Stop after the listed runs. Retain all native errors and cutoffs. Rerun only failed reproducibility or execution checks. Do not extend to shrink an interval or settle a direction."
+}
