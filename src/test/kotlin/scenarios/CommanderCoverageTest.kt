@@ -1,6 +1,7 @@
 package dev.mtg.assistant.scenarios
 
 import dev.mtg.assistant.Catalog
+import dev.mtg.assistant.discovery.Verdict
 import dev.mtg.assistant.explorer.labNativeJson
 import dev.mtg.assistant.research.CommanderEvaluationReport
 import dev.mtg.assistant.research.CommanderEvaluationRequest
@@ -13,6 +14,43 @@ import java.nio.file.Path
 import kotlinx.serialization.json.Json
 
 class CommanderCoverageTest : FunSpec({
+    test("matched producer timing compares the established Krenko list and one haste substitution") {
+        if (System.getenv("MODEL_C_PRODUCER_TIMING") != "1") return@test
+        val fixture = Path.of(System.getProperty("assistant.projectRoot"),
+            "docs/evidence/model-c/krenko-timing-request.json")
+        val request = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
+        val output = Files.createTempDirectory("commander-timing").resolve("report.json")
+        val compact = Json(labNativeJson) { encodeDefaults = false }
+        try {
+            runCli(arrayOf("research", "commander-evaluate", "--request", fixture.toString(), "--output", output.toString()),
+                { Catalog() }, {}, { error(it) }) shouldBe 0
+            val report = labNativeJson.decodeFromString<CommanderEvaluationReport>(Files.readString(output))
+            println("TIMING_REPORT " + compact.encodeToString(report.copy(cells = report.cells.map { cell ->
+                cell.copy(games = cell.games.map { it.copy(replay = null) })
+            })))
+            check(report.hasteDiscovery.getValue(request.decks.last().id).any {
+                it.card == "Mass Hysteria" && it.verdict == Verdict.MATCH && it.deckEligibility == Verdict.MATCH
+            })
+            for (cell in report.cells) {
+                val run = checkNotNull(cell.coverage)
+                cell.games.size shouldBe request.samples
+                run.matchedBroadReproduced shouldBe request.samples
+                run.referenceAttempts shouldBe run.broadAttempts + run.diagnosticAttempts + run.branchAttempts
+                run.reference.take(request.samples).map { it.production } shouldBe run.broad.map { it.production }
+                check(run.branchReplayAttempts < checkNotNull(run.costs).unsharedBranchReplayAttempts)
+                for (branch in run.branches) {
+                    val ledger = checkNotNull(branch.production)
+                    val timing = checkNotNull(ledger.timing)
+                    check(timing.moments.all { it.turn <= checkNotNull(branch.endTurn) })
+                    check(ledger.uses.all { it.birth <= it.at && it.turn != null })
+                }
+            }
+        } finally {
+            Files.deleteIfExists(output)
+            Files.deleteIfExists(output.parent)
+        }
+    }
+
     test("creature production coverage transfers to matched Krenko gameplay") {
         if (System.getenv("MODEL_C_PRODUCTION_COVERAGE") != "1") return@test
         val fixture = Path.of(System.getProperty("assistant.projectRoot"),

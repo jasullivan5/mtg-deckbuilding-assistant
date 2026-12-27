@@ -31,6 +31,8 @@ Set `"allocation": "BREADTH"` inside `coverage` to use the experimental wider se
 
 Set `"production": true` inside `coverage` with the `CREATURE_TOKENS` objective to explore supported commander casts, producer casts and activations, and commitment or retention of a token in combat. The [Krenko transfer study](MODEL_C_COMMANDER_KRENKO_TRANSFER.md) describes the native links, reachability boundaries and matched ordinary comparison.
 
+With production coverage enabled, set `"producerTiming": true` to add an opt-in timeline and explore establishment of discovered ongoing haste sources. The [Krenko timing study](MODEL_C_COMMANDER_KRENKO_TIMING.md) describes the paired construction comparison, timestamp definitions and conditional horizons.
+
 ## Read the evidence
 
 | Objective | Scoped structural query | Realized observation |

@@ -4,6 +4,7 @@ import com.wingedsheep.engine.core.*
 import com.wingedsheep.engine.legalactions.LegalAction
 import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.sdk.core.Zone
+import com.wingedsheep.sdk.core.Keyword
 import dev.mtg.assistant.Catalog
 import dev.mtg.assistant.EngineBuild
 import dev.mtg.assistant.discovery.*
@@ -111,7 +112,8 @@ internal data class EvaluationCell(
 internal data class CommanderEvaluationReport(
     val schema: String, val applicationRevision: String, val engineRevision: String, val engineImplementationSha256: String,
     val policy: String, val request: CommanderEvaluationRequest,
-    val discovery: List<EvaluationDiscovery>, val definitions: List<PhysicalDefinition>, val cells: List<EvaluationCell>
+    val discovery: List<EvaluationDiscovery>, val definitions: List<PhysicalDefinition>, val cells: List<EvaluationCell>,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val hasteDiscovery: Map<String, List<ResultEvidence>> = emptyMap()
 )
 
 internal fun commanderEvaluationCommand(
@@ -167,6 +169,13 @@ internal fun evaluateCommanderDecks(
             }, evaluated.unsupported.groupingBy { it.card }.eachCount().toSortedMap())
         }
     }
+    val hasteDiscovery = if (request.coverage?.producerTiming == true) request.decks.associate { deck ->
+        val cards = deck.library.distinct().map(catalog.registry::requireCard)
+        val query = FocusedConfiguration.Keywords(capability = Keyword.HASTE, duration = ModificationDuration.ONGOING)
+        val report = evaluateFocused(catalog, discoveryPopulation(catalog, deck.commander), cards, query.family.id,
+            scopedEvidence = true, configuration = query)
+        deck.id to report.results.filter { it.costOrEffect == "STATIC" && it.verdict != Verdict.NO_MATCH }
+    } else emptyMap()
     val cells = request.decks.flatMap { deck ->
         val matches = discovery.filter { it.deck == deck.id }.associate { data ->
             data.objective to data.findings.filter { it.verdict == Verdict.MATCH }.map { it.card }.toSet()
@@ -182,7 +191,10 @@ internal fun evaluateCommanderDecks(
             val runner = commanderGameplay(gameplay.getValue(key), services, pressure)
             val productionScope = request.coverage?.takeIf { it.production }?.let {
                 val findings = discovery.single { it.deck == deck.id && it.objective == EvaluationObjective.CREATURE_TOKENS }.findings
-                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator)
+                val complements = hasteDiscovery[deck.id]?.filter {
+                    it.verdict == Verdict.MATCH && it.deckEligibility == Verdict.MATCH && it.face == "front"
+                }?.map { it.card }?.toSet()
+                ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements)
             }
             val coverage = request.coverage?.let {
                 CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope)
@@ -222,7 +234,7 @@ internal fun evaluateCommanderDecks(
                     if (coverage != null && coverageObservation != null && state.priorityPlayerId == focal) {
                         val potential = sacrificeQuotes(state, offers, focal)
                         coverageObservation.offers(state, offers, potential)
-                        val productionChoices = production?.offers(state, offers).orEmpty()
+                        val productionChoices = production?.offers(checkpoint.submissions, state, offers).orEmpty()
                         observationNs += System.nanoTime() - observationMark
                         coverage.consider(request.engineSeed + sample, checkpoint, state, offers, potential, productionChoices) {
                             production?.snapshot(state, attribution)
@@ -289,7 +301,7 @@ internal fun evaluateCommanderDecks(
                 if (coverage != null && coverageObservation != null && converted != null) {
                     diagnostics += converted.probeAttempts
                     coverage.retainBroad(request.engineSeed + sample, request.policySeed + sample, path,
-                        coverageObservation, converted, objectives, metrics, observationNs, broadMark, production?.result())
+                        coverageObservation, converted, objectives, metrics, observationNs, broadMark, production?.result(path.state))
                 }
                 games += EvaluatedGame(sample, request.engineSeed + sample, request.policySeed + sample,
                     opening.state.getHand(focal).map(opening.state::cardName), path.stop, path.failure,
@@ -323,7 +335,7 @@ internal fun evaluateCommanderDecks(
     }
     return CommanderEvaluationReport("commander-evaluation-v3", revision, EngineBuild.revision, EngineBuild.implementationSha256,
         "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color", request, discovery,
-        definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells)
+        definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells, hasteDiscovery)
 }
 
 private fun observePressure(
