@@ -18,6 +18,52 @@ const requests = plan.seeds.map(seed => ({
     coverage: { ...plan.coverage, focusPackages: plan.packages },
 }));
 
+// The follow-up selects only from opening hands in a separate seed block. The
+// package still occupies identical slots across arms, with native shuffling.
+const scout = { ...requests[0], decks: [requests[0].decks[0]], conditions: [plan.conditions[0]],
+    engineSeed: 841000, policySeed: 851000, samples: 8, turns: 1, actions: 1, replaysPerCell: 0 };
+delete scout.coverage;
+
+function exposureRequest(directory) {
+    const result = read(path.join(directory, "exposure-scout.result.json"));
+    assert.deepEqual(result.request.decks, scout.decks);
+    assert.equal(result.request.engineSeed, scout.engineSeed);
+    assert.equal(result.request.actions, 1);
+    const hands = result.cells[0].games.map(game => game.openingHand);
+    assert.equal(hands.length, scout.samples);
+    // Prioritize the number of starts with some package access, then evenness
+    // across the three slots. Ties follow the frozen library order.
+    const candidates = plan.shared.map(card => ({
+        card, starts: hands.flatMap((hand, i) => hand.includes(card) ? [i] : []),
+    })).filter(candidate => candidate.starts.length > 0);
+    let selected;
+    let best = -1;
+    for (let i = 0; i < candidates.length; i++) for (let j = i + 1; j < candidates.length; j++)
+        for (let k = j + 1; k < candidates.length; k++) {
+            const slots = [candidates[i], candidates[j], candidates[k]];
+            const coverage = new Set(slots.flatMap(slot => slot.starts)).size;
+            const score = (scout.samples + 1) * coverage + Math.min(...slots.map(slot => slot.starts.length));
+            if (score > best) {
+                selected = slots;
+                best = score;
+            }
+        }
+    assert.ok(selected);
+    const request = { ...requests[0], engineSeed: scout.engineSeed, policySeed: scout.policySeed, samples: scout.samples,
+        decks: requests[0].decks.map(deck => {
+            const library = [...deck.library];
+            selected.forEach((slot, index) => {
+                const before = library.indexOf(slot.card);
+                const after = library.indexOf(plan.packages[deck.id][index]);
+                [library[before], library[after]] = [library[after], library[before]];
+            });
+            return { ...deck, library };
+        }),
+        coverage: { ...requests[0].coverage, branchSubmissions: 1728 },
+    };
+    return { selected, hands, request };
+}
+
 function compact(observation) {
     const { counters, observed, sources } = observation;
     const extra = sum(Object.values(counters.modifierExtra));
@@ -35,7 +81,7 @@ function capture(file, request) {
     assert.deepEqual(report.request.decks, request.decks);
     for (const key of ["engineSeed", "policySeed", "samples", "turns", "actions"])
         assert.equal(report.request[key], request[key]);
-    assert.deepEqual(report.request.conditions, request.conditions);
+    assert.deepEqual(report.request.conditions, request.conditions.map(condition => ({ earliestTurn: null, ...condition })));
     assert.equal(report.cells.length, 4);
     const discovery = report.discovery.map(({ deck, findings, unsupported }) => ({
         deck, unsupported, findings: findings.filter(row => cards.includes(row.card) || row.card === plan.commander),
@@ -50,10 +96,11 @@ function capture(file, request) {
         const ordinary = cell.games.map((game, i) => {
             if (i < plan.replaysPerCell) assert.equal(game.replay.replayed, true);
             const observation = game.objectives[objective];
-            const landmarks = game.capabilities.filter(row => cards.includes(row.card) || row.card === plan.commander);
+            const landmarks = (game.capabilities ?? []).filter(row => cards.includes(row.card) || row.card === plan.commander);
             return { seed: game.engineSeed, policy: game.policySeed, digest: coverage.broad[i].digest,
                 stop: game.stop, failure: game.failure, attempts: game.attempts, terminal: game.lossReasons, life: game.life,
                 manaSpent: game.manaSpent, banked: game.battlefieldPlusOneCounters, pressure: game.pressure, landmarks,
+                openingPackage: game.openingHand.filter(card => plan.packages[cell.deck].includes(card)),
                 ...compact(observation), modifierExamples: observation.examples.filter(row => row.placement.modifier) };
         });
         const branches = coverage.branches.map(lane => {
@@ -132,11 +179,32 @@ function combine(batches) {
 }
 
 const [mode, directory, output] = process.argv.slice(2);
+function writeRequest(name, request) {
+    fs.writeFileSync(path.join(directory, name + ".request.json"), JSON.stringify(request, null, 2) + "\n");
+}
 if (mode === "prepare") {
     fs.mkdirSync(directory, { recursive: true });
-    for (const request of requests) fs.writeFileSync(path.join(directory, request.engineSeed + ".request.json"),
-        JSON.stringify(request, null, 2) + "\n");
+    for (const request of requests) writeRequest(request.engineSeed, request);
+    writeRequest("exposure-scout", scout);
+} else if (mode === "exposure") {
+    writeRequest("exposure", exposureRequest(directory).request);
 } else if (mode === "summarize") {
     const batches = requests.map(request => capture(path.join(directory, request.engineSeed + ".result.json"), request));
-    fs.writeFileSync(output, JSON.stringify({ combined: combine(batches), batches }) + "\n");
-} else throw new Error("Use prepare <directory> or summarize <directory> <receipt>.");
+    function format({ cells, ...batch }) {
+        const cellsJson = cells.map(({ ordinary, branches, ...cell }) =>
+            `{${JSON.stringify(cell).slice(1, -1)},\n"ordinary":[\n${ordinary.map(row => JSON.stringify(row)).join(",\n")}` +
+            `\n],\n"branches":[\n${branches.map(row => JSON.stringify(row)).join(",\n")}\n]}`);
+        return `{${JSON.stringify(batch).slice(1, -1)},\n"cells":[\n${cellsJson.join(",\n")}\n]}`;
+    }
+    const exposure = exposureRequest(directory);
+    const conditional = capture(path.join(directory, "exposure.result.json"), exposure.request);
+    for (const cell of conditional.cells) for (const game of cell.ordinary) {
+        const index = game.seed - exposure.request.engineSeed;
+        const expected = plan.packages[cell.deck].filter((_, slot) => exposure.selected[slot].starts.includes(index));
+        assert.deepEqual([...game.openingPackage].sort(), expected.sort());
+    }
+    const selection = JSON.stringify({ slots: exposure.selected, scoutHands: exposure.hands });
+    const combined = JSON.stringify(combine(batches), null, 2);
+    fs.writeFileSync(output, `{"combined":${combined},\n"batches":[\n${batches.map(format).join(",\n")}` +
+        `\n],\n"exposureSelection":${selection},\n"exposure":${format(conditional)}\n}\n`);
+} else throw new Error("Use prepare <directory>, exposure <directory>, or summarize <directory> <receipt>.");

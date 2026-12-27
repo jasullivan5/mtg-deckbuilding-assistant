@@ -84,6 +84,31 @@ class CounterPlacementScenarioTest : FunSpec({
         observer.result(placementAt..placementAt).getValue(objective).counters?.dependentMana shouldBe emptyList()
     }
 
+    test("evaluation binds a fixed named target on an authored creature trigger") {
+        val beetle = card("Ironshell Beetle")
+        val scales = card("Hardened Scales")
+        val d = scenarioDriver(beetle, scales)
+        val me = d.player1
+        d.putPermanentOnBattlefield(me, scales.name)
+        d.giveMana(me, Color.GREEN, 2)
+        val entrant = d.putCardInHand(me, beetle.name)
+        d.submit(CastSpell(me, entrant, paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
+        d.bothPass().error shouldBe null
+        d.submitTargetSelection(me, listOf(entrant)).error shouldBe null
+        val before = d.state
+        val result = d.bothPass()
+        result.error shouldBe null
+        val objective = EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT
+        val observer = EvaluationAttribution(me, d.player2, mapOf(objective to setOf(beetle.name)),
+            services = nativeResearchServices(listOf(beetle, scales)))
+        observer.observe(1, StepRecord(before.turnNumber, before.step, "named target control", null, null,
+            0.0, null, result.outcome, result.events), before, d.state)
+        val observed = observer.result().getValue(objective)
+        observed.observed shouldBe 2
+        observed.examples.single().source shouldBe beetle.name
+        observed.examples.single().placement?.modifier?.extra shouldBe 1
+    }
+
     test("Steel Overseer places one counter per controlled artifact creature") {
         val overseer = card("Steel Overseer")
         val ordinary = card("Walking Corpse")

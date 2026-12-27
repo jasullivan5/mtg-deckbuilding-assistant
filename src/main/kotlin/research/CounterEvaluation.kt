@@ -1,6 +1,7 @@
 package dev.mtg.assistant.research
 
 import com.wingedsheep.engine.core.*
+import com.wingedsheep.engine.handlers.EffectContext
 import com.wingedsheep.engine.handlers.effects.ReplacementEffectUtils
 import com.wingedsheep.engine.legalactions.utils.StaticGrantedAbility
 import com.wingedsheep.engine.state.GameState
@@ -56,7 +57,7 @@ private fun Effect?.fixedTargetPlacement(): AddCountersEffect? = when (this) {
     is ForEachEffect -> (body as? AddCountersEffect)?.takeIf {
         space == IterationSpace.Targets && collectCollections.isEmpty() && it.target == EffectTarget.ContextTarget(0)
     }
-    is AddCountersEffect -> takeIf { target is EffectTarget.ContextTarget }
+    is AddCountersEffect -> takeIf { target is EffectTarget.ContextTarget || target is EffectTarget.BoundVariable }
     else -> null
 }?.takeIf { it.counterType == plusOne && it.count > 0 }
 
@@ -141,12 +142,16 @@ internal class CounterEvaluationObserver(private val focal: EntityId, private va
 
     private fun GameState.fixedRequest(resolution: Resolution, id: EntityId, ref: ObjectRef): Int? {
         val effect = resolution.effect.fixedTargetPlacement() ?: return null
-        val targets = getEntity(resolution.id)?.get<TargetsComponent>()
-        val target = effect.target as? EffectTarget.ContextTarget ?: return null
-        val matched = if (resolution.effect is ForEachEffect)
-            targets?.targets.orEmpty().count { it == ChosenTarget.Permanent(id) } == 1
-        else targets?.targets?.getOrNull(target.index) == ChosenTarget.Permanent(id)
-        val expectedVisit = targets?.targetObjectRefs?.get(id)
+        val targets = getEntity(resolution.id)?.get<TargetsComponent>() ?: return null
+        val recipient = ChosenTarget.Permanent(id)
+        val matched = when (val target = effect.target) {
+            is EffectTarget.ContextTarget -> if (resolution.effect is ForEachEffect)
+                targets.targets.count { it == recipient } == 1 else targets.targets.getOrNull(target.index) == recipient
+            is EffectTarget.BoundVariable -> targets.targetRequirements.size == 1 && targets.targets.size == 1 &&
+                EffectContext.buildNamedTargets(targets.targetRequirements, targets.targets)[target.name] == recipient
+            else -> false
+        }
+        val expectedVisit = targets.targetObjectRefs[id]
         return effect.count.takeIf { matched && (expectedVisit == null || expectedVisit == ref) }
     }
 
