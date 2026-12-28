@@ -74,11 +74,12 @@ class TranslationAssuranceTest : FunSpec({
     }
     val catalog by lazy { Catalog() }
     test("historical evidence retains its implementation binding with one blocked concern and upstream unassessed") {
-        Extensions.all.size shouldBe 9
-        Extensions.all.forEach { ext ->
+        retiredExtensions.forEach { ext ->
             val a=catalog.translationAssurance(ext.definition.name)!!
             a.qualification shouldBe if(ext.definition.name==Tatterkite.name) QualificationState.BLOCKED else QualificationState.PROVISIONAL
-            a.evidenceCurrent shouldBe EngineBuild.evidenceCompatible(a.evidence!!.argentumCommit)
+            a.evidenceCurrent shouldBe false
+            a.sourceFidelity shouldBe FidelityState.UNREVIEWED
+            a.engineExecution shouldBe ExecutionState.NOT_TESTED
             a.evidence!!.independentApproval shouldBe null
         }
         catalog.translationAssurance("Forest") shouldBe null
@@ -93,7 +94,7 @@ class TranslationAssuranceTest : FunSpec({
     }
     test("recorded references match retained files and physical identity") {
         val root = TestFiles.root
-        val represented=Extensions.all.map { it.definition }+adoptedNativeDefinitions
+        val represented=retiredExtensions.map { it.definition }+adoptedNativeDefinitions
         represented.size shouldBe 22
         represented.forEach { card ->
             val e=catalog.translationAssurance(card.name)!!.evidence!!

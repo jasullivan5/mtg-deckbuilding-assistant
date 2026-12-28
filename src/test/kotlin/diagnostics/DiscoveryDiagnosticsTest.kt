@@ -33,13 +33,14 @@ class DiscoveryDiagnosticsTest : FunSpec({
         catalog.search("name:\"Judith, the Scourge Diva\"").any { it.name == j.name } shouldBe true
     }
     test("extension collisions fail for name and Oracle ID without overwriting") {
-        val ext=Extensions.all.first()
-        shouldThrow<IllegalArgumentException> { Extensions.validate(listOf(ext.definition),listOf(ext)) }
-        shouldThrow<IllegalArgumentException> { Extensions.validate(listOf(ext.definition.copy(name="Different Name")),listOf(ext)) }
-        catalog.registry.requireCard(ext.definition.name).script shouldBe ext.definition.script
+        val ext=retiredExtensions.first()
+        val native=catalog.registry.requireCard(ext.definition.name)
+        shouldThrow<IllegalArgumentException> { Extensions.validate(listOf(native),listOf(ext)) }
+        shouldThrow<IllegalArgumentException> { Extensions.validate(listOf(native.copy(name="Different Name")),listOf(ext)) }
+        catalog.registry.requireCard(ext.definition.name) shouldBe native
     }
     test("extension requires verified identity and legality") {
-        val e=Extensions.all.first()
+        val e=retiredExtensions.first()
         shouldThrow<IllegalArgumentException> { Extensions.validate(emptyList(),listOf(e.copy(definition=e.definition.copy(colorIdentityOverride=null)))) }
         shouldThrow<IllegalArgumentException> { Extensions.validate(emptyList(),listOf(e.copy(definition=e.definition.copy(legalFormats=emptySet())))) }
     }
