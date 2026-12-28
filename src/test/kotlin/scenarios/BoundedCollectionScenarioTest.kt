@@ -117,7 +117,7 @@ class BoundedCollectionScenarioTest : FunSpec({
             reportJson.encodeToString(CollectionMovementObservation.serializer(), observation)) shouldBe observation
     }
 
-    test("a redirected stored slot does not replace the independently arrived battlefield member") {
+    test("a redirected input is witnessed without taking a slot in the battlefield result") {
         val driver = scenarioDriver(card("Containment Priest"))
         driver.putCreatureOnBattlefield(driver.player2, "Containment Priest")
         val creature = driver.putCardInGraveyard(driver.player2, "Hill Giant")
@@ -134,29 +134,30 @@ class BoundedCollectionScenarioTest : FunSpec({
         val moved = native.execute(before, MoveCollectionEffect("input", CardDestination.ToZone(Zone.BATTLEFIELD),
             storeMovedAs = stage.variable, underOwnersControl = true), context)
         val ids = moved.updatedCollections.getValue(stage.variable)
-        ids shouldBe listOf(creature, land)
-        val refs = ids.map { checkNotNull(before.objectRef(it)) }
+        ids shouldBe listOf(land)
+        val refs = listOf(creature, land).map { checkNotNull(before.objectRef(it)) }
         val movement = stage.observeMovement(moved.state, refs, moved.events, ids, before)
         movement.members.map { it.outcome } shouldBe listOf(CollectionMoveOutcome.REDIRECTED, CollectionMoveOutcome.ARRIVED)
         movement.members.map { it.currentBattlefieldController } shouldBe listOf(null, driver.player1)
         movement.members.map { it.transition?.toZone } shouldBe listOf(Zone.EXILE, Zone.BATTLEFIELD)
-        use.observeMovedMember(moved.state, movement, ids).verdict shouldBe Verdict.NO_MATCH
+        use.observeMovedMember(moved.state, movement, ids).member shouldBe moved.state.objectRef(land)
         val second = use.copy(index = 1)
-        second.observeMovedMember(moved.state, movement, ids).member shouldBe moved.state.objectRef(land)
+        second.observeMovedMember(moved.state, movement, ids).verdict shouldBe Verdict.NO_MATCH
+        use.observeMovedMember(moved.state, movement, listOf(creature, land)).verdict shouldBe Verdict.UNKNOWN
 
         val partial = stage.observeMovement(moved.state, refs,
             moved.events.filterNot { it is ZoneChangeEvent && it.entityId == creature }, ids, before)
         partial.verdict shouldBe Verdict.UNKNOWN
         partial.members.first().outcome shouldBe CollectionMoveOutcome.UNRESOLVED
-        second.observeMovedMember(moved.state, partial, ids).verdict shouldBe Verdict.MATCH
+        use.observeMovedMember(moved.state, partial, ids).verdict shouldBe Verdict.MATCH
         val impossible = stage.observeMovement(moved.state, listOf(ObjectRef(creature, refs[0].generation + 100), refs[1]),
             moved.events, ids, before)
         impossible.members.first().outcome shouldBe CollectionMoveOutcome.STALE_INPUT
-        second.observeMovedMember(moved.state, impossible, ids).verdict shouldBe Verdict.MATCH
+        use.observeMovedMember(moved.state, impossible, ids).verdict shouldBe Verdict.MATCH
 
         val away = native.execute(moved.state, MoveToZoneEffect(EffectTarget.SpecificEntity(land), Zone.EXILE), context)
         val renewed = native.execute(away.state, MoveToZoneEffect(EffectTarget.SpecificEntity(land), Zone.BATTLEFIELD), context)
-        second.observeMovedMember(renewed.state, movement, ids).verdict shouldBe Verdict.NO_MATCH
+        use.observeMovedMember(renewed.state, movement, ids).verdict shouldBe Verdict.NO_MATCH
         println("BOUNDED_COLLECTION_NATIVE " + reportJson.encodeToString(CollectionMovementObservation.serializer(), movement))
     }
 

@@ -85,15 +85,16 @@ class TriggeredCollectionScenarioTest : FunSpec({
         use.observeMovedMember(renewed.state, observation, ids).verdict shouldBe Verdict.NO_MATCH
 
         val empty = native.execute(d.state, move, ctx.copy(pipeline = PipelineState(storedCollections = mapOf(move.from to emptyList()))))
-        val absentResult = empty.updatedCollections[stage.variable]
-        absentResult shouldBe null
-        val emptyObservation = stage.observeMovement(empty.state, emptyList(), empty.events, absentResult)
-        use.observeMovedMember(empty.state, emptyObservation, absentResult).verdict shouldBe Verdict.UNKNOWN
-        val unattached = native.execute(empty.state, attach, ctx.copy(pipeline = PipelineState()))
+        val emptyResult = empty.updatedCollections.getValue(stage.variable)
+        emptyResult shouldBe emptyList()
+        val emptyObservation = stage.observeMovement(empty.state, emptyList(), empty.events, emptyResult)
+        use.observeMovedMember(empty.state, emptyObservation, emptyResult).verdict shouldBe Verdict.NO_MATCH
+        use.observeMovedMember(empty.state, emptyObservation, null).verdict shouldBe Verdict.UNKNOWN
+        val unattached = native.execute(empty.state, attach, ctx.copy(pipeline = PipelineState(storedCollections = empty.updatedCollections)))
         unattached.state.getEntity(source)?.get<AttachedToComponent>()?.targetId shouldBe null
     }
 
-    test("stored native result may identify a redirected card without witnessing battlefield arrival") {
+    test("a redirect to exile leaves the native battlefield result empty") {
         val d = scenarioDriver(card("Containment Priest"))
         d.putCreatureOnBattlefield(d.player2, "Containment Priest")
         val selected = d.putCardInGraveyard(d.player1, "Hill Giant")
@@ -109,8 +110,10 @@ class TriggeredCollectionScenarioTest : FunSpec({
             MoveCollectionEffect("selection", CardDestination.ToZone(Zone.BATTLEFIELD), storeMovedAs = stage.variable), ctx)
         val ids = moved.updatedCollections.getValue(stage.variable)
         val observed = stage.observeMovement(moved.state, listOf(original), moved.events, ids)
-        ids shouldBe listOf(selected)
+        ids shouldBe emptyList()
         observed.transitions.single().toZone shouldBe Zone.EXILE
+        observed.members.single().outcome shouldBe CollectionMoveOutcome.REDIRECTED
+        observed.members.single().currentResult shouldBe moved.state.objectRef(selected)
         observed.arrived shouldBe emptyList()
         use.observeMovedMember(moved.state, observed, ids).verdict shouldBe Verdict.NO_MATCH
     }

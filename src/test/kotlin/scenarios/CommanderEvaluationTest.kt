@@ -1,22 +1,24 @@
 package dev.mtg.assistant.scenarios
 
 import com.wingedsheep.engine.core.AlternativeCostType
-import com.wingedsheep.engine.core.EngineServices
-import com.wingedsheep.engine.registry.CardRegistry
 import com.wingedsheep.engine.core.OrderedResponse
 import com.wingedsheep.engine.core.ReorderLibraryDecision
 import com.wingedsheep.engine.core.DecisionContext
 import com.wingedsheep.engine.core.CastSpell
+import com.wingedsheep.engine.core.Outcome
 import com.wingedsheep.engine.core.SpellCastEvent
 import com.wingedsheep.engine.core.SubmitDecision
 import com.wingedsheep.engine.core.ZoneChangeEvent
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
+import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.model.EntityId
 import dev.mtg.assistant.Catalog
+import dev.mtg.assistant.EngineBuild
 import dev.mtg.assistant.explorer.labNativeJson
 import dev.mtg.assistant.research.*
 import dev.mtg.assistant.runCli
+import dev.mtg.assistant.scenarioDriver
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.serialization.json.*
@@ -66,13 +68,19 @@ class CommanderEvaluationTest : FunSpec({
             }
             val historical = Path.of(System.getProperty("assistant.projectRoot"),
                 "docs/evidence/model-c/commander-evaluation-integrity-receipt.json")
-            val original = Json.parseToJsonElement(Files.readString(historical)).jsonObject.getValue("cells").jsonArray
+            val receipt = Json.parseToJsonElement(Files.readString(historical)).jsonObject
+            // Current-engine replay is checked above for every cell. Historical state hashes
+            // apply only to the engine implementation that recorded the receipt.
+            val sameEngine = EngineBuild.evidenceCompatible(receipt.getValue("engineRevision").jsonPrimitive.content)
+            val original = receipt.getValue("cells").jsonArray
             for (cell in report.cells) {
-                val expected = original.map { it.jsonObject }.single {
-                    it.getValue("deck").jsonPrimitive.content == cell.deck &&
-                        it.getValue("condition").jsonObject.getValue("pressure").jsonPrimitive.content == cell.condition.pressure.name
-                }.getValue("games").jsonArray.first().jsonObject
-                cell.games.single().replay?.finalStateSha256 shouldBe expected.getValue("replayDigest").jsonPrimitive.content
+                if (sameEngine) {
+                    val expected = original.map { it.jsonObject }.single {
+                        it.getValue("deck").jsonPrimitive.content == cell.deck &&
+                            it.getValue("condition").jsonObject.getValue("pressure").jsonPrimitive.content == cell.condition.pressure.name
+                    }.getValue("games").jsonArray.first().jsonObject
+                    cell.games.single().replay?.finalStateSha256 shouldBe expected.getValue("replayDigest").jsonPrimitive.content
+                }
                 cell.games.single().combat shouldBe null
             }
             val reference = report.cells.filter { it.deck == "krenko-reference" }.map { it.games.single() }
@@ -92,6 +100,54 @@ class CommanderEvaluationTest : FunSpec({
         } finally {
             Files.list(root).use { files -> files.forEach(Files::deleteIfExists) }
             Files.deleteIfExists(root)
+        }
+    }
+
+    val graveyardCosts = listOf(
+        "Squee, Dubious Monarch" to AlternativeCostType.SELF_ZONE,
+        "Woe Strider" to AlternativeCostType.ESCAPE,
+    )
+    for ((name, type) in graveyardCosts) {
+        test("$name pays a bounded four-card graveyard cost from the native offer") {
+            val driver = scenarioDriver(checkNotNull(catalog.card(name)))
+            val player = driver.player1
+            val source = driver.putCardInGraveyard(player, name)
+            val fodder = List(5) { driver.putCardInGraveyard(player, "Forest") }
+            val escape = type == AlternativeCostType.ESCAPE
+            driver.giveMana(player, if (escape) Color.BLACK else Color.RED, if (escape) 2 else 1)
+            driver.giveColorlessMana(player, 3)
+            val before = driver.state
+            val offer = driver.services.legalActionEnumerator.enumerate(before, player).single {
+                val cast = it.action as? CastSpell
+                it.affordable && cast?.cardId == source && cast.alternativeCostType == type
+            }
+            val cost = checkNotNull(offer.additionalCostInfo)
+            cost.costType shouldBe "ExileFromGraveyard"
+            cost.exileMinCount shouldBe 4
+            cost.exileMaxCount shouldBe 4
+            val proposal = NativeSampling.action(before, offer, Random(1), expanded = true,
+                countedEscape = escape, countedSelfZonePayment = !escape)
+            val cast = proposal.action as CastSpell
+            val payment = checkNotNull(cast.additionalCostPayment)
+            val ids = payment.exiledCards
+            ids.size shouldBe 4
+            ids.toSet().size shouldBe 4
+            check(ids.all { it in fodder && it in cost.validExileTargets })
+            val short = driver.submit(cast.copy(additionalCostPayment = payment.copy(exiledCards = ids.dropLast(1))))
+            check(short.outcome is Outcome.Rejected)
+            short.events shouldBe emptyList()
+            stateDigest(short.state) shouldBe stateDigest(before)
+            stateDigest(driver.state) shouldBe stateDigest(before)
+
+            val accepted = driver.submitSuccess(cast)
+            val spell = accepted.events.filterIsInstance<SpellCastEvent>().single()
+            spell.castFromZone shouldBe Zone.GRAVEYARD
+            spell.totalManaSpent shouldBe if (escape) 5 else 4
+            accepted.events.filterIsInstance<ZoneChangeEvent>()
+                .filter { it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.EXILE }
+                .map { it.entityId }.toSet() shouldBe ids.toSet()
+            driver.state.logicalZone(fodder.single { it !in ids })?.zoneType shouldBe Zone.GRAVEYARD
+            driver.state.logicalZone(source)?.zoneType shouldBe Zone.STACK
         }
     }
 
@@ -130,75 +186,4 @@ class CommanderEvaluationTest : FunSpec({
         })
         check(sacrifice.optionCompletions.isNotEmpty())
     }
-
-    test("Squee self-zone offer can pay the four exiles at the observed rejected checkpoint") {
-        val fixture = Path.of(System.getProperty("assistant.projectRoot"),
-            "docs/evidence/model-c/krenko-dependency-request.json")
-        val study = Json.decodeFromString<CommanderEvaluationRequest>(Files.readString(fixture))
-        val condition = study.conditions.first()
-        val request = commanderGameplayRequest(study.decks.last(), condition, study.turns, study.actions)
-        val services = nativeResearchServices(gameplayDefinitions(catalog, request))
-        val runner = commanderGameplay(request, services, CommanderPressure(condition, services), nativeManaPayment = true)
-        val start = runner.start(771011)
-        val metrics = GameplayMetrics()
-        val checkpoint = runner.checkpoint(start, 781011, metrics, retain = true, branchable = true)
-        val prefix = runner.advance(checkpoint, request.turns, Long.MAX_VALUE, metrics, checkpointAfterSubmissions = 853)
-        prefix.stop shouldBe "DECISION_CHECKPOINT"
-        val offer = services.legalActionEnumerator.enumerate(prefix.state, start.players.first()).single {
-            val cast = it.action as? CastSpell
-            it.affordable && cast != null && cast.alternativeCostType == AlternativeCostType.SELF_ZONE &&
-                prefix.state.cardName(cast.cardId) == "Squee, Dubious Monarch"
-        }
-        val action = offer.action as CastSpell
-        val cost = checkNotNull(offer.additionalCostInfo)
-        cost.costType shouldBe "ExileFromGraveyard"
-        cost.exileMinCount shouldBe 4
-        cost.exileMaxCount shouldBe 4
-        val unattached = runner.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
-            firstSubmission = action, checkpointAfterSubmissions = 854)
-        unattached.stop shouldBe "REJECTED"
-        stateDigest(unattached.state) shouldBe stateDigest(prefix.state)
-        val enabled = commanderGameplay(request, services, CommanderPressure(condition, services),
-            nativeManaPayment = true, countedSelfZonePayment = true)
-        val verified = enabled.advance(checkpoint.fork(), request.turns, Long.MAX_VALUE, GameplayMetrics(),
-            checkpointAfterSubmissions = 854)
-        val transaction = verified.steps.last()
-        val sampled = transaction.submission as CastSpell
-        sampled.cardId shouldBe action.cardId
-        val ids = checkNotNull(sampled.additionalCostPayment).exiledCards
-        ids.size shouldBe 4
-        ids.distinct().size shouldBe 4
-        check(action.cardId !in ids && ids.all { it in cost.validExileTargets })
-        val events = transaction.events
-        val cast = events.filterIsInstance<SpellCastEvent>().single()
-        cast.castFromZone shouldBe Zone.GRAVEYARD
-        check(cast.totalManaSpent in 1..4)
-        events.filterIsInstance<ZoneChangeEvent>().filter { it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.EXILE }
-            .map { it.entityId }.toSet() shouldBe ids.toSet()
-        enabled.trace(start, verified, 0, 771011, 781011).replayed shouldBe true
-    }
-
-    test("Judith's historical rejected escape submits an explicit native four-card payment and replays") {
-        // Reproduce the frozen pre-template prefix. Restoring Treasure changes this seeded history.
-        val condition = demo.conditions.first()
-        val request = commanderGameplayRequest(demo.decks.last(), condition, demo.turns, demo.actions)
-        val services = EngineServices(CardRegistry().apply { register(gameplayDefinitions(catalog, request)) })
-        val pressure = CommanderPressure(condition, services)
-        val runner = NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
-            deferFailedAutoPay = true, libraryReorderLimit = 100, graveyardTargets = true,
-            optionDecisions = true, countedEscape = true)
-        val start = runner.start(312005)
-        val path = runner.explore(start, 322005, Long.MAX_VALUE, GameplayMetrics(), retain = true)
-        val trace = runner.trace(start, path, 0, 312005, 322005)
-        trace.replayed shouldBe true
-        val transaction = trace.steps.first {
-            (it.submission as? CastSpell)?.additionalCostPayment?.exiledCards?.size == 4
-        }
-        val cast = transaction.submission as CastSpell
-        val ids = checkNotNull(cast.additionalCostPayment).exiledCards
-        ids.distinct().size shouldBe 4
-        check(cast.cardId !in ids)
-        transaction.events.filterIsInstance<ZoneChangeEvent>()
-            .filter { it.fromZone == Zone.GRAVEYARD && it.toZone == Zone.EXILE }.map { it.entityId }.toSet() shouldBe ids.toSet()
-    }
-})
+}
