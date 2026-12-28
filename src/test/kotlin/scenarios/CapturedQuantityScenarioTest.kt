@@ -60,7 +60,13 @@ class CapturedQuantityScenarioTest : FunSpec({
         val emptyMove = executor.execute(driver.state, movement,
             context.copy(pipeline = PipelineState(storedCollections = mapOf(movement.from to emptyList<EntityId>()))))
         emptyMove.outcome shouldBe Outcome.Done
-        emptyMove.updatedCollections.containsKey(filter.from) shouldBe false
+        emptyMove.updatedCollections.getValue(filter.from) shouldBe emptyList()
+        val emptyFilter = executor.execute(emptyMove.state, filter,
+            context.copy(pipeline = PipelineState(storedCollections = emptyMove.updatedCollections)))
+        emptyFilter.outcome shouldBe Outcome.Done
+        val zero = executor.execute(emptyFilter.state, capture,
+            context.copy(pipeline = PipelineState(storedCollections = emptyFilter.updatedCollections)))
+        zero.updatedStoredNumbers shouldBe mapOf(capture.name to 0)
         val absent = executor.execute(emptyMove.state, filter, context)
         (absent.outcome as Outcome.Rejected).reason.message shouldBe "No collection named '${filter.from}' in storedCollections"
         val emptyRead = executor.execute(driver.state, capture, context)
