@@ -186,4 +186,4 @@ class CommanderEvaluationTest : FunSpec({
         })
         check(sacrifice.optionCompletions.isNotEmpty())
     }
-}
+})
