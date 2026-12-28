@@ -10,7 +10,7 @@ import com.wingedsheep.engine.state.components.battlefield.CountersComponent
 import com.wingedsheep.engine.state.components.battlefield.ClassLevelComponent
 import com.wingedsheep.engine.state.components.battlefield.ReplacementEffectSourceComponent
 import com.wingedsheep.engine.state.components.identity.CardComponent
-import com.wingedsheep.engine.state.components.identity.ownActivatedAbilities
+import com.wingedsheep.engine.state.components.identity.ownActivatedAbilitiesAsPrinted
 import com.wingedsheep.engine.state.components.stack.ChosenTarget
 import com.wingedsheep.engine.state.components.stack.TargetsComponent
 import com.wingedsheep.sdk.core.CardType
@@ -59,7 +59,7 @@ private fun Effect?.fixedTargetPlacement(): AddCountersEffect? = when (this) {
     }
     is AddCountersEffect -> takeIf { target is EffectTarget.ContextTarget || target is EffectTarget.BoundVariable }
     else -> null
-}?.takeIf { it.counterType == plusOne && it.count > 0 }
+}?.takeIf { it.counterType == plusOne && it.count > 0 && !it.asCost }
 
 internal fun GameState.counterTargetPrompt(focal: EntityId): Pair<ChooseTargetsDecision, TriggeredAbilityContinuation>? {
     val prompt = pendingDecision as? ChooseTargetsDecision ?: return null
@@ -160,10 +160,10 @@ internal class CounterEvaluationObserver(private val focal: EntityId, private va
     // joint excess without assigning it to individual cards.
     private fun splitPlacement(state: GameState, event: CountersAddedEvent, requested: Int): Pair<Int, CounterModifierReceipt?>? {
         if (state.activeCounterPlacementModifiers.isNotEmpty()) return null
-        val candidates = state.getBattlefield().mapNotNull { id ->
+        val candidates = state.abilitySources().mapNotNull { id ->
             val effects = state.activeReplacementSource(id)?.replacementEffects.orEmpty().filter {
                 when (it) {
-                    is ModifyCounterPlacement -> it.appliesTo is EventPattern.CounterPlacementEvent
+                    is ModifyCounterPlacement -> it.appliesTo is EventPattern.CounterPlacementEvent && it.fromKeyword == null
                     is ScaleCounterPlacement -> it.appliesTo is EventPattern.CounterPlacementEvent
                     is CapCounterPlacementThisTurn -> true
                     else -> false
@@ -227,7 +227,7 @@ internal fun GameState.counterManaGrant(action: ActivateAbility, services: Engin
     if (counters.getCount(plusOne) <= 0 || !isFocalCreature(id, action.playerId)) return null
     val ability = action.abilityId
     val card = receiver.get<CardComponent>() ?: return null
-    if (ownActivatedAbilities(card, services.cardRegistry.getCard(card.cardDefinitionId),
+    if (ownActivatedAbilitiesAsPrinted(card, services.cardRegistry.getCard(card.cardDefinitionId),
             receiver.get<ClassLevelComponent>()?.currentLevel).any { it.id == ability } ||
         grantedActivatedAbilities.any { it.entityId == id && it.ability.id == ability }) return null
     val grant = services.castPermissionUtils.getStaticGrantedAbilitiesWithGranter(id, this)

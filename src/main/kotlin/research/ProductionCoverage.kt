@@ -275,9 +275,9 @@ internal class ProductionObservation(private val focal: EntityId, private val sc
                 val onStack = effect.resolutionId?.let(before::getEntity)?.get<ActivatedAbilityOnStackComponent>()
                 val count = (onStack?.effect as? CreateTokenEffect)?.count
                 val filter = when (count) {
-                    is DynamicAmount.Count -> count.filter.takeIf { count.zone == Zone.BATTLEFIELD && count.player == Player.You }
                     is DynamicAmount.AggregateBattlefield -> count.filter.takeIf {
-                        count.player == Player.You && count.aggregation == Aggregation.COUNT && !count.excludeTriggeringEntity
+                        count.player == Player.You && count.aggregation == Aggregation.COUNT &&
+                            !count.excludeTriggeringEntity && count.withinCollection == null
                     }
                     else -> null
                 }

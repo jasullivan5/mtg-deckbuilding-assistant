@@ -96,7 +96,6 @@ private fun targetScope(target: EffectTarget, frame: Frame, selfCreature: Boolea
     EffectTarget.GrantingSource -> frame.grantingSource ?: ObjectScope(unresolved="Unresolved target: ${target.javaClass.simpleName}")
     is EffectTarget.ContextTarget -> requirementScope(frame.targets.getOrNull(target.index))
     is EffectTarget.BoundVariable -> requirementScope(frame.targets.find { it.id == target.name })
-    is EffectTarget.FilteredTarget -> scope(target.filter)
     is EffectTarget.GroupRef -> ObjectScope(target.filter.baseFilter, unresolved=if(target.filter.scope == com.wingedsheep.sdk.scripting.filters.unified.Scope.Battlefield) null else "Non-battlefield group scope: ${target.filter.scope}")
     is EffectTarget.PipelineTarget -> {
         val source=frame.collections[target.collectionName]
@@ -1250,7 +1249,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         val origin = CounterAction(card.name, face, id, path, native, effect.description, listOf(checkpoint) + availability?.prerequisites().orEmpty(), availability)
         actions += ActionEvidence(id, card.name, face, path, origin.prerequisites, native, classAvailability = availability)
         val confidence = when (effect) {
-            is ModifyCounterPlacement -> {
+            is ModifyCounterPlacement -> if (effect.fromKeyword != null) Verdict.UNKNOWN else {
                 val modifier = CounterPlacementModifier(origin, effect.appliesTo, effect.modifier,
                     effect.placer == Player.You, effect.activeZones, selfCreature, placedByOpponent = effect.placer == Player.EachOpponent)
                 counterModifiers += modifier
@@ -1314,6 +1313,10 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
     private fun recordCounterInstruction(effect: Effect, path: String, frame: Frame): Boolean {
         val event = frame.event.takeUnless { frame.resolutionCost || effect !is AddCountersEffect && effect !is AddDynamicCountersEffect }
         if (!inspectCounters && event == null) return false
+        if (effect is AddCountersEffect && effect.asCost) {
+            issue(path, effect, "Counter placement is part of a native cost", SupportStatus.PARTIALLY_SUPPORTED)
+            return true
+        }
         val (type, amount, target) = when (effect) {
             is AddCountersEffect -> Triple(effect.counterType, DynamicAmount.Fixed(effect.count), effect.target)
             is AddDynamicCountersEffect -> Triple(effect.counterType, effect.amount, effect.target)

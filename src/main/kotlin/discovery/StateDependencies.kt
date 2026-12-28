@@ -72,7 +72,7 @@ private fun predicateCompatibility(c: Condition, anchor: StateAnchor): Verdict =
         val limit=(c.right as? DynamicAmount.Fixed)?.amount
         when {
             count==null || limit==null || count.aggregation!=Aggregation.COUNT || count.excludeSelf || count.excludeTriggeringEntity ||
-                count.property!=null || count.counterType!=null -> Verdict.UNKNOWN
+                count.property!=null || count.measure!=null || count.counterType!=null || count.withinCollection!=null -> Verdict.UNKNOWN
             count.player!=anchor.player -> if(count.player==Player.You && anchor.player==Player.EachOpponent ||
                 count.player==Player.EachOpponent && anchor.player==Player.You) Verdict.NO_MATCH else Verdict.UNKNOWN
             count.filter!=anchor.filter -> Verdict.UNKNOWN

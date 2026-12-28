@@ -29,8 +29,8 @@ fun tokenQuantityPotential(a: DynamicAmount): Verdict {
     if(bounds.upper!=null && bounds.upper<=0) return Verdict.NO_MATCH
     if(bounds.lower!=null && bounds.lower>0) return Verdict.MATCH
     return when(a) {
-        DynamicAmount.XValue, is DynamicAmount.Count, is DynamicAmount.PlayerCount, is DynamicAmount.CountPlayersWith -> Verdict.MATCH
-        is DynamicAmount.AggregateBattlefield -> if(a.aggregation==Aggregation.COUNT) Verdict.MATCH else Verdict.UNKNOWN
+        DynamicAmount.XValue, is DynamicAmount.PlayerCount, is DynamicAmount.CountPlayersWith -> Verdict.MATCH
+        is DynamicAmount.AggregateBattlefield -> if(a.aggregation==Aggregation.COUNT && a.withinCollection==null) Verdict.MATCH else Verdict.UNKNOWN
         is DynamicAmount.AggregateZone -> if(a.aggregation==Aggregation.COUNT) Verdict.MATCH else Verdict.UNKNOWN
         is DynamicAmount.Multiply -> if(a.multiplier>0) tokenQuantityPotential(a.amount) else Verdict.UNKNOWN
         // Do not merge branches or assume stored/bound quantities can be positive.

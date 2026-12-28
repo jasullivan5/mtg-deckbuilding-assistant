@@ -35,7 +35,8 @@ private val simpleCountPopulations = setOf(
 private fun populationSign(amount: DynamicAmount): Int = when (amount) {
     is DynamicAmount.AggregateBattlefield -> if (amount.aggregation == Aggregation.COUNT &&
         amount.player == Player.You && amount.filter in simpleCountPopulations && amount.property == null &&
-        amount.counterType == null && !amount.excludeSelf && !amount.excludeTriggeringEntity) 1 else 0
+        amount.measure == null && amount.counterType == null && amount.withinCollection == null &&
+        !amount.excludeSelf && !amount.excludeTriggeringEntity) 1 else 0
     is DynamicAmount.Multiply -> if (amount.multiplier == 1 || amount.multiplier == -1)
         amount.multiplier * populationSign(amount.amount) else 0
     else -> 0

@@ -58,9 +58,13 @@ internal fun populationPrerequisite(condition: Condition, path: String, checkpoi
         is Compare -> {
             val threshold = (condition.right as? DynamicAmount.Fixed)?.amount ?: return null
             when (val amount = condition.left) {
-                is DynamicAmount.Count -> bind(amount.player, amount.zone, amount.filter, condition.operator, threshold)
+                is DynamicAmount.AggregateZone -> if (amount.aggregation == Aggregation.COUNT &&
+                    amount.property == null && amount.measure == null)
+                    bind(amount.player, amount.zone, amount.filter, condition.operator, threshold)
+                else null
                 is DynamicAmount.AggregateBattlefield -> if (amount.aggregation == Aggregation.COUNT &&
-                    amount.property == null && amount.counterType == null && !amount.excludeTriggeringEntity)
+                    amount.property == null && amount.measure == null && amount.counterType == null &&
+                    !amount.excludeTriggeringEntity && amount.withinCollection == null)
                     bind(amount.player, Zone.BATTLEFIELD, amount.filter, condition.operator, threshold, amount.excludeSelf)
                 else null
                 else -> null

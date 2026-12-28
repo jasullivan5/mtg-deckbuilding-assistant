@@ -31,6 +31,25 @@ class EvaluationAttributionTest : FunSpec({
     val damage = EvaluationObjective.OPPONENT_NONCOMBAT_DAMAGE
     val lifeLoss = EvaluationObjective.OPPONENT_EXPLICIT_LIFE_LOSS
 
+    test("native life-loss cause can contradict an apparently matching resolution") {
+        val driver = scenarioDriver()
+        val (focal, opponent) = driver.state.turnOrder
+        val source = EntityId("source")
+        val id = EntityId("resolution")
+        val effect = LoseLifeEffect(1, EffectTarget.PlayerRef(Player.EachOpponent))
+        val component = TriggeredAbilityOnStackComponent(source, "Synthetic source", focal, effect, "")
+        val before = driver.state.withEntity(id, ComponentContainer.of(component)).pushToStack(id)
+        val evaluator = EvaluationAttribution(focal, opponent, mapOf(lifeLoss to setOf("Synthetic source")))
+        evaluator.observe(1, evaluationRow(
+            LifeChangedEvent(opponent, 20, 19, LifeChangeReason.LIFE_LOSS, causeControllerId = opponent),
+            AbilityResolvedEvent(source, "Synthetic source", focal, "", id)
+        ), before, driver.state)
+        val observation = evaluator.result().getValue(lifeLoss)
+        observation.observed shouldBe 1
+        observation.inferred shouldBe 0
+        observation.examples.single().evidence shouldBe AttributionEvidence.OBSERVATION_ONLY
+    }
+
     test("token observation separates control from ownership, ordinary entry and ambiguous control") {
         val driver = scenarioDriver(catalog.registry.requireCard("Goblin Piker"))
         val (focal, opponent) = driver.state.turnOrder

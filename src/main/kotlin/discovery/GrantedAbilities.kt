@@ -9,7 +9,7 @@ import com.wingedsheep.engine.state.GameState
 import com.wingedsheep.engine.state.ObjectRef
 import com.wingedsheep.engine.state.components.identity.CardComponent
 import com.wingedsheep.engine.state.components.identity.OwnerComponent
-import com.wingedsheep.engine.state.components.identity.ownActivatedAbilities
+import com.wingedsheep.engine.state.components.identity.ownActivatedAbilitiesAsPrinted
 import com.wingedsheep.engine.state.components.battlefield.ClassLevelComponent
 import com.wingedsheep.engine.state.components.stack.ActivatedAbilityOnStackComponent
 import com.wingedsheep.sdk.core.Zone
@@ -132,7 +132,7 @@ fun GrantedAbility.observeActivation(before: GameState, after: GameState, action
         val suppliers=services.castPermissionUtils.getStaticGrantedAbilitiesWithGranter(action.sourceId,before)
             .filter { it.ability.id==action.abilityId }
         if(card==null || suppliers.size!=1 || suppliers.single().granterId!=instance.granter.entityId ||
-            ownActivatedAbilities(card,definition,recipient.get<ClassLevelComponent>()?.currentLevel).any { it.id==action.abilityId } ||
+            ownActivatedAbilitiesAsPrinted(card,definition,recipient.get<ClassLevelComponent>()?.currentLevel).any { it.id==action.abilityId } ||
             before.grantedActivatedAbilities.any { it.entityId==action.sourceId && it.ability.id==action.abilityId } ||
             services.castPermissionUtils.getEmblemGrantedActivatedAbilities(action.sourceId,before).any { it.id==action.abilityId })
             return result(Verdict.UNKNOWN,"Mana activation observed, but a unique supplying grant is not demonstrated")

@@ -5,8 +5,10 @@ import com.wingedsheep.sdk.dsl.Effects
 import com.wingedsheep.sdk.scripting.GameObjectFilter
 import com.wingedsheep.sdk.scripting.conditions.Exists
 import com.wingedsheep.sdk.scripting.conditions.ComparisonOperator
+import com.wingedsheep.sdk.scripting.conditions.Compare
 import com.wingedsheep.sdk.scripting.conditions.NotCondition
 import com.wingedsheep.sdk.scripting.references.Player
+import com.wingedsheep.sdk.scripting.values.DynamicAmount
 import dev.mtg.assistant.discovery.*
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -19,6 +21,23 @@ class PopulationPrerequisiteTest : FunSpec({
     val catalog by lazy { Catalog() }
     fun card(name: String) = checkNotNull(catalog.card(name))
     fun extract(name: String) = PathwayExtractor(inspectStateDependencies = true).extract(listOf(card(name)))
+
+    test("native aggregate counts preserve zone thresholds and keep collection bounds unresolved") {
+        fun prerequisite(amount: DynamicAmount) = populationPrerequisite(
+            Compare(amount, ComparisonOperator.GTE, DynamicAmount.Fixed(2)),
+            "condition", PopulationCheckpoint.RESOLUTION_INSTRUCTION, "then"
+        )
+        val graveyard = DynamicAmount.AggregateZone(Player.You, Zone.GRAVEYARD, GameObjectFilter.Creature)
+        checkNotNull(prerequisite(graveyard)).zone shouldBe Zone.GRAVEYARD
+        prerequisite(graveyard.copy(player = Player.EachOpponent)) shouldBe null
+
+        val selected = DynamicAmount.AggregateBattlefield(
+            Player.You, GameObjectFilter.Creature, withinCollection = "selected"
+        )
+        prerequisite(selected) shouldBe null
+        tokenQuantityPotential(selected) shouldBe Verdict.UNKNOWN
+        statDirection(selected).increase shouldBe Verdict.UNKNOWN
+    }
 
     test("frozen source requirements identify the maintained native files") {
         val root = Path.of(System.getProperty("assistant.projectRoot"))

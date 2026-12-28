@@ -4,6 +4,8 @@ import com.wingedsheep.sdk.core.*
 import com.wingedsheep.sdk.dsl.*
 import com.wingedsheep.sdk.scripting.*
 import com.wingedsheep.sdk.scripting.effects.*
+import com.wingedsheep.sdk.scripting.filters.unified.TargetFilter
+import com.wingedsheep.sdk.scripting.predicates.ControllerPredicate
 import com.wingedsheep.sdk.scripting.references.Player
 import dev.mtg.assistant.discovery.*
 import io.kotest.core.spec.style.FunSpec
@@ -91,10 +93,18 @@ class DeathCollectionFactsTest : FunSpec({
         e.pathways.single { it.branch==Contribution.DEATH_ENHANCED_REMOVAL }.dependencyVerdict shouldBe Verdict.UNKNOWN
     }
     test("own-compatible target choice is not downgraded merely because other controllers are possible") {
-        val e=extract(SacrificeTargetEffect(com.wingedsheep.sdk.scripting.targets.EffectTarget.FilteredTarget(com.wingedsheep.sdk.scripting.filters.unified.TargetFilter.Creature)))
-        query(e).single().decisions.take(3).all { it.verdict==Verdict.MATCH } shouldBe true
-        val opposite=com.wingedsheep.sdk.scripting.filters.unified.TargetFilter.Creature.copy(baseFilter=GameObjectFilter.Creature.copy(controllerPredicate=com.wingedsheep.sdk.scripting.predicates.ControllerPredicate.ControlledByOpponent))
-        query(extract(SacrificeTargetEffect(com.wingedsheep.sdk.scripting.targets.EffectTarget.FilteredTarget(opposite)))).single().decisions[1].verdict shouldBe Verdict.NO_MATCH
+        fun sacrifice(filter: TargetFilter) = PathwayExtractor().extract(listOf(card("Synthetic target sacrifice") {
+            typeLine = "Sorcery"
+            spell {
+                val victim = target(filter)
+                effect = SacrificeTargetEffect(victim)
+            }
+        }))
+        query(sacrifice(TargetFilter.Creature)).single().decisions.take(3).all { it.verdict==Verdict.MATCH } shouldBe true
+        val opposite = TargetFilter.Creature.copy(
+            baseFilter = GameObjectFilter.Creature.copy(controllerPredicate = ControllerPredicate.ControlledByOpponent)
+        )
+        query(sacrifice(opposite)).single().decisions[1].verdict shouldBe Verdict.NO_MATCH
     }
     test("arrival control differs from the source collection controller restriction") {
         val oldFilter=GameObjectFilter.Creature.copy(controllerPredicate=com.wingedsheep.sdk.scripting.predicates.ControllerPredicate.ControlledByOpponent)
