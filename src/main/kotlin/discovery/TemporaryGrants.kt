@@ -11,7 +11,7 @@ import com.wingedsheep.engine.state.ObjectRef
 import com.wingedsheep.engine.state.components.battlefield.ClassLevelComponent
 import com.wingedsheep.engine.state.components.identity.CardComponent
 import com.wingedsheep.engine.state.components.identity.TextChanges
-import com.wingedsheep.engine.state.components.identity.ownActivatedAbilities
+import com.wingedsheep.engine.state.components.identity.ownActivatedAbilitiesAsPrinted
 import com.wingedsheep.engine.state.components.stack.*
 import com.wingedsheep.sdk.core.Step
 import com.wingedsheep.sdk.core.Zone
@@ -351,7 +351,7 @@ fun TemporaryGrant.observeActivation(before: GameState, after: GameState, events
     val card = host.get<CardComponent>() ?: return unknown("Missing native recipient definition")
     val definition = services.cardRegistry.getCard(card.cardDefinitionId)
     if (before.grantedActivatedAbilities.count { it.entityId == recipient && it.ability.id == ability.id } != 1 ||
-        ownActivatedAbilities(card,definition,host.get<ClassLevelComponent>()?.currentLevel).any { it.id == ability.id } ||
+        ownActivatedAbilitiesAsPrinted(card,definition,host.get<ClassLevelComponent>()?.currentLevel).any { it.id == ability.id } ||
         services.castPermissionUtils.getStaticGrantedAbilitiesWithGranter(recipient,before).any { it.ability.id == ability.id } ||
         services.castPermissionUtils.getEmblemGrantedActivatedAbilities(recipient,before).any { it.id == ability.id })
         return unknown("Native activation cannot distinguish all same-ID suppliers")

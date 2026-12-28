@@ -74,6 +74,10 @@ class NativeGameplayTest : FunSpec({
         answer(question) shouldBe SubmitDecision(player, ManaSourcesSelectedResponse("payment", autoPay = true))
         val noSuggestion = question.copy(autoPaySuggestion = emptyList())
         answer(noSuggestion) shouldBe null
+        answer(noSuggestion.copy(autoPaySucceeds = true)) shouldBe
+            SubmitDecision(player, ManaSourcesSelectedResponse("payment", autoPay = true))
+        answer(noSuggestion.copy(requiredCost = "{0}")) shouldBe
+            SubmitDecision(player, ManaSourcesSelectedResponse("payment", autoPay = true))
         answer(noSuggestion.copy(canDecline = true)) shouldBe
             SubmitDecision(player, ManaSourcesSelectedResponse("payment", declined = true))
     }

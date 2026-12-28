@@ -36,8 +36,8 @@ class CollectionCounterIntegrationTest : FunSpec({
             })
         )))
         ReliabilityChecks.sword(original,counterBlocked=true)
-        // Production continues to use its already verified ForEachInCollection composition.
-        Extensions.all.single {it.definition.name==SwordOfTruthAndJustice.name}.definition shouldBe SwordOfTruthAndJustice
-        ReliabilityChecks.sword(SwordOfTruthAndJustice,counterBlocked=true)
+        val catalog = Catalog()
+        catalog.provenance(SwordOfTruthAndJustice.name).origin shouldBe "UPSTREAM_ARGENTUM"
+        ReliabilityChecks.sword(catalog.registry.requireCard(SwordOfTruthAndJustice.name),counterBlocked=true)
     }
 })

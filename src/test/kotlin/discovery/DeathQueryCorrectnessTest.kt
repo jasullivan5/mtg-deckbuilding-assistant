@@ -69,10 +69,10 @@ class DeathQueryCorrectnessTest : FunSpec({
     }
     test("cardinality bounds remove Muxus buff and preserve unknown entity-power signs") {
         PathwayExtractor().extract(listOf(catalog.card("Muxus, Goblin Grandee")!!)).pathways.none { it.path.startsWith("script.triggeredAbilities[1]") } shouldBe true
-        amountBounds(DynamicAmount.Count(Player.You,Zone.BATTLEFIELD,GameObjectFilter.Creature)).negativePotential() shouldBe Verdict.NO_MATCH
+        amountBounds(DynamicAmount.AggregateBattlefield(Player.You,GameObjectFilter.Creature)).negativePotential() shouldBe Verdict.NO_MATCH
         amountBounds(DynamicAmount.Fixed(-2)).negativePotential() shouldBe Verdict.MATCH
         amountBounds(DynamicAmount.Fixed(0)).negativePotential() shouldBe Verdict.NO_MATCH
-        amountBounds(DynamicAmount.Multiply(DynamicAmount.Count(Player.You,Zone.BATTLEFIELD),-1)).negativePotential() shouldBe Verdict.UNKNOWN
+        amountBounds(DynamicAmount.Multiply(DynamicAmount.AggregateBattlefield(Player.You),-1)).negativePotential() shouldBe Verdict.UNKNOWN
         amountBounds(DynamicAmount.EntityProperty(EffectTarget.Self,EntityNumericProperty.Power)).negativePotential() shouldBe Verdict.UNKNOWN
     }
     test("unknown sign cannot silently become a mechanically certain reduction") {

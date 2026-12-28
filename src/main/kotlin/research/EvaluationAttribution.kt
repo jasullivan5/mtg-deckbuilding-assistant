@@ -195,7 +195,9 @@ internal class EvaluationAttribution(
             it.playerId == opponent && it.reason == LifeChangeReason.LIFE_LOSS && it.newLife < it.oldLife
         }
         val drain = focalResolution?.takeIf { source ->
-            lifeLoss.size == 1 && source.effect.explicitLoss()?.let { before.bindsOpponent(source, it.target, opponent) } == true
+            val loss = lifeLoss.singleOrNull()
+            loss != null && (loss.causeControllerId == null || loss.causeControllerId == source.controller) &&
+                source.effect.explicitLoss()?.let { before.bindsOpponent(source, it.target, opponent) } == true
         }
         for (loss in lifeLoss) {
             record(EvaluationObjective.OPPONENT_EXPLICIT_LIFE_LOSS, loss.oldLife - loss.newLife,

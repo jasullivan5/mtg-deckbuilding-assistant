@@ -206,10 +206,14 @@ internal object NativeSampling {
         return selections.map { TargetsResponse(decision.id, mapOf(requirement.index to it)) }
     }
 
-    private fun SelectCardsDecision.isPlainSelection(): Boolean =
+    private fun SelectCardsDecision.supportsSimpleSelections(): Boolean =
         !ordered && selectionLimits == null && conditionalMinimums.isEmpty() &&
-            !onePerCardType && !onePerColor && !onePerCardName && !onePerBasicLandType && !onePerPower &&
-            !onePerManaValue && maxTotalManaValue == null && minTotalManaValue == null && maxTotalPower == null
+            maxTotalManaValue == null && minTotalManaValue == null && maxTotalPower == null &&
+            minTotalPower == null && minDistinctCardTypes == null && selectionGroups == null
+
+    private fun SelectCardsDecision.isPlainSelection(): Boolean =
+        supportsSimpleSelections() && !onePerCardType && !onePerColor && !onePerCardName &&
+            !onePerBasicLandType && !onePerPower && !onePerManaValue
 
     private fun sampleCardSelection(decision: PendingDecision, random: Random): Proposal {
         val (options, minimum, maximum) = when (decision) {
@@ -239,10 +243,7 @@ internal object NativeSampling {
         val (options, min, max) = when (decision) {
             is SearchLibraryDecision -> Triple(decision.options, decision.minSelections, decision.maxSelections)
             is SelectCardsDecision -> {
-                if (decision.ordered || decision.selectionLimits != null || decision.conditionalMinimums.isNotEmpty() ||
-                    decision.maxTotalManaValue != null || decision.minTotalManaValue != null ||
-                    decision.maxTotalPower != null
-                ) return null
+                if (!decision.supportsSimpleSelections()) return null
                 Triple(decision.options, decision.minSelections, decision.maxSelections)
             }
             else -> return null

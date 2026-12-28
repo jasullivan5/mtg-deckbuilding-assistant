@@ -1,6 +1,7 @@
 package dev.mtg.assistant
 
 import com.wingedsheep.sdk.core.*
+import com.wingedsheep.sdk.dsl.card
 import com.wingedsheep.sdk.tooling.CardValidator
 import com.wingedsheep.sdk.tooling.LintSeverity
 import dev.mtg.assistant.discovery.*
@@ -12,16 +13,11 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 class ExtensionIntegrationTest : FunSpec({
-    val cards=Extensions.all.map { it.definition }
-    val commanderNames=setOf(JudithTheScourgeDiva.name,OviyaPashiriSageLifecrafter.name)
-    val names=cards.map { it.name }.toSet()-commanderNames
-    val upstream by lazy { Catalog(emptyList()) }
-    val baseline by lazy { Catalog(Extensions.all.filter { it.definition.name in commanderNames }) }
+    val cards=retiredExtensions.map { it.definition }
     val catalog by lazy { Catalog() }
     val root = TestFiles.root
-    test("every registered extension retains independent source identity and native registry compatibility") {
+    test("archived extensions retain source identity and match the active native physical card") {
         cards.forEach { c ->
-            upstream.card(c.name) shouldBe null
             val source=Json.parseToJsonElement(Files.readString(root.resolve("src/test/resources/cards/${TestFiles.slug(c.name)}-source.json"))).jsonObject
             c.oracleId shouldBe source.getValue("oracle_id").jsonPrimitive.content
             c.name shouldBe source.getValue("name").jsonPrimitive.content
@@ -35,7 +31,8 @@ class ExtensionIntegrationTest : FunSpec({
             (DeckFormat.COMMANDER in c.legalFormats) shouldBe true
             source.getValue("legalities").jsonObject.getValue("commander").jsonPrimitive.content shouldBe "legal"
             CardValidator.validate(c).filter { it.severity==LintSeverity.ERROR } shouldBe emptyList()
-            catalog.card(c.name) shouldBe c
+            catalog.card(c.name)?.oracleId shouldBe c.oracleId
+            catalog.provenance(c.name).origin shouldBe "UPSTREAM_ARGENTUM"
         }
     }
     test("token mode is interpreted without pretending graveyard to hand is reanimation") {
@@ -65,14 +62,24 @@ class ExtensionIntegrationTest : FunSpec({
             tree(c) shouldBe tree(parsed)
         }
     }
-    test("retained controlled discovery evidence is unchanged across all supported contexts") {
+    test("extension registration leaves unrelated controlled discovery unchanged") {
+        val control = card("Synthetic Registration Control") {
+            manaCost = "{G}"
+            colorIdentity = "G"
+            typeLine = "Creature"
+            power = 1
+            toughness = 1
+        }.copy(oracleId = "fcc9dd0c-8b54-4cf1-a5ae-e562069bb713", legalFormats = setOf(DeckFormat.COMMANDER))
+        val extended = Catalog(listOf(ExtensionDefinition(
+            control, Provenance("APPLICATION_EXTENSION", "synthetic registration control", "2026-12-28")
+        )))
         for(who in listOf("Judith, the Scourge Diva","Krenko, Mob Boss","Oviya Pashiri, Sage Lifecrafter"))
             for(objective in listOf("own-nontoken-creature-deaths","reanimate-own-creatures","create-creature-tokens")) {
-                val before=discover(baseline,who,"name:Kuldotha",objective)
-                val after=discover(catalog,who,"name:Kuldotha",objective)
+                val before=discover(catalog,who,"name:Kuldotha",objective)
+                val after=discover(extended,who,"name:Kuldotha",objective)
                 after.facts shouldBe before.facts;after.actions shouldBe before.actions;after.results shouldBe before.results
                 after.unsupported shouldBe before.unsupported;after.structuralSupport shouldBe before.structuralSupport
-                after.eligibility.filterNot { it.card in names } shouldBe before.eligibility
+                after.eligibility.filterNot { it.card==control.name } shouldBe before.eligibility
             }
     }
 })

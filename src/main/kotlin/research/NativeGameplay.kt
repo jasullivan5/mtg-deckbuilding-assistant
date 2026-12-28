@@ -325,7 +325,7 @@ internal class NativeGameplay(
         }
         metrics.auditedWindows++
         if (state.stack.isNotEmpty()) metrics.auditedStackWindows++
-        if (MeaningfulActionFilter.canAutoPassWithoutEnumerating(state, player)) {
+        if (MeaningfulActionFilter.canAutoPassWithoutEnumerating(state, player, services.cardRegistry)) {
             metrics.nativeAutoPassWindows++
             val alternatives = listed.filter { it.affordable && it.action !is PassPriority }
             if (alternatives.isNotEmpty()) metrics.nativeAutoPassWithAlternatives++

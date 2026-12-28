@@ -45,7 +45,7 @@ class ResearchProgressTest : FunSpec({
         shouldThrow<IllegalStateException> { progressDistribution(audit.copy(encounteredTypedNodes=7)) }
     }
     test("missing and stale scopes cannot inflate source review execution or qualification") {
-        val card = Extensions.all.first { it.definition.name != "Tatterkite" }.definition
+        val card = retiredExtensions.first { it.definition.name != "Tatterkite" }.definition
         val missing = assessTranslation(card, null)
         val recorded = Catalog().translationAssurance("Tatterkite")!!
         val stale = assessTranslation(card, recorded.evidence, pin="0000000000000000000000000000000000000000")

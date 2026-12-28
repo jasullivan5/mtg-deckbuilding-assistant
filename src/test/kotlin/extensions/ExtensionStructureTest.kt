@@ -6,19 +6,23 @@ import com.wingedsheep.sdk.tooling.CardExporter
 import com.wingedsheep.sdk.tooling.CardLoader
 import dev.mtg.assistant.extensions.Extensions
 import dev.mtg.assistant.extensions.adoptedNativeDefinitions
+import dev.mtg.assistant.extensions.retiredExtensions
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import java.nio.file.Files
 import java.nio.file.Path
 
 /** External counterpart to upstream CardDefinitionSnapshotTest; never snapshots the upstream corpus. */
 class ExtensionStructureTest : FunSpec({
     val root = TestFiles.root
-    test("registered extension trees match explicitly reviewed goldens and round-trip preserving ids") {
+    test("active extension goldens match and retired goldens keep their recorded identities") {
         val dir=root.resolve("src/test/resources/native-definitions")
         if(System.getenv("UPDATE_EXTENSION_SNAPSHOTS")=="1") Files.createDirectories(dir)
         // Retired goldens remain immutable historical inputs; active extensions still match exactly.
-        val expected=(Extensions.all.map { it.definition }+adoptedNativeDefinitions)
+        val expected=(Extensions.all.map { it.definition }+retiredExtensions.map { it.definition }+adoptedNativeDefinitions)
             .map { it.name.replace(Regex("[^A-Za-z0-9]+"),"_")+".json" }.sorted()
         Extensions.all.sortedBy { it.definition.name }.forEach { extension ->
             val c=extension.definition
@@ -29,9 +33,10 @@ class ExtensionStructureTest : FunSpec({
             CardExporter.exportToJson(CardLoader.fromJsonPreservingIds(json)) shouldBe json
         }
         Files.list(dir).use { paths -> paths.map { it.fileName.toString() }.sorted().toList() } shouldBe expected
-        adoptedNativeDefinitions.forEach { card ->
-            val historical=CardLoader.fromJsonPreservingIds(Files.readString(dir.resolve(card.name.replace(Regex("[^A-Za-z0-9]+"),"_")+".json")))
-            historical.oracleId shouldBe card.oracleId
+        (adoptedNativeDefinitions+retiredExtensions.map { it.definition }).forEach { card ->
+            // Archived SDK shapes can contain types removed by the current decoder.
+            val historical=Json.parseToJsonElement(Files.readString(dir.resolve(card.name.replace(Regex("[^A-Za-z0-9]+"),"_")+".json"))).jsonObject
+            historical.getValue("oracleId").jsonPrimitive.content shouldBe card.oracleId
         }
     }
     test("nested transform and embedded spell structures survive the SDK round-trip") {

@@ -21,9 +21,8 @@ private fun boundedAdd(a: Long?,b: Long?): Long? = if(a==null || b==null) null e
 private fun boundedMultiply(a: Long?,b: Int): Long? = if(a==null) null else runCatching { Math.multiplyExact(a,b.toLong()) }.getOrNull()
 fun amountBounds(a: DynamicAmount): AmountBounds = when(a) {
     is DynamicAmount.Fixed -> AmountBounds(a.amount.toLong(),a.amount.toLong())
-    is DynamicAmount.Count, is DynamicAmount.PlayerCount, is DynamicAmount.CountPlayersWith -> AmountBounds(0,null)
-    is DynamicAmount.AggregateBattlefield -> if(a.aggregation==Aggregation.COUNT) AmountBounds(0,null) else AmountBounds(null,null)
-    is DynamicAmount.AggregateZone -> if(a.aggregation==Aggregation.COUNT) AmountBounds(0,null) else AmountBounds(null,null)
+    is DynamicAmount.PlayerCount, is DynamicAmount.CountPlayersWith -> AmountBounds(0,null)
+    is DynamicAmount.Aggregate -> if(a.aggregation==Aggregation.COUNT) AmountBounds(0,null) else AmountBounds(null,null)
     DynamicAmount.XValue -> AmountBounds(0,null)
     is DynamicAmount.Multiply -> {
         val b=amountBounds(a.amount)
