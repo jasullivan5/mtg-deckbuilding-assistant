@@ -151,18 +151,32 @@ class CounterPlacementTest : FunSpec({
     }
 
     test("guards and unsupported quantities stay unknown while zero and wrong type fail") {
-        fun operation(effect: com.wingedsheep.sdk.scripting.effects.Effect) = PathwayExtractor(inspectCounters = true)
-            .extract(listOf(card("Synthetic counter operation") {
-                typeLine = "Creature — Human"; power = 2; toughness = 2
-                activatedAbility { cost = Costs.Mana("{1}"); this.effect = effect }
-            })).counterPlacements.single()
+        fun fixture(instruction: com.wingedsheep.sdk.scripting.effects.Effect) = card("Synthetic counter operation") {
+            typeLine = "Creature — Human"; power = 2; toughness = 2
+            activatedAbility { cost = Costs.Mana("{1}"); effect = instruction }
+        }
+        fun evidence(instruction: com.wingedsheep.sdk.scripting.effects.Effect): CounterPlacementEvidence {
+            val cards = listOf(fixture(instruction))
+            val extraction = PathwayExtractor(inspectCounters = true).extract(cards)
+            return CounterPlacementEvidence(extraction.counterPlacements.single(), CreatureRecipientCompatibility(cards),
+                sourceTypes = null, groupContext = null)
+        }
+        fun CounterPlacementEvidence.verdict() =
+            all(decisions(plus, RecipientKind.CREATURE, ours.controller).map { it.verdict })
+
         val one = AddCountersEffect(plus, 1, EffectTarget.Self)
-        placement(operation(one.copy(count = 0))) shouldBe Verdict.NO_MATCH
-        placement(operation(one.copy(counterType = CounterType.CHARGE))) shouldBe Verdict.NO_MATCH
-        placement(operation(AddDynamicCountersEffect(plus, DynamicAmount.XValue, EffectTarget.Self))) shouldBe Verdict.UNKNOWN
-        placement(operation(Effects.If(Conditions.CreatureDiedThisTurn, one))) shouldBe Verdict.UNKNOWN
-        val optional = operation(Effects.May(one))
-        optional.optional shouldBe true
-        placement(optional) shouldBe Verdict.MATCH
+        evidence(one.copy(count = 0)).verdict() shouldBe Verdict.NO_MATCH
+        evidence(one.copy(counterType = CounterType.CHARGE)).verdict() shouldBe Verdict.NO_MATCH
+        evidence(AddDynamicCountersEffect(plus, DynamicAmount.XValue, EffectTarget.Self)).verdict() shouldBe Verdict.UNKNOWN
+        evidence(Effects.If(Conditions.CreatureDiedThisTurn, one)).verdict() shouldBe Verdict.UNKNOWN
+        val optional = evidence(Effects.May(one))
+        optional.placement.optional shouldBe true
+        optional.verdict() shouldBe Verdict.MATCH
+
+        val cost = PathwayExtractor(inspectCounters = true).extract(listOf(fixture(one.copy(asCost = true))))
+        cost.counterPlacements shouldBe emptyList()
+        cost.structuralSupport.any {
+            it.nativeType == "AddCountersEffect" && it.status == SupportStatus.PARTIALLY_SUPPORTED
+        } shouldBe true
     }
 })
