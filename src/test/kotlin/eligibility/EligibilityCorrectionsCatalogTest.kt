@@ -54,12 +54,15 @@ class EligibilityCorrectionsCatalogTest : FunSpec({
             r.actions.filter { it.card=="Academy Manufactor" }.all { it.native!=JsonNull } shouldBe true
         }
     }
-    test("real commander CLI selection and inspection agree on corrected Toxrill identity") {
+    test("real commander CLI inspection and discovery use Toxrill's native identity") {
         val output=mutableListOf<String>()
         runCli(arrayOf("commander","inspect","Toxrill, the Corrosive","--json"),{catalog},output::add) shouldBe 0
         val inspected=reportJson.decodeFromString<CommanderInspection>(output.single())
-        inspected.colorIdentity shouldBe listOf("BLACK","BLUE");inspected.selectable shouldBe true
-        inspected.effectiveMetadata!!.originalIdentity shouldBe listOf("B", "U")
+        inspected.colorIdentity shouldBe listOf("BLACK", "BLUE")
+        inspected.selectable shouldBe true
+        inspected.authoritativeIdentity shouldBe true
+        inspected.formatLegality shouldBe Verdict.MATCH
+        inspected.effectiveMetadata shouldBe null
         output.clear()
         runCli(arrayOf("discover","--commander","Toxrill, the Corrosive","--objective","create-creature-tokens","--search","name:Academy","--json"),{catalog},output::add) shouldBe 0
         reportJson.decodeFromString<DiscoveryReport>(output.single()).allowedIdentity shouldBe inspected.colorIdentity
