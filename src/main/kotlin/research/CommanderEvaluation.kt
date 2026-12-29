@@ -50,6 +50,9 @@ internal data class CommanderEvaluationRequest(
         require(coverage?.production != true || EvaluationObjective.CREATURE_TOKENS in objectives) {
             "Production coverage requires the creature-token objective."
         }
+        require(coverage?.focusPackageCastsOnly != true || decks.all { it.id in coverage.focusPackages }) {
+            "Package-cast coverage needs a focus package for each deck."
+        }
         require((coverage?.focusCards.orEmpty().keys + coverage?.focusPackages.orEmpty().keys).all { id ->
             decks.any { it.id == id && it.library.containsAll(checkNotNull(coverage).focused(id)) }
         }) {
