@@ -338,9 +338,30 @@ fun auditCommand(args: List<String>, catalog: () -> Catalog, out: (String)->Unit
     require(options.keys.all { it in allowed }) { "Unknown audit option: ${options.keys-allowed}" }
     fun required(k: String)=requireNotNull(options[k]) { "$k required" }
     require(("--before-coverage" in options) == ("--after-coverage" in options)) { "Coverage diff requires both --before-coverage and --after-coverage" }
-    val result=when(args[0]) {
+    val benchmarkInput = options["--snapshot"]?.takeIf { args[0] == "benchmark" }
+        ?.let { Files.readString(Path.of(it)) }
+    val currentBenchmark = benchmarkInput?.let {
+        try {
+            reader.decodeFromString<DiscoveryReport>(it).takeIf { report -> report.argentumCommit == ARGENTUM_SHA }
+        } catch (_: kotlinx.serialization.SerializationException) {
+            null
+        }
+    }
+    val recorded = benchmarkInput?.takeIf { currentBenchmark == null }?.let {
+        reader.parseToJsonElement(it).jsonObject
+    }
+    val result = if (recorded != null) {
+        val snapshot = discoverySnapshot(recorded)
+        require(snapshot.report.argentumCommit != ARGENTUM_SHA) { "Malformed current-engine discovery snapshot" }
+        options["--commander"]?.let { require(it == snapshot.report.commander) { "Snapshot commander mismatch" } }
+        options["--objective"]?.let { require(it == snapshot.report.objective) { "Snapshot objective mismatch" } }
+        val report = evaluateRecordedBenchmark(snapshot, Path.of(required("--benchmark")))
+        if (json) reportJson.encodeToString(report) else benchmarkSummary(report)
+    } else when(args[0]) {
         "coverage","inconsistencies","benchmark","cross-objective" -> {
-            val c=catalog(); val report=options["--snapshot"]?.let { reader.decodeFromString<DiscoveryReport>(Files.readString(Path.of(it))) } ?: discover(c,required("--commander"),options["--search"],options["--objective"] ?: "own-nontoken-creature-deaths")
+            val c=catalog(); val report=currentBenchmark
+                ?: options["--snapshot"]?.let { reader.decodeFromString<DiscoveryReport>(Files.readString(Path.of(it))) }
+                ?: discover(c,required("--commander"),options["--search"],options["--objective"] ?: "own-nontoken-creature-deaths")
             options["--commander"]?.let { require(it == report.commander) { "Snapshot commander mismatch" } }
             require(report.argentumCommit == ARGENTUM_SHA) { "Snapshot pin mismatch" }
             val eligible=report.eligibility.filter { it.format == Verdict.MATCH && it.deck == Verdict.MATCH }.map { it.card }.toSet()

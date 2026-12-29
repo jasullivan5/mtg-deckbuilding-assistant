@@ -19,7 +19,6 @@ import io.kotest.matchers.shouldBe
 import kotlinx.serialization.json.*
 import java.nio.file.Files
 import java.nio.file.Path
-import java.security.MessageDigest
 
 class GroupOperationRecipientTest : FunSpec({
     val catalog by lazy { Catalog() }
@@ -28,15 +27,11 @@ class GroupOperationRecipientTest : FunSpec({
 
     test("frozen native instructions retain distinct paths and execution relationships") {
         val root = Path.of(System.getProperty("assistant.projectRoot"))
-        val engine = System.getenv("ARGENTUM_ENGINE_DIR")?.let(Path::of) ?: root.parent.resolve("argentum-engine")
         val receipt = reportJson.parseToJsonElement(Files.readString(root.resolve(
             "src/test/resources/regression/group-operation-recipient-sources.json"))).jsonObject
         for ((name, entry) in receipt.getValue("cases").jsonObject) {
             val source = entry.jsonObject
-            val content = Files.readString(engine.resolve(source.getValue("nativePath").jsonPrimitive.content))
-                .replace("\r\n", "\n")
-            MessageDigest.getInstance("SHA-256").digest(content.toByteArray()).joinToString("") { "%02x".format(it) } shouldBe
-                source.getValue("nativeLfSha256").jsonPrimitive.content
+            TestFiles.verifyHistoricalNativeSource(receipt, source)
             val extracted = extract(name)
             if (!source.getValue("directGroupLoop").jsonPrimitive.boolean) {
                 extracted.actions.flatMap { it.groupOperationRecipients } shouldBe emptyList()

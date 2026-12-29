@@ -30,15 +30,21 @@ import kotlinx.serialization.encodeToString
     val argentumCommit: String = ARGENTUM_SHA
 )
 
-private fun hasUnsupportedCommanderConstruction(card: CardDefinition, eligible: Boolean): Boolean {
+/** Keep the existing discovery policy when the native SDK adds new default commander forms. */
+internal fun unresolvedSpecialCommanderForm(card: CardDefinition): Boolean {
+    val type = card.typeLine
+    val special = type.subtypes.filter { it.value in setOf("Vehicle", "Spacecraft") }
+    return !type.isCreature && Supertype.LEGENDARY in type.supertypes && special.isNotEmpty() &&
+        !CommanderEligibility.isLegalCommander(card.copy(typeLine = type.copy(subtypes = type.subtypes - special.toSet())))
+}
+
+private fun hasUnsupportedCommanderConstruction(card: CardDefinition): Boolean {
     val chosen = card.oracleText.contains("before the game begins", true) && card.oracleText.contains("color", true)
-    val specialForm = Supertype.LEGENDARY in card.typeLine.supertypes &&
-        card.typeLine.subtypes.any { it.value in setOf("Vehicle", "Spacecraft") }
-    return chosen || CommanderEligibility.isBackground(card) || (!eligible && specialForm)
+    return chosen || CommanderEligibility.isBackground(card) || unresolvedSpecialCommanderForm(card)
 }
 
 internal fun isIntegratedCommanderCandidate(card: CardDefinition): Boolean =
-    CommanderEligibility.isLegalCommander(card) || hasUnsupportedCommanderConstruction(card, eligible = false)
+    CommanderEligibility.isLegalCommander(card) || hasUnsupportedCommanderConstruction(card)
 
 /** Pure inspection also accepts isolated SDK fixtures; no card-name exceptions or Oracle effect parser. */
 fun inspectCommanderDefinition(name: String, card: CardDefinition?, provenance: Provenance? = null,
@@ -59,7 +65,7 @@ fun inspectCommanderDefinition(name: String, card: CardDefinition?, provenance: 
     if(legal==Verdict.UNKNOWN) block(CommanderBlocker.LEGALITY_UNRESOLVED,"Commander legality metadata is unresolved","Verify current format legality before supplying metadata")
     if(legal==Verdict.NO_MATCH) block(CommanderBlocker.NOT_COMMANDER_LEGAL,"The definition's verified formats do not include Commander","Check current authoritative legality; do not infer legality from card type")
     if(!effective.authoritativeIdentity) block(CommanderBlocker.IDENTITY_UNRESOLVED,"Commander has no authoritative full identity override","Verify full identity including all faces; heuristic colors are insufficient")
-    if(hasUnsupportedCommanderConstruction(card, eligible))
+    if(hasUnsupportedCommanderConstruction(card))
         block(CommanderBlocker.UNSUPPORTED_CONSTRUCTION,"Commander construction requires unsupported chosen colors, pairing, or a special commander form","Use a supported single fixed-identity commander; do not approximate construction rules")
     else if(!eligible) block(CommanderBlocker.INELIGIBLE_COMMANDER,"Not a supported commander: native eligibility rejects this card","Choose a legendary creature or a native explicit commander override")
     val findings=CardValidator.validate(card)

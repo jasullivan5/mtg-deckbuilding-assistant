@@ -1,5 +1,7 @@
 package dev.mtg.assistant.discovery
 
+import dev.mtg.assistant.TestFiles
+
 import com.wingedsheep.sdk.core.Zone
 import com.wingedsheep.sdk.dsl.Effects
 import com.wingedsheep.sdk.dsl.Triggers
@@ -12,7 +14,6 @@ import io.kotest.matchers.shouldBe
 import kotlinx.serialization.json.*
 import java.nio.file.Files
 import java.nio.file.Path
-import java.security.MessageDigest
 
 class TriggeredCollectionTest : FunSpec({
     val catalog by lazy { Catalog() }
@@ -25,10 +26,7 @@ class TriggeredCollectionTest : FunSpec({
             val receipt = reportJson.parseToJsonElement(Files.readString(root.resolve("src/test/resources/regression/$fixture"))).jsonObject
             for ((name, value) in receipt.getValue("cases").jsonObject) {
                 val source = value.jsonObject
-                val file = root.parent.resolve("argentum-engine").resolve(source.getValue("nativePath").jsonPrimitive.content)
-                val bytes = Files.readString(file).replace("\r\n", "\n").toByteArray()
-                MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) } shouldBe
-                    source.getValue("nativeLfSha256").jsonPrimitive.content
+                TestFiles.verifyHistoricalNativeSource(receipt, source)
                 catalog.card(name)?.name shouldBe name
             }
         }

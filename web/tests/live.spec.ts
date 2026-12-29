@@ -51,7 +51,7 @@ test('Mechanical Verification Lab connects real discovery, cost payment and targ
   await page.getByRole('combobox', {name: 'Objective', exact: true}).selectOption(objective);
   await page.getByRole('button', {name: 'Find cards', exact: true}).click();
   await name.fill('Spark Elemental');
-  await expect(inspector.getByRole('heading', {name: 'Spark Elemental'})).toBeVisible();
+  await expect(inspector.getByRole('heading', {name: 'Spark Elemental', exact: true})).toBeVisible();
   await inspector.getByText('Archived execution investigation', {exact:true}).click();
   await inspector.getByRole('button', {name: 'Investigate execution'}).click();
   await expect(lab.getByRole('button', {name: 'Spark Elemental', exact: true})).toHaveAttribute('aria-pressed', 'true');

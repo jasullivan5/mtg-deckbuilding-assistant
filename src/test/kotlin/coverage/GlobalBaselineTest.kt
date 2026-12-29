@@ -36,7 +36,10 @@ class GlobalBaselineTest : FunSpec({
     test("representative selection and discovery use actual current interfaces without claiming all commanders ran") {
         val catalog=Catalog()
         for(name in listOf("Judith, the Scourge Diva","Krenko, Mob Boss","Ishai, Ojutai Dragonspeaker")) inspectCommander(catalog,name).selectable shouldBe true
-        for(name in listOf("Murder","Daretti, Scrap Savant","Judith, the Scourge Diva + Krenko, Mob Boss")) inspectCommander(catalog,name).selectable shouldBe false
+        for(name in listOf("Murder","Judith, the Scourge Diva + Krenko, Mob Boss")) inspectCommander(catalog,name).selectable shouldBe false
+        val daretti = inspectCommander(catalog,"Daretti, Scrap Savant")
+        daretti.selectable shouldBe true
+        daretti.colorIdentity shouldBe listOf("RED")
         inspectCommander(catalog,"Agent Frank Horrigan").blockers.any { it.code == CommanderBlocker.IDENTITY_UNRESOLVED } shouldBe true
         val unusual=discover(catalog,"Ishai, Ojutai Dragonspeaker",objective="create-creature-tokens")
         unusual.commander shouldBe "Ishai, Ojutai Dragonspeaker"

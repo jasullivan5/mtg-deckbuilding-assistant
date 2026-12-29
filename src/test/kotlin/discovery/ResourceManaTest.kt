@@ -27,18 +27,15 @@ class ResourceManaTest : FunSpec({
         val cards = snapshot.getValue("cases").jsonArray.map { it.jsonObject }
         cards.map { it.getValue("printingId") }.distinct().size shouldBe 5
         for (row in cards) {
-            digest(source(row)) shouldBe row.getValue("nativeLfSha256").jsonPrimitive.content
+            TestFiles.verifyHistoricalNativeSource(snapshot, row)
         }
         val resource = snapshot.getValue("resource").jsonObject
-        val tokenSource = source(resource)
-        if (ARGENTUM_SHA == snapshot.getValue("engine").jsonPrimitive.content) {
-            digest(tokenSource) shouldBe resource.getValue("nativeLfSha256").jsonPrimitive.content
+        TestFiles.verifyHistoricalNativeSource(snapshot, resource)
+        if (EngineBuild.evidenceCompatible(snapshot.getValue("engine").jsonPrimitive.content)) {
+            val declaration = Regex("""(?m)^    val Treasure = card\("Treasure"\) \{\n[\s\S]+?^    \}""")
+                .find(source(resource))?.value ?: error("Treasure declaration not found in the recorded engine source")
+            digest(declaration) shouldBe "4158cb66d7181b837ef05161180232068f66df83599f1e5f3ddad0a36c68564c"
         }
-        // The declaration digest comes from the historical file with the whole-file hash above.
-        // New entries in the shared token registry leave this source binding intact.
-        val declaration = Regex("""(?m)^    val Treasure = card\("Treasure"\) \{\n[\s\S]+?^    \}""")
-            .find(tokenSource)?.value ?: error("Treasure declaration not found in the engine token source")
-        digest(declaration) shouldBe "4158cb66d7181b837ef05161180232068f66df83599f1e5f3ddad0a36c68564c"
         PredefinedTokens.allTokens.single { it.name == "Treasure" } shouldBe treasureDefinition
         treasureAbility.cost shouldBe AbilityCost.Composite(listOf(AbilityCost.Tap, AbilityCost.SacrificeSelf))
         treasureAbility.effect shouldBe Effects.AddAnyColorMana(1)

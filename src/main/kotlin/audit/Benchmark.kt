@@ -40,8 +40,9 @@ fun mechanicalVerdict(r: ResultEvidence): Verdict = r.mechanicalCompatibility
 fun policyVerdict(r: ResultEvidence): Verdict? = r.policyAcceptance ?: r.decisions.lastOrNull { it.basis=="POLICY" }?.verdict
 fun reviewMatches(c: ReviewCase,r: ResultEvidence): Boolean = c.card==r.card && c.face==r.face && c.branch==r.branch &&
     if(c.mapping=="EXACT") c.path==r.abilityPath else r.abilityPath.startsWith(c.path)
-fun evaluateBenchmark(report: DiscoveryReport,review: ReviewedBenchmark,sha256: String = "in-memory-review"): BenchmarkReport {
-    val actions=report.actions.associateBy { it.id }; val eligibility=report.eligibility.associateBy { it.card }
+fun evaluateBenchmark(report: DiscoveryReport,review: ReviewedBenchmark,sha256: String = "in-memory-review",
+    recordedActionIds: Set<String> = report.actions.mapTo(hashSetOf()) { it.id }): BenchmarkReport {
+    val eligibility=report.eligibility.associateBy { it.card }
     val rows=review.cases.map { c ->
         val matches=report.results.filter { reviewMatches(c,it) }
         val issues=mutableListOf<BenchmarkIssue>()
@@ -80,7 +81,7 @@ fun evaluateBenchmark(report: DiscoveryReport,review: ReviewedBenchmark,sha256: 
                 c.requiredNative.forEach { (key,value) ->
                     if((r.nativeOperation as? JsonObject)?.get(key)?.toString()?.trim('"')!=value) issue("INCOMPLETE_NATIVE_RESTRICTION","Required native $key=$value was not retained")
                 }
-                if(r.prerequisites.isEmpty() || r.sourceReferences.isEmpty() || actions[r.actionId]==null)
+                if(r.prerequisites.isEmpty() || r.sourceReferences.isEmpty() || r.actionId !in recordedActionIds)
                     issue("INCOMPLETE_EXPLANATION","Native action, conditions, or supporting references missing")
                 if(r.verdict==Verdict.MATCH && r.circumstances==null)
                     issue("INCOMPLETE_STRUCTURED_CONSTRAINTS","Native evidence exists but typed circumstance properties are absent","SUSPECTED_MISMATCH")
@@ -125,6 +126,16 @@ fun evaluateBenchmark(report: DiscoveryReport,review: ReviewedBenchmark,sha256: 
 }
 fun evaluateBenchmark(report: DiscoveryReport,file: Path): BenchmarkReport = evaluateBenchmark(report,readBenchmark(file),
     MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)).joinToString("") { "%02x".format(it) })
+
+internal fun evaluateRecordedBenchmark(snapshot: DiscoverySnapshot, file: Path): BenchmarkReport {
+    val actions = snapshot.original.getValue("actions").jsonArray.mapTo(hashSetOf()) {
+        it.jsonObject.getValue("id").jsonPrimitive.content
+    }
+    val sha = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)).joinToString("") { "%02x".format(it) }
+    val benchmark = evaluateBenchmark(snapshot.report, readBenchmark(file), sha, actions)
+    return benchmark.copy(limitations = benchmark.limitations +
+        "Offline benchmark of recorded decisions; native execution and opaque SDK payloads remain in the original snapshot.")
+}
 fun benchmarkSummary(r: BenchmarkReport): String = buildString {
     appendLine("Reviewed benchmark: ${r.reviewVersion}; ${r.commander}; SHA ${r.reviewSha256}")
     appendLine("Denominators: ${r.denominators}"); appendLine("Numerators: ${r.numerators}")

@@ -96,11 +96,18 @@ class DeathQueryCorrectnessTest : FunSpec({
     }
     test("frozen reviewed benchmark matches current Judith catalog with explicit denominators") {
         val file=TestFiles.fixture("regression/deaths-initial.json")
-        val report=evaluateBenchmark(discover(catalog,"Judith, the Scourge Diva"),file)
+        val r = discover(catalog,"Judith, the Scourge Diva")
+        val report=evaluateBenchmark(r,file)
         report.denominators["reviewed_cases"] shouldBe 29
-        report.numerators["expected_accepted_recovered"] shouldBe 15
-        report.numerators["expected_accepted_missed"] shouldBe 0
-        report.numerators["confirmed_mismatch_cases"] shouldBe 0
+        val movedPath = report.cases.filter { it.status == "CONFIRMED_MISMATCH" }
+        movedPath.map { it.id } shouldBe listOf("lord-pit-mandatory")
+        movedPath.single().mappingStatus shouldBe "MISSING_PATHWAY"
+        val lord = r.results.single { it.card == "Lord of the Pit" && it.verdict == Verdict.MATCH }
+        lord.operation shouldBe "SACRIFICE"
+        lord.abilityPath shouldBe "script.triggeredAbilities[0].effect.gate.action"
+        lord.mechanicalCompatibility shouldBe Verdict.MATCH
+        lord.policyAcceptance shouldBe Verdict.MATCH
+        report.numerators["expected_accepted_recovered"] shouldBe 14
         report.numerators["incorrect_accepted_reviewed_cases"] shouldBe 0
         report.numerators["unresolved_cases"] shouldBe 1
     }

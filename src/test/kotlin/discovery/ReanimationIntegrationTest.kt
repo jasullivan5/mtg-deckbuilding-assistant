@@ -60,7 +60,14 @@ class ReanimationIntegrationTest : FunSpec({
         rows("Judith, the Scourge Diva").isEmpty() shouldBe true
         catalog.provenance("Judith, the Scourge Diva").origin shouldBe "UPSTREAM_ARGENTUM"
     }
-    test("requested unavailable examples are real corpus gaps") {
-        listOf("Persist","Necromancy","Exhume").forEach { catalog.card(it) shouldBe null }
+    test("newly integrated reanimation examples retain their own graveyard relationships") {
+        for (name in listOf("Persist", "Necromancy")) {
+            catalog.provenance(name).origin shouldBe "UPSTREAM_ARGENTUM"
+            rows(name).any { it.fact.sourceZone == Zone.GRAVEYARD && it.fact.destinationZone == Zone.BATTLEFIELD } shouldBe true
+        }
+        // Different players' selections are collected before any of the cards move.
+        catalog.provenance("Exhume").origin shouldBe "UPSTREAM_ARGENTUM"
+        rows("Exhume").none { it.verdict == Verdict.MATCH } shouldBe true
+        e("Exhume").unsupported.any { it.reason.contains("Unbound pipeline collection") } shouldBe true
     }
 })

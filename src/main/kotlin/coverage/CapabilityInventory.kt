@@ -31,10 +31,9 @@ internal fun sourceCommanderClass(source: OracleIdentity): Pair<String, CardDefi
             type, oracleText=front?.oracleText ?: source.oracleText.orEmpty(),
             creatureStats=if(type.isCreature) CreatureStats.parse(front?.power ?: source.power ?: error("Missing source power"),front?.toughness ?: source.toughness ?: error("Missing source toughness")) else null)
         when {
+            unresolvedSpecialCommanderForm(projected) -> "SPECIAL_NONCREATURE_FORM_REVIEW" to projected
             CommanderEligibility.isLegalCommander(projected) -> "SDK_IDENTIFIED_SINGLE_CANDIDATE" to projected
             CommanderEligibility.isBackground(projected) -> "BACKGROUND_COMPONENT" to projected
-            projected.typeLine.supertypes.any { it.name == "LEGENDARY" } && projected.typeLine.subtypes.any { it.value in setOf("Vehicle","Spacecraft") } ->
-                "SPECIAL_NONCREATURE_FORM_REVIEW" to projected
             else -> "NOT_IDENTIFIED_BY_BOUNDED_PREDICATE" to projected
         }
     }.getOrElse { "SOURCE_UNRESOLVED" to null }
