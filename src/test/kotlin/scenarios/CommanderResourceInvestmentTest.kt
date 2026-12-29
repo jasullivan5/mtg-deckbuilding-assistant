@@ -45,8 +45,7 @@ class CommanderResourceInvestmentTest : FunSpec({
             val before = pool()
             val action = ActivateAbility(me, source, bill.activatedAbilities.single().id, paymentStrategy = strategy)
             val result = d.submit(action)
-            val receipt = result.events.filterIsInstance<ManaSpentEvent>().sumOf { it.total }
-            (receipt in listOf(0, 5)) shouldBe true
+            val receipts = result.events.filterIsInstance<ManaSpentEvent>()
             val addedMana = result.events.filterIsInstance<ManaAddedEvent>().sumOf { it.total }
             if (method == "short") {
                 (result.outcome is Outcome.Rejected) shouldBe true
@@ -54,9 +53,13 @@ class CommanderResourceInvestmentTest : FunSpec({
                 pool() shouldBe before
                 d.stackSize shouldBe 0
                 d.state.battlefieldPlusOneCounters(me) shouldBe 2
-                println("payment $method rejected pool=$before->${pool()} spentReceipt=$receipt")
+                println("payment $method rejected pool=$before->${pool()} spentReceipt=0")
             } else {
                 result.error shouldBe null
+                val receipt = receipts.single()
+                receipt.playerId shouldBe me
+                receipt.green shouldBe 5
+                receipt.total shouldBe 5
                 val paid = d.state.getEntity(d.state.stack.single())!!.get<ActivatedAbilityOnStackComponent>()!!.manaSpent
                 paid.green shouldBe 5
                 pool() shouldBe if (method == "pool") 1 else 0
@@ -65,7 +68,7 @@ class CommanderResourceInvestmentTest : FunSpec({
                 val after = pool()
                 d.bothPass().events.filterIsInstance<CountersAddedEvent>().single().amount shouldBe 2
                 d.state.battlefieldPlusOneCounters(me) shouldBe 4
-                println("payment $method pool=$before->$after tapped=$tapped stackSpent=${paid.total} spentReceipt=$receipt addedManaReceipt=$addedMana countersAdded=2")
+                println("payment $method pool=$before->$after tapped=$tapped stackSpent=${paid.total} spentReceipt=${receipt.total} addedManaReceipt=$addedMana countersAdded=2")
             }
         }
     }
@@ -147,7 +150,11 @@ class CommanderResourceInvestmentTest : FunSpec({
             val readyGrant = !d.isTapped(attacker) && d.state.counterManaGrant(tap, services) != null
             readyGrant shouldBe (lane == "develop" || lane == "hold")
             val spent = windowResources(me, rows).manaSpent
-            if (lane != "double") spent shouldBe if (lane == "develop") 4 else 0
+            spent shouldBe when (lane) {
+                "double" -> 5
+                "develop" -> 4
+                else -> 0
+            }
             advance(Step.DECLARE_ATTACKERS)
             val attacks = if (d.isTapped(attacker)) emptyMap() else mapOf(attacker to opponent)
             if (d.state.getEntity(me)?.get<AttackersDeclaredThisCombatComponent>() != null) {

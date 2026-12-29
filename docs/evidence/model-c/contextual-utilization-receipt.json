@@ -1,0 +1,219 @@
+{
+  "applicationBase": "b2c82a44b73310a8de67d8fac159c193adeb3887",
+  "harness": "3f7d65f75d38b8a1696d9f9808d23c8d91670975",
+  "engine": "c9d40dbc163fb1ea486805b0c542027c98c2f7e4",
+  "observations": [
+    {
+      "kind": "natural",
+      "seed": 840007,
+      "policy": 850007,
+      "suffix": 860007,
+      "prefix": 486,
+      "prefixDigest": "6dadbd3ea166341a48c49b16273eff10d4a87cda6d3e33b25ba3510ee0b481ed",
+      "recipient": "Llanowar Elves",
+      "endpointDigest": "226637d282cc8c224a91c7bad548bad3170a0877d6a87be252045e3c98f30451",
+      "endTurn": 27,
+      "window": {
+        "submissions": 58,
+        "manaSpent": 0,
+        "countersAdded": 2,
+        "modifierExtra": {
+          "Hardened Scales": 1
+        },
+        "grantMana": 0,
+        "combatDamage": 0,
+        "counteredCombat": 0
+      }
+    },
+    {
+      "kind": "natural",
+      "seed": 840007,
+      "policy": 850007,
+      "suffix": 860007,
+      "prefix": 486,
+      "prefixDigest": "6dadbd3ea166341a48c49b16273eff10d4a87cda6d3e33b25ba3510ee0b481ed",
+      "recipient": "Bond Beetle",
+      "endpointDigest": "790d6cc268910a550ae308561a040619482a687805a7117e3f53886a27c2d6b1",
+      "endTurn": 27,
+      "window": {
+        "submissions": 58,
+        "manaSpent": 0,
+        "countersAdded": 2,
+        "modifierExtra": {
+          "Hardened Scales": 1
+        },
+        "grantMana": 0,
+        "combatDamage": 0,
+        "counteredCombat": 0
+      }
+    },
+    {
+      "kind": "natural-replay",
+      "ordinarySubmissions": 649,
+      "ordinaryEndpointDigest": "3e6016f3ef0263b967d27318e0fc100749168c3ce4acf5ea58c94b52824f7f18",
+      "sharedReplaySubmissions": 765
+    },
+    {
+      "kind": "prepared",
+      "lane": "hold",
+      "newGrant": false,
+      "readyGrantsBeforeUse": 1,
+      "paidWithNewMana": 0,
+      "developmentEstablished": false,
+      "attackPower": 4,
+      "attackerSurvived": false,
+      "window": {
+        "submissions": 15,
+        "manaSpent": 0,
+        "countersAdded": 0,
+        "modifierExtra": {},
+        "grantMana": 0,
+        "combatDamage": 0,
+        "counteredCombat": 0
+      }
+    },
+    {
+      "kind": "prepared",
+      "lane": "new-unused",
+      "newGrant": true,
+      "readyGrantsBeforeUse": 2,
+      "paidWithNewMana": 0,
+      "developmentEstablished": false,
+      "attackPower": 4,
+      "attackerSurvived": false,
+      "window": {
+        "submissions": 21,
+        "manaSpent": 1,
+        "countersAdded": 2,
+        "modifierExtra": {
+          "Hardened Scales": 1
+        },
+        "grantMana": 0,
+        "combatDamage": 0,
+        "counteredCombat": 0
+      }
+    },
+    {
+      "kind": "prepared",
+      "lane": "new-spent",
+      "newGrant": true,
+      "readyGrantsBeforeUse": 2,
+      "paidWithNewMana": 1,
+      "developmentEstablished": true,
+      "attackPower": 4,
+      "attackerSurvived": false,
+      "window": {
+        "submissions": 25,
+        "manaSpent": 2,
+        "countersAdded": 2,
+        "modifierExtra": {
+          "Hardened Scales": 1
+        },
+        "grantMana": 1,
+        "combatDamage": 0,
+        "counteredCombat": 0
+      }
+    },
+    {
+      "kind": "prepared",
+      "lane": "new-spent-unscaled",
+      "newGrant": true,
+      "readyGrantsBeforeUse": 2,
+      "paidWithNewMana": 1,
+      "developmentEstablished": true,
+      "attackPower": 4,
+      "attackerSurvived": false,
+      "window": {
+        "submissions": 25,
+        "manaSpent": 2,
+        "countersAdded": 1,
+        "modifierExtra": {},
+        "grantMana": 1,
+        "combatDamage": 0,
+        "counteredCombat": 0
+      }
+    },
+    {
+      "kind": "prepared",
+      "lane": "strengthen-blocked",
+      "newGrant": false,
+      "readyGrantsBeforeUse": 1,
+      "paidWithNewMana": 0,
+      "developmentEstablished": false,
+      "attackPower": 6,
+      "attackerSurvived": true,
+      "window": {
+        "submissions": 21,
+        "manaSpent": 1,
+        "countersAdded": 2,
+        "modifierExtra": {
+          "Hardened Scales": 1
+        },
+        "grantMana": 0,
+        "combatDamage": 2,
+        "counteredCombat": 2
+      }
+    },
+    {
+      "kind": "prepared",
+      "lane": "strengthen-blocked-unscaled",
+      "newGrant": false,
+      "readyGrantsBeforeUse": 1,
+      "paidWithNewMana": 0,
+      "developmentEstablished": false,
+      "attackPower": 5,
+      "attackerSurvived": false,
+      "window": {
+        "submissions": 21,
+        "manaSpent": 1,
+        "countersAdded": 1,
+        "modifierExtra": {},
+        "grantMana": 0,
+        "combatDamage": 1,
+        "counteredCombat": 1
+      }
+    },
+    {
+      "kind": "prepared",
+      "lane": "strengthen-open",
+      "newGrant": false,
+      "readyGrantsBeforeUse": 1,
+      "paidWithNewMana": 0,
+      "developmentEstablished": false,
+      "attackPower": 6,
+      "attackerSurvived": true,
+      "window": {
+        "submissions": 20,
+        "manaSpent": 1,
+        "countersAdded": 2,
+        "modifierExtra": {
+          "Hardened Scales": 1
+        },
+        "grantMana": 0,
+        "combatDamage": 6,
+        "counteredCombat": 6
+      }
+    },
+    {
+      "kind": "prepared",
+      "lane": "new-removed",
+      "newGrant": true,
+      "readyGrantsBeforeUse": 0,
+      "paidWithNewMana": 0,
+      "developmentEstablished": false,
+      "attackPower": 4,
+      "attackerSurvived": false,
+      "window": {
+        "submissions": 25,
+        "manaSpent": 1,
+        "countersAdded": 2,
+        "modifierExtra": {
+          "Hardened Scales": 1
+        },
+        "grantMana": 0,
+        "combatDamage": 0,
+        "counteredCombat": 0
+      }
+    }
+  ]
+}
