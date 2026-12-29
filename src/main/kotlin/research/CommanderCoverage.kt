@@ -24,7 +24,8 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
     @EncodeDefault(EncodeDefault.Mode.NEVER) val disruption: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val dependency: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val focusCards: Map<String, String> = emptyMap(),
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusPackages: Map<String, List<String>> = emptyMap()) {
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusPackages: Map<String, List<String>> = emptyMap(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusPackageCastsOnly: Boolean = false) {
     fun focused(deck: String) = focusPackages[deck]?.toSet() ?: setOfNotNull(focusCards[deck])
     init {
         require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
@@ -33,6 +34,9 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
         require(!producerTiming || production) { "Producer timing requires production coverage." }
         require(!disruption || producerTiming) { "Disruption coverage requires producer timing." }
         require(!dependency || producerTiming) { "Dependency coverage requires producer timing." }
+        require(!focusPackageCastsOnly || (focusPackages.isNotEmpty() && !production)) {
+            "Package-cast coverage needs focus packages and uses no production coverage."
+        }
         require(focusCards.keys.intersect(focusPackages.keys).isEmpty() &&
             focusPackages.values.all { it.size in 2..5 && it.distinct().size == it.size }) {
             "Supply two to five distinct cards per package, or one card through focusCards."
@@ -313,7 +317,7 @@ internal class CommanderCoverage(
     }
 
     fun considerCounterTargets(seed: Long, cursor: GameplayCheckpoint, state: GameState) {
-        if (cursor.submissions + 24 >= game.actions) return
+        if (config.focusPackageCastsOnly || cursor.submissions + 24 >= game.actions) return
         val (decision, trigger) = state.counterTargetPrompt(cursor.start.players.first()) ?: return
         val mark = System.nanoTime()
         val responses = NativeSampling.targetResponses(decision, twoTargetPrompts = true)
@@ -371,9 +375,15 @@ internal class CommanderCoverage(
         } else emptyList()
         for (option in productionChoices + focalCasts) {
             if (state.turnNumber < 4 && option.family !in setOf("COMPLEMENT_CAST", "FOCAL_CAST", "FOCAL_ATTACK")) continue
-            admit(option.family, option.signature(), option.choices)
+            // In this arm each card gets one eligible context per seed, at its first offer.
+            val signature = if (config.focusPackageCastsOnly) option.choices.first().source else option.signature()
+            admit(option.family, signature, option.choices)
             if (option.family == "COMPLEMENT_CAST" || (config.dependency && option.family in setOf("PRODUCER_CAST", "PAYOFF_CAST")))
                 reserve(option.family, option.choices)
+        }
+        if (config.focusPackageCastsOnly) {
+            discoveryNs += System.nanoTime() - mark
+            return
         }
         if (counterStudy && state.stack.isEmpty()) {
             val activation = offers.asSequence().filter { it.isManaAbility && !it.requiresTargets &&
@@ -454,7 +464,8 @@ internal class CommanderCoverage(
                 if (size < rootCap && distinct.add(identity)) add(root)
             }
             // Draw from distinct game/family opportunities without changing ordinary proposals.
-            val focusCap = if (config.focusPackages.isEmpty()) rootCap else rootCap - maxOf(1, rootCap / 4)
+            val focusCap = if (config.focusPackages.isEmpty() || config.focusPackageCastsOnly) rootCap
+                else rootCap - maxOf(1, rootCap / 4)
             while (size < focusCap && focused.any { it.hasNext() }) {
                 for (group in focused) if (size < focusCap && group.hasNext()) admit(group.next())
             }
@@ -519,7 +530,7 @@ internal class CommanderCoverage(
                 val count = minOf(12, laneCap - lane.depth, budget - (branchMetrics.submitted - rootMark),
                     game.actions - cursor.submissions - 1)
                 fun capture(family: String, state: GameState, choices: List<CoverageChoice>) {
-                    if (choices.size < 2 || family in used || family in downstream ||
+                    if (config.focusPackageCastsOnly || choices.size < 2 || family in used || family in downstream ||
                         cursor.submissions + 12 >= game.actions) return
                     downstream[family] = CoverageRoot(family, root.seed,
                         cursor.capturePriority(state, suffix, 0), choices) to lane.frames.toList()
@@ -561,7 +572,7 @@ internal class CommanderCoverage(
                                     capture("AFTER_PRODUCTION", state, choices)
                             }
                         }
-                        if (state.priorityPlayerId == lane.trail.focal && state.stack.isEmpty() &&
+                        if (!config.focusPackageCastsOnly && state.priorityPlayerId == lane.trail.focal && state.stack.isEmpty() &&
                             lane.trail.observation.established.isNotEmpty() && "AFTER_ENTRY" !in used) {
                             val focal = lane.trail.focal
                             val bodies = state.controlledBattlefield(focal)

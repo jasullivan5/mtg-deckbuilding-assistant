@@ -25,6 +25,7 @@ Live Git and the running application own continuity. Start at [README](README.md
 ## Development efficiency
 
 - Limit investigation to relevant implementation, documentation and evidence. Reuse established code, tools, tests and fixtures for settled questions.
+- In regular Model C experiments, address encountered unsupported actions and decisions when a reusable completion fits the assignment. Prefer native Argentum facilities, verify the correction and resume the affected experiment. Document and defer disproportionate gaps. Preserve the original receipts and revision bindings.
 - Avoid speculative abstractions, unrelated refactoring, redundant verification and repetitive reporting. Choose proportionate experimental and computational budgets. Use preliminary measurements when cost or coverage is uncertain, and expand runs when further evidence can affect a meaningful decision.
 - Stop investigating when the evidence supports a useful conclusion or identifies a concrete blocker. Keep delivery concise and link to retained evidence, exact conditions and reproduction steps.
 - Treat experimental implementation as provisional. Retain reusable capabilities with demonstrated or clearly justified research value. Keep unadopted strategies and assumptions isolated from default behavior. Remove superseded or unproductive implementation when its continued retention creates unnecessary maintenance or complexity, while preserving meaningful findings and reproducibility evidence. Merging an experiment does not constitute adoption of its approach.

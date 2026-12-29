@@ -1,0 +1,4226 @@
+{
+  "pilot": {
+    "application": "e801c1e2b5f3eec082852e4f76a9ef7314242910",
+    "engine": "c9d40dbc163fb1ea486805b0c542027c98c2f7e4",
+    "implementation": "253cacedcb7a85780fb19aa31de284b79c05cefd2d1beaad425771ad96a429e2",
+    "policy": "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color/native-payment-and-atomic-deferral/counted-self-zone/bounded-counter-target-prompts/native-typecycling-and-ordering",
+    "seed": 840000,
+    "samples": 4,
+    "turns": 30,
+    "actions": 1000,
+    "coverage": {
+      "rootsPerCell": 2,
+      "branchSubmissions": 192,
+      "focusPackages": {
+        "direct": [
+          "Ironshell Beetle",
+          "Duskshell Crawler",
+          "Ridgescale Tusker"
+        ],
+        "amplification": [
+          "Hardened Scales",
+          "Branching Evolution",
+          "Doubling Season"
+        ]
+      }
+    },
+    "cells": [
+      {
+        "deck": "direct",
+        "condition": "UNOPPOSED",
+        "work": {
+          "broad": 2612,
+          "diagnostic": 0,
+          "branch": 192,
+          "reference": 2804,
+          "branchReplay": 572,
+          "broadMs": 5054,
+          "discoveryMs": 43,
+          "branchMs": 400,
+          "referenceMs": 3083,
+          "branchReplayMs": 357,
+          "broadReplayMs": 236
+        },
+        "eligible": {
+          "COUNTER_MANA": 2,
+          "COUNTER_TARGETS": 1,
+          "ESTABLISH_PERMANENT": 34,
+          "ESTABLISH_RESPONSE": 2,
+          "FOCAL_CAST": 3
+        },
+        "coverage": {
+          "broad": [
+            "840001/Ridgescale Tusker",
+            "840002/Duskshell Crawler"
+          ],
+          "targeted": [
+            "840001/Ridgescale Tusker",
+            "840002/Duskshell Crawler"
+          ],
+          "ordinary": [
+            "840001/Ridgescale Tusker",
+            "840002/Duskshell Crawler"
+          ]
+        },
+        "broad": [
+          {
+            "seed": 840000,
+            "digest": "ea46c38d4c489361099b44d94e29bb55f2c12ad716f369990948d5620ec69d24",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 670,
+            "rejected": 0,
+            "life": [
+              40,
+              9
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 28,
+            "banked": 5,
+            "added": 6,
+            "namedExtra": 0,
+            "unresolved": 5,
+            "dependentMana": 0,
+            "combat": 31,
+            "counteredCombat": 12,
+            "placements": {
+              "Bristly Bill, Spine Sower": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840001,
+            "digest": "e5b54de1c84d7310719f09bf7fb73473a421ce3a487c2c67d9ba54e7d5cd8fb3",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 639,
+            "rejected": 0,
+            "life": [
+              40,
+              37
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Ridgescale Tusker",
+                "stage": "HAND",
+                "at": 378,
+                "turn": 19
+              },
+              {
+                "card": "Ridgescale Tusker",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 380,
+                "turn": 19
+              },
+              {
+                "card": "Ridgescale Tusker",
+                "stage": "CAST",
+                "at": 514,
+                "turn": 25
+              },
+              {
+                "card": "Ridgescale Tusker",
+                "stage": "ESTABLISHED",
+                "at": 516,
+                "turn": 25
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 26,
+            "banked": 4,
+            "fixedTargetPromptsAfterEstablishing": 0,
+            "added": 4,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 20,
+            "combat": 3,
+            "counteredCombat": 0,
+            "placements": {
+              "Rishkar, Peema Renegade": 2
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840002,
+            "digest": "517c34298966b9629146ac6a6ef5e42c0d1565613bf884c1c2d4bcd74f96d670",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 657,
+            "rejected": 0,
+            "life": [
+              40,
+              35
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Duskshell Crawler",
+                "stage": "HAND",
+                "at": 1,
+                "turn": 1
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 55,
+                "turn": 4
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "CAST",
+                "at": 57,
+                "turn": 4
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "ESTABLISHED",
+                "at": 59,
+                "turn": 4
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "ATTACKED",
+                "at": 145,
+                "turn": 8
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 21,
+            "banked": 1,
+            "fixedTargetPromptsAfterEstablishing": 0,
+            "added": 1,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 0,
+            "combat": 5,
+            "counteredCombat": 4,
+            "placements": {
+              "Duskshell Crawler": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840003,
+            "digest": "400d698cff4558bbb0a5a1f7e52ebdc04770754aa39fa8e7122d30deaed82ad7",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 646,
+            "rejected": 0,
+            "life": [
+              40,
+              36
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 7,
+            "banked": 0,
+            "added": 0,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 0,
+            "combat": 4,
+            "counteredCombat": 0,
+            "placements": {},
+            "modifierExamples": []
+          }
+        ],
+        "branches": [
+          {
+            "seed": 840001,
+            "family": "COUNTER_TARGETS",
+            "prefix": 169,
+            "prefixTurn": 9,
+            "prefixDigest": "aef7cbcbd545dedfc05915e30ff14dd4ecf9633d345bd7c639aacd83e67b3d31",
+            "suffix": "132768496758195925",
+            "opening": "0 targets",
+            "digest": "9364d645c5e132f8b06ac5b4101663ed7d64a3b8f932dc0e10ddc4df327ca795",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 193,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "COUNTER_TARGETS",
+            "prefix": 169,
+            "prefixTurn": 9,
+            "prefixDigest": "aef7cbcbd545dedfc05915e30ff14dd4ecf9633d345bd7c639aacd83e67b3d31",
+            "suffix": "132768496758195925",
+            "opening": "1 targets",
+            "digest": "859449bd8e3ff9fb0d10a4fba3be17c91b16ea1332de66d0726bb912a74fc8d8",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 193,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Rishkar, Peema Renegade": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "COUNTER_TARGETS",
+            "prefix": 169,
+            "prefixTurn": 9,
+            "prefixDigest": "aef7cbcbd545dedfc05915e30ff14dd4ecf9633d345bd7c639aacd83e67b3d31",
+            "suffix": "132768496758195925",
+            "opening": "2 targets",
+            "digest": "2fc57e5305dd8979c3878854bc2cf2f8318f6355bef9abb28a80a770b8f38e10",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 193,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 2,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Rishkar, Peema Renegade": 2
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "ESTABLISH_PERMANENT",
+            "prefix": 380,
+            "prefixTurn": 19,
+            "prefixDigest": "bb91e065ad814f4cc013bc33e3b7371b718030817cd0ed9b47b2bb7626ddc979",
+            "suffix": "-446796740554098118",
+            "opening": "Ridgescale Tusker",
+            "digest": "58747feffad8ff01f0eb4b4c80e1b2a5e749a540c7e7512b70764077ac2a2d02",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Ridgescale Tusker"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 404,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 5,
+              "terminal": {},
+              "added": 2,
+              "namedExtra": 0,
+              "unresolved": 2,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "ESTABLISH_PERMANENT",
+            "prefix": 380,
+            "prefixTurn": 19,
+            "prefixDigest": "bb91e065ad814f4cc013bc33e3b7371b718030817cd0ed9b47b2bb7626ddc979",
+            "suffix": "-446796740554098118",
+            "opening": "Rumbling Baloth",
+            "digest": "95f75425ecad5616da637480d95d874951ddae20dcef77d8349d7dc16128d5b8",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 404,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 4,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "ESTABLISH_PERMANENT",
+            "prefix": 380,
+            "prefixTurn": 19,
+            "prefixDigest": "bb91e065ad814f4cc013bc33e3b7371b718030817cd0ed9b47b2bb7626ddc979",
+            "suffix": "-446796740554098118",
+            "opening": "pass",
+            "digest": "b8f3061e564f9a3dae5e7de4281a6ec4abe596faec2888530eb8149f11b6cc3e",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 404,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          }
+        ],
+        "reference": [
+          {
+            "seed": 840000,
+            "digest": "ea46c38d4c489361099b44d94e29bb55f2c12ad716f369990948d5620ec69d24",
+            "attempts": 670,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840001,
+            "digest": "e5b54de1c84d7310719f09bf7fb73473a421ce3a487c2c67d9ba54e7d5cd8fb3",
+            "attempts": 639,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Ridgescale Tusker"
+            ]
+          },
+          {
+            "seed": 840002,
+            "digest": "517c34298966b9629146ac6a6ef5e42c0d1565613bf884c1c2d4bcd74f96d670",
+            "attempts": 657,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Duskshell Crawler"
+            ]
+          },
+          {
+            "seed": 840003,
+            "digest": "400d698cff4558bbb0a5a1f7e52ebdc04770754aa39fa8e7122d30deaed82ad7",
+            "attempts": 646,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840004,
+            "digest": "f167bb022a1b1f06725e0036a6dcfff60a50d2e3cf9fa3a711fb36f2c0d49b9f",
+            "attempts": 192,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": []
+          }
+        ]
+      },
+      {
+        "deck": "amplification",
+        "condition": "UNOPPOSED",
+        "work": {
+          "broad": 2584,
+          "diagnostic": 0,
+          "branch": 192,
+          "reference": 2776,
+          "branchReplay": 572,
+          "broadMs": 2171,
+          "discoveryMs": 23,
+          "branchMs": 280,
+          "referenceMs": 1798,
+          "branchReplayMs": 319,
+          "broadReplayMs": 187
+        },
+        "eligible": {
+          "COUNTER_MANA": 2,
+          "COUNTER_TARGETS": 1,
+          "ESTABLISH_PERMANENT": 35,
+          "ESTABLISH_RESPONSE": 4,
+          "FOCAL_CAST": 3
+        },
+        "coverage": {
+          "broad": [
+            "840001/Doubling Season"
+          ],
+          "targeted": [
+            "840001/Doubling Season"
+          ],
+          "ordinary": [
+            "840001/Doubling Season"
+          ]
+        },
+        "broad": [
+          {
+            "seed": 840000,
+            "digest": "331bab27ac2cbab004f45118e38db706ef5d633b2cd7c73d4b7f645c5f24ece0",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 670,
+            "rejected": 0,
+            "life": [
+              40,
+              9
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 28,
+            "banked": 5,
+            "added": 6,
+            "namedExtra": 0,
+            "unresolved": 5,
+            "dependentMana": 0,
+            "combat": 31,
+            "counteredCombat": 12,
+            "placements": {
+              "Bristly Bill, Spine Sower": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840001,
+            "digest": "51544f8686ee462f1e37d8723897acc5e44bb5b194d19a8d94dbbad509924868",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 634,
+            "rejected": 0,
+            "life": [
+              40,
+              37
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Doubling Season",
+                "stage": "HAND",
+                "at": 378,
+                "turn": 19
+              },
+              {
+                "card": "Doubling Season",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 380,
+                "turn": 19
+              },
+              {
+                "card": "Doubling Season",
+                "stage": "CAST",
+                "at": 514,
+                "turn": 25
+              },
+              {
+                "card": "Doubling Season",
+                "stage": "ESTABLISHED",
+                "at": 516,
+                "turn": 25
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 26,
+            "banked": 2,
+            "fixedTargetPromptsAfterEstablishing": 0,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 20,
+            "combat": 3,
+            "counteredCombat": 0,
+            "placements": {
+              "Rishkar, Peema Renegade": 2
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840002,
+            "digest": "0fa9ad49ac7b1d40b97f5f0a32f4a12dba9410a57a4fcdc89de8caaa13832153",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 634,
+            "rejected": 0,
+            "life": [
+              40,
+              40
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Branching Evolution",
+                "stage": "HAND",
+                "at": 1,
+                "turn": 1
+              },
+              {
+                "card": "Branching Evolution",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 560,
+                "turn": 28
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 13,
+            "banked": 0,
+            "added": 0,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 0,
+            "combat": 0,
+            "counteredCombat": 0,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840003,
+            "digest": "0efe3315138148a10c741471f1cb56b5feeb3a6f9e8677d6855be4b7bd2cecc7",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 646,
+            "rejected": 0,
+            "life": [
+              40,
+              36
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 7,
+            "banked": 0,
+            "added": 0,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 0,
+            "combat": 4,
+            "counteredCombat": 0,
+            "placements": {},
+            "modifierExamples": []
+          }
+        ],
+        "branches": [
+          {
+            "seed": 840001,
+            "family": "COUNTER_TARGETS",
+            "prefix": 169,
+            "prefixTurn": 9,
+            "prefixDigest": "6ee079e609808e77b3a0d30bf8445eb5c494f00ff0eae4bd5ceb67874b438d9a",
+            "suffix": "-994427946847777501",
+            "opening": "0 targets",
+            "digest": "33f1bd15b0bacff120dd3b1f4bdfb5a18b065e9f0f2cad87f533254eca66f4f5",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 193,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "COUNTER_TARGETS",
+            "prefix": 169,
+            "prefixTurn": 9,
+            "prefixDigest": "6ee079e609808e77b3a0d30bf8445eb5c494f00ff0eae4bd5ceb67874b438d9a",
+            "suffix": "-994427946847777501",
+            "opening": "1 targets",
+            "digest": "dd960a7a2f3417ae64da3bfb97cc4863d9e4310923907b7c4cbcf9bfb7eaccce",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 193,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Rishkar, Peema Renegade": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "COUNTER_TARGETS",
+            "prefix": 169,
+            "prefixTurn": 9,
+            "prefixDigest": "6ee079e609808e77b3a0d30bf8445eb5c494f00ff0eae4bd5ceb67874b438d9a",
+            "suffix": "-994427946847777501",
+            "opening": "2 targets",
+            "digest": "526c27bdd66213c969bab2136504a95d208d9379d2a9b7e04f0ee24a95b26fab",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 193,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 2,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Rishkar, Peema Renegade": 2
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "ESTABLISH_PERMANENT",
+            "prefix": 380,
+            "prefixTurn": 19,
+            "prefixDigest": "b041962108eefd4a44780171d9e575d3f8c45b24545c9a20e3169bee56405d9f",
+            "suffix": "-5414195351561533035",
+            "opening": "Doubling Season",
+            "digest": "d063ed7f0fe9ef7f0181cde40d3afd7dc6bb4f20f340d6e132880b2ab5e2a67e",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Doubling Season"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 404,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 7,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "ESTABLISH_PERMANENT",
+            "prefix": 380,
+            "prefixTurn": 19,
+            "prefixDigest": "b041962108eefd4a44780171d9e575d3f8c45b24545c9a20e3169bee56405d9f",
+            "suffix": "-5414195351561533035",
+            "opening": "Rumbling Baloth",
+            "digest": "4df9185e60b54414a64847ff4e0865ea0c26e80e521f6e56401472d722a6290b",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 404,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 6,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840001,
+            "family": "ESTABLISH_PERMANENT",
+            "prefix": 380,
+            "prefixTurn": 19,
+            "prefixDigest": "b041962108eefd4a44780171d9e575d3f8c45b24545c9a20e3169bee56405d9f",
+            "suffix": "-5414195351561533035",
+            "opening": "pass",
+            "digest": "60e1b8fd7065a7927dcd833e87f0d9e9681c53cb053f4779cb27896116b9e024",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 404,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 1,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          }
+        ],
+        "reference": [
+          {
+            "seed": 840000,
+            "digest": "331bab27ac2cbab004f45118e38db706ef5d633b2cd7c73d4b7f645c5f24ece0",
+            "attempts": 670,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840001,
+            "digest": "51544f8686ee462f1e37d8723897acc5e44bb5b194d19a8d94dbbad509924868",
+            "attempts": 634,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Doubling Season"
+            ]
+          },
+          {
+            "seed": 840002,
+            "digest": "0fa9ad49ac7b1d40b97f5f0a32f4a12dba9410a57a4fcdc89de8caaa13832153",
+            "attempts": 634,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840003,
+            "digest": "0efe3315138148a10c741471f1cb56b5feeb3a6f9e8677d6855be4b7bd2cecc7",
+            "attempts": 646,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840004,
+            "digest": "ad95e77580f2b0fc178b668c3c6646e7eef65206b34f49eb3a73e9d7679afbdb",
+            "attempts": 192,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": []
+          }
+        ]
+      }
+    ]
+  },
+  "study": {
+    "application": "e45d2bfde81ba42e53e4838d218d4d817c1bde0f",
+    "engine": "c9d40dbc163fb1ea486805b0c542027c98c2f7e4",
+    "implementation": "253cacedcb7a85780fb19aa31de284b79c05cefd2d1beaad425771ad96a429e2",
+    "policy": "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color/native-payment-and-atomic-deferral/counted-self-zone/bounded-counter-target-prompts/native-typecycling-and-ordering",
+    "seed": 840004,
+    "samples": 8,
+    "turns": 30,
+    "actions": 1000,
+    "coverage": {
+      "rootsPerCell": 4,
+      "branchSubmissions": 432,
+      "focusPackages": {
+        "direct": [
+          "Ironshell Beetle",
+          "Duskshell Crawler",
+          "Ridgescale Tusker"
+        ],
+        "amplification": [
+          "Hardened Scales",
+          "Branching Evolution",
+          "Doubling Season"
+        ]
+      },
+      "focusPackageCastsOnly": true
+    },
+    "cells": [
+      {
+        "deck": "direct",
+        "condition": "UNOPPOSED",
+        "work": {
+          "broad": 5487,
+          "diagnostic": 0,
+          "branch": 432,
+          "reference": 5919,
+          "branchReplay": 1245,
+          "broadMs": 8019,
+          "discoveryMs": 15,
+          "branchMs": 507,
+          "referenceMs": 5244,
+          "branchReplayMs": 533,
+          "broadReplayMs": 233
+        },
+        "eligible": {
+          "FOCAL_CAST": 3
+        },
+        "coverage": {
+          "broad": [
+            "840005/Duskshell Crawler",
+            "840007/Ironshell Beetle",
+            "840008/Ironshell Beetle"
+          ],
+          "targeted": [
+            "840005/Duskshell Crawler",
+            "840007/Ironshell Beetle",
+            "840008/Ironshell Beetle"
+          ],
+          "ordinary": [
+            "840005/Duskshell Crawler",
+            "840007/Ironshell Beetle",
+            "840008/Ironshell Beetle"
+          ]
+        },
+        "broad": [
+          {
+            "seed": 840004,
+            "digest": "3c3bdb3be5d775401370f2ae916017664d98ab39bdb05115afb452a8eb65a745",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 698,
+            "rejected": 0,
+            "life": [
+              40,
+              15
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 27,
+            "banked": 4,
+            "added": 4,
+            "namedExtra": 0,
+            "unresolved": 4,
+            "dependentMana": 0,
+            "combat": 25,
+            "counteredCombat": 15,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840005,
+            "digest": "8accfe793bea28141e110b27497f06c7d4783a317650d4ae04199fbbebda0d69",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 669,
+            "rejected": 0,
+            "life": [
+              40,
+              28
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Duskshell Crawler",
+                "stage": "HAND",
+                "at": 190,
+                "turn": 11
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 428,
+                "turn": 21
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "CAST",
+                "at": 481,
+                "turn": 23
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "ESTABLISHED",
+                "at": 483,
+                "turn": 23
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "ACTIVATED",
+                "at": 524,
+                "turn": 25
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 14,
+            "banked": 4,
+            "fixedTargetPromptsAfterEstablishing": 0,
+            "added": 4,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 10,
+            "combat": 12,
+            "counteredCombat": 10,
+            "placements": {
+              "Bond Beetle": 1,
+              "Rishkar, Peema Renegade": 2,
+              "Duskshell Crawler": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840006,
+            "digest": "f5ba394fc9df4eb8c14987ed0fd166474e684de2ff24a57f702944ec89949ead",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 777,
+            "rejected": 0,
+            "life": [
+              40,
+              24
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 42,
+            "banked": 1,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 16,
+            "counteredCombat": 6,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840007,
+            "digest": "9acf2a96784c3a5b6b6aeff2e95e233c874a57fa1c3836a814a1756da4612cb2",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 690,
+            "rejected": 0,
+            "life": [
+              40,
+              15
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Ironshell Beetle",
+                "stage": "HAND",
+                "at": 1,
+                "turn": 1
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 137,
+                "turn": 8
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "CAST",
+                "at": 214,
+                "turn": 12
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ESTABLISHED",
+                "at": 216,
+                "turn": 12
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ATTACKED",
+                "at": 313,
+                "turn": 16
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 29,
+            "banked": 1,
+            "fixedTargetPromptsAfterEstablishing": 0,
+            "added": 3,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 25,
+            "counteredCombat": 8,
+            "placements": {
+              "Ironshell Beetle": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840008,
+            "digest": "be46f2e6b03b7bd4efaf7f5c2a8ac454c6d41f11ad5c0aa7c00377ecc005f16e",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 731,
+            "rejected": 0,
+            "life": [
+              43,
+              31
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Ironshell Beetle",
+                "stage": "HAND",
+                "at": 208,
+                "turn": 12
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 248,
+                "turn": 14
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "CAST",
+                "at": 343,
+                "turn": 18
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ESTABLISHED",
+                "at": 345,
+                "turn": 18
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ATTACKED",
+                "at": 421,
+                "turn": 20
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 56,
+            "banked": 6,
+            "fixedTargetPromptsAfterEstablishing": 1,
+            "added": 6,
+            "namedExtra": 0,
+            "unresolved": 4,
+            "dependentMana": 6,
+            "combat": 9,
+            "counteredCombat": 3,
+            "placements": {
+              "Ironshell Beetle": 1,
+              "Rishkar, Peema Renegade": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840009,
+            "digest": "ad16b106b3670c96ed5596e9f19efe3da9abf9b401adc7dbac70a7958fae079c",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 674,
+            "rejected": 0,
+            "life": [
+              40,
+              36
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 33,
+            "banked": 1,
+            "added": 1,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 5,
+            "combat": 4,
+            "counteredCombat": 0,
+            "placements": {
+              "Rishkar, Peema Renegade": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840010,
+            "digest": "958171465d7d8dfaeca2c394d775e8a95f9a4a9abc5180619d33a382fbc4f88a",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 622,
+            "rejected": 0,
+            "life": [
+              40,
+              31
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 21,
+            "banked": 2,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 1,
+            "dependentMana": 0,
+            "combat": 9,
+            "counteredCombat": 9,
+            "placements": {
+              "Pridemalkin": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840011,
+            "digest": "702368b27564a76cec6d222715ccc303ec2108365baf0b9f75190f3c74b0a9a1",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 626,
+            "rejected": 0,
+            "life": [
+              40,
+              22
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Ironshell Beetle",
+                "stage": "HAND",
+                "at": 553,
+                "turn": 28
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 18,
+            "banked": 17,
+            "added": 17,
+            "namedExtra": 0,
+            "unresolved": 15,
+            "dependentMana": 0,
+            "combat": 18,
+            "counteredCombat": 18,
+            "placements": {
+              "Bristly Bill, Spine Sower": 2
+            },
+            "modifierExamples": []
+          }
+        ],
+        "branches": [
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "e8ae4c97f12a7a68fcbf3c66087d970b5f97a30d8960cdaa7e049d0d9dd34054",
+            "suffix": "-59313892926210370",
+            "opening": "Duskshell Crawler",
+            "digest": "4f40e6c52e9adec677bb2ea44e62e101534c8f9d28a75b20b743cd08b8ef6f25",
+            "attempts": 60,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Duskshell Crawler"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 464,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Duskshell Crawler": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "e8ae4c97f12a7a68fcbf3c66087d970b5f97a30d8960cdaa7e049d0d9dd34054",
+            "suffix": "-59313892926210370",
+            "opening": "Quirion Beastcaller",
+            "digest": "d282a03307c616c09cdbc5ed5b61a7ef3bc26c393b63e251e6a498f451eaeda3",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 464,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "e8ae4c97f12a7a68fcbf3c66087d970b5f97a30d8960cdaa7e049d0d9dd34054",
+            "suffix": "-59313892926210370",
+            "opening": "pass",
+            "digest": "7127bc634d345d21a642044e97a1bdfec866d661af074058189c0f1534a0b196",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 464,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 248,
+            "prefixTurn": 14,
+            "prefixDigest": "06b88bc77cf703d5dd8216f0d253b7f3a03f48854b42d137978038e988550e61",
+            "suffix": "6202876710832349094",
+            "opening": "Ironshell Beetle",
+            "digest": "4d6a9b4d09a9d252468069aa83bd308edbdd1ba325659141ddb9633c8b1e9704",
+            "attempts": 60,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 284,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 4,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Ironshell Beetle": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 248,
+            "prefixTurn": 14,
+            "prefixDigest": "06b88bc77cf703d5dd8216f0d253b7f3a03f48854b42d137978038e988550e61",
+            "suffix": "6202876710832349094",
+            "opening": "Rishkar, Peema Renegade",
+            "digest": "111a40a10060583a186338ee5c0ec464d2105bfda01d45285536840c04fa355a",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 284,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 3,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 248,
+            "prefixTurn": 14,
+            "prefixDigest": "06b88bc77cf703d5dd8216f0d253b7f3a03f48854b42d137978038e988550e61",
+            "suffix": "6202876710832349094",
+            "opening": "pass",
+            "digest": "684a36e3763425cfb9936dad2ef7d7e0a92fa3d9c53aedebec454583e1bd783b",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 284,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 3,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 137,
+            "prefixTurn": 8,
+            "prefixDigest": "a119255a8fcf787439486e72dcc8eca51580cb0eda56567c805ba7625fb7101e",
+            "suffix": "1301400848473481425",
+            "opening": "Ironshell Beetle",
+            "digest": "dae394ae77c9bafe5da699b9e8a1062513730804a1605f5c001559836a86429b",
+            "attempts": 96,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 185,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Ironshell Beetle": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 137,
+            "prefixTurn": 8,
+            "prefixDigest": "a119255a8fcf787439486e72dcc8eca51580cb0eda56567c805ba7625fb7101e",
+            "suffix": "1301400848473481425",
+            "opening": "pass",
+            "digest": "2faf6daef42a45b87b82742f79ab2b35479370e070de5f8ebde43ef395119cb3",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 185,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          }
+        ],
+        "reference": [
+          {
+            "seed": 840004,
+            "digest": "3c3bdb3be5d775401370f2ae916017664d98ab39bdb05115afb452a8eb65a745",
+            "attempts": 698,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840005,
+            "digest": "8accfe793bea28141e110b27497f06c7d4783a317650d4ae04199fbbebda0d69",
+            "attempts": 669,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Duskshell Crawler"
+            ]
+          },
+          {
+            "seed": 840006,
+            "digest": "f5ba394fc9df4eb8c14987ed0fd166474e684de2ff24a57f702944ec89949ead",
+            "attempts": 777,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840007,
+            "digest": "9acf2a96784c3a5b6b6aeff2e95e233c874a57fa1c3836a814a1756da4612cb2",
+            "attempts": 690,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ]
+          },
+          {
+            "seed": 840008,
+            "digest": "be46f2e6b03b7bd4efaf7f5c2a8ac454c6d41f11ad5c0aa7c00377ecc005f16e",
+            "attempts": 731,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ]
+          },
+          {
+            "seed": 840009,
+            "digest": "ad16b106b3670c96ed5596e9f19efe3da9abf9b401adc7dbac70a7958fae079c",
+            "attempts": 674,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840010,
+            "digest": "958171465d7d8dfaeca2c394d775e8a95f9a4a9abc5180619d33a382fbc4f88a",
+            "attempts": 622,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840011,
+            "digest": "702368b27564a76cec6d222715ccc303ec2108365baf0b9f75190f3c74b0a9a1",
+            "attempts": 626,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840012,
+            "digest": "5a466fbaffc9ebb43b4014c884a6d5a09716f08c2e49ac87a7ddcc7d0d6a65b6",
+            "attempts": 432,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": []
+          }
+        ]
+      },
+      {
+        "deck": "direct",
+        "condition": "COMMANDER_BOLT",
+        "work": {
+          "broad": 5557,
+          "diagnostic": 0,
+          "branch": 432,
+          "reference": 5989,
+          "branchReplay": 1245,
+          "broadMs": 3693,
+          "discoveryMs": 8,
+          "branchMs": 394,
+          "referenceMs": 3031,
+          "branchReplayMs": 421,
+          "broadReplayMs": 179
+        },
+        "eligible": {
+          "FOCAL_CAST": 3
+        },
+        "coverage": {
+          "broad": [
+            "840007/Ironshell Beetle",
+            "840008/Ironshell Beetle"
+          ],
+          "targeted": [
+            "840005/Duskshell Crawler",
+            "840007/Ironshell Beetle",
+            "840008/Ironshell Beetle"
+          ],
+          "ordinary": [
+            "840007/Ironshell Beetle",
+            "840008/Ironshell Beetle"
+          ]
+        },
+        "broad": [
+          {
+            "seed": 840004,
+            "digest": "3c3bdb3be5d775401370f2ae916017664d98ab39bdb05115afb452a8eb65a745",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 698,
+            "rejected": 0,
+            "life": [
+              40,
+              15
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 27,
+            "banked": 4,
+            "added": 4,
+            "namedExtra": 0,
+            "unresolved": 4,
+            "dependentMana": 0,
+            "combat": 25,
+            "counteredCombat": 15,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840005,
+            "digest": "fdaf10afeaeaf27adaf00b5666a3809cb519cd4f2f7d36605cb4ec5012973026",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 675,
+            "rejected": 0,
+            "life": [
+              40,
+              16
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Duskshell Crawler",
+                "stage": "HAND",
+                "at": 190,
+                "turn": 11
+              },
+              {
+                "card": "Duskshell Crawler",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 428,
+                "turn": 21
+              }
+            ],
+            "pressure": {
+              "releasedAt": 431,
+              "castAt": 434,
+              "hitAt": 436,
+              "damage": 3,
+              "toughness": 2,
+              "fizzled": false,
+              "commanderDiedOnHit": true,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 14,
+            "banked": 5,
+            "added": 5,
+            "namedExtra": 0,
+            "unresolved": 1,
+            "dependentMana": 0,
+            "combat": 24,
+            "counteredCombat": 20,
+            "placements": {
+              "Bond Beetle": 1,
+              "Rishkar, Peema Renegade": 1,
+              "Oran-Rief Ooze": 1,
+              "Pridemalkin": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840006,
+            "digest": "f5ba394fc9df4eb8c14987ed0fd166474e684de2ff24a57f702944ec89949ead",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 777,
+            "rejected": 0,
+            "life": [
+              40,
+              24
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 42,
+            "banked": 1,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 16,
+            "counteredCombat": 6,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840007,
+            "digest": "9acf2a96784c3a5b6b6aeff2e95e233c874a57fa1c3836a814a1756da4612cb2",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 690,
+            "rejected": 0,
+            "life": [
+              40,
+              15
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Ironshell Beetle",
+                "stage": "HAND",
+                "at": 1,
+                "turn": 1
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 137,
+                "turn": 8
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "CAST",
+                "at": 214,
+                "turn": 12
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ESTABLISHED",
+                "at": 216,
+                "turn": 12
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ATTACKED",
+                "at": 313,
+                "turn": 16
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 29,
+            "banked": 1,
+            "fixedTargetPromptsAfterEstablishing": 0,
+            "added": 3,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 25,
+            "counteredCombat": 8,
+            "placements": {
+              "Ironshell Beetle": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840008,
+            "digest": "86ee9464fe98a28e3daa2ec70bfb75d4f2fefa14f1a45ad1ea9d00a376ad4731",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 745,
+            "rejected": 0,
+            "life": [
+              43,
+              21
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Ironshell Beetle",
+                "stage": "HAND",
+                "at": 208,
+                "turn": 12
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 248,
+                "turn": 14
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "CAST",
+                "at": 343,
+                "turn": 18
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ESTABLISHED",
+                "at": 345,
+                "turn": 18
+              },
+              {
+                "card": "Ironshell Beetle",
+                "stage": "ATTACKED",
+                "at": 421,
+                "turn": 20
+              }
+            ],
+            "pressure": {
+              "releasedAt": 573,
+              "castAt": 580,
+              "hitAt": 589,
+              "damage": 3,
+              "toughness": 2,
+              "fizzled": false,
+              "commanderDiedOnHit": true,
+              "returnedToCommand": true,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 56,
+            "banked": 6,
+            "fixedTargetPromptsAfterEstablishing": 1,
+            "added": 6,
+            "namedExtra": 0,
+            "unresolved": 4,
+            "dependentMana": 2,
+            "combat": 19,
+            "counteredCombat": 17,
+            "placements": {
+              "Ironshell Beetle": 1,
+              "Rishkar, Peema Renegade": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840009,
+            "digest": "442565d08d5c82c1718972158fb0e29c472e190d38ed834fdca85b7bd1842033",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 724,
+            "rejected": 0,
+            "life": [
+              40,
+              24
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": 357,
+              "castAt": 360,
+              "hitAt": 362,
+              "damage": 3,
+              "toughness": 2,
+              "fizzled": false,
+              "commanderDiedOnHit": true,
+              "returnedToCommand": true,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 37,
+            "banked": 0,
+            "added": 0,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 0,
+            "combat": 16,
+            "counteredCombat": 0,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840010,
+            "digest": "958171465d7d8dfaeca2c394d775e8a95f9a4a9abc5180619d33a382fbc4f88a",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 622,
+            "rejected": 0,
+            "life": [
+              40,
+              31
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 21,
+            "banked": 2,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 1,
+            "dependentMana": 0,
+            "combat": 9,
+            "counteredCombat": 9,
+            "placements": {
+              "Pridemalkin": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840011,
+            "digest": "702368b27564a76cec6d222715ccc303ec2108365baf0b9f75190f3c74b0a9a1",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 626,
+            "rejected": 0,
+            "life": [
+              40,
+              22
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Ironshell Beetle",
+                "stage": "HAND",
+                "at": 553,
+                "turn": 28
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 18,
+            "banked": 17,
+            "added": 17,
+            "namedExtra": 0,
+            "unresolved": 15,
+            "dependentMana": 0,
+            "combat": 18,
+            "counteredCombat": 18,
+            "placements": {
+              "Bristly Bill, Spine Sower": 2
+            },
+            "modifierExamples": []
+          }
+        ],
+        "branches": [
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "e8ae4c97f12a7a68fcbf3c66087d970b5f97a30d8960cdaa7e049d0d9dd34054",
+            "suffix": "-59313892926210370",
+            "opening": "Duskshell Crawler",
+            "digest": "4f40e6c52e9adec677bb2ea44e62e101534c8f9d28a75b20b743cd08b8ef6f25",
+            "attempts": 60,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Duskshell Crawler"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 464,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Duskshell Crawler": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "e8ae4c97f12a7a68fcbf3c66087d970b5f97a30d8960cdaa7e049d0d9dd34054",
+            "suffix": "-59313892926210370",
+            "opening": "Quirion Beastcaller",
+            "digest": "d282a03307c616c09cdbc5ed5b61a7ef3bc26c393b63e251e6a498f451eaeda3",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 464,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "e8ae4c97f12a7a68fcbf3c66087d970b5f97a30d8960cdaa7e049d0d9dd34054",
+            "suffix": "-59313892926210370",
+            "opening": "pass",
+            "digest": "7127bc634d345d21a642044e97a1bdfec866d661af074058189c0f1534a0b196",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 464,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 248,
+            "prefixTurn": 14,
+            "prefixDigest": "06b88bc77cf703d5dd8216f0d253b7f3a03f48854b42d137978038e988550e61",
+            "suffix": "6202876710832349094",
+            "opening": "Ironshell Beetle",
+            "digest": "028317658ed5bf60668e8b9cbab83ad09e45d9979c58ed64906929c0432172bd",
+            "attempts": 84,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 272,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 4,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Ironshell Beetle": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 248,
+            "prefixTurn": 14,
+            "prefixDigest": "06b88bc77cf703d5dd8216f0d253b7f3a03f48854b42d137978038e988550e61",
+            "suffix": "6202876710832349094",
+            "opening": "Rishkar, Peema Renegade",
+            "digest": "35a70b988ba089d15c384848e377ac3fde5469aeb469896612c3d6e9819c2d3b",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 272,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 3,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 248,
+            "prefixTurn": 14,
+            "prefixDigest": "06b88bc77cf703d5dd8216f0d253b7f3a03f48854b42d137978038e988550e61",
+            "suffix": "6202876710832349094",
+            "opening": "pass",
+            "digest": "a0e0d7843fd4c9d59551a1381aef519c81d6b77e0a273f9c51a3dfa4fb527d16",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 272,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 3,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 137,
+            "prefixTurn": 8,
+            "prefixDigest": "a119255a8fcf787439486e72dcc8eca51580cb0eda56567c805ba7625fb7101e",
+            "suffix": "1301400848473481425",
+            "opening": "Ironshell Beetle",
+            "digest": "c4898b271399ab4b15a8b42deccf4e72f264241ba9efac854cde0f3cf35f4293",
+            "attempts": 96,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 185,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 1,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {
+                "Ironshell Beetle": 1
+              },
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 137,
+            "prefixTurn": 8,
+            "prefixDigest": "a119255a8fcf787439486e72dcc8eca51580cb0eda56567c805ba7625fb7101e",
+            "suffix": "1301400848473481425",
+            "opening": "pass",
+            "digest": "2faf6daef42a45b87b82742f79ab2b35479370e070de5f8ebde43ef395119cb3",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 185,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          }
+        ],
+        "reference": [
+          {
+            "seed": 840004,
+            "digest": "3c3bdb3be5d775401370f2ae916017664d98ab39bdb05115afb452a8eb65a745",
+            "attempts": 698,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840005,
+            "digest": "fdaf10afeaeaf27adaf00b5666a3809cb519cd4f2f7d36605cb4ec5012973026",
+            "attempts": 675,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840006,
+            "digest": "f5ba394fc9df4eb8c14987ed0fd166474e684de2ff24a57f702944ec89949ead",
+            "attempts": 777,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840007,
+            "digest": "9acf2a96784c3a5b6b6aeff2e95e233c874a57fa1c3836a814a1756da4612cb2",
+            "attempts": 690,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ]
+          },
+          {
+            "seed": 840008,
+            "digest": "86ee9464fe98a28e3daa2ec70bfb75d4f2fefa14f1a45ad1ea9d00a376ad4731",
+            "attempts": 745,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Ironshell Beetle"
+            ]
+          },
+          {
+            "seed": 840009,
+            "digest": "442565d08d5c82c1718972158fb0e29c472e190d38ed834fdca85b7bd1842033",
+            "attempts": 724,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840010,
+            "digest": "958171465d7d8dfaeca2c394d775e8a95f9a4a9abc5180619d33a382fbc4f88a",
+            "attempts": 622,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840011,
+            "digest": "702368b27564a76cec6d222715ccc303ec2108365baf0b9f75190f3c74b0a9a1",
+            "attempts": 626,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840012,
+            "digest": "5a466fbaffc9ebb43b4014c884a6d5a09716f08c2e49ac87a7ddcc7d0d6a65b6",
+            "attempts": 432,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": []
+          }
+        ]
+      },
+      {
+        "deck": "amplification",
+        "condition": "UNOPPOSED",
+        "work": {
+          "broad": 5354,
+          "diagnostic": 0,
+          "branch": 364,
+          "reference": 5718,
+          "branchReplay": 1633,
+          "broadMs": 2323,
+          "discoveryMs": 5,
+          "branchMs": 235,
+          "referenceMs": 2077,
+          "branchReplayMs": 370,
+          "broadReplayMs": 130
+        },
+        "eligible": {
+          "FOCAL_CAST": 4
+        },
+        "coverage": {
+          "broad": [
+            "840005/Branching Evolution",
+            "840007/Hardened Scales"
+          ],
+          "targeted": [
+            "840005/Branching Evolution",
+            "840007/Hardened Scales",
+            "840008/Hardened Scales",
+            "840011/Hardened Scales"
+          ],
+          "ordinary": [
+            "840005/Branching Evolution",
+            "840007/Hardened Scales",
+            "840012/Branching Evolution",
+            "840012/Hardened Scales"
+          ]
+        },
+        "broad": [
+          {
+            "seed": 840004,
+            "digest": "39ae4d11abf7735d75deb76457d2773ae26572b1164c35163bb6888c9940cf38",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 698,
+            "rejected": 0,
+            "life": [
+              40,
+              15
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 27,
+            "banked": 4,
+            "added": 4,
+            "namedExtra": 0,
+            "unresolved": 4,
+            "dependentMana": 0,
+            "combat": 25,
+            "counteredCombat": 15,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840005,
+            "digest": "a8eb7fab0da0c7b4939cc6ba0402c5333c0a289df941b89d439c741e36337f50",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 656,
+            "rejected": 0,
+            "life": [
+              40,
+              28
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Branching Evolution",
+                "stage": "HAND",
+                "at": 190,
+                "turn": 11
+              },
+              {
+                "card": "Branching Evolution",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 428,
+                "turn": 21
+              },
+              {
+                "card": "Branching Evolution",
+                "stage": "CAST",
+                "at": 481,
+                "turn": 23
+              },
+              {
+                "card": "Branching Evolution",
+                "stage": "ESTABLISHED",
+                "at": 483,
+                "turn": 23
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 15,
+            "banked": 3,
+            "fixedTargetPromptsAfterEstablishing": 0,
+            "added": 3,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 7,
+            "combat": 12,
+            "counteredCombat": 10,
+            "placements": {
+              "Bond Beetle": 1,
+              "Rishkar, Peema Renegade": 2
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840006,
+            "digest": "b38d3928d8efd6c3f1a83725939b967a65e00373efec58b8f731f5c5b0017d4a",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 777,
+            "rejected": 0,
+            "life": [
+              40,
+              24
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 42,
+            "banked": 1,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 16,
+            "counteredCombat": 6,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840007,
+            "digest": "3e6016f3ef0263b967d27318e0fc100749168c3ce4acf5ea58c94b52824f7f18",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 649,
+            "rejected": 0,
+            "life": [
+              40,
+              36
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Hardened Scales",
+                "stage": "HAND",
+                "at": 1,
+                "turn": 1
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 21,
+                "turn": 2
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "CAST",
+                "at": 99,
+                "turn": 6
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "ESTABLISHED",
+                "at": 101,
+                "turn": 6
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 16,
+            "banked": 2,
+            "fixedTargetPromptsAfterEstablishing": 1,
+            "added": 5,
+            "namedExtra": 1,
+            "unresolved": 3,
+            "dependentMana": 0,
+            "combat": 4,
+            "counteredCombat": 3,
+            "placements": {
+              "Bond Beetle": 2
+            },
+            "modifierExamples": [
+              {
+                "objective": "PLUS_ONE_COUNTER_PLACEMENT",
+                "submission": 489,
+                "turn": 24,
+                "amount": 2,
+                "source": "Bond Beetle",
+                "sourceId": "e82",
+                "resolutionId": "e206",
+                "evidence": "RESOLUTION_INFERENCE",
+                "sourceCardHasStructuralMatch": true,
+                "nativeEffect": "AddCountersEffect",
+                "tokens": [],
+                "linkedProductionAt": null,
+                "linkedToken": null,
+                "onOpponentLossTransaction": false,
+                "placement": {
+                  "event": {
+                    "entityId": "e71",
+                    "counterType": "PLUS_ONE_PLUS_ONE",
+                    "amount": 2,
+                    "entityName": "Llanowar Elves",
+                    "firstThisTurn": true,
+                    "firstOfTypeThisTurn": true,
+                    "placedBy": "e0",
+                    "totalCount": 2
+                  },
+                  "eventIndex": 0,
+                  "recipient": {
+                    "entityId": "e71",
+                    "generation": 220
+                  },
+                  "requested": 1,
+                  "withoutStaticModifiers": 1,
+                  "modifier": {
+                    "card": "Hardened Scales",
+                    "source": {
+                      "entityId": "e32",
+                      "generation": 229
+                    },
+                    "transformation": {
+                      "type": "ADDITIVE",
+                      "delta": 1
+                    },
+                    "extra": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "seed": 840008,
+            "digest": "96309d84ef698f02ff2d983e3ad7c3e288db0eb47259bb73e2e2957f7d8171fd",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 652,
+            "rejected": 0,
+            "life": [
+              42,
+              35
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Hardened Scales",
+                "stage": "HAND",
+                "at": 208,
+                "turn": 12
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 213,
+                "turn": 12
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 33,
+            "banked": 2,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 5,
+            "counteredCombat": 3,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840009,
+            "digest": "9e55822312d3c0d8c4b1eb27f5529ad6d5e18d21f0870372c40930be7f164a61",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 674,
+            "rejected": 0,
+            "life": [
+              40,
+              36
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 33,
+            "banked": 1,
+            "added": 1,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 5,
+            "combat": 4,
+            "counteredCombat": 0,
+            "placements": {
+              "Rishkar, Peema Renegade": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840010,
+            "digest": "531b82744fc2f5c63cebc4c2a51ced3b419d66ebd76a5aab50722694407cf742",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 622,
+            "rejected": 0,
+            "life": [
+              40,
+              31
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 21,
+            "banked": 2,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 1,
+            "dependentMana": 0,
+            "combat": 9,
+            "counteredCombat": 9,
+            "placements": {
+              "Pridemalkin": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840011,
+            "digest": "529e814aac114bd7f889154ba36d297a3731fad43d59055ef71b512bd5184e98",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 626,
+            "rejected": 0,
+            "life": [
+              40,
+              21
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Hardened Scales",
+                "stage": "HAND",
+                "at": 553,
+                "turn": 28
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 607,
+                "turn": 30
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 18,
+            "banked": 17,
+            "added": 17,
+            "namedExtra": 0,
+            "unresolved": 15,
+            "dependentMana": 0,
+            "combat": 19,
+            "counteredCombat": 19,
+            "placements": {
+              "Bristly Bill, Spine Sower": 2
+            },
+            "modifierExamples": []
+          }
+        ],
+        "branches": [
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "5304f91e31626323d38d641b5fd4efd229d7ebe3f9145b0ba247476ac66281cf",
+            "suffix": "6202876710832349094",
+            "opening": "Branching Evolution",
+            "digest": "44c3cdeee953da32dae69051499fd79a4c2c425f02617f2c11462c78595cfd4d",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Branching Evolution"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 452,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 3,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "5304f91e31626323d38d641b5fd4efd229d7ebe3f9145b0ba247476ac66281cf",
+            "suffix": "6202876710832349094",
+            "opening": "Quirion Beastcaller",
+            "digest": "1d73c9038c037c109d996c1cf47ef1d839a297eb373f3e57e91700c6df6095f3",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 452,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "5304f91e31626323d38d641b5fd4efd229d7ebe3f9145b0ba247476ac66281cf",
+            "suffix": "6202876710832349094",
+            "opening": "pass",
+            "digest": "2ba13d0c91e3e85f8c5aa43d93c663a75bb146ff1ae06304172162d3a093a6c5",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 452,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 213,
+            "prefixTurn": 12,
+            "prefixDigest": "4c967b6c561b474aadcf01beaf21eb491e7efe9e4f03967729acd5db5113d22b",
+            "suffix": "1301400848473481425",
+            "opening": "Hardened Scales",
+            "digest": "9f95c45dd200342a0d85dbcfe5f60b5b726d75aa7ff7401b3313a6ac7b1d153a",
+            "attempts": 72,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 249,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 4,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 213,
+            "prefixTurn": 12,
+            "prefixDigest": "4c967b6c561b474aadcf01beaf21eb491e7efe9e4f03967729acd5db5113d22b",
+            "suffix": "1301400848473481425",
+            "opening": "pass",
+            "digest": "e0d22c695b93366799069e54048a08367b380cc24d702295f00b0ae507d7d9fc",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 249,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 21,
+            "prefixTurn": 2,
+            "prefixDigest": "ccc10d19963f1da4a006c5b0219f2cac2c120bb40d0a4f753a2fcdda22f35de9",
+            "suffix": "-4740828616266919096",
+            "opening": "Hardened Scales",
+            "digest": "5448628edca0427e5d157a6903c9d1f593532de4cb0931d35ebe162c3b331f56",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 45,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 1,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 21,
+            "prefixTurn": 2,
+            "prefixDigest": "ccc10d19963f1da4a006c5b0219f2cac2c120bb40d0a4f753a2fcdda22f35de9",
+            "suffix": "-4740828616266919096",
+            "opening": "Llanowar Elves",
+            "digest": "e2c2b187f3a45fb0b1f148f06292fb5857cf8624a985a2311c427bb975a9dc32",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 45,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 1,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 21,
+            "prefixTurn": 2,
+            "prefixDigest": "ccc10d19963f1da4a006c5b0219f2cac2c120bb40d0a4f753a2fcdda22f35de9",
+            "suffix": "-4740828616266919096",
+            "opening": "pass",
+            "digest": "badff199aa317cf0928e8e6e4125d6078a98a6f462c7c5cc1ce1c304241e9310",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 45,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840011,
+            "family": "FOCAL_CAST",
+            "prefix": 607,
+            "prefixTurn": 30,
+            "prefixDigest": "56925f254e66b2b988640794a422a315a7dfd9c159a948aa1283df6aafb0ab01",
+            "suffix": "-8106187269387553227",
+            "opening": "Hardened Scales",
+            "digest": "95b99e6c3949e289166ce2acf6da67e81820d1866727735d6e10800f91629334",
+            "attempts": 21,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 626,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 1,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 9,
+              "counteredCombat": 9,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840011,
+            "family": "FOCAL_CAST",
+            "prefix": 607,
+            "prefixTurn": 30,
+            "prefixDigest": "56925f254e66b2b988640794a422a315a7dfd9c159a948aa1283df6aafb0ab01",
+            "suffix": "-8106187269387553227",
+            "opening": "pass",
+            "digest": "529e814aac114bd7f889154ba36d297a3731fad43d59055ef71b512bd5184e98",
+            "attempts": 19,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 626,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 10,
+              "counteredCombat": 10,
+              "placements": {},
+              "modifierExamples": []
+            }
+          }
+        ],
+        "reference": [
+          {
+            "seed": 840004,
+            "digest": "39ae4d11abf7735d75deb76457d2773ae26572b1164c35163bb6888c9940cf38",
+            "attempts": 698,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840005,
+            "digest": "a8eb7fab0da0c7b4939cc6ba0402c5333c0a289df941b89d439c741e36337f50",
+            "attempts": 656,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Branching Evolution"
+            ]
+          },
+          {
+            "seed": 840006,
+            "digest": "b38d3928d8efd6c3f1a83725939b967a65e00373efec58b8f731f5c5b0017d4a",
+            "attempts": 777,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840007,
+            "digest": "3e6016f3ef0263b967d27318e0fc100749168c3ce4acf5ea58c94b52824f7f18",
+            "attempts": 649,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ]
+          },
+          {
+            "seed": 840008,
+            "digest": "96309d84ef698f02ff2d983e3ad7c3e288db0eb47259bb73e2e2957f7d8171fd",
+            "attempts": 652,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840009,
+            "digest": "9e55822312d3c0d8c4b1eb27f5529ad6d5e18d21f0870372c40930be7f164a61",
+            "attempts": 674,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840010,
+            "digest": "531b82744fc2f5c63cebc4c2a51ced3b419d66ebd76a5aab50722694407cf742",
+            "attempts": 622,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840011,
+            "digest": "529e814aac114bd7f889154ba36d297a3731fad43d59055ef71b512bd5184e98",
+            "attempts": 626,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840012,
+            "digest": "f654e685a1accdf3756f02d15c7567dfb8dafbd41a2b50ed4c4e3c4b36980157",
+            "attempts": 364,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Hardened Scales",
+              "Branching Evolution"
+            ]
+          }
+        ]
+      },
+      {
+        "deck": "amplification",
+        "condition": "COMMANDER_BOLT",
+        "work": {
+          "broad": 5423,
+          "diagnostic": 0,
+          "branch": 364,
+          "reference": 5787,
+          "branchReplay": 1633,
+          "broadMs": 2109,
+          "discoveryMs": 3,
+          "branchMs": 228,
+          "referenceMs": 2152,
+          "branchReplayMs": 409,
+          "broadReplayMs": 132
+        },
+        "eligible": {
+          "FOCAL_CAST": 4
+        },
+        "coverage": {
+          "broad": [
+            "840007/Hardened Scales"
+          ],
+          "targeted": [
+            "840005/Branching Evolution",
+            "840007/Hardened Scales",
+            "840008/Hardened Scales",
+            "840011/Hardened Scales"
+          ],
+          "ordinary": [
+            "840007/Hardened Scales",
+            "840012/Branching Evolution",
+            "840012/Hardened Scales"
+          ]
+        },
+        "broad": [
+          {
+            "seed": 840004,
+            "digest": "39ae4d11abf7735d75deb76457d2773ae26572b1164c35163bb6888c9940cf38",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 698,
+            "rejected": 0,
+            "life": [
+              40,
+              15
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 27,
+            "banked": 4,
+            "added": 4,
+            "namedExtra": 0,
+            "unresolved": 4,
+            "dependentMana": 0,
+            "combat": 25,
+            "counteredCombat": 15,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840005,
+            "digest": "46b15d0e9b09ffe4b20b92752fb0aed66aae72a23a96eb4a5e5b00c088a6ae15",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 675,
+            "rejected": 0,
+            "life": [
+              40,
+              16
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Branching Evolution",
+                "stage": "HAND",
+                "at": 190,
+                "turn": 11
+              },
+              {
+                "card": "Branching Evolution",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 428,
+                "turn": 21
+              }
+            ],
+            "pressure": {
+              "releasedAt": 431,
+              "castAt": 434,
+              "hitAt": 436,
+              "damage": 3,
+              "toughness": 2,
+              "fizzled": false,
+              "commanderDiedOnHit": true,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 14,
+            "banked": 5,
+            "added": 5,
+            "namedExtra": 0,
+            "unresolved": 1,
+            "dependentMana": 0,
+            "combat": 24,
+            "counteredCombat": 20,
+            "placements": {
+              "Bond Beetle": 1,
+              "Rishkar, Peema Renegade": 1,
+              "Oran-Rief Ooze": 1,
+              "Pridemalkin": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840006,
+            "digest": "b38d3928d8efd6c3f1a83725939b967a65e00373efec58b8f731f5c5b0017d4a",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 777,
+            "rejected": 0,
+            "life": [
+              40,
+              24
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 42,
+            "banked": 1,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 16,
+            "counteredCombat": 6,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840007,
+            "digest": "3e6016f3ef0263b967d27318e0fc100749168c3ce4acf5ea58c94b52824f7f18",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 649,
+            "rejected": 0,
+            "life": [
+              40,
+              36
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Hardened Scales",
+                "stage": "HAND",
+                "at": 1,
+                "turn": 1
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 21,
+                "turn": 2
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "CAST",
+                "at": 99,
+                "turn": 6
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "ESTABLISHED",
+                "at": 101,
+                "turn": 6
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 16,
+            "banked": 2,
+            "fixedTargetPromptsAfterEstablishing": 1,
+            "added": 5,
+            "namedExtra": 1,
+            "unresolved": 3,
+            "dependentMana": 0,
+            "combat": 4,
+            "counteredCombat": 3,
+            "placements": {
+              "Bond Beetle": 2
+            },
+            "modifierExamples": [
+              {
+                "objective": "PLUS_ONE_COUNTER_PLACEMENT",
+                "submission": 489,
+                "turn": 24,
+                "amount": 2,
+                "source": "Bond Beetle",
+                "sourceId": "e82",
+                "resolutionId": "e206",
+                "evidence": "RESOLUTION_INFERENCE",
+                "sourceCardHasStructuralMatch": true,
+                "nativeEffect": "AddCountersEffect",
+                "tokens": [],
+                "linkedProductionAt": null,
+                "linkedToken": null,
+                "onOpponentLossTransaction": false,
+                "placement": {
+                  "event": {
+                    "entityId": "e71",
+                    "counterType": "PLUS_ONE_PLUS_ONE",
+                    "amount": 2,
+                    "entityName": "Llanowar Elves",
+                    "firstThisTurn": true,
+                    "firstOfTypeThisTurn": true,
+                    "placedBy": "e0",
+                    "totalCount": 2
+                  },
+                  "eventIndex": 0,
+                  "recipient": {
+                    "entityId": "e71",
+                    "generation": 220
+                  },
+                  "requested": 1,
+                  "withoutStaticModifiers": 1,
+                  "modifier": {
+                    "card": "Hardened Scales",
+                    "source": {
+                      "entityId": "e32",
+                      "generation": 229
+                    },
+                    "transformation": {
+                      "type": "ADDITIVE",
+                      "delta": 1
+                    },
+                    "extra": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "seed": 840008,
+            "digest": "96309d84ef698f02ff2d983e3ad7c3e288db0eb47259bb73e2e2957f7d8171fd",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 652,
+            "rejected": 0,
+            "life": [
+              42,
+              35
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Hardened Scales",
+                "stage": "HAND",
+                "at": 208,
+                "turn": 12
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 213,
+                "turn": 12
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 33,
+            "banked": 2,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 2,
+            "dependentMana": 0,
+            "combat": 5,
+            "counteredCombat": 3,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840009,
+            "digest": "a779fa2e5d010a9db4c70e2df779990c6338566518d5c78e06a9ace927220a5c",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 724,
+            "rejected": 0,
+            "life": [
+              40,
+              24
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": 357,
+              "castAt": 360,
+              "hitAt": 362,
+              "damage": 3,
+              "toughness": 2,
+              "fizzled": false,
+              "commanderDiedOnHit": true,
+              "returnedToCommand": true,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 37,
+            "banked": 0,
+            "added": 0,
+            "namedExtra": 0,
+            "unresolved": 0,
+            "dependentMana": 0,
+            "combat": 16,
+            "counteredCombat": 0,
+            "placements": {},
+            "modifierExamples": []
+          },
+          {
+            "seed": 840010,
+            "digest": "531b82744fc2f5c63cebc4c2a51ced3b419d66ebd76a5aab50722694407cf742",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 622,
+            "rejected": 0,
+            "life": [
+              40,
+              31
+            ],
+            "loss": {},
+            "milestones": [],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 21,
+            "banked": 2,
+            "added": 2,
+            "namedExtra": 0,
+            "unresolved": 1,
+            "dependentMana": 0,
+            "combat": 9,
+            "counteredCombat": 9,
+            "placements": {
+              "Pridemalkin": 1
+            },
+            "modifierExamples": []
+          },
+          {
+            "seed": 840011,
+            "digest": "529e814aac114bd7f889154ba36d297a3731fad43d59055ef71b512bd5184e98",
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "attempts": 626,
+            "rejected": 0,
+            "life": [
+              40,
+              21
+            ],
+            "loss": {},
+            "milestones": [
+              {
+                "card": "Hardened Scales",
+                "stage": "HAND",
+                "at": 553,
+                "turn": 28
+              },
+              {
+                "card": "Hardened Scales",
+                "stage": "PLAIN_CAST_OFFER",
+                "at": 607,
+                "turn": 30
+              }
+            ],
+            "pressure": {
+              "releasedAt": null,
+              "castAt": null,
+              "hitAt": null,
+              "damage": null,
+              "toughness": null,
+              "fizzled": false,
+              "commanderDiedOnHit": false,
+              "returnedToCommand": false,
+              "commandCastsAfterHit": [],
+              "earlierActivationResolvedAfterHit": false
+            },
+            "manaSpent": 18,
+            "banked": 17,
+            "added": 17,
+            "namedExtra": 0,
+            "unresolved": 15,
+            "dependentMana": 0,
+            "combat": 19,
+            "counteredCombat": 19,
+            "placements": {
+              "Bristly Bill, Spine Sower": 2
+            },
+            "modifierExamples": []
+          }
+        ],
+        "branches": [
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "5304f91e31626323d38d641b5fd4efd229d7ebe3f9145b0ba247476ac66281cf",
+            "suffix": "6202876710832349094",
+            "opening": "Branching Evolution",
+            "digest": "44c3cdeee953da32dae69051499fd79a4c2c425f02617f2c11462c78595cfd4d",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Branching Evolution"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 452,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 3,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "5304f91e31626323d38d641b5fd4efd229d7ebe3f9145b0ba247476ac66281cf",
+            "suffix": "6202876710832349094",
+            "opening": "Quirion Beastcaller",
+            "digest": "1d73c9038c037c109d996c1cf47ef1d839a297eb373f3e57e91700c6df6095f3",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 452,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 2,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840005,
+            "family": "FOCAL_CAST",
+            "prefix": 428,
+            "prefixTurn": 21,
+            "prefixDigest": "5304f91e31626323d38d641b5fd4efd229d7ebe3f9145b0ba247476ac66281cf",
+            "suffix": "6202876710832349094",
+            "opening": "pass",
+            "digest": "2ba13d0c91e3e85f8c5aa43d93c663a75bb146ff1ae06304172162d3a093a6c5",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 452,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 3,
+              "counteredCombat": 3,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 213,
+            "prefixTurn": 12,
+            "prefixDigest": "4c967b6c561b474aadcf01beaf21eb491e7efe9e4f03967729acd5db5113d22b",
+            "suffix": "1301400848473481425",
+            "opening": "Hardened Scales",
+            "digest": "9f95c45dd200342a0d85dbcfe5f60b5b726d75aa7ff7401b3313a6ac7b1d153a",
+            "attempts": 72,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 249,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 4,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840008,
+            "family": "FOCAL_CAST",
+            "prefix": 213,
+            "prefixTurn": 12,
+            "prefixDigest": "4c967b6c561b474aadcf01beaf21eb491e7efe9e4f03967729acd5db5113d22b",
+            "suffix": "1301400848473481425",
+            "opening": "pass",
+            "digest": "e0d22c695b93366799069e54048a08367b380cc24d702295f00b0ae507d7d9fc",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 249,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 21,
+            "prefixTurn": 2,
+            "prefixDigest": "ccc10d19963f1da4a006c5b0219f2cac2c120bb40d0a4f753a2fcdda22f35de9",
+            "suffix": "-4740828616266919096",
+            "opening": "Hardened Scales",
+            "digest": "5448628edca0427e5d157a6903c9d1f593532de4cb0931d35ebe162c3b331f56",
+            "attempts": 48,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 45,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 1,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 21,
+            "prefixTurn": 2,
+            "prefixDigest": "ccc10d19963f1da4a006c5b0219f2cac2c120bb40d0a4f753a2fcdda22f35de9",
+            "suffix": "-4740828616266919096",
+            "opening": "Llanowar Elves",
+            "digest": "e2c2b187f3a45fb0b1f148f06292fb5857cf8624a985a2311c427bb975a9dc32",
+            "attempts": 36,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 45,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 1,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840007,
+            "family": "FOCAL_CAST",
+            "prefix": 21,
+            "prefixTurn": 2,
+            "prefixDigest": "ccc10d19963f1da4a006c5b0219f2cac2c120bb40d0a4f753a2fcdda22f35de9",
+            "suffix": "-4740828616266919096",
+            "opening": "pass",
+            "digest": "badff199aa317cf0928e8e6e4125d6078a98a6f462c7c5cc1ce1c304241e9310",
+            "attempts": 24,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 45,
+              "siblings": 3,
+              "offered": 3,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 0,
+              "counteredCombat": 0,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840011,
+            "family": "FOCAL_CAST",
+            "prefix": 607,
+            "prefixTurn": 30,
+            "prefixDigest": "56925f254e66b2b988640794a422a315a7dfd9c159a948aa1283df6aafb0ab01",
+            "suffix": "-8106187269387553227",
+            "opening": "Hardened Scales",
+            "digest": "95b99e6c3949e289166ce2acf6da67e81820d1866727735d6e10800f91629334",
+            "attempts": 21,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ],
+            "rejects": [],
+            "window": {
+              "through": 626,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 1,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 9,
+              "counteredCombat": 9,
+              "placements": {},
+              "modifierExamples": []
+            }
+          },
+          {
+            "seed": 840011,
+            "family": "FOCAL_CAST",
+            "prefix": 607,
+            "prefixTurn": 30,
+            "prefixDigest": "56925f254e66b2b988640794a422a315a7dfd9c159a948aa1283df6aafb0ab01",
+            "suffix": "-8106187269387553227",
+            "opening": "pass",
+            "digest": "529e814aac114bd7f889154ba36d297a3731fad43d59055ef71b512bd5184e98",
+            "attempts": 19,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [],
+            "rejects": [],
+            "window": {
+              "through": 626,
+              "siblings": 2,
+              "offered": 2,
+              "manaSpent": 0,
+              "terminal": {},
+              "added": 0,
+              "namedExtra": 0,
+              "unresolved": 0,
+              "dependentMana": 0,
+              "combat": 10,
+              "counteredCombat": 10,
+              "placements": {},
+              "modifierExamples": []
+            }
+          }
+        ],
+        "reference": [
+          {
+            "seed": 840004,
+            "digest": "39ae4d11abf7735d75deb76457d2773ae26572b1164c35163bb6888c9940cf38",
+            "attempts": 698,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840005,
+            "digest": "46b15d0e9b09ffe4b20b92752fb0aed66aae72a23a96eb4a5e5b00c088a6ae15",
+            "attempts": 675,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840006,
+            "digest": "b38d3928d8efd6c3f1a83725939b967a65e00373efec58b8f731f5c5b0017d4a",
+            "attempts": 777,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840007,
+            "digest": "3e6016f3ef0263b967d27318e0fc100749168c3ce4acf5ea58c94b52824f7f18",
+            "attempts": 649,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": [
+              "Hardened Scales"
+            ]
+          },
+          {
+            "seed": 840008,
+            "digest": "96309d84ef698f02ff2d983e3ad7c3e288db0eb47259bb73e2e2957f7d8171fd",
+            "attempts": 652,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840009,
+            "digest": "a779fa2e5d010a9db4c70e2df779990c6338566518d5c78e06a9ace927220a5c",
+            "attempts": 724,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840010,
+            "digest": "531b82744fc2f5c63cebc4c2a51ced3b419d66ebd76a5aab50722694407cf742",
+            "attempts": 622,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840011,
+            "digest": "529e814aac114bd7f889154ba36d297a3731fad43d59055ef71b512bd5184e98",
+            "attempts": 626,
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "established": []
+          },
+          {
+            "seed": 840012,
+            "digest": "f654e685a1accdf3756f02d15c7567dfb8dafbd41a2b50ed4c4e3c4b36980157",
+            "attempts": 364,
+            "stop": "DECISION_CHECKPOINT",
+            "reason": null,
+            "established": [
+              "Hardened Scales",
+              "Branching Evolution"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
