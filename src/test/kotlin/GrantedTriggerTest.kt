@@ -6,7 +6,6 @@ import com.wingedsheep.sdk.scripting.filters.unified.GroupFilter
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import java.nio.file.*
-import java.security.MessageDigest
 import kotlinx.serialization.json.*
 
 class GrantedTriggerTest : FunSpec({
@@ -15,12 +14,11 @@ class GrantedTriggerTest : FunSpec({
     fun extract(name: String)=PathwayExtractor().extract(listOf(card(name)))
     fun grant(name: String)=extract(name).actions.flatMap { it.grantedTriggers }.single()
     test("frozen six-card requirements retain printing identities and exact native source hashes") {
-        val root=Path.of(System.getProperty("assistant.projectRoot"));val engine=root.parent.resolve("argentum-engine")
-        val cases=Json.parseToJsonElement(Files.readString(root.resolve("src/test/resources/regression/granted-trigger-sources.json"))).jsonObject.getValue("cases").jsonArray
+        val receipt=Json.parseToJsonElement(Files.readString(TestFiles.fixture("regression/granted-trigger-sources.json"))).jsonObject
+        val cases=receipt.getValue("cases").jsonArray
         cases.map { it.jsonObject.getValue("printingId") }.distinct().size shouldBe 6
         for(c in cases.map { it.jsonObject }) {
-            val bytes=Files.readString(engine.resolve(c.getValue("nativePath").jsonPrimitive.content)).replace("\r\n","\n").toByteArray()
-            MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) } shouldBe c.getValue("nativeLfSha256").jsonPrimitive.content
+            TestFiles.verifyHistoricalNativeSource(receipt, c)
         }
     }
     test("three creature Auras and the native Equipment back face retain separate source roles") {

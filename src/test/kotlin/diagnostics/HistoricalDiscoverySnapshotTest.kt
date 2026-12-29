@@ -77,4 +77,31 @@ class HistoricalDiscoverySnapshotTest : FunSpec({
             discoverySnapshot(withResult(raw,JsonObject(result + ("verdict" to JsonPrimitive("FUTURE_VERDICT")))))
         }
     }
+
+    test("offline benchmark keeps historical action bindings without decoding discarded SDK types") {
+        val raw = snapshot()
+        val revision = raw.getValue("argentumCommit").jsonPrimitive.content
+        val result = discoverySnapshot(raw).report.results.single()
+        val review = ReviewedBenchmark("wire-control", revision, "Bounded serialization control", "2026-12-28",
+            listOf(ReviewCase("orchard", result.card, "", result.face, result.abilityPath, "EXACT", result.branch,
+                result.operation, mechanicalVerdict(result), policyVerdict(result), result.contributionClassification,
+                result.costOrEffect, "CONFIRMED", emptyList(), emptyMap(), "Recorded negative control", emptyList())))
+        val file = Files.createTempFile("historical-benchmark-", ".json")
+        val reviewFile = Files.createTempFile("historical-review-", ".json")
+        try {
+            Files.writeString(file, raw.toString())
+            Files.writeString(reviewFile, reportJson.encodeToString(ReviewedBenchmark.serializer(), review))
+            val output = mutableListOf<String>()
+            runCli(arrayOf("audit", "benchmark", "--snapshot", file.toString(), "--benchmark", reviewFile.toString(), "--json"),
+                { error("Historical benchmark must not load the current catalog") }, output::add) shouldBe 0
+            val report = reportJson.decodeFromString<BenchmarkReport>(output.single())
+            report.discoveryArgentumCommit shouldBe revision
+            report.cases.single().mappingStatus shouldBe "UNIQUE_PATHWAY"
+            report.cases.single().issues shouldBe emptyList()
+            Files.readString(file) shouldBe raw.toString()
+        } finally {
+            Files.deleteIfExists(file)
+            Files.deleteIfExists(reviewFile)
+        }
+    }
 })

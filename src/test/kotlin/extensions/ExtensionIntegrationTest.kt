@@ -30,8 +30,9 @@ class ExtensionIntegrationTest : FunSpec({
             c.colorIdentityOverride!!.map { it.symbol.toString() }.sorted() shouldBe source.getValue("color_identity").jsonArray.map { it.jsonPrimitive.content }.sorted()
             (DeckFormat.COMMANDER in c.legalFormats) shouldBe true
             source.getValue("legalities").jsonObject.getValue("commander").jsonPrimitive.content shouldBe "legal"
-            CardValidator.validate(c).filter { it.severity==LintSeverity.ERROR } shouldBe emptyList()
-            catalog.card(c.name)?.oracleId shouldBe c.oracleId
+            val native = checkNotNull(catalog.card(c.name))
+            CardValidator.validate(native).filter { it.severity==LintSeverity.ERROR } shouldBe emptyList()
+            native.oracleId shouldBe c.oracleId
             catalog.provenance(c.name).origin shouldBe "UPSTREAM_ARGENTUM"
         }
     }

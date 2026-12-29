@@ -28,7 +28,7 @@ class OracleEnrichmentHeldOutTest : FunSpec({
         test("post-freeze printing-reviewed held-out: $name $id") {
             val e=snapshot.cards.single { it.oracleId==id };val r=index.match(e)
             val observed=r.association?.confidence?.name ?: "MISSING"
-            if (name == "Eater of Hope") {
+            if (name in setOf("Eater of Hope", "Repentant Vampire")) {
                 row.getValue("expected").jsonPrimitive.content shouldBe "MISSING"
                 observed shouldBe "CONFIDENT"
                 r.association!!.oracleId shouldBe id

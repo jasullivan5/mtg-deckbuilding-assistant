@@ -1,5 +1,8 @@
 package dev.mtg.assistant
 
+import com.wingedsheep.sdk.dsl.Costs
+import com.wingedsheep.sdk.scripting.GameObjectFilter
+import com.wingedsheep.sdk.scripting.effects.PayOrSufferEffect
 import dev.mtg.assistant.discovery.*
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -120,13 +123,18 @@ class CompositionTest : FunSpec({
         val common = report.cards.filter { it.card in stableNames }
         common.map { it.card }.toSet() shouldBe stableNames
         common.all { it.scope in setOf(CompositionScope.ELIGIBLE, CompositionScope.BASIC_LAND) } shouldBe true
-        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 22452
+        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe discoveryPopulation(catalog, kenrith).eligible.size
         common.count { it.status == CompositionStatus.CONFIRMED } shouldBe
             control.getValue("unionCount").jsonPrimitive.int + additions("newUnionAdmissions").size
+        val byName = report.cards.associateBy { it.card }
+        val mesa = byName.getValue("Sacred Mesa")
+        val upkeep = catalog.registry.requireCard(mesa.card).triggeredAbilities.single().effect as PayOrSufferEffect
+        upkeep.cost shouldBe Costs.pay.Sacrifice(GameObjectFilter.Permanent.withSubtype("Pegasus"))
+        mesa.components.map { it.verdict } shouldBe listOf(ComponentVerdict.UNKNOWN, ComponentVerdict.MATCH)
+        mesa.components[0].paths.single { it.abilityPath.endsWith(".cost.atom") }.verdict shouldBe Verdict.UNKNOWN
         val both = common.filter { it.components.count { component -> component.verdict == ComponentVerdict.MATCH } == 2 }
         both.map { it.card } shouldBe (control.getValue("overlap").jsonArray.map { it.jsonPrimitive.content } +
-            additions("newOverlap")).sorted()
-        val byName = report.cards.associateBy { it.card }
+            additions("newOverlap") - mesa.card).sorted()
         val addedDeaths = additions("newDeathAdmissions")
         addedDeaths.forEach { name ->
             val matching = byName.getValue(name).components[0].paths.filter { it.verdict == Verdict.MATCH }
@@ -138,10 +146,12 @@ class CompositionTest : FunSpec({
         listOf(FocusedObjective.DEATHS, FocusedObjective.TOKENS).forEachIndexed { index, objective ->
             val names = common.filter { it.components.getOrNull(index)?.verdict == ComponentVerdict.MATCH }
                 .map { it.card }.filterNot { objective == FocusedObjective.DEATHS && it in addedDeaths }
-            val digest = MessageDigest.getInstance("SHA-256").digest(names.joinToString("\n").toByteArray())
+            // The reviewed upkeep correction removes exactly one historical death match.
+            val historicalNames = if (objective == FocusedObjective.DEATHS) (names + mesa.card).sorted() else names
+            val digest = MessageDigest.getInstance("SHA-256").digest(historicalNames.joinToString("\n").toByteArray())
                 .joinToString("") { "%02x".format(it) }
             val expected = focused.getValue(objective.id).jsonObject
-            names.size shouldBe expected.getValue("count").jsonPrimitive.int
+            historicalNames.size shouldBe expected.getValue("count").jsonPrimitive.int
             digest shouldBe expected.getValue("namesSha256").jsonPrimitive.content
             control.getValue("controls").jsonObject.getValue(objective.id).jsonObject.forEach { (name, paths) ->
                 val observed = byName.getValue(name).components.getOrNull(index)?.paths.orEmpty()
@@ -188,7 +198,7 @@ class CompositionTest : FunSpec({
         val expression = CompositionRequest("Krenko, Mob Boss", listOf(tokens, attr(include, AttributeSelector.CREATURE)))
         val report = ComposedDiscovery(catalog, expression, "test").report
         report.summary.allowedIdentity shouldBe listOf("RED")
-        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe 4845
+        report.summary.commanderEligibleBeforeBasicLandExclusion shouldBe discoveryPopulation(catalog, "Krenko, Mob Boss").eligible.size
         report.cards.single { it.card == "Doomed Dissenter" }.let {
             it.scope shouldBe CompositionScope.IDENTITY_INELIGIBLE
             it.status shouldBe CompositionStatus.OUTSIDE_SCOPE

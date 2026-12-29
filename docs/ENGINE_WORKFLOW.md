@@ -42,4 +42,8 @@ Generated engine-build.properties is packaged in the application. Reports and na
 
 Historical source, benchmark, eligibility and assurance records retain their original revisions. engine-evidence.properties permits documented equivalence only when all tracked engine content except root guidance and GitHub workflow configuration is identical. Mechanical changes cannot inherit old execution claims. Definition/source hashes, effective eligibility bindings, provisional qualification and open concerns remain guarded. New engine compatibility does not independently qualify a card.
 
+For historical native source hashes, read each path from the engine revision named by the receipt and normalize line endings to LF before hashing. Use the recorded application and engine pair for execution replay or catalog-dependent analysis. `audit diff` and `audit benchmark --snapshot` can inspect archived discovery decisions offline. The benchmark uses recorded pathway and action bindings, and the original snapshot retains opaque native payloads.
+
+Refresh the current verification associations with `research baseline --oracle-cards <retained-snapshot> --output <new-associations.json.gz>` when the native physical inventory changes. Use the same Oracle snapshot and validate the unchanged source identities, legalities, and population policy before replacing the current association resource. The archived global baseline and historical execution receipts retain their original bindings.
+
 The cleanup export holds obsolete transition instructions and receipts; they are not active dependency selectors. See [repository layout](REPOSITORY_LAYOUT.md).

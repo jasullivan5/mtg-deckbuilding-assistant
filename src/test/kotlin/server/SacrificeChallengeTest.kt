@@ -17,7 +17,7 @@ class SacrificeChallengeTest:FunSpec({
         findings.getValue("generation-guard").result shouldBe "EXECUTION_DEPENDENT"
         findings.getValue("owner-replacement").result shouldBe "EXECUTION_DEPENDENT"
         report.reviews.size shouldBe 5
-        report.reviews.filter { it.definitionSha256 == null }.map { it.scope.card } shouldBe listOf("Augur of Skulls")
+        report.reviews.single { it.scope.card == "Augur of Skulls" }.definitionSha256.isNullOrBlank() shouldBe false
         report.reviews.single { it.scope.card=="Caustic Caterpillar" }.scope.heldOut shouldBe true
         report.reviewStatus shouldBe "PENDING_SEPARATE_REVIEW_NOT_INDEPENDENTLY_QUALIFIED"
     }

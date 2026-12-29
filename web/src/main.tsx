@@ -92,9 +92,14 @@ export function App() {
       .catch(() => setError('Cannot connect to the local application. Check its terminal and reload this page.'));
   }, []);
 
-  const filtered = useMemo(() => run?.cards.filter(c => inCategory(c, category) &&
-    c.card.toLocaleLowerCase().includes(name.toLocaleLowerCase()) &&
-    (mechanic === 'ALL' || c.mechanics?.includes(mechanic))) ?? [], [run, category, name, mechanic]);
+  const filtered = useMemo(() => {
+    const query = name.trim().toLocaleLowerCase();
+    const matches = run?.cards.filter(c => inCategory(c, category) &&
+      c.card.toLocaleLowerCase().includes(query) &&
+      (mechanic === 'ALL' || c.mechanics?.includes(mechanic))) ?? [];
+    const exact = matches.findIndex(c => c.card.toLocaleLowerCase() === query);
+    return exact > 0 ? [matches[exact], ...matches.slice(0, exact), ...matches.slice(exact + 1)] : matches;
+  }, [run, category, name, mechanic]);
   const visible = filtered.slice(page * pageSize, (page + 1) * pageSize);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const visibleIds = visible.map(c => c.index).join(',');
@@ -245,7 +250,7 @@ export function App() {
         <div className="workspace">
           <section aria-label="Discovery results">
             <h2>Explore cards</h2>
-            <div className="filters"><label>Card name<input value={name} onChange={e => { setName(e.target.value); setPage(0); }}/></label>
+            <div className="filters"><label>Card name<input value={name} onChange={e => { setName(e.target.value); setSelected(null); setPage(0); }}/></label>
               <label>Mechanic<select value={mechanic} onChange={e => { setMechanic(e.target.value); setPage(0); }}>
                 <option value="ALL">All mechanics</option>{mechanics.map(m => <option key={m}>{m}</option>)}
               </select></label></div>

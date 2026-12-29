@@ -4,6 +4,7 @@ import com.wingedsheep.sdk.core.*
 import com.wingedsheep.sdk.model.CardDefinition
 import com.wingedsheep.sdk.scripting.AbilityCost
 import com.wingedsheep.sdk.scripting.EventPattern
+import com.wingedsheep.sdk.scripting.targets.TargetObject
 import com.wingedsheep.sdk.tooling.CardExporter
 import com.wingedsheep.engine.core.ActivateAbility
 import com.wingedsheep.engine.state.components.player.ManaPoolComponent
@@ -27,7 +28,7 @@ import java.time.Instant
         "The eight original checks are unchanged. Target presence is not target legality; activation cost role is not correct mana quantity or activation window.",
         "Current-source printing mismatch may contradict the original identity check even when the global audit confidently associates the physical Oracle identity. That is a method binding limit, not automatically a mistranslation.",
         "The nominal owner-graveyard fact does not execute replacements or foreign ownership. Object-generation protection is execution-only.",
-        "Augur of Skulls and Qasali Pridemage remain missing definitions, not newly integrated cards. Non-sacrifice search, discard and destruction results are outside the reviewed scope."))
+        "The payment harness covers a single activation with no target or a single object target. Non-sacrifice search, discard and destruction results are outside the reviewed scope."))
 
 /** Bounded challenge of the unchanged method. Mutants exist only in a private, restored registry. */
 internal object SacrificeChallenge {
@@ -80,7 +81,11 @@ internal object SacrificeChallenge {
 
     /** Same activation-payment pattern, with target/mana parameters; no new permanent Lab scenarios. */
     fun execute(catalog: Catalog, revision: String): PilotReceipt {
-        val available=scopes.filter { catalog.card(it.card)!=null }
+        val available=scopes.filter { scope ->
+            val ability = catalog.card(scope.card)?.activatedAbilities?.singleOrNull() ?: return@filter false
+            if (scope.targetRequired) ability.targetRequirements.singleOrNull() is TargetObject
+            else ability.targetRequirements.isEmpty()
+        }
         fun payment(scope:PilotScope,card:CardDefinition,omitResources:Boolean,prefix:String="challenge"):PilotExecution {
                 val targeted=scope.targetRequired
                 val support=if(targeted) listOf(LabSeed(catalog.card("Lifespark Spellbomb")!!,Zone.BATTLEFIELD)) else emptyList()

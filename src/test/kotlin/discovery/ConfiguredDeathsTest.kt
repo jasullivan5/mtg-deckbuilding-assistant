@@ -15,20 +15,17 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.serialization.json.*
-import java.nio.file.Files
-import java.nio.file.Path
-import java.security.MessageDigest
 
 class ConfiguredDeathsTest : FunSpec({
     val commander = "Kenrith, the Returned King"
     val catalog by lazy { Catalog() }
     val population by lazy { discoveryPopulation(catalog, commander) }
-    val frozen by lazy {
+    val receipt by lazy {
         checkNotNull(javaClass.getResourceAsStream("/regression/configured-death-sources.json")).bufferedReader().use {
-            val receipt = reportJson.parseToJsonElement(it.readText()).jsonObject
-            receipt.getValue("cases").jsonObject + receipt.getValue("supplementalCases").jsonObject
+            reportJson.parseToJsonElement(it.readText()).jsonObject
         }
     }
+    val frozen by lazy { receipt.getValue("cases").jsonObject + receipt.getValue("supplementalCases").jsonObject }
     val cohort by lazy { population.eligible.filter { it.name in frozen || it.name in setOf("Murderous Rider", "Wolfbat") } }
     val extraction by lazy { FocusedExtraction.STANDARD.extract(cohort) }
     val generates = DeathContributionMode.GENERATES
@@ -41,13 +38,11 @@ class ConfiguredDeathsTest : FunSpec({
             scopedEvidence = true, extracted = extraction, configuration = configuration).results
     }
 
-    test("frozen source hashes refer to the maintained native definitions") {
-        val engine = Path.of(System.getProperty("assistant.projectRoot")).parent.resolve("argentum-engine")
-        frozen.values.forEach { case ->
-            val source = case.jsonObject
-            val native = Files.readString(engine.resolve(source.getValue("nativePath").jsonPrimitive.content)).replace("\r\n", "\n")
-            MessageDigest.getInstance("SHA-256").digest(native.toByteArray()).joinToString("") { "%02x".format(it) } shouldBe
-                source.getValue("nativeLfSha256").jsonPrimitive.content
+    test("reviewed configured-death sources retain their catalog names and recorded hash bindings") {
+        frozen.forEach { (name, case) ->
+            val front = name.substringBefore(" // ")
+            catalog.card(front)?.name shouldBe front
+            TestFiles.verifyHistoricalNativeSource(receipt, case.jsonObject)
         }
     }
 
