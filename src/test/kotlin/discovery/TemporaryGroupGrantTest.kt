@@ -16,20 +16,25 @@ class TemporaryGroupGrantTest : FunSpec({
     fun extract(name: String) = PathwayExtractor().extract(listOf(checkNotNull(catalog.card(name))))
     fun grant(name: String) = extract(name).actions.flatMap { it.temporaryGrants }.single()
 
-    test("frozen group sources retain exact instruction paths and receiver-relative bodies") {
+    test("current group instructions retain receiver-relative bodies and historical paths stay revision-scoped") {
         val root = Path.of(System.getProperty("assistant.projectRoot"))
-        val cases = Json.parseToJsonElement(Files.readString(root.resolve(
-            "src/test/resources/regression/temporary-group-grant-sources.json"))).jsonObject.getValue("cases").jsonArray
+        val receipt = Json.parseToJsonElement(Files.readString(root.resolve(
+            "src/test/resources/regression/temporary-group-grant-sources.json"))).jsonObject
+        val cases = receipt.getValue("cases").jsonArray
+        val historical = EngineBuild.evidenceCompatible(receipt.getValue("engine").jsonPrimitive.content)
         cases.map { it.jsonObject.getValue("printingId") }.distinct().size shouldBe 5
         for (row in cases.map { it.jsonObject }) {
-            val native = root.parent.resolve("argentum-engine").resolve(row.getValue("nativePath").jsonPrimitive.content)
-            val bytes = Files.readString(native).replace("\r\n","\n").toByteArray()
-            MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) } shouldBe
-                row.getValue("nativeLfSha256").jsonPrimitive.content
+            if (historical) {
+                val native = TestFiles.engineSource(row.getValue("nativePath").jsonPrimitive.content)
+                val bytes = Files.readString(native).replace("\r\n","\n").toByteArray()
+                MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) } shouldBe
+                    row.getValue("nativeLfSha256").jsonPrimitive.content
+            }
             val extracted = extract(row.getValue("name").jsonPrimitive.content)
             val action = extracted.actions.single { it.temporaryGrants.isNotEmpty() }
             val grant = action.temporaryGrants.single()
-            grant.path shouldBe row.getValue("declarationPath").jsonPrimitive.content
+            if (historical) grant.path shouldBe row.getValue("declarationPath").jsonPrimitive.content
+            grant.body.action.path shouldBe grant.path + ".ability"
             val nativeEffect = grant.effect as GrantActivatedAbilityToGroupEffect
             grant.groupRecipient?.filter shouldBe nativeEffect.filter
             grant.groupRecipient?.filterSupport shouldBe Verdict.MATCH

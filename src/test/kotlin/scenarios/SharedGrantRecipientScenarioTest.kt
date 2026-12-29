@@ -171,7 +171,7 @@ class SharedGrantRecipientScenarioTest : FunSpec({
         }
     }
 
-    test("two Synapse Sliver providers yield independent native triggers without exact supplying IDs") {
+    test("two Synapse Slivers independently observe combat damage without granting the attackers abilities") {
         val game = driver("Synapse Sliver", "Muscle Sliver")
         val first = game.putCreatureOnBattlefield(game.player1, "Synapse Sliver")
         val second = game.putCreatureOnBattlefield(game.player2, "Synapse Sliver")
@@ -180,49 +180,48 @@ class SharedGrantRecipientScenarioTest : FunSpec({
         game.removeSummoningSickness(first)
         game.removeSummoningSickness(receiver)
         game.removeSummoningSickness(other)
-        val grant = triggered("Synapse Sliver")
-        val recipients = listOf(first, receiver)
-        val instances = recipients.associateWith { recipient ->
-            listOf(first, second).map { checkNotNull(game.available(grant, it, recipient).instance) }
-        }
-        game.available(grant, first, other).verdict shouldBe Verdict.NO_MATCH
-        val before = game.state
+        val attackers = listOf(first, receiver)
         val mark = game.events.size
-        game.dealCombatDamage(recipients + other)
+        game.dealCombatDamage(attackers + other)
         val events = game.events.drop(mark)
         val triggers = events.filterIsInstance<AbilityTriggeredEvent>()
-        triggers.groupingBy { it.sourceId }.eachCount() shouldBe mapOf(first to 2, receiver to 2)
+        triggers.groupingBy { it.sourceId }.eachCount() shouldBe mapOf(first to 2, second to 2)
+        val damageByObserver = mutableMapOf<EntityId, MutableList<EntityId>>()
         for (event in triggers) {
-            event.controllerId shouldBe game.player1
             val stack = game.ref(checkNotNull(event.abilityEntityId))
             val rule = checkNotNull(game.state.getEntity(stack.entityId)?.get<TriggeredAbilityOnStackComponent>())
             rule.granterId shouldBe null
             rule.objectReferences.origin shouldBe game.ref(event.sourceId)
-            for (instance in instances.getValue(event.sourceId)) {
-                grant.observeStack(before, game.state, events, instance, stack, game.services).verdict shouldBe Verdict.UNKNOWN
-            }
+            val damageSource = checkNotNull(rule.triggerContext?.damageSourceId)
+            damageByObserver.getOrPut(event.sourceId) { mutableListOf() }.add(damageSource)
         }
+        damageByObserver.values.forEach { it.toSet() shouldBe attackers.toSet() }
         val hand = game.getHandSize(game.player1)
         repeat(4) {
             game.bothPass().error shouldBe null
+            (game.pendingDecision as YesNoDecision).playerId shouldBe game.player1
             game.submitYesNo(game.player1, true).error shouldBe null
         }
         game.getHandSize(game.player1) shouldBe hand + 4
     }
 
-    test("a renewed Synapse provider does not restore the old generation or change trigger counts") {
+    test("a Synapse trigger survives its source leaving and a later trigger binds the renewed source") {
         val game = driver("Synapse Sliver", "Muscle Sliver", "Unsummon")
         val provider = game.putCreatureOnBattlefield(game.player1, "Synapse Sliver")
         val receiver = game.putCreatureOnBattlefield(game.player1, "Muscle Sliver")
         game.removeSummoningSickness(receiver)
-        val grant = triggered("Synapse Sliver")
-        val old = checkNotNull(game.available(grant, provider, receiver).instance)
+        val original = game.ref(provider)
         var mark = game.events.size
         game.dealCombatDamage(listOf(receiver))
-        game.events.drop(mark).filterIsInstance<AbilityTriggeredEvent>().single().sourceId shouldBe receiver
+        val first = game.events.drop(mark).filterIsInstance<AbilityTriggeredEvent>().single()
+        first.sourceId shouldBe provider
+        val firstStack = game.ref(checkNotNull(first.abilityEntityId))
         game.cast("Unsummon", provider)
         game.bothPass().error shouldBe null
-        game.available(grant, provider, receiver).verdict shouldBe Verdict.NO_MATCH
+        game.state.isCurrentObject(original) shouldBe false
+        game.state.isCurrentObject(firstStack) shouldBe true
+        game.state.getEntity(firstStack.entityId)?.get<TriggeredAbilityOnStackComponent>()
+            ?.objectReferences?.origin shouldBe original
         val hand = game.getHandSize(game.player1)
         game.bothPass().error shouldBe null
         game.submitYesNo(game.player1, true).error shouldBe null
@@ -232,17 +231,17 @@ class SharedGrantRecipientScenarioTest : FunSpec({
         game.fund(game.player1)
         game.submit(CastSpell(game.player1, provider, paymentStrategy = PaymentStrategy.FromPool)).error shouldBe null
         game.bothPass().error shouldBe null
-        val renewed = checkNotNull(game.available(grant, provider, receiver).instance)
-        (old.granter != renewed.granter) shouldBe true
-        grant.observeAvailability(game.state, old.granter, old.recipient, game.services).verdict shouldBe Verdict.NO_MATCH
-        val before = game.state
+        val renewed = game.ref(provider)
+        (original != renewed) shouldBe true
         mark = game.events.size
         game.dealCombatDamage(listOf(receiver))
         val events = game.events.drop(mark)
         val trigger = events.filterIsInstance<AbilityTriggeredEvent>().single()
+        trigger.sourceId shouldBe provider
         val stack = game.ref(checkNotNull(trigger.abilityEntityId))
-        grant.observeStack(before, game.state, events, old, stack, game.services).verdict shouldBe Verdict.UNKNOWN
-        grant.observeStack(before, game.state, events, renewed, stack, game.services).verdict shouldBe Verdict.UNKNOWN
+        val snapshot = checkNotNull(game.state.getEntity(stack.entityId)?.get<TriggeredAbilityOnStackComponent>())
+        snapshot.objectReferences.origin shouldBe renewed
+        snapshot.triggerContext?.damageSourceId shouldBe receiver
     }
 })
 

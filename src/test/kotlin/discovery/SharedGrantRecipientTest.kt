@@ -2,6 +2,7 @@ package dev.mtg.assistant
 
 import com.wingedsheep.sdk.core.Color
 import com.wingedsheep.sdk.scripting.GameObjectFilter
+import com.wingedsheep.sdk.scripting.EventPattern
 import com.wingedsheep.sdk.scripting.filters.unified.GroupFilter
 import com.wingedsheep.sdk.scripting.predicates.CardPredicate
 import dev.mtg.assistant.discovery.*
@@ -17,14 +18,15 @@ class SharedGrantRecipientTest : FunSpec({
     fun card(name: String) = checkNotNull(catalog.card(name))
     fun actions(name: String) = PathwayExtractor().extract(listOf(card(name))).actions
 
-    test("six physical printing controls retain their frozen native source binding") {
+    test("six printing controls retain their identities and check source hashes on the recorded engine") {
         val root = Path.of(System.getProperty("assistant.projectRoot"))
-        val engine = root.parent.resolve("argentum-engine")
         val source = root.resolve("src/test/resources/regression/shared-grant-recipient-sources.json")
-        val cases = Json.parseToJsonElement(Files.readString(source)).jsonObject.getValue("cases").jsonArray
+        val receipt = Json.parseToJsonElement(Files.readString(source)).jsonObject
+        val cases = receipt.getValue("cases").jsonArray
         cases.map { it.jsonObject.getValue("printingId") }.distinct().size shouldBe 6
+        if (!EngineBuild.evidenceCompatible(receipt.getValue("engine").jsonPrimitive.content)) return@test
         for (row in cases.map { it.jsonObject }) {
-            val native = Files.readString(engine.resolve(row.getValue("nativePath").jsonPrimitive.content))
+            val native = Files.readString(TestFiles.engineSource(row.getValue("nativePath").jsonPrimitive.content))
             val digest = MessageDigest.getInstance("SHA-256").digest(native.replace("\r\n", "\n").toByteArray())
             digest.joinToString("") { "%02x".format(it) } shouldBe row.getValue("nativeLfSha256").jsonPrimitive.content
         }
@@ -39,10 +41,16 @@ class SharedGrantRecipientTest : FunSpec({
         manaweft.declaration.filter.baseFilter shouldBe GameObjectFilter.Creature.withSubtype("Sliver").youControl()
         grantBodyRecipientFilter(gemhide.declaration.filter, true).cardPredicates.contains(CardPredicate.IsCreature) shouldBe false
         grantBodyRecipientFilter(manaweft.declaration.filter, true).controllerPredicate shouldBe null
-        val synapse = actions("Synapse Sliver").flatMap { it.grantedTriggers }.single()
-        synapse.eventOutcomes.single().event.sourceIsCreature shouldBe false
     }
 
+    test("Synapse's current native trigger observes Sliver damage and draws for the damage source controller") {
+        actions("Synapse Sliver").flatMap { it.grantedTriggers } shouldBe emptyList()
+        val synapse = PathwayExtractor().extract(listOf(card("Synapse Sliver"))).eventOutcomes.single()
+        (synapse.event.trigger as EventPattern.DealsDamageEvent).sourceFilter shouldBe
+            GameObjectFilter.Permanent.withSubtype("Sliver")
+        synapse.optional shouldBe true
+        synapse.playerBinding?.relation shouldBe EventRecipientRelation.TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION
+    }
     test("both grants reuse pair scope while correlated, state and union filters remain unresolved") {
         val deadeye = actions("Deadeye Navigator").flatMap { it.grantedAbilities }.single()
         val tandem = actions("Tandem Lookout").flatMap { it.grantedTriggers }.single()

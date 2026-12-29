@@ -88,8 +88,23 @@ class GraveyardDiscoveryTest : FunSpec({
         millstone.stateEntry!!.sourcePlayer shouldBe "ANY"
         val disciple = rows("Elderfang Disciple").single()
         disciple.stateEntry!!.route shouldBe GraveyardRoute.DISCARD
+        disciple.stateEntry.count shouldBe null
+        disciple.stateEntry.countPerPlayer shouldBe 1
         disciple.verdict shouldBe Verdict.NO_MATCH
         facts("Elderfang Disciple").single().sourcePlayer shouldBe "OPPONENT"
+    }
+
+    test("simultaneous discard by each player includes a potential arrival from your own hand") {
+        val prank = checkNotNull(catalog.card("Rankle's Prank"))
+        val fact = PathwayExtractor(inspectCardEntries = true).extract(listOf(prank)).facts
+            .single { it.cardEntry?.route == GraveyardRoute.DISCARD }
+        fact.sourceZone shouldBe Zone.HAND
+        fact.sourcePlayer shouldBe "ANY"
+        fact.destinationZone shouldBe Zone.GRAVEYARD
+        fact.destinationController shouldBe "OWNER"
+        fact.cardEntry!!.count shouldBe null
+        fact.cardEntry.countPerPlayer shouldBe 2
+        evaluateStateEntry(fact, GraveyardRoute.DISCARD).verdict shouldBe Verdict.MATCH
     }
 
     test("a same-name discard payment retains its movement and unresolved relationship") {

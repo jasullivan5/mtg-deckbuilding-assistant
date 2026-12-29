@@ -13,7 +13,8 @@ const val GRAVEYARD_CREATURE_OBJECTIVE = "stock-own-graveyard"
     val excludesSource: Boolean = false, val random: Boolean = false,
     val deathComparison: Decision, val deathPolicy: Decision? = null,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val discardsSource: Boolean = false,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificesSource: Boolean = false
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val sacrificesSource: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val countPerPlayer: Int? = null
 )
 
 /** Compatibility applies to one possible object. Arrival type and persistence remain conditions. */
@@ -39,7 +40,7 @@ internal fun evaluateStateEntry(fact: MechanicalFact, route: GraveyardRoute): De
         GraveyardRoute.MILL -> Zone.LIBRARY
         GraveyardRoute.DISCARD -> Zone.HAND
     }
-    val count = fact.sacrificeChoice?.count ?: fact.cardEntry?.count
+    val count = fact.sacrificeChoice?.count ?: fact.cardEntry?.count ?: fact.cardEntry?.countPerPlayer
     if (count != null && count <= 0) return outcome(Verdict.NO_MATCH, "This instruction moves zero cards.")
     val arrivalType = fact.cardEntry?.sourceCreatureAtArrival
     val compatibility = graveyardArrivalCompatibility(fact, source)
@@ -83,5 +84,5 @@ internal fun stateEntryEvidence(fact: MechanicalFact, death: EvaluatedPathway?):
     return StateEntryEvidence(fact.id, entry?.route ?: GraveyardRoute.SACRIFICE, choice?.count ?: entry?.count,
         fact.sourcePlayer, choice?.excludesSource == true, entry?.random == true, comparison,
         death?.decisions?.firstOrNull { it.basis == "POLICY" }, discardsSource = entry?.discardsSource == true,
-        sacrificesSource = entry?.sourceCreatureAtArrival != null)
+        sacrificesSource = entry?.sourceCreatureAtArrival != null, countPerPlayer = entry?.countPerPlayer)
 }
