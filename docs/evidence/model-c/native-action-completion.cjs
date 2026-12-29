@@ -57,14 +57,33 @@ function summarize(beforeFile, afterFile) {
                     assert.equal(next.candidate, game.failure);
                     assert.equal(next.submission.type, "TypecycleCard");
                     assert.notEqual(next.outcome.type, "Rejected");
+                    const source = next.submission.cardId;
                     assert.ok(next.events.some(event => event.type === "ZoneChangeEvent" &&
-                        event.entityId === next.submission.cardId && event.toZone === "Graveyard"));
+                        event.entityId === source && event.fromZone === "Hand" && event.toZone === "Graveyard"));
+                    const activation = next.events.find(event => event.type === "AbilityActivatedEvent" &&
+                        event.sourceId === source && event.abilityEntityId);
+                    assert.ok(activation);
+                    const resolutionIndex = steps.findIndex((step, index) => index > game.attempts &&
+                        step.events.some(event => event.type === "AbilityResolvedEvent" &&
+                            event.abilityEntityId === activation.abilityEntityId));
+                    assert.ok(resolutionIndex > game.attempts);
+                    const resolution = steps[resolutionIndex];
+                    const selection = resolution.submission.response;
+                    assert.equal(selection?.type, "CardsSelectedResponse");
+                    assert.ok(resolution.events.some(event => event.type === "LibraryShuffledEvent"));
+                    const fetched = resolution.events.filter(event => event.type === "ZoneChangeEvent" &&
+                        event.fromZone === "Library" && event.toZone === "Hand");
+                    assert.deepEqual(fetched.map(event => event.entityId), selection.selectedCards);
+                    assert.deepEqual(fetched.map(event => event.entityName), ["Forest"]);
                     witness = { sharedSubmissions: game.attempts, nextSubmission: next.submission,
-                        outcome: next.outcome.type };
+                        outcome: next.outcome.type, activationId: activation.abilityEntityId,
+                        resolutionSubmission: resolutionIndex + 1, selection, fetched: fetched.map(event => event.entityName) };
                 }
+            } else if (complete.has(game.stop)) {
+                assert.deepEqual(game, continued);
             }
             return { seed: game.engineSeed, policySeed: game.policySeed, legacy: result(game),
-                completed: result(continued), witness };
+                enabled: result(continued), witness };
         });
         const work = [before, after].map(report => {
             const { broadNs, broadReplayNs, broadReplaySubmissions } = report.comparison.cells[ci].work;
