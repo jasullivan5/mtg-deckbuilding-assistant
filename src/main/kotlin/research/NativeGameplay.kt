@@ -273,7 +273,8 @@ internal class NativeGameplay(
     private val nativeManaColor: Boolean = false,
     private val nativeManaPayment: Boolean = false,
     private val countedSelfZonePayment: Boolean = false,
-    private val twoTargetPrompts: Boolean = false
+    private val twoTargetPrompts: Boolean = false,
+    private val nativeActionCompletion: Boolean = false
 ) {
     private val processor = ActionProcessor(services, computeUndo = false)
     private val enumerator = services.legalActionEnumerator
@@ -411,7 +412,8 @@ internal class NativeGameplay(
                     metrics.combatCandidateCounts.count(choices.size)
                     if (choices.isEmpty()) Proposal(null) else Proposal(choices.pick(random), ln(choices.size.toDouble()))
                 } else NativeSampling.decision(decision, random, expandedCompletions, libraryReorderLimit, optionDecisions,
-                    nativeManaColor, nativeManaPayment, twoTargetPrompts && state.counterTargetPrompt(decision.playerId) != null)
+                    nativeManaColor, nativeManaPayment, twoTargetPrompts && state.counterTargetPrompt(decision.playerId) != null,
+                    nativeActionCompletion)
                 metrics.decisionNs += System.nanoTime() - mark
                 metrics.decisions++
                 label = decision.kind()
@@ -451,7 +453,8 @@ internal class NativeGameplay(
                     candidates = emptyList() // Only focal choices contribute to branching.
                 } else {
                     val offer = candidates.pick(random)
-                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets, countedEscape, nativeManaColor, countedSelfZonePayment)
+                    val sampled = NativeSampling.action(state, offer, random, expandedCompletions, graveyardTargets,
+                        countedEscape, nativeManaColor, countedSelfZonePayment, nativeActionCompletion)
                     val preferred = if (request.preference == SamplingPreference.UNFRAMED) null else {
                         val started = System.nanoTime()
                         request.preference.retry(state, offer, sampled, candidates, random, metrics).also {
