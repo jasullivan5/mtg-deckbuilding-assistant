@@ -122,7 +122,7 @@ private fun TemporaryGrant.storeCount(state: GameState, recipient: EntityId, ori
             activatedEntries(state,origin,controller).count { it.entityId == recipient }
         is GrantTriggeredAbilityEffect -> state.grantedTriggeredAbilities.count {
             it.entityId == recipient && it.ability == grant.ability && it.duration == duration &&
-                it.sourceId == origin && it.timestamp == null
+                it.sourceId == origin
         }
         else -> 0
     }
@@ -279,9 +279,12 @@ private fun TemporaryGrant.observeGroupMembership(
     val context = EffectContext(sourceId=source.entityId,controllerId=controller)
     val expected = BattlefieldFilterUtils.findMatchingOnBattlefield(before,grant.filter.baseFilter,context,
         source.entityId.takeIf { grant.filter.excludeSelf },predicateEvaluator=services.predicateEvaluator)
-    val previous = activatedEntries(before,source.entityId,controller).groupingBy { it }.eachCount()
-    val current = activatedEntries(after,source.entityId,controller).groupingBy { it }.eachCount()
-    val expectedAfter = previous.toMutableMap()
+    val previous = activatedEntries(before,source.entityId,controller).toList()
+    val current = activatedEntries(after,source.entityId,controller).toMutableList()
+    // Keep the native timestamps on the observations. Subtract the exact earlier
+    // multiset before matching the declaration, since its timestamp is assigned at runtime.
+    if (!previous.all { current.remove(it) } || current.size != expected.size)
+        return TemporaryGrantObservation(Verdict.UNKNOWN,"Native grant-store changes do not match the resolution group")
     val members = expected.map { entity ->
         val recipient = before.objectRef(entity)
         val recipientController = before.projectedState.getController(entity)
@@ -289,13 +292,12 @@ private fun TemporaryGrant.observeGroupMembership(
             after.logicalZone(entity)?.zoneType != Zone.BATTLEFIELD)
             return TemporaryGrantObservation(Verdict.UNKNOWN,"Cannot witness the matched recipient at one generation")
         val entry = GrantedActivatedAbility(entity,grant.ability,grant.duration,sourceId=source.entityId,controllerId=controller)
-        val oldCount = previous[entry] ?: 0
-        expectedAfter[entry] = oldCount + 1
+        val added = current.singleOrNull { it.copy(timestamp = null) == entry }
+            ?: return TemporaryGrantObservation(Verdict.UNKNOWN,"No unique new native grant for the matched recipient")
+        val oldCount = previous.count { it.copy(timestamp = null) == entry }
         val instance = TemporaryGrantInstance(id,resolving,source,controller,recipient,before.turnNumber)
-        TemporaryGroupMember(instance,recipientController,entry,oldCount,current[entry] ?: 0)
+        TemporaryGroupMember(instance,recipientController,added,oldCount,oldCount + 1)
     }
-    if (current != expectedAfter)
-        return TemporaryGrantObservation(Verdict.UNKNOWN,"Native grant-store changes do not match the resolution group")
     return TemporaryGrantObservation(Verdict.MATCH,"Completed native resolution created one entry per matching object",
         nativeEvents=resolutionEvents,groupCreation=TemporaryGroupCreation(id,resolving,source,controller,before.turnNumber,members))
 }

@@ -14,7 +14,9 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class CardEntry(val route: GraveyardRoute, val count: Int?, val random: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val discardsSource: Boolean = false,
     /** The bound source card's type after arrival, separate from the departing permanent's type. */
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val sourceCreatureAtArrival: Verdict? = null)
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val sourceCreatureAtArrival: Verdict? = null,
+    /** One participant's selection count before outcomes and replacements, independent of aggregate size. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val countPerPlayer: Int? = null)
 @Serializable data class MechanicalFact(
     val id: String, val card: String, val face: String, val actionId: String, val path: String,
     val kind: FactKind, val operation: String, val costOrEffect: String,

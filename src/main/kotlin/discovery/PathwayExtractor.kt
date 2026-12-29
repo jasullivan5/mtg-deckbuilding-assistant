@@ -1876,7 +1876,8 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
             manaProduction = production)
     }
 
-    private fun walk(e: Effect,path: String,frame: Frame, numbers: QuantitySequence? = null) {
+    private fun walk(e: Effect,path: String,frame: Frame, numbers: QuantitySequence? = null,
+        collectLocalOutputs: Boolean = false) {
         if (inspectManaProduction) recordManaProduction(e, path, frame)
         if (e is ModifyStatsEffect) recordResolvingStatModification(e, path, frame)
         recordKeywordOperation(e, path, frame)
@@ -1904,7 +1905,14 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
         if(e is DrawCardsEffect && frame.event!=null) {
             if(actionKind=="GRANTED_TRIGGERED") add(path,"DRAW_CARDS","EFFECT",ObjectScope(battlefield=false,actor=playerScope(e.target,frame)),e.tree(),frame)
             val context=frame.event
-            val recipient=playerScope(e.target,frame)
+            val damage = context.trigger as? EventPattern.DealsDamageEvent
+            val binding = if (e.target == EffectTarget.ControllerOfTriggeringEntity &&
+                damage?.batch == false && context.binding in setOf(TriggerBinding.SELF, TriggerBinding.ANY, TriggerBinding.OTHER) &&
+                !frame.delayed) EventPlayerBinding(e.target,
+                    description = "Controller of the triggering damage source, using damage-time information if it has left",
+                    relation = EventRecipientRelation.TRIGGERING_OBJECT_CONTROLLER_AT_RESOLUTION)
+                else null
+            val recipient = binding?.relation?.name ?: playerScope(e.target,frame)
             val confidence=all(listOf(frame.guardConfidence,frame.factGuard,frame.outcomeGuard,context.confidence,
                 if(frame.delayed) Verdict.UNKNOWN else Verdict.MATCH))
             eventOutcomes += EventOutcome("$actionId|$path|DRAW",card.name,face,actionId,path,context,OutcomeKind.DRAW_CARDS,e.count,recipient,confidence,
@@ -1912,7 +1920,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                     "Native trigger, targets, choices, resources and draw replacements apply; drawing is not guaranteed or a deck-value score",e.tree(),
                 linkage=if(frame.delayed) "UNRESOLVED_DEFERRED_LINK" else "SAME_TRIGGER_BRANCH",
                 unresolved=if(confidence==Verdict.UNKNOWN || recipient=="UNKNOWN") listOf("Trigger/branch/receiver context is not fully interpreted") else emptyList(),
-                quantityEvidence = quantityEvidence(e.count, frame),
+                playerBinding = binding, quantityEvidence = quantityEvidence(e.count, frame),
                 independentPopulationPrerequisite = independentDeathPrerequisite(path, frame, recipient == "YOU"))
         }
         if (inspectPlayerEvents && e is DrawCardsEffect)
@@ -1954,7 +1962,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 walk(e.suffer,"$path.suffer",frame.copy(returnGuard=Verdict.UNKNOWN,outcomeGuard=Verdict.UNKNOWN,assumptions=frame.assumptions+"Native PayOrSuffer: payment ${e.cost} by $payer was not made; failure branch executes"))
             }
             is CompositeEffect -> {
-                val local=frame.copy(movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap())
+                val local=if (collectLocalOutputs) frame else frame.copy(movementTargets=frame.movementTargets.toMutableMap(),collectionBindings=frame.collectionBindings.toMutableMap(),collections=frame.collections.toMutableMap(),collectionMax=frame.collectionMax.toMutableMap())
                 val sequence = QuantitySequence()
                 e.effects.forEachIndexed { i,child ->
                     val following=e.effects.drop(i+1).mapIndexedNotNull { j,next -> followingReturnLimit(next,"$path.effects[${i+j+1}]") }
@@ -2053,9 +2061,28 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 val directGroup = (group ?: if (directCounter) groupOperationRecipient(e, actionId, path, tokenStatus = true) else null)
                     ?.takeIf { directCounter || e.body is ModifyStatsEffect || e.body.keywordInstruction() != null }
                 val retainedGroup = group ?: directGroup
+                val playerSpace = e.space as? IterationSpace.Players
+                val collectsHandChoices = inspectCardEntries && frame.actor == "YOU" &&
+                    playerSpace?.players in setOf(Player.EachOpponent, Player.Each, Player.ActivePlayerFirst, Player.EachStartingWithYou) &&
+                    e.collectCollections.isNotEmpty()
                 walk(e.body,"$path.body",child.copy(numericContext=false,populationContext=false,
                     groupCounterRecipient=groupCounter, directOperationGroup=directGroup,
-                    directOperationBranch=directGroup?.let { operationBranchSupport(frame) }))
+                    directOperationBranch=directGroup?.let { operationBranchSupport(frame) }),
+                    collectLocalOutputs = collectsHandChoices)
+                if (inspectCardEntries && playerSpace != null) for ((local, exported) in e.collectCollections) {
+                    frame.collectionMax.remove(exported)
+                    frame.collectionBindings.remove(exported)
+                    val choice = child.collections[local]?.takeIf {
+                        collectsHandChoices && it.zone == Zone.HAND && it.entryPlayer == Player.You &&
+                            it.zonePlayer == child.actor && it.cardEntry?.route == GraveyardRoute.DISCARD
+                    }
+                    // Each iteration supplies its own hand choice. The merged count is not a
+                    // per-player selection count and depends on the actual participants.
+                    frame.collections[exported] = choice?.copy(entryPlayer = null,
+                        cardEntry = choice.cardEntry?.let { it.copy(count = null, countPerPlayer = it.count) },
+                        details = choice.details + "Hand choices collected across ${playerSpace.players}")
+                        ?: ObjectScope(unresolved = "Unresolved collected hand choices: $local")
+                }
                 if (retainedGroup != null) {
                     val action = actions[owner]
                     val links = facts.subList(firstFact, facts.size).filter {
@@ -2104,7 +2131,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 val entry = if (inspectCardEntries && source.zone == Zone.HAND)
                     CardEntry(GraveyardRoute.DISCARD,(count as? DynamicAmount.Fixed)?.amount
                         .takeIf { e.selection is SelectionMode.ChooseExactly || e.selection is SelectionMode.Random },e.selection is SelectionMode.Random)
-                    else source.cardEntry?.copy(count=null)
+                    else source.cardEntry?.copy(count=null,countPerPlayer=null)
                 frame.collections[e.storeSelected]=source.copy(filter=intersect(source.filter,e.filter),possible=source.possible && !zero,battlefield=source.battlefield && !zero,details=source.details+"Selection=${e.selection}; chooser=${e.chooser}; filter=${e.filter}; restrictions=${e.restrictions}; chosenType=${e.matchChosenCreatureType}",cardEntry=entry,
                     unresolved=problems.takeIf { it.isNotEmpty() }?.joinToString("; "))
                 val fixed=(count as? DynamicAmount.Fixed)?.amount?.coerceAtLeast(0)
@@ -2117,7 +2144,7 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 val source=frame.collections[e.from] ?: ObjectScope(unresolved="Unbound filtered collection ${e.from}")
                 frame.collectionMax[e.storeMatching]=frame.collectionMax[e.from]
                 frame.collections[e.storeMatching]=source.copy(filter=intersect(source.filter,e.filter),
-                    cardEntry=source.cardEntry?.copy(count=null),
+                    cardEntry=source.cardEntry?.copy(count=null,countPerPlayer=null),
                     unresolved=if(e.collectionFilter != null) "Collection-relative filter unresolved: ${e.collectionFilter}" else source.unresolved)
                 e.storeNonMatching?.let { frame.collections[it]=source.copy(unresolved="Complement collection filter not solved") }
                 if(e.collectionFilter != null || e.storeNonMatching != null) issue(path,e,"Positive per-card filter propagated; relative/complement membership unresolved")
@@ -2128,13 +2155,16 @@ class PathwayExtractor(private val inspectCardEntries: Boolean = false, private 
                 val destination=e.destination as? CardDestination.ToZone
                 val entry = when {
                     !inspectCardEntries -> null
-                    e.moveType == MoveType.Discard -> obj.cardEntry?.takeIf { it.route == GraveyardRoute.DISCARD } ?: CardEntry(GraveyardRoute.DISCARD,null)
+                    e.moveType == MoveType.Discard -> obj.cardEntry?.takeIf { it.route == GraveyardRoute.DISCARD }
+                        ?.let { if (e.filter == null) it else it.copy(countPerPlayer = null) }
+                        ?: CardEntry(GraveyardRoute.DISCARD,null)
                     e.moveType == MoveType.Default && obj.zone == Zone.LIBRARY -> obj.cardEntry?.takeIf { it.route == GraveyardRoute.MILL }
                     else -> null
                 }
                 val samePlayer = entry != null && obj.entryPlayer != null && obj.entryPlayer == destination?.player
                 recordMovement(path,e.tree(),obj,destination?.zone,when {
-                    e.underOwnersControl || samePlayer -> "OWNER"
+                    e.underOwnersControl || samePlayer || entry?.route == GraveyardRoute.DISCARD &&
+                        obj.zone == Zone.HAND && obj.ownerScope == obj.zonePlayer && obj.ownerScope != "UNKNOWN" -> "OWNER"
                     entry != null -> "UNKNOWN"
                     else -> destination?.let { relativeActor(it.player,frame) } ?: "UNKNOWN"
                 },frame,
