@@ -41,7 +41,8 @@ internal data class CommanderEvaluationRequest(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val nativeManaPayment: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val countedSelfZonePayment: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val comparative: Boolean = false,
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageRequest? = null
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val coverage: CommanderCoverageRequest? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val nativeActionCompletion: Boolean = false
 ) {
     init {
         require(decks.size in 1..4 && decks.map { it.id }.distinct().size == decks.size) { "Supply 1–4 distinct deck ids." }
@@ -150,11 +151,13 @@ internal fun commanderGameplayRequest(deck: EvaluationDeck, condition: Evaluatio
         variant = GameplayVariant.EXTENDED, commanders = listOf(deck.commander, CommanderPressure.shellCommander))
 
 internal fun commanderGameplay(request: GameplayRequest, services: EngineServices, pressure: CommanderPressure,
-    nativeManaPayment: Boolean = false, countedSelfZonePayment: Boolean = false, twoTargetPrompts: Boolean = false) =
+    nativeManaPayment: Boolean = false, countedSelfZonePayment: Boolean = false, twoTargetPrompts: Boolean = false,
+    nativeActionCompletion: Boolean = false) =
     NativeGameplay(services, request, pressure::stage, pressure::choose, expandedCompletions = true,
         experimentalBoundary = pressure::release, deferFailedAutoPay = true, libraryReorderLimit = 100,
         graveyardTargets = true, optionDecisions = true, countedEscape = true, nativeManaColor = true,
-        nativeManaPayment = nativeManaPayment, countedSelfZonePayment = countedSelfZonePayment, twoTargetPrompts = twoTargetPrompts)
+        nativeManaPayment = nativeManaPayment, countedSelfZonePayment = countedSelfZonePayment,
+        twoTargetPrompts = twoTargetPrompts, nativeActionCompletion = nativeActionCompletion)
 
 internal data class CommanderOfferWindow(
     val deck: EvaluationDeck, val condition: EvaluationCondition, val seed: Long,
@@ -208,7 +211,7 @@ internal fun evaluateCommanderDecks(
             val services = nativeResearchServices(definitions.getValue(key))
             val pressure = CommanderPressure(condition, services)
             val runner = commanderGameplay(gameplay.getValue(key), services, pressure, request.nativeManaPayment,
-                request.countedSelfZonePayment, twoTargetPrompts = counterStudy)
+                request.countedSelfZonePayment, twoTargetPrompts = counterStudy, nativeActionCompletion = request.nativeActionCompletion)
             val productionScope = request.coverage?.takeIf { it.production }?.let { config ->
                 val findings = discovery.single { it.deck == deck.id && it.objective == EvaluationObjective.CREATURE_TOKENS }.findings
                 val complements = hasteDiscovery[deck.id]?.filter {
@@ -376,7 +379,8 @@ internal fun evaluateCommanderDecks(
         "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color" +
             (if (request.nativeManaPayment) "/native-payment-and-atomic-deferral" else "") +
             (if (request.countedSelfZonePayment) "/counted-self-zone" else "") +
-            (if (EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT in request.objectives) "/bounded-counter-target-prompts" else ""),
+            (if (EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT in request.objectives) "/bounded-counter-target-prompts" else "") +
+            (if (request.nativeActionCompletion) "/native-typecycling-and-ordering" else ""),
         request, discovery,
         definitions.values.flatten().distinctBy { it.name }.map { physicalDefinition(it) }, cells, hasteDiscovery,
         if (request.comparative) commanderComparison(request, cells) else null)

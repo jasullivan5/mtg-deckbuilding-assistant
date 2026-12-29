@@ -1,0 +1,694 @@
+{
+  "application": "b3dba97309e9ad01521a1b1f4d1924ac00718fa6",
+  "engine": "bcd946eae55c5a082d5930d759bf581129e8ee0a",
+  "engineImplementation": "5069aa44bda7a855bff1395bbfcee148f1d1d8852968dcffecea6d48d209df0e",
+  "policies": [
+    "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color/native-payment-and-atomic-deferral/counted-self-zone/bounded-counter-target-prompts",
+    "extended-unframed/expanded/reorder-100/graveyard-target/options/counted-escape/defer-atomic-auto-pay/single-native-color/native-payment-and-atomic-deferral/counted-self-zone/bounded-counter-target-prompts/native-typecycling-and-ordering"
+  ],
+  "budget": {
+    "turns": 26,
+    "submissionsPerGame": 800,
+    "secondsPerCell": 60,
+    "startsPerCell": 4,
+    "replaysPerCell": 2
+  },
+  "cells": [
+    {
+      "deck": "direct",
+      "condition": {
+        "pressure": "UNOPPOSED",
+        "earliestTurn": null
+      },
+      "work": [
+        {
+          "gameplayMs": 2840,
+          "replayMs": 808,
+          "replaySubmissions": 448
+        },
+        {
+          "gameplayMs": 3824,
+          "replayMs": 1067,
+          "replaySubmissions": 1121
+        }
+      ],
+      "games": [
+        {
+          "seed": 840000,
+          "policySeed": 850000,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 20,
+            "submitted": 402,
+            "accepted": 402,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "0e10d350f37423a507104b8b5a7881a71c9da4e1a02de8eb76af355220220ada"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 573,
+            "accepted": 573,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "b98aa1700a4b4a7796655e1857e9c86bef73966c5928dc6ca0cf6675f350c090"
+          },
+          "witness": {
+            "sharedSubmissions": 402,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e100",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e208",
+            "resolutionSubmission": 407,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r11",
+              "selectedCards": [
+                "e95"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840001,
+          "policySeed": 850001,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 3,
+            "submitted": 46,
+            "accepted": 46,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "d89b211b509cd94f3c43173f1559803e6f8d243e4bb0c49625c2427919681c53"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 548,
+            "accepted": 548,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "4a56f767060b21122557b6277d66c8f1d4bd3e814be8981ef0c91c4161817fe2"
+          },
+          "witness": {
+            "sharedSubmissions": 46,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e12",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e202",
+            "resolutionSubmission": 50,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r0",
+              "selectedCards": [
+                "e34"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840002,
+          "policySeed": 850002,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 553,
+            "accepted": 553,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 553,
+            "accepted": 553,
+            "complete": true,
+            "replayed": false
+          }
+        },
+        {
+          "seed": 840003,
+          "policySeed": 850003,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          }
+        }
+      ]
+    },
+    {
+      "deck": "direct",
+      "condition": {
+        "pressure": "COMMANDER_BOLT",
+        "earliestTurn": 6
+      },
+      "work": [
+        {
+          "gameplayMs": 1270,
+          "replayMs": 271,
+          "replaySubmissions": 448
+        },
+        {
+          "gameplayMs": 1985,
+          "replayMs": 434,
+          "replaySubmissions": 1159
+        }
+      ],
+      "games": [
+        {
+          "seed": 840000,
+          "policySeed": 850000,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 20,
+            "submitted": 402,
+            "accepted": 402,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "0e10d350f37423a507104b8b5a7881a71c9da4e1a02de8eb76af355220220ada"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 573,
+            "accepted": 573,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "b98aa1700a4b4a7796655e1857e9c86bef73966c5928dc6ca0cf6675f350c090"
+          },
+          "witness": {
+            "sharedSubmissions": 402,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e100",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e208",
+            "resolutionSubmission": 407,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r11",
+              "selectedCards": [
+                "e95"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840001,
+          "policySeed": 850001,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 3,
+            "submitted": 46,
+            "accepted": 46,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "d89b211b509cd94f3c43173f1559803e6f8d243e4bb0c49625c2427919681c53"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 586,
+            "accepted": 586,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "cce28d37f3f59338695abaaa3a913725168c2bf30412d82a6efa9fd0a4897110"
+          },
+          "witness": {
+            "sharedSubmissions": 46,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e12",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e202",
+            "resolutionSubmission": 50,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r0",
+              "selectedCards": [
+                "e34"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840002,
+          "policySeed": 850002,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 553,
+            "accepted": 553,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 553,
+            "accepted": 553,
+            "complete": true,
+            "replayed": false
+          }
+        },
+        {
+          "seed": 840003,
+          "policySeed": 850003,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          }
+        }
+      ]
+    },
+    {
+      "deck": "amplification",
+      "condition": {
+        "pressure": "UNOPPOSED",
+        "earliestTurn": null
+      },
+      "work": [
+        {
+          "gameplayMs": 1220,
+          "replayMs": 173,
+          "replaySubmissions": 448
+        },
+        {
+          "gameplayMs": 1743,
+          "replayMs": 381,
+          "replaySubmissions": 1119
+        }
+      ],
+      "games": [
+        {
+          "seed": 840000,
+          "policySeed": 850000,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 20,
+            "submitted": 402,
+            "accepted": 402,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "fcc970556fd568cea981398b8261e3d7060ced8e135f6d9d4375298634ae081f"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 573,
+            "accepted": 573,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "150e1a1e4f5eaed0d26e5b7a5f7544de3102014ed3241a93bbbebac1793a1587"
+          },
+          "witness": {
+            "sharedSubmissions": 402,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e100",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e208",
+            "resolutionSubmission": 407,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r11",
+              "selectedCards": [
+                "e95"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840001,
+          "policySeed": 850001,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 3,
+            "submitted": 46,
+            "accepted": 46,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "56c23ab82038dc2681dc5683261b927de9be65cf0d077f34848c27356d16dbf1"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 546,
+            "accepted": 546,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "fe2d23398ba35b8caae12fa9be3fc70ecef1a80b9153fdd0d558c504be6430b2"
+          },
+          "witness": {
+            "sharedSubmissions": 46,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e12",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e202",
+            "resolutionSubmission": 50,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r0",
+              "selectedCards": [
+                "e34"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840002,
+          "policySeed": 850002,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 530,
+            "accepted": 530,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 530,
+            "accepted": 530,
+            "complete": true,
+            "replayed": false
+          }
+        },
+        {
+          "seed": 840003,
+          "policySeed": 850003,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          }
+        }
+      ]
+    },
+    {
+      "deck": "amplification",
+      "condition": {
+        "pressure": "COMMANDER_BOLT",
+        "earliestTurn": 6
+      },
+      "work": [
+        {
+          "gameplayMs": 976,
+          "replayMs": 161,
+          "replaySubmissions": 448
+        },
+        {
+          "gameplayMs": 1413,
+          "replayMs": 356,
+          "replaySubmissions": 1159
+        }
+      ],
+      "games": [
+        {
+          "seed": 840000,
+          "policySeed": 850000,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 20,
+            "submitted": 402,
+            "accepted": 402,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "fcc970556fd568cea981398b8261e3d7060ced8e135f6d9d4375298634ae081f"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 573,
+            "accepted": 573,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "150e1a1e4f5eaed0d26e5b7a5f7544de3102014ed3241a93bbbebac1793a1587"
+          },
+          "witness": {
+            "sharedSubmissions": 402,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e100",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e208",
+            "resolutionSubmission": 407,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r11",
+              "selectedCards": [
+                "e95"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840001,
+          "policySeed": 850001,
+          "legacy": {
+            "stop": "UNSUPPORTED_OFFER",
+            "reason": "Forestcycling Generous Ent",
+            "turn": 3,
+            "submitted": 46,
+            "accepted": 46,
+            "complete": false,
+            "replayed": true,
+            "replayDigest": "56c23ab82038dc2681dc5683261b927de9be65cf0d077f34848c27356d16dbf1"
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 586,
+            "accepted": 586,
+            "complete": true,
+            "replayed": true,
+            "replayDigest": "476687b194a449611deb9d3a16f4c7cf151c6e9544861083865944f7cb0247c1"
+          },
+          "witness": {
+            "sharedSubmissions": 46,
+            "nextSubmission": {
+              "type": "TypecycleCard",
+              "playerId": "e0",
+              "cardId": "e12",
+              "paymentStrategy": {
+                "type": "AutoPay"
+              },
+              "variantIndex": 0,
+              "grantedBy": null,
+              "costPayment": null,
+              "payPrintedCost": false
+            },
+            "outcome": "Done",
+            "activationId": "e202",
+            "resolutionSubmission": 50,
+            "selection": {
+              "type": "CardsSelectedResponse",
+              "decisionId": "r0",
+              "selectedCards": [
+                "e34"
+              ]
+            },
+            "fetched": [
+              "Forest"
+            ]
+          }
+        },
+        {
+          "seed": 840002,
+          "policySeed": 850002,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 530,
+            "accepted": 530,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 530,
+            "accepted": 530,
+            "complete": true,
+            "replayed": false
+          }
+        },
+        {
+          "seed": 840003,
+          "policySeed": 850003,
+          "legacy": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          },
+          "enabled": {
+            "stop": "TURN_LIMIT",
+            "reason": null,
+            "turn": 27,
+            "submitted": 557,
+            "accepted": 557,
+            "complete": true,
+            "replayed": false
+          }
+        }
+      ]
+    }
+  ]
+}

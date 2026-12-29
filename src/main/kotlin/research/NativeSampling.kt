@@ -17,7 +17,7 @@ internal data class Proposal(val action: GameAction?, val logChoices: Double = 0
 internal object NativeSampling {
     fun action(state: GameState, offer: LegalAction, random: Random, expanded: Boolean = false,
         graveyardTargets: Boolean = false, countedEscape: Boolean = false, nativeManaColor: Boolean = false,
-        countedSelfZonePayment: Boolean = false): Proposal {
+        countedSelfZonePayment: Boolean = false, nativeActionCompletion: Boolean = false): Proposal {
         val template = offer.action
         if (offer.hasXCost || offer.hasConvoke || offer.hasDelve || offer.hasTapForGeneric ||
             offer.hasHarmonize || offer.tapForPower || offer.requiresForage ||
@@ -27,6 +27,9 @@ internal object NativeSampling {
         return when (template) {
             is PassPriority, is PlayLand -> Proposal(template)
             is CycleCard -> Proposal(template.takeIf { expanded })
+            // The offer already names the variant, grant and payment strategy. Native execution
+            // asks for any further cost choices and creates the actual search prompt on resolution.
+            is TypecycleCard -> Proposal(template.takeIf { nativeActionCompletion })
             is CastSpell, is ActivateAbility -> {
                 if (offer.targetRequirements != null) return Proposal(null)
                 val commander = state.format.usesCommanders
@@ -140,7 +143,7 @@ internal object NativeSampling {
 
     fun decision(decision: PendingDecision, random: Random, expanded: Boolean = false, libraryReorderLimit: Int = 12,
         optionDecisions: Boolean = false, nativeManaColor: Boolean = false, nativeManaPayment: Boolean = false,
-        twoTargetPrompts: Boolean = false): Proposal {
+        twoTargetPrompts: Boolean = false, nativeActionCompletion: Boolean = false): Proposal {
         fun <T> choose(options: List<T>, response: (T) -> DecisionResponse): Proposal =
             if (options.isEmpty()) Proposal(null) else Proposal(
                 SubmitDecision(decision.playerId, response(options.pick(random))), ln(options.size.toDouble())
@@ -164,13 +167,15 @@ internal object NativeSampling {
                 if (!nativeManaColor || decision.minColors != 1 || decision.maxColors != 1) return Proposal(null)
                 choose(decision.availableColors.sortedBy { it.ordinal }) { ColorChosenResponse(decision.id, it) }
             }
-            is ReorderLibraryDecision -> {
-                val cards = decision.cards
-                if (!expanded || cards.size > libraryReorderLimit || cards.distinct().size != cards.size) return Proposal(null)
-                val order = if (cards.size < 2) cards else cards.shuffled(random)
-                Proposal(SubmitDecision(decision.playerId, OrderedResponse(decision.id, order)),
-                    (2..cards.size).sumOf { ln(it.toDouble()) })
-            }
+            is ReorderLibraryDecision -> if (expanded)
+                sampleOrder(decision, decision.cards, libraryReorderLimit, random) { OrderedResponse(decision.id, it) }
+            else Proposal(null)
+            is OrderObjectsDecision -> if (nativeActionCompletion)
+                sampleOrder(decision, decision.objects, 100, random) { OrderedResponse(decision.id, it) }
+            else Proposal(null)
+            is OrderTriggersDecision -> if (nativeActionCompletion)
+                sampleOrder(decision, decision.triggers.indices.toList(), 100, random) { TriggerOrderResponse(decision.id, it) }
+            else Proposal(null)
             is SearchLibraryDecision, is SelectCardsDecision -> {
                 if (expanded && decision is SelectCardsDecision && !decision.isPlainSelection()) return Proposal(null)
                 val selections = cardSelections(decision)
@@ -181,6 +186,14 @@ internal object NativeSampling {
             is ChooseTargetsDecision -> choose(targetResponses(decision, twoTargetPrompts)) { it }
             else -> Proposal(null)
         }
+    }
+
+    /** Reply with a seeded permutation of the prompt's own options, without inspecting game state. */
+    private fun <T> sampleOrder(decision: PendingDecision, items: List<T>, limit: Int, random: Random,
+        response: (List<T>) -> DecisionResponse): Proposal {
+        if (items.size > limit || items.distinct().size != items.size) return Proposal(null)
+        val order = if (items.size < 2) items else items.shuffled(random)
+        return Proposal(SubmitDecision(decision.playerId, response(order)), (2..items.size).sumOf { ln(it.toDouble()) })
     }
 
     fun targetResponses(decision: ChooseTargetsDecision, twoTargetPrompts: Boolean = false): List<TargetsResponse> {
