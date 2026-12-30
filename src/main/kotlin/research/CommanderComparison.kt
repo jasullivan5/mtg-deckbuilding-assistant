@@ -3,6 +3,7 @@ package dev.mtg.assistant.research
 import com.wingedsheep.engine.core.*
 import com.wingedsheep.sdk.model.EntityId
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.EncodeDefault
 import kotlin.math.pow
 
 @Serializable
@@ -12,14 +13,16 @@ internal enum class CapabilityStage { HAND, PLAIN_CAST_OFFER, CAST, ESTABLISHED,
 internal data class CapabilityObservation(val card: String, val stage: CapabilityStage, val at: Int, val turn: Int)
 
 @Serializable
-internal data class WindowResources(val manaSpent: Int, val sacrifices: Int, val sacrificeMana: Int, val landsPlayed: Int)
+internal data class WindowResources(val manaSpent: Int, val sacrifices: Int, val sacrificeMana: Int, val landsPlayed: Int,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val opponentCombatDamage: Int? = null)
 
 /** Rejections advance the submission clock while contributing no expenditure. */
-internal fun windowResources(focal: EntityId, rows: Iterable<StepRecord>): WindowResources {
+internal fun windowResources(focal: EntityId, rows: Iterable<StepRecord>, includeCombat: Boolean = false): WindowResources {
     var mana = 0
     var sacrifices = 0
     var sacrificeMana = 0
     var lands = 0
+    var combat = 0
     for (row in rows) {
         if (row.outcome is Outcome.Rejected) continue
         val paid = row.events.count { it is ZoneChangeEvent && it.wasSacrificed && it.lastKnown?.controllerId == focal }
@@ -30,10 +33,12 @@ internal fun windowResources(focal: EntityId, rows: Iterable<StepRecord>): Windo
             is LandPlayedEvent -> if (event.controllerId == focal) lands++
             is ManaAddedEvent -> if (paid > 0 && source != null && event.playerId == focal && event.sourceId == source)
                 sacrificeMana += event.total
+            is DamageDealtEvent -> if (includeCombat && event.isCombatDamage && event.targetIsPlayer &&
+                event.targetId != focal && event.sourceLastKnown?.controllerId == focal) combat += event.amount
             else -> Unit
         }
     }
-    return WindowResources(mana, sacrifices, sacrificeMana, lands)
+    return WindowResources(mana, sacrifices, sacrificeMana, lands, combat.takeIf { includeCombat })
 }
 
 @Serializable

@@ -224,8 +224,10 @@ internal fun evaluateCommanderDecks(
                 ProductionCoverage(deckDefinitions, findings, services.dynamicAmountEvaluator, complements, payoffs, config.focused(deck.id))
             }
             val coverage = request.coverage?.let { config ->
+                val modifiers = discovery.filter { it.deck == deck.id }.flatMap { it.findings }
+                    .filter { it.verdict == Verdict.MATCH && it.counterModifier != null }.map { it.card }.toSet()
                 CommanderCoverage(request, gameplay.getValue(key), runner, checkNotNull(relationships), matches, productionScope,
-                    pressure.takeIf { config.disruption }, config.focused(deck.id))
+                    pressure.takeIf { config.disruption }, config.focused(deck.id), modifiers)
             }
             val broadMark = System.nanoTime()
             var diagnostics = 0
@@ -250,7 +252,8 @@ internal fun evaluateCommanderDecks(
                 val conversion = relationships?.let { SacrificeConversionObserver(focal, it) }
                 val tracked = if (request.comparative) setOf(deck.commander) + request.coverage?.focused(deck.id).orEmpty() +
                     matches[EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT].orEmpty() else emptySet()
-                val coverageObservation = if (coverage != null || request.comparative) CoverageObservation(focal, tracked) else null
+                val coverageObservation = if (coverage != null || request.comparative)
+                    CoverageObservation(focal, tracked, request.coverage?.opportunityDiscovery == true) else null
                 var observationNs = 0L
                 val combat = if (condition.pressure.stagesDefenders) CombatObservationTracker(opening, pressure) else null
                 val available = sortedMapOf<String, Int>()
