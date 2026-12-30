@@ -25,7 +25,8 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
     @EncodeDefault(EncodeDefault.Mode.NEVER) val dependency: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val focusCards: Map<String, String> = emptyMap(),
     @EncodeDefault(EncodeDefault.Mode.NEVER) val focusPackages: Map<String, List<String>> = emptyMap(),
-    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusPackageCastsOnly: Boolean = false) {
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val focusPackageCastsOnly: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val opportunityDiscovery: Boolean = false) {
     fun focused(deck: String) = focusPackages[deck]?.toSet() ?: setOfNotNull(focusCards[deck])
     init {
         require(rootsPerCell in 2..24 && branchSubmissions in (48 * rootsPerCell)..6000) {
@@ -36,6 +37,9 @@ internal data class CommanderCoverageRequest(val branchSubmissions: Int = 1920, 
         require(!dependency || producerTiming) { "Dependency coverage requires producer timing." }
         require(!focusPackageCastsOnly || (focusPackages.isNotEmpty() && !production)) {
             "Package-cast coverage needs focus packages and uses no production coverage."
+        }
+        require(!opportunityDiscovery || (!production && !focusPackageCastsOnly && focusPackages.isEmpty() && focusCards.isEmpty())) {
+            "Opportunity discovery uses its own root screen."
         }
         require(focusCards.keys.intersect(focusPackages.keys).isEmpty() &&
             focusPackages.values.all { it.size in 2..5 && it.distinct().size == it.size }) {
@@ -100,7 +104,8 @@ private fun targetName(state: GameState, focal: EntityId, choice: ChosenTarget):
 }
 
 /** Used in all arms. Exact episode receipts are retained for the conditional paths. */
-internal class CoverageObservation(private val focal: EntityId, private val tracked: Set<String> = emptySet()) {
+internal class CoverageObservation(private val focal: EntityId, private val tracked: Set<String> = emptySet(),
+    private val opportunityDiscovery: Boolean = false) {
     private val casting = mutableSetOf<EntityId>()
     val established = linkedSetOf<ObjectRef>()
     var paidDeath: Pair<ObjectRef, ObjectRef>? = null
@@ -205,6 +210,12 @@ internal class CoverageObservation(private val focal: EntityId, private val trac
         }
         for ((objective, observation) in attribution) for (source in observation.sources.keys)
             keys += "OBJECTIVE/$objective/$source"
+        if (opportunityDiscovery) {
+            val measured = matchedWindow?.objectives ?: attribution
+            val counters = measured[EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT]?.counters
+            counters?.modifierExtra?.keys?.forEach { keys += "REALIZED_MODIFIER/$it" }
+            counters?.dependentMana?.forEach { keys += "REALIZED_GRANT/${it.provider}|${it.creature}" }
+        }
         val actions = path.steps.drop(prefix).mapNotNull(StepRecord::submission)
         val failedSource = if (production?.disruption != null && path.stop == "REJECTED") {
             val action = path.steps.lastOrNull()?.submission
@@ -224,6 +235,7 @@ internal class CoverageObservation(private val focal: EntityId, private val trac
 private class CoverageTrail(private val runner: NativeGameplay, start: Start, scope: SacrificeRelationships,
     matches: Map<EvaluationObjective, Set<String>>, productionScope: ProductionCoverage?, origin: ProductionOrigin? = null,
     pressure: CommanderPressure? = null,
+    opportunityDiscovery: Boolean = false,
     private val time: (Long) -> Unit) {
     val focal = start.players.first()
     val effect = EvaluationAttribution(focal, start.players.last(), matches, retainTokenHits = productionScope != null,
@@ -231,7 +243,7 @@ private class CoverageTrail(private val runner: NativeGameplay, start: Start, sc
         if (origin != null) it.inheritTokenEntries(origin.entries)
     }
     val conversion = SacrificeConversionObserver(focal, scope)
-    val observation = CoverageObservation(focal)
+    val observation = CoverageObservation(focal, opportunityDiscovery = opportunityDiscovery)
     val production = productionScope?.let {
         ProductionObservation(focal, it, origin, pressure?.let { CommanderDisruption(it, start, origin?.disruption) },
             if (it.trackDependency) start.state.getZone(focal, Zone.COMMAND).singleOrNull() else null)
@@ -281,10 +293,12 @@ internal class CommanderCoverage(
     private val request: CommanderEvaluationRequest, private val game: GameplayRequest, private val runner: NativeGameplay,
     private val scope: SacrificeRelationships, private val matches: Map<EvaluationObjective, Set<String>>,
     private val productionScope: ProductionCoverage?, private val disruptionPressure: CommanderPressure? = null,
-    private val focusedCards: Set<String> = emptySet()
+    private val focusedCards: Set<String> = emptySet(),
+    modifierCards: Set<String> = emptySet()
 ) {
     private val config = checkNotNull(request.coverage)
     private val counterStudy = EvaluationObjective.PLUS_ONE_COUNTER_PLACEMENT in matches
+    private val opportunities = MechanicalOpportunities(runner.services, scope, modifierCards).takeIf { config.opportunityDiscovery }
     private val random = Random(request.policySeed xor 719_363L)
     private val roots = linkedMapOf<Pair<Long, String>, CoverageRoot>()
     private val contexts = linkedMapOf<Pair<Long, String>, MutableSet<String>>()
@@ -318,6 +332,12 @@ internal class CommanderCoverage(
 
     fun considerCounterTargets(seed: Long, cursor: GameplayCheckpoint, state: GameState) {
         if (config.focusPackageCastsOnly || cursor.submissions + 24 >= game.actions) return
+        if (opportunities != null) {
+            val mark = System.nanoTime()
+            screen(seed, cursor, state, "PLACEMENT_ROLES") { opportunities.placement(state, cursor.start.players.first()) }
+            discoveryNs += System.nanoTime() - mark
+            return
+        }
         val (decision, trigger) = state.counterTargetPrompt(cursor.start.players.first()) ?: return
         val mark = System.nanoTime()
         val responses = NativeSampling.targetResponses(decision, twoTargetPrompts = true)
@@ -329,6 +349,15 @@ internal class CommanderCoverage(
             CoverageRoot("COUNTER_TARGETS", seed, cursor.capturePriority(state, seed, 0), choices)
         }
         discoveryNs += System.nanoTime() - mark
+    }
+
+    private fun screen(seed: Long, cursor: GameplayCheckpoint, state: GameState, family: String,
+        choices: () -> List<CoverageChoice>) {
+        if (seed to family in roots) return
+        val offered = choices()
+        if (offered.size >= 2) admit(seed, family, family) {
+            CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), offered)
+        }
     }
 
     private fun paymentChoices(state: GameState, focal: EntityId, quotes: List<SacrificeQuote>,
@@ -347,6 +376,14 @@ internal class CommanderCoverage(
         if (state.priorityPlayerId != focal || (state.turnNumber < 4 && !config.producerTiming && !counterStudy) ||
             cursor.submissions + 24 >= game.actions) return
         val mark = System.nanoTime()
+        if (opportunities != null) {
+            if (state.stack.isEmpty()) {
+                if (counterStudy) screen(seed, cursor, state, "GRANT_USE") { opportunities.mana(state, focal, offers) }
+                screen(seed, cursor, state, "SACRIFICE_RESPONSE") { opportunities.sacrifice(state, focal, quotes) }
+            }
+            discoveryNs += System.nanoTime() - mark
+            return
+        }
         fun root(family: String, choices: List<CoverageChoice>) =
             CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), choices, offers, origin())
         fun admit(family: String, signature: String, proposed: List<CoverageChoice>) {
@@ -497,7 +534,8 @@ internal class CommanderCoverage(
 
             fun enqueue(site: CoverageRoot, frames: List<CoverageFrame>) {
                 for (choice in site.choices) {
-                    val trail = CoverageTrail(runner, site.checkpoint.start, scope, matches, productionScope, root.origin, disruptionPressure) {
+                    val trail = CoverageTrail(runner, site.checkpoint.start, scope, matches, productionScope, root.origin, disruptionPressure,
+                        config.opportunityDiscovery) {
                         branchObservationNs += it
                     }
                     val history = frames.toMutableList()
@@ -530,7 +568,7 @@ internal class CommanderCoverage(
                 val count = minOf(12, laneCap - lane.depth, budget - (branchMetrics.submitted - rootMark),
                     game.actions - cursor.submissions - 1)
                 fun capture(family: String, state: GameState, choices: List<CoverageChoice>) {
-                    if (config.focusPackageCastsOnly || choices.size < 2 || family in used || family in downstream ||
+                    if (config.focusPackageCastsOnly || config.opportunityDiscovery || choices.size < 2 || family in used || family in downstream ||
                         cursor.submissions + 12 >= game.actions) return
                     downstream[family] = CoverageRoot(family, root.seed,
                         cursor.capturePriority(state, suffix, 0), choices) to lane.frames.toList()
@@ -572,7 +610,7 @@ internal class CommanderCoverage(
                                     capture("AFTER_PRODUCTION", state, choices)
                             }
                         }
-                        if (!config.focusPackageCastsOnly && state.priorityPlayerId == lane.trail.focal && state.stack.isEmpty() &&
+                        if (!config.focusPackageCastsOnly && !config.opportunityDiscovery && state.priorityPlayerId == lane.trail.focal && state.stack.isEmpty() &&
                             lane.trail.observation.established.isNotEmpty() && "AFTER_ENTRY" !in used) {
                             val focal = lane.trail.focal
                             val bodies = state.controlledBattlefield(focal)
@@ -628,7 +666,7 @@ internal class CommanderCoverage(
                     val rows = suffixRows.take(common)
                     check(rows.size == common)
                     MatchedBranchWindow(prefix, window.last, siblings.size, lane.root.choices.size,
-                        windowResources(lane.trail.focal, rows), lane.trail.effect.result(window),
+                        windowResources(lane.trail.focal, rows, includeCombat = config.opportunityDiscovery), lane.trail.effect.result(window),
                         rows.flatMap(StepRecord::events).filterIsInstance<PlayerLostEvent>().associate {
                             (if (it.playerId == lane.trail.focal) "focal" else "opponent") to it.reason.name
                         }, conversion.instances.flatMap { it.objectiveEvents }.filter { it.at in window }.distinct())
@@ -657,7 +695,8 @@ internal class CommanderCoverage(
             val seed = request.engineSeed + index
             val policy = request.policySeed + index
             val start = runner.start(seed)
-            val trail = CoverageTrail(runner, start, scope, matches, productionScope, pressure = disruptionPressure) { referenceObservationNs += it }
+            val trail = CoverageTrail(runner, start, scope, matches, productionScope, pressure = disruptionPressure,
+                opportunityDiscovery = config.opportunityDiscovery) { referenceObservationNs += it }
             val cursor = runner.checkpoint(start, policy, ordinary, retain = true)
             val remaining = target - ordinary.submitted
             val path = runner.advance(cursor, game.turns, Long.MAX_VALUE, ordinary,
