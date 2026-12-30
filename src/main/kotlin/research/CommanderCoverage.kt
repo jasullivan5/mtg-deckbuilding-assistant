@@ -352,11 +352,11 @@ internal class CommanderCoverage(
     }
 
     private fun screen(seed: Long, cursor: GameplayCheckpoint, state: GameState, family: String,
-        choices: () -> List<CoverageChoice>) {
+        offers: List<LegalAction> = emptyList(), choices: () -> List<CoverageChoice>) {
         if (seed to family in roots) return
         val offered = choices()
         if (offered.size >= 2) admit(seed, family, family) {
-            CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), offered)
+            CoverageRoot(family, seed, cursor.capturePriority(state, seed, 0), offered, offers)
         }
     }
 
@@ -379,7 +379,7 @@ internal class CommanderCoverage(
         if (opportunities != null) {
             if (state.stack.isEmpty()) {
                 if (counterStudy) screen(seed, cursor, state, "GRANT_USE") { opportunities.mana(state, focal, offers) }
-                screen(seed, cursor, state, "SACRIFICE_RESPONSE") { opportunities.sacrifice(state, focal, quotes) }
+                screen(seed, cursor, state, "SACRIFICE_RESPONSE", offers) { opportunities.sacrifice(state, focal, quotes) }
             }
             discoveryNs += System.nanoTime() - mark
             return
