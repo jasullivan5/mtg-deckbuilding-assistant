@@ -1,0 +1,1455 @@
+[
+  {
+    "applicationRevision": "ac019a5fe88c9d6b52a035785d4ae6a50ce26bf5+dirty",
+    "engineRevision": "c9d40dbc163fb1ea486805b0c542027c98c2f7e4",
+    "engineImplementationSha256": "253cacedcb7a85780fb19aa31de284b79c05cefd2d1beaad425771ad96a429e2",
+    "request": {
+      "decks": [
+        {
+          "id": "amplification",
+          "commander": "Rishkar, Peema Renegade",
+          "library": [
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Forest",
+            "Quirion Beastcaller",
+            "Oran-Rief Ooze",
+            "Renata, Called to the Hunt",
+            "Ivy Lane Denizen",
+            "Bond Beetle",
+            "Pridemalkin",
+            "Servant of the Scale",
+            "Crowned Ceratok",
+            "Pelt Collector",
+            "Experiment One",
+            "Bristly Bill, Spine Sower",
+            "Incubation Druid",
+            "Llanowar Elves",
+            "Elvish Mystic",
+            "Fyndhorn Elves",
+            "Arbor Elf",
+            "Sakura-Tribe Elder",
+            "Paradise Druid",
+            "Elvish Visionary",
+            "Wall of Blossoms",
+            "Elvish Rejuvenator",
+            "Reclamation Sage",
+            "Wood Elves",
+            "Farhaven Elf",
+            "Llanowar Visionary",
+            "Garruk's Companion",
+            "Runeclaw Bear",
+            "Rumbling Baloth",
+            "Centaur Courser",
+            "Nessian Courser",
+            "Baloth Gorger",
+            "Colossal Dreadmaw",
+            "Grazing Whiptail",
+            "Thrashing Brontodon",
+            "Krosan Tusker",
+            "Generous Ent",
+            "Larger Than Life",
+            "Giant Growth",
+            "Titanic Growth",
+            "Overrun",
+            "Nature's Claim",
+            "Naturalize",
+            "Return to Nature",
+            "Wilt",
+            "Cultivate",
+            "Kodama's Reach",
+            "Rampant Growth",
+            "Nature's Lore",
+            "Explore",
+            "Harmonize",
+            "Hunter's Insight",
+            "Return of the Wildspeaker",
+            "Fertilid",
+            "Kraul Harpooner",
+            "Scavenging Ooze",
+            "Barkhide Troll",
+            "Hardened Scales",
+            "Branching Evolution",
+            "Doubling Season"
+          ]
+        }
+      ],
+      "objectives": [
+        "PLUS_ONE_COUNTER_PLACEMENT"
+      ],
+      "conditions": [
+        {
+          "pressure": "UNOPPOSED",
+          "earliestTurn": null
+        }
+      ],
+      "engineSeed": 840005,
+      "policySeed": 850005,
+      "samples": 3,
+      "turns": 30,
+      "actions": 1000,
+      "secondsPerCell": 60,
+      "replaysPerCell": 1,
+      "nativeManaPayment": true,
+      "countedSelfZonePayment": true,
+      "comparative": true,
+      "coverage": {
+        "branchSubmissions": 384,
+        "rootsPerCell": 3,
+        "allocation": "ADAPTIVE",
+        "opportunityDiscovery": true
+      },
+      "nativeActionCompletion": true
+    },
+    "eligibleContexts": {
+      "GRANT_USE": 1,
+      "PLACEMENT_ROLES": 2
+    },
+    "submissions": {
+      "broad": 2082,
+      "diagnostic": 0,
+      "branch": 384,
+      "ordinary": 2466,
+      "branchReplay": 1304,
+      "unsharedBranchReplay": 3086
+    },
+    "milliseconds": {
+      "broad": 4732,
+      "discoveryWithinBroad": 18,
+      "broadReplayWithinBroad": 352,
+      "branch": 691,
+      "branchReplay": 546,
+      "ordinary": 2312
+    },
+    "matchedBroadReproduced": 3,
+    "realizedCoverage": {
+      "guided": [
+        "REALIZED_GRANT/Rishkar, Peema Renegade|Bond Beetle",
+        "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage",
+        "REALIZED_GRANT/Rishkar, Peema Renegade|Rishkar, Peema Renegade",
+        "REALIZED_MODIFIER/Hardened Scales"
+      ],
+      "ordinary": [
+        "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage",
+        "REALIZED_GRANT/Rishkar, Peema Renegade|Rishkar, Peema Renegade",
+        "REALIZED_MODIFIER/Hardened Scales"
+      ]
+    },
+    "broad": [
+      {
+        "engineSeed": 840005,
+        "attempts": 656,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "a8eb7fab0da0c7b4939cc6ba0402c5333c0a289df941b89d439c741e36337f50",
+        "realized": [
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage",
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Rishkar, Peema Renegade"
+        ]
+      },
+      {
+        "engineSeed": 840006,
+        "attempts": 777,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "b38d3928d8efd6c3f1a83725939b967a65e00373efec58b8f731f5c5b0017d4a",
+        "realized": []
+      },
+      {
+        "engineSeed": 840007,
+        "attempts": 649,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "3e6016f3ef0263b967d27318e0fc100749168c3ce4acf5ea58c94b52824f7f18",
+        "realized": [
+          "REALIZED_MODIFIER/Hardened Scales"
+        ]
+      }
+    ],
+    "ordinary": [
+      {
+        "engineSeed": 840005,
+        "attempts": 656,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "a8eb7fab0da0c7b4939cc6ba0402c5333c0a289df941b89d439c741e36337f50",
+        "realized": [
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage",
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Rishkar, Peema Renegade"
+        ]
+      },
+      {
+        "engineSeed": 840006,
+        "attempts": 777,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "b38d3928d8efd6c3f1a83725939b967a65e00373efec58b8f731f5c5b0017d4a",
+        "realized": []
+      },
+      {
+        "engineSeed": 840007,
+        "attempts": 649,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "3e6016f3ef0263b967d27318e0fc100749168c3ce4acf5ea58c94b52824f7f18",
+        "realized": [
+          "REALIZED_MODIFIER/Hardened Scales"
+        ]
+      },
+      {
+        "engineSeed": 840008,
+        "attempts": 384,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "5b9a7c012788e3882445548c0d9525f5023df9a2d9701361d5ebd2b19c8768b3",
+        "realized": []
+      }
+    ],
+    "branches": [
+      {
+        "engineSeed": 840007,
+        "attempts": 68,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "aeac26c7401286869e1041ce24f0e54a224ea78180872d7a176cd8ad3a32deae",
+        "realized": [
+          "REALIZED_MODIFIER/Hardened Scales"
+        ],
+        "family": "PLACEMENT_ROLES",
+        "opening": "Llanowar Elves (printed mana)",
+        "policySeed": 850007,
+        "suffixSeed": "-5319158483914648026",
+        "prefix": 486,
+        "prefixDigest": "6dadbd3ea166341a48c49b16273eff10d4a87cda6d3e33b25ba3510ee0b481ed",
+        "prefixTurn": 24,
+        "endTurn": 27,
+        "action": {
+          "type": "SubmitDecision",
+          "playerId": "e0",
+          "response": {
+            "type": "TargetsResponse",
+            "decisionId": "r14",
+            "selectedTargets": {
+              "0": [
+                "e71"
+              ]
+            }
+          }
+        },
+        "openingPayments": [],
+        "window": {
+          "fromExclusive": 486,
+          "throughInclusive": 546,
+          "observedSiblings": 2,
+          "offeredSiblings": 2,
+          "resources": {
+            "manaSpent": 0,
+            "sacrifices": 0,
+            "sacrificeMana": 0,
+            "landsPlayed": 0,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "PLUS_ONE_COUNTER_PLACEMENT": {
+              "observed": 2,
+              "attributed": 0,
+              "inferred": 2,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Bond Beetle": 2
+              },
+              "omittedExamples": 0,
+              "counters": {
+                "events": 1,
+                "boundRequests": 1,
+                "baseQuantity": 1,
+                "modifierExtra": {
+                  "Hardened Scales": 1
+                },
+                "unresolvedQuantity": 0,
+                "uncertainRecipientEvents": 0,
+                "targetOpportunities": [],
+                "dependentMana": [],
+                "combatDamage": 0,
+                "combatDamageFromCounteredCreatures": 0
+              }
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      },
+      {
+        "engineSeed": 840007,
+        "attempts": 60,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "6ee8ea38b65af31f933a9a9264ade6a447c7af56902c57aeb9476f8a1f918401",
+        "realized": [
+          "REALIZED_MODIFIER/Hardened Scales"
+        ],
+        "family": "PLACEMENT_ROLES",
+        "opening": "Bond Beetle (unmarked)",
+        "policySeed": 850007,
+        "suffixSeed": "-5319158483914648026",
+        "prefix": 486,
+        "prefixDigest": "6dadbd3ea166341a48c49b16273eff10d4a87cda6d3e33b25ba3510ee0b481ed",
+        "prefixTurn": 24,
+        "endTurn": 26,
+        "action": {
+          "type": "SubmitDecision",
+          "playerId": "e0",
+          "response": {
+            "type": "TargetsResponse",
+            "decisionId": "r14",
+            "selectedTargets": {
+              "0": [
+                "e82"
+              ]
+            }
+          }
+        },
+        "openingPayments": [],
+        "window": {
+          "fromExclusive": 486,
+          "throughInclusive": 546,
+          "observedSiblings": 2,
+          "offeredSiblings": 2,
+          "resources": {
+            "manaSpent": 0,
+            "sacrifices": 0,
+            "sacrificeMana": 0,
+            "landsPlayed": 0,
+            "opponentCombatDamage": 2
+          },
+          "objectives": {
+            "PLUS_ONE_COUNTER_PLACEMENT": {
+              "observed": 2,
+              "attributed": 0,
+              "inferred": 2,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Bond Beetle": 2
+              },
+              "omittedExamples": 0,
+              "counters": {
+                "events": 1,
+                "boundRequests": 1,
+                "baseQuantity": 1,
+                "modifierExtra": {
+                  "Hardened Scales": 1
+                },
+                "unresolvedQuantity": 0,
+                "uncertainRecipientEvents": 0,
+                "targetOpportunities": [],
+                "dependentMana": [],
+                "combatDamage": 2,
+                "combatDamageFromCounteredCreatures": 2
+              }
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      },
+      {
+        "engineSeed": 840005,
+        "attempts": 68,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "ed75cc60070b36b325d1319bdc6fc01f178ee13cc291db384ab661f413add077",
+        "realized": [
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage",
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Rishkar, Peema Renegade"
+        ],
+        "family": "GRANT_USE",
+        "opening": "tap Reclamation Sage",
+        "policySeed": 850005,
+        "suffixSeed": "-2154449735188468885",
+        "prefix": 434,
+        "prefixDigest": "5dab1991c249b7b07e45732ff3bee6f31be1a9638403d32e9c3f69fcebf15a52",
+        "prefixTurn": 21,
+        "endTurn": 23,
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e76",
+          "abilityId": "Rishkar, Peema Renegade:2",
+          "targets": [],
+          "costPayment": null,
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "opponentTargetChooserId": null,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": [],
+          "payPrintedCost": false,
+          "xPlayerId": null,
+          "xCardId": null
+        },
+        "openingPayments": [],
+        "window": {
+          "fromExclusive": 434,
+          "throughInclusive": 494,
+          "observedSiblings": 2,
+          "offeredSiblings": 2,
+          "resources": {
+            "manaSpent": 6,
+            "sacrifices": 0,
+            "sacrificeMana": 0,
+            "landsPlayed": 1,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "PLUS_ONE_COUNTER_PLACEMENT": {
+              "observed": 1,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "counters": {
+                "events": 1,
+                "boundRequests": 0,
+                "baseQuantity": 0,
+                "modifierExtra": {},
+                "unresolvedQuantity": 1,
+                "uncertainRecipientEvents": 0,
+                "targetOpportunities": [],
+                "dependentMana": [
+                  {
+                    "at": 435,
+                    "turn": 21,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Reclamation Sage",
+                    "creatureVisit": {
+                      "entityId": "e76",
+                      "generation": 229
+                    },
+                    "amount": 1
+                  },
+                  {
+                    "at": 471,
+                    "turn": 23,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Rishkar, Peema Renegade",
+                    "creatureVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "amount": 1
+                  },
+                  {
+                    "at": 474,
+                    "turn": 23,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Reclamation Sage",
+                    "creatureVisit": {
+                      "entityId": "e76",
+                      "generation": 229
+                    },
+                    "amount": 1
+                  }
+                ],
+                "combatDamage": 0,
+                "combatDamageFromCounteredCreatures": 0
+              }
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      },
+      {
+        "engineSeed": 840005,
+        "attempts": 60,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "f3588f5dbce9f6d19a6464670e64953ff0babf482a521b88854cd3ead07e220a",
+        "realized": [
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage",
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Rishkar, Peema Renegade"
+        ],
+        "family": "GRANT_USE",
+        "opening": "pass",
+        "policySeed": 850005,
+        "suffixSeed": "-2154449735188468885",
+        "prefix": 434,
+        "prefixDigest": "5dab1991c249b7b07e45732ff3bee6f31be1a9638403d32e9c3f69fcebf15a52",
+        "prefixTurn": 21,
+        "endTurn": 23,
+        "action": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "openingPayments": [],
+        "window": {
+          "fromExclusive": 434,
+          "throughInclusive": 494,
+          "observedSiblings": 2,
+          "offeredSiblings": 2,
+          "resources": {
+            "manaSpent": 4,
+            "sacrifices": 0,
+            "sacrificeMana": 0,
+            "landsPlayed": 1,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "PLUS_ONE_COUNTER_PLACEMENT": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0,
+              "counters": {
+                "events": 0,
+                "boundRequests": 0,
+                "baseQuantity": 0,
+                "modifierExtra": {},
+                "unresolvedQuantity": 0,
+                "uncertainRecipientEvents": 0,
+                "targetOpportunities": [],
+                "dependentMana": [
+                  {
+                    "at": 440,
+                    "turn": 21,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Reclamation Sage",
+                    "creatureVisit": {
+                      "entityId": "e76",
+                      "generation": 229
+                    },
+                    "amount": 1
+                  },
+                  {
+                    "at": 472,
+                    "turn": 23,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Rishkar, Peema Renegade",
+                    "creatureVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "amount": 1
+                  }
+                ],
+                "combatDamage": 0,
+                "combatDamageFromCounteredCreatures": 0
+              }
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      },
+      {
+        "engineSeed": 840005,
+        "attempts": 68,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "38ed89f8a06706a19dff48e5c987ff0735c218a3bd7df981a0098e7c9288ba42",
+        "realized": [
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Bond Beetle",
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage"
+        ],
+        "family": "PLACEMENT_ROLES",
+        "opening": "Bond Beetle (new grant)",
+        "policySeed": 850005,
+        "suffixSeed": "-3283353715510786779",
+        "prefix": 431,
+        "prefixDigest": "32347a1ba5904bfb4818441c3e567332904051dec949096605e46417c2294e93",
+        "prefixTurn": 21,
+        "endTurn": 24,
+        "action": {
+          "type": "SubmitDecision",
+          "playerId": "e0",
+          "response": {
+            "type": "TargetsResponse",
+            "decisionId": "r11",
+            "selectedTargets": {
+              "0": [
+                "e101"
+              ]
+            }
+          }
+        },
+        "openingPayments": [],
+        "window": {
+          "fromExclusive": 431,
+          "throughInclusive": 491,
+          "observedSiblings": 2,
+          "offeredSiblings": 2,
+          "resources": {
+            "manaSpent": 0,
+            "sacrifices": 0,
+            "sacrificeMana": 0,
+            "landsPlayed": 1,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "PLUS_ONE_COUNTER_PLACEMENT": {
+              "observed": 1,
+              "attributed": 0,
+              "inferred": 1,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Rishkar, Peema Renegade": 1
+              },
+              "omittedExamples": 0,
+              "counters": {
+                "events": 1,
+                "boundRequests": 1,
+                "baseQuantity": 1,
+                "modifierExtra": {},
+                "unresolvedQuantity": 0,
+                "uncertainRecipientEvents": 0,
+                "targetOpportunities": [],
+                "dependentMana": [
+                  {
+                    "at": 433,
+                    "turn": 21,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Reclamation Sage",
+                    "creatureVisit": {
+                      "entityId": "e76",
+                      "generation": 229
+                    },
+                    "amount": 1
+                  },
+                  {
+                    "at": 438,
+                    "turn": 21,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Bond Beetle",
+                    "creatureVisit": {
+                      "entityId": "e101",
+                      "generation": 246
+                    },
+                    "amount": 1
+                  },
+                  {
+                    "at": 466,
+                    "turn": 23,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Bond Beetle",
+                    "creatureVisit": {
+                      "entityId": "e101",
+                      "generation": 246
+                    },
+                    "amount": 1
+                  },
+                  {
+                    "at": 475,
+                    "turn": 23,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Reclamation Sage",
+                    "creatureVisit": {
+                      "entityId": "e76",
+                      "generation": 229
+                    },
+                    "amount": 1
+                  }
+                ],
+                "combatDamage": 0,
+                "combatDamageFromCounteredCreatures": 0
+              }
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      },
+      {
+        "engineSeed": 840005,
+        "attempts": 60,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "3d6a7edbecd334c64a47eff269286f68c082b59588ef8fb094073017a6942273",
+        "realized": [
+          "REALIZED_GRANT/Rishkar, Peema Renegade|Reclamation Sage"
+        ],
+        "family": "PLACEMENT_ROLES",
+        "opening": "Reclamation Sage (already marked)",
+        "policySeed": 850005,
+        "suffixSeed": "-3283353715510786779",
+        "prefix": 431,
+        "prefixDigest": "32347a1ba5904bfb4818441c3e567332904051dec949096605e46417c2294e93",
+        "prefixTurn": 21,
+        "endTurn": 23,
+        "action": {
+          "type": "SubmitDecision",
+          "playerId": "e0",
+          "response": {
+            "type": "TargetsResponse",
+            "decisionId": "r11",
+            "selectedTargets": {
+              "0": [
+                "e76"
+              ]
+            }
+          }
+        },
+        "openingPayments": [],
+        "window": {
+          "fromExclusive": 431,
+          "throughInclusive": 491,
+          "observedSiblings": 2,
+          "offeredSiblings": 2,
+          "resources": {
+            "manaSpent": 0,
+            "sacrifices": 0,
+            "sacrificeMana": 0,
+            "landsPlayed": 0,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "PLUS_ONE_COUNTER_PLACEMENT": {
+              "observed": 1,
+              "attributed": 0,
+              "inferred": 1,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Rishkar, Peema Renegade": 1
+              },
+              "omittedExamples": 0,
+              "counters": {
+                "events": 1,
+                "boundRequests": 1,
+                "baseQuantity": 1,
+                "modifierExtra": {},
+                "unresolvedQuantity": 0,
+                "uncertainRecipientEvents": 0,
+                "targetOpportunities": [],
+                "dependentMana": [
+                  {
+                    "at": 433,
+                    "turn": 21,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Reclamation Sage",
+                    "creatureVisit": {
+                      "entityId": "e76",
+                      "generation": 229
+                    },
+                    "amount": 1
+                  },
+                  {
+                    "at": 477,
+                    "turn": 23,
+                    "provider": "Rishkar, Peema Renegade",
+                    "providerVisit": {
+                      "entityId": "e2",
+                      "generation": 263
+                    },
+                    "creature": "Reclamation Sage",
+                    "creatureVisit": {
+                      "entityId": "e76",
+                      "generation": 229
+                    },
+                    "amount": 1
+                  }
+                ],
+                "combatDamage": 0,
+                "combatDamageFromCounteredCreatures": 0
+              }
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      }
+    ]
+  },
+  {
+    "applicationRevision": "ac019a5fe88c9d6b52a035785d4ae6a50ce26bf5+dirty",
+    "engineRevision": "c9d40dbc163fb1ea486805b0c542027c98c2f7e4",
+    "engineImplementationSha256": "253cacedcb7a85780fb19aa31de284b79c05cefd2d1beaad425771ad96a429e2",
+    "request": {
+      "decks": [
+        {
+          "id": "judith-sacrifice",
+          "commander": "Judith, the Scourge Diva",
+          "library": [
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Swamp",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mountain",
+            "Mogg Fanatic",
+            "Goblin Arsonist",
+            "Mogg War Marshal",
+            "Goblin Instigator",
+            "Goblin Bombardment",
+            "Skirk Prospector",
+            "Mogg Raider",
+            "Goblin Sledder",
+            "Dragon Fodder",
+            "Krenko's Command",
+            "Hordeling Outburst",
+            "Beetleback Chief",
+            "Impact Tremors",
+            "Lightning Bolt",
+            "Shock",
+            "Abrade",
+            "Terminate",
+            "Doom Blade",
+            "Murder",
+            "Cast Down",
+            "Village Rites",
+            "Deadly Dispute",
+            "Reassembling Skeleton",
+            "Bloodsoaked Champion",
+            "Bloodghast",
+            "Gravecrawler",
+            "Persistent Specimen",
+            "Gutterbones",
+            "Doomed Dissenter",
+            "Doomed Necromancer",
+            "Carrier Thrall",
+            "Shambling Ghast",
+            "Festering Goblin",
+            "Nested Shambler",
+            "Serrated Scorpion",
+            "Zulaport Cutthroat",
+            "Blood Artist",
+            "Falkenrath Noble",
+            "Grim Haruspex",
+            "Midnight Reaper",
+            "Morbid Opportunist",
+            "Viscera Seer",
+            "Carrion Feeder",
+            "Nantuko Husk",
+            "Bloodthrone Vampire",
+            "Woe Strider",
+            "Yahenni, Undying Partisan",
+            "Vampiric Rites",
+            "Altar's Reap",
+            "Unearth",
+            "Raise Dead",
+            "Mind Stone",
+            "Charcoal Diamond",
+            "Rakdos Signet",
+            "Sol Ring",
+            "Command Tower",
+            "Bloodfell Caves",
+            "Rakdos Guildgate",
+            "Evolving Wilds",
+            "Terramorphic Expanse",
+            "Foulmire Knight",
+            "Diregraf Ghoul",
+            "Goblin Piker",
+            "Bone Splinters"
+          ]
+        }
+      ],
+      "objectives": [
+        "CREATURE_TOKENS",
+        "OPPONENT_NONCOMBAT_DAMAGE",
+        "OPPONENT_EXPLICIT_LIFE_LOSS"
+      ],
+      "conditions": [
+        {
+          "pressure": "COMBAT_RESISTANCE",
+          "earliestTurn": 4
+        }
+      ],
+      "engineSeed": 475000,
+      "policySeed": 485000,
+      "samples": 3,
+      "turns": 32,
+      "actions": 1350,
+      "secondsPerCell": 60,
+      "replaysPerCell": 1,
+      "nativeManaPayment": true,
+      "countedSelfZonePayment": true,
+      "comparative": true,
+      "coverage": {
+        "branchSubmissions": 384,
+        "rootsPerCell": 3,
+        "allocation": "ADAPTIVE",
+        "opportunityDiscovery": true
+      },
+      "nativeActionCompletion": true
+    },
+    "eligibleContexts": {
+      "SACRIFICE_RESPONSE": 1
+    },
+    "submissions": {
+      "broad": 2213,
+      "diagnostic": 0,
+      "branch": 384,
+      "ordinary": 2597,
+      "branchReplay": 944,
+      "unsharedBranchReplay": 2064
+    },
+    "milliseconds": {
+      "broad": 4849,
+      "discoveryWithinBroad": 11,
+      "broadReplayWithinBroad": 293,
+      "branch": 532,
+      "branchReplay": 383,
+      "ordinary": 2238
+    },
+    "matchedBroadReproduced": 3,
+    "realizedCoverage": {
+      "guided": [
+        "LINKED/OPPONENT_NONCOMBAT_DAMAGE/Nantuko Husk|Nantuko Husk|Judith, the Scourge Diva",
+        "LINKED/OPPONENT_NONCOMBAT_DAMAGE/Nantuko Husk|Persistent Specimen|Judith, the Scourge Diva"
+      ],
+      "ordinary": []
+    },
+    "broad": [
+      {
+        "engineSeed": 475000,
+        "attempts": 716,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "2ebff044141ff98bfa26a3eae2cf9755ce61d6f894efbe727e2f620f31328adf",
+        "realized": []
+      },
+      {
+        "engineSeed": 475001,
+        "attempts": 783,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "30373089483893155173835ff240c5df5dafd71d14aaa453a2db357f7f2e5a55",
+        "realized": []
+      },
+      {
+        "engineSeed": 475002,
+        "attempts": 714,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "1aa2f1a5ba207fb88cf526498540448ce3e30a0a31432b8598bfe8ba9b31160d",
+        "realized": []
+      }
+    ],
+    "ordinary": [
+      {
+        "engineSeed": 475000,
+        "attempts": 716,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "2ebff044141ff98bfa26a3eae2cf9755ce61d6f894efbe727e2f620f31328adf",
+        "realized": []
+      },
+      {
+        "engineSeed": 475001,
+        "attempts": 783,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "30373089483893155173835ff240c5df5dafd71d14aaa453a2db357f7f2e5a55",
+        "realized": []
+      },
+      {
+        "engineSeed": 475002,
+        "attempts": 714,
+        "stop": "TURN_LIMIT",
+        "failure": null,
+        "digest": "1aa2f1a5ba207fb88cf526498540448ce3e30a0a31432b8598bfe8ba9b31160d",
+        "realized": []
+      },
+      {
+        "engineSeed": 475003,
+        "attempts": 384,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "baa03001cc4d0de89a088e93e0fc73b362be490dbe4af11838157d85cd781db9",
+        "realized": []
+      }
+    ],
+    "branches": [
+      {
+        "engineSeed": 475001,
+        "attempts": 132,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "1a78a084ae8d3e98612a502425fbbefa3ecf4487ee6bb591f7a7d9da2e727cfc",
+        "realized": [
+          "LINKED/OPPONENT_NONCOMBAT_DAMAGE/Nantuko Husk|Nantuko Husk|Judith, the Scourge Diva",
+          "LINKED/OPPONENT_NONCOMBAT_DAMAGE/Nantuko Husk|Persistent Specimen|Judith, the Scourge Diva"
+        ],
+        "family": "SACRIFICE_RESPONSE",
+        "opening": "Nantuko Husk pays Persistent Specimen",
+        "policySeed": 485001,
+        "suffixSeed": "-1914197711419227361",
+        "prefix": 560,
+        "prefixDigest": "c975f6768a84a73397292dfb8dd79335e975377dbd09fde00b129c03f0c14c0b",
+        "prefixTurn": 25,
+        "endTurn": 29,
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e63",
+          "abilityId": "Nantuko Husk:1",
+          "targets": [],
+          "costPayment": {
+            "sacrificedPermanents": [
+              "e67"
+            ],
+            "discardedCards": [],
+            "lifePaid": 0,
+            "exiledCards": [],
+            "variableCostPermanents": null,
+            "beheldCards": [],
+            "revealedCards": [],
+            "cardsPutOnLibrary": [],
+            "tappedPermanents": [],
+            "bouncedPermanents": [],
+            "blightTargets": [],
+            "counterPlacementTargets": [],
+            "blightAmount": 0,
+            "payXLifeAmount": 0,
+            "distributedCounterRemovals": [],
+            "lifeGainRecipient": null,
+            "millCount": null
+          },
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "opponentTargetChooserId": null,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": [],
+          "payPrintedCost": false,
+          "xPlayerId": null,
+          "xCardId": null
+        },
+        "openingPayments": [
+          {
+            "sourceName": "Nantuko Husk",
+            "payerName": "Persistent Specimen",
+            "selectedAt": 561,
+            "activationOutcome": "RESOLVED",
+            "triggers": [
+              {
+                "id": "e211",
+                "source": "e2",
+                "name": "Judith, the Scourge Diva",
+                "announcedAt": 562,
+                "ability": {
+                  "cardDefinitionId": "Judith, the Scourge Diva#RNA-185",
+                  "abilityId": "Judith, the Scourge Diva:1"
+                },
+                "targets": [
+                  {
+                    "type": "Player",
+                    "playerId": "e1"
+                  }
+                ],
+                "outcome": "RESOLVED",
+                "endedAt": 573
+              }
+            ],
+            "objectiveEvents": [
+              {
+                "at": 573,
+                "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+                "amount": 1,
+                "source": "e2",
+                "resolution": "e211",
+                "evidence": "EVENT_SOURCE",
+                "produced": []
+              }
+            ]
+          }
+        ],
+        "window": {
+          "fromExclusive": 560,
+          "throughInclusive": 680,
+          "observedSiblings": 3,
+          "offeredSiblings": 3,
+          "resources": {
+            "manaSpent": 8,
+            "sacrifices": 2,
+            "sacrificeMana": 0,
+            "landsPlayed": 1,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 2,
+              "attributed": 2,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Judith, the Scourge Diva": 2
+              },
+              "omittedExamples": 0
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": [
+            {
+              "at": 573,
+              "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+              "amount": 1,
+              "source": "e2",
+              "resolution": "e211",
+              "evidence": "EVENT_SOURCE",
+              "produced": []
+            },
+            {
+              "at": 566,
+              "objective": "OPPONENT_NONCOMBAT_DAMAGE",
+              "amount": 1,
+              "source": "e2",
+              "resolution": "e213",
+              "evidence": "EVENT_SOURCE",
+              "produced": []
+            }
+          ]
+        }
+      },
+      {
+        "engineSeed": 475001,
+        "attempts": 132,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "baed2542318fa5ce234a9d839ceb2ec9ac38152f5a95cbbb32d1ca1d64a08cb9",
+        "realized": [],
+        "family": "SACRIFICE_RESPONSE",
+        "opening": "Nantuko Husk pays Judith, the Scourge Diva",
+        "policySeed": 485001,
+        "suffixSeed": "-1914197711419227361",
+        "prefix": 560,
+        "prefixDigest": "c975f6768a84a73397292dfb8dd79335e975377dbd09fde00b129c03f0c14c0b",
+        "prefixTurn": 25,
+        "endTurn": 29,
+        "action": {
+          "type": "ActivateAbility",
+          "playerId": "e0",
+          "sourceId": "e63",
+          "abilityId": "Nantuko Husk:1",
+          "targets": [],
+          "costPayment": {
+            "sacrificedPermanents": [
+              "e2"
+            ],
+            "discardedCards": [],
+            "lifePaid": 0,
+            "exiledCards": [],
+            "variableCostPermanents": null,
+            "beheldCards": [],
+            "revealedCards": [],
+            "cardsPutOnLibrary": [],
+            "tappedPermanents": [],
+            "bouncedPermanents": [],
+            "blightTargets": [],
+            "counterPlacementTargets": [],
+            "blightAmount": 0,
+            "payXLifeAmount": 0,
+            "distributedCounterRemovals": [],
+            "lifeGainRecipient": null,
+            "millCount": null
+          },
+          "manaColorChoice": null,
+          "xValue": null,
+          "repeatCount": 1,
+          "paymentStrategy": {
+            "type": "AutoPay"
+          },
+          "alternativePayment": null,
+          "damageDistribution": null,
+          "opponentTargetsChosen": false,
+          "opponentTargetChooserId": null,
+          "targetGroupCounts": null,
+          "chosenModes": null,
+          "modeTargetGroupCountsOrdered": [],
+          "modeTargetsOrdered": [],
+          "payPrintedCost": false,
+          "xPlayerId": null,
+          "xCardId": null
+        },
+        "openingPayments": [
+          {
+            "sourceName": "Nantuko Husk",
+            "payerName": "Judith, the Scourge Diva",
+            "selectedAt": 561,
+            "activationOutcome": "RESOLVED",
+            "triggers": [
+              {
+                "id": "e211",
+                "source": "e2",
+                "name": "Judith, the Scourge Diva",
+                "announcedAt": 563,
+                "ability": {
+                  "cardDefinitionId": "Judith, the Scourge Diva#RNA-185",
+                  "abilityId": "Judith, the Scourge Diva:1"
+                },
+                "targets": [
+                  {
+                    "type": "Permanent",
+                    "entityId": "e64"
+                  }
+                ],
+                "outcome": "RESOLVED",
+                "endedAt": 565
+              }
+            ],
+            "objectiveEvents": []
+          }
+        ],
+        "window": {
+          "fromExclusive": 560,
+          "throughInclusive": 680,
+          "observedSiblings": 3,
+          "offeredSiblings": 3,
+          "resources": {
+            "manaSpent": 12,
+            "sacrifices": 4,
+            "sacrificeMana": 0,
+            "landsPlayed": 1,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      },
+      {
+        "engineSeed": 475001,
+        "attempts": 120,
+        "stop": "DECISION_CHECKPOINT",
+        "failure": null,
+        "digest": "648ad91f2071503dd56a5b731e40db2633ebfd66ba4ecb9f54be4cc8509a2e91",
+        "realized": [],
+        "family": "SACRIFICE_RESPONSE",
+        "opening": "pass",
+        "policySeed": 485001,
+        "suffixSeed": "-1914197711419227361",
+        "prefix": 560,
+        "prefixDigest": "c975f6768a84a73397292dfb8dd79335e975377dbd09fde00b129c03f0c14c0b",
+        "prefixTurn": 25,
+        "endTurn": 29,
+        "action": {
+          "type": "PassPriority",
+          "playerId": "e0"
+        },
+        "openingPayments": [],
+        "window": {
+          "fromExclusive": 560,
+          "throughInclusive": 680,
+          "observedSiblings": 3,
+          "offeredSiblings": 3,
+          "resources": {
+            "manaSpent": 15,
+            "sacrifices": 2,
+            "sacrificeMana": 0,
+            "landsPlayed": 1,
+            "opponentCombatDamage": 0
+          },
+          "objectives": {
+            "CREATURE_TOKENS": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0
+            },
+            "OPPONENT_NONCOMBAT_DAMAGE": {
+              "observed": 1,
+              "attributed": 1,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {
+                "Judith, the Scourge Diva": 1
+              },
+              "omittedExamples": 0
+            },
+            "OPPONENT_EXPLICIT_LIFE_LOSS": {
+              "observed": 0,
+              "attributed": 0,
+              "inferred": 0,
+              "sourceOnly": 0,
+              "linkedFromTokenProduction": 0,
+              "sources": {},
+              "omittedExamples": 0
+            }
+          },
+          "terminal": {},
+          "sacrificeOutcomes": []
+        }
+      }
+    ]
+  }
+]
